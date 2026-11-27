@@ -75,8 +75,16 @@ export class PullParser {
         return k;
     }
 
+    public static safeDecodeURIComponent(value: string): string {
+        try {
+            return decodeURIComponent(value);
+        } catch {
+            return value;
+        }
+    }
+
     public static buildImportUrl(token: string, server: string): string {
-        const encodedToken = encodeURIComponent(decodeURIComponent(token));
+        const encodedToken = encodeURIComponent(this.safeDecodeURIComponent(token));
         return `https://ef-webview.gryphline.com/page/gacha_weapon?pool_id=weaponbox_constant_2&u8_token=${encodedToken}&platform=Android&channel=6&subChannel=6&lang=ru-ru&server=${server}`;
     }
 

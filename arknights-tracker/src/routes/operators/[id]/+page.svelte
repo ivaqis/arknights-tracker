@@ -57,11 +57,13 @@
     $: char = Object.values(characters).find((c) => c.id === id) || {};
     $: isForesight = Boolean(char?.isForesight);
 
+    export let data;
+
     let charLocale = {};
     let charDetails = {};
     let copiedArtId = null;
 
-    $: extraArts = getCharacterExtraArts(char);
+    $: extraArts = data?.extraArts ?? getCharacterExtraArts(char);
     $: sortedForesightMaterials = (char?.materials || [])
         .slice()
         .sort((a, b) => (items[b]?.rarity || 1) - (items[a]?.rarity || 1));

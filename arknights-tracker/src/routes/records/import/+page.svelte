@@ -41,7 +41,7 @@
                 }
                 const u8 = parsed.searchParams.get("u8_token") || parsed.searchParams.get("token");
                 if (!u8) return false;
-                const decoded = decodeURIComponent(u8).trim();
+                const decoded = PullParser.safeDecodeURIComponent(u8).trim();
                 return /^[A-Za-z0-9+/=_-]+$/.test(decoded) && /[a-zA-Z]/.test(decoded) && decoded.length >= 20 && decoded.length <= 256;
             } catch {
                 return false;
@@ -61,7 +61,7 @@
             if (m && m[1]) token = m[1];
         }
 
-        token = decodeURIComponent(token).trim();
+        token = PullParser.safeDecodeURIComponent(token).trim();
         if (!token) return false;
         return /^[A-Za-z0-9+/=_-]+$/.test(token) && /[a-zA-Z]/.test(token) && token.length >= 20 && token.length <= 256;
     }
@@ -72,6 +72,7 @@
         return validateTokenOrUrl(urlInput);
     })();
     let realImportUrl = "";
+    let importedServerId = null;
     let isLoading = false;
     let previewReport = null;
     let pendingData = null;
@@ -151,9 +152,9 @@
         }
     }
 
-    function saveTokenToStorage(name, url) {
+    function saveTokenToStorage(name, url, serverOverride = null) {
         try {
-            const srv = selectedServer || extractServerFromUrl(url) || "3";
+            const srv = serverOverride || selectedServer || extractServerFromUrl(url) || "3";
             const finalUrl = updateServerInUrl(url, srv);
             if (savedTokens.some((t) => t.url === finalUrl || t.url === url)) return;
             const newToken = { name, url: finalUrl, server: srv, date: Date.now() };
@@ -224,23 +225,30 @@
 
     function parseInputToken(raw) {
         let clean = (raw || "").trim();
+        let sId = selectedServer;
         if (clean.includes("token") || (clean.startsWith("{") && clean.endsWith("}"))) {
+            let unquoted = clean;
+            if ((unquoted.startsWith("'") && unquoted.endsWith("'")) || (unquoted.startsWith('"') && unquoted.endsWith('"'))) {
+                unquoted = unquoted.slice(1, -1);
+            }
             try {
-                const jsonMatch = clean.match(/"token"\s*:\s*"([^"]+)"/);
-                if (jsonMatch && jsonMatch[1]) clean = jsonMatch[1];
-                else {
-                    if (clean.startsWith("'") || clean.startsWith('"')) clean = clean.slice(1, -1);
-                    const obj = JSON.parse(clean);
-                    if (obj.token) clean = obj.token;
-                    else if (obj.data && obj.data.content) clean = obj.data.content;
-                    else if (obj.content) clean = obj.content;
-                }
+                const obj = JSON.parse(unquoted);
+                if (obj.serverId === "2" || obj.serverId === "3") sId = String(obj.serverId);
+                if (obj.token) clean = obj.token;
+                else if (obj.data && obj.data.content) clean = obj.data.content;
+                else if (obj.content) clean = obj.content;
             } catch {
-                clean = clean.replace(/^{"token":"/, "").replace(/"}$/, "");
+                const serverMatch = unquoted.match(/"serverId"\s*:\s*"([23])"/);
+                if (serverMatch) sId = serverMatch[1];
+                const jsonMatch = unquoted.match(/"token"\s*:\s*"([^"]+)"/);
+                if (jsonMatch && jsonMatch[1]) {
+                    clean = jsonMatch[1];
+                } else {
+                    clean = unquoted.replace(/^{"token":"/, "").replace(/"}$/, "");
+                }
             }
         }
         let token = clean;
-        let sId = selectedServer;
         if (clean.startsWith("http")) {
             try {
                 const parsed = new URL(clean);
@@ -250,7 +258,7 @@
                 if (s) sId = s;
             } catch {}
         }
-        token = decodeURIComponent(token).trim();
+        token = PullParser.safeDecodeURIComponent(token).trim();
         return { token, serverId: sId };
     }
 
@@ -273,8 +281,11 @@
             realImportUrl = trimmed;
             return;
         }
-        const { token } = parseInputToken(rawValue);
+        const { token, serverId: parsedServerId } = parseInputToken(rawValue);
         if (!token) return;
+        if (parsedServerId === "2" || parsedServerId === "3") {
+            selectedServer = parsedServerId;
+        }
         urlInput = token;
         e.target.value = token;
     }
@@ -340,7 +351,8 @@
                     });
                 }
                 if (maxTimeForCat > 0) {
-                    lastPullTimes[catId] = maxTimeForCat;
+                    const targetKey = PullParser.isWeaponBanner(catId) ? "weapon" : catId;
+                    lastPullTimes[targetKey] = Math.max(lastPullTimes[targetKey] || 0, maxTimeForCat);
                 }
             });
         }
@@ -385,6 +397,7 @@
         isLoading = true;
         pendingData = null;
         signedSyncToken = null;
+        importedServerId = null;
 
         previewReport = {
             status: "loading",
@@ -491,9 +504,13 @@
 
         const currentProfile = get(accountStore.currentAccount);
         const backendServerId = data.serverId || selectedServer || "3";
+        importedServerId = backendServerId;
+        if (backendServerId === "2" || backendServerId === "3") {
+            selectedServer = backendServerId;
+        }
 
         if (isSaveTokenEnabled && tokenName.trim()) {
-            saveTokenToStorage(tokenName.trim(), urlToSend);
+            saveTokenToStorage(tokenName.trim(), urlToSend, backendServerId);
         }
 
         const pullsObj = data.pulls || {};
@@ -519,6 +536,15 @@
             activeImportRecovery
         );
 
+        if (report?.status === "up_to_date" && (backendServerId === "2" || backendServerId === "3")) {
+            if (currentProfile && currentProfile.serverId !== backendServerId) {
+                currentProfile.update({ serverId: backendServerId });
+            }
+            if (typeof window !== "undefined") {
+                localStorage.setItem("ark_server_id", backendServerId);
+            }
+        }
+
         if (isGlobalStatsEnabled && data.profileId !== undefined) {
             if (data.profileId === null) {
                 warningMsg = currentProfile.serverUid !== null
@@ -541,7 +567,7 @@
             let selectedId = get(accountStore.selectedId);
             let currentAcc = get(accountStore.currentAccount);
 
-            const serverId = currentAcc?.serverId || selectedServer || "3";
+            const serverId = importedServerId || currentAcc?.serverId || selectedServer || "3";
 
             if (signedSyncToken) {
                 try {
@@ -566,10 +592,17 @@
                                 localStorage.setItem(`ark_banner_public_id_${currentAcc.id}`, profileData.publicId);
                             }
                         }
+                    } else if (importedServerId && currentAcc && currentAcc.serverId !== serverId) {
+                        currentAcc.update({ serverId });
                     }
                 } catch (e) {
                     console.error("Sync import failed:", e);
+                    if (importedServerId && currentAcc && currentAcc.serverId !== serverId) {
+                        currentAcc.update({ serverId });
+                    }
                 }
+            } else if (importedServerId && currentAcc && currentAcc.serverId !== serverId) {
+                currentAcc.update({ serverId });
             }
 
             await pullData.smartImport(
@@ -579,8 +612,13 @@
                 activeImportRecovery
             );
 
-            if (typeof window !== "undefined" && selectedId) {
-                localStorage.setItem(`ark_gaps_healed_v1_${selectedId}`, "true");
+            if (typeof window !== "undefined") {
+                if (serverId === "2" || serverId === "3") {
+                    localStorage.setItem("ark_server_id", serverId);
+                }
+                if (selectedId) {
+                    localStorage.setItem(`ark_gaps_healed_v1_${selectedId}`, "true");
+                }
             }
 
             goto("/records");
@@ -596,6 +634,7 @@
         lastParsedPulls = null;
         pendingData = null;
         previewReport = null;
+        importedServerId = null;
         errorMsg = "";
         toolsDevJsonInput = "";
         endfieldTrackerJsonInput = "";
@@ -603,6 +642,8 @@
 
     async function runSmartImportPreview(pullsMapped) {
         isLoading = true;
+        importedServerId = null;
+        activeImportRecovery = isRecoveryEnabled;
         try {
             const accounts = get(accountStore.accounts) || [];
             const selectedId = get(accountStore.selectedId);
@@ -613,7 +654,7 @@
                 pullsMapped,
                 sId,
                 false,
-                isRecoveryEnabled,
+                activeImportRecovery,
             );
 
             pendingData = pullsMapped;

@@ -6,6 +6,7 @@ export async function verifyPulls(vite) {
     const { PullStatsCalculator } = await vite.ssrLoadModule("/src/lib/classes/pulls/PullStatsCalculator.ts");
     const { PullNameCanonicalizer } = await vite.ssrLoadModule("/src/lib/classes/pulls/PullNameCanonicalizer.ts");
     const { PullMerger } = await vite.ssrLoadModule("/src/lib/classes/pulls/PullMerger.ts");
+    const { PullParser } = await vite.ssrLoadModule("/src/lib/classes/pulls/PullParser.ts");
     const { characters } = await vite.ssrLoadModule("/src/lib/data/characters.js");
     const { weapons } = await vite.ssrLoadModule("/src/lib/data/weapons.js");
 
@@ -110,6 +111,14 @@ export async function verifyPulls(vite) {
     assert.equal(report.addedCount, 1);
     assert.equal(report.merged.length, 2);
     assert.equal(report.merged[0].name, "Kay");
+
+    assert.equal(PullParser.safeDecodeURIComponent("abc%2Bdef"), "abc+def");
+    assert.equal(PullParser.safeDecodeURIComponent("broken%2"), "broken%2");
+    assert.ok(PullParser.buildImportUrl("broken%2", "2").includes("server=2"));
+    assert.equal(PullParser.isWeaponBanner("weaponbox_1_7_1"), true);
+    assert.equal(PullParser.isWeaponBanner("weponbox_1_0_1"), true);
+    assert.equal(PullParser.isWeaponBanner("rerun_wpn_yvonne"), true);
+    assert.equal(PullParser.isWeaponBanner("special"), false);
 
     return { checkedPulls: withPity.length + doubleRateUp.length };
 }

@@ -83,6 +83,13 @@ const buffIconMap = {
     "BuffIcon/icon_energy_fusion_fire": "icon_term_ba_fireinflict.png"
 };
 
+function getTermIconSrc(tag) {
+    if (!tag || tag === "ba.info" || tag === "profile.key") return null;
+    const tagKey = tag.replaceAll('.', '_');
+    if (!VALID_TEXT_ICONS.has(tagKey)) return null;
+    return `/images/textIcons/icon_term_${tagKey}.png`;
+}
+
 export function parseRichText(text) {
     if (!text) return "";
     const styles = {
@@ -126,12 +133,9 @@ export function parseRichText(text) {
                 " underline decoration-dashed decoration-current underline-offset-4";
         }
         
-        const tagKey = tag.replaceAll('.', '_');
-        const showIconPlaceholder = tag !== "ba.info" && tag !== "profile.key" && VALID_TEXT_ICONS.has(tagKey);
+        const imgSrc = getTermIconSrc(tag);
         let iconPlaceholder = '';
-        if (showIconPlaceholder) {
-            const imgName = `icon_term_${tagKey}.png`;
-            const imgSrc = `/images/textIcons/${imgName}`;
+        if (imgSrc) {
             iconPlaceholder = `<img src="${imgSrc}" width="44" height="36" alt="" class="h-5 mr-[-1px] w-auto inline-block align-text-bottom shrink-0 object-contain transition-transform duration-200 hover:scale-110" style="aspect-ratio: 44/36;" onerror="this.style.display='none'" />`;
         }
         
@@ -337,9 +341,11 @@ export function hyperlinkAction(node) {
             
             html += `<div class="tooltip-card" style="${index > 0 ? 'border-top: 1px solid rgba(255,255,255,0.08); padding-top: 8px; margin-top: 8px;' : ''}">`;
 
-            const titleImgName = `icon_term_${card.termId.replaceAll('.', '_')}.png`;
-            const titleImgSrc = `/images/textIcons/${titleImgName}`;
-            
+            const titleImgSrc = getTermIconSrc(card.termId);
+            const titleIconHtml = titleImgSrc
+                ? `<img src="${titleImgSrc}" width="44" height="36" alt="" style="height:20px;width:auto;aspect-ratio:44/36;object-fit:contain;flex-shrink:0;vertical-align:text-bottom; filter: ${isLast ? 'none' : 'grayscale(100%) opacity(50%)'};" onerror="this.style.display='none'" />`
+                : '';
+
             let backButtonHtml = '';
             if (isLast && index > 0) {
                 backButtonHtml = `
@@ -358,7 +364,7 @@ export function hyperlinkAction(node) {
 
             const titleHtml = `
                 <div class="${historyClass}" data-index="${index}" style="font-weight:700; ${isLast ? 'border-bottom:1px solid rgba(255,255,255,0.15); padding-bottom:4px; margin-bottom:4px;' : ''} font-size:13px; letter-spacing:0.025em; color:${isLast ? '#facc15' : '#a1a1aa'}; display:flex; align-items:center; gap:4px; ${historyStyle}">
-                    <img src="${titleImgSrc}" width="44" height="36" alt="" style="height:20px;width:auto;aspect-ratio:44/36;object-fit:contain;flex-shrink:0;vertical-align:text-bottom; filter: ${isLast ? 'none' : 'grayscale(100%) opacity(50%)'};" onerror="this.style.display='none'" />
+                    ${titleIconHtml}
                     <span style="${isLast ? '' : 'opacity: 0.7;'}">${card.title}</span>
                     ${backButtonHtml}
                 </div>
