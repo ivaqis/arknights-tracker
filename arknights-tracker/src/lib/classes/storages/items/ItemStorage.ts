@@ -23,10 +23,6 @@ export class ItemStorage extends GameDataStorage<IItem> implements IItemStorage 
         for (const itemData of itemDataStorage.list) {
             const craftable = craftableItemDataStorage.byId.get(itemData.id);
 
-            if (itemData.id === "item_gasjar_copper_gas_copper_enr_heng"){
-                console.log(itemData);
-            }
-
             if (itemData.type === "full_bottle" || itemData.type === "full_gas_jar" || craftable?.craftableType === "full_bottle" || craftable?.craftableType === "full_gas_jar") {
                 itemsWithSubIcons.push(itemData);
 
@@ -61,11 +57,6 @@ export class ItemStorage extends GameDataStorage<IItem> implements IItemStorage 
             const subIcon = itemMap.get(subItemId)!.icon;
             const superMaterial = itemMap.get(superItemId)!.material;
             const craftable = craftableItemDataStorage.byId.get(itemData.id);
-
-            if (itemData.id === "item_gasjar_copper_gas_copper_enr_heng"){
-                console.log(subItemId);
-                console.log(superItemId);
-            }
 
             const newItemData: ItemData = {
                 ...itemData,

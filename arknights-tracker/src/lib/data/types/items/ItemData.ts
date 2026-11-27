@@ -7,9 +7,9 @@ import type { Rarity } from "$lib/classes/Rarity";
 export interface ItemData extends IData {
     iconId: string;
     rarity: Rarity;
-    groupId?: `${ItemGroup}` | string;
-    type?: `${ItemType}` | string | number;
-    material?: `${ItemMaterial}` | string | null;
+    groupId: `${ItemGroup}`;
+    type: `${ItemType}` | number;
+    material: `${ItemMaterial}` | null;
     obtainWayIds?: string[];
     usedByChars?: string[];
     usedByWeapons?: string[];
