@@ -719,7 +719,8 @@
     "battleSkill": "Kampffertigkeit",
     "comboSkill": "Kombofertigkeit",
     "ultimate": "Ultimative Fertigkeit",
-    "matchingWeapon": "Passende Waffe"
+    "matchingWeapon": "Passende Waffe",
+    "guides": "Guides"
   },
   "bio": {
     "faction": "Fraktion",
@@ -4318,5 +4319,10 @@
     "null": "Keine"
   },
   "advancedSearch": "Erweiterte Suche",
-  "loadMore": "Mehr laden"
+  "loadMore": "Mehr laden",
+  "guides": {
+    "plan": "Plan",
+    "commonTeams": "Beliebte Teams",
+    "noTeams": "Keine Teams für diese Phase gefunden"
+  }
 }

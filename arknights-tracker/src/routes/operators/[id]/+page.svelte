@@ -1,12 +1,15 @@
 <script>
     import { browser } from "$app/environment";
+    import { goto } from "$app/navigation";
     import { page } from "$app/stores";
     import { AUDIO_BASE } from "$lib/api.js";
     import Button from "$lib/components/Button.svelte";
     import ItemCard from "$lib/components/cards/ItemCard.svelte";
+    import OperatorCard from "$lib/components/cards/OperatorCard.svelte";
     import WeaponCard from "$lib/components/cards/WeaponCard.svelte";
     import Icon from "$lib/components/Icon.svelte";
     import Image from "$lib/components/Image.svelte";
+    import Select from "$lib/components/Select.svelte";
     import TableModal from "$lib/components/modals/TableModal.svelte";
     import NotFound from "$lib/components/NotFound.svelte";
     import AscensionIcon from "$lib/components/operators/AscensionIcon.svelte";
@@ -15,8 +18,13 @@
     import TalentCard from "$lib/components/operators/TalentCard.svelte";
     import Tooltip from "$lib/components/Tooltip.svelte";
     import { characters } from "$lib/data/characters.js";
+    import characterGuides from "$lib/data/characterGuides.json";
+    import smartTeams from "$lib/data/smartTeams.json";
+    import { equipment } from "$lib/data/items/equipment.js";
     import { items } from "$lib/data/items/items";
     import { levels as levelUpTable } from "$lib/data/levelUpTable.js";
+    import { monumentGroups } from "$lib/data/monuments.js";
+    import { warEchoesSeasons } from "$lib/data/warEchoes.js";
     import { weapons } from "$lib/data/weapons.js";
     import { t } from "$lib/i18n";
     import { accountStore } from "$lib/stores/accounts";
@@ -27,7 +35,7 @@
     import { getRarityColor } from "$lib/utils/colorUtils";
     import { interpolateBlackboard } from "$lib/utils/blackboardUtils";
     import { copyTableToClipboard } from "$lib/utils/clipboardUtils";
-    import { loadCharacterLocale } from "$lib/utils/localeLoader";
+    import { loadCharacterLocale, loadLocaleNamespace } from "$lib/utils/localeLoader";
     import { getImagePath, getCharacterExtraArts } from "$lib/utils/imageUtils.js";
     import { hyperlinkAction, parseRichText } from "$lib/utils/richText.js";
     import { onDestroy } from "svelte";
@@ -60,6 +68,8 @@
     export let data;
 
     let charLocale = {};
+    let equipLocales = {};
+    let dungeonLocales = {};
     let charDetails = {};
     let copiedArtId = null;
 
@@ -86,7 +96,14 @@
             charDetails = {};
         }
 
-        charLocale = await loadCharacterLocale(targetId, lang);
+        const [loadedLocale, loadedEquip, loadedDungeons] = await Promise.all([
+            loadCharacterLocale(targetId, lang),
+            loadLocaleNamespace("equipment", lang),
+            loadLocaleNamespace("dungeons", lang),
+        ]);
+        charLocale = loadedLocale;
+        equipLocales = loadedEquip || {};
+        dungeonLocales = loadedDungeons || {};
     }
 
     $: skillsLocale = charLocale.skills || {};
@@ -258,7 +275,15 @@
 
     $: rarityColor = getRarityColor(char.rarity || 1);
 
-    let activeTab = "about";
+    let activeTab = $page.url.searchParams.get("tab") || "about";
+    $: {
+        const urlTab = $page.url.searchParams.get("tab") || "about";
+        if (effectiveMenuItems.some((item) => item.id === urlTab)) {
+            if (activeTab !== urlTab) activeTab = urlTab;
+        } else {
+            activeTab = "about";
+        }
+    }
     let maxLevel = 90;
     let level = maxLevel;
     let showAscension = true;
@@ -470,7 +495,7 @@
         { id: "skills", label: "menu.combatSkills" },
         { id: "talents", label: "menu.talents" },
         { id: "potentials", label: "menu.potentials" },
-        { id: "guides", label: "menu.matchingWeapon" },
+        { id: "guides", label: "menu.guides" },
         { id: "artwork", label: "menu.artwork" },
         { id: "files", label: "menu.files" },
         { id: "audio", label: "menu.audio" },
@@ -698,6 +723,148 @@
     })();
 
     let shiftPressed = false;
+    let selectedGuideMonumentGroup = "";
+    let selectedGuideWarEchoSeason = "";
+
+    $: charGuide =
+        characterGuides[id] ||
+        (id === "endministrator2" ? characterGuides.endministrator1 : null);
+
+    function cleanDungeonName(rawName) {
+        if (!rawName) return "";
+        return rawName
+            .replace(/[:—\-\u00a0·・]+\s*(Normal|Hard|Brutal|обычная|сложная|жестокая|обычный|сложный|жестокий|普通|困难|残酷|困難|殘酷|通常|苦難|苛烈|일반|고난|잔혹).*$/i, "")
+            .replace(/[\u200b\s\-]+[NHBSD]$/, "")
+            .trim();
+    }
+
+    $: matchGuideCharId = id === "endministrator2" ? "endministrator1" : id;
+
+    $: guideCommonTeams = (smartTeams.common || []).filter((team) =>
+        team.includes(matchGuideCharId),
+    );
+
+    $: guideMonumentEntries = monumentGroups.flatMap((group) =>
+        (group.stages || [])
+            .map((stage) => ({
+                groupId: group.id,
+                stageId: stage.id,
+                teams: (smartTeams.monuments?.[stage.id] || []).filter((team) =>
+                    team.includes(matchGuideCharId),
+                ),
+            }))
+            .filter((entry) => entry.teams.length > 0),
+    );
+
+    $: guideMonumentGroupOptions = monumentGroups
+        .filter((g) => guideMonumentEntries.some((e) => e.groupId === g.id))
+        .map((g) => ({
+            value: g.id,
+            label: $t(`monument.${g.id}`),
+            iconId: g.id,
+        }));
+
+    $: if (
+        guideMonumentGroupOptions.length > 0 &&
+        !guideMonumentGroupOptions.some((o) => o.value === selectedGuideMonumentGroup)
+    ) {
+        selectedGuideMonumentGroup = guideMonumentGroupOptions[0].value;
+    }
+
+    $: visibleGuideMonumentEntries = guideMonumentEntries.filter(
+        (e) => e.groupId === selectedGuideMonumentGroup,
+    );
+
+    $: guideWarEchoEntries = (() => {
+        const entries = [];
+        for (const season of warEchoesSeasons) {
+            const seenInSeason = new Set();
+            for (const w of season.weeks || []) {
+                for (const s of w.stages || []) {
+                    if (seenInSeason.has(s.id)) continue;
+                    const teams = (smartTeams.warEchoes?.[s.id] || []).filter(
+                        (team) => team.includes(matchGuideCharId),
+                    );
+                    if (teams.length > 0) {
+                        seenInSeason.add(s.id);
+                        entries.push({
+                            seasonId: season.id,
+                            weekId: w.id,
+                            stageId: s.id,
+                            stageName: s.name,
+                            teams,
+                        });
+                    }
+                }
+            }
+        }
+        return entries;
+    })();
+
+    $: guideWarEchoSeasonOptions = warEchoesSeasons
+        .filter((s) => guideWarEchoEntries.some((e) => e.seasonId === s.id))
+        .map((s) => ({
+            value: s.id,
+            label: $t(`warEchoesSeasons.${s.id}`),
+        }));
+
+    $: if (
+        guideWarEchoSeasonOptions.length > 0 &&
+        !guideWarEchoSeasonOptions.some((o) => o.value === selectedGuideWarEchoSeason)
+    ) {
+        selectedGuideWarEchoSeason = guideWarEchoSeasonOptions[0].value;
+    }
+
+    $: visibleGuideWarEchoEntries = guideWarEchoEntries.filter(
+        (e) => e.seasonId === selectedGuideWarEchoSeason,
+    );
+
+    const equipSlotLabelKeys = {
+        body: "equipmentTypes.body",
+        arm: "equipmentTypes.hand",
+        acc1: "equipmentTypes.edc",
+        acc2: "equipmentTypes.edc",
+    };
+
+    const equipSlotPartIcon = {
+        body: "body",
+        arm: "hand",
+        acc1: "edc",
+        acc2: "edc",
+    };
+
+    function getEquipSetSummary(equipSet) {
+        if (!equipSet) return null;
+        const counts = {};
+        for (const slotKey of ["body", "arm", "acc1", "acc2"]) {
+            const raw = equipSet[slotKey];
+            const eqId = typeof raw === "string" ? raw : raw?.id;
+            const pack = eqId ? equipment[eqId]?.pack : null;
+            if (pack && pack !== "none") {
+                counts[pack] = (counts[pack] || 0) + 1;
+            }
+        }
+        const entry = Object.entries(counts).find(([, count]) => count >= 3);
+        return entry ? { pack: entry[0], count: entry[1] } : null;
+    }
+
+    function getEquipRecTier(attrType, eqTerms, eqInfo) {
+        if (!eqTerms || eqTerms.length === 0) return 0;
+        const direct = eqTerms.find(([k]) => k === attrType);
+        if (direct) return direct[1];
+        const nonDefAttrs = (eqInfo?.displayAttr || []).filter(
+            (a) => a.attrType.toLowerCase() !== "def",
+        );
+        if (nonDefAttrs[0]?.attrType === attrType) {
+            const m = eqTerms.find(([k]) => k === "Main");
+            if (m) return m[1];
+        }
+        if (nonDefAttrs[1]?.attrType === attrType) {
+            const s = eqTerms.find(([k]) => k === "Sub");
+            if (s) return s[1];
+        }
+        return 0;
+    }
 
     function handleKeydown(e) {
         if (e.key === "Shift") shiftPressed = true;
@@ -763,7 +930,21 @@
             : null;
     function switchTab(tabId, scroll = false) {
         activeTab = tabId;
-        if (typeof window === "undefined") return;
+        if (!browser) return;
+
+        const nextUrl = new URL(window.location.href);
+        if (tabId === "about") {
+            nextUrl.searchParams.delete("tab");
+        } else {
+            nextUrl.searchParams.set("tab", tabId);
+        }
+        if (nextUrl.toString() !== window.location.href) {
+            goto(nextUrl.pathname + nextUrl.search + nextUrl.hash, {
+                replaceState: true,
+                noScroll: true,
+                keepFocus: true,
+            });
+        }
 
         if (scroll) {
             const target = document.getElementById("tab-content");
@@ -1803,59 +1984,272 @@
                                 <h2
                                     class="text-3xl dark:text-[#FDFDFD] font-bold text-[#21272C] drop-shadow-sm font-sdk text-left 2xl:text-right"
                                 >
-                                    {$t("menu.matchingWeapon")}
+                                    {$t("menu.guides")}
                                 </h2>
 
                                 <div class="flex flex-col gap-3 w-full">
-                                    <div
-                                        class="bg-white/90 backdrop-blur-md dark:bg-[#383838]/90 p-6 rounded-2xl dark:border-[#444444] shadow-xl border border-white/50 flex flex-col gap-4"
-                                    >
-                                        <h3
-                                            class="font-bold text-lg text-[#21272C] dark:text-[#E4E4E4] border-b border-gray-100 dark:border-[#444444] pb-2"
-                                        >
-                                            {$t("stats.matchingSkills")}
-                                        </h3>
-                                        {#if skillWeapons.length > 0}
-                                            <div class="flex flex-wrap gap-4">
-                                                {#each skillWeapons as weaponObj}
-                                                    <WeaponCard
-                                                        weapon={weaponObj}
-                                                    />
-                                                {/each}
-                                            </div>
-                                        {:else}
+                                    {#if charGuide}
+                                        {#if charGuide.weapons?.length > 0}
                                             <div
-                                                class="text-gray-500 italic text-sm"
+                                                class="bg-white/90 backdrop-blur-md dark:bg-[#383838]/90 p-6 rounded-2xl dark:border-[#444444] shadow-xl border border-white/50 flex flex-col gap-4"
                                             >
-                                                {$t("global.noData")}
+                                                <h3
+                                                    class="font-bold text-lg text-[#21272C] dark:text-[#E4E4E4] border-b border-gray-100 dark:border-[#444444] pb-2"
+                                                >
+                                                    {$t("menu.matchingWeapon")}
+                                                </h3>
+                                                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                                    {#each charGuide.weapons as plan, idx}
+                                                        {@const weaponObj = weapons[plan.id]}
+                                                        {@const isMatchSkill = skillWeapons.some((w) => w.id === plan.id)}
+                                                        {@const isMatchAttr = attrWeapons.some((w) => w.id === plan.id)}
+                                                        <div class="flex flex-col gap-3 p-3.5 rounded-xl bg-gray-150/80 dark:bg-[#2B2B2B]/80 border border-gray-200/80 dark:border-[#444444]">
+                                                            <div class="flex items-center justify-between gap-2 text-xs font-bold text-gray-500 dark:text-gray-400">
+                                                                <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+                                                                    <span class="shrink-0">{$t("guides.plan")} {idx + 1}</span>
+                                                                    {#if isMatchSkill}
+                                                                        <span class="px-2 py-0.5 rounded-full bg-gray-200/80 dark:bg-[#383838] border border-gray-300/70 dark:border-[#555] text-gray-700 dark:text-gray-300 text-[10px] font-semibold">
+                                                                            {$t("stats.matchingSkills")}
+                                                                        </span>
+                                                                    {/if}
+                                                                    {#if isMatchAttr}
+                                                                        <span class="px-2 py-0.5 rounded-full bg-gray-200/80 dark:bg-[#383838] border border-gray-300/70 dark:border-[#555] text-gray-700 dark:text-gray-300 text-[10px] font-semibold">
+                                                                            {$t("stats.matchingStats")}
+                                                                        </span>
+                                                                    {/if}
+                                                                </div>
+                                                                <span class="text-[#21272C] dark:text-[#E7FF66] font-nums shrink-0">Lv. {plan.lvl}</span>
+                                                            </div>
+                                                            {#if weaponObj}
+                                                                <div class="flex justify-center">
+                                                                    <WeaponCard weapon={{ id: plan.id, ...weaponObj }} />
+                                                                </div>
+                                                            {/if}
+                                                            {#if plan.terms?.length > 0}
+                                                                <div class="flex flex-col gap-1.5">
+                                                                    <div class="text-xs font-semibold text-gray-500 dark:text-gray-400">
+                                                                        {$t("stats.attributes")}
+                                                                    </div>
+                                                                    <div class="flex flex-col gap-1.5">
+                                                                        {#each plan.terms as term}
+                                                                            <div class="flex items-center gap-1.5 min-w-0">
+                                                                                <Icon name="circle" class="w-2.5 h-2.5 text-[#888888] shrink-0" />
+                                                                                <span class="text-xs font-medium text-[#21272C] dark:text-[#E4E4E4] truncate">
+                                                                                    {$t(`skills.${term}`)}
+                                                                                </span>
+                                                                            </div>
+                                                                        {/each}
+                                                                    </div>
+                                                                </div>
+                                                            {/if}
+                                                        </div>
+                                                    {/each}
+                                                </div>
                                             </div>
                                         {/if}
-                                    </div>
 
-                                    <div
-                                        class="bg-white/90 backdrop-blur-md dark:bg-[#383838]/90 p-6 rounded-2xl dark:border-[#444444] shadow-xl border border-white/50 flex flex-col gap-4"
-                                    >
-                                        <h3
-                                            class="font-bold text-lg text-[#21272C] dark:text-[#E4E4E4] border-b border-gray-100 dark:border-[#444444] pb-2"
-                                        >
-                                            {$t("stats.matchingStats")}
-                                        </h3>
-                                        {#if attrWeapons.length > 0}
-                                            <div class="flex flex-wrap gap-4">
-                                                {#each attrWeapons as weaponObj}
-                                                    <WeaponCard
-                                                        weapon={weaponObj}
-                                                    />
-                                                {/each}
-                                            </div>
-                                        {:else}
+                                        {#if charGuide.equips?.length > 0}
                                             <div
-                                                class="text-gray-500 italic text-sm"
+                                                class="bg-white/90 backdrop-blur-md dark:bg-[#383838]/90 p-6 rounded-2xl dark:border-[#444444] shadow-xl border border-white/50 flex flex-col gap-4"
                                             >
-                                                {$t("global.noData")}
+                                                <h3 class="font-bold text-lg text-[#21272C] dark:text-[#E4E4E4] border-b border-gray-100 dark:border-[#444444] pb-2">
+                                                    {$t("pages.equipment")}
+                                                </h3>
+
+                                                <div class="flex flex-col gap-4">
+                                                    {#each charGuide.equips as equipSet, idx}
+                                                        {@const setInfo = getEquipSetSummary(equipSet)}
+                                                        <div class="flex flex-col gap-2.5">
+                                                            <div class="flex items-center gap-2 text-xs font-bold text-gray-500 dark:text-gray-400">
+                                                                <span>{$t("guides.plan")} {idx + 1}</span>
+                                                                {#if setInfo}
+                                                                    <span class="px-2.5 py-0.5 rounded-full bg-gray-100 dark:bg-[#2B2B2B] text-[#21272C] dark:text-[#E7FF66] border border-gray-200 dark:border-[#444]">
+                                                                        {$t(`packs.${setInfo.pack}`)} ({setInfo.count}/3)
+                                                                    </span>
+                                                                {/if}
+                                                            </div>
+                                                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                                                                {#each ["body", "arm", "acc1", "acc2"] as slotKey}
+                                                                    {@const slotRaw = equipSet?.[slotKey]}
+                                                                    {@const eqId = typeof slotRaw === "string" ? slotRaw : slotRaw?.id}
+                                                                    {@const eqTerms = typeof slotRaw === "object" && slotRaw ? slotRaw.t || [] : []}
+                                                                    {@const eqInfo = eqId ? equipment[eqId] : null}
+                                                                    {#if eqId}
+                                                                        <div class="flex flex-col gap-2.5 p-3 rounded-xl bg-gray-150/80 dark:bg-[#2B2B2B]/80 border border-gray-200/80 dark:border-[#444444]">
+                                                                            <div class="flex items-center gap-1.5 text-xs font-semibold text-gray-600 dark:text-gray-300">
+                                                                                <Icon name={equipSlotPartIcon[slotKey]} class="w-4 h-4 shrink-0" />
+                                                                                <span>{$t(equipSlotLabelKeys[slotKey])}</span>
+                                                                            </div>
+                                                                            <div class="flex flex-col items-center gap-1.5">
+                                                                                <WeaponCard
+                                                                                    weapon={{ id: eqId, ...eqInfo }}
+                                                                                    isEquipment={true}
+                                                                                    variant="small"
+                                                                                    hideName={true}
+                                                                                />
+                                                                                <div class="text-xs font-semibold text-center text-[#21272C] dark:text-gray-100 leading-snug min-h-[2.5rem] flex items-center justify-center">
+                                                                                    {equipLocales[eqId]?.name || eqId}
+                                                                                </div>
+                                                                            </div>
+                                                                            {#if eqInfo?.displayAttr}
+                                                                                {@const nonDefAttrs = eqInfo.displayAttr.filter((a) => a.attrType.toLowerCase() !== "def")}
+                                                                                <div class="flex flex-col gap-2.5 pt-2 border-t border-gray-200/60 dark:border-[#444444]">
+                                                                                    {#each nonDefAttrs as attr}
+                                                                                        {@const iconName = attr.attrType.toLowerCase() === "maxhp" ? "hp" : attr.attrType.toLowerCase()}
+                                                                                        {@const recTier = getEquipRecTier(attr.attrType, eqTerms, eqInfo)}
+                                                                                        <div class="flex items-center justify-between gap-2 text-xs">
+                                                                                            <div class="flex items-center gap-1.5 min-w-0 text-[#21272C] dark:text-gray-200">
+                                                                                                <Icon name={iconName} class="w-3 h-3 text-gray-600 dark:text-gray-300 shrink-0" />
+                                                                                                <span class="truncate">{$t(`equipSkills.${attr.attrType}`)}</span>
+                                                                                            </div>
+                                                                                            <div class="flex items-center gap-1 shrink-0">
+                                                                                                <svg class="w-[18px] h-[10px]" viewBox="0 0 54 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                                                                    <rect x="33.3789" y="15" width="4.23793" height="14.7562" rx="2.11897" transform="rotate(30 33.3789 15)" fill={recTier >= 1 ? "#26BAFB" : "#8F8F8F"} />
+                                                                                                    <rect x="41.8555" y="15" width="4.23793" height="14.7562" rx="2.11897" transform="rotate(30 41.8555 15)" fill={recTier >= 2 ? "#26BAFB" : "#8F8F8F"} />
+                                                                                                    <rect x="50.3281" y="15" width="4.23793" height="14.7562" rx="2.11897" transform="rotate(30 50.3281 15)" fill={recTier >= 3 ? "#26BAFB" : "#8F8F8F"} />
+                                                                                                    <path d="M28 17L20 29H8L0 17L8 5H20L28 17ZM14 12C11.2386 12 9 14.2386 9 17C9 19.7614 11.2386 22 14 22C16.7614 22 19 19.7614 19 17C19 14.2386 16.7614 12 14 12Z" fill={recTier >= 3 ? "#26BAFB" : "#8F8F8F"} />
+                                                                                                    {#if recTier >= 1}
+                                                                                                        <path d="M28.0068 17L20.0068 29H8.00684L4.39844 23.5859L9.8877 19.834C10.7895 21.1422 12.2978 22 14.0068 22C16.7683 22 19.0068 19.7614 19.0068 17C19.0068 15.9584 18.6885 14.9912 18.1436 14.1904L23.625 10.4453L28.0068 17Z" fill="#26BAFB" />
+                                                                                                    {/if}
+                                                                                                    <path d="M31 0L36.1962 9H25.8038L31 0Z" fill={recTier >= 3 ? "#26BAFB" : "#8F8F8F"} />
+                                                                                                    {#if recTier >= 1 && recTier < 3}
+                                                                                                        <path d="M33.5981 4.5L36.197 9H25.8047L33.5981 4.5Z" fill="#26BAFB" />
+                                                                                                    {/if}
+                                                                                                </svg>
+                                                                                                <span class="font-bold font-nums text-[11px] {recTier > 0 ? 'text-[#26BAFB]' : 'text-gray-400'}">+{recTier}</span>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                    {/each}
+                                                                                </div>
+                                                                            {/if}
+                                                                        </div>
+                                                                    {/if}
+                                                                {/each}
+                                                            </div>
+                                                        </div>
+                                                    {/each}
+                                                </div>
                                             </div>
                                         {/if}
-                                    </div>
+                                    {/if}
+
+                                    {#if guideCommonTeams.length > 0 || guideMonumentEntries.length > 0 || guideWarEchoEntries.length > 0}
+                                        <div
+                                            class="bg-white/90 backdrop-blur-md dark:bg-[#383838]/90 p-6 rounded-2xl dark:border-[#444444] shadow-xl border border-white/50 flex flex-col gap-5"
+                                        >
+                                            <h3 class="font-bold text-lg text-[#21272C] dark:text-[#E4E4E4] border-b border-gray-100 dark:border-[#444444] pb-2">
+                                                {$t("leaderboard.team")}
+                                            </h3>
+
+                                            {#if guideCommonTeams.length > 0}
+                                                <div class="flex flex-col gap-2.5">
+                                                    <div class="sticky top-0 z-50 bg-white/95 dark:bg-[#383838]/95 backdrop-blur-md py-2.5 -mx-6 px-6 border-b border-gray-100 dark:border-[#444444] flex items-center gap-2 text-sm font-bold text-[#21272C] dark:text-[#E4E4E4]">
+                                                        <Icon name="operators" class="w-4 h-4 shrink-0" />
+                                                        <span>{$t("guides.commonTeams")}</span>
+                                                    </div>
+                                                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                                                        {#each guideCommonTeams as team}
+                                                            <div class="flex flex-wrap items-center justify-center gap-2 p-1 rounded-xl bg-gray-150/80 dark:bg-[#2B2B2B]/80 border border-gray-200/80 dark:border-[#444444]">
+                                                                {#each team as memberId}
+                                                                    <div class={memberId === matchGuideCharId ? "ring-2 ring-[#FFE145] shadow-md rounded-[6px]" : ""}>
+                                                                        <OperatorCard
+                                                                            operator={{ id: memberId, ...characters[memberId] }}
+                                                                            variant="small"
+                                                                        />
+                                                                    </div>
+                                                                {/each}
+                                                            </div>
+                                                        {/each}
+                                                    </div>
+                                                </div>
+                                            {/if}
+
+                                            {#if guideMonumentEntries.length > 0}
+                                                <div class="flex flex-col gap-3 {guideCommonTeams.length > 0 ? 'pt-3 border-t border-gray-100 dark:border-[#444444]' : ''}">
+                                                    <div class="sticky top-0 z-50 bg-white/95 dark:bg-[#383838]/95 backdrop-blur-md py-2.5 -mx-6 px-6 border-b border-gray-100 dark:border-[#444444] flex flex-wrap items-center justify-between gap-3">
+                                                        <div class="flex items-center gap-2 text-sm font-bold text-[#21272C] dark:text-[#E4E4E4]">
+                                                            <Icon name="monument" class="w-4 h-4 shrink-0" />
+                                                            <span>{$t("leaderboard.monument")}</span>
+                                                        </div>
+                                                        <Select
+                                                            options={guideMonumentGroupOptions}
+                                                            bind:value={selectedGuideMonumentGroup}
+                                                            iconVariant="monument-icon"
+                                                            className="w-full sm:w-64"
+                                                            variant="gray"
+                                                        />
+                                                    </div>
+                                                    {#each visibleGuideMonumentEntries as entry}
+                                                        <div class="flex flex-col gap-2">
+                                                            <a
+                                                                href="/leaderboard?event=monument&group={entry.groupId}&stage={entry.stageId}"
+                                                                class="flex items-center gap-1.5 text-xs font-semibold text-gray-500 dark:text-gray-400 hover:text-[#21272C] dark:hover:text-[#FFE145] hover:underline w-fit transition-colors"
+                                                            >
+                                                                <span>{$t(`monumentStages.${entry.stageId}`)}</span>
+                                                                <Icon name="sendToLink" class="w-3.5 h-3.5 shrink-0" />
+                                                            </a>
+                                                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                                                                {#each entry.teams as team}
+                                                                    <div class="flex flex-wrap items-center justify-center gap-2 p-1 rounded-xl bg-gray-150/80 dark:bg-[#2B2B2B]/80 border border-gray-200/80 dark:border-[#444444]">
+                                                                        {#each team as memberId}
+                                                                            <div class={memberId === matchGuideCharId ? "ring-2 ring-[#FFE145] shadow-md rounded-[6px]" : ""}>
+                                                                                <OperatorCard
+                                                                                    operator={{ id: memberId, ...characters[memberId] }}
+                                                                                    variant="small"
+                                                                                />
+                                                                            </div>
+                                                                        {/each}
+                                                                    </div>
+                                                                {/each}
+                                                            </div>
+                                                        </div>
+                                                    {/each}
+                                                </div>
+                                            {/if}
+
+                                            {#if guideWarEchoEntries.length > 0}
+                                                <div class="flex flex-col gap-3 {(guideCommonTeams.length > 0 || guideMonumentEntries.length > 0) ? 'pt-3 border-t border-gray-100 dark:border-[#444444]' : ''}">
+                                                    <div class="sticky top-0 z-50 bg-white/95 dark:bg-[#383838]/95 backdrop-blur-md py-2.5 -mx-6 px-6 border-b border-gray-100 dark:border-[#444444] flex flex-wrap items-center justify-between gap-3">
+                                                        <div class="flex items-center gap-2 text-sm font-bold text-[#21272C] dark:text-[#E4E4E4]">
+                                                            <Icon name="echoesOfWar" class="w-4 h-4 shrink-0" />
+                                                            <span>{$t("leaderboard.echoesOfWar")}</span>
+                                                        </div>
+                                                        <Select
+                                                            options={guideWarEchoSeasonOptions}
+                                                            bind:value={selectedGuideWarEchoSeason}
+                                                            className="w-full sm:w-64"
+                                                            variant="gray"
+                                                        />
+                                                    </div>
+                                                    {#each visibleGuideWarEchoEntries as entry}
+                                                        <div class="flex flex-col gap-2">
+                                                            <a
+                                                                href="/leaderboard?event=echoesOfWar&season={entry.seasonId}&cycle={entry.weekId}&stage={entry.stageId}"
+                                                                class="flex items-center gap-1.5 text-xs font-semibold text-gray-500 dark:text-gray-400 hover:text-[#21272C] dark:hover:text-[#FFE145] hover:underline w-fit transition-colors"
+                                                            >
+                                                                <span>{cleanDungeonName(dungeonLocales[entry.stageId]?.name || entry.stageName)}</span>
+                                                                <Icon name="sendToLink" class="w-3.5 h-3.5 shrink-0" />
+                                                            </a>
+                                                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                                                                {#each entry.teams as team}
+                                                                    <div class="flex flex-wrap items-center justify-center gap-2 p-1 rounded-xl bg-gray-150/80 dark:bg-[#2B2B2B]/80 border border-gray-200/80 dark:border-[#444444]">
+                                                                        {#each team as memberId}
+                                                                            <div class={memberId === matchGuideCharId ? "ring-2 ring-[#FFE145] shadow-md rounded-[6px]" : ""}>
+                                                                                <OperatorCard
+                                                                                    operator={{ id: memberId, ...characters[memberId] }}
+                                                                                    variant="small"
+                                                                                />
+                                                                            </div>
+                                                                        {/each}
+                                                                    </div>
+                                                                {/each}
+                                                            </div>
+                                                        </div>
+                                                    {/each}
+                                                </div>
+                                            {/if}
+                                        </div>
+                                    {/if}
                                 </div>
                             </div>
                         {:else if activeTab === "artwork"}

@@ -464,7 +464,8 @@
     "baseSkills": "Tukikohtataito",
     "talent": "Kyky",
     "description": "Kuvaus",
-    "images": "Kuvat"
+    "images": "Kuvat",
+    "guides": "Oppaat"
   },
   "bio": {
     "faction": "Ryhmittymä",
@@ -1072,5 +1073,10 @@
     }
   },
   "advancedSearch": "Tarkennettu haku",
-  "loadMore": "Lataa lisää"
+  "loadMore": "Lataa lisää",
+  "guides": {
+    "plan": "Suunnitelma",
+    "commonTeams": "Suositut tiimit",
+    "noTeams": "Tälle tasolle ei löytynyt tiimejä"
+  }
 }

@@ -719,7 +719,8 @@
     "battleSkill": "ทักษะ​การต่อสู้",
     "comboSkill": "ทักษะ​คอม​โบ",
     "ultimate": "อัล​ติ​เมท",
-    "matchingWeapon": "อาวุธ​เดียวกัน"
+    "matchingWeapon": "อาวุธ​เดียวกัน",
+    "guides": "คู่มือ"
   },
   "bio": {
     "faction": "สังกัด",
@@ -4318,5 +4319,10 @@
     "null": "ไม่มี"
   },
   "advancedSearch": "การค้นหาขั้นสูง",
-  "loadMore": "โหลดเพิ่มเติม"
+  "loadMore": "โหลดเพิ่มเติม",
+  "guides": {
+    "plan": "แผน",
+    "commonTeams": "ทีมยอดนิยม",
+    "noTeams": "ไม่พบทีมสำหรับด่านนี้"
+  }
 }

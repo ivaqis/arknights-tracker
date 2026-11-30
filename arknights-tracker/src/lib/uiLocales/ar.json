@@ -464,7 +464,8 @@
     "baseSkills": "مهارة القاعدة",
     "talent": "الموهبة",
     "description": "الوصف",
-    "images": "الصور"
+    "images": "الصور",
+    "guides": "الأدلة"
   },
   "bio": {
     "faction": "الفصيل",
@@ -1072,5 +1073,10 @@
     }
   },
   "advancedSearch": "بحث متقدم",
-  "loadMore": "تحميل المزيد"
+  "loadMore": "تحميل المزيد",
+  "guides": {
+    "plan": "خطة",
+    "commonTeams": "الفرق الشائعة",
+    "noTeams": "لم يتم العثور على فرق لهذه المرحلة"
+  }
 }

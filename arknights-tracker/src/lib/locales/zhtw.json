@@ -758,7 +758,8 @@
     "battleSkill": "戰技",
     "comboSkill": "連攜技",
     "ultimate": "終結技",
-    "matchingWeapon": "武器推薦"
+    "matchingWeapon": "武器推薦",
+    "guides": "攻略"
   },
   "bio": {
     "faction": "陣營",
@@ -4357,5 +4358,10 @@
     "null": "無環境"
   },
   "advancedSearch": "進階搜尋",
-  "loadMore": "載入更多"
+  "loadMore": "載入更多",
+  "guides": {
+    "plan": "方案",
+    "commonTeams": "熱門配隊",
+    "noTeams": "未找到該關卡的推薦配隊"
+  }
 }

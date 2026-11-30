@@ -758,7 +758,8 @@
     "battleSkill": "战技",
     "comboSkill": "连携技",
     "ultimate": "终结技",
-    "matchingWeapon": "武器推荐"
+    "matchingWeapon": "武器推荐",
+    "guides": "攻略"
   },
   "bio": {
     "faction": "阵营",
@@ -4357,5 +4358,10 @@
     "null": "无环境"
   },
   "advancedSearch": "高级搜索",
-  "loadMore": "加载更多"
+  "loadMore": "加载更多",
+  "guides": {
+    "plan": "方案",
+    "commonTeams": "热门配队",
+    "noTeams": "未找到该关卡的推荐配队"
+  }
 }

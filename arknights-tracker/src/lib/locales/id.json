@@ -719,7 +719,8 @@
     "battleSkill": "Skill Tarung",
     "comboSkill": "Skill Kombo",
     "ultimate": "Ultimate",
-    "matchingWeapon": "Senjata yang Cocok"
+    "matchingWeapon": "Senjata yang Cocok",
+    "guides": "Panduan"
   },
   "bio": {
     "faction": "Faksi",
@@ -4318,5 +4319,10 @@
     "null": "Tidak Ada"
   },
   "advancedSearch": "Pencarian lanjutan",
-  "loadMore": "Muat lebih banyak"
+  "loadMore": "Muat lebih banyak",
+  "guides": {
+    "plan": "Rencana",
+    "commonTeams": "Tim Populer",
+    "noTeams": "Tidak ada tim untuk tahap ini"
+  }
 }

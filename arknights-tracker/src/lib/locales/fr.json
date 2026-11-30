@@ -719,7 +719,8 @@
     "battleSkill": "Comp. de combat",
     "comboSkill": "Compétence de combo",
     "ultimate": "Ultime",
-    "matchingWeapon": "Arme correspondante"
+    "matchingWeapon": "Arme correspondante",
+    "guides": "Guides"
   },
   "bio": {
     "faction": "Faction",
@@ -4318,5 +4319,10 @@
     "null": "Aucun"
   },
   "advancedSearch": "Recherche avancée",
-  "loadMore": "Charger plus"
+  "loadMore": "Charger plus",
+  "guides": {
+    "plan": "Plan",
+    "commonTeams": "Équipes populaires",
+    "noTeams": "Aucune équipe trouvée pour cette étape"
+  }
 }

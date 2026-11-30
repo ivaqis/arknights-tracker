@@ -464,7 +464,8 @@
     "baseSkills": "Kemahiran Pangkalan",
     "talent": "Bakat",
     "description": "Penerangan",
-    "images": "Imej"
+    "images": "Imej",
+    "guides": "Panduan"
   },
   "bio": {
     "faction": "Puak",
@@ -1072,5 +1073,10 @@
     }
   },
   "advancedSearch": "အဆင့်မြင့် ရှာဖွေမှု",
-  "loadMore": "နောက်ထပ် တင်ပါ"
+  "loadMore": "နောက်ထပ် တင်ပါ",
+  "guides": {
+    "plan": "Pelan",
+    "commonTeams": "Pasukan Popular",
+    "noTeams": "Tiada pasukan ditemui untuk peringkat ini"
+  }
 }

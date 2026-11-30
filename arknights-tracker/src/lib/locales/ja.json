@@ -719,7 +719,8 @@
     "battleSkill": "戦技",
     "comboSkill": "連携技",
     "ultimate": "必殺技",
-    "matchingWeapon": "推奨武器"
+    "matchingWeapon": "推奨武器",
+    "guides": "ガイド"
   },
   "bio": {
     "faction": "陣営",
@@ -4318,5 +4319,10 @@
     "null": "なし"
   },
   "advancedSearch": "高度な検索",
-  "loadMore": "さらに読み込む"
+  "loadMore": "さらに読み込む",
+  "guides": {
+    "plan": "プラン",
+    "commonTeams": "人気の編成",
+    "noTeams": "このステージの編成は見つかりませんでした"
+  }
 }
