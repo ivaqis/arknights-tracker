@@ -719,7 +719,8 @@
     "battleSkill": "Habilidade de Batalha",
     "comboSkill": "Combo de Habilidades",
     "ultimate": "Habilidade Suprema",
-    "matchingWeapon": "Arma Correspondente"
+    "matchingWeapon": "Arma Correspondente",
+    "guides": "Guias"
   },
   "bio": {
     "faction": "Facção",
@@ -4318,5 +4319,10 @@
     "null": "Nenhum"
   },
   "advancedSearch": "Pesquisa avançada",
-  "loadMore": "Carregar mais"
+  "loadMore": "Carregar mais",
+  "guides": {
+    "plan": "Plano",
+    "commonTeams": "Equipes populares",
+    "noTeams": "Nenhuma equipe encontrada para esta fase"
+  }
 }

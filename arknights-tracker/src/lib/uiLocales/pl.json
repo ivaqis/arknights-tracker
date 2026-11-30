@@ -464,7 +464,8 @@
     "baseSkills": "Umiejętność bazy",
     "talent": "Talent",
     "description": "Opis",
-    "images": "Obrazy"
+    "images": "Obrazy",
+    "guides": "Poradniki"
   },
   "bio": {
     "faction": "Frakcja",
@@ -1072,5 +1073,10 @@
     }
   },
   "advancedSearch": "Zaawansowane wyszukiwanie",
-  "loadMore": "Załaduj więcej"
+  "loadMore": "Załaduj więcej",
+  "guides": {
+    "plan": "Plan",
+    "commonTeams": "Popularne drużyny",
+    "noTeams": "Nie znaleziono drużyn dla tego etapu"
+  }
 }

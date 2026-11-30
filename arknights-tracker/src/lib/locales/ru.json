@@ -891,7 +891,8 @@
     "battleSkill": "Боевой навык",
     "comboSkill": "Комбонавык",
     "ultimate": "Супернавык",
-    "matchingWeapon": "Подходящее оружие"
+    "matchingWeapon": "Подходящее оружие",
+    "guides": "Гайды"
   },
   "bio": {
     "faction": "Фракция",
@@ -4799,5 +4800,10 @@
     "selectCount": "Выберите: {count}"
   },
   "advancedSearch": "Расширенный поиск",
-  "loadMore": "Загрузить еще"
+  "loadMore": "Загрузить еще",
+  "guides": {
+    "plan": "План",
+    "commonTeams": "Популярные команды",
+    "noTeams": "Команды для этого этапа не найдены"
+  }
 }

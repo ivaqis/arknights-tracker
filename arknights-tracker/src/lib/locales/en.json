@@ -891,7 +891,8 @@
     "battleSkill": "Battle Skill",
     "comboSkill": "Combo Skill",
     "ultimate": "Ultimate",
-    "matchingWeapon": "Matching Weapon"
+    "matchingWeapon": "Matching Weapon",
+    "guides": "Guides"
   },
   "bio": {
     "faction": "Faction",
@@ -4826,5 +4827,10 @@
     "selectCount": "Choose: {count}"
   },
   "advancedSearch": "Advanced search",
-  "loadMore": "Load more"
+  "loadMore": "Load more",
+  "guides": {
+    "plan": "Plan",
+    "commonTeams": "Popular Teams",
+    "noTeams": "No teams found for this stage"
+  }
 }

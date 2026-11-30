@@ -719,7 +719,8 @@
     "battleSkill": "배틀 스킬",
     "comboSkill": "연계 스킬",
     "ultimate": "궁극기",
-    "matchingWeapon": "무기 추천"
+    "matchingWeapon": "무기 추천",
+    "guides": "가이드"
   },
   "bio": {
     "faction": "진영",
@@ -4318,5 +4319,10 @@
     "null": "환경 없음"
   },
   "advancedSearch": "고급 검색",
-  "loadMore": "더 보기"
+  "loadMore": "더 보기",
+  "guides": {
+    "plan": "플랜",
+    "commonTeams": "인기 조합",
+    "noTeams": "이 스테이지의 조합을 찾을 수 없습니다"
+  }
 }

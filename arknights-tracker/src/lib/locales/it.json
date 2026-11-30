@@ -719,7 +719,8 @@
     "battleSkill": "Abilità di combattimento",
     "comboSkill": "Abilità combo",
     "ultimate": "Abilità suprema",
-    "matchingWeapon": "Arma corrispondente"
+    "matchingWeapon": "Arma corrispondente",
+    "guides": "Guide"
   },
   "bio": {
     "faction": "Fazione",
@@ -4318,5 +4319,10 @@
     "null": "Nessuno"
   },
   "advancedSearch": "Ricerca avanzata",
-  "loadMore": "Carica altro"
+  "loadMore": "Carica altro",
+  "guides": {
+    "plan": "Piano",
+    "commonTeams": "Squadre popolari",
+    "noTeams": "Nessuna squadra trovata per questa fase"
+  }
 }

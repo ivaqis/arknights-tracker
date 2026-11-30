@@ -758,7 +758,8 @@
     "battleSkill": "KN Chiến Đấu",
     "comboSkill": "KN Liên Hoàn",
     "ultimate": "Tuyệt kỹ",
-    "matchingWeapon": "Vũ Khí Phù Hợp"
+    "matchingWeapon": "Vũ Khí Phù Hợp",
+    "guides": "Hướng dẫn"
   },
   "bio": {
     "faction": "Phe phái",
@@ -4357,5 +4358,10 @@
     "null": "Không có"
   },
   "advancedSearch": "Tìm kiếm nâng cao",
-  "loadMore": "Tải thêm"
+  "loadMore": "Tải thêm",
+  "guides": {
+    "plan": "Phương án",
+    "commonTeams": "Đội hình phổ biến",
+    "noTeams": "Không tìm thấy đội hình cho màn này"
+  }
 }

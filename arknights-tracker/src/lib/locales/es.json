@@ -720,7 +720,8 @@
     "battleSkill": "Habilidad de batalla",
     "comboSkill": "Habilidad de combo",
     "ultimate": "Máxima",
-    "matchingWeapon": "Arma compatible"
+    "matchingWeapon": "Arma compatible",
+    "guides": "Guías"
   },
   "bio": {
     "faction": "Facción",
@@ -4319,5 +4320,10 @@
     "null": "Ninguno"
   },
   "advancedSearch": "Búsqueda avanzada",
-  "loadMore": "Cargar más"
+  "loadMore": "Cargar más",
+  "guides": {
+    "plan": "Plan",
+    "commonTeams": "Equipos populares",
+    "noTeams": "No se encontraron equipos para esta fase"
+  }
 }
