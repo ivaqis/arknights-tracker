@@ -38,7 +38,7 @@
     import { loadCharacterLocale, loadLocaleNamespace } from "$lib/utils/localeLoader";
     import { getImagePath, getCharacterExtraArts } from "$lib/utils/imageUtils.js";
     import { hyperlinkAction, parseRichText } from "$lib/utils/richText.js";
-    import { onDestroy } from "svelte";
+    import { onDestroy, onMount } from "svelte";
     import { fly } from "svelte/transition";
 
     function formatBirthDate(raw, lang) {
@@ -956,6 +956,48 @@
         }
     }
 
+    let sidebarEl;
+    let stickyTop = 32;
+    let lastScrollY = 0;
+    let sidebarTopStyle = "";
+
+    function updateSmartSticky() {
+        if (!browser || !sidebarEl || window.innerWidth < 1536) {
+            sidebarTopStyle = "";
+            stickyTop = 32;
+            lastScrollY = browser ? window.scrollY : 0;
+            return;
+        }
+        const currentY = window.scrollY;
+        const delta = currentY - lastScrollY;
+        lastScrollY = currentY;
+
+        const maxTop = 32;
+        const sidebarHeight = sidebarEl.offsetHeight;
+        const viewportHeight = window.innerHeight;
+        if (sidebarHeight + maxTop * 2 <= viewportHeight) {
+            stickyTop = maxTop;
+        } else {
+            const minTop = viewportHeight - sidebarHeight - maxTop;
+            stickyTop = Math.min(maxTop, Math.max(minTop, stickyTop - delta));
+        }
+        sidebarTopStyle = `top: ${stickyTop}px;`;
+    }
+
+    onMount(() => {
+        lastScrollY = window.scrollY;
+        updateSmartSticky();
+        window.addEventListener("scroll", updateSmartSticky, { passive: true });
+        window.addEventListener("resize", updateSmartSticky, { passive: true });
+        const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(updateSmartSticky) : null;
+        if (ro && sidebarEl) ro.observe(sidebarEl);
+        return () => {
+            window.removeEventListener("scroll", updateSmartSticky);
+            window.removeEventListener("resize", updateSmartSticky);
+            ro?.disconnect();
+        };
+    });
+
     $: operatorName =
         $t(`characters.${id}`) !== `characters.${id}`
             ? $t(`characters.${id}`)
@@ -1015,10 +1057,12 @@
             class="relative z-20 w-full max-w-[1600px] mx-auto flex flex-col 2xl:flex-row justify-between gap-8 h-full"
         >
             <div
-                class="flex flex-col gap-4 2xl:sticky 2xl:top-8 2xl:self-start z-30 w-full 2xl:w-[380px] shrink-0"
+                bind:this={sidebarEl}
+                style={sidebarTopStyle}
+                class="flex flex-col gap-2 2xl:sticky 2xl:top-8 2xl:self-start z-30 w-full 2xl:w-[380px] shrink-0"
             >
                 <div class="flex flex-col gap-1">
-                    <div class="mb-2">
+                    <div>
                         <Button
                             variant="roundSmall"
                             color="white"
@@ -1163,7 +1207,7 @@
                     </div>
 
                     <div
-                        class="flex flex-col md:flex-row md:items-center gap-2 md:gap-4 mt-2"
+                        class="flex flex-col md:flex-row md:items-center gap-2 md:gap-4 mt-1.5"
                     >
                         <div class="flex items-center gap-4">
                             <Tooltip text={$t(`classes.${char.class}`)}>
@@ -1208,10 +1252,10 @@
                         </div>
                     </div>
 
-                    <div class="flex flex-wrap gap-2 mt-2 items-center">
+                    <div class="flex flex-wrap gap-1.5 mt-1.5 items-center">
                         {#if char.weapon}
                             <div
-                                class="flex items-center gap-2 px-3 py-1.5 bg-white border border-gray-200 rounded-lg text-xs font-bold tracking-wide text-gray-500 shadow-sm"
+                                class="flex items-center gap-2 px-3 py-1 bg-white border border-gray-200 rounded-lg text-xs font-bold tracking-wide text-gray-500 shadow-sm"
                                 title={$t(`weapons.${char.weapon}`)}
                             >
                                 <Icon
@@ -1228,7 +1272,7 @@
                         {#if baseInfoLocale.tags && baseInfoLocale.tags.length > 0}
                             {#each baseInfoLocale.tags as tag}
                                 <div
-                                    class="px-3 py-1.5 bg-white border border-gray-200 rounded-lg text-xs font-bold tracking-wide text-gray-500 shadow-sm"
+                                    class="px-3 py-1 bg-white border border-gray-200 rounded-lg text-xs font-bold tracking-wide text-gray-500 shadow-sm"
                                 >
                                     {tag}
                                 </div>
@@ -1236,7 +1280,7 @@
                         {:else if char.tags}
                             {#each char.tags as tag}
                                 <div
-                                    class="px-3 py-1.5 bg-white border border-gray-200 rounded-lg text-xs font-bold tracking-wide text-gray-500 shadow-sm"
+                                    class="px-3 py-1 bg-white border border-gray-200 rounded-lg text-xs font-bold tracking-wide text-gray-500 shadow-sm"
                                 >
                                     {$t(`tags.${tag}`) || tag}
                                 </div>
@@ -1311,7 +1355,7 @@
                 </div>
 
                 <div
-                    class="flex flex-col gap-2 w-full md:max-w-[240px] max-w-[550px]"
+                    class="flex flex-col gap-1.5 w-full md:max-w-[240px] max-w-[550px]"
                 >
                     {#each effectiveMenuItems as item}
                         <Button
