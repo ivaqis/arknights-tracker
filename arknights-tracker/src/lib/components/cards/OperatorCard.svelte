@@ -146,7 +146,7 @@
             : `relative w-[120px] h-[147px] cursor-pointer transition-all duration-300 group bg-transparent flex-shrink-0 ${className}`;
     $: iconSize = variant === "small" ? "w-4 h-4" : "w-6 h-6";
     $: iconPadding =
-        variant === "small" ? "pl-1 pt-1 gap-0.5" : "pl-0.5 pt-0.5 gap-0";
+        variant === "small" ? "pl-1 pt-0.5" : "pl-0.5 pt-0.5 gap-0";
 </script>
 
 {#if operator && operator.id}
@@ -237,28 +237,28 @@
                         >
                             <Icon
                                 name={operator.class}
-                                class="w-full h-full text-white rounded-md"
+                                class="w-full h-full text-white {variant === 'small' ? 'rounded-sm' : 'rounded-md'}"
                             />
                         </Tooltip>
                     </div>
                 {/if}
 
                 {#if !hideElement && operator.element}
-                    <div class="pointer-events-auto {variant === 'small' ? 'mt-[-1px]' : 'mt-[-3px]'}">
+                    <div class="pointer-events-auto {variant === 'small' ? 'mt-[-5px]' : 'mt-[-3px]'}">
                         <Tooltip
                             textKey={`elements.${operator.element}`}
                             class={`flex items-center justify-center filter drop-shadow-md cursor-pointer ${iconSize}`}
                         >
                             <Icon
                                 name={operator.element}
-                                class="w-full h-full text-white rounded-md"
+                                class="w-full h-full text-white {variant === 'small' ? 'rounded-sm' : 'rounded-md'}"
                             />
                         </Tooltip>
                     </div>
                 {/if}
 
                 {#each displayedBaseSkills as skillName}
-                    <div class="pointer-events-auto {variant === 'small' ? 'mt-[-1px]' : 'mt-[-3px]'}">
+                    <div class="pointer-events-auto {variant === 'small' ? 'mt-[-5px]' : 'mt-[-3px]'}">
                         <Tooltip
                             text={getBaseSkillLocale(operator.id, skillName, $t)}
                             class={`flex items-center justify-center filter drop-shadow-md cursor-pointer ${iconSize}`}

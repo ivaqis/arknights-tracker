@@ -1,6 +1,6 @@
 <script>
     import { browser } from "$app/environment";
-    import { goto } from "$app/navigation";
+    import { replaceState } from "$app/navigation";
     import { page } from "$app/stores";
     import { AUDIO_BASE } from "$lib/api.js";
     import Button from "$lib/components/Button.svelte";
@@ -276,13 +276,13 @@
     $: rarityColor = getRarityColor(char.rarity || 1);
 
     let activeTab = $page.url.searchParams.get("tab") || "about";
-    $: {
+    let lastPageUrl = "";
+    $: if ($page.url.href !== lastPageUrl) {
+        lastPageUrl = $page.url.href;
         const urlTab = $page.url.searchParams.get("tab") || "about";
-        if (effectiveMenuItems.some((item) => item.id === urlTab)) {
-            if (activeTab !== urlTab) activeTab = urlTab;
-        } else {
-            activeTab = "about";
-        }
+        activeTab = effectiveMenuItems.some((item) => item.id === urlTab)
+            ? urlTab
+            : "about";
     }
     let maxLevel = 90;
     let level = maxLevel;
@@ -939,11 +939,7 @@
             nextUrl.searchParams.set("tab", tabId);
         }
         if (nextUrl.toString() !== window.location.href) {
-            goto(nextUrl.pathname + nextUrl.search + nextUrl.hash, {
-                replaceState: true,
-                noScroll: true,
-                keepFocus: true,
-            });
+            replaceState(nextUrl.pathname + nextUrl.search + nextUrl.hash, $page.state);
         }
 
         if (scroll) {
@@ -2193,7 +2189,7 @@
                                                     </div>
                                                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
                                                         {#each guideCommonTeams as team}
-                                                            <div class="flex flex-wrap items-center justify-center gap-2 p-1 rounded-xl bg-gray-150/80 dark:bg-[#2B2B2B]/80 border border-gray-200/80 dark:border-[#444444]">
+                                                            <div class="flex flex-wrap items-center justify-center gap-1 py-2 px-1 rounded-xl bg-gray-150/80 dark:bg-[#2B2B2B]/80 border border-gray-200/80 dark:border-[#444444]">
                                                                 {#each team as memberId}
                                                                     <div class={memberId === matchGuideCharId ? "ring-2 ring-[#FFE145] shadow-md rounded-[6px]" : ""}>
                                                                         <OperatorCard
@@ -2234,7 +2230,7 @@
                                                             </a>
                                                             <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
                                                                 {#each entry.teams as team}
-                                                                    <div class="flex flex-wrap items-center justify-center gap-2 p-1 rounded-xl bg-gray-150/80 dark:bg-[#2B2B2B]/80 border border-gray-200/80 dark:border-[#444444]">
+                                                                    <div class="flex flex-wrap items-center justify-center gap-1 py-2 px-1 rounded-xl bg-gray-150/80 dark:bg-[#2B2B2B]/80 border border-gray-200/80 dark:border-[#444444]">
                                                                         {#each team as memberId}
                                                                             <div class={memberId === matchGuideCharId ? "ring-2 ring-[#FFE145] shadow-md rounded-[6px]" : ""}>
                                                                                 <OperatorCard
@@ -2276,7 +2272,7 @@
                                                             </a>
                                                             <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
                                                                 {#each entry.teams as team}
-                                                                    <div class="flex flex-wrap items-center justify-center gap-2 p-1 rounded-xl bg-gray-150/80 dark:bg-[#2B2B2B]/80 border border-gray-200/80 dark:border-[#444444]">
+                                                                    <div class="flex flex-wrap items-center justify-center gap-1 py-2 px-1 rounded-xl bg-gray-150/80 dark:bg-[#2B2B2B]/80 border border-gray-200/80 dark:border-[#444444]">
                                                                         {#each team as memberId}
                                                                             <div class={memberId === matchGuideCharId ? "ring-2 ring-[#FFE145] shadow-md rounded-[6px]" : ""}>
                                                                                 <OperatorCard
