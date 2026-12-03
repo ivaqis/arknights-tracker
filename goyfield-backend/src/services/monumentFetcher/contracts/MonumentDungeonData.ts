@@ -10,4 +10,6 @@ export interface MonumentDungeonData {
     feature: string;
     recommendLevel: number;
     enemies: MonumentEnemyData[];
+    difficultyLevel?: number;
+    isUnlocked?: boolean;
 }

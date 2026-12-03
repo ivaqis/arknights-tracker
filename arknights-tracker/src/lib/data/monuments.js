@@ -1,5 +1,293 @@
 export const monumentGroups = [
     {
+        "id": "indie_group_h09",
+        "seriesType": "stage_ladder",
+        "startTime": "2026-12-02 12:00:00",
+        "startTimeAsia": "2026-12-02 12:00:00",
+        "endTime": "2026-12-23 04:00:00",
+        "endTimeAsia": "2026-12-23 04:00:00",
+        "stages": [
+            {
+                "id": "indie_hard034_n1",
+                "hardId": null,
+                "name": "Nefarious Revealed: Triaggelos Ⅰ",
+                "picPath": "dung_high_difficulty_s9_01",
+                "enemyIds": [
+                    "eny_0045_agtrinit_hdg034"
+                ],
+                "enemyLevels": [
+                    60
+                ],
+                "difficultyLevel": 1,
+                "bossGroupId": "boss_group_h09_01",
+                "startTime": "2026-12-02 12:00:00",
+                "startTimeAsia": "2026-12-02 12:00:00"
+            },
+            {
+                "id": "indie_hard034_n2",
+                "hardId": null,
+                "name": "Nefarious Revealed: Triaggelos Ⅱ",
+                "picPath": "dung_high_difficulty_s9_01",
+                "enemyIds": [
+                    "eny_0045_agtrinit_hdg034"
+                ],
+                "enemyLevels": [
+                    65
+                ],
+                "difficultyLevel": 2,
+                "bossGroupId": "boss_group_h09_01",
+                "startTime": "2026-12-02 12:00:00",
+                "startTimeAsia": "2026-12-02 12:00:00"
+            },
+            {
+                "id": "indie_hard034_n3",
+                "hardId": null,
+                "name": "Nefarious Revealed: Triaggelos Ⅲ",
+                "picPath": "dung_high_difficulty_s9_01",
+                "enemyIds": [
+                    "eny_0045_agtrinit_hdg034"
+                ],
+                "enemyLevels": [
+                    70
+                ],
+                "difficultyLevel": 3,
+                "isSpecial": true,
+                "bossGroupId": "boss_group_h09_01",
+                "startTime": "2026-12-02 12:00:00",
+                "startTimeAsia": "2026-12-02 12:00:00"
+            },
+            {
+                "id": "indie_hard034_n4",
+                "hardId": null,
+                "name": "Nefarious Revealed: Triaggelos Ⅳ",
+                "picPath": "dung_high_difficulty_s9_01",
+                "enemyIds": [
+                    "eny_0045_agtrinit_hdg034"
+                ],
+                "enemyLevels": [
+                    75
+                ],
+                "difficultyLevel": 4,
+                "bossGroupId": "boss_group_h09_01",
+                "startTime": "2026-12-02 12:00:00",
+                "startTimeAsia": "2026-12-02 12:00:00"
+            },
+            {
+                "id": "indie_hard034_n5",
+                "hardId": null,
+                "name": "Nefarious Revealed: Triaggelos Ⅴ",
+                "picPath": "dung_high_difficulty_s9_01",
+                "enemyIds": [
+                    "eny_0045_agtrinit_hdg034"
+                ],
+                "enemyLevels": [
+                    80
+                ],
+                "difficultyLevel": 5,
+                "isSpecial": true,
+                "bossGroupId": "boss_group_h09_01",
+                "startTime": "2026-12-02 12:00:00",
+                "startTimeAsia": "2026-12-02 12:00:00"
+            },
+            {
+                "id": "indie_hard034_n6",
+                "hardId": null,
+                "name": "Nefarious Revealed: Triaggelos Ⅵ",
+                "picPath": "dung_high_difficulty_s9_01",
+                "enemyIds": [
+                    "eny_0045_agtrinit_hdg034"
+                ],
+                "enemyLevels": [
+                    90
+                ],
+                "difficultyLevel": 6,
+                "bossGroupId": "boss_group_h09_01",
+                "startTime": "2026-12-02 12:00:00",
+                "startTimeAsia": "2026-12-02 12:00:00"
+            },
+            {
+                "id": "indie_hard034_n7",
+                "hardId": null,
+                "name": "Nefarious Revealed: Triaggelos Ⅶ",
+                "picPath": "dung_high_difficulty_s9_01",
+                "enemyIds": [
+                    "eny_0045_agtrinit_hdg034"
+                ],
+                "enemyLevels": [
+                    95
+                ],
+                "difficultyLevel": 7,
+                "bossGroupId": "boss_group_h09_01",
+                "startTime": "2026-12-02 12:00:00",
+                "startTimeAsia": "2026-12-02 12:00:00"
+            },
+            {
+                "id": "indie_hard034_n8",
+                "hardId": null,
+                "name": "Nefarious Revealed: Triaggelos Ⅷ",
+                "picPath": "dung_high_difficulty_s9_01",
+                "enemyIds": [
+                    "eny_0045_agtrinit_hdg034"
+                ],
+                "enemyLevels": [
+                    100
+                ],
+                "difficultyLevel": 8,
+                "isSpecial": true,
+                "bossGroupId": "boss_group_h09_01",
+                "startTime": "2026-12-02 12:00:00",
+                "startTimeAsia": "2026-12-02 12:00:00"
+            },
+            {
+                "id": "indie_hard035_n1",
+                "hardId": null,
+                "name": "Nefarious Revealed: Nefarith Ⅰ",
+                "picPath": "dung_high_difficulty_s9_02",
+                "enemyIds": [
+                    "eny_0078_nefarp1_hdg035",
+                    "eny_0079_nefarp2_hdg035"
+                ],
+                "enemyLevels": [
+                    60,
+                    60
+                ],
+                "difficultyLevel": 1,
+                "bossGroupId": "boss_group_h09_02",
+                "startTime": "2026-12-09 04:00:00",
+                "startTimeAsia": "2026-12-09 04:00:00"
+            },
+            {
+                "id": "indie_hard035_n2",
+                "hardId": null,
+                "name": "Nefarious Revealed: Nefarith Ⅱ",
+                "picPath": "dung_high_difficulty_s9_02",
+                "enemyIds": [
+                    "eny_0078_nefarp1_hdg035",
+                    "eny_0079_nefarp2_hdg035"
+                ],
+                "enemyLevels": [
+                    65,
+                    65
+                ],
+                "difficultyLevel": 2,
+                "bossGroupId": "boss_group_h09_02",
+                "startTime": "2026-12-09 04:00:00",
+                "startTimeAsia": "2026-12-09 04:00:00"
+            },
+            {
+                "id": "indie_hard035_n3",
+                "hardId": null,
+                "name": "Nefarious Revealed: Nefarith Ⅲ",
+                "picPath": "dung_high_difficulty_s9_02",
+                "enemyIds": [
+                    "eny_0078_nefarp1_hdg035",
+                    "eny_0079_nefarp2_hdg035"
+                ],
+                "enemyLevels": [
+                    70,
+                    70
+                ],
+                "difficultyLevel": 3,
+                "isSpecial": true,
+                "bossGroupId": "boss_group_h09_02",
+                "startTime": "2026-12-09 04:00:00",
+                "startTimeAsia": "2026-12-09 04:00:00"
+            },
+            {
+                "id": "indie_hard035_n4",
+                "hardId": null,
+                "name": "Nefarious Revealed: Nefarith Ⅳ",
+                "picPath": "dung_high_difficulty_s9_02",
+                "enemyIds": [
+                    "eny_0078_nefarp1_hdg035",
+                    "eny_0079_nefarp2_hdg035"
+                ],
+                "enemyLevels": [
+                    75,
+                    75
+                ],
+                "difficultyLevel": 4,
+                "bossGroupId": "boss_group_h09_02",
+                "startTime": "2026-12-09 04:00:00",
+                "startTimeAsia": "2026-12-09 04:00:00"
+            },
+            {
+                "id": "indie_hard035_n5",
+                "hardId": null,
+                "name": "Nefarious Revealed: Nefarith Ⅴ",
+                "picPath": "dung_high_difficulty_s9_02",
+                "enemyIds": [
+                    "eny_0078_nefarp1_hdg035",
+                    "eny_0079_nefarp2_hdg035"
+                ],
+                "enemyLevels": [
+                    80,
+                    80
+                ],
+                "difficultyLevel": 5,
+                "isSpecial": true,
+                "bossGroupId": "boss_group_h09_02",
+                "startTime": "2026-12-09 04:00:00",
+                "startTimeAsia": "2026-12-09 04:00:00"
+            },
+            {
+                "id": "indie_hard035_n6",
+                "hardId": null,
+                "name": "Nefarious Revealed: Nefarith Ⅵ",
+                "picPath": "dung_high_difficulty_s9_02",
+                "enemyIds": [
+                    "eny_0078_nefarp1_hdg035",
+                    "eny_0079_nefarp2_hdg035"
+                ],
+                "enemyLevels": [
+                    90,
+                    90
+                ],
+                "difficultyLevel": 6,
+                "bossGroupId": "boss_group_h09_02",
+                "startTime": "2026-12-09 04:00:00",
+                "startTimeAsia": "2026-12-09 04:00:00"
+            },
+            {
+                "id": "indie_hard035_n7",
+                "hardId": null,
+                "name": "Nefarious Revealed: Nefarith Ⅶ",
+                "picPath": "dung_high_difficulty_s9_02",
+                "enemyIds": [
+                    "eny_0078_nefarp1_hdg035",
+                    "eny_0079_nefarp2_hdg035"
+                ],
+                "enemyLevels": [
+                    95,
+                    95
+                ],
+                "difficultyLevel": 7,
+                "bossGroupId": "boss_group_h09_02",
+                "startTime": "2026-12-09 04:00:00",
+                "startTimeAsia": "2026-12-09 04:00:00"
+            },
+            {
+                "id": "indie_hard035_n8",
+                "hardId": null,
+                "name": "Nefarious Revealed: Nefarith Ⅷ",
+                "picPath": "dung_high_difficulty_s9_02",
+                "enemyIds": [
+                    "eny_0078_nefarp1_hdg035",
+                    "eny_0079_nefarp2_hdg035"
+                ],
+                "enemyLevels": [
+                    100,
+                    100
+                ],
+                "difficultyLevel": 8,
+                "isSpecial": true,
+                "bossGroupId": "boss_group_h09_02",
+                "startTime": "2026-12-09 04:00:00",
+                "startTimeAsia": "2026-12-09 04:00:00"
+            }
+        ]
+    },
+    {
         "id": "indie_group_h08",
         "startTime": "2026-10-22 12:00:00",
         "startTimeAsia": "2026-10-22 12:00:00",
