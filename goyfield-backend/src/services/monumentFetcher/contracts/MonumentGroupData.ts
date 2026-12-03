@@ -8,5 +8,6 @@ export interface MonumentGroupData {
     activityEndTs: string;
     activityName: string;
     isInActivity: boolean;
+    seriesType?: string;
     dungeonGroups: MonumentDungeonGroupData[];
 }

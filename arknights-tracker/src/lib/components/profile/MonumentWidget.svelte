@@ -57,6 +57,8 @@
     }));
 
     $: currentGroup = visibleMonumentGroups.find(g => g.id === selectedMonumentGroup) || visibleMonumentGroups[0] || monumentGroups[0];
+    $: isStageLadder = currentGroup?.seriesType === 'stage_ladder';
+    $: visibleStages = (currentGroup?.stages || []).filter(s => isEventStarted(s, serverId, now));
 
     $: userRuns = activeAccount?.info?.monument || activeAccount?.monument || [];
     $: accountChars = activeAccount?.info?.chars || activeAccount?.chars || [];
@@ -76,30 +78,34 @@
             className="w-full sm:w-64"
             variant="gray"
         />
-        <Button
-            variant="round"
-            color={isAgony ? "red" : "gray"}
-            onClick={toggleAgony}
-            className="!h-9 !px-4 text-xs sm:text-sm font-bold shrink-0 select-none"
-        >
-            <div class="flex items-center gap-2">
-                <Icon name="agony" class="w-4 h-4" />
-                <span>{$t("leaderboard.agony")}</span>
-            </div>
-        </Button>
+        {#if !isStageLadder}
+            <Button
+                variant="round"
+                color={isAgony ? "red" : "gray"}
+                onClick={toggleAgony}
+                className="!h-9 !px-4 text-xs sm:text-sm font-bold shrink-0 select-none"
+            >
+                <div class="flex items-center gap-2">
+                    <Icon name="agony" class="w-4 h-4" />
+                    <span>{$t("leaderboard.agony")}</span>
+                </div>
+            </Button>
+        {/if}
     </div>
 
     <div class="flex flex-col gap-2.5">
-        {#if currentGroup?.stages?.length}
-            {#each currentGroup.stages as stage, i}
-                {@const targetId = isAgony ? (stage.hardId || `${stage.id}_s`) : stage.id}
-                {@const stageRun = userRuns.find(r => r.dungeonId === targetId || (r.isHard === isAgony && (r.dungeonId === stage.id || r.dungeonId === stage.hardId)))}
+        {#if visibleStages.length}
+            {#each visibleStages as stage, i}
+                {@const targetId = isStageLadder ? stage.id : (isAgony ? (stage.hardId || `${stage.id}_s`) : stage.id)}
+                {@const stageRun = isStageLadder
+                    ? userRuns.find(r => r.dungeonId === targetId)
+                    : userRuns.find(r => r.dungeonId === targetId || (r.isHard === isAgony && (r.dungeonId === stage.id || r.dungeonId === stage.hardId)))}
                 <DungeonRunCard
                     index={i + 1}
                     title={$t(`monumentStages.${stage.id}`)}
                     run={stageRun}
                     {hasBackground}
-                    leaderboardUrl={`/leaderboard?event=monument&group=${currentGroup.id}&stage=${stage.id}&agony=${isAgony}`}
+                    leaderboardUrl={`/leaderboard?event=monument&group=${currentGroup.id}&stage=${stage.id}${isStageLadder ? '' : `&agony=${isAgony}`}`}
                 />
             {/each}
         {:else}

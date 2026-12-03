@@ -201,14 +201,51 @@
     }
 
     $: currentGroup = visibleMonumentGroups.find(g => g.id === selectedMonumentGroup) || visibleMonumentGroups[0] || monumentGroups[0];
+    $: isMonumentStageLadder = currentGroup?.seriesType === 'stage_ladder';
+    $: effectiveIsAgony = !isMonumentStageLadder && isAgony;
+    $: visibleMonumentStages = (currentGroup?.stages || []).filter(checkStarted);
+
+    const ROMAN_DIFFICULTIES = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
+
+    function getDifficultyRoman(level) {
+        return ROMAN_DIFFICULTIES[level] || String(level || "");
+    }
+
+    function getBossTitle(translate, stageId, fallbackName = "") {
+        const localized = translate(`monumentStages.${stageId}`);
+        const raw = (localized && localized !== `monumentStages.${stageId}`) ? localized : fallbackName;
+        return raw.replace(/[\s\u00a0]*(?:[ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ]+|[IVX]+)$/, "").trim();
+    }
+
+    $: groupedLadderBosses = (() => {
+        if (!isMonumentStageLadder) return [];
+        const translate = $t;
+        const groups = [];
+        const map = new Map();
+        for (const stage of visibleMonumentStages) {
+            const key = stage.bossGroupId || stage.id.replace(/_n\d+$/, "");
+            let entry = map.get(key);
+            if (!entry) {
+                entry = {
+                    key,
+                    title: getBossTitle(translate, stage.id, stage.name),
+                    stages: []
+                };
+                map.set(key, entry);
+                groups.push(entry);
+            }
+            entry.stages.push(stage);
+        }
+        return groups;
+    })();
 
     $: currentCoverPath = currentStage?.picPath || "dung_high_difficulty_s6_01";
 
-    $: if (currentGroup && !currentGroup.stages.some(s => s.id === selectedStageId)) {
-        selectedStageId = currentGroup.stages[0]?.id || "";
+    $: if (visibleMonumentStages.length > 0 && !visibleMonumentStages.some(s => s.id === selectedStageId)) {
+        selectedStageId = visibleMonumentStages[0]?.id || "";
     }
 
-    $: currentStage = currentGroup?.stages?.find(s => s.id === selectedStageId) || currentGroup?.stages?.[0];
+    $: currentStage = visibleMonumentStages.find(s => s.id === selectedStageId) || visibleMonumentStages[0] || currentGroup?.stages?.[0];
 
     $: if (visibleWarEchoesSeasons.length > 0 && !visibleWarEchoesSeasons.some(s => s.id === selectedWarEchoesSeason)) {
         selectedWarEchoesSeason = visibleWarEchoesSeasons[0].id;
@@ -235,7 +272,7 @@
         : null;
 
     $: currentDungeonId = selectedEvent === 'monument'
-        ? (isAgony ? (currentStage?.hardId || `${selectedStageId}_s`) : selectedStageId)
+        ? (effectiveIsAgony ? (currentStage?.hardId || `${selectedStageId}_s`) : selectedStageId)
         : (selectedEvent === 'contract'
             ? (currentContract?.id || selectedContractId || 'indie_contract001')
             : (selectedWarEchoesDifficulty === 'normal'
@@ -249,12 +286,12 @@
         || {};
 
     $: currentEnemies = (selectedEvent === 'monument'
-        ? ((isAgony && currentStage?.hardEnemyIds ? currentStage.hardEnemyIds : currentStage?.enemyIds) || []).map((rawId, idx) => {
+        ? ((effectiveIsAgony && currentStage?.hardEnemyIds ? currentStage.hardEnemyIds : currentStage?.enemyIds) || []).map((rawId, idx) => {
             const mapping = enemyVariantMap[rawId];
             const baseId = mapping ? mapping.baseId : rawId;
             const variant = mapping ? mapping.postfix : undefined;
             const baseEnemy = enemies[baseId] || enemies[rawId] || {};
-            const level = isAgony
+            const level = effectiveIsAgony
                 ? (currentStage?.hardEnemyLevels?.[idx] || 90)
                 : (currentStage?.enemyLevels?.[idx] || 60);
             return {
@@ -609,11 +646,11 @@
 
     $: hasActiveFilters = (() => {
         if (selectedEvent === 'monument') {
-            const defaultStage = currentGroup?.stages?.[0]?.id;
+            const defaultStage = visibleMonumentStages[0]?.id || currentGroup?.stages?.[0]?.id;
             const defaultGroup = monumentGroups[0]?.id;
             return selectedMonumentGroup !== defaultGroup ||
                 selectedStageId !== defaultStage ||
-                isAgony ||
+                effectiveIsAgony ||
                 serverFilter !== 'all' ||
                 teamSizeFilter !== null ||
                 includedChars.length > 0 ||
@@ -897,7 +934,7 @@
                 />
             </div>
 
-            {#if selectedEvent === 'monument'}
+            {#if selectedEvent === 'monument' && !isMonumentStageLadder}
                 <div class="flex flex-col gap-1.5">
                     <span class="text-xs sm:text-sm font-bold text-gray-700 dark:text-gray-300">
                         {$t("leaderboard.difficulty")}
@@ -947,25 +984,50 @@
                 </div>
             {/if}
 
-            {#if selectedEvent === 'monument' && currentGroup?.stages?.length}
-                <div class="flex flex-col gap-1.5">
-                    <span class="text-xs sm:text-sm font-bold text-gray-700 dark:text-gray-300">
-                        {$t("leaderboard.room")}
-                    </span>
-                    <div class="flex flex-wrap gap-2">
-                        {#each currentGroup.stages as stage}
-                            <button
-                                type="button"
-                                on:click={() => selectedStageId = stage.id}
-                                class="px-3 py-1.5 rounded-xl text-xs font-bold font-sdk transition-all cursor-pointer border {selectedStageId === stage.id
-                                    ? 'bg-[#FFE145] border-[#FFE145] text-gray-900 shadow-sm'
-                                    : 'bg-white dark:bg-[#383838] border-gray-200 dark:border-white/10 text-gray-600 dark:text-gray-300 hover:border-gray-300 dark:hover:border-white/20'}"
-                            >
-                                {$t(`monumentStages.${stage.id}`)}
-                            </button>
+            {#if selectedEvent === 'monument' && visibleMonumentStages.length}
+                {#if isMonumentStageLadder}
+                    <div class="flex flex-col gap-3">
+                        {#each groupedLadderBosses as boss (boss.key)}
+                            <div class="flex flex-col gap-1.5">
+                                <span class="text-xs sm:text-sm font-bold text-gray-700 dark:text-gray-300 select-none">
+                                    {boss.title}
+                                </span>
+                                <div class="flex flex-wrap gap-1.5">
+                                    {#each boss.stages as stage (stage.id)}
+                                        <button
+                                            type="button"
+                                            on:click={() => selectedStageId = stage.id}
+                                            class="min-w-[2.25rem] px-2.5 py-1.5 rounded-xl text-xs font-bold font-sdk transition-all cursor-pointer border text-center {selectedStageId === stage.id
+                                                ? 'bg-[#FFE145] border-[#FFE145] text-gray-900 shadow-sm'
+                                                : 'bg-white dark:bg-[#383838] border-gray-200 dark:border-white/10 text-gray-600 dark:text-gray-300 hover:border-gray-300 dark:hover:border-white/20'}"
+                                        >
+                                            {getDifficultyRoman(stage.difficultyLevel)}
+                                        </button>
+                                    {/each}
+                                </div>
+                            </div>
                         {/each}
                     </div>
-                </div>
+                {:else}
+                    <div class="flex flex-col gap-1.5">
+                        <span class="text-xs sm:text-sm font-bold text-gray-700 dark:text-gray-300">
+                            {$t("leaderboard.room")}
+                        </span>
+                        <div class="flex flex-wrap gap-2">
+                            {#each visibleMonumentStages as stage}
+                                <button
+                                    type="button"
+                                    on:click={() => selectedStageId = stage.id}
+                                    class="px-3 py-1.5 rounded-xl text-xs font-bold font-sdk transition-all cursor-pointer border {selectedStageId === stage.id
+                                        ? 'bg-[#FFE145] border-[#FFE145] text-gray-900 shadow-sm'
+                                        : 'bg-white dark:bg-[#383838] border-gray-200 dark:border-white/10 text-gray-600 dark:text-gray-300 hover:border-gray-300 dark:hover:border-white/20'}"
+                                >
+                                    {$t(`monumentStages.${stage.id}`)}
+                                </button>
+                            {/each}
+                        </div>
+                    </div>
+                {/if}
             {:else if selectedEvent === 'echoesOfWar' && currentSeason?.weeks?.length}
                 <div class="flex flex-col gap-1.5">
                     <span class="text-xs sm:text-sm font-bold text-gray-700 dark:text-gray-300">

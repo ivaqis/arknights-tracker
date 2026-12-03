@@ -22,8 +22,8 @@ export class MonumentRecord implements IEntityClass<MonumentRecordEntity> {
         this._chars = chars;
     }
 
-    public static getFromData(data: MonumentDungeonData, profileChars: Character[]): MonumentRecord | null {
-        if (!data.isPass || !data.bestRecord) {
+    public static getFromData(data: MonumentDungeonData | null | undefined, profileChars: Character[]): MonumentRecord | null {
+        if (!data || !data.isPass || !data.bestRecord) {
             return null;
         }
 
