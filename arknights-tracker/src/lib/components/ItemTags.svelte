@@ -1,6 +1,7 @@
 <script>
     import { t } from "$lib/i18n";
     import { items } from "$lib/data/items/items";
+    import { itemStorage } from "$lib/dataStorages/items/itemStorage";
     import { openItemModal } from "$lib/stores/itemModal";
 
     import Tooltip from "$lib/components/Tooltip.svelte";
@@ -46,6 +47,9 @@
 {#if sortedRewards.length > 0}
     <div class="flex flex-wrap gap-1.5 items-center {className}">
         {#each sortedRewards as reward}
+            {@const storageItem = itemStorage.byGameId.get(reward.id)}
+            {@const iconId = storageItem?.icon?.iconId || items?.[reward.id]?.iconId || reward.id}
+            {@const iconVariant = storageItem?.icon?.imageVariant || "item"}
             <Tooltip text={$t(`itemNames.${reward.id}`)}>
                 <!-- svelte-ignore a11y-click-events-have-key-events -->
                 <!-- svelte-ignore a11y-no-static-element-interactions -->
@@ -59,8 +63,8 @@
                         <span class="font-bold {isLarge ? 'mr-1.5' : 'mr-1'}">{reward.count}</span>
                     {/if}
                     <Image
-                        id={reward.id}
-                        variant="item"
+                        id={iconId}
+                        variant={iconVariant}
                         size={isLarge ? 20 : 16}
                         className="object-contain"
                     />

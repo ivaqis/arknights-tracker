@@ -1,6 +1,8 @@
 <script>
     import { browser } from "$app/environment";
     import { replaceState } from "$app/navigation";
+    import { CardSize } from "$lib/components/cards/CardSize";
+    import ItemStackCard from "$lib/components/cards/ItemStackCard.svelte";
     import OperatorCard from "$lib/components/cards/OperatorCard.svelte";
     import WeaponCard from "$lib/components/cards/WeaponCard.svelte";
     import EventBadge from "$lib/components/events/EventBadge.svelte";
@@ -10,9 +12,12 @@
     import BannerStats from "$lib/components/modals/BannerStats.svelte";
     import Modal from "$lib/components/modals/Modal.svelte";
     import { characters } from "$lib/data/characters.js";
+    import { items } from "$lib/data/items/items";
     import { weapons } from "$lib/data/weapons.js";
+    import { itemStorage } from "$lib/dataStorages/items/itemStorage";
     import { t } from "$lib/i18n";
     import { accountStore } from "$lib/stores/accounts.js";
+    import { openItemModal } from "$lib/stores/itemModal";
     import { currentUiLocale } from "$lib/stores/locale";
     import { parseWithServerOffset, formatDate } from "$lib/utils/dateUtils";
     import { getWeaponBg } from "$lib/utils/colorUtils";
@@ -419,12 +424,52 @@
           }
         : { days: 0, hours: 0, minutes: 0 };
 
+    const charactersByGameId = Object.fromEntries(
+        Object.values(characters)
+            .filter((c) => c?.gameId)
+            .map((c) => [c.gameId, c]),
+    );
+    const weaponsByGameId = Object.fromEntries(
+        Object.values(weapons)
+            .filter((w) => w?.gameId)
+            .map((w) => [w.gameId, w]),
+    );
+
+    function findCharacterReward(id) {
+        return characters[id] || charactersByGameId[id] || null;
+    }
+
+    function findWeaponReward(id) {
+        return weapons[id] || weaponsByGameId[id] || null;
+    }
+
     $: isGroupedRewards =
         Array.isArray(banner?.rewards) &&
         banner.rewards.length > 0 &&
         (banner.rewards[0]?.day !== undefined ||
             banner.rewards[0]?.items !== undefined ||
             banner.rewards[0]?.label !== undefined);
+
+    $: sortedFlatRewards = !isGroupedRewards && Array.isArray(banner?.rewards)
+        ? [...banner.rewards].sort((a, b) => {
+              const charA = findCharacterReward(a.id);
+              const charB = findCharacterReward(b.id);
+              const wpnA = findWeaponReward(a.id);
+              const wpnB = findWeaponReward(b.id);
+              const typeRankA = charA ? 2 : wpnA ? 1 : 0;
+              const typeRankB = charB ? 2 : wpnB ? 1 : 0;
+              if (typeRankB !== typeRankA) return typeRankB - typeRankA;
+              const itemA = itemStorage.byGameId.get(a.id);
+              const itemB = itemStorage.byGameId.get(b.id);
+              const rarityA = charA?.rarity ?? wpnA?.rarity ?? itemA?.rarity ?? items?.[a.id]?.rarity ?? 3;
+              const rarityB = charB?.rarity ?? wpnB?.rarity ?? itemB?.rarity ?? items?.[b.id]?.rarity ?? 3;
+              if (rarityB !== rarityA) return rarityB - rarityA;
+              const countA = Number(a.count) || 0;
+              const countB = Number(b.count) || 0;
+              if ((countB > 0) !== (countA > 0)) return countB > 0 ? 1 : -1;
+              return countB - countA;
+          })
+        : [];
 
     function marquee(node, _dep) {
         let anim = null;
@@ -800,10 +845,10 @@
                         </div>
 
                         {#if isGroupedRewards}
-                            <div class="space-y-2.5">
+                            <div class="space-y-1.5">
                                 {#each banner.rewards as group, index}
-                                    <div class="space-y-1">
-                                        <div class="text-xs font-bold text-gray-700 dark:text-gray-300">
+                                    <div class="flex items-center gap-2.5 flex-wrap sm:flex-nowrap py-1.5 px-2.5 rounded-xl bg-gray-50/80 dark:bg-[#343434]/80 border border-gray-100 dark:border-[#444444]/60">
+                                        <span class="shrink-0 min-w-[56px] text-center px-2 py-0.5 rounded-lg text-[11px] font-bold bg-gray-200/80 dark:bg-[#444444] text-gray-700 dark:text-gray-200 select-none">
                                             {#if group.label}
                                                 {group.label}
                                             {:else if group.name}
@@ -817,7 +862,7 @@
                                                     n: index + 1,
                                                 })}
                                             {/if}
-                                        </div>
+                                        </span>
                                         <ItemTags
                                             size="md"
                                             rewards={group.items ||
@@ -828,8 +873,42 @@
                                 {/each}
                             </div>
                         {:else}
-                            <div class="flex flex-wrap gap-2">
-                                <ItemTags size="md" rewards={banner.rewards} />
+                            <div class="flex flex-wrap gap-1.5 items-end">
+                                {#each sortedFlatRewards as reward (reward.id)}
+                                    {@const charReward = findCharacterReward(reward.id)}
+                                    {@const weaponReward = !charReward ? findWeaponReward(reward.id) : null}
+                                    {@const sItem = !charReward && !weaponReward ? itemStorage.byGameId.get(reward.id) : null}
+                                    {#if charReward}
+                                        <OperatorCard
+                                            operator={charReward}
+                                            variant="small"
+                                            className="w-[60px] h-[75px]"
+                                        />
+                                    {:else if weaponReward}
+                                        <WeaponCard
+                                            weapon={weaponReward}
+                                            variant="small"
+                                            hideDarkness={true}
+                                            className="w-[60px] h-[60px]"
+                                        />
+                                    {:else if sItem}
+                                        <button
+                                            type="button"
+                                            class="shrink-0 cursor-pointer text-left focus:outline-none"
+                                            on:click={() => openItemModal(reward.id)}
+                                        >
+                                            <ItemStackCard
+                                                item={sItem}
+                                                amount={reward.count && Number(reward.count) > 0 ? Number(reward.count) : null}
+                                                size={CardSize.MICRO}
+                                                showTooltip={true}
+                                                showHoverEffect={true}
+                                            />
+                                        </button>
+                                    {:else}
+                                        <ItemTags size="md" rewards={[reward]} />
+                                    {/if}
+                                {/each}
                             </div>
                         {/if}
                     </div>
