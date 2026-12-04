@@ -989,7 +989,7 @@
                     <div class="flex flex-col gap-3">
                         {#each groupedLadderBosses as boss (boss.key)}
                             <div class="flex flex-col gap-1.5">
-                                <span class="text-xs sm:text-sm font-bold text-gray-700 dark:text-gray-300 select-none">
+                                <span class="text-xs sm:text-sm font-bold text-gray-700 dark:text-gray-300">
                                     {boss.title}
                                 </span>
                                 <div class="flex flex-wrap gap-1.5">
