@@ -40,7 +40,16 @@ export const rawEvents: GenericEventData[] = [
         layer: 3,
         type: "signIn",
         iconPosition: 20,
-        version: "1.0"
+        version: "1.0",
+        rewards: [
+            { day: 1, items: [{ id: "ticketgacha_special_single_lt_1_0_1", count: 1 }, { id: "item_gold", count: 10000 }] },
+            { day: 2, items: [{ id: "item_expcard_stage1_high", count: 5 }, { id: "item_gold", count: 10000 }] },
+            { day: 3, items: [{ id: "item_weapon_expcard_high", count: 5 }, { id: "item_gold", count: 10000 }] },
+            { day: 4, items: [{ id: "ticketgacha_special_single_lt_1_0_1", count: 2 }, { id: "item_char_skill_level_1_6", count: 30 }] },
+            { day: 5, items: [{ id: "item_expcard_stage2_high", count: 4 }, { id: "item_gold", count: 10000 }] },
+            { day: 6, items: [{ id: "item_weapon_expcard_high", count: 10 }, { id: "item_gold", count: 10000 }] },
+            { day: 7, items: [{ id: "ticketgacha_special_single_lt_1_0_1", count: 2 }, { id: "item_char_skill_level_7_12", count: 10 }] },
+        ]
     },
     {
         id: "ev3.1-v1.0",
@@ -53,7 +62,16 @@ export const rawEvents: GenericEventData[] = [
         layer: 3,
         type: "signIn",
         iconPosition: 20,
-        version: "1.0"
+        version: "1.0",
+        rewards: [
+            { day: 1, items: [{ id: "ticketgacha_special_single_lt_1_0_3", count: 1 }, { id: "item_gold", count: 10000 }] },
+            { day: 2, items: [{ id: "item_expcard_stage1_high", count: 5 }, { id: "item_gold", count: 10000 }] },
+            { day: 3, items: [{ id: "item_weapon_expcard_high", count: 5 }, { id: "item_gold", count: 10000 }] },
+            { day: 4, items: [{ id: "ticketgacha_special_single_lt_1_0_3", count: 2 }, { id: "item_char_skill_level_1_6", count: 30 }] },
+            { day: 5, items: [{ id: "item_expcard_stage2_high", count: 4 }, { id: "item_gold", count: 10000 }] },
+            { day: 6, items: [{ id: "item_weapon_expcard_high", count: 10 }, { id: "item_gold", count: 10000 }] },
+            { day: 7, items: [{ id: "ticketgacha_special_single_lt_1_0_3", count: 2 }, { id: "item_char_skill_level_7_12", count: 10 }] },
+        ]
     },
     {
         id: "ev3.2-v1.0",
@@ -67,7 +85,16 @@ export const rawEvents: GenericEventData[] = [
         layer: 3,
         type: "signIn",
         iconPosition: 20,
-        version: "1.0"
+        version: "1.0",
+        rewards: [
+            { day: 1, items: [{ id: "ticketgacha_special_single_lt_1_0_2", count: 1 }, { id: "item_gold", count: 10000 }] },
+            { day: 2, items: [{ id: "item_expcard_stage1_high", count: 5 }, { id: "item_gold", count: 10000 }] },
+            { day: 3, items: [{ id: "item_weapon_expcard_high", count: 5 }, { id: "item_gold", count: 10000 }] },
+            { day: 4, items: [{ id: "ticketgacha_special_single_lt_1_0_2", count: 2 }, { id: "item_char_skill_level_1_6", count: 30 }] },
+            { day: 5, items: [{ id: "item_expcard_stage2_high", count: 4 }, { id: "item_gold", count: 10000 }] },
+            { day: 6, items: [{ id: "item_weapon_expcard_high", count: 10 }, { id: "item_gold", count: 10000 }] },
+            { day: 7, items: [{ id: "ticketgacha_special_single_lt_1_0_2", count: 2 }, { id: "item_char_skill_level_7_12", count: 10 }] },
+        ]
     },
     {
         id: "ev4-v1.0",
@@ -108,7 +135,11 @@ export const rawEvents: GenericEventData[] = [
         layer: 7,
         type: "inGame",
         iconPosition: 53,
-        version: "1.0"
+        version: "1.0",
+        rewards: [
+            { id: "item_diamond", count: 1200 },
+            { id: "item_char_skill_crown" },
+        ]
     },
     {
         id: "ev7-v1.0",
@@ -121,7 +152,22 @@ export const rawEvents: GenericEventData[] = [
         layer: 8,
         type: "inGame",
         iconPosition: 52,
-        version: "1.0"
+        version: "1.0",
+        rewards: [
+            { id: "item_user_avatar_frame_activity_1" },
+            { id: "item_diamond" },
+            { id: "item_expcard_stage2_high" },
+            { id: "item_char_skill_crown" },
+            { id: "item_gold" },
+            { id: "item_char_break_stage_3_4" },
+            { id: "item_char_skill_level_7_12" },
+            { id: "item_weapon_expcard_high" },
+            { id: "item_weapon_break_high" },
+            { id: "item_expcard_stage1_high" },
+            { id: "item_char_break_stage_1_2" },
+            { id: "item_char_skill_level_1_6" },
+            { id: "item_weapon_break_low" },
+        ]
     },
     {
         id: "ev8-v1.0",
@@ -205,7 +251,11 @@ export const rawEvents: GenericEventData[] = [
         layer: 11,
         type: "web",
         iconPosition: 52,
-        version: "1.0"
+        version: "1.0",
+        rewards: [
+            { id: "item_diamond" },
+            { id: "item_gold" },
+        ]
     },
     {
         id: "ev14-v1.0",
@@ -220,7 +270,15 @@ export const rawEvents: GenericEventData[] = [
         type: "inGamePermanent",
         iconPosition: 52,
         isPermanent: true,
-        version: "1.0"
+        version: "1.0",
+        rewards: [
+            { id: "item_diamond" },
+            { id: "item_expcard_stage2_high" },
+            { id: "item_char_skill_crown" },
+            { id: "item_gold" },
+            { id: "item_char_skill_level_7_12" },
+            { id: "item_weapon_expcard_high" },
+        ]
     },
     {
         id: "ev16-v1.0",
@@ -234,7 +292,10 @@ export const rawEvents: GenericEventData[] = [
         layer: 8,
         type: "inGame",
         iconPosition: 40,
-        version: "1.0"
+        version: "1.0",
+        rewards: [
+            { id: "item_plant_crylplant_1_1" },
+        ]
     },
     {
         id: "ev17-v1.0",
@@ -248,7 +309,12 @@ export const rawEvents: GenericEventData[] = [
         layer: 11,
         type: "signIn",
         iconPosition: 40,
-        version: "1.0"
+        version: "1.0",
+        rewards: [
+            { day: 1, items: [{ id: "item_ticketgacha_standard_single", count: 1 }] },
+            { day: 2, items: [{ id: "item_ticketgacha_standard_single", count: 1 }] },
+            { day: 3, items: [{ id: "item_diamond", count: 500 }] },
+        ]
     },
     {
         id: "ev1-v1.1",
@@ -262,7 +328,13 @@ export const rawEvents: GenericEventData[] = [
         layer: 9,
         type: "inGame",
         iconPosition: 40,
-        version: "1.1"
+        version: "1.1",
+        rewards: [
+            { id: "item_diamond", count: 1200 },
+            { id: "item_expcard_stage2_high" },
+            { id: "item_char_skill_crown" },
+            { id: "item_gold" },
+        ]
     },
     {
         id: "ev2-v1.1",
@@ -275,7 +347,16 @@ export const rawEvents: GenericEventData[] = [
         layer: 8,
         type: "inGame",
         iconPosition: 40,
-        version: "1.1"
+        version: "1.1",
+        rewards: [
+            { id: "item_shot_sticker_activity_1" },
+            { id: "item_diamond" },
+            { id: "item_expcard_stage2_high" },
+            { id: "item_char_skill_crown" },
+            { id: "item_gold" },
+            { id: "item_char_skill_level_7_12" },
+            { id: "item_weapon_expcard_high" },
+        ]
     },
     {
         id: "ev3-v1.1",
@@ -288,7 +369,21 @@ export const rawEvents: GenericEventData[] = [
         layer: 7,
         type: "inGame",
         iconPosition: 47,
-        version: "1.1"
+        version: "1.1",
+        rewards: [
+            { id: "item_user_avatar_activity_3" },
+            { id: "item_diamond" },
+            { id: "item_case_bp_selfselect_skillsp_1" },
+            { id: "item_expcard_stage2_high" },
+            { id: "item_char_skill_crown" },
+            { id: "item_gold" },
+            { id: "item_char_break_stage_3_4" },
+            { id: "item_char_skill_level_7_12" },
+            { id: "item_weapon_expcard_high" },
+            { id: "item_weapon_break_high" },
+            { id: "item_char_break_stage_1_2" },
+            { id: "item_char_skill_level_1_6" },
+        ]
     },
     {
         id: "ev4-v1.1",
@@ -301,7 +396,21 @@ export const rawEvents: GenericEventData[] = [
         layer: 8,
         type: "inGame",
         iconPosition: 40,
-        version: "1.1"
+        version: "1.1",
+        rewards: [
+            { id: "item_user_avatar_activity_2" },
+            { id: "item_diamond" },
+            { id: "item_case_bp_selfselect_skillsp_1" },
+            { id: "item_expcard_stage2_high" },
+            { id: "item_char_skill_crown" },
+            { id: "item_gold" },
+            { id: "item_char_break_stage_3_4" },
+            { id: "item_char_skill_level_7_12" },
+            { id: "item_weapon_expcard_high" },
+            { id: "item_weapon_break_high" },
+            { id: "item_expcard_stage1_high" },
+            { id: "item_char_skill_level_1_6" },
+        ]
     },
     {
         id: "ev5-v1.1",
@@ -314,7 +423,11 @@ export const rawEvents: GenericEventData[] = [
         layer: 6,
         type: "mailEvent",
         iconPosition: 40,
-        version: "1.1"
+        version: "1.1",
+        rewards: [
+            { id: "ap_supply_lt_n" },
+            { id: "item_bp_double_reward" },
+        ]
     },
     {
         id: "ev6-v1.1",
@@ -328,7 +441,11 @@ export const rawEvents: GenericEventData[] = [
         layer: 6,
         type: "mailEvent",
         iconPosition: 40,
-        version: "1.1"
+        version: "1.1",
+        rewards: [
+            { id: "ap_supply_lt_n" },
+            { id: "item_bp_double_reward" },
+        ]
     },
     {
         id: "ev7-v1.1",
@@ -343,7 +460,15 @@ export const rawEvents: GenericEventData[] = [
         type: "inGamePermanent",
         iconPosition: 46,
         isPermanent: true,
-        version: "1.1"
+        version: "1.1",
+        rewards: [
+            { id: "item_diamond" },
+            { id: "item_expcard_stage2_high" },
+            { id: "item_char_skill_crown" },
+            { id: "item_gold" },
+            { id: "item_char_skill_level_7_12" },
+            { id: "item_weapon_expcard_high" },
+        ]
     },
     {
         id: "ev8-v1.1",
@@ -402,7 +527,16 @@ export const rawEvents: GenericEventData[] = [
         layer: 0,
         type: "signIn",
         iconPosition: 15,
-        version: "1.1"
+        version: "1.1",
+        rewards: [
+            { day: 1, items: [{ id: "ticketgacha_special_single_lt_1_1_1", count: 2 }, { id: "item_expcard_stage1_high", count: 5 }] },
+            { day: 2, items: [{ id: "ticketgacha_special_single_lt_1_1_1", count: 2 }, { id: "item_weapon_expcard_high", count: 5 }] },
+            { day: 3, items: [{ id: "ticketgacha_special_single_lt_1_1_1", count: 1 }, { id: "item_char_skill_level_1_6", count: 30 }] },
+            { day: 4, items: [{ id: "item_expcard_stage2_low", count: 20 }, { id: "item_expcard_stage1_high", count: 10 }] },
+            { day: 5, items: [{ id: "item_gold", count: 10000 }, { id: "item_weapon_expcard_high", count: 10 }] },
+            { day: 6, items: [{ id: "item_char_skill_level_7_12", count: 10 }, { id: "item_char_skill_level_1_6", count: 30 }] },
+            { day: 7, items: [{ id: "item_case_bp_selfselect_skillsp_1", count: 5 }, { id: "item_expcard_stage2_high", count: 5 }] },
+        ]
     },
     {
         id: "ev12-v1.1",
@@ -416,7 +550,16 @@ export const rawEvents: GenericEventData[] = [
         layer: 0,
         type: "signIn",
         iconPosition: 20,
-        version: "1.1"
+        version: "1.1",
+        rewards: [
+            { day: 1, items: [{ id: "ticketgacha_special_single_lt_1_1_2", count: 2 }, { id: "item_expcard_stage1_high", count: 5 }] },
+            { day: 2, items: [{ id: "ticketgacha_special_single_lt_1_1_2", count: 2 }, { id: "item_weapon_expcard_high", count: 5 }] },
+            { day: 3, items: [{ id: "ticketgacha_special_single_lt_1_1_2", count: 1 }, { id: "item_char_skill_level_1_6", count: 30 }] },
+            { day: 4, items: [{ id: "item_expcard_stage2_low", count: 20 }, { id: "item_expcard_stage1_high", count: 10 }] },
+            { day: 5, items: [{ id: "item_gold", count: 10000 }, { id: "item_weapon_expcard_high", count: 10 }] },
+            { day: 6, items: [{ id: "item_char_skill_level_7_12", count: 10 }, { id: "item_char_skill_level_1_6", count: 30 }] },
+            { day: 7, items: [{ id: "item_case_bp_selfselect_skillsp_1", count: 5 }, { id: "item_expcard_stage2_high", count: 5 }] },
+        ]
     },
     {
         id: "ev13-v1.1",
@@ -446,7 +589,11 @@ export const rawEvents: GenericEventData[] = [
         layer: 1,
         type: "inGame",
         iconPosition: 15,
-        version: "1.1"
+        version: "1.1",
+        rewards: [
+            { id: "item_diamond" },
+            { id: "item_gold" },
+        ]
     },
     {
         id: "ev15-v1.1",
@@ -460,7 +607,12 @@ export const rawEvents: GenericEventData[] = [
         layer: 1,
         type: "signIn",
         iconPosition: 50,
-        version: "1.1"
+        version: "1.1",
+        rewards: [
+            { day: 1, items: [{ id: "item_ticketgacha_standard_single", count: 1 }] },
+            { day: 2, items: [{ id: "item_ticketgacha_standard_single", count: 1 }] },
+            { day: 3, items: [{ id: "item_diamond", count: 500 }] },
+        ]
     },
     {
         id: "ev1-v1.2",
@@ -475,7 +627,13 @@ export const rawEvents: GenericEventData[] = [
         layer: 5,
         type: "inGame",
         iconPosition: 25,
-        version: "1.2"
+        version: "1.2",
+        rewards: [
+            { id: "item_diamond", count: 1200 },
+            { id: "item_char_skill_crown" },
+            { id: "item_expcard_stage2_high" },
+            { id: "item_gold" },
+        ]
     },
     {
         id: "ev2-v1.2",
@@ -490,7 +648,16 @@ export const rawEvents: GenericEventData[] = [
         layer: 5,
         type: "inGame",
         iconPosition: 50,
-        version: "1.2"
+        version: "1.2",
+        rewards: [
+            { id: "item_shot_sticker_activity_2" },
+            { id: "item_diamond" },
+            { id: "item_expcard_stage2_high" },
+            { id: "item_char_skill_crown" },
+            { id: "item_gold" },
+            { id: "item_char_skill_level_7_12" },
+            { id: "item_weapon_expcard_high" },
+        ]
     },
     {
         id: "ev3-v1.2",
@@ -505,7 +672,11 @@ export const rawEvents: GenericEventData[] = [
         layer: 7,
         type: "inGame",
         iconPosition: 50,
-        version: "1.2"
+        version: "1.2",
+        rewards: [
+            { id: "item_diamond", count: 1200 },
+            { id: "item_char_skill_crown" },
+        ]
     },
     {
         id: "ev4-v1.2",
@@ -519,7 +690,18 @@ export const rawEvents: GenericEventData[] = [
         layer: 7,
         type: "inGame",
         iconPosition: 50,
-        version: "1.2"
+        version: "1.2",
+        rewards: [
+            { id: "item_user_avatar_activity_4" },
+            { id: "item_diamond" },
+            { id: "item_char_skill_crown" },
+            { id: "item_case_bp_selfselect_skillsp_1" },
+            { id: "item_expcard_stage2_high" },
+            { id: "item_gold" },
+            { id: "item_char_break_stage_3_4" },
+            { id: "item_char_skill_level_7_12" },
+            { id: "item_weapon_expcard_high" },
+        ]
     },
     {
         id: "ev5-v1.2",
@@ -532,7 +714,11 @@ export const rawEvents: GenericEventData[] = [
         layer: 8,
         type: "mailEvent",
         iconPosition: 50,
-        version: "1.2"
+        version: "1.2",
+        rewards: [
+            { id: "ap_supply_lt_n" },
+            { id: "item_bp_double_reward" },
+        ]
     },
     {
         id: "ev6-v1.2",
@@ -546,7 +732,11 @@ export const rawEvents: GenericEventData[] = [
         layer: 8,
         type: "mailEvent",
         iconPosition: 50,
-        version: "1.2"
+        version: "1.2",
+        rewards: [
+            { id: "ap_supply_lt_n" },
+            { id: "item_bp_double_reward" },
+        ]
     },
     {
         id: "ev7-v1.2",
@@ -594,7 +784,16 @@ export const rawEvents: GenericEventData[] = [
         layer: 1,
         type: "signIn",
         iconPosition: 30,
-        version: "1.2"
+        version: "1.2",
+        rewards: [
+            { day: 1, items: [{ id: "ticketgacha_special_single_lt_1_2_1", count: 2 }, { id: "item_expcard_stage1_high", count: 5 }] },
+            { day: 2, items: [{ id: "ticketgacha_special_single_lt_1_2_1", count: 2 }, { id: "item_weapon_expcard_high", count: 5 }] },
+            { day: 3, items: [{ id: "ticketgacha_special_single_lt_1_2_1", count: 1 }, { id: "item_char_skill_level_1_6", count: 30 }] },
+            { day: 4, items: [{ id: "item_expcard_stage2_low", count: 20 }, { id: "item_expcard_stage1_high", count: 10 }] },
+            { day: 5, items: [{ id: "item_gold", count: 10000 }, { id: "item_weapon_expcard_high", count: 10 }] },
+            { day: 6, items: [{ id: "item_char_skill_level_7_12", count: 10 }, { id: "item_char_skill_level_1_6", count: 30 }] },
+            { day: 7, items: [{ id: "item_case_bp_selfselect_skillsp_1", count: 5 }, { id: "item_expcard_stage2_high", count: 5 }] },
+        ]
     },
     {
         id: "ev10-v1.2",
@@ -609,7 +808,16 @@ export const rawEvents: GenericEventData[] = [
         layer: 0,
         type: "signIn",
         iconPosition: 20,
-        version: "1.2"
+        version: "1.2",
+        rewards: [
+            { day: 1, items: [{ id: "ticketgacha_joint_single_lt_1_2_2", count: 2 }, { id: "item_expcard_stage1_high", count: 5 }] },
+            { day: 2, items: [{ id: "ticketgacha_joint_single_lt_1_2_2", count: 2 }, { id: "item_weapon_expcard_high", count: 5 }] },
+            { day: 3, items: [{ id: "ticketgacha_joint_single_lt_1_2_2", count: 1 }, { id: "item_char_skill_level_1_6", count: 30 }] },
+            { day: 4, items: [{ id: "item_expcard_stage2_low", count: 20 }, { id: "item_expcard_stage1_high", count: 10 }] },
+            { day: 5, items: [{ id: "item_gold", count: 10000 }, { id: "item_weapon_expcard_high", count: 10 }] },
+            { day: 6, items: [{ id: "item_char_skill_level_7_12", count: 10 }, { id: "item_char_skill_level_1_6", count: 30 }] },
+            { day: 7, items: [{ id: "item_case_bp_selfselect_skillsp_1", count: 5 }, { id: "item_expcard_stage2_high", count: 5 }] },
+        ]
     },
     {
         id: "ev11-v1.2",
@@ -624,7 +832,17 @@ export const rawEvents: GenericEventData[] = [
         layer: 3,
         type: "inGame",
         iconPosition: 10,
-        version: "1.2"
+        version: "1.2",
+        rewards: [
+            { id: "item_spaceship_exhibits_universe" },
+            { id: "item_diamond" },
+            { id: "item_char_skill_crown" },
+            { id: "item_expcard_stage2_high" },
+            { id: "item_gold" },
+            { id: "item_char_skill_level_7_12" },
+            { id: "item_expcard_stage1_high" },
+            { id: "item_char_skill_level_1_6" },
+        ]
     },
     {
         id: "ev12-v1.2",
@@ -639,7 +857,12 @@ export const rawEvents: GenericEventData[] = [
         layer: 4,
         type: "signIn",
         iconPosition: 10,
-        version: "1.2"
+        version: "1.2",
+        rewards: [
+            { day: 1, items: [{ id: "item_charpotentialup_chr_0004_pelica", count: 1 }, { id: "item_shot_sticker_activity_4", count: 1 }] },
+            { day: 2, items: [{ id: "item_diamond", count: 500 }, { id: "item_expcard_stage1_high", count: 15 }] },
+            { day: 3, items: [{ id: "item_user_avatar_frame_activity_4", count: 1 }, { id: "item_gold", count: 30000 }] },
+        ]
     },
     {
         id: "ev13-v1.2",
@@ -654,7 +877,41 @@ export const rawEvents: GenericEventData[] = [
         layer: 6,
         type: "inGame",
         iconPosition: 30,
-        version: "1.2"
+        version: "1.2",
+        rewards: [
+            { day: 1, items: [{ id: "item_diamond", count: 200 }, { id: "ap_supply_lt_n", count: 1 }, { id: "item_bp_double_reward", count: 4 }] },
+            { day: 2, items: [{ id: "item_diamond", count: 200 }, { id: "ap_supply_lt_n", count: 1 }, { id: "item_bp_double_reward", count: 4 }] },
+            { day: 3, items: [{ id: "item_diamond", count: 200 }, { id: "ap_supply_lt_n", count: 1 }, { id: "item_bp_double_reward", count: 4 }] },
+            { day: 4, items: [{ id: "item_diamond", count: 200 }, { id: "ap_supply_lt_n", count: 1 }, { id: "item_bp_double_reward", count: 4 }] },
+            { day: 5, items: [{ id: "item_diamond", count: 200 }, { id: "ap_supply_lt_n", count: 1 }, { id: "item_bp_double_reward", count: 4 }] },
+            { day: 6, items: [{ id: "item_diamond", count: 200 }, { id: "ap_supply_lt_n", count: 1 }, { id: "item_bp_double_reward", count: 4 }] },
+            { day: 7, items: [{ id: "item_diamond", count: 200 }, { id: "ap_supply_lt_n", count: 1 }, { id: "item_bp_double_reward", count: 4 }] },
+            { day: 8, items: [{ id: "item_diamond", count: 200 }, { id: "ap_supply_lt_n", count: 1 }, { id: "item_bp_double_reward", count: 4 }] },
+            { day: 9, items: [{ id: "item_diamond", count: 200 }, { id: "ap_supply_lt_n", count: 1 }, { id: "item_bp_double_reward", count: 4 }] },
+            { day: 10, items: [{ id: "item_diamond", count: 200 }, { id: "ap_supply_lt_n", count: 1 }, { id: "item_bp_double_reward", count: 4 }] },
+            { day: 11, items: [{ id: "item_diamond", count: 200 }, { id: "ap_supply_lt_n", count: 1 }, { id: "item_bp_double_reward", count: 4 }] },
+            { day: 12, items: [{ id: "item_diamond", count: 200 }, { id: "ap_supply_lt_n", count: 1 }, { id: "item_bp_double_reward", count: 4 }] },
+            { day: 13, items: [{ id: "item_diamond", count: 200 }, { id: "ap_supply_lt_n", count: 1 }, { id: "item_bp_double_reward", count: 4 }] },
+            { day: 14, items: [{ id: "item_diamond", count: 200 }, { id: "ap_supply_lt_n", count: 1 }, { id: "item_bp_double_reward", count: 4 }] },
+            { day: 15, items: [{ id: "item_diamond", count: 200 }, { id: "ap_supply_lt_n", count: 1 }, { id: "item_bp_double_reward", count: 4 }] },
+            { day: 16, items: [{ id: "item_diamond", count: 200 }, { id: "ap_supply_lt_n", count: 1 }, { id: "item_bp_double_reward", count: 4 }] },
+            { day: 17, items: [{ id: "item_diamond", count: 200 }, { id: "ap_supply_lt_n", count: 1 }, { id: "item_bp_double_reward", count: 4 }] },
+            { day: 18, items: [{ id: "item_diamond", count: 200 }, { id: "ap_supply_lt_n", count: 1 }, { id: "item_bp_double_reward", count: 4 }] },
+            { day: 19, items: [{ id: "item_diamond", count: 200 }, { id: "ap_supply_lt_n", count: 1 }, { id: "item_bp_double_reward", count: 4 }] },
+            { day: 20, items: [{ id: "item_diamond", count: 200 }, { id: "ap_supply_lt_n", count: 1 }, { id: "item_bp_double_reward", count: 4 }] },
+            { day: 21, items: [{ id: "item_diamond", count: 200 }, { id: "ap_supply_lt_n", count: 1 }, { id: "item_bp_double_reward", count: 4 }] },
+            { day: 22, items: [{ id: "item_diamond", count: 200 }, { id: "ap_supply_lt_n", count: 1 }, { id: "item_bp_double_reward", count: 4 }] },
+            { day: 23, items: [{ id: "item_diamond", count: 200 }, { id: "ap_supply_lt_n", count: 1 }, { id: "item_bp_double_reward", count: 4 }] },
+            { day: 24, items: [{ id: "item_diamond", count: 200 }, { id: "ap_supply_lt_n", count: 1 }, { id: "item_bp_double_reward", count: 4 }] },
+            { day: 25, items: [{ id: "item_diamond", count: 200 }, { id: "ap_supply_lt_n", count: 1 }, { id: "item_bp_double_reward", count: 4 }] },
+            { day: 26, items: [{ id: "item_diamond", count: 200 }, { id: "ap_supply_lt_n", count: 1 }, { id: "item_bp_double_reward", count: 4 }] },
+            { day: 27, items: [{ id: "item_diamond", count: 200 }, { id: "ap_supply_lt_n", count: 1 }, { id: "item_bp_double_reward", count: 4 }] },
+            { day: 28, items: [{ id: "item_diamond", count: 200 }, { id: "ap_supply_lt_n", count: 1 }, { id: "item_bp_double_reward", count: 4 }] },
+            { day: 29, items: [{ id: "item_diamond", count: 200 }, { id: "ap_supply_lt_n", count: 1 }, { id: "item_bp_double_reward", count: 4 }] },
+            { day: 30, items: [{ id: "item_diamond", count: 200 }, { id: "ap_supply_lt_n", count: 1 }, { id: "item_bp_double_reward", count: 4 }] },
+            { day: 31, items: [{ id: "item_diamond", count: 200 }, { id: "ap_supply_lt_n", count: 1 }, { id: "item_bp_double_reward", count: 4 }] },
+            { day: 32, items: [{ id: "item_diamond", count: 200 }, { id: "ap_supply_lt_n", count: 1 }, { id: "item_bp_double_reward", count: 4 }] },
+        ]
     },
     {
         id: "ev14-v1.2",
@@ -699,7 +956,11 @@ export const rawEvents: GenericEventData[] = [
         layer: 19,
         type: "inGame",
         iconPosition: 45,
-        version: "1.2"
+        version: "1.2",
+        rewards: [
+            { id: "item_diamond" },
+            { id: "item_gold" },
+        ]
     },
     {
         id: "ev17-v1.2",
@@ -714,7 +975,12 @@ export const rawEvents: GenericEventData[] = [
         layer: 1,
         type: "signIn",
         iconPosition: 45,
-        version: "1.2"
+        version: "1.2",
+        rewards: [
+            { day: 1, items: [{ id: "item_ticketgacha_standard_single", count: 1 }, { id: "item_gold", count: 5000 }] },
+            { day: 2, items: [{ id: "item_ticketgacha_standard_single", count: 1 }, { id: "item_gold", count: 5000 }] },
+            { day: 3, items: [{ id: "item_diamond", count: 500 }, { id: "item_gold", count: 5000 }] },
+        ]
     },
     {
         id: "ev1-v1.3",
@@ -729,7 +995,11 @@ export const rawEvents: GenericEventData[] = [
         layer: 5,
         type: "inGame",
         iconPosition: 53,
-        version: "1.3"
+        version: "1.3",
+        rewards: [
+            { id: "item_diamond", count: 1200 },
+            { id: "item_char_skill_crown" },
+        ]
     },
     {
         id: "ev2-v1.3",
@@ -743,7 +1013,11 @@ export const rawEvents: GenericEventData[] = [
         layer: 6,
         type: "inGame",
         iconPosition: 45,
-        version: "1.3"
+        version: "1.3",
+        rewards: [
+            { id: "ap_supply_lt_n" },
+            { id: "item_bp_double_reward" },
+        ]
     },
     {
         id: "ev3-v1.3",
@@ -758,7 +1032,27 @@ export const rawEvents: GenericEventData[] = [
         layer: 6,
         type: "inGame",
         iconPosition: 45,
-        version: "1.3"
+        version: "1.3",
+        rewards: [
+            { id: "item_user_avatar_activity_7" },
+            { id: "item_user_avatar_frame_activity_5" },
+            { id: "item_shot_sticker_activity_3" },
+            { id: "item_diamond", count: 2000 },
+            { id: "item_case_bp_selfselect_skillsp_1" },
+            { id: "item_char_skill_crown" },
+            { id: "item_expcard_stage2_high" },
+            { id: "item_char_skill_specialize_5" },
+            { id: "item_char_skill_specialize_4" },
+            { id: "item_char_skill_specialize_3" },
+            { id: "item_char_skill_specialize_2" },
+            { id: "item_char_skill_specialize_1" },
+            { id: "item_wpngem_enhance_dust" },
+            { id: "item_gold" },
+            { id: "item_char_break_stage_3_4" },
+            { id: "item_char_skill_level_7_12" },
+            { id: "item_weapon_expcard_high" },
+            { id: "item_weapon_break_high" },
+        ]
     },
     {
         id: "ev4-v1.3",
@@ -788,7 +1082,18 @@ export const rawEvents: GenericEventData[] = [
         layer: 8,
         type: "inGame",
         iconPosition: 51,
-        version: "1.3"
+        version: "1.3",
+        rewards: [
+            { id: "item_diamond", count: 1200 },
+            { id: "item_case_bp_selfselect_skillsp_1" },
+            { id: "item_char_skill_crown" },
+            { id: "item_expcard_stage2_high" },
+            { id: "item_gold" },
+            { id: "item_char_break_stage_3_4" },
+            { id: "item_char_skill_level_7_12" },
+            { id: "item_weapon_expcard_high" },
+            { id: "item_weapon_break_high" },
+        ]
     },
     {
         id: "ev6-v1.3",
@@ -803,7 +1108,22 @@ export const rawEvents: GenericEventData[] = [
         layer: 9,
         type: "inGame",
         iconPosition: 45,
-        version: "1.3"
+        version: "1.3",
+        rewards: [
+            { id: "item_user_avatar_frame_activity_3" },
+            { id: "item_diamond", count: 1500 },
+            { id: "item_char_skill_crown" },
+            { id: "item_expcard_stage2_high" },
+            { id: "item_gold" },
+            { id: "item_char_break_stage_3_4" },
+            { id: "item_char_skill_level_7_12" },
+            { id: "item_weapon_expcard_high" },
+            { id: "item_weapon_break_high" },
+            { id: "item_expcard_stage1_high" },
+            { id: "item_char_break_stage_1_2" },
+            { id: "item_char_skill_level_1_6" },
+            { id: "item_weapon_break_low" },
+        ]
     },
     {
         id: "ev7-v1.3",
@@ -819,7 +1139,11 @@ export const rawEvents: GenericEventData[] = [
         layer: 5,
         type: "inGame",
         iconPosition: 45,
-        version: "1.3"
+        version: "1.3",
+        rewards: [
+            { id: "ap_supply_lt_n" },
+            { id: "item_bp_double_reward" },
+        ]
     },
     {
         id: "ev8-v1.3",
@@ -882,7 +1206,16 @@ export const rawEvents: GenericEventData[] = [
         layer: 4,
         type: "signIn",
         iconPosition: 17,
-        version: "1.3"
+        version: "1.3",
+        rewards: [
+            { day: 1, items: [{ id: "ticketgacha_special_single_lt_1_3_1", count: 2 }, { id: "item_expcard_stage1_high", count: 5 }] },
+            { day: 2, items: [{ id: "ticketgacha_special_single_lt_1_3_1", count: 2 }, { id: "item_weapon_expcard_high", count: 5 }] },
+            { day: 3, items: [{ id: "ticketgacha_special_single_lt_1_3_1", count: 1 }, { id: "item_char_skill_level_1_6", count: 30 }] },
+            { day: 4, items: [{ id: "item_expcard_stage2_low", count: 20 }, { id: "item_expcard_stage1_high", count: 10 }] },
+            { day: 5, items: [{ id: "item_weapon_expcard_high", count: 10 }, { id: "item_gold", count: 10000 }] },
+            { day: 6, items: [{ id: "item_char_skill_level_7_12", count: 10 }, { id: "item_char_skill_level_1_6", count: 30 }] },
+            { day: 7, items: [{ id: "item_case_bp_selfselect_skillsp_1", count: 5 }, { id: "item_expcard_stage2_high", count: 5 }] },
+        ]
     },
     {
         id: "ev11-v1.3",
@@ -897,7 +1230,16 @@ export const rawEvents: GenericEventData[] = [
         layer: 4,
         type: "signIn",
         iconPosition: 20,
-        version: "1.3"
+        version: "1.3",
+        rewards: [
+            { day: 1, items: [{ id: "ticketgacha_special_single_lt_1_3_2", count: 2 }, { id: "item_expcard_stage1_high", count: 5 }] },
+            { day: 2, items: [{ id: "ticketgacha_special_single_lt_1_3_2", count: 2 }, { id: "item_weapon_expcard_high", count: 5 }] },
+            { day: 3, items: [{ id: "ticketgacha_special_single_lt_1_3_2", count: 1 }, { id: "item_char_skill_level_1_6", count: 30 }] },
+            { day: 4, items: [{ id: "item_expcard_stage2_low", count: 20 }, { id: "item_expcard_stage1_high", count: 10 }] },
+            { day: 5, items: [{ id: "item_weapon_expcard_high", count: 10 }, { id: "item_gold", count: 10000 }] },
+            { day: 6, items: [{ id: "item_char_skill_level_7_12", count: 10 }, { id: "item_char_skill_level_1_6", count: 30 }] },
+            { day: 7, items: [{ id: "item_case_bp_selfselect_skillsp_1", count: 5 }, { id: "item_expcard_stage2_high", count: 5 }] },
+        ]
     },
     {
         id: "ev12-v1.3",
@@ -913,7 +1255,12 @@ export const rawEvents: GenericEventData[] = [
         layer: 3,
         type: "signIn",
         iconPosition: 40,
-        version: "1.3"
+        version: "1.3",
+        rewards: [
+            { day: 1, items: [{ id: "item_ticketgacha_standard_single", count: 1 }, { id: "item_gold", count: 5000 }] },
+            { day: 2, items: [{ id: "item_ticketgacha_standard_single", count: 1 }, { id: "item_gold", count: 5000 }] },
+            { day: 3, items: [{ id: "item_diamond", count: 500 }, { id: "item_gold", count: 5000 }] },
+        ]
     },
     {
         id: "ev1-v1.4",
@@ -928,7 +1275,12 @@ export const rawEvents: GenericEventData[] = [
         layer: 11,
         type: "inGame",
         iconPosition: 48,
-        version: "1.4"
+        version: "1.4",
+        rewards: [
+            { day: 1, items: [{ id: "item_diamond", count: 3000 }] },
+            { day: 2, items: [{ id: "item_ticketgacha_standard_single", count: 5 }] },
+            { day: 3, items: [{ id: "wpn_sword_0026", count: 1 }] },
+        ]
     },
     {
         id: "ev2-v1.4",
@@ -958,7 +1310,11 @@ export const rawEvents: GenericEventData[] = [
         layer: 9,
         type: "inGame",
         iconPosition: 55,
-        version: "1.4"
+        version: "1.4",
+        rewards: [
+            { id: "item_diamond", count: 1200 },
+            { id: "item_char_skill_crown" },
+        ]
     },
     {
         id: "ev4-v1.4",
@@ -975,7 +1331,16 @@ export const rawEvents: GenericEventData[] = [
         type: "inGamePermanent",
         iconPosition: 55,
         version: "1.4",
-        isPermanent: true
+        isPermanent: true,
+        rewards: [
+            { id: "item_diamond" },
+            { id: "item_case_bp_selfselect_skillsp_1" },
+            { id: "item_case_bp_selfselect_skillsp_2" },
+            { id: "item_expcard_stage2_high" },
+            { id: "item_char_skill_crown" },
+            { id: "item_gold" },
+            { id: "item_char_skill_level_7_12" },
+        ]
     },
     {
         id: "ev5-v1.4",
@@ -989,7 +1354,23 @@ export const rawEvents: GenericEventData[] = [
         layer: 7,
         type: "inGame",
         iconPosition: 45,
-        version: "1.4"
+        version: "1.4",
+        rewards: [
+            { id: "item_user_avatar_frame_activity_6" },
+            { id: "item_diamond", count: 1200 },
+            { id: "item_case_bp_selfselect_skillsp_1" },
+            { id: "item_char_skill_crown" },
+            { id: "item_expcard_stage2_high" },
+            { id: "item_gold" },
+            { id: "item_char_break_stage_3_4" },
+            { id: "item_char_skill_level_7_12" },
+            { id: "item_weapon_expcard_high" },
+            { id: "item_weapon_break_high" },
+            { id: "item_expcard_stage1_high" },
+            { id: "item_char_break_stage_1_2" },
+            { id: "item_char_skill_level_1_6" },
+            { id: "item_weapon_break_low" },
+        ]
     },
     {
         id: "ev6-v1.4",
@@ -1003,7 +1384,11 @@ export const rawEvents: GenericEventData[] = [
         layer: 6,
         type: "inGame",
         iconPosition: 40,
-        version: "1.4"
+        version: "1.4",
+        rewards: [
+            { id: "ap_supply_lt_n" },
+            { id: "item_bp_double_reward" },
+        ]
     },
     {
         id: "ev7-v1.4",
@@ -1018,7 +1403,11 @@ export const rawEvents: GenericEventData[] = [
         layer: 6,
         type: "inGame",
         iconPosition: 40,
-        version: "1.4"
+        version: "1.4",
+        rewards: [
+            { id: "ap_supply_lt_n" },
+            { id: "item_bp_double_reward" },
+        ]
     },
     {
         id: "ev8-v1.4",
@@ -1064,6 +1453,18 @@ export const rawEvents: GenericEventData[] = [
         type: "inGame",
         iconPosition: 48,
         version: "1.4",
+        rewards: [
+            { id: "item_user_avatar_activity_8" },
+            { id: "item_diamond", count: 1600 },
+            { id: "item_case_bp_selfselect_skillsp_1" },
+            { id: "item_expcard_stage2_high" },
+            { id: "item_char_skill_crown" },
+            { id: "item_gold" },
+            { id: "item_char_break_stage_3_4" },
+            { id: "item_char_skill_level_7_12" },
+            { id: "item_weapon_expcard_high" },
+            { id: "item_weapon_break_high" },
+        ]
     },
     {
         id: "ev11-v1.4",
@@ -1079,7 +1480,15 @@ export const rawEvents: GenericEventData[] = [
         type: "inGamePermanent",
         iconPosition: 40,
         version: "1.4",
-        isPermanent: true
+        isPermanent: true,
+        rewards: [
+            { id: "item_diamond" },
+            { id: "item_expcard_stage2_high" },
+            { id: "item_char_skill_crown" },
+            { id: "item_gold" },
+            { id: "item_char_skill_level_7_12" },
+            { id: "item_weapon_expcard_high" },
+        ]
     },
     {
         id: "ev12-v1.4",
@@ -1111,7 +1520,16 @@ export const rawEvents: GenericEventData[] = [
         layer: 1,
         type: "signIn",
         iconPosition: 30,
-        version: "1.4"
+        version: "1.4",
+        rewards: [
+            { day: 1, items: [{ id: "ticketgacha_special_single_lt_1_4_1", count: 2 }, { id: "item_expcard_stage1_high", count: 5 }] },
+            { day: 2, items: [{ id: "ticketgacha_special_single_lt_1_4_1", count: 2 }, { id: "item_weapon_expcard_high", count: 5 }] },
+            { day: 3, items: [{ id: "ticketgacha_special_single_lt_1_4_1", count: 1 }, { id: "item_char_skill_level_1_6", count: 30 }] },
+            { day: 4, items: [{ id: "item_expcard_stage2_low", count: 20 }, { id: "item_expcard_stage1_high", count: 10 }] },
+            { day: 5, items: [{ id: "item_weapon_expcard_high", count: 10 }, { id: "item_gold", count: 10000 }] },
+            { day: 6, items: [{ id: "item_char_skill_level_7_12", count: 10 }, { id: "item_char_skill_level_1_6", count: 30 }] },
+            { day: 7, items: [{ id: "item_case_bp_selfselect_skillsp_1", count: 5 }, { id: "item_expcard_stage2_high", count: 5 }] },
+        ]
     },
     {
         id: "ev14-v1.4",
@@ -1129,7 +1547,10 @@ export const rawEvents: GenericEventData[] = [
         layer: 0,
         type: "web",
         iconPosition: 30,
-        version: "1.4"
+        version: "1.4",
+        rewards: [
+            { id: "item_diamond" },
+        ]
     },
     {
         id: "ev15-v1.4",
@@ -1144,7 +1565,16 @@ export const rawEvents: GenericEventData[] = [
         layer: 1,
         type: "signIn",
         iconPosition: 30,
-        version: "1.4"
+        version: "1.4",
+        rewards: [
+            { day: 1, items: [{ id: "ticketgacha_special_single_lt_1_4_2", count: 2 }, { id: "item_expcard_stage1_high", count: 5 }] },
+            { day: 2, items: [{ id: "ticketgacha_special_single_lt_1_4_2", count: 2 }, { id: "item_weapon_expcard_high", count: 5 }] },
+            { day: 3, items: [{ id: "ticketgacha_special_single_lt_1_4_2", count: 1 }, { id: "item_char_skill_level_1_6", count: 30 }] },
+            { day: 4, items: [{ id: "item_expcard_stage2_low", count: 20 }, { id: "item_expcard_stage1_high", count: 10 }] },
+            { day: 5, items: [{ id: "item_weapon_expcard_high", count: 10 }, { id: "item_gold", count: 10000 }] },
+            { day: 6, items: [{ id: "item_char_skill_level_7_12", count: 10 }, { id: "item_char_skill_level_1_6", count: 30 }] },
+            { day: 7, items: [{ id: "item_case_bp_selfselect_skillsp_1", count: 5 }, { id: "item_expcard_stage2_high", count: 5 }] },
+        ]
     },
     {
         id: "ev16-v1.4",
@@ -1159,7 +1589,12 @@ export const rawEvents: GenericEventData[] = [
         layer: 5,
         type: "signIn",
         iconPosition: 30,
-        version: "1.4"
+        version: "1.4",
+        rewards: [
+            { day: 1, items: [{ id: "item_ticketgacha_standard_single", count: 1 }, { id: "item_gold", count: 5000 }] },
+            { day: 2, items: [{ id: "item_ticketgacha_standard_single", count: 1 }, { id: "item_gold", count: 5000 }] },
+            { day: 3, items: [{ id: "item_diamond", count: 500 }, { id: "item_gold", count: 5000 }] },
+        ]
     },
     {
         id: "ev1-v1.5",
@@ -1174,7 +1609,11 @@ export const rawEvents: GenericEventData[] = [
         layer: 3,
         type: "inGame",
         iconPosition: 41,
-        version: "1.5"
+        version: "1.5",
+        rewards: [
+            { id: "item_diamond", count: 1200 },
+            { id: "item_char_skill_crown" },
+        ]
     },
     {
         id: "ev2-v1.5",
@@ -1189,7 +1628,18 @@ export const rawEvents: GenericEventData[] = [
         layer: 3,
         type: "inGame",
         iconPosition: 44,
-        version: "1.5"
+        version: "1.5",
+        rewards: [
+            { id: "item_diamond", count: 1200 },
+            { id: "item_expcard_stage2_high" },
+            { id: "item_gold" },
+            { id: "item_expcard_stage1_high" },
+            { id: "item_case_bp_selfselect_skillsp_1" },
+            { id: "item_char_skill_crown" },
+            { id: "item_weapon_expcard_high" },
+            { id: "item_char_skill_level_7_12" },
+            { id: "item_weapon_break_high" },
+        ]
     },
     {
         id: "ev3-v1.5",
@@ -1203,7 +1653,18 @@ export const rawEvents: GenericEventData[] = [
         layer: 2,
         type: "inGame",
         iconPosition: 45,
-        version: "1.5"
+        version: "1.5",
+        rewards: [
+            { id: "item_user_avatar_activity_9" },
+            { id: "item_diamond", count: 1600 },
+            { id: "item_char_skill_crown" },
+            { id: "item_case_bp_selfselect_skillsp_1" },
+            { id: "item_expcard_stage2_high" },
+            { id: "item_gold" },
+            { id: "item_char_break_stage_3_4" },
+            { id: "item_char_skill_level_7_12" },
+            { id: "item_weapon_expcard_high" },
+        ]
     },
     {
         id: "ev4-v1.5",
@@ -1219,7 +1680,11 @@ export const rawEvents: GenericEventData[] = [
         layer: 6,
         type: "inGame",
         iconPosition: 50,
-        version: "1.5"
+        version: "1.5",
+        rewards: [
+            { id: "ap_supply_lt_n" },
+            { id: "item_bp_double_reward" },
+        ]
     },
     {
         id: "ev5-v1.5",
@@ -1235,7 +1700,11 @@ export const rawEvents: GenericEventData[] = [
         layer: 1,
         type: "inGame",
         iconPosition: 50,
-        version: "1.5"
+        version: "1.5",
+        rewards: [
+            { id: "ap_supply_lt_n" },
+            { id: "item_bp_double_reward" },
+        ]
     },
     {
         id: "ev6-v1.5",
@@ -1250,7 +1719,12 @@ export const rawEvents: GenericEventData[] = [
         layer: 4,
         type: "inGame",
         iconPosition: 47,
-        version: "1.5"
+        version: "1.5",
+        rewards: [
+            { id: "chr_0038_purrche" },
+            { id: "item_charpotentialup_chr_0038_purrche" },
+            { id: "wpn_sword_0023" },
+        ]
     },
     {
         id: "ev7-v1.5",
@@ -1265,7 +1739,11 @@ export const rawEvents: GenericEventData[] = [
         layer: 5,
         type: "inGame",
         iconPosition: 45,
-        version: "1.5"
+        version: "1.5",
+        rewards: [
+            { id: "item_diamond", count: 1200 },
+            { id: "item_char_skill_crown" },
+        ]
     },
     {
         id: "ev8-v1.5",
@@ -1280,7 +1758,16 @@ export const rawEvents: GenericEventData[] = [
         layer: 2,
         type: "signIn",
         iconPosition: 30,
-        version: "1.5"
+        version: "1.5",
+        rewards: [
+            { day: 1, items: [{ id: "item_diamond", count: 500 }, { id: "item_expcard_stage1_high", count: 5 }] },
+            { day: 2, items: [{ id: "item_ap_supply_activity_wuling_racing", count: 1 }, { id: "item_weapon_expcard_high", count: 5 }] },
+            { day: 3, items: [{ id: "item_diamond", count: 500 }, { id: "item_char_skill_level_1_6", count: 30 }] },
+            { day: 4, items: [{ id: "item_ap_supply_activity_wuling_racing", count: 1 }, { id: "item_expcard_stage2_low", count: 20 }] },
+            { day: 5, items: [{ id: "item_diamond", count: 500 }, { id: "item_gold", count: 30000 }] },
+            { day: 6, items: [{ id: "item_ap_supply_activity_wuling_racing", count: 1 }, { id: "item_char_skill_level_7_12", count: 15 }] },
+            { day: 7, items: [{ id: "item_user_avatar_activity_11", count: 1 }, { id: "item_case_bp_selfselect_skillsp_1", count: 5 }] },
+        ]
     },
     {
         id: "ev9-v1.5",
@@ -1295,7 +1782,21 @@ export const rawEvents: GenericEventData[] = [
         layer: 6,
         type: "inGame",
         iconPosition: 45,
-        version: "1.5"
+        version: "1.5",
+        rewards: [
+            { id: "item_user_avatar_frame_activity_7" },
+            { id: "item_diamond", count: 1200 },
+            { id: "item_case_bp_selfselect_skillsp_1" },
+            { id: "item_ap_supply_activity_wuling_racing" },
+            { id: "item_char_skill_crown" },
+            { id: "item_expcard_stage2_high" },
+            { id: "item_gold" },
+            { id: "item_expcard_stage2_low" },
+            { id: "item_char_skill_level_7_12" },
+            { id: "item_weapon_expcard_high" },
+            { id: "item_expcard_stage1_high" },
+            { id: "item_char_skill_level_1_6" },
+        ]
     },
     {
         id: "ev10-v1.5",
@@ -1310,7 +1811,11 @@ export const rawEvents: GenericEventData[] = [
         layer: 0,
         type: "web",
         iconPosition: 30,
-        version: "1.5"
+        version: "1.5",
+        rewards: [
+            { id: "item_diamond" },
+            { id: "item_gold" },
+        ]
     },
     {
         id: "ev11-v1.5",
@@ -1402,7 +1907,16 @@ export const rawEvents: GenericEventData[] = [
         layer: 1,
         type: "signIn",
         iconPosition: 30,
-        version: "1.5"
+        version: "1.5",
+        rewards: [
+            { day: 1, items: [{ id: "ticketgacha_special_single_lt_1_5_1", count: 2 }, { id: "item_expcard_stage1_high", count: 5 }] },
+            { day: 2, items: [{ id: "ticketgacha_special_single_lt_1_5_1", count: 2 }, { id: "item_weapon_expcard_high", count: 5 }] },
+            { day: 3, items: [{ id: "ticketgacha_special_single_lt_1_5_1", count: 1 }, { id: "item_char_skill_level_1_6", count: 30 }] },
+            { day: 4, items: [{ id: "item_expcard_stage2_low", count: 20 }, { id: "item_expcard_stage1_high", count: 10 }] },
+            { day: 5, items: [{ id: "item_weapon_expcard_high", count: 10 }, { id: "item_gold", count: 10000 }] },
+            { day: 6, items: [{ id: "item_char_skill_level_7_12", count: 10 }, { id: "item_char_skill_level_1_6", count: 30 }] },
+            { day: 7, items: [{ id: "item_case_bp_selfselect_skillsp_1", count: 5 }, { id: "item_expcard_stage2_high", count: 5 }] },
+        ]
     },
     {
         id: "ev17-v1.5",
@@ -1417,7 +1931,12 @@ export const rawEvents: GenericEventData[] = [
         layer: 12,
         type: "signIn",
         iconPosition: 30,
-        version: "1.5"
+        version: "1.5",
+        rewards: [
+            { day: 1, items: [{ id: "item_ticketgacha_standard_single", count: 1 }, { id: "item_gold", count: 5000 }] },
+            { day: 2, items: [{ id: "item_ticketgacha_standard_single", count: 1 }, { id: "item_gold", count: 5000 }] },
+            { day: 3, items: [{ id: "item_diamond", count: 500 }, { id: "item_gold", count: 5000 }] },
+        ]
     },
     {
         id: "ev1-v1.6",
@@ -1433,7 +1952,17 @@ export const rawEvents: GenericEventData[] = [
         layer: 9,
         type: "inGame",
         iconPosition: 43,
-        version: "1.6"
+        version: "1.6",
+        rewards: [
+            { id: "item_diamond", count: 1000 },
+            { id: "item_char_skill_crown" },
+            { id: "item_case_bp_selfselect_skillsp_2" },
+            { id: "item_expcard_stage2_high" },
+            { id: "item_weapon_expcard_high" },
+            { id: "item_char_skill_level_7_12" },
+            { id: "item_char_break_stage_3_4" },
+            { id: "item_gold" },
+        ]
     },
     {
         id: "ev2-v1.6",
@@ -1448,7 +1977,11 @@ export const rawEvents: GenericEventData[] = [
         layer: 1,
         type: "inGame",
         iconPosition: 50,
-        version: "1.6"
+        version: "1.6",
+        rewards: [
+            { id: "item_diamond", count: 1200 },
+            { id: "item_char_skill_crown" },
+        ]
     },
     {
         id: "ev3-v1.6",
@@ -1462,7 +1995,22 @@ export const rawEvents: GenericEventData[] = [
         layer: 8,
         type: "inGame",
         iconPosition: 48,
-        version: "1.6"
+        version: "1.6",
+        rewards: [
+            { id: "item_user_avatar_frame_activity_8" },
+            { id: "item_diamond", count: 1500 },
+            { id: "item_char_skill_crown" },
+            { id: "item_expcard_stage2_high" },
+            { id: "item_gold" },
+            { id: "item_char_break_stage_3_4" },
+            { id: "item_char_skill_level_7_12" },
+            { id: "item_weapon_expcard_high" },
+            { id: "item_weapon_break_high" },
+            { id: "item_expcard_stage1_high" },
+            { id: "item_char_break_stage_1_2" },
+            { id: "item_char_skill_level_1_6" },
+            { id: "item_weapon_break_low" },
+        ]
     },
     {
         id: "ev4-v1.6",
@@ -1476,7 +2024,23 @@ export const rawEvents: GenericEventData[] = [
         layer: 5,
         type: "inGame",
         iconPosition: 43,
-        version: "1.6"
+        version: "1.6",
+        rewards: [
+            { id: "item_user_avatar_activity_10" },
+            { id: "item_diamond", count: 1200 },
+            { id: "item_case_bp_selfselect_skillsp_2" },
+            { id: "item_char_skill_crown" },
+            { id: "item_expcard_stage2_high" },
+            { id: "item_gold" },
+            { id: "item_char_break_stage_3_4" },
+            { id: "item_char_skill_level_7_12" },
+            { id: "item_weapon_expcard_high" },
+            { id: "item_weapon_break_high" },
+            { id: "item_expcard_stage1_high" },
+            { id: "item_char_break_stage_1_2" },
+            { id: "item_char_skill_level_1_6" },
+            { id: "item_weapon_break_low" },
+        ]
     },
     {
         id: "ev5-v1.6",
@@ -1490,7 +2054,11 @@ export const rawEvents: GenericEventData[] = [
         layer: 4,
         type: "inGame",
         iconPosition: 10,
-        version: "1.6"
+        version: "1.6",
+        rewards: [
+            { id: "ap_supply_lt_n" },
+            { id: "item_bp_double_reward" },
+        ]
     },
     {
         id: "ev6-v1.6",
@@ -1504,7 +2072,28 @@ export const rawEvents: GenericEventData[] = [
         layer: 4,
         type: "inGame",
         iconPosition: 30,
-        version: "1.6"
+        version: "1.6",
+        rewards: [
+            { id: "item_user_avatar_activity_13" },
+            { id: "item_user_avatar_frame_activity_9" },
+            { id: "item_shot_sticker_activity_5" },
+            { id: "item_diamond", count: 2000 },
+            { id: "item_case_bp_selfselect_skillsp_2" },
+            { id: "item_char_skill_crown" },
+            { id: "item_expcard_stage2_high" },
+            { id: "item_char_skill_specialize_6" },
+            { id: "item_char_skill_specialize_5" },
+            { id: "item_char_skill_specialize_4" },
+            { id: "item_char_skill_specialize_3" },
+            { id: "item_char_skill_specialize_2" },
+            { id: "item_char_skill_specialize_1" },
+            { id: "item_wpngem_enhance_dust" },
+            { id: "item_gold" },
+            { id: "item_char_break_stage_3_4" },
+            { id: "item_char_skill_level_7_12" },
+            { id: "item_weapon_expcard_high" },
+            { id: "item_weapon_break_high" },
+        ]
     },
     {
         id: "ev7-v1.6",
@@ -1518,7 +2107,11 @@ export const rawEvents: GenericEventData[] = [
         layer: 3,
         type: "inGame",
         iconPosition: 45,
-        version: "1.6"
+        version: "1.6",
+        rewards: [
+            { id: "item_diamond" },
+            { id: "item_gold" },
+        ]
     },
     {
         id: "ev8-v1.6",
@@ -1594,6 +2187,14 @@ export const rawEvents: GenericEventData[] = [
         type: "inGamePermanent",
         iconPosition: 40,
         version: "1.6",
+        rewards: [
+            { id: "item_diamond" },
+            { id: "item_expcard_stage2_high" },
+            { id: "item_char_skill_crown" },
+            { id: "item_gold" },
+            { id: "item_char_skill_level_7_12" },
+            { id: "item_weapon_expcard_high" },
+        ]
     },
     {
         id: "ev10-v1.6",
@@ -1625,7 +2226,11 @@ export const rawEvents: GenericEventData[] = [
         layer: 8,
         type: "inGame",
         iconPosition: 40,
-        version: "1.6"
+        version: "1.6",
+        rewards: [
+            { id: "ap_supply_lt_n" },
+            { id: "item_bp_double_reward" },
+        ]
     },
     {
         id: "ev12-v1.6",
@@ -1640,7 +2245,16 @@ export const rawEvents: GenericEventData[] = [
         layer: 0,
         type: "signIn",
         iconPosition: 27,
-        version: "1.6"
+        version: "1.6",
+        rewards: [
+            { day: 1, items: [{ id: "ticketgacha_special_single_lt_1_6_1", count: 2 }, { id: "item_expcard_stage1_high", count: 5 }] },
+            { day: 2, items: [{ id: "ticketgacha_special_single_lt_1_6_1", count: 2 }, { id: "item_weapon_expcard_high", count: 5 }] },
+            { day: 3, items: [{ id: "ticketgacha_special_single_lt_1_6_1", count: 1 }, { id: "item_char_skill_level_1_6", count: 30 }] },
+            { day: 4, items: [{ id: "item_expcard_stage2_low", count: 20 }, { id: "item_expcard_stage1_high", count: 10 }] },
+            { day: 5, items: [{ id: "item_weapon_expcard_high", count: 10 }, { id: "item_gold", count: 10000 }] },
+            { day: 6, items: [{ id: "item_char_skill_level_7_12", count: 10 }, { id: "item_char_skill_level_1_6", count: 30 }] },
+            { day: 7, items: [{ id: "item_case_bp_selfselect_skillsp_2", count: 5 }, { id: "item_expcard_stage2_high", count: 5 }] },
+        ]
     },
     {
         id: "ev13-v1.6",
@@ -1655,7 +2269,16 @@ export const rawEvents: GenericEventData[] = [
         layer: 0,
         type: "signIn",
         iconPosition: 27,
-        version: "1.6"
+        version: "1.6",
+        rewards: [
+            { day: 1, items: [{ id: "ticketgacha_special_single_lt_1_6_2", count: 2 }, { id: "item_expcard_stage1_high", count: 5 }] },
+            { day: 2, items: [{ id: "ticketgacha_special_single_lt_1_6_2", count: 2 }, { id: "item_weapon_expcard_high", count: 5 }] },
+            { day: 3, items: [{ id: "ticketgacha_special_single_lt_1_6_2", count: 1 }, { id: "item_char_skill_level_1_6", count: 30 }] },
+            { day: 4, items: [{ id: "item_expcard_stage2_low", count: 20 }, { id: "item_expcard_stage1_high", count: 10 }] },
+            { day: 5, items: [{ id: "item_weapon_expcard_high", count: 10 }, { id: "item_gold", count: 10000 }] },
+            { day: 6, items: [{ id: "item_char_skill_level_7_12", count: 10 }, { id: "item_char_skill_level_1_6", count: 30 }] },
+            { day: 7, items: [{ id: "item_case_bp_selfselect_skillsp_2", count: 5 }, { id: "item_expcard_stage2_high", count: 5 }] },
+        ]
     },
     {
         id: "ev14-v1.6",
@@ -1670,7 +2293,12 @@ export const rawEvents: GenericEventData[] = [
         layer: 1,
         type: "signIn",
         iconPosition: 27,
-        version: "1.6"
+        version: "1.6",
+        rewards: [
+            { day: 1, items: [{ id: "item_ticketgacha_standard_single", count: 1 }, { id: "item_char_skill_level_7_12", count: 5 }] },
+            { day: 2, items: [{ id: "item_ticketgacha_standard_single", count: 1 }, { id: "item_diamond", count: 500 }] },
+            { day: 3, items: [{ id: "ap_supply_lt_n", count: 1 }, { id: "item_bp_double_reward", count: 2 }] },
+        ]
     },
     {
         id: "ev1-v1.7",
@@ -1685,7 +2313,16 @@ export const rawEvents: GenericEventData[] = [
         layer: 0,
         type: "signIn",
         iconPosition: 17,
-        version: "1.7"
+        version: "1.7",
+        rewards: [
+            { day: 1, items: [{ id: "ticketgacha_special_single_lt_1_7_1", count: 2 }, { id: "item_expcard_stage1_high", count: 5 }] },
+            { day: 2, items: [{ id: "ticketgacha_special_single_lt_1_7_1", count: 2 }, { id: "item_weapon_expcard_high", count: 5 }] },
+            { day: 3, items: [{ id: "ticketgacha_special_single_lt_1_7_1", count: 1 }, { id: "item_char_skill_level_1_6", count: 30 }] },
+            { day: 4, items: [{ id: "item_expcard_stage2_low", count: 20 }, { id: "item_expcard_stage1_high", count: 10 }] },
+            { day: 5, items: [{ id: "item_weapon_expcard_high", count: 10 }, { id: "item_gold", count: 10000 }] },
+            { day: 6, items: [{ id: "item_char_skill_level_7_12", count: 10 }, { id: "item_char_skill_level_1_6", count: 30 }] },
+            { day: 7, items: [{ id: "item_case_bp_selfselect_skillsp_2", count: 5 }, { id: "item_expcard_stage2_high", count: 5 }] },
+        ]
     },
     {
         id: "ev2-v1.7",
@@ -1701,7 +2338,18 @@ export const rawEvents: GenericEventData[] = [
         layer: 1,
         type: "inGame",
         iconPosition: 45,
-        version: "1.7"
+        version: "1.7",
+        rewards: [
+            { id: "item_diamond", count: 1000 },
+            { id: "item_char_skill_crown" },
+            { id: "item_case_bp_selfselect_skillsp_2" },
+            { id: "item_expcard_stage2_high" },
+            { id: "item_weapon_expcard_high" },
+            { id: "item_char_skill_level_7_12" },
+            { id: "item_char_break_stage_3_4" },
+            { id: "item_gold" },
+            { id: "item_equip_prime_enhance_wuling" },
+        ]
     },
     {
         id: "ev3-v1.7",
@@ -1731,7 +2379,23 @@ export const rawEvents: GenericEventData[] = [
         layer: 4,
         type: "inGame",
         iconPosition: 55,
-        version: "1.7"
+        version: "1.7",
+        rewards: [
+            { id: "item_user_avatar_frame_activity_takestwo_2" },
+            { id: "item_diamond", count: 1200 },
+            { id: "item_case_bp_selfselect_skillsp_2" },
+            { id: "item_char_skill_crown" },
+            { id: "item_expcard_stage2_high" },
+            { id: "item_gold" },
+            { id: "item_char_break_stage_3_4" },
+            { id: "item_char_skill_level_7_12" },
+            { id: "item_weapon_expcard_high" },
+            { id: "item_weapon_break_high" },
+            { id: "item_expcard_stage1_high" },
+            { id: "item_char_break_stage_1_2" },
+            { id: "item_char_skill_level_1_6" },
+            { id: "item_weapon_break_low" },
+        ]
     },
     {
         id: "ev5-v1.7",
@@ -1746,7 +2410,11 @@ export const rawEvents: GenericEventData[] = [
         layer: 5,
         type: "inGame",
         iconPosition: 30,
-        version: "1.7"
+        version: "1.7",
+        rewards: [
+            { id: "mimino" },
+            { id: "starOfTomorrow" },
+        ]
     },
     {
         id: "ev6-v1.7",
@@ -1761,7 +2429,11 @@ export const rawEvents: GenericEventData[] = [
         layer: 6,
         type: "inGame",
         iconPosition: 45,
-        version: "1.7"
+        version: "1.7",
+        rewards: [
+            { id: "item_diamond", count: 1200 },
+            { id: "item_char_skill_crown" },
+        ]
     },
     {
         id: "ev7-v1.7",
@@ -1775,7 +2447,11 @@ export const rawEvents: GenericEventData[] = [
         layer: 7,
         type: "inGame",
         iconPosition: 50,
-        version: "1.7"
+        version: "1.7",
+        rewards: [
+            { id: "ap_supply_lt_n" },
+            { id: "item_bp_double_reward" },
+        ]
     },
     {
         id: "ev8-v1.7",
@@ -1790,7 +2466,11 @@ export const rawEvents: GenericEventData[] = [
         layer: 7,
         type: "inGame",
         iconPosition: 50,
-        version: "1.7"
+        version: "1.7",
+        rewards: [
+            { id: "ap_supply_lt_n" },
+            { id: "item_bp_double_reward" },
+        ]
     },
     {
         id: "ev9-v1.7",
@@ -1805,7 +2485,11 @@ export const rawEvents: GenericEventData[] = [
         layer: 6,
         type: "inGame",
         iconPosition: 35,
-        version: "1.7"
+        version: "1.7",
+        rewards: [
+            { id: "item_diamond" },
+            { id: "item_gold" },
+        ]
     },
     {
         id: "ev10-v1.7",
@@ -1820,7 +2504,16 @@ export const rawEvents: GenericEventData[] = [
         layer: 2,
         type: "inGame",
         iconPosition: 50,
-        version: "1.7"
+        version: "1.7",
+        rewards: [
+            { id: "item_diamond" },
+            { id: "item_case_bp_selfselect_skillsp_1" },
+            { id: "item_case_bp_selfselect_skillsp_2" },
+            { id: "item_expcard_stage2_high" },
+            { id: "item_char_skill_crown" },
+            { id: "item_gold" },
+            { id: "item_char_skill_level_7_12" },
+        ]
     },
     {
         id: "ev10-2-v1.7",
@@ -1835,7 +2528,16 @@ export const rawEvents: GenericEventData[] = [
         layer: 2,
         type: "inGame",
         iconPosition: 50,
-        version: "1.7"
+        version: "1.7",
+        rewards: [
+            { id: "item_diamond" },
+            { id: "item_case_bp_selfselect_skillsp_1" },
+            { id: "item_case_bp_selfselect_skillsp_2" },
+            { id: "item_expcard_stage2_high" },
+            { id: "item_char_skill_crown" },
+            { id: "item_gold" },
+            { id: "item_char_skill_level_7_12" },
+        ]
     },
     {
         id: "ev11-v1.7",
@@ -1851,7 +2553,15 @@ export const rawEvents: GenericEventData[] = [
         type: "inGamePermanent",
         iconPosition: 50,
         version: "1.7",
-        isPermanent: true
+        isPermanent: true,
+        rewards: [
+            { id: "item_diamond" },
+            { id: "item_expcard_stage2_high" },
+            { id: "item_char_skill_crown" },
+            { id: "item_gold" },
+            { id: "item_char_skill_level_7_12" },
+            { id: "item_weapon_expcard_high" },
+        ]
     },
     {
         id: "ev12-v1.7",
@@ -1878,7 +2588,7 @@ export const rawEvents: GenericEventData[] = [
         endTime: "2027-01-06 17:00:00",
         endTimeAsia: "2027-01-07 04:00:00",
         icon: "ev13-v1.7.webp",
-        url: "",
+        url: "https://x.com/AKEndfield/status/2127613666363396280?a=bQmtKwABdF5U6A4dlY0&s=20",
         color: "#BE1E21",
         layer: 9,
         type: "inGamePermanent",
