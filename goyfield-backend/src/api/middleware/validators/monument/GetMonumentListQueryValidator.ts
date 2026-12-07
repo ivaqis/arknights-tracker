@@ -27,9 +27,17 @@ export class GetMonumentListQueryValidator extends Validator<GetMonumentListQuer
             this.getRecordsOnPageRule(),
             this.getCharsFilterRule(),
             this.getCharCountFilterRule(),
+            this.getWithVideoRule(),
             this.getIncludeCharsRule(),
             this.getExcludeCharsRule()
         ];
+    }
+
+    private static getWithVideoRule(): ValidationRule<GetMonumentListQuery> {
+        return new ValidationRule(
+            item => item.withVideo === undefined || item.withVideo === "true" || item.withVideo === "false",
+            "withVideo must be true or false"
+        );
     }
 
     private static getIncludeCharsRule(): ValidationRule<GetMonumentListQuery> {

@@ -3921,7 +3921,9 @@
     "error_video_too_short": "Video duration is shorter than clear time",
     "error_video_too_long": "Video duration exceeds allowed limit (+2 minutes)",
     "error_api_key_missing": "YouTube API is not configured on server",
-    "error_generic": "Failed to attach video"
+    "error_generic": "Failed to attach video",
+    "select_run_title": "Select a run",
+    "select_run_empty": "No cleared runs available"
   },
   "profile": {
     "title": "Player Profile",

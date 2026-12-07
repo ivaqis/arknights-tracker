@@ -882,7 +882,9 @@
     "error_video_too_short": "Długość wideo jest krótsza niż czas przejścia",
     "error_video_too_long": "Długość wideo przekracza dozwolony limit (+2 minuty)",
     "error_api_key_missing": "YouTube API nie jest skonfigurowane na serwerze",
-    "error_generic": "Nie udało się dodać wideo"
+    "error_generic": "Nie udało się dodać wideo",
+    "select_run_title": "Wybierz przejście",
+    "select_run_empty": "Brak dostępnych ukończonych przejść"
   },
   "profile": {
     "title": "Profil Gracza",

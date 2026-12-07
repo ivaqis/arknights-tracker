@@ -58,7 +58,7 @@ export class GetMonumentRun extends Controller<
             avatarId: profile.avatarId.initValue,
             level: gameProfile.level.initValue,
             serverId: gameProfile.serverId,
-            recordData: MonumentLeaderboardRun.createFromRecord(record.id, record.data).getEntity()
+            recordData: MonumentLeaderboardRun.createFromRecord(record.id, record.data, record.videoUrl).getEntity()
         };
     }
 }

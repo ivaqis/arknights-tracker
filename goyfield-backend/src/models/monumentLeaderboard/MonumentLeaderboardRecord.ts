@@ -14,9 +14,10 @@ export class MonumentLeaderboardRecord implements IEntityClass<MonumentLeaderboa
     private readonly _dungeonId: string;
     private readonly _ts: string;
     private readonly _passTs: number;
+    private readonly _videoUrl: string | null;
     private readonly _chars: MonumentLeaderboardChar[];
 
-    private constructor(uid: string, avatarId: string | null, level: number, serverId: string, recordId: string, dungeonId: string, ts: string, passTs: number, chars: MonumentLeaderboardChar[]) {
+    private constructor(uid: string, avatarId: string | null, level: number, serverId: string, recordId: string, dungeonId: string, ts: string, passTs: number, videoUrl: string | null, chars: MonumentLeaderboardChar[]) {
         this._uid = uid;
         this._avatarId = avatarId;
         this._level = level;
@@ -25,6 +26,7 @@ export class MonumentLeaderboardRecord implements IEntityClass<MonumentLeaderboa
         this._dungeonId = dungeonId;
         this._ts = ts;
         this._passTs = passTs;
+        this._videoUrl = videoUrl;
         this._chars = chars;
     }
 
@@ -38,6 +40,7 @@ export class MonumentLeaderboardRecord implements IEntityClass<MonumentLeaderboa
             entity.dungeonId,
             entity.ts,
             entity.passTs,
+            entity.videoUrl ?? null,
             entity.chars.map(MonumentLeaderboardChar.createFromEntity)
         );
     }
@@ -55,6 +58,7 @@ export class MonumentLeaderboardRecord implements IEntityClass<MonumentLeaderboa
             record.dungeonId,
             record.data.ts,
             record.data.passTS,
+            record.videoUrl,
             record.data.chars.map(MonumentLeaderboardChar.createFromRecord)
         );
     }
@@ -69,6 +73,7 @@ export class MonumentLeaderboardRecord implements IEntityClass<MonumentLeaderboa
             dungeonId: this._dungeonId,
             ts: this._ts,
             passTs: this._passTs,
+            videoUrl: this._videoUrl,
             chars: this._chars.map(char => char.getEntity())
         };
     }

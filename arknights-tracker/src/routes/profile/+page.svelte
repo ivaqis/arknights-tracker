@@ -1140,6 +1140,12 @@
                                     <MonumentWidget
                                         {activeAccount}
                                         hasBackground={!!profile?.background}
+                                        isOwner={true}
+                                        on:videoUpdated={(e) => {
+                                            const list = activeAccount?.info?.monument || activeAccount?.monument;
+                                            const r = Array.isArray(list) ? list.find((x) => x.id === e.detail.recordId) : null;
+                                            if (r) r.videoUrl = e.detail.videoUrl;
+                                        }}
                                     />
                                     <CrisisContract
                                         contract={activeAccount?.info?.contract || activeAccount?.contract}
@@ -1154,6 +1160,12 @@
                                 <WarEchoesWidget
                                     {activeAccount}
                                     hasBackground={!!profile?.background}
+                                    isOwner={true}
+                                    on:videoUpdated={(e) => {
+                                        const list = activeAccount?.info?.warEchoes || activeAccount?.warEchoes;
+                                        const r = Array.isArray(list) ? list.find((x) => x.id === e.detail.recordId) : null;
+                                        if (r) r.videoUrl = e.detail.videoUrl;
+                                    }}
                                 />
                             </div>
                         </div>

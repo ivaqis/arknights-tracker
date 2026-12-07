@@ -12,9 +12,10 @@ export class WarEchoesLeaderboardRecord implements IEntityClass<WarEchoesLeaderb
     private readonly _dungeonId: string;
     private readonly _ts: string;
     private readonly _passTs: number;
+    private readonly _videoUrl: string | null;
     private readonly _chars: WarEchoesLeaderboardChar[];
 
-    private constructor(uid: string, avatarId: string | null, level: number, serverId: string, recordId: string, dungeonId: string, ts: string, passTs: number, chars: WarEchoesLeaderboardChar[]) {
+    private constructor(uid: string, avatarId: string | null, level: number, serverId: string, recordId: string, dungeonId: string, ts: string, passTs: number, videoUrl: string | null, chars: WarEchoesLeaderboardChar[]) {
         this._uid = uid;
         this._avatarId = avatarId;
         this._level = level;
@@ -23,6 +24,7 @@ export class WarEchoesLeaderboardRecord implements IEntityClass<WarEchoesLeaderb
         this._dungeonId = dungeonId;
         this._ts = ts;
         this._passTs = passTs;
+        this._videoUrl = videoUrl;
         this._chars = chars;
     }
 
@@ -36,6 +38,7 @@ export class WarEchoesLeaderboardRecord implements IEntityClass<WarEchoesLeaderb
             entity.dungeonId,
             entity.ts,
             entity.passTs,
+            entity.videoUrl ?? null,
             entity.chars.map(WarEchoesLeaderboardChar.createFromEntity)
         );
     }
@@ -53,6 +56,7 @@ export class WarEchoesLeaderboardRecord implements IEntityClass<WarEchoesLeaderb
             record.dungeonId,
             record.data.ts,
             record.data.passTS,
+            record.videoUrl,
             record.data.chars.map(WarEchoesLeaderboardChar.createFromRecord)
         );
     }
@@ -67,6 +71,7 @@ export class WarEchoesLeaderboardRecord implements IEntityClass<WarEchoesLeaderb
             dungeonId: this._dungeonId,
             ts: this._ts,
             passTs: this._passTs,
+            videoUrl: this._videoUrl,
             chars: this._chars.map(char => char.getEntity())
         };
     }

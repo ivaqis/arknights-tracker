@@ -3786,7 +3786,9 @@
     "error_video_too_short": "Thời lượng video ngắn hơn thời gian vượt qua",
     "error_video_too_long": "Thời lượng video vượt quá giới hạn cho phép (+2 phút)",
     "error_api_key_missing": "YouTube API chưa được định cấu hình trên máy chủ",
-    "error_generic": "Không thể đính kèm video"
+    "error_generic": "Không thể đính kèm video",
+    "select_run_title": "Chọn lượt hoàn thành",
+    "select_run_empty": "Không có lượt hoàn thành nào"
   },
   "profile": {
     "title": "Hồ Sơ Người Chơi",

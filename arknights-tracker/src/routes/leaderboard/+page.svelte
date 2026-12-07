@@ -5,6 +5,7 @@
     import { t } from "$lib/i18n";
     import { currentLocale } from "$lib/stores/locale";
     import { fetchLeaderboard, fetchLeaderboardRun, getAvatarUrl } from "$lib/api.js";
+    import { getYouTubeEmbedUrl } from "$lib/utils/youtubeUtils.js";
     import { user } from "$lib/stores/cloudStore.js";
     import { addNotification } from "$lib/stores/notifications.js";
     import { fade, fly } from "svelte/transition";
@@ -560,7 +561,7 @@
                 groupId: selectedEvent === 'echoesOfWar' ? `s${selectedWarEchoesSeason}_w${selectedWarEchoesCycle}` : undefined,
                 serverId: serverFilter,
                 charCountFilter: teamSizeFilter ? String(teamSizeFilter) : '',
-                withVideo: (selectedEvent === 'contract' && withVideoFilter) ? true : undefined,
+                withVideo: withVideoFilter ? true : undefined,
                 includeChars: includedChars.length > 0 ? mapCharIdsToBackend(includedChars) : undefined,
                 excludeChars: excludedChars.length > 0 ? mapCharIdsToBackend(excludedChars) : undefined,
                 sortField: sortField === "default" ? undefined : sortField,
@@ -629,7 +630,7 @@
     }
 
     let prevWithVideo = withVideoFilter;
-    $: if (selectedEvent === 'contract' && withVideoFilter !== prevWithVideo) {
+    $: if (withVideoFilter !== prevWithVideo) {
         prevWithVideo = withVideoFilter;
         currentPage = 1;
         loadLeaderboard();
@@ -1089,16 +1090,14 @@
                 </div>
             </div>
 
-            {#if selectedEvent === 'contract'}
-                <div class="flex items-center pt-1">
-                    <Checkbox
-                        bind:checked={withVideoFilter}
-                        variant="yellow"
-                        label={$t("leaderboard.filter_with_video")}
-                        className="text-xs sm:text-sm font-bold text-gray-700 dark:text-gray-300 select-none"
-                    />
-                </div>
-            {/if}
+            <div class="flex items-center pt-1">
+                <Checkbox
+                    bind:checked={withVideoFilter}
+                    variant="yellow"
+                    label={$t("leaderboard.filter_with_video")}
+                    className="text-xs sm:text-sm font-bold text-gray-700 dark:text-gray-300 select-none"
+                />
+            </div>
 
             <div class="flex flex-col gap-3">
                 <div class="flex items-center justify-between">
@@ -1804,6 +1803,29 @@
                                 <MiniOperatorCard {char} {getOperatorData} href={charHref} />
                             {/each}
                         </div>
+
+                        {#if selectedRunDetails.videoUrl || selectedEntry?.videoUrl}
+                            {@const runVideoUrl = selectedRunDetails.videoUrl || selectedEntry?.videoUrl}
+                            {@const embedUrl = getYouTubeEmbedUrl(runVideoUrl)}
+                            <div class="mt-4 pt-4 border-t border-gray-200 dark:border-white/10 flex flex-col gap-2">
+                                <span class="text-xs font-bold text-gray-600 dark:text-gray-300 flex items-center gap-1.5">
+                                    <Icon name="youtube" class="w-4 h-4 text-red-500 fill-current" />
+                                    {$t("contractVideo.video_title")}
+                                </span>
+                                {#if embedUrl}
+                                    <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-black shadow-md">
+                                        <iframe
+                                            src={embedUrl}
+                                            title="YouTube video player"
+                                            frameborder="0"
+                                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                            allowfullscreen
+                                            class="w-full h-full"
+                                        ></iframe>
+                                    </div>
+                                {/if}
+                            </div>
+                        {/if}
                     {/if}
                 {:else}
                     <div class="text-center py-10 text-gray-500 dark:text-gray-400 flex flex-col items-center justify-center gap-2">

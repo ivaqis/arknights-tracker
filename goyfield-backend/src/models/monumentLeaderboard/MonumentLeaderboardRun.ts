@@ -8,13 +8,15 @@ export class MonumentLeaderboardRun implements IEntityClass<MonumentLeaderboardR
     private readonly _dungeonId: string;
     private readonly _ts: string;
     private readonly _passTs: number;
+    private readonly _videoUrl: string | null;
     private readonly _chars: MonumentLeaderboardChar[];
 
-    private constructor(recordId: string, dungeonId: string, ts: string, passTs: number, chars: MonumentLeaderboardChar[]) {
+    private constructor(recordId: string, dungeonId: string, ts: string, passTs: number, videoUrl: string | null, chars: MonumentLeaderboardChar[]) {
         this._recordId = recordId;
         this._dungeonId = dungeonId;
         this._ts = ts;
         this._passTs = passTs;
+        this._videoUrl = videoUrl;
         this._chars = chars;
     }
 
@@ -24,16 +26,18 @@ export class MonumentLeaderboardRun implements IEntityClass<MonumentLeaderboardR
             entity.dungeonId,
             entity.ts,
             entity.passTs,
+            entity.videoUrl ?? null,
             entity.chars.map(MonumentLeaderboardChar.createFromEntity)
         );
     }
 
-    public static createFromRecord(recordId: string, data: MonumentRecord): MonumentLeaderboardRun {
+    public static createFromRecord(recordId: string, data: MonumentRecord, videoUrl: string | null = null): MonumentLeaderboardRun {
         return new MonumentLeaderboardRun(
             recordId,
             data.dungeonId,
             data.ts,
             data.passTS,
+            videoUrl,
             data.chars.map(MonumentLeaderboardChar.createFromRecord)
         );
     }
@@ -44,6 +48,7 @@ export class MonumentLeaderboardRun implements IEntityClass<MonumentLeaderboardR
             dungeonId: this._dungeonId,
             ts: this._ts,
             passTs: this._passTs,
+            videoUrl: this._videoUrl,
             chars: this._chars.map(char => char.getEntity())
         };
     }

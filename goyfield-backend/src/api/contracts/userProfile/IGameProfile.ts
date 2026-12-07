@@ -11,6 +11,8 @@ export interface IMonumentProfileRun {
     rank: number;
     totalCount: number;
     ts: string;
+    videoUrl?: string | null;
+    videoCode?: string | null;
     chars: { id: string; level: number; potentialLevel: number }[];
     updatedAt: Date;
 }
@@ -24,6 +26,8 @@ export interface IWarEchoesProfileRun {
     rank: number;
     totalCount: number;
     ts: string;
+    videoUrl?: string | null;
+    videoCode?: string | null;
     chars: { id: string; level: number; potentialLevel: number }[];
     updatedAt: Date;
 }

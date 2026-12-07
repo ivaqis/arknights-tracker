@@ -9,10 +9,12 @@ export class UserWarEchoesLeaderboardRecord {
     private readonly _groupId: string;
     private readonly _difficulty: string;
     private readonly _clearTimeSec: number;
+    private readonly _videoUrl: string | null;
+    private readonly _videoCode: string | null;
     private readonly _updatedAt: Date;
     private readonly _data: WarEchoesRecord;
 
-    private constructor(id: string, userGroupId: string, gameUid: string, dungeonId: string, groupId: string, difficulty: string, clearTimeSec: number, updatedAt: Date, data: WarEchoesRecord) {
+    private constructor(id: string, userGroupId: string, gameUid: string, dungeonId: string, groupId: string, difficulty: string, clearTimeSec: number, videoUrl: string | null, videoCode: string | null, updatedAt: Date, data: WarEchoesRecord) {
         this._id = id;
         this._userGroupId = userGroupId;
         this._gameUid = gameUid;
@@ -20,6 +22,8 @@ export class UserWarEchoesLeaderboardRecord {
         this._groupId = groupId;
         this._difficulty = difficulty;
         this._clearTimeSec = clearTimeSec;
+        this._videoUrl = videoUrl;
+        this._videoCode = videoCode;
         this._updatedAt = updatedAt;
         this._data = data;
     }
@@ -33,6 +37,8 @@ export class UserWarEchoesLeaderboardRecord {
             entity.groupId,
             entity.difficulty,
             entity.clearTimeSec,
+            entity.videoUrl ?? null,
+            entity.videoCode ?? null,
             entity.updatedAt,
             WarEchoesRecord.getFromEntity(JSON.parse(entity.data))!
         );
@@ -64,6 +70,14 @@ export class UserWarEchoesLeaderboardRecord {
 
     public get clearTimeSec(): number {
         return this._clearTimeSec;
+    }
+
+    public get videoUrl(): string | null {
+        return this._videoUrl;
+    }
+
+    public get videoCode(): string | null {
+        return this._videoCode;
     }
 
     public get updatedAt(): Date {

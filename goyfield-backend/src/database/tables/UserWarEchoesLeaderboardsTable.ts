@@ -7,6 +7,7 @@ import { Prisma, PrismaClient } from "@generated/prisma-v2/index.js";
 import { WarEchoesRecord } from "@models/warEchoes/WarEchoesRecord.js";
 import { WarEchoesLeaderboardSortField } from "@models/warEchoesLeaderboard/WarEchoesLeaderboardSortField.js";
 import { SortOrder } from "@models/SortOrder.js";
+import crypto from "node:crypto";
 
 export class UserWarEchoesLeaderboardsTable extends Table<Prisma.UserWarEchoesLeaderboardDelegate> {
     public constructor(prisma: PrismaClient) {
@@ -319,6 +320,7 @@ export class UserWarEchoesLeaderboardsTable extends Table<Prisma.UserWarEchoesLe
                 ${publicOnly ? Prisma.sql`AND U."isPrivate" = false AND U."hideLeaderboard" = false` : Prisma.sql``}
                 ${filters.chars ? Prisma.sql`AND C."charId" IN (${Prisma.join(filters.chars, ", ")})` : Prisma.sql``}
                 ${filters.charCount ? Prisma.sql`AND CharCount.n IN (${Prisma.join(filters.charCount, ", ")})` : Prisma.sql``}
+                ${filters.withVideo ? Prisma.sql`AND L."videoUrl" IS NOT NULL` : Prisma.sql``}
                 ${charFilterSql}
             ${UserWarEchoesLeaderboardsTable.getOrderSql(sortField, sortOrder)}
             ${skip !== undefined ? Prisma.sql`OFFSET ${skip}` : Prisma.sql``} 
@@ -436,6 +438,7 @@ export class UserWarEchoesLeaderboardsTable extends Table<Prisma.UserWarEchoesLe
                 ${publicOnly ? Prisma.sql`AND U."isPrivate" = false AND U."hideLeaderboard" = false` : Prisma.sql``}
                 ${filters.chars ? Prisma.sql`AND C."charId" IN (${Prisma.join(filters.chars, ', ')})` : Prisma.sql``}
                 ${filters.charCount ? Prisma.sql`AND CharCount.n IN (${Prisma.join(filters.charCount, ", ")})` : Prisma.sql``}
+                ${filters.withVideo ? Prisma.sql`AND L."videoUrl" IS NOT NULL` : Prisma.sql``}
                 ${charFilterSql}`;
 
         const result = await this.prisma.$queryRaw<{ count: bigint }[]>(query);
@@ -444,6 +447,7 @@ export class UserWarEchoesLeaderboardsTable extends Table<Prisma.UserWarEchoesLe
     }
 
     public async create(userGroupId: string, gameUid: string, data: WarEchoesRecord): Promise<UserWarEchoesLeaderboardRecord> {
+        const videoCode = crypto.randomBytes(4).toString("hex");
         const entity = await this.table.create({
             data: {
                 userGroupId,
@@ -452,8 +456,27 @@ export class UserWarEchoesLeaderboardsTable extends Table<Prisma.UserWarEchoesLe
                 groupId: data.groupId,
                 difficulty: data.difficulty,
                 clearTimeSec: data.passTS,
+                videoCode,
                 data: JSON.stringify(data.getEntity())
             }
+        });
+
+        return UserWarEchoesLeaderboardRecord.createFromEntity(entity);
+    }
+
+    public async updateVideo(id: string, videoUrl: string | null): Promise<UserWarEchoesLeaderboardRecord> {
+        const entity = await this.table.update({
+            where: { id },
+            data: { videoUrl }
+        });
+
+        return UserWarEchoesLeaderboardRecord.createFromEntity(entity);
+    }
+
+    public async updateVideoCode(id: string, videoCode: string): Promise<UserWarEchoesLeaderboardRecord> {
+        const entity = await this.table.update({
+            where: { id },
+            data: { videoCode }
         });
 
         return UserWarEchoesLeaderboardRecord.createFromEntity(entity);
@@ -485,6 +508,8 @@ export class UserWarEchoesLeaderboardsTable extends Table<Prisma.UserWarEchoesLe
         groupId: string;
         difficulty: string;
         clearTimeSec: number;
+        videoUrl: string | null;
+        videoCode: string | null;
         data: string;
         updatedAt: Date;
         rank: number;
@@ -503,6 +528,8 @@ export class UserWarEchoesLeaderboardsTable extends Table<Prisma.UserWarEchoesLe
                 l."groupId",
                 l.difficulty,
                 l."clearTimeSec",
+                l."videoUrl",
+                l."videoCode",
                 l.data,
                 l."updatedAt",
                 (
@@ -539,6 +566,8 @@ export class UserWarEchoesLeaderboardsTable extends Table<Prisma.UserWarEchoesLe
             groupId: string;
             difficulty: string;
             clearTimeSec: number;
+            videoUrl: string | null;
+            videoCode: string | null;
             data: string;
             updatedAt: Date;
             rank: number;
@@ -553,6 +582,8 @@ export class UserWarEchoesLeaderboardsTable extends Table<Prisma.UserWarEchoesLe
             groupId: r.groupId,
             difficulty: r.difficulty,
             clearTimeSec: r.clearTimeSec,
+            videoUrl: r.videoUrl ?? null,
+            videoCode: r.videoCode ?? null,
             data: r.data,
             updatedAt: r.updatedAt,
             rank: Number(r.rank),

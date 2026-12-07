@@ -1,8 +1,11 @@
 import { Controller } from "@api/controllers/Controller.js";
+import { AttachWarEchoesVideo } from "@api/controllers/warEchoes/AttachWarEchoesVideo.js";
+import { DeleteWarEchoesVideo } from "@api/controllers/warEchoes/DeleteWarEchoesVideo.js";
 import { GetWarEchoesGroupList } from "@api/controllers/warEchoes/GetWarEchoesGroupList.js";
 import { GetWarEchoesGroupRun } from "@api/controllers/warEchoes/GetWarEchoesGroupRun.js";
 import { GetWarEchoesList } from "@api/controllers/warEchoes/GetWarEchoesList.js";
 import { GetWarEchoesRun } from "@api/controllers/warEchoes/GetWarEchoesRun.js";
+import { RequireAuth } from "@api/middleware/RequireAuth.js";
 import {
     GetWarEchoesGroupListRequestValidator
 } from "@api/middleware/validators/warEchoes/GetWarEchoesGroupListRequestValidator.js";
@@ -12,6 +15,7 @@ import {
 import { GetWarEchoesListRequestValidator } from "@api/middleware/validators/warEchoes/GetWarEchoesListRequestValidator.js";
 import { GetWarEchoesRunRequestValidator } from "@api/middleware/validators/warEchoes/GetWarEchoesRunRequestValidator.js";
 import { RequestValidator } from "@api/middleware/validators/RequestValidator.js";
+import { AuthType } from "@services/auth/AuthType.js";
 import { Router } from "express";
 
 export const warEchoesRouter = Router();
@@ -31,4 +35,12 @@ warEchoesRouter.get("/run",
 warEchoesRouter.get("/group-run",
     RequestValidator.with(GetWarEchoesGroupRunResponseValidator),
     Controller.with(GetWarEchoesGroupRun)
+);
+warEchoesRouter.post("/video",
+    RequireAuth.require(AuthType.FIREBASE),
+    Controller.with(AttachWarEchoesVideo)
+);
+warEchoesRouter.delete("/video",
+    RequireAuth.require(AuthType.FIREBASE),
+    Controller.with(DeleteWarEchoesVideo)
 );

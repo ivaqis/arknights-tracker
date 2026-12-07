@@ -882,7 +882,9 @@
     "error_video_too_short": "مدة الفيديو أقل من وقت الإنهاء",
     "error_video_too_long": "تتجاوز مدة الفيديو الحد المسموح به (+دقيقتان)",
     "error_api_key_missing": "لم يتم إعداد YouTube API على الخادم",
-    "error_generic": "تعذر إرفاق الفيديو"
+    "error_generic": "تعذر إرفاق الفيديو",
+    "select_run_title": "اختر محاولة",
+    "select_run_empty": "لا توجد محاولات مكتملة متاحة"
   },
   "profile": {
     "title": "ملف اللاعب",

@@ -3786,7 +3786,9 @@
     "error_video_too_short": "影片長度短於通關用時",
     "error_video_too_long": "影片長度超過允許上限（+2分鐘）",
     "error_api_key_missing": "伺服器未設定 YouTube API",
-    "error_generic": "關聯影片失敗"
+    "error_generic": "關聯影片失敗",
+    "select_run_title": "選擇通關記錄",
+    "select_run_empty": "暫無可選擇的通關記錄"
   },
   "profile": {
     "title": "玩家主頁",

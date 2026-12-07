@@ -5,6 +5,7 @@
   export let isOpen = false;
   export let closeOnOutsideClick = true;
   export let closeOnEscape = true;
+  export let overflowVisible = false;
 
   const dispatch = createEventDispatcher();
 
@@ -85,7 +86,7 @@
       <div
         on:mousedown={handleWrapperMouseDown}
         on:click={handleWrapperClick}
-        class="pointer-events-auto w-full max-w-full max-h-[85vh] md:max-h-none overflow-y-auto rounded-2xl flex flex-col items-center justify-start md:justify-center"
+        class="pointer-events-auto w-full max-w-full max-h-[85vh] md:max-h-none {overflowVisible ? 'overflow-visible' : 'overflow-y-auto'} rounded-2xl flex flex-col items-center justify-start md:justify-center"
       >
         <slot />
       </div>

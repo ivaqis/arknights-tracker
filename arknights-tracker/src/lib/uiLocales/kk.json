@@ -882,7 +882,9 @@
     "error_video_too_short": "Бейне ұзақтығы өту уақытынан аз",
     "error_video_too_long": "Бейне ұзақтығы рұқсат етілген шектен асады (+2 минут)",
     "error_api_key_missing": "YouTube API серверде бапталмаған",
-    "error_generic": "Бейнені тіркеу сәтсіз аяқталды"
+    "error_generic": "Бейнені тіркеу сәтсіз аяқталды",
+    "select_run_title": "Өтуді таңдаңыз",
+    "select_run_empty": "Қолжетімді өтулер жоқ"
   },
   "profile": {
     "title": "Ойыншы профилі",

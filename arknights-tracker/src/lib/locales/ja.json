@@ -3747,7 +3747,9 @@
     "error_video_too_short": "動画の長さがクリアタイムより短いです",
     "error_video_too_long": "動画の長さが制限時間（+2分）を超えています",
     "error_api_key_missing": "サーバーでYouTube APIが設定されていません",
-    "error_generic": "動画の登録に失敗しました"
+    "error_generic": "動画の登録に失敗しました",
+    "select_run_title": "クリア記録を選択",
+    "select_run_empty": "選択できるクリア記録がありません"
   },
   "profile": {
     "title": "プレイヤープロファイル",

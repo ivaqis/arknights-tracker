@@ -58,7 +58,7 @@ export class GetWarEchoesRun extends Controller<
             avatarId: profile.avatarId.initValue,
             level: gameProfile.level.initValue,
             serverId: gameProfile.serverId,
-            recordData: WarEchoesLeaderboardRun.createFromRecord(record.id, record.data).getEntity()
+            recordData: WarEchoesLeaderboardRun.createFromRecord(record.id, record.data, record.videoUrl).getEntity()
         };
     }
 }

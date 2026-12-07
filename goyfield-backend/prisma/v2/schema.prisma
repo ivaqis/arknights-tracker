@@ -98,6 +98,8 @@ model UserMonumentLeaderboard {
     groupId      String
     isHard       Boolean
     clearTimeSec Int
+    videoUrl     String?
+    videoCode    String?
     data         String // json
     updatedAt    DateTime @updatedAt
 
@@ -148,6 +150,8 @@ model UserWarEchoesLeaderboard {
     groupId      String
     difficulty   String
     clearTimeSec Int
+    videoUrl     String?
+    videoCode    String?
     data         String // json
     updatedAt    DateTime @updatedAt
 

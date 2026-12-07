@@ -134,6 +134,14 @@ export class WarEchoesLeaderboardRepository extends Repository {
         return this._warEchoesTable.delete(id);
     }
 
+    public async updateVideo(id: string, videoUrl: string | null): Promise<UserWarEchoesLeaderboardRecord> {
+        return this._warEchoesTable.updateVideo(id, videoUrl);
+    }
+
+    public async updateVideoCode(id: string, videoCode: string): Promise<UserWarEchoesLeaderboardRecord> {
+        return this._warEchoesTable.updateVideoCode(id, videoCode);
+    }
+
     public async deleteByGameUid(gameUid: string, dungeonId?: string, groupId?: string): Promise<void> {
         return this._warEchoesTable.deleteByGameUid(gameUid, dungeonId, groupId);
     }

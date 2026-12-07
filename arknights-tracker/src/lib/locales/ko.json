@@ -3747,7 +3747,9 @@
     "error_video_too_short": "영상 길이가 클리어 시간보다 짧습니다",
     "error_video_too_long": "영상 길이가 허용 한도(+2분)를 초과합니다",
     "error_api_key_missing": "서버에 YouTube API가 설정되어 있지 않습니다",
-    "error_generic": "영상을 첨부하지 못했습니다"
+    "error_generic": "영상을 첨부하지 못했습니다",
+    "select_run_title": "클리어 기록 선택",
+    "select_run_empty": "선택 가능한 클리어 기록이 없습니다"
   },
   "profile": {
     "title": "플레이어 프로필",
