@@ -133,6 +133,14 @@ export class MonumentLeaderboardRepository extends Repository {
         return this._monumentTable.delete(id);
     }
 
+    public async updateVideo(id: string, videoUrl: string | null): Promise<UserMonumentLeaderboardRecord> {
+        return this._monumentTable.updateVideo(id, videoUrl);
+    }
+
+    public async updateVideoCode(id: string, videoCode: string): Promise<UserMonumentLeaderboardRecord> {
+        return this._monumentTable.updateVideoCode(id, videoCode);
+    }
+
     public async deleteByGameUid(gameUid: string, dungeonId?: string): Promise<void> {
         return this._monumentTable.deleteByGameUid(gameUid, dungeonId);
     }

@@ -3786,7 +3786,9 @@
     "error_video_too_short": "视频时长短于通关用时",
     "error_video_too_long": "视频时长超过允许限制（+2分钟）",
     "error_api_key_missing": "服务器未配置 YouTube API",
-    "error_generic": "关联视频失败"
+    "error_generic": "关联视频失败",
+    "select_run_title": "选择通关记录",
+    "select_run_empty": "暂无可选择的通关记录"
   },
   "profile": {
     "title": "玩家主页",

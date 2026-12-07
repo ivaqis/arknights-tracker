@@ -882,7 +882,9 @@
     "error_video_too_short": "Videon kesto on lyhyempi kuin läpäisyaika",
     "error_video_too_long": "Videon kesto ylittää sallitun rajan (+2 minuuttia)",
     "error_api_key_missing": "YouTube API ei ole määritetty palvelimella",
-    "error_generic": "Videon liittäminen epäonnistui"
+    "error_generic": "Videon liittäminen epäonnistui",
+    "select_run_title": "Valitse suoritus",
+    "select_run_empty": "Ei saatavilla olevia suorituksia"
   },
   "profile": {
     "title": "Pelaajaprofiili",

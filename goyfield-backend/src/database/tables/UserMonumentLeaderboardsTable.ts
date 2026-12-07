@@ -7,6 +7,7 @@ import { Prisma, PrismaClient } from "@generated/prisma-v2/index.js";
 import { MonumentRecord } from "@models/monument/MonumentRecord.js";
 import { MonumentLeaderboardSortField } from "@models/monumentLeaderboard/MonumentLeaderboardSortField.js";
 import { SortOrder } from "@models/SortOrder.js";
+import crypto from "node:crypto";
 
 export class UserMonumentLeaderboardsTable extends Table<Prisma.UserMonumentLeaderboardDelegate> {
     public constructor(prisma: PrismaClient) {
@@ -315,6 +316,7 @@ export class UserMonumentLeaderboardsTable extends Table<Prisma.UserMonumentLead
                 ${publicOnly ? Prisma.sql`AND U."isPrivate" = false AND U."hideLeaderboard" = false` : Prisma.sql``}
                 ${filters.chars ? Prisma.sql`AND C."charId" IN (${Prisma.join(filters.chars, ", ")})` : Prisma.sql``}
                 ${filters.charCount ? Prisma.sql`AND CharCount.n IN (${Prisma.join(filters.charCount, ", ")})` : Prisma.sql``}
+                ${filters.withVideo ? Prisma.sql`AND L."videoUrl" IS NOT NULL` : Prisma.sql``}
                 ${charFilterSql}
             ${UserMonumentLeaderboardsTable.getOrderSql(sortField, sortOrder)}
             ${skip !== undefined ? Prisma.sql`OFFSET ${skip}` : Prisma.sql``} 
@@ -431,6 +433,7 @@ export class UserMonumentLeaderboardsTable extends Table<Prisma.UserMonumentLead
                 ${publicOnly ? Prisma.sql`AND U."isPrivate" = false AND U."hideLeaderboard" = false` : Prisma.sql``}
                 ${filters.chars ? Prisma.sql`AND C."charId" IN (${Prisma.join(filters.chars, ', ')})` : Prisma.sql``}
                 ${filters.charCount ? Prisma.sql`AND CharCount.n IN (${Prisma.join(filters.charCount, ", ")})` : Prisma.sql``}
+                ${filters.withVideo ? Prisma.sql`AND L."videoUrl" IS NOT NULL` : Prisma.sql``}
                 ${charFilterSql}`;
 
         const result = await this.prisma.$queryRaw<{ count: bigint }[]>(query);
@@ -439,6 +442,7 @@ export class UserMonumentLeaderboardsTable extends Table<Prisma.UserMonumentLead
     }
 
     public async create(userGroupId: string, gameUid: string, data: MonumentRecord): Promise<UserMonumentLeaderboardRecord> {
+        const videoCode = crypto.randomBytes(4).toString("hex");
         const entity = await this.table.create({
             data: {
                 userGroupId,
@@ -447,8 +451,27 @@ export class UserMonumentLeaderboardsTable extends Table<Prisma.UserMonumentLead
                 groupId: data.groupId,
                 isHard: data.isHard,
                 clearTimeSec: data.passTS,
+                videoCode,
                 data: JSON.stringify(data.getEntity())
             }
+        });
+
+        return UserMonumentLeaderboardRecord.createFromEntity(entity);
+    }
+
+    public async updateVideo(id: string, videoUrl: string | null): Promise<UserMonumentLeaderboardRecord> {
+        const entity = await this.table.update({
+            where: { id },
+            data: { videoUrl }
+        });
+
+        return UserMonumentLeaderboardRecord.createFromEntity(entity);
+    }
+
+    public async updateVideoCode(id: string, videoCode: string): Promise<UserMonumentLeaderboardRecord> {
+        const entity = await this.table.update({
+            where: { id },
+            data: { videoCode }
         });
 
         return UserMonumentLeaderboardRecord.createFromEntity(entity);
@@ -479,6 +502,8 @@ export class UserMonumentLeaderboardsTable extends Table<Prisma.UserMonumentLead
         groupId: string;
         isHard: boolean;
         clearTimeSec: number;
+        videoUrl: string | null;
+        videoCode: string | null;
         data: string;
         updatedAt: Date;
         rank: number;
@@ -497,6 +522,8 @@ export class UserMonumentLeaderboardsTable extends Table<Prisma.UserMonumentLead
                 l."groupId",
                 l."isHard",
                 l."clearTimeSec",
+                l."videoUrl",
+                l."videoCode",
                 l.data,
                 l."updatedAt",
                 (
@@ -531,6 +558,8 @@ export class UserMonumentLeaderboardsTable extends Table<Prisma.UserMonumentLead
             groupId: string;
             isHard: boolean;
             clearTimeSec: number;
+            videoUrl: string | null;
+            videoCode: string | null;
             data: string;
             updatedAt: Date;
             rank: number;
@@ -545,6 +574,8 @@ export class UserMonumentLeaderboardsTable extends Table<Prisma.UserMonumentLead
             groupId: r.groupId,
             isHard: r.isHard,
             clearTimeSec: r.clearTimeSec,
+            videoUrl: r.videoUrl ?? null,
+            videoCode: r.videoCode ?? null,
             data: r.data,
             updatedAt: r.updatedAt,
             rank: Number(r.rank),

@@ -6,6 +6,8 @@ export interface UserMonumentLeaderboardEntity {
     groupId: string,
     isHard: boolean,
     clearTimeSec: number,
+    videoUrl?: string | null,
+    videoCode?: string | null,
     data: string,
     updatedAt: Date
 }

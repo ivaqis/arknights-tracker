@@ -11,6 +11,7 @@ export interface GetMonumentListQuery {
     recordsOnPage: "10" | "20" | "40" | "50" | "60" | "80" | "100";
     charsFilter: string;
     charCountFilter: string;
+    withVideo?: string;
     includeChars?: string;
     excludeChars?: string;
 }

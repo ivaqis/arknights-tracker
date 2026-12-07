@@ -3747,7 +3747,9 @@
     "error_video_too_short": "La durata del video è inferiore al tempo di completamento",
     "error_video_too_long": "La durata del video supera il limite consentito (+2 minuti)",
     "error_api_key_missing": "L'API di YouTube non è configurata sul server",
-    "error_generic": "Impossibile allegare il video"
+    "error_generic": "Impossibile allegare il video",
+    "select_run_title": "Seleziona un completamento",
+    "select_run_empty": "Nessun completamento disponibile"
   },
   "profile": {
     "title": "Profilo Giocatore",

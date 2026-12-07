@@ -9,11 +9,13 @@ export class UserMonumentLeaderboardRecord {
     private readonly _groupId: string;
     private readonly _isHard: boolean;
     private readonly _clearTimeSec: number;
+    private readonly _videoUrl: string | null;
+    private readonly _videoCode: string | null;
     private readonly _updatedAt: Date;
     private readonly _data: MonumentRecord;
 
 
-    private constructor(id: string, userGroupId: string, gameUid: string, dungeonId: string, groupId: string, isHard: boolean, clearTimeSec: number, updatedAt: Date, data: MonumentRecord) {
+    private constructor(id: string, userGroupId: string, gameUid: string, dungeonId: string, groupId: string, isHard: boolean, clearTimeSec: number, videoUrl: string | null, videoCode: string | null, updatedAt: Date, data: MonumentRecord) {
         this._id = id;
         this._userGroupId = userGroupId;
         this._gameUid = gameUid;
@@ -21,6 +23,8 @@ export class UserMonumentLeaderboardRecord {
         this._groupId = groupId;
         this._isHard = isHard;
         this._clearTimeSec = clearTimeSec;
+        this._videoUrl = videoUrl;
+        this._videoCode = videoCode;
         this._updatedAt = updatedAt;
         this._data = data;
     }
@@ -34,6 +38,8 @@ export class UserMonumentLeaderboardRecord {
             entity.groupId,
             entity.isHard,
             entity.clearTimeSec,
+            entity.videoUrl ?? null,
+            entity.videoCode ?? null,
             entity.updatedAt,
             MonumentRecord.getFromEntity(JSON.parse(entity.data))!
         );
@@ -65,6 +71,14 @@ export class UserMonumentLeaderboardRecord {
 
     public get clearTimeSec(): number {
         return this._clearTimeSec;
+    }
+
+    public get videoUrl(): string | null {
+        return this._videoUrl;
+    }
+
+    public get videoCode(): string | null {
+        return this._videoCode;
     }
 
     public get updatedAt(): Date {

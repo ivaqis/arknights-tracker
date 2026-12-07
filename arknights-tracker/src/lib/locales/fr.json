@@ -3747,7 +3747,9 @@
     "error_video_too_short": "La durée de la vidéo est inférieure au temps de réussite",
     "error_video_too_long": "La durée de la vidéo dépasse la limite autorisée (+2 minutes)",
     "error_api_key_missing": "L'API YouTube n'est pas configurée sur le serveur",
-    "error_generic": "Échec de l'ajout de la vidéo"
+    "error_generic": "Échec de l'ajout de la vidéo",
+    "select_run_title": "Sélectionner un passage",
+    "select_run_empty": "Aucun passage terminé disponible"
   },
   "profile": {
     "title": "Profil du Joueur",

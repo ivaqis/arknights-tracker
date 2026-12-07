@@ -10,6 +10,7 @@
     import { user } from "$lib/stores/cloudStore.js";
     import { addNotification } from "$lib/stores/notifications.js";
     import { deleteContractVideo } from "$lib/api.js";
+    import { getYouTubeEmbedUrl } from "$lib/utils/youtubeUtils.js";
 
     import Icon from "$lib/components/Icon.svelte";
     import Tooltip from "$lib/components/Tooltip.svelte";
@@ -34,36 +35,6 @@
 
     let isVideoModalOpen = false;
     let showDeleteModal = false;
-
-    function getYouTubeEmbedUrl(url) {
-        if (!url) return null;
-        try {
-            const u = new URL(url.trim());
-            const hostname = u.hostname.toLowerCase();
-            const validHosts = ["youtube.com", "www.youtube.com", "m.youtube.com", "youtu.be"];
-            if (!validHosts.includes(hostname)) return null;
-
-            let videoId = null;
-            if (hostname === "youtu.be") {
-                videoId = u.pathname.slice(1).split("/")[0] || null;
-            } else if (u.pathname === "/watch") {
-                videoId = u.searchParams.get("v");
-            } else if (u.pathname.startsWith("/embed/")) {
-                videoId = u.pathname.split("/")[2] || null;
-            } else if (u.pathname.startsWith("/v/")) {
-                videoId = u.pathname.split("/")[2] || null;
-            } else if (u.pathname.startsWith("/shorts/")) {
-                videoId = u.pathname.split("/")[2] || null;
-            } else if (u.pathname.startsWith("/live/")) {
-                videoId = u.pathname.split("/")[2] || null;
-            }
-
-            if (videoId && /^[a-zA-Z0-9_-]{11}$/.test(videoId)) {
-                return `https://www.youtube.com/embed/${videoId}`;
-            }
-        } catch {}
-        return null;
-    }
 
     function openVideoModal() {
         isVideoModalOpen = true;

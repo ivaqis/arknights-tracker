@@ -3747,7 +3747,9 @@
     "error_video_too_short": "Durasi video lebih singkat dari waktu penyelesaian",
     "error_video_too_long": "Durasi video melebihi batas yang diizinkan (+2 menit)",
     "error_api_key_missing": "YouTube API belum dikonfigurasi di server",
-    "error_generic": "Gagal melampirkan video"
+    "error_generic": "Gagal melampirkan video",
+    "select_run_title": "Pilih catatan",
+    "select_run_empty": "Tidak ada catatan selesai yang tersedia"
   },
   "profile": {
     "title": "Profil Pemain",

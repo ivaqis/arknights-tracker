@@ -1,15 +1,21 @@
 <script>
-    import { onMount } from "svelte";
+    import { createEventDispatcher, onMount } from "svelte";
     import { t } from "$lib/i18n";
     import { currentUiLocale } from "$lib/stores/locale";
     import { isEventStarted, formatDateRange } from "$lib/utils/dateUtils";
+    import Icon from "$lib/components/Icon.svelte";
+    import Button from "$lib/components/Button.svelte";
     import Select from "$lib/components/Select.svelte";
     import DungeonRunCard from "$lib/components/profile/DungeonRunCard.svelte";
+    import DungeonVideoModal from "$lib/components/modals/DungeonVideoModal.svelte";
+    import DungeonRunDetailsModal from "$lib/components/modals/DungeonRunDetailsModal.svelte";
     import { warEchoesSeasons } from "$lib/data/warEchoes.js";
 
     export let activeAccount = null;
     export let hasBackground = false;
+    export let isOwner = false;
 
+    const dispatch = createEventDispatcher();
     const now = new Date();
 
     $: serverId = activeAccount?.serverId || activeAccount?.info?.base?.serverId || 'all';
@@ -17,6 +23,12 @@
 
     let selectedWarEchoesSeason = warEchoesSeasons[0]?.id || "";
     let mounted = false;
+
+    let isVideoModalOpen = false;
+    let videoModalInitialRunId = null;
+    let detailsModalOpen = false;
+    let detailsModalTitle = "";
+    let detailsModalVariants = [];
 
     onMount(() => {
         const savedSeason = localStorage.getItem("profile_warechoes_season");
@@ -52,12 +64,16 @@
     $: userRuns = activeAccount?.info?.warEchoes || activeAccount?.warEchoes || [];
     $: accountChars = activeAccount?.info?.chars || activeAccount?.chars || [];
 
-    function findWarEchoesRun(dungeonId, difficulty, weekId) {
-        const fullGroupId = `s${selectedWarEchoesSeason}_w${weekId}`;
-        return userRuns.find(r =>
+    function findWarEchoesRunInSeason(runs, seasonId, dungeonId, difficulty, weekId) {
+        const fullGroupId = `s${seasonId}_w${weekId}`;
+        return runs.find(r =>
             (r.dungeonId === dungeonId || (r.difficulty === difficulty && r.dungeonId && r.dungeonId.startsWith(dungeonId.replace(/(_s|_ex)$/, '')))) &&
             (!r.groupId || r.groupId === fullGroupId || r.groupId === weekId)
         );
+    }
+
+    function findWarEchoesRun(dungeonId, difficulty, weekId) {
+        return findWarEchoesRunInSeason(userRuns, selectedWarEchoesSeason, dungeonId, difficulty, weekId);
     }
 
     function getWarEchoesStars(normalRun, hardRun, brutalRun) {
@@ -77,12 +93,147 @@
         if (!name) return "";
         return name.replace(/[:—\-\u00a0·]+\s*(Normal|Hard|Brutal|обычная|сложная|жестокая|обычный|сложный|жестокий|普通|困难|残酷|困難|殘酷).*$/i, '').trim();
     }
+
+    $: selectableRunGroups = (() => {
+        const translate = $t;
+        const uiLoc = $currentUiLocale;
+        const groups = [];
+        for (const season of visibleWarEchoesSeasons) {
+            const seasonLabel = translate(`warEchoesSeasons.${season.id}`);
+            const sections = [];
+            for (const week of (season.weeks || [])) {
+                const cycleLabel = translate(`warEchoesCycles.${season.id}_${week.id}`);
+                const runs = [];
+                for (const stage of (week.stages || [])) {
+                    const stageTitle = cleanStageName(translate(`warEchoesStages.${stage.id}`));
+                    const brutalRun = findWarEchoesRunInSeason(userRuns, season.id, stage.brutalId, 'brutal', week.id);
+                    const hardRun = findWarEchoesRunInSeason(userRuns, season.id, stage.hardId, 'hard', week.id);
+                    const normalRun = findWarEchoesRunInSeason(userRuns, season.id, stage.id, 'normal', week.id);
+
+                    if (brutalRun) {
+                        runs.push({
+                            id: brutalRun.id,
+                            title: stageTitle,
+                            badge: translate("warEchoesDiff.brutal"),
+                            badgeColor: "yellow",
+                            clearTimeSec: brutalRun.clearTimeSec,
+                            videoUrl: brutalRun.videoUrl || null,
+                            videoCode: brutalRun.videoCode || null
+                        });
+                    }
+                    if (hardRun) {
+                        runs.push({
+                            id: hardRun.id,
+                            title: stageTitle,
+                            badge: translate("warEchoesDiff.hard"),
+                            badgeColor: "blue",
+                            clearTimeSec: hardRun.clearTimeSec,
+                            videoUrl: hardRun.videoUrl || null,
+                            videoCode: hardRun.videoCode || null
+                        });
+                    }
+                    if (normalRun) {
+                        runs.push({
+                            id: normalRun.id,
+                            title: stageTitle,
+                            badge: translate("warEchoesDiff.normal"),
+                            badgeColor: "gray",
+                            clearTimeSec: normalRun.clearTimeSec,
+                            videoUrl: normalRun.videoUrl || null,
+                            videoCode: normalRun.videoCode || null
+                        });
+                    }
+                }
+                if (runs.length > 0) {
+                    sections.push({
+                        sectionKey: `${season.id}_${week.id}`,
+                        sectionLabel: cycleLabel,
+                        runs
+                    });
+                }
+            }
+            if (sections.length > 0) {
+                groups.push({
+                    groupKey: season.id,
+                    groupLabel: seasonLabel,
+                    subLabel: formatDateRange(season?.startTime, season?.endTime, uiLoc),
+                    sections
+                });
+            }
+        }
+        return groups;
+    })();
+
+    function openAddVideoModal(recordId = null) {
+        videoModalInitialRunId = recordId;
+        isVideoModalOpen = true;
+    }
+
+    function openStageDetails(week, stage, normalRun, hardRun, brutalRun) {
+        const variants = [];
+        if (brutalRun) {
+            variants.push({
+                id: brutalRun.id,
+                label: $t("warEchoesDiff.brutal"),
+                run: brutalRun,
+                leaderboardUrl: `/leaderboard?event=echoesOfWar&season=${selectedWarEchoesSeason}&cycle=${week.id}&stage=${stage.id}&diff=brutal`
+            });
+        }
+        if (hardRun) {
+            variants.push({
+                id: hardRun.id,
+                label: $t("warEchoesDiff.hard"),
+                run: hardRun,
+                leaderboardUrl: `/leaderboard?event=echoesOfWar&season=${selectedWarEchoesSeason}&cycle=${week.id}&stage=${stage.id}&diff=hard`
+            });
+        }
+        if (normalRun) {
+            variants.push({
+                id: normalRun.id,
+                label: $t("warEchoesDiff.normal"),
+                run: normalRun,
+                leaderboardUrl: `/leaderboard?event=echoesOfWar&season=${selectedWarEchoesSeason}&cycle=${week.id}&stage=${stage.id}&diff=normal`
+            });
+        }
+        if (!variants.some(v => v.run?.videoUrl)) return;
+        detailsModalTitle = cleanStageName($t(`warEchoesStages.${stage.id}`));
+        detailsModalVariants = variants;
+        detailsModalOpen = true;
+    }
+
+    function applyVideoUpdate(recordId, videoUrl) {
+        const list = activeAccount?.info?.warEchoes || activeAccount?.warEchoes;
+        if (Array.isArray(list)) {
+            const target = list.find(r => r.id === recordId);
+            if (target) target.videoUrl = videoUrl;
+            userRuns = [...list];
+        }
+        detailsModalVariants = detailsModalVariants.map(v =>
+            v.run?.id === recordId ? { ...v, run: { ...v.run, videoUrl } } : v
+        );
+        dispatch("videoUpdated", { recordId, videoUrl });
+    }
 </script>
 
 <div class="{!hasBackground ? 'bg-white dark:bg-[#383838] border border-gray-200 dark:border-white/10' : 'bg-white/15 border dark:bg-[#383838]/5 dark:border-[#444444]/20 border-white/20'} rounded-2xl p-5 flex flex-col w-full backdrop-blur-[6px] shadow-sm min-w-0">
-    <h2 class="text-2xl font-bold text-[#21272C] dark:text-white font-sdk">
-        {$t("leaderboard.echoesOfWar")}
-    </h2>
+    <div class="flex items-center justify-between gap-3">
+        <h2 class="text-2xl font-bold text-[#21272C] dark:text-white font-sdk">
+            {$t("leaderboard.echoesOfWar")}
+        </h2>
+        {#if isOwner && selectableRunGroups.length > 0}
+            <Button
+                variant="roundSmall"
+                color="gray"
+                onClick={() => openAddVideoModal(null)}
+                className="!h-8 !px-3 text-xs font-bold shrink-0"
+            >
+                <div class="flex items-center gap-1.5">
+                    <Icon name="youtube" class="w-3.5 h-3.5 text-red-600 fill-current" />
+                    <span>{$t("contractVideo.add_video_btn")}</span>
+                </div>
+            </Button>
+        {/if}
+    </div>
 
     <div class="mt-4 mb-4 w-full sm:w-64">
         <Select
@@ -110,13 +261,16 @@
                             {@const stars = getWarEchoesStars(normalRun, hardRun, brutalRun)}
                             {@const bestRun = brutalRun || hardRun || normalRun}
                             {@const runDiff = brutalRun ? 'brutal' : (hardRun ? 'hard' : (normalRun ? 'normal' : 'brutal'))}
+                            {@const stageHasVideo = !!(brutalRun?.videoUrl || hardRun?.videoUrl || normalRun?.videoUrl)}
                             <DungeonRunCard
                                 index={i + 1}
                                 title={cleanStageName($t(`warEchoesStages.${stage.id}`))}
                                 run={bestRun}
                                 {stars}
                                 {hasBackground}
+                                hasVideo={stageHasVideo}
                                 leaderboardUrl={`/leaderboard?event=echoesOfWar&season=${selectedWarEchoesSeason}&cycle=${week.id}&stage=${stage.id}&diff=${runDiff}`}
+                                onClick={() => openStageDetails(week, stage, normalRun, hardRun, brutalRun)}
                             />
                         {/each}
                     </div>
@@ -129,3 +283,27 @@
         {/if}
     </div>
 </div>
+
+<DungeonVideoModal
+    isOpen={isVideoModalOpen}
+    mode="echoesOfWar"
+    runGroups={selectableRunGroups}
+    defaultGroupKey={selectedWarEchoesSeason}
+    initialRunId={videoModalInitialRunId}
+    on:close={() => (isVideoModalOpen = false)}
+    on:success={(e) => applyVideoUpdate(e.detail.recordId, e.detail.videoUrl)}
+/>
+
+<DungeonRunDetailsModal
+    isOpen={detailsModalOpen}
+    mode="echoesOfWar"
+    title={detailsModalTitle}
+    variants={detailsModalVariants}
+    {isOwner}
+    on:close={() => (detailsModalOpen = false)}
+    on:changeVideo={(e) => {
+        detailsModalOpen = false;
+        openAddVideoModal(e.detail.recordId);
+    }}
+    on:videoUpdated={(e) => applyVideoUpdate(e.detail.recordId, e.detail.videoUrl)}
+/>

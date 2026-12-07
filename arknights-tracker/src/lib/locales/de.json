@@ -3747,7 +3747,9 @@
     "error_video_too_short": "Videodauer ist kürzer als die Abschlusszeit",
     "error_video_too_long": "Videodauer überschreitet das zulässige Limit (+2 Minuten)",
     "error_api_key_missing": "YouTube API ist auf dem Server nicht konfiguriert",
-    "error_generic": "Video konnte nicht hinzugefügt werden"
+    "error_generic": "Video konnte nicht hinzugefügt werden",
+    "select_run_title": "Durchlauf auswählen",
+    "select_run_empty": "Keine abgeschlossenen Durchläufe verfügbar"
   },
   "profile": {
     "title": "Spielerprofil",

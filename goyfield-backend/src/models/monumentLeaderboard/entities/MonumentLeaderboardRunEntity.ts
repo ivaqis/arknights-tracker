@@ -5,5 +5,6 @@ export interface MonumentLeaderboardRunEntity {
     dungeonId: string;
     ts: string;
     passTs: number;
+    videoUrl?: string | null;
     chars: MonumentLeaderboardCharEntity[];
 }

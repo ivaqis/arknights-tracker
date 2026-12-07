@@ -14,6 +14,11 @@
     export let stars = null;
     export let hasBackground = false;
     export let leaderboardUrl = "";
+    export let hasVideo = false;
+    export let onClick = null;
+
+    $: showVideoIndicator = hasVideo || !!run?.videoUrl;
+    $: isClickable = !!onClick && showVideoIndicator;
 
     function getOperatorName(opData) {
         if (!opData) return "";
@@ -25,7 +30,12 @@
     const rankTagStyle = (rank) => getRankTagStyle(rank, false);
 </script>
 
-<div class="flex items-center justify-between gap-3 p-3 sm:p-3.5 rounded-xl backdrop-blur-xl border transition-all {!hasBackground ? 'bg-gray-50/70 dark:bg-white/5 border-gray-200 dark:border-white/5' : 'bg-black/20 border-white/10'}">
+<!-- svelte-ignore a11y-click-events-have-key-events -->
+<!-- svelte-ignore a11y-no-static-element-interactions -->
+<div
+    on:click={() => isClickable && onClick()}
+    class="flex items-center justify-between gap-3 p-3 sm:p-3.5 rounded-xl backdrop-blur-xl border transition-all {!hasBackground ? 'bg-gray-50/70 dark:bg-white/5 border-gray-200 dark:border-white/5' : 'bg-black/20 border-white/10'} {isClickable ? 'cursor-pointer hover:border-[#FFE145]/60 dark:hover:border-[#FFE145]/50 hover:bg-gray-100/80 dark:hover:bg-white/10' : ''}"
+>
     <div class="flex items-center gap-2 sm:gap-3 min-w-0">
         {#if index !== undefined && index !== null}
             <span class="w-6 sm:w-8 text-center text-xl sm:text-2xl font-bold font-nums text-gray-900 dark:text-white shrink-0">
@@ -58,6 +68,7 @@
                     {#if leaderboardUrl}
                         <a
                             href={leaderboardUrl}
+                            on:click|stopPropagation
                             class="px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold font-nums inline-flex items-center justify-center shrink-0 transition-transform active:scale-95 hover:opacity-90 cursor-pointer {getRankTagStyle(run.rank)}"
                             title={$t("navigation.leaderboard")}
                         >
@@ -71,6 +82,11 @@
                     <span class="font-bold font-nums text-xs sm:text-sm text-[#FFE145] shrink-0">
                         {formatDuration(run.clearTimeSec, $t)}
                     </span>
+                    {#if showVideoIndicator}
+                        <span class="inline-flex items-center shrink-0 text-red-500" title={$t("contractVideo.video_title")}>
+                            <Icon name="youtube" class="w-4 h-4 text-red-500 fill-current" />
+                        </span>
+                    {/if}
                 {:else}
                     <span class="text-xs text-gray-400 font-mono shrink-0">—</span>
                 {/if}

@@ -882,7 +882,9 @@
     "error_video_too_short": "ဗီဒီယိုကြာချိန်သည် အောင်မြင်ချိန်ထက် ပိုတိုနေပါသည်",
     "error_video_too_long": "ဗီဒီယိုကြာချိန်သည် သတ်မှတ်ထားသော ကန့်သတ်ချက် (+၂ မိနစ်) ထက် ကျော်လွန်နေပါသည်",
     "error_api_key_missing": "ဆာဗာတွင် YouTube API သတ်မှတ်မထားပါ",
-    "error_generic": "ဗီဒီယိုထည့်သွင်း၍ မရပါ"
+    "error_generic": "ဗီဒီယိုထည့်သွင်း၍ မရပါ",
+    "select_run_title": "ဖြတ်သန်းမှု ရွေးချယ်ပါ",
+    "select_run_empty": "ရရှိနိုင်သော ဖြတ်သန်းမှုများ မရှိပါ"
   },
   "profile": {
     "title": "Profil Pemain",

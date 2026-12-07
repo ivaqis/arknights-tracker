@@ -127,8 +127,8 @@ export class UpdateUserProfile
         const gameUids = gameProfilesData.map(profile => profile.base.roleId);
         const bestRecords = await this.getBestRecords(gameUids);
         const pullStats = await GetUserProfile.getPullsStats(this._database, gameProfiles);
-        const monumentMap = await GetUserProfile.getMonumentRuns(this._database, gameUids);
-        const warEchoesMap = await GetUserProfile.getWarEchoesRuns(this._database, gameUids);
+        const monumentMap = await GetUserProfile.getMonumentRuns(this._database, gameUids, true);
+        const warEchoesMap = await GetUserProfile.getWarEchoesRuns(this._database, gameUids, true);
 
         this.data = GetUserProfile.getRespData(newProfile, gameProfilesData, bestRecords, pullStats, monumentMap, warEchoesMap);
 

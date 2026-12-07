@@ -14,6 +14,7 @@ import { PullProfileEntity } from "@models/pullProfile/entities/PullProfileEntit
 import { PullProfileSearcher } from "@models/pullProfile/PullProfileSearcher.js";
 import { Authenticator } from "@services/auth/Authenticator.js";
 import { crisisContractRecords } from "@staticModels/instances.js";
+import crypto from "node:crypto";
 import e from "express";
 
 export class GetUserProfile extends Controller<
@@ -93,7 +94,7 @@ export class GetUserProfile extends Controller<
         return result;
     }
 
-    public static async getMonumentRuns(database: Database, gameUids: string[]): Promise<Record<string, IMonumentProfileRun[]>> {
+    public static async getMonumentRuns(database: Database, gameUids: string[], isOwner: boolean = false): Promise<Record<string, IMonumentProfileRun[]>> {
         if (gameUids.length === 0) return {};
         const runs = await database.monumentLeaderboard.findRunsWithRanksByGameUids(gameUids);
         const map: Record<string, IMonumentProfileRun[]> = {};
@@ -106,6 +107,11 @@ export class GetUserProfile extends Controller<
                 parsedChars = parsed.chars || [];
                 parsedTs = parsed.ts || "";
             } catch {}
+            let videoCode = run.videoCode;
+            if (isOwner && !videoCode) {
+                videoCode = crypto.randomBytes(4).toString("hex");
+                await database.monumentLeaderboard.updateVideoCode(run.id, videoCode);
+            }
             map[run.gameUid].push({
                 id: run.id,
                 dungeonId: run.dungeonId,
@@ -115,6 +121,8 @@ export class GetUserProfile extends Controller<
                 rank: run.rank,
                 totalCount: run.totalCount,
                 ts: parsedTs,
+                videoUrl: run.videoUrl ?? null,
+                videoCode: isOwner ? videoCode : null,
                 chars: parsedChars,
                 updatedAt: run.updatedAt
             });
@@ -122,7 +130,7 @@ export class GetUserProfile extends Controller<
         return map;
     }
 
-    public static async getWarEchoesRuns(database: Database, gameUids: string[]): Promise<Record<string, IWarEchoesProfileRun[]>> {
+    public static async getWarEchoesRuns(database: Database, gameUids: string[], isOwner: boolean = false): Promise<Record<string, IWarEchoesProfileRun[]>> {
         if (gameUids.length === 0) return {};
         const runs = await database.warEchoesLeaderboard.findRunsWithRanksByGameUids(gameUids);
         const map: Record<string, IWarEchoesProfileRun[]> = {};
@@ -135,6 +143,11 @@ export class GetUserProfile extends Controller<
                 parsedChars = parsed.chars || [];
                 parsedTs = parsed.ts || "";
             } catch {}
+            let videoCode = run.videoCode;
+            if (isOwner && !videoCode) {
+                videoCode = crypto.randomBytes(4).toString("hex");
+                await database.warEchoesLeaderboard.updateVideoCode(run.id, videoCode);
+            }
             map[run.gameUid].push({
                 id: run.id,
                 dungeonId: run.dungeonId,
@@ -144,6 +157,8 @@ export class GetUserProfile extends Controller<
                 rank: run.rank,
                 totalCount: run.totalCount,
                 ts: parsedTs,
+                videoUrl: run.videoUrl ?? null,
+                videoCode: isOwner ? videoCode : null,
                 chars: parsedChars,
                 updatedAt: run.updatedAt
             });
@@ -219,8 +234,8 @@ export class GetUserProfile extends Controller<
         const gameUids = gameProfilesData.map(profile => profile.base.roleId);
         const bestRecords = hideLeaderboard ? {} : await this.getBestRecords(gameUids, isOwner);
         const pullStats = await GetUserProfile.getPullsStats(this._database, gameProfiles);
-        const monumentMap = hideLeaderboard ? {} : await GetUserProfile.getMonumentRuns(this._database, gameUids);
-        const warEchoesMap = hideLeaderboard ? {} : await GetUserProfile.getWarEchoesRuns(this._database, gameUids);
+        const monumentMap = hideLeaderboard ? {} : await GetUserProfile.getMonumentRuns(this._database, gameUids, isOwner);
+        const warEchoesMap = hideLeaderboard ? {} : await GetUserProfile.getWarEchoesRuns(this._database, gameUids, isOwner);
 
         this.data = GetUserProfile.getRespData(profile, gameProfilesData, bestRecords, pullStats, monumentMap, warEchoesMap, !isOwner && profile.hideUid.initValue);
     }

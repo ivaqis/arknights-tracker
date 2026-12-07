@@ -8,13 +8,15 @@ export class WarEchoesLeaderboardRun implements IEntityClass<WarEchoesLeaderboar
     private readonly _dungeonId: string;
     private readonly _ts: string;
     private readonly _passTs: number;
+    private readonly _videoUrl: string | null;
     private readonly _chars: WarEchoesLeaderboardChar[];
 
-    private constructor(recordId: string, dungeonId: string, ts: string, passTs: number, chars: WarEchoesLeaderboardChar[]) {
+    private constructor(recordId: string, dungeonId: string, ts: string, passTs: number, videoUrl: string | null, chars: WarEchoesLeaderboardChar[]) {
         this._recordId = recordId;
         this._dungeonId = dungeonId;
         this._ts = ts;
         this._passTs = passTs;
+        this._videoUrl = videoUrl;
         this._chars = chars;
     }
 
@@ -24,16 +26,18 @@ export class WarEchoesLeaderboardRun implements IEntityClass<WarEchoesLeaderboar
             entity.dungeonId,
             entity.ts,
             entity.passTs,
+            entity.videoUrl ?? null,
             entity.chars.map(WarEchoesLeaderboardChar.createFromEntity)
         );
     }
 
-    public static createFromRecord(recordId: string, data: WarEchoesRecord): WarEchoesLeaderboardRun {
+    public static createFromRecord(recordId: string, data: WarEchoesRecord, videoUrl: string | null = null): WarEchoesLeaderboardRun {
         return new WarEchoesLeaderboardRun(
             recordId,
             data.dungeonId,
             data.ts,
             data.passTS,
+            videoUrl,
             data.chars.map(WarEchoesLeaderboardChar.createFromRecord)
         );
     }
@@ -44,6 +48,7 @@ export class WarEchoesLeaderboardRun implements IEntityClass<WarEchoesLeaderboar
             dungeonId: this._dungeonId,
             ts: this._ts,
             passTs: this._passTs,
+            videoUrl: this._videoUrl,
             chars: this._chars.map(char => char.getEntity())
         };
     }

@@ -3747,7 +3747,9 @@
     "error_video_too_short": "A duração do vídeo é menor que o tempo de conclusão",
     "error_video_too_long": "A duração do vídeo excede o limite permitido (+2 minutos)",
     "error_api_key_missing": "A API do YouTube não está configurada no servidor",
-    "error_generic": "Falha ao anexar vídeo"
+    "error_generic": "Falha ao anexar vídeo",
+    "select_run_title": "Selecionar registro",
+    "select_run_empty": "Nenhum registro concluído disponível"
   },
   "profile": {
     "title": "Perfil do Jogador",

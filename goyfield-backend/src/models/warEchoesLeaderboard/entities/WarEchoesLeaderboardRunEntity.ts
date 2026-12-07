@@ -5,5 +5,6 @@ export interface WarEchoesLeaderboardRunEntity {
     dungeonId: string;
     ts: string;
     passTs: number;
+    videoUrl?: string | null;
     chars: WarEchoesLeaderboardCharEntity[];
 }

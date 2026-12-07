@@ -567,6 +567,9 @@ export async function fetchLeaderboard(params = 'contract') {
             if (options.groupId) {
                 query.set('groupId', options.groupId);
             }
+            if (options.withVideo) {
+                query.set('withVideo', 'true');
+            }
 
             if (options.includeChars) {
                 query.set('includeChars', Array.isArray(options.includeChars) ? options.includeChars.join(',') : options.includeChars);
@@ -593,6 +596,7 @@ export async function fetchLeaderboard(params = 'contract') {
                     level: r.level,
                     contractLevel: 0,
                     clear_time: r.passTs,
+                    videoUrl: r.videoUrl || null,
                     updatedAt: r.updatedAt || r.ts,
                     serverId: r.serverId,
                     chars: (r.chars || []).map(c => ({
@@ -759,6 +763,62 @@ export async function attachContractVideo(idToken, recordId, videoUrl) {
 
 export async function deleteContractVideo(idToken, recordId) {
     const res = await fetch(`${API_BASE}/leaderboard/contract/video`, {
+        method: 'DELETE',
+        headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Firebase ${idToken}`
+        },
+        body: JSON.stringify({ recordId })
+    });
+    const json = await res.json();
+    if (!res.ok) throw new Error(json.message || json.error || 'Failed to delete video');
+    return json.data;
+}
+
+export async function attachMonumentVideo(idToken, recordId, videoUrl) {
+    const res = await fetch(`${API_BASE}/leaderboard/monument/video`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Firebase ${idToken}`
+        },
+        body: JSON.stringify({ recordId, videoUrl })
+    });
+    const json = await res.json();
+    if (!res.ok) throw new Error(json.message || json.error || 'Failed to attach video');
+    return json.data;
+}
+
+export async function deleteMonumentVideo(idToken, recordId) {
+    const res = await fetch(`${API_BASE}/leaderboard/monument/video`, {
+        method: 'DELETE',
+        headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Firebase ${idToken}`
+        },
+        body: JSON.stringify({ recordId })
+    });
+    const json = await res.json();
+    if (!res.ok) throw new Error(json.message || json.error || 'Failed to delete video');
+    return json.data;
+}
+
+export async function attachWarEchoesVideo(idToken, recordId, videoUrl) {
+    const res = await fetch(`${API_BASE}/leaderboard/war-echoes/video`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Firebase ${idToken}`
+        },
+        body: JSON.stringify({ recordId, videoUrl })
+    });
+    const json = await res.json();
+    if (!res.ok) throw new Error(json.message || json.error || 'Failed to attach video');
+    return json.data;
+}
+
+export async function deleteWarEchoesVideo(idToken, recordId) {
+    const res = await fetch(`${API_BASE}/leaderboard/war-echoes/video`, {
         method: 'DELETE',
         headers: {
             'Content-Type': 'application/json',
