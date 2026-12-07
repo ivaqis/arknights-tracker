@@ -54,12 +54,7 @@
                             {/if}
                         </div>
                         <div
-                            class="text-xs text-gray-400 dark:text-[#B7B6B3] font-mono mt-1 truncate max-w-[250px] md:max-w-[400px]"
-                        >
-                            {token.url}
-                        </div>
-                        <div
-                            class="text-[10px] text-gray-400 dark:text-[#B7B6B3] mt-2 font-medium"
+                            class="text-[10px] text-gray-400 dark:text-[#B7B6B3] mt-1 font-medium"
                         >
                             {new Date(token.date).toLocaleDateString(normalizeLocale($currentUiLocale))}
                         </div>
