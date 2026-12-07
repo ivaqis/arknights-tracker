@@ -152,15 +152,29 @@
         }
     }
 
-    function saveTokenToStorage(name, url, serverOverride = null) {
+    function saveTokenToStorage(name, value, serverOverride = null, isUrl = false) {
         try {
-            const srv = serverOverride || selectedServer || extractServerFromUrl(url) || "3";
-            const finalUrl = updateServerInUrl(url, srv);
-            if (savedTokens.some((t) => t.url === finalUrl || t.url === url)) return;
-            const newToken = { name, url: finalUrl, server: srv, date: Date.now() };
-            const newList = [newToken, ...savedTokens];
-            localStorage.setItem("ark_saved_tokens", JSON.stringify(newList));
-            savedTokens = newList;
+            const trimmed = (value || "").trim();
+            if (!trimmed) return;
+
+            if (isUrl) {
+                const srv = serverOverride || selectedServer || extractServerFromUrl(trimmed) || "3";
+                const finalUrl = updateServerInUrl(trimmed, srv);
+                if (savedTokens.some((item) => item.url && (item.url === finalUrl || item.url === trimmed))) return;
+                const newEntry = { name, type: "url", url: finalUrl, server: srv, date: Date.now() };
+                const newList = [newEntry, ...savedTokens];
+                localStorage.setItem("ark_saved_tokens", JSON.stringify(newList));
+                savedTokens = newList;
+            } else {
+                const { token: cleanToken, serverId: parsedServer } = parseInputToken(trimmed);
+                if (!cleanToken) return;
+                const srv = serverOverride || selectedServer || parsedServer || "3";
+                if (savedTokens.some((item) => item.token === cleanToken && (!item.server || item.server === srv))) return;
+                const newEntry = { name, type: "token", token: cleanToken, server: srv, date: Date.now() };
+                const newList = [newEntry, ...savedTokens];
+                localStorage.setItem("ark_saved_tokens", JSON.stringify(newList));
+                savedTokens = newList;
+            }
         } catch (e) {
             console.error(e);
         }
@@ -198,11 +212,11 @@
         }
     }
 
-    function selectToken(token) {
-        if (!token) return;
-        let srv = token.server || extractServerFromUrl(token.url);
-        if (!srv && token.name) {
-            const nameLower = token.name.toLowerCase();
+    function selectToken(item) {
+        if (!item) return;
+        let srv = item.server || extractServerFromUrl(item.url);
+        if (!srv && item.name) {
+            const nameLower = item.name.toLowerCase();
             if (nameLower.includes("asia") || nameLower.includes("азия")) {
                 srv = "2";
             } else if (nameLower.includes("america") || nameLower.includes("америк") || nameLower.includes("europe") || nameLower.includes("европ")) {
@@ -212,12 +226,17 @@
         if (srv === "2" || srv === "3") {
             selectedServer = srv;
         }
-        let url = token.url || "";
-        if (url && (srv === "2" || srv === "3")) {
-            url = updateServerInUrl(url, srv);
+        if (item.token) {
+            urlInput = item.token;
+            realImportUrl = PullParser.buildImportUrl(item.token, selectedServer);
+        } else {
+            let url = item.url || "";
+            if (url && (srv === "2" || srv === "3")) {
+                url = updateServerInUrl(url, srv);
+            }
+            urlInput = url;
+            realImportUrl = url;
         }
-        urlInput = url;
-        realImportUrl = url;
         activeTab = "new";
         isSaveTokenEnabled = false;
         errorMsg = "";
@@ -364,7 +383,9 @@
         errorMsg = "";
         warningMsg = "";
         isInputError = false;
-        const urlToSend = realImportUrl || urlInput;
+        const rawInput = (urlInput || "").trim();
+        const isUrlInput = rawInput.startsWith("http");
+        const urlToSend = realImportUrl || rawInput;
 
         if (!urlToSend || !urlToSend.trim()) {
             isInputError = true;
@@ -373,7 +394,12 @@
         }
 
         if (isSaveTokenEnabled && !tokenName.trim()) {
-            const alreadyExists = savedTokens.some((t) => t.url === urlToSend);
+            const parsedCheck = parseInputToken(urlToSend);
+            const alreadyExists = savedTokens.some((item) =>
+                isUrlInput
+                    ? item.url === rawInput || item.url === urlToSend
+                    : item.token && item.token === parsedCheck.token
+            );
             if (!alreadyExists) {
                 isInputError = true;
                 errorMsg = $t("import.error_token_name");
@@ -459,7 +485,11 @@
                         };
                     }
                     else if (msg.type === "complete") {
-                        await handleImportComplete(msg.data, urlToSend, await currentProfile.getPublicServerUid());
+                        await handleImportComplete(
+                            msg.data,
+                            { value: isUrlInput ? rawInput : token, isUrl: isUrlInput },
+                            await currentProfile.getPublicServerUid()
+                        );
                     }
                     else if (msg.type === "error") {
                         if (msg.message && msg.message.includes("Profile not found") && targetServerUid) {
@@ -496,7 +526,7 @@
         }
     }
 
-    async function handleImportComplete(data, urlToSend, currentPublicId) {
+    async function handleImportComplete(data, saveSource, currentPublicId) {
         if (!data)
             return;
 
@@ -509,8 +539,8 @@
             selectedServer = backendServerId;
         }
 
-        if (isSaveTokenEnabled && tokenName.trim()) {
-            saveTokenToStorage(tokenName.trim(), urlToSend, backendServerId);
+        if (isSaveTokenEnabled && tokenName.trim() && saveSource?.value) {
+            saveTokenToStorage(tokenName.trim(), saveSource.value, backendServerId, saveSource.isUrl);
         }
 
         const pullsObj = data.pulls || {};
