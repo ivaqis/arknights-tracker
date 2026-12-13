@@ -25,6 +25,7 @@ COPY --from=build /app/entrypoint.sh /app/entrypoint.sh
 
 RUN npm ci --omit=dev \
     && rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx /root/.npm \
+    && sed -i 's/\r$//' /app/entrypoint.sh \
     && chmod +x /app/entrypoint.sh \
     && chown -R node:node /app
 
