@@ -38,7 +38,7 @@ The backend API endpoints, parameters, and responses are documented in [`goyfiel
 ## How to run the tracker locally
 
 ### Prerequisites
-Make sure you have [Node.js](https://nodejs.org/) (version 20.19+ or 22.12+) installed on your computer. [PostgreSQL](https://www.postgresql.org/) is optional — without it, local pull import works out of the box, while global stats, profiles, and leaderboards are disabled.
+Make sure you have [Node.js](https://nodejs.org/) (version 20.19+ or 22.12+) installed on your computer. [PostgreSQL](https://www.postgresql.org/) is optional - without it, local pull import works out of the box, while global stats, profiles, and leaderboards are disabled.
 
 ### Method 1: Using the launch script (Windows only)
 1. Open the downloaded project folder.
