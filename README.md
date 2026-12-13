@@ -38,12 +38,13 @@ The backend API endpoints, parameters, and responses are documented in [`goyfiel
 ## How to run the tracker locally
 
 ### Prerequisites
-Make sure you have [Node.js](https://nodejs.org/) (version 20 or higher) and [PostgreSQL](https://www.postgresql.org/) installed on your computer.
+Make sure you have [Node.js](https://nodejs.org/) (version 20.19+ or 22.12+) installed on your computer. [PostgreSQL](https://www.postgresql.org/) is optional — without it, local pull import works out of the box, while global stats, profiles, and leaderboards are disabled.
 
 ### Method 1: Using the launch script (Windows only)
 1. Open the downloaded project folder.
-2. Double-click the launch script (`start.bat`).
-3. It will automatically install the necessary modules, generate the Prisma client, start both servers, and open the site in your browser at `http://localhost:5173`.
+2. *(Optional)* Create `goyfield-backend/.env` based on `goyfield-backend/.env.example` if you want PostgreSQL features (global stats, profiles, leaderboards).
+3. Double-click the launch script (`start.bat`).
+4. It will automatically install the necessary modules, generate the Prisma client, start both servers, and open the site in your browser at `http://localhost:5173`.
 *(Do not close the console window while using the site!)*
 
 ### Method 2: Manual launch
@@ -54,7 +55,7 @@ Make sure you have [Node.js](https://nodejs.org/) (version 20 or higher) and [Po
    ```bash
    cd path_to_your_folder/goyfield-backend
    ```
-3. Configure your environment variables by creating `.env` (refer to `.env.example`).
+3. *(Optional)* Configure PostgreSQL and other environment variables by creating `.env` (refer to `.env.example`). Skip this and step 6 if you only want local pull import.
 4. Install the required modules (you only need to do this once):
    ```bash
    npm install
@@ -63,7 +64,7 @@ Make sure you have [Node.js](https://nodejs.org/) (version 20 or higher) and [Po
    ```bash
    npm run prisma:v2:generate
    ```
-6. Apply database migrations:
+6. *(Optional, requires PostgreSQL)* Push the schema to PostgreSQL:
    ```bash
    npm run prisma:v2:migrate
    ```
@@ -100,19 +101,22 @@ When importing pulls, the site will automatically detect that you are running it
 
 This repo uses Docker Compose to run PostgreSQL, the backend (`goyfield-backend`), and the frontend (`arknights-tracker`).
 
+1. Copy `.env.example` to `.env` in the repository root and set the required values (`POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `ADMIN_SECRET`, `SIGN_SECRET`).
+2. Start the stack:
+
 ```bash
 docker compose up --build
 ```
 
-## Database migrations
-Prisma schema and migrations are located in `goyfield-backend/prisma/v2`:
-- Schema: `goyfield-backend/prisma/v2/schema.prisma`
+## Database schema
+Prisma schema is located at `goyfield-backend/prisma/v2/schema.prisma`.
 
 Helper scripts (run inside `goyfield-backend`):
 ```bash
 npm run prisma:v2:generate
 npm run prisma:v2:migrate
 ```
+*(Note: `prisma:v2:migrate` runs `prisma db push --accept-data-loss` to sync the schema directly.)*
 
 ## License
 

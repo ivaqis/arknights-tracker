@@ -20,6 +20,10 @@ export async function fetchPostImport(token: string, serverIds: string[], privat
         throw new Error("RATE_LIMIT");
     }
 
+    if (response.status === 503) {
+        throw new Error("SERVICE_UNAVAILABLE");
+    }
+
     if (response.status >= 500) {
         throw new Error("NETWORK_ERROR");
     }

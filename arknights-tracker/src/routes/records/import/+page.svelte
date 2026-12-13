@@ -458,7 +458,15 @@
                 const lastPullsMap = getLastPullTimes(activeImportRecovery);
 
                 if (isGlobalStatsEnabled) {
-                    stream = await fetchPostImport(token, serverCandidates, targetServerUid, activeImportRecovery, lastPullsMap);
+                    try {
+                        stream = await fetchPostImport(token, serverCandidates, targetServerUid, activeImportRecovery, lastPullsMap);
+                    } catch (err) {
+                        if (err instanceof Error && err.message === "SERVICE_UNAVAILABLE") {
+                            stream = await fetchGetImport(token, serverCandidates, lastPullsMap);
+                        } else {
+                            throw err;
+                        }
+                    }
                 }
                 else {
                     stream = await fetchGetImport(token, serverCandidates, lastPullsMap);
