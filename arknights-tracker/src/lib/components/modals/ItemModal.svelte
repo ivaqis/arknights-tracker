@@ -1,9 +1,17 @@
 <script lang="ts">
     import { t } from "$lib/i18n";
     import { currentLocale } from "$lib/stores/locale";
-    import { selectedItemId, closeItemModal, openItemModal } from "$lib/stores/itemModal";
+    import {
+        selectedItemId,
+        closeItemModal,
+        openItemModal,
+    } from "$lib/stores/itemModal";
     import { splitEquipmentView } from "$lib/stores/settings";
-    import { getEnemyUrl, getFoodUrl, getWeaponUrl } from "$lib/utils/linkUtils";
+    import {
+        getEnemyUrl,
+        getFoodUrl,
+        getWeaponUrl,
+    } from "$lib/utils/linkUtils";
     import { getImagePath } from "$lib/utils/imageUtils.js";
     import { items } from "$lib/data/items/items";
     import { foodStorage } from "$lib/dataStorages/items/foodStorage";
@@ -41,13 +49,17 @@
     import type { IGasEnv } from "$lib/classes/gameData/gasEnv/IGasEnv";
     import type { IResourcePoint } from "$lib/classes/gameData/resourcePoints/IResourcePoint";
 
-    const machineRecipeStorage = new RecipeDataStorage(machineCraftDataStorage.list);
-    const manualRecipeStorage = new RecipeDataStorage(manualCraftDataStorage.list);
+    const machineRecipeStorage = new RecipeDataStorage(
+        machineCraftDataStorage.list,
+    );
+    const manualRecipeStorage = new RecipeDataStorage(
+        manualCraftDataStorage.list,
+    );
     const hubRecipeStorage = new RecipeDataStorage(hubCraftDataStorage.list);
 
     interface ModalRecipe {
         id: string;
-        type: 'machine' | 'manual' | 'hub' | 'mining' | 'pump';
+        type: "machine" | "manual" | "hub" | "mining" | "pump";
         buildingNameKey?: string;
         buildingIconId?: string;
         craftTimeMs?: number;
@@ -72,7 +84,9 @@
         skills?: Array<{ name?: string; description?: string }>;
     }
 
-    const weaponDataModules = import.meta.glob<Record<string, any>>("/src/lib/data/weaponsData/*.json");
+    const weaponDataModules = import.meta.glob<Record<string, any>>(
+        "/src/lib/data/weaponsData/*.json",
+    );
     const weaponDataCache: Record<string, any> = {};
 
     let currentItemLocale: ItemLocaleData | null = null;
@@ -82,7 +96,7 @@
     let copiedSuccess = false;
 
     const latestVersion = [...changelogData].sort((a, b) =>
-        b.version.localeCompare(a.version, undefined, { numeric: true })
+        b.version.localeCompare(a.version, undefined, { numeric: true }),
     )[0];
     const latestItems = new Set(latestVersion?.items || []);
     const latestCharacters = new Set(latestVersion?.characters || []);
@@ -91,21 +105,32 @@
     $: itemId = $selectedItemId;
     $: isOpen = Boolean(itemId);
     $: itemData = itemId ? items[itemId] : null;
-    $: weaponBase = itemId && !itemData
-        ? ((weapons as Record<string, any>)[itemId] || Object.values(weapons).find((w: any) => w.id === itemId || w.gameId === itemId) || null)
-        : null;
+    $: weaponBase =
+        itemId && !itemData
+            ? (weapons as Record<string, any>)[itemId] ||
+              Object.values(weapons).find(
+                  (w: any) => w.id === itemId || w.gameId === itemId,
+              ) ||
+              null
+            : null;
     $: isWeapon = Boolean(weaponBase);
     $: isForesightWeapon = Boolean(isWeapon && weaponBase?.isForesight);
     $: foodItem = itemId ? (foodStorage.byGameId.get(itemId) ?? null) : null;
     $: isFood = Boolean(foodItem);
-    $: isNew = isWeapon && weaponBase
-        ? latestWeapons.has(weaponBase.id)
-        : (itemId ? latestItems.has(itemId) : false);
-    $: rarity = isWeapon ? (weaponBase?.rarity || 3) : (itemData?.rarity || 3);
+    $: isNew =
+        isWeapon && weaponBase
+            ? latestWeapons.has(weaponBase.id)
+            : itemId
+              ? latestItems.has(itemId)
+              : false;
+    $: rarity = isWeapon ? weaponBase?.rarity || 3 : itemData?.rarity || 3;
     $: rarityColor = getRarityColor(rarity);
-    $: detailsUrl = isWeapon && weaponBase
-        ? getWeaponUrl(weaponBase.id, $splitEquipmentView)
-        : (isFood && itemId ? getFoodUrl(itemId, $splitEquipmentView) : null);
+    $: detailsUrl =
+        isWeapon && weaponBase
+            ? getWeaponUrl(weaponBase.id, $splitEquipmentView)
+            : isFood && itemId
+              ? getFoodUrl(itemId, $splitEquipmentView)
+              : null;
 
     $: if (itemId && $currentLocale) {
         if (weaponBase) {
@@ -118,9 +143,15 @@
     }
 
     async function loadLocale(id: string, lang: string) {
-        currentItemLocale = (await loadLocaleItem("items", id, lang)) as ItemLocaleData | null;
+        currentItemLocale = (await loadLocaleItem(
+            "items",
+            id,
+            lang,
+        )) as ItemLocaleData | null;
         currentFoodLocale = foodStorage.byGameId.has(id)
-            ? ((await loadLocaleItem("usableItems", id, lang)) as { desc?: string } | null)
+            ? ((await loadLocaleItem("usableItems", id, lang)) as {
+                  desc?: string;
+              } | null)
             : null;
     }
 
@@ -144,17 +175,18 @@
         const dataPromise = weaponDataCache[id]
             ? Promise.resolve(weaponDataCache[id])
             : (async () => {
-                const loader = weaponDataModules[`/src/lib/data/weaponsData/${id}.json`];
-                if (!loader) return null;
-                try {
-                    const mod = await loader();
-                    const parsed = mod?.default ?? mod ?? null;
-                    weaponDataCache[id] = parsed;
-                    return parsed;
-                } catch {
-                    return null;
-                }
-            })();
+                  const loader =
+                      weaponDataModules[`/src/lib/data/weaponsData/${id}.json`];
+                  if (!loader) return null;
+                  try {
+                      const mod = await loader();
+                      const parsed = mod?.default ?? mod ?? null;
+                      weaponDataCache[id] = parsed;
+                      return parsed;
+                  } catch {
+                      return null;
+                  }
+              })();
 
         const [loc, data] = await Promise.all([localePromise, dataPromise]);
         if (weaponBase?.id === id) {
@@ -163,22 +195,28 @@
         }
     }
 
-    $: itemName = isWeapon && weaponBase
-        ? $t(`weaponsList.${weaponBase.id}`)
-        : (currentItemLocale?.name || (itemId ? $t(`itemNames.${itemId}`) : ""));
-    $: itemType = isWeapon && weaponBase
-        ? $t(`weapons.${weaponBase.weapon}`)
-        : (currentItemLocale?.type || "");
+    $: itemName =
+        isWeapon && weaponBase
+            ? $t(`weaponsList.${weaponBase.id}`)
+            : currentItemLocale?.name ||
+              (itemId ? $t(`itemNames.${itemId}`) : "");
+    $: itemType =
+        isWeapon && weaponBase
+            ? $t(`weapons.${weaponBase.weapon}`)
+            : currentItemLocale?.type || "";
     $: itemDesc = isWeapon
-        ? (currentWeaponLocale?.decoDesc || "")
-        : (currentItemLocale?.desc || "");
-    $: itemDecoDesc = isWeapon ? "" : (currentItemLocale?.decoDesc || "");
-    $: obtainWays = isWeapon ? [] : (currentItemLocale?.obtainWays || []);
+        ? currentWeaponLocale?.decoDesc || ""
+        : currentItemLocale?.desc || "";
+    $: itemDecoDesc = isWeapon ? "" : currentItemLocale?.decoDesc || "";
+    $: obtainWays = isWeapon ? [] : currentItemLocale?.obtainWays || [];
 
     $: foodEffectDesc = (() => {
         if (!foodItem || !currentFoodLocale?.desc) return "";
         const parser = new RichTextParamParser((key) => foodItem.getValue(key));
-        return currentFoodLocale.desc.replace(RichTextParamParser.REGEX, (_match, expr) => parser.parseSafe(expr));
+        return currentFoodLocale.desc.replace(
+            RichTextParamParser.REGEX,
+            (_match, expr) => parser.parseSafe(expr),
+        );
     })();
 
     $: weaponBaseAtk = (() => {
@@ -188,7 +226,10 @@
         return { min: arr[0], max: arr[arr.length - 1] };
     })();
 
-    function getWeaponSkillBb(skillIndex: number, data: any): Record<string, number> {
+    function getWeaponSkillBb(
+        skillIndex: number,
+        data: any,
+    ): Record<string, number> {
         const raw = data?.blackboard?.[`skill${skillIndex}`];
         if (!raw || typeof raw !== "object") return {};
         const bb: Record<string, number> = {};
@@ -210,40 +251,70 @@
                 .map((s, idx) => {
                     const name = s.name || "";
                     const bb = getWeaponSkillBb(idx + 1, currentWeaponData);
-                    const description = s.description ? interpolateBlackboard(s.description, bb) : "";
+                    const description = s.description
+                        ? interpolateBlackboard(s.description, bb)
+                        : "";
                     return { name, description };
                 })
                 .filter((s) => Boolean(s.name));
         }
-        return (weaponBase.skills || []).map((s: string) => ({ name: $t(`skills.${s}`), description: "" }));
+        return (weaponBase.skills || []).map((s: string) => ({
+            name: $t(`skills.${s}`),
+            description: "",
+        }));
     })();
 
-    $: usedByChars = isWeapon ? [] : (itemData?.usedByChars || []);
+    $: usedByChars = isWeapon ? [] : itemData?.usedByChars || [];
     $: charObjects = isWeapon
         ? []
         : usedByChars
-            .map((charId: string) => {
-                const found = (characters as Record<string, any>)[charId] || Object.values(characters).find((c: any) => c.id === charId || c.gameId === charId);
-                return found || null;
-            })
-            .filter(Boolean);
+              .map((charId: string) => {
+                  const found =
+                      (characters as Record<string, any>)[charId] ||
+                      Object.values(characters).find(
+                          (c: any) => c.id === charId || c.gameId === charId,
+                      );
+                  return found || null;
+              })
+              .filter(Boolean);
 
-    $: usedByWeapons = isWeapon ? [] : (itemData?.usedByWeapons || []);
+    $: usedByWeapons = isWeapon ? [] : itemData?.usedByWeapons || [];
     $: weaponObjects = isWeapon
         ? []
         : [
-            ...usedByWeapons
-                .map((wId: string) => (weapons as Record<string, any>)[wId] || Object.values(weapons).find((w: any) => w.id === wId || w.gameId === wId) || null),
-            ...Object.values(weapons).filter((w: any) => w.isForesight && w.materials && (w.materials.includes(itemId) || (itemData?.id && w.materials.includes(itemData.id))))
-        ].filter((w, idx, self) => w && self.findIndex((other: any) => other?.id === w.id) === idx);
+              ...usedByWeapons.map(
+                  (wId: string) =>
+                      (weapons as Record<string, any>)[wId] ||
+                      Object.values(weapons).find(
+                          (w: any) => w.id === wId || w.gameId === wId,
+                      ) ||
+                      null,
+              ),
+              ...Object.values(weapons).filter(
+                  (w: any) =>
+                      w.isForesight &&
+                      w.materials &&
+                      (w.materials.includes(itemId) ||
+                          (itemData?.id && w.materials.includes(itemData.id))),
+              ),
+          ].filter(
+              (w, idx, self) =>
+                  w &&
+                  self.findIndex((other: any) => other?.id === w.id) === idx,
+          );
 
     $: droppedByEnemies = isWeapon
         ? []
         : (itemData?.droppedByEnemies || []).filter((enemyId: string) => {
-            const baseId = (enemyVariantMap as Record<string, any>)[enemyId]?.baseId || enemyId;
-            const enemy = (enemies as Record<string, any>)[baseId];
-            return enemy?.rarity !== undefined || $t(`enemies.${baseId}`) !== `enemies.${baseId}`;
-        });
+              const baseId =
+                  (enemyVariantMap as Record<string, any>)[enemyId]?.baseId ||
+                  enemyId;
+              const enemy = (enemies as Record<string, any>)[baseId];
+              return (
+                  enemy?.rarity !== undefined ||
+                  $t(`enemies.${baseId}`) !== `enemies.${baseId}`
+              );
+          });
 
     $: itemRecipes = isWeapon ? [] : getItemRecipes(itemId);
 
@@ -255,11 +326,13 @@
             const b = buildings[f.buildingId];
             result.push({
                 id: f.id,
-                type: 'machine',
+                type: "machine",
                 buildingNameKey: b ? `itemNames.${b.itemId}` : undefined,
                 buildingIconId: b?.iconId,
                 craftTimeMs: f.craftTimeMs,
-                gasEnv: f.gasEnv ? (gasEnvStorage.byId.get(f.gasEnv) ?? null) : null,
+                gasEnv: f.gasEnv
+                    ? (gasEnvStorage.byId.get(f.gasEnv) ?? null)
+                    : null,
                 ingredients: f.ingredients || [],
                 outcomes: f.outcomes || [],
             });
@@ -268,8 +341,8 @@
         for (const f of manualRecipeStorage.asOutcome.get(id) || []) {
             result.push({
                 id: f.id,
-                type: 'manual',
-                buildingNameKey: 'formulaSidebar.craftSource.manual',
+                type: "manual",
+                buildingNameKey: "formulaSidebar.craftSource.manual",
                 craftTimeMs: undefined,
                 gasEnv: null,
                 ingredients: f.ingredients || [],
@@ -280,8 +353,8 @@
         for (const f of hubRecipeStorage.asOutcome.get(id) || []) {
             result.push({
                 id: f.id,
-                type: 'hub',
-                buildingNameKey: 'formulaSidebar.craftSource.hub',
+                type: "hub",
+                buildingNameKey: "formulaSidebar.craftSource.hub",
                 craftTimeMs: undefined,
                 gasEnv: null,
                 ingredients: f.ingredients || [],
@@ -295,13 +368,19 @@
             if (!recipe) continue;
             result.push({
                 id: `${miner.gameId}_${id}`,
-                type: 'mining',
+                type: "mining",
                 buildingNameKey: miner.i18nKey,
                 buildingIconId: miner.icon?.iconId,
                 craftTimeMs: recipe.processTimeMs,
                 resourcePoint: recipe.resourcePoint,
-                ingredients: recipe.ingredients.map(ing => ({ itemId: ing.item.gameId, count: ing.count })),
-                outcomes: recipe.outcomes.map(out => ({ itemId: out.item.gameId, count: out.count })),
+                ingredients: recipe.ingredients.map((ing) => ({
+                    itemId: ing.item.gameId,
+                    count: ing.count,
+                })),
+                outcomes: recipe.outcomes.map((out) => ({
+                    itemId: out.item.gameId,
+                    count: out.count,
+                })),
             });
         }
 
@@ -311,13 +390,19 @@
             if (!recipe) continue;
             result.push({
                 id: `${miner.gameId}_${id}`,
-                type: 'mining',
+                type: "mining",
                 buildingNameKey: miner.i18nKey,
                 buildingIconId: miner.icon?.iconId,
                 craftTimeMs: recipe.processTimeMs,
                 resourcePoint: recipe.resourcePoint,
-                ingredients: recipe.ingredients.map(ing => ({ itemId: ing.item.gameId, count: ing.count })),
-                outcomes: recipe.outcomes.map(out => ({ itemId: out.item.gameId, count: out.count })),
+                ingredients: recipe.ingredients.map((ing) => ({
+                    itemId: ing.item.gameId,
+                    count: ing.count,
+                })),
+                outcomes: recipe.outcomes.map((out) => ({
+                    itemId: out.item.gameId,
+                    count: out.count,
+                })),
             });
         }
 
@@ -327,13 +412,19 @@
             if (!recipe) continue;
             result.push({
                 id: `${pump.gameId}_${id}`,
-                type: 'pump',
+                type: "pump",
                 buildingNameKey: pump.i18nKey,
                 buildingIconId: pump.icon?.iconId,
                 craftTimeMs: recipe.processTimeMs,
                 resourcePoint: recipe.resourcePoint,
-                ingredients: recipe.ingredients.map(ing => ({ itemId: ing.item.gameId, count: ing.count })),
-                outcomes: recipe.outcomes.map(out => ({ itemId: out.item.gameId, count: out.count })),
+                ingredients: recipe.ingredients.map((ing) => ({
+                    itemId: ing.item.gameId,
+                    count: ing.count,
+                })),
+                outcomes: recipe.outcomes.map((out) => ({
+                    itemId: out.item.gameId,
+                    count: out.count,
+                })),
             });
         }
 
@@ -350,11 +441,13 @@
             const b = buildings[f.buildingId];
             result.push({
                 id: f.id,
-                type: 'machine',
+                type: "machine",
                 buildingNameKey: b ? `itemNames.${b.itemId}` : undefined,
                 buildingIconId: b?.iconId,
                 craftTimeMs: f.craftTimeMs,
-                gasEnv: f.gasEnv ? (gasEnvStorage.byId.get(f.gasEnv) ?? null) : null,
+                gasEnv: f.gasEnv
+                    ? (gasEnvStorage.byId.get(f.gasEnv) ?? null)
+                    : null,
                 ingredients: f.ingredients || [],
                 outcomes: f.outcomes || [],
             });
@@ -363,8 +456,8 @@
         for (const f of manualRecipeStorage.asIncome.get(id) || []) {
             result.push({
                 id: f.id,
-                type: 'manual',
-                buildingNameKey: 'formulaSidebar.craftSource.manual',
+                type: "manual",
+                buildingNameKey: "formulaSidebar.craftSource.manual",
                 ingredients: f.ingredients || [],
                 outcomes: f.outcomes || [],
             });
@@ -373,8 +466,8 @@
         for (const f of hubRecipeStorage.asIncome.get(id) || []) {
             result.push({
                 id: f.id,
-                type: 'hub',
-                buildingNameKey: 'formulaSidebar.craftSource.hub',
+                type: "hub",
+                buildingNameKey: "formulaSidebar.craftSource.hub",
                 ingredients: f.ingredients || [],
                 outcomes: f.outcomes || [],
             });
@@ -388,13 +481,19 @@
                     if (!recipe) continue;
                     result.push({
                         id: `${miner.gameId}_${mineable.miningItem.gameId}`,
-                        type: 'mining',
+                        type: "mining",
                         buildingNameKey: miner.i18nKey,
                         buildingIconId: miner.icon?.iconId,
                         craftTimeMs: recipe.processTimeMs,
                         resourcePoint: recipe.resourcePoint,
-                        ingredients: recipe.ingredients.map(ing => ({ itemId: ing.item.gameId, count: ing.count })),
-                        outcomes: recipe.outcomes.map(out => ({ itemId: out.item.gameId, count: out.count })),
+                        ingredients: recipe.ingredients.map((ing) => ({
+                            itemId: ing.item.gameId,
+                            count: ing.count,
+                        })),
+                        outcomes: recipe.outcomes.map((out) => ({
+                            itemId: out.item.gameId,
+                            count: out.count,
+                        })),
                     });
                 }
             }
@@ -428,7 +527,9 @@
             itemHistory = [...itemHistory, itemId];
         }
         openItemModal(id);
-        const container = document.getElementById("item-modal-scroll-container");
+        const container = document.getElementById(
+            "item-modal-scroll-container",
+        );
         if (container) {
             container.scrollTop = 0;
         }
@@ -440,20 +541,25 @@
         itemHistory = itemHistory.slice(0, -1);
         if (previousId) {
             openItemModal(previousId);
-            const container = document.getElementById("item-modal-scroll-container");
+            const container = document.getElementById(
+                "item-modal-scroll-container",
+            );
             if (container) {
                 container.scrollTop = 0;
             }
         }
     }
 
-    $: iconId = isWeapon && weaponBase ? weaponBase.id : (itemData?.iconId || itemId);
+    $: iconId =
+        isWeapon && weaponBase ? weaponBase.id : itemData?.iconId || itemId;
     $: imageVariant = isWeapon ? "weapon-icon" : "item-game";
     $: chestData = !isWeapon && itemId ? chests[itemId] : null;
 
     function getDownloadUrl(): string {
         if (!iconId) return "";
-        return isWeapon ? getImagePath(iconId, "weapon-icon") : `/images/items/${iconId}.png`;
+        return isWeapon
+            ? getImagePath(iconId, "weapon-icon")
+            : `/images/items/${iconId}.png`;
     }
 
     async function copyImage() {
@@ -508,11 +614,21 @@
             <div
                 class="absolute right-0 mr-[-3px] top-[68px] sm:top-[74px] h-[18px] sm:h-[20px] flex items-stretch z-30 pointer-events-none"
             >
-                <div class="w-[3px] mr-[1.5px] bg-[#00E5FF]/85 -skew-x-[24deg]"></div>
-                <div class="w-[3px] mr-[1.5px] bg-[#00E5FF]/85 -skew-x-[24deg]"></div>
-                <div class="relative bg-[#00E5FF]/85 pl-1 pr-1.5 -skew-x-[24deg] flex items-center justify-center">
-                    <div class="absolute left-[-4px] w-[8px] top-0 bottom-0"></div>
-                    <span class="relative z-10 text-[#111111] font-black text-[10px] sm:text-[11px] -skew-x-[-24deg] tracking-widest leading-none uppercase">
+                <div
+                    class="w-[3px] mr-[1.5px] bg-[#00E5FF]/85 -skew-x-[24deg]"
+                ></div>
+                <div
+                    class="w-[3px] mr-[1.5px] bg-[#00E5FF]/85 -skew-x-[24deg]"
+                ></div>
+                <div
+                    class="relative bg-[#00E5FF]/85 pl-1 pr-1.5 -skew-x-[24deg] flex items-center justify-center"
+                >
+                    <div
+                        class="absolute left-[-4px] w-[8px] top-0 bottom-0"
+                    ></div>
+                    <span
+                        class="relative z-10 text-[#111111] font-black text-[10px] sm:text-[11px] -skew-x-[-24deg] tracking-widest leading-none uppercase"
+                    >
                         {$t("systemNames.foresight")}
                     </span>
                 </div>
@@ -521,21 +637,38 @@
             <div
                 class="absolute right-0 mr-[-3px] top-[68px] sm:top-[74px] h-[18px] sm:h-[20px] flex items-stretch z-30 pointer-events-none"
             >
-                <div class="w-[3px] mr-[1.5px] bg-[#FFC107]/85 -skew-x-[24deg]"></div>
-                <div class="w-[3px] mr-[1.5px] bg-[#FFC107]/85 -skew-x-[24deg]"></div>
-                <div class="relative bg-[#FFC107]/85 pl-1 pr-1.5 -skew-x-[24deg] flex items-center justify-center">
-                    <div class="absolute left-[-4px] w-[8px] top-0 bottom-0"></div>
-                    <span class="relative z-10 text-[#111111] font-black text-[10px] sm:text-[11px] -skew-x-[-24deg] tracking-widest leading-none uppercase">
+                <div
+                    class="w-[3px] mr-[1.5px] bg-[#FFC107]/85 -skew-x-[24deg]"
+                ></div>
+                <div
+                    class="w-[3px] mr-[1.5px] bg-[#FFC107]/85 -skew-x-[24deg]"
+                ></div>
+                <div
+                    class="relative bg-[#FFC107]/85 pl-1 pr-1.5 -skew-x-[24deg] flex items-center justify-center"
+                >
+                    <div
+                        class="absolute left-[-4px] w-[8px] top-0 bottom-0"
+                    ></div>
+                    <span
+                        class="relative z-10 text-[#111111] font-black text-[10px] sm:text-[11px] -skew-x-[-24deg] tracking-widest leading-none uppercase"
+                    >
                         {$t("systemNames.new")}
                     </span>
                 </div>
             </div>
         {/if}
 
-        <div id="item-modal-scroll-container" class="overflow-y-auto custom-scrollbar p-6 relative z-10 flex flex-col gap-3">
+        <div
+            id="item-modal-scroll-container"
+            class="overflow-y-auto custom-scrollbar p-6 relative z-10 flex flex-col gap-3"
+        >
             <div class="flow-root">
-                <div class="float-right ml-4 mb-2 flex flex-col items-end select-none -mt-1 sm:-mt-2">
-                    <div class="w-[120px] sm:w-[145px] aspect-square flex items-center justify-center">
+                <div
+                    class="float-right ml-4 mb-2 flex flex-col items-end select-none -mt-1 sm:-mt-2"
+                >
+                    <div
+                        class="w-[120px] sm:w-[145px] aspect-square flex items-center justify-center"
+                    >
                         <Image
                             id={iconId}
                             variant={imageVariant}
@@ -548,11 +681,16 @@
                     <div class="flex items-center justify-end w-full gap-2">
                         <button
                             class="flex items-center justify-center w-8 h-8 bg-black/60 hover:bg-[#FFD800] text-white hover:text-black backdrop-blur rounded-full transition-all duration-300 shadow-md group/down cursor-pointer"
-                            title={copiedSuccess ? $t("common.copied") : $t("common.copy")}
+                            title={copiedSuccess
+                                ? $t("common.copied")
+                                : $t("common.copy")}
                             on:click|stopPropagation={copyImage}
                         >
                             {#if copiedSuccess}
-                                <Icon name="success" class="w-3.5 h-3.5 text-yellow-500 dark:text-yellow-400" />
+                                <Icon
+                                    name="success"
+                                    class="w-3.5 h-3.5 text-yellow-500 dark:text-yellow-400"
+                                />
                             {:else}
                                 <Icon name="copy" class="w-3.5 h-3.5" />
                             {/if}
@@ -580,58 +718,87 @@
                     </div>
                 {/if}
 
-                <h2 class="text-2xl font-bold font-sdk text-[#21272C] dark:text-white leading-tight break-words pr-2">
+                <h2
+                    class="text-2xl font-bold font-sdk text-[#21272C] dark:text-white leading-tight break-words pr-2"
+                >
                     <span>{itemName}</span>{#if detailsUrl}<a
                             href={detailsUrl}
                             on:click={closeItemModal}
                             class="inline-flex items-center align-middle ml-2 text-xs font-sans font-medium text-amber-600 dark:text-[#FFD800] hover:underline whitespace-nowrap"
-                        >{$t("profile.more")}</a>{/if}
+                        >
+                            {$t("profile.more")}
+                        </a>{/if}
                 </h2>
 
                 {#if itemType}
-                    <div class="flex items-center gap-1.5 text-sm font-medium text-gray-500 dark:text-gray-400 mt-1">
+                    <div
+                        class="flex items-center gap-1.5 text-sm font-medium text-gray-500 dark:text-gray-400 mt-1.5"
+                    >
                         {#if isWeapon && weaponBase?.weapon}
-                            <Icon name={weaponBase.weapon} class="w-4 h-4 shrink-0" />
+                            <Icon
+                                name={weaponBase.weapon}
+                                class="w-4 h-4 shrink-0"
+                            />
                         {/if}
                         <span>{itemType}</span>
                     </div>
                 {/if}
 
-                <div class="flex items-center gap-1 mt-1 mb-2">
+                <div class="flex items-center gap-1 mt-1.5 mb-2">
                     {#each Array(rarity) as _}
-                        <Icon name="star" class="w-6 h-6 shrink-0" style="color: {rarityColor};" />
+                        <Icon
+                            name="star"
+                            class="w-6 h-6 shrink-0"
+                            style="color: {rarityColor};"
+                        />
                     {/each}
                 </div>
 
                 {#if itemDesc}
-                    <div class="text-sm text-gray-700 dark:text-gray-200 leading-relaxed break-words" use:hyperlinkAction>
+                    <div
+                        class="text-sm text-gray-700 dark:text-gray-200 leading-relaxed break-words"
+                        use:hyperlinkAction
+                    >
                         {@html parseRichText(itemDesc)}
                     </div>
                 {/if}
 
                 {#if itemDecoDesc}
-                    <div class="text-sm text-gray-500 dark:text-[#888888] leading-relaxed break-words mt-2.5">
+                    <div
+                        class="text-sm text-gray-500 dark:text-[#888888] leading-relaxed break-words mt-2.5"
+                    >
                         {@html parseRichText(itemDecoDesc)}
                     </div>
                 {/if}
             </div>
 
             {#if isFood && foodEffectDesc}
-                <div class="border-y border-gray-200 dark:border-[#444444] py-3.5 text-sm text-gray-700 dark:text-gray-200 leading-relaxed whitespace-pre-wrap break-words" use:hyperlinkAction>
+                <div
+                    class="border-y border-gray-200 dark:border-[#444444] py-3.5 text-sm text-gray-700 dark:text-gray-200 leading-relaxed whitespace-pre-wrap break-words"
+                    use:hyperlinkAction
+                >
                     {@html parseRichText(foodEffectDesc)}
                 </div>
             {/if}
 
             {#if isWeapon && !isForesightWeapon && weaponBaseAtk}
-                <div class="border-t border-gray-200 dark:border-[#444444] pt-3.5">
+                <div
+                    class="border-t border-gray-200 dark:border-[#444444] pt-3"
+                >
                     <div class="flex items-center gap-2.5">
-                        <div class="w-7 h-7 rounded bg-[#8F8F8F] flex items-center justify-center shadow-sm shrink-0">
+                        <div
+                            class="w-7 h-7 rounded bg-[#8F8F8F] flex items-center justify-center shadow-sm shrink-0"
+                        >
                             <Icon name="atk" class="w-4 h-4 text-white" />
                         </div>
-                        <span class="text-sm font-bold text-[#21272C] dark:text-[#E4E4E4]">
+                        <span
+                            class="text-sm pt-0.5 font-bold text-[#21272C] dark:text-[#E4E4E4]"
+                        >
                             {$t("stats.baseAtk")}
                         </span>
-                        <span class="text-lg font-sdk font-bold text-[#21272C] dark:text-[#E4E4E4] leading-none ml-1">
+                        <span
+                            class="text-lg font-sdk font-bold text-[#21272C] dark:text-[#E4E4E4] leading-none"
+                        >
                             {weaponBaseAtk.min} → {weaponBaseAtk.max}
                         </span>
                     </div>
@@ -639,13 +806,19 @@
             {/if}
 
             {#if isWeapon && weaponSkills.length > 0}
-                <div class="border-t border-gray-200 dark:border-[#444444] pt-3.5 flex flex-col gap-2.5">
-                    <div class="flex items-center gap-2">
-                        <h3 class="font-bold text-[#21272C] dark:text-white font-sdk">
+                <div
+                    class="border-t border-gray-200 dark:border-[#444444] pt-3.5 flex flex-col gap-2.5"
+                >
+                    <div class="flex items-center gap-1.5">
+                        <h3
+                            class="font-bold text-[#21272C] dark:text-white font-sdk"
+                        >
                             {$t("sort.stats")}
                         </h3>
                         {#if !isForesightWeapon}
-                            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-600 dark:text-[#FFD800] border border-amber-500/20">
+                            <span
+                                class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-600 dark:text-[#FFD800] border border-amber-500/20"
+                            >
                                 MAX
                             </span>
                         {/if}
@@ -654,13 +827,21 @@
                         {#each weaponSkills as skill}
                             <div class="flex flex-col gap-1">
                                 <div class="flex items-center gap-2">
-                                    <Icon name="circle" class="w-3 h-3 text-[#888888] shrink-0" />
-                                    <span class="font-medium text-[#21272C] dark:text-[#E4E4E4] text-sm leading-tight">
+                                    <Icon
+                                        name="circle"
+                                        class="w-3 h-3 text-[#888888] shrink-0"
+                                    />
+                                    <span
+                                        class="font-medium text-[#21272C] dark:text-[#E4E4E4] text-sm leading-tight"
+                                    >
                                         {skill.name}
                                     </span>
                                 </div>
                                 {#if !isForesightWeapon && skill.description}
-                                    <div class="text-xs text-gray-600 dark:text-[#A0A0A0] leading-relaxed pl-5 whitespace-pre-wrap" use:hyperlinkAction>
+                                    <div
+                                        class="text-xs text-gray-600 dark:text-[#A0A0A0] leading-relaxed pl-5 whitespace-pre-wrap"
+                                        use:hyperlinkAction
+                                    >
                                         {@html parseRichText(skill.description)}
                                     </div>
                                 {/if}
@@ -673,14 +854,20 @@
             {#if chestData}
                 <div class="flex flex-col gap-2.5">
                     <div class="flex items-center justify-between">
-                        <h3 class="font-bold text-[#21272C] dark:text-white font-sdk">
+                        <h3
+                            class="font-bold text-[#21272C] dark:text-white font-sdk"
+                        >
                             {chestData.type > 0 && chestData.selectedCount > 0
                                 ? $t("itemModal.chestChoices")
                                 : $t("itemModal.chestContents")}
                         </h3>
                         {#if chestData.type > 0 && chestData.selectedCount > 0}
-                            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-600 dark:text-[#FFD800] border border-amber-500/20">
-                                {$t("itemModal.selectCount", { count: chestData.selectedCount })}
+                            <span
+                                class="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-600 dark:text-[#FFD800] border border-amber-500/20"
+                            >
+                                {$t("itemModal.selectCount", {
+                                    count: chestData.selectedCount,
+                                })}
                             </span>
                         {/if}
                     </div>
@@ -690,45 +877,75 @@
                             {#if opt.length === 1}
                                 {@const optItem = opt[0]}
                                 {#if optItem.type === "weapon"}
-                                    {@const wObj = (weapons as Record<string, any>)[optItem.id] || Object.values(weapons).find((w: any) => w.id === optItem.id || w.gameId === optItem.id)}
+                                    {@const wObj =
+                                        (weapons as Record<string, any>)[
+                                            optItem.id
+                                        ] ||
+                                        Object.values(weapons).find(
+                                            (w: any) =>
+                                                w.id === optItem.id ||
+                                                w.gameId === optItem.id,
+                                        )}
                                     <button
                                         type="button"
                                         class="block w-[72px] sm:w-[80px] aspect-square shrink-0 cursor-pointer text-left focus:outline-none"
-                                        on:click={() => navigateToItem(wObj?.id || optItem.id)}
+                                        on:click={() =>
+                                            navigateToItem(
+                                                wObj?.id || optItem.id,
+                                            )}
                                     >
                                         <WeaponCard
                                             weapon={wObj || { id: optItem.id }}
                                             variant="small"
                                             asLink={false}
-                                            isNew={latestWeapons.has(optItem.id)}
+                                            isNew={latestWeapons.has(
+                                                optItem.id,
+                                            )}
                                             className="w-full h-full"
                                         />
                                     </button>
                                 {:else if optItem.type === "character"}
-                                    {@const cObj = (characters as Record<string, any>)[optItem.id] || Object.values(characters).find((c: any) => c.id === optItem.id || c.gameId === optItem.id)}
+                                    {@const cObj =
+                                        (characters as Record<string, any>)[
+                                            optItem.id
+                                        ] ||
+                                        Object.values(characters).find(
+                                            (c: any) =>
+                                                c.id === optItem.id ||
+                                                c.gameId === optItem.id,
+                                        )}
                                     <a
                                         href={`/operators/${optItem.id}`}
                                         class="block w-[72px] sm:w-[80px] aspect-[3/4] shrink-0 cursor-pointer"
                                         on:click={closeItemModal}
                                     >
                                         <OperatorCard
-                                            operator={cObj || { id: optItem.id }}
+                                            operator={cObj || {
+                                                id: optItem.id,
+                                            }}
                                             variant="small"
-                                            isNew={latestCharacters.has(optItem.id)}
+                                            isNew={latestCharacters.has(
+                                                optItem.id,
+                                            )}
                                             className="w-full h-full"
                                         />
                                     </a>
                                 {:else}
-                                    {@const sItem = itemStorage.byGameId.get(optItem.id)}
+                                    {@const sItem = itemStorage.byGameId.get(
+                                        optItem.id,
+                                    )}
                                     {#if sItem}
                                         <button
                                             type="button"
                                             class="shrink-0 cursor-pointer text-left focus:outline-none"
-                                            on:click={() => navigateToItem(optItem.id)}
+                                            on:click={() =>
+                                                navigateToItem(optItem.id)}
                                         >
                                             <ItemStackCard
                                                 item={sItem}
-                                                amount={optItem.count > 1 ? optItem.count : null}
+                                                amount={optItem.count > 1
+                                                    ? optItem.count
+                                                    : null}
                                                 size={CardSize.SMALL}
                                                 showTooltip={true}
                                                 showHoverEffect={true}
@@ -738,7 +955,8 @@
                                         <button
                                             type="button"
                                             class="w-[72px] h-[72px] sm:w-[80px] sm:h-[80px] shrink-0 flex flex-col items-center justify-center p-1 bg-white dark:bg-[#383838] border border-gray-200 dark:border-[#444444] rounded-xl relative cursor-pointer hover:border-amber-400 dark:hover:border-amber-400 transition-colors"
-                                            on:click={() => navigateToItem(optItem.id)}
+                                            on:click={() =>
+                                                navigateToItem(optItem.id)}
                                         >
                                             <Image
                                                 id={optItem.id}
@@ -749,60 +967,114 @@
                                                 height={36}
                                             />
                                             {#if optItem.count > 1}
-                                                <span class="text-[10px] font-semibold text-amber-600 dark:text-[#FFD800]">×{optItem.count}</span>
+                                                <span
+                                                    class="text-[10px] font-semibold text-amber-600 dark:text-[#FFD800]"
+                                                >
+                                                    ×{optItem.count}
+                                                </span>
                                             {/if}
-                                            <span class="text-[10px] font-bold text-gray-700 dark:text-gray-300 truncate w-full text-center mt-0.5">
+                                            <span
+                                                class="text-[10px] font-bold text-gray-700 dark:text-gray-300 truncate w-full text-center mt-0.5"
+                                            >
                                                 {$t(`itemNames.${optItem.id}`)}
                                             </span>
                                         </button>
                                     {/if}
                                 {/if}
                             {:else}
-                                <div class="flex items-center gap-1.5 p-1.5 rounded-lg bg-gray-50 dark:bg-[#2c2c2c]">
+                                <div
+                                    class="flex items-center gap-1.5 p-1.5 rounded-lg bg-gray-50 dark:bg-[#2c2c2c]"
+                                >
                                     {#each opt as optItem, idx}
                                         {#if idx > 0}
-                                            <span class="text-xs font-bold text-gray-400 select-none">+</span>
+                                            <span
+                                                class="text-xs font-bold text-gray-400 select-none"
+                                            >
+                                                +
+                                            </span>
                                         {/if}
                                         {#if optItem.type === "weapon"}
-                                            {@const wObj = (weapons as Record<string, any>)[optItem.id] || Object.values(weapons).find((w: any) => w.id === optItem.id || w.gameId === optItem.id)}
+                                            {@const wObj =
+                                                (
+                                                    weapons as Record<
+                                                        string,
+                                                        any
+                                                    >
+                                                )[optItem.id] ||
+                                                Object.values(weapons).find(
+                                                    (w: any) =>
+                                                        w.id === optItem.id ||
+                                                        w.gameId === optItem.id,
+                                                )}
                                             <button
                                                 type="button"
                                                 class="block w-[64px] sm:w-[72px] aspect-square shrink-0 cursor-pointer text-left focus:outline-none"
-                                                on:click={() => navigateToItem(wObj?.id || optItem.id)}
+                                                on:click={() =>
+                                                    navigateToItem(
+                                                        wObj?.id || optItem.id,
+                                                    )}
                                             >
                                                 <WeaponCard
-                                                    weapon={wObj || { id: optItem.id }}
+                                                    weapon={wObj || {
+                                                        id: optItem.id,
+                                                    }}
                                                     variant="small"
                                                     asLink={false}
-                                                    isNew={latestWeapons.has(optItem.id)}
+                                                    isNew={latestWeapons.has(
+                                                        optItem.id,
+                                                    )}
                                                     className="w-full h-full"
                                                 />
                                             </button>
                                         {:else if optItem.type === "character"}
-                                            {@const cObj = (characters as Record<string, any>)[optItem.id] || Object.values(characters).find((c: any) => c.id === optItem.id || c.gameId === optItem.id)}
+                                            {@const cObj =
+                                                (
+                                                    characters as Record<
+                                                        string,
+                                                        any
+                                                    >
+                                                )[optItem.id] ||
+                                                Object.values(characters).find(
+                                                    (c: any) =>
+                                                        c.id === optItem.id ||
+                                                        c.gameId === optItem.id,
+                                                )}
                                             <a
                                                 href={`/operators/${optItem.id}`}
                                                 class="block w-[64px] sm:w-[72px] aspect-[3/4] shrink-0 cursor-pointer"
                                                 on:click={closeItemModal}
                                             >
                                                 <OperatorCard
-                                                    operator={cObj || { id: optItem.id }}
+                                                    operator={cObj || {
+                                                        id: optItem.id,
+                                                    }}
                                                     variant="small"
-                                                    isNew={latestCharacters.has(optItem.id)}
+                                                    isNew={latestCharacters.has(
+                                                        optItem.id,
+                                                    )}
                                                     className="w-full h-full"
                                                 />
                                             </a>
                                         {:else}
-                                            {@const sItem = itemStorage.byGameId.get(optItem.id)}
+                                            {@const sItem =
+                                                itemStorage.byGameId.get(
+                                                    optItem.id,
+                                                )}
                                             {#if sItem}
                                                 <button
                                                     type="button"
                                                     class="shrink-0 cursor-pointer text-left focus:outline-none"
-                                                    on:click={() => navigateToItem(optItem.id)}
+                                                    on:click={() =>
+                                                        navigateToItem(
+                                                            optItem.id,
+                                                        )}
                                                 >
                                                     <ItemStackCard
                                                         item={sItem}
-                                                        amount={optItem.count > 1 ? optItem.count : null}
+                                                        amount={optItem.count >
+                                                        1
+                                                            ? optItem.count
+                                                            : null}
                                                         size={CardSize.MICRO}
                                                         showTooltip={true}
                                                         showHoverEffect={true}
@@ -812,7 +1084,10 @@
                                                 <button
                                                     type="button"
                                                     class="w-[60px] h-[60px] shrink-0 flex flex-col items-center justify-center p-1 bg-white dark:bg-[#383838] border border-gray-200 dark:border-[#444444] rounded-lg relative cursor-pointer"
-                                                    on:click={() => navigateToItem(optItem.id)}
+                                                    on:click={() =>
+                                                        navigateToItem(
+                                                            optItem.id,
+                                                        )}
                                                 >
                                                     <Image
                                                         id={optItem.id}
@@ -823,7 +1098,11 @@
                                                         height={28}
                                                     />
                                                     {#if optItem.count > 1}
-                                                        <span class="text-[10px] font-semibold text-amber-600 dark:text-[#FFD800]">×{optItem.count}</span>
+                                                        <span
+                                                            class="text-[10px] font-semibold text-amber-600 dark:text-[#FFD800]"
+                                                        >
+                                                            ×{optItem.count}
+                                                        </span>
                                                     {/if}
                                                 </button>
                                             {/if}
@@ -838,14 +1117,21 @@
 
             {#if obtainWays.length > 0}
                 <div class="flex flex-col gap-2.5">
-                    <h3 class="font-bold text-[#21272C] dark:text-white font-sdk">
+                    <h3
+                        class="font-bold text-[#21272C] dark:text-white font-sdk"
+                    >
                         {$t("itemModal.sources")}
                     </h3>
 
                     <div class="flex flex-col gap-2">
                         {#each obtainWays as way, idx}
-                            {@const iconId = (itemId ? itemObtainIcons[itemId]?.[idx] : null) || null}
-                            <div class="bg-gray-50 dark:bg-[#2c2c2c] border border-gray-200 dark:border-[#444444] rounded-xl px-4 py-3 flex items-center gap-2 text-sm text-gray-700 dark:text-gray-200">
+                            {@const iconId =
+                                (itemId
+                                    ? itemObtainIcons[itemId]?.[idx]
+                                    : null) || null}
+                            <div
+                                class="bg-gray-50 dark:bg-[#2c2c2c] border border-gray-200 dark:border-[#444444] rounded-xl px-4 py-3 flex items-center gap-2 text-sm text-gray-700 dark:text-gray-200"
+                            >
                                 {#if iconId}
                                     <Image
                                         id={iconId}
@@ -856,7 +1142,9 @@
                                         height={20}
                                     />
                                 {/if}
-                                <span class="leading-relaxed">{@html parseRichText(way)}</span>
+                                <span class="leading-relaxed">
+                                    {@html parseRichText(way)}
+                                </span>
                             </div>
                         {/each}
                     </div>
@@ -866,7 +1154,9 @@
             {#if itemRecipes.length > 0}
                 <div class="flex flex-col gap-2.5">
                     <div class="flex items-center justify-between">
-                        <h3 class="font-bold text-[#21272C] dark:text-white font-sdk">
+                        <h3
+                            class="font-bold text-[#21272C] dark:text-white font-sdk"
+                        >
                             {$t("pages.recipes")}
                         </h3>
                         <div class="flex items-center gap-3">
@@ -891,11 +1181,17 @@
 
                     <div class="flex flex-col gap-2.5">
                         {#each itemRecipes as recipe (recipe.id)}
-                            <div class="bg-gray-50 dark:bg-[#2c2c2c] border border-gray-200 dark:border-[#444444] rounded-2xl p-3 flex flex-col gap-2">
+                            <div
+                                class="bg-gray-50 dark:bg-[#2c2c2c] border border-gray-200 dark:border-[#444444] rounded-2xl p-3 flex flex-col gap-2"
+                            >
                                 {#if recipe.buildingNameKey || recipe.buildingIconId}
-                                    <div class="flex items-center gap-1.5 text-xs text-gray-500 dark:text-[#aaaaaa] font-medium">
+                                    <div
+                                        class="flex items-center gap-1.5 text-xs text-gray-500 dark:text-[#aaaaaa] font-medium"
+                                    >
                                         {#if recipe.buildingIconId}
-                                            <div class="w-4 h-4 shrink-0 flex items-center justify-center overflow-hidden">
+                                            <div
+                                                class="w-4 h-4 shrink-0 flex items-center justify-center overflow-hidden"
+                                            >
                                                 <Image
                                                     id={recipe.buildingIconId}
                                                     variant="building-icon"
@@ -906,7 +1202,9 @@
                                             </div>
                                         {/if}
                                         {#if recipe.buildingNameKey}
-                                            <span class="font-sdk text-gray-700 dark:text-gray-300">
+                                            <span
+                                                class="font-sdk text-gray-700 dark:text-gray-300"
+                                            >
                                                 {$t(recipe.buildingNameKey)}
                                             </span>
                                         {/if}
@@ -918,7 +1216,10 @@
                                         processTimeMs={recipe.craftTimeMs}
                                         gasEnv={recipe.gasEnv}
                                     >
-                                        <div slot="left" class="flex flex-row items-center gap-2 h-full">
+                                        <div
+                                            slot="left"
+                                            class="flex flex-row items-center gap-2 h-full"
+                                        >
                                             {#if recipe.resourcePoint}
                                                 <div class="shrink-0">
                                                     <ResourcePointCard
@@ -928,16 +1229,23 @@
                                                     />
                                                 </div>
                                                 {#if recipe.ingredients.length > 0}
-                                                    <span class="font-sdk text-base text-gray-500 dark:text-gray-400 select-none">
+                                                    <span
+                                                        class="font-sdk text-base text-gray-500 dark:text-gray-400 select-none"
+                                                    >
                                                         +
                                                     </span>
                                                 {/if}
                                             {/if}
 
                                             {#each recipe.ingredients as ing, idx (ing.itemId)}
-                                                {@const ingItem = itemStorage.byGameId.get(ing.itemId)}
+                                                {@const ingItem =
+                                                    itemStorage.byGameId.get(
+                                                        ing.itemId,
+                                                    )}
                                                 {#if idx > 0}
-                                                    <span class="font-sdk text-base text-gray-500 dark:text-gray-400 select-none">
+                                                    <span
+                                                        class="font-sdk text-base text-gray-500 dark:text-gray-400 select-none"
+                                                    >
                                                         +
                                                     </span>
                                                 {/if}
@@ -945,7 +1253,10 @@
                                                     <button
                                                         type="button"
                                                         class="shrink-0 cursor-pointer text-left focus:outline-none"
-                                                        on:click={() => navigateToItem(ing.itemId)}
+                                                        on:click={() =>
+                                                            navigateToItem(
+                                                                ing.itemId,
+                                                            )}
                                                     >
                                                         <ItemStackCard
                                                             item={ingItem}
@@ -959,20 +1270,42 @@
                                                     <button
                                                         type="button"
                                                         class="w-[60px] h-[60px] shrink-0 flex flex-col items-center justify-center p-1 bg-white dark:bg-[#383838] border border-gray-200 dark:border-[#444444] rounded-[6px] relative cursor-pointer"
-                                                        on:click={() => navigateToItem(ing.itemId)}
+                                                        on:click={() =>
+                                                            navigateToItem(
+                                                                ing.itemId,
+                                                            )}
                                                     >
-                                                        <Image id={ing.itemId} variant="item-game" className="w-8 h-8 object-contain" interactive={false} width={32} height={32} />
-                                                        <span class="text-[10px] font-semibold text-amber-600 dark:text-[#FFD800]">×{ing.count}</span>
+                                                        <Image
+                                                            id={ing.itemId}
+                                                            variant="item-game"
+                                                            className="w-8 h-8 object-contain"
+                                                            interactive={false}
+                                                            width={32}
+                                                            height={32}
+                                                        />
+                                                        <span
+                                                            class="text-[10px] font-semibold text-amber-600 dark:text-[#FFD800]"
+                                                        >
+                                                            ×{ing.count}
+                                                        </span>
                                                     </button>
                                                 {/if}
                                             {/each}
                                         </div>
 
-                                        <div slot="right" class="flex flex-row items-center gap-2 h-full">
+                                        <div
+                                            slot="right"
+                                            class="flex flex-row items-center gap-2 h-full"
+                                        >
                                             {#each recipe.outcomes as outcome, idx (outcome.itemId)}
-                                                {@const outcomeItem = itemStorage.byGameId.get(outcome.itemId)}
+                                                {@const outcomeItem =
+                                                    itemStorage.byGameId.get(
+                                                        outcome.itemId,
+                                                    )}
                                                 {#if idx > 0}
-                                                    <span class="font-sdk text-base text-gray-500 dark:text-gray-400 select-none">
+                                                    <span
+                                                        class="font-sdk text-base text-gray-500 dark:text-gray-400 select-none"
+                                                    >
                                                         +
                                                     </span>
                                                 {/if}
@@ -980,7 +1313,10 @@
                                                     <button
                                                         type="button"
                                                         class="shrink-0 cursor-pointer text-left focus:outline-none"
-                                                        on:click={() => navigateToItem(outcome.itemId)}
+                                                        on:click={() =>
+                                                            navigateToItem(
+                                                                outcome.itemId,
+                                                            )}
                                                     >
                                                         <ItemStackCard
                                                             item={outcomeItem}
@@ -994,10 +1330,24 @@
                                                     <button
                                                         type="button"
                                                         class="w-[60px] h-[60px] shrink-0 flex flex-col items-center justify-center p-1 bg-white dark:bg-[#383838] border border-gray-200 dark:border-[#444444] rounded-[6px] relative cursor-pointer"
-                                                        on:click={() => navigateToItem(outcome.itemId)}
+                                                        on:click={() =>
+                                                            navigateToItem(
+                                                                outcome.itemId,
+                                                            )}
                                                     >
-                                                        <Image id={outcome.itemId} variant="item-game" className="w-8 h-8 object-contain" interactive={false} width={32} height={32} />
-                                                        <span class="text-[10px] font-semibold text-amber-600 dark:text-[#FFD800]">×{outcome.count}</span>
+                                                        <Image
+                                                            id={outcome.itemId}
+                                                            variant="item-game"
+                                                            className="w-8 h-8 object-contain"
+                                                            interactive={false}
+                                                            width={32}
+                                                            height={32}
+                                                        />
+                                                        <span
+                                                            class="text-[10px] font-semibold text-amber-600 dark:text-[#FFD800]"
+                                                        >
+                                                            ×{outcome.count}
+                                                        </span>
                                                     </button>
                                                 {/if}
                                             {/each}
@@ -1012,14 +1362,23 @@
 
             {#if itemId !== "item_gold" && (charObjects.length > 0 || weaponObjects.length > 0 || usedInOutcomeItems.length > 0)}
                 <div class="flex flex-col gap-3">
-                    <h3 class="font-bold text-[#21272C] dark:text-white font-sdk">
+                    <h3
+                        class="font-bold text-[#21272C] dark:text-white font-sdk"
+                    >
                         {$t("itemModal.usedFor")}
                     </h3>
 
                     {#if usedInOutcomeItems.length > 0}
-                        <div class="flex flex-col gap-2 {(charObjects.length > 0 || weaponObjects.length > 0) ? 'mt-2' : ''}">
+                        <div
+                            class="flex flex-col gap-2 {charObjects.length >
+                                0 || weaponObjects.length > 0
+                                ? 'mt-2'
+                                : ''}"
+                        >
                             <div class="flex items-center justify-between">
-                                <span class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                                <span
+                                    class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider"
+                                >
                                     {$t("itemModal.crafting")}
                                 </span>
                                 <div class="flex items-center gap-3">
@@ -1029,7 +1388,10 @@
                                         class="inline-flex items-center gap-1.5 text-xs font-medium text-amber-600 dark:text-[#FFD800] hover:underline"
                                     >
                                         <span>{$t("pages.recipeTree")}</span>
-                                        <Icon name="sendToLink" class="w-3.5 h-3.5" />
+                                        <Icon
+                                            name="sendToLink"
+                                            class="w-3.5 h-3.5"
+                                        />
                                     </a>
                                     <a
                                         href={`/recipes?id=${itemId}`}
@@ -1037,18 +1399,24 @@
                                         class="inline-flex items-center gap-1.5 text-xs font-medium text-amber-600 dark:text-[#FFD800] hover:underline"
                                     >
                                         <span>{$t("pages.recipes")}</span>
-                                        <Icon name="sendToLink" class="w-3.5 h-3.5" />
+                                        <Icon
+                                            name="sendToLink"
+                                            class="w-3.5 h-3.5"
+                                        />
                                     </a>
                                 </div>
                             </div>
                             <div class="flex flex-wrap gap-2.5">
                                 {#each usedInOutcomeItems as outItem (outItem.id)}
-                                    {@const item = itemStorage.byGameId.get(outItem.id)}
+                                    {@const item = itemStorage.byGameId.get(
+                                        outItem.id,
+                                    )}
                                     {#if item}
                                         <button
                                             type="button"
                                             class="shrink-0 cursor-pointer text-left focus:outline-none"
-                                            on:click={() => navigateToItem(outItem.id)}
+                                            on:click={() =>
+                                                navigateToItem(outItem.id)}
                                         >
                                             <ItemStackCard
                                                 {item}
@@ -1061,10 +1429,20 @@
                                         <button
                                             type="button"
                                             class="w-[80px] h-[80px] shrink-0 flex flex-col items-center justify-center p-1 bg-white dark:bg-[#383838] border border-gray-200 dark:border-[#444444] rounded-[6px] relative cursor-pointer"
-                                            on:click={() => navigateToItem(outItem.id)}
+                                            on:click={() =>
+                                                navigateToItem(outItem.id)}
                                         >
-                                            <Image id={outItem.id} variant="item-game" className="w-10 h-10 object-contain" interactive={false} width={40} height={40} />
-                                            <span class="text-[10px] font-bold text-gray-700 dark:text-gray-300 truncate w-full text-center mt-1">
+                                            <Image
+                                                id={outItem.id}
+                                                variant="item-game"
+                                                className="w-10 h-10 object-contain"
+                                                interactive={false}
+                                                width={40}
+                                                height={40}
+                                            />
+                                            <span
+                                                class="text-[10px] font-bold text-gray-700 dark:text-gray-300 truncate w-full text-center mt-1"
+                                            >
                                                 {$t(`itemNames.${outItem.id}`)}
                                             </span>
                                         </button>
@@ -1076,10 +1454,14 @@
 
                     {#if charObjects.length > 0}
                         <div class="flex flex-col gap-2">
-                            <span class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                            <span
+                                class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider"
+                            >
                                 {$t("pages.operators")}
                             </span>
-                            <div class="grid grid-cols-4 sm:grid-cols-5 gap-2.5">
+                            <div
+                                class="grid grid-cols-4 sm:grid-cols-5 gap-2.5"
+                            >
                                 {#each charObjects as char (char.id)}
                                     <a
                                         href={`/operators/${char.id}`}
@@ -1089,7 +1471,9 @@
                                         <OperatorCard
                                             operator={char}
                                             variant="small"
-                                            isNew={latestCharacters.has(char.id)}
+                                            isNew={latestCharacters.has(
+                                                char.id,
+                                            )}
                                             className="w-full h-full"
                                         />
                                     </a>
@@ -1099,16 +1483,25 @@
                     {/if}
 
                     {#if weaponObjects.length > 0}
-                        <div class="flex flex-col gap-2 {charObjects.length > 0 ? 'mt-2' : ''}">
-                            <span class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                        <div
+                            class="flex flex-col gap-2 {charObjects.length > 0
+                                ? 'mt-2'
+                                : ''}"
+                        >
+                            <span
+                                class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider"
+                            >
                                 {$t("pages.weapons")}
                             </span>
-                            <div class="grid grid-cols-4 sm:grid-cols-5 gap-2.5">
+                            <div
+                                class="grid grid-cols-4 sm:grid-cols-5 gap-2.5"
+                            >
                                 {#each weaponObjects as weapon (weapon.id)}
                                     <button
                                         type="button"
                                         class="block w-full aspect-square cursor-pointer text-left focus:outline-none"
-                                        on:click={() => navigateToItem(weapon.id)}
+                                        on:click={() =>
+                                            navigateToItem(weapon.id)}
                                     >
                                         <WeaponCard
                                             {weapon}
@@ -1122,14 +1515,14 @@
                             </div>
                         </div>
                     {/if}
-
-                    
                 </div>
             {/if}
 
             {#if droppedByEnemies.length > 0}
                 <div class="flex flex-col gap-2.5">
-                    <h3 class="font-bold text-[#21272C] dark:text-white font-sdk">
+                    <h3
+                        class="font-bold text-[#21272C] dark:text-white font-sdk"
+                    >
                         {$t("itemModal.droppedBy")}
                     </h3>
 
