@@ -32,6 +32,7 @@ COPY entrypoint.sh ./entrypoint.sh
 RUN npm ci --omit=dev \
     && npm install --no-save prisma@5.19.0 \
     && rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx /root/.npm \
+    && sed -i 's/\r$//' entrypoint.sh \
     && chmod +x entrypoint.sh \
     && chown -R node:node /app
 
