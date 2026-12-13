@@ -353,6 +353,7 @@
                         { path: "/food", label: "pages.food", icon: "tacticals" },
                         { path: "/recipes", label: "pages.recipes", icon: "recepies" },
                         { path: "/achievements", label: "pages.achievements", icon: "achievement" },
+                        { path: "/items", label: "pages.items", icon: "boxes" },
                         { type: "divider" },
                         { path: "/leaderboard", label: "pages.leaderboard", icon: "leaderboard" },
                         { path: "/profile", label: "pages.profile", icon: "profile" },

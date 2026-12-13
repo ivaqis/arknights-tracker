@@ -30,7 +30,8 @@
       "userProfile": "Публичный профиль игрока {username} на Goyfield.",
       "food": "База данных еды и провианта в Arknights: Endfield.",
       "foodDetail": "Характеристики и эффекты блюда {name} в Arknights: Endfield.",
-      "achievements": "Трекер и база данных достижений в Arknights: Endfield."
+      "achievements": "Трекер и база данных достижений в Arknights: Endfield.",
+      "items": "База данных предметов в Arknights: Endfield."
     }
   },
   "hints": {

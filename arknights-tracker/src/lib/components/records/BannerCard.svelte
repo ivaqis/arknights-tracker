@@ -11,7 +11,7 @@
   import { splitEquipmentView } from "$lib/stores/settings.js";
   import { formatDate } from "$lib/utils/dateUtils";
   import { clickOutside } from "$lib/actions/clickOutside";
-  import { getWeaponUrl } from "$lib/utils/linkUtils";
+  import { openItemModal } from "$lib/stores/itemModal";
   import { getWeaponCategory } from "$lib/utils/importUtils";
   import { slide } from "svelte/transition";
   import { scrollHorizontalPeek } from "$lib/utils/autoScroll";
@@ -721,8 +721,8 @@
             <Tooltip text={$t(icon.translationKey) || icon.name}>
               <!-- svelte-ignore a11y-no-noninteractive-element-to-interactive-role -->
               <div
-                on:click={() => goto(icon.isWeapon ? getWeaponUrl(icon.id, $splitEquipmentView) : `/operators/${icon.id}`)}
-                on:keydown={(e) => (e.key === 'Enter' || e.key === ' ') && goto(icon.isWeapon ? getWeaponUrl(icon.id, $splitEquipmentView) : `/operators/${icon.id}`)}
+                on:click={() => icon.isWeapon ? openItemModal(icon.id) : goto(`/operators/${icon.id}`)}
+                on:keydown={(e) => (e.key === 'Enter' || e.key === ' ') && (icon.isWeapon ? openItemModal(icon.id) : goto(`/operators/${icon.id}`))}
                 role="button"
                 tabindex="0"
                 class="relative w-12 h-12 transition-transform cursor-pointer hover:scale-110 outline-none

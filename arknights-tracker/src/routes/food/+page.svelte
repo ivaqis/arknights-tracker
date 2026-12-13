@@ -60,6 +60,7 @@
         getDefaultFoodSortParams
     } from "$lib/stores/filterStore";
     import { splitEquipmentView } from "$lib/stores/settings";
+    import { openItemModal } from "$lib/stores/itemModal";
     import { autoScroll } from "$lib/utils/autoScroll";
     import {
         getMapByList,
@@ -713,7 +714,7 @@
                     condTypeSelector={tableCondTypeFilter}
                     targetTypeSelector={tableTargetTypeFilter}
                     buffList={selectedBuffList}
-                    selectItemFn={selectItem}
+                    selectItemFn={(item) => openItemModal(item.gameId)}
                     selectedItem={selectedItem}
                 />
 

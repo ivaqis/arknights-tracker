@@ -888,6 +888,8 @@
                                         <WeaponCard
                                             weapon={weaponReward}
                                             variant="small"
+                                            asLink={false}
+                                            onClick={() => openItemModal(weaponReward.id)}
                                             hideDarkness={true}
                                             className="w-[60px] h-[60px]"
                                         />
@@ -937,6 +939,8 @@
                                     <WeaponCard
                                         weapon={item}
                                         variant="small"
+                                        asLink={false}
+                                        onClick={() => openItemModal(item.id)}
                                         hideDarkness={true}
                                         className="w-[80px] h-[80px]"
                                     />

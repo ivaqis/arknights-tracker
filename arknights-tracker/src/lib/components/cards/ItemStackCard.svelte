@@ -1,3 +1,12 @@
+<script module lang="ts">
+    import { changelogData } from "$lib/data/versions.js";
+
+    const latestVersion = [...changelogData].sort((a, b) =>
+        b.version.localeCompare(a.version, undefined, { numeric: true })
+    )[0];
+    const latestItems = new Set(latestVersion?.items || []);
+</script>
+
 <script lang="ts">
     import type { IGameEvent } from "$lib/classes/events/IGameEvent";
     import type { IItem } from "$lib/classes/gameData/items/IItem";
@@ -5,13 +14,7 @@
     import CardTemplate from "$lib/components/cards/CardTemplate.svelte";
     import Icon from "$lib/components/Icon.svelte";
     import Image from "$lib/components/Image.svelte";
-    import { changelogData } from "$lib/data/versions.js";
     import { t } from "$lib/i18n";
-
-    const latestVersion = [...changelogData].sort((a, b) =>
-        b.version.localeCompare(a.version, undefined, { numeric: true })
-    )[0];
-    const latestItems = new Set(latestVersion?.items || []);
 
     export let item: IItem;
     export let event: IGameEvent | null = null;
@@ -20,6 +23,7 @@
     export let highlight: boolean = false;
     export let tooltipText: string | null = null;
     export let isNew: boolean | undefined = undefined;
+    export let isForesight: boolean = false;
     export let setElementId: boolean = false;
     export let setDataId: boolean = false;
 
@@ -111,7 +115,30 @@
 
     {/if}
 
-    {#if computedIsNew}
+    {#if isForesight}
+        <div
+            class="absolute right-0 flex items-stretch z-30 pointer-events-none {size === CardSize.MICRO ? 'top-[21px] h-[12px] mr-[-2px]' : size === CardSize.SMALL ? 'top-[29px] h-[14px] mr-[-2px]' : 'top-[42px] h-[16px] mr-[-3px]'}"
+        >
+            <div
+                class="{size === CardSize.DEFAULT ? 'w-[3px] mr-[1.5px]' : 'w-[2px] mr-[1px]'} bg-[#00E5FF]/85 -skew-x-[24deg]"
+            ></div>
+            <div
+                class="{size === CardSize.DEFAULT ? 'w-[3px] mr-[1.5px]' : 'w-[2px] mr-[1px]'} bg-[#00E5FF]/85 -skew-x-[24deg]"
+            ></div>
+            <div
+                class="relative bg-[#00E5FF]/85 {size === CardSize.DEFAULT ? 'pl-0.5 pr-1' : 'pl-0.5 pr-0.5'} -skew-x-[24deg] flex items-center justify-center"
+            >
+                <div
+                    class="absolute left-[-4px] w-[8px] top-0 bottom-0"
+                ></div>
+                <span
+                    class="relative z-10 text-[#111111] font-black {size === CardSize.MICRO ? 'text-[7px]' : size === CardSize.SMALL ? 'text-[8px]' : 'text-[9px]'} -skew-x-[-24deg] tracking-widest leading-none uppercase"
+                >
+                    {$t("systemNames.foresight")}
+                </span>
+            </div>
+        </div>
+    {:else if computedIsNew}
         <div
             class="absolute right-0 flex items-stretch z-30 pointer-events-none {size === CardSize.MICRO ? 'top-[21px] h-[12px] mr-[-2px]' : size === CardSize.SMALL ? 'top-[29px] h-[14px] mr-[-2px]' : 'top-[42px] h-[16px] mr-[-3px]'}"
         >

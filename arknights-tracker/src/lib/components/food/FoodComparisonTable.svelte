@@ -16,7 +16,6 @@
     import Icon from "$lib/components/Icon.svelte";
     import ParamSelector from "$lib/components/selectors/ParamSelector.svelte";
     import { t } from "$lib/i18n";
-    import { splitEquipmentView } from "$lib/stores/settings";
 
     type CondType = EquipableItemConditionType | "null";
     type SortFieldType = "name" | "buff" | "tactical" | "condParam" | "food";
@@ -635,33 +634,20 @@
             <td class="xl:sticky left-0 z-10 bg-inherit">
                 <div class="flex flex-row items-center gap-2.5 p-0.5">
 
-                    {#if $splitEquipmentView}
-
-                        <button
-                            tabindex="0"
-                            on:click|preventDefault|stopPropagation={() => selectItemFn(food)}
-                        >
-
-                            <ItemStackCard
-                                item={food}
-                                size={CardSize.MICRO}
-                                showHoverEffect={true}
-                                highlight={selectedItem?.gameId === food.gameId}
-                            />
-
-                        </button>
-
-                    {:else}
+                    <button
+                        type="button"
+                        class="cursor-pointer"
+                        on:click|preventDefault|stopPropagation={() => selectItemFn(food)}
+                    >
 
                         <ItemStackCard
                             item={food}
                             size={CardSize.MICRO}
                             showHoverEffect={true}
                             highlight={selectedItem?.gameId === food.gameId}
-                            url="/food/{food.gameId}"
                         />
 
-                    {/if}
+                    </button>
 
                     <div class="text-left flex-1">
                         {$t(food.i18nKey)}
