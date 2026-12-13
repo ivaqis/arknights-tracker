@@ -1,4 +1,5 @@
 import dotenv from "dotenv";
+import { randomBytes } from "node:crypto";
 import path from "node:path";
 import winston from "winston";
 
@@ -108,8 +109,11 @@ function getLoggingLevel() {
 
 function getSignSecret(): string {
     const secret = process.env.SIGN_SECRET;
-    if (!secret) {
-        throw new Error("SIGN_SECRET environment variable is required");
+    if (secret) {
+        return secret;
     }
-    return secret;
+    if (!process.env.DATABASE_URL) {
+        return randomBytes(32).toString("hex");
+    }
+    throw new Error("SIGN_SECRET environment variable is required");
 }

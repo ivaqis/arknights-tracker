@@ -1,4 +1,4 @@
-FROM node:22-slim AS build
+FROM node:26-trixie-slim AS build
 
 WORKDIR /app
 
@@ -9,7 +9,7 @@ COPY . .
 
 RUN npm run build
 
-FROM node:22-slim
+FROM node:26-trixie-slim
 
 WORKDIR /app
 
