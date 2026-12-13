@@ -21,6 +21,12 @@ import type { EquipmentFilters } from "$lib/stores/filters/equipment/EquipmentFi
 import type { EquipmentGroupOption } from "$lib/stores/filters/equipment/EquipmentGroupField";
 import type { EquipmentSelectedFilters } from "$lib/stores/filters/equipment/EquipmentSelectedFilters";
 import type { EquipmentSortParams } from "$lib/stores/filters/equipment/EquipmentSortParams";
+import { changelogData } from "$lib/data/versions.js";
+import type {
+    AllItemsFilters,
+    AllItemsGroupOption,
+    AllItemsSortParams
+} from "$lib/stores/filters/items/AllItemsTypes";
 import type { FoodFilters } from "$lib/stores/filters/food/FoodFilters";
 import type { FoodGroupOption } from "$lib/stores/filters/food/FoodGroupField";
 import type { FoodSortParams } from "$lib/stores/filters/food/FoodSortParams";
@@ -528,6 +534,51 @@ export const itemSortParams: Writable<RecipeSortParams> = createPersistentStore(
 export const itemGroupMode: Writable<boolean> = createPersistentStore("itemGroupMode", true);
 export const itemGroupOption: Writable<RecipeGroupOption> = createPersistentStore("itemGroupOption", "inherit_sort");
 export const itemGroupSort: Writable<boolean> = createPersistentStore("itemGroupSort", false);
+
+export const allItemVersions: string[] = [...changelogData]
+    .filter(v => Array.isArray(v.items) && v.items.length > 0)
+    .map(v => v.version)
+    .sort((a, b) => b.localeCompare(a, undefined, { numeric: true }));
+
+export function getDefaultAllItemsSortParams(): AllItemsSortParams {
+    return {
+        sortFieldOrder: [
+            "rarity",
+            "version",
+            "itemGroups",
+            "localeName"
+        ],
+        sortFieldParams: {
+            rarity: [6, 5, 4, 3, 2, 1],
+            version: [...allItemVersions],
+            itemGroups: [
+                ItemGroup.USABLE,
+                ItemGroup.PRODUCT,
+                ItemGroup.FACILITY,
+                ItemGroup.NATURE,
+                ItemGroup.GATHERABLE,
+                ItemGroup.DEVICE,
+                ItemGroup.NURTURANCE,
+                ItemGroup.OTHER
+            ],
+            localeName: LocaleOrder.A_Z
+        }
+    };
+}
+
+export function getAllItemsFilters(itemVersionMap: Map<string, string>): AllItemsFilters {
+    return {
+        rarity: new FilterSelector(get(allItemsSortParams).sortFieldParams.rarity, item => item.rarity),
+        version: new FilterSelector(get(allItemsSortParams).sortFieldParams.version, item => itemVersionMap.get(item.gameId) ?? allItemVersions[allItemVersions.length - 1]),
+        itemGroups: new FilterSelector(get(allItemsSortParams).sortFieldParams.itemGroups, item => item.groupId)
+    };
+}
+
+export const allItemsSearch: Writable<string> = writable("");
+export const allItemsSortParams: Writable<AllItemsSortParams> = createPersistentStore("allItemsSortParams", getDefaultAllItemsSortParams());
+export const allItemsGroupMode: Writable<boolean> = createPersistentStore("allItemsGroupMode", true);
+export const allItemsGroupOption: Writable<AllItemsGroupOption> = createPersistentStore("allItemsGroupOption", "type");
+export const allItemsGroupSort: Writable<boolean> = createPersistentStore("allItemsGroupSort", false);
 
 export const foodSortParams: Writable<FoodSortParams> = createPersistentStore("foodSortParams", getDefaultFoodSortParams());
 export const foodSearch: Writable<string> = writable("");

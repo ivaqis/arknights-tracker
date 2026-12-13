@@ -31,7 +31,8 @@
     import { pullData } from "$lib/stores/pulls";
     import { weaponEssences } from "$lib/stores/weaponEssences.js";
     import { splitEquipmentView } from "$lib/stores/settings.js";
-    import { getEnemyUrl, getWeaponUrl } from "$lib/utils/linkUtils";
+    import { openItemModal } from "$lib/stores/itemModal";
+    import { getEnemyUrl } from "$lib/utils/linkUtils";
     import { getRarityColor } from "$lib/utils/colorUtils";
     import { filterCheck, filterCheckLowerCase } from "$lib/utils/filterUtils";
     import { scale } from "svelte/transition";
@@ -1481,9 +1482,10 @@
                                                     <Icon name="sword" class="w-5 h-5 text-gray-400 dark:text-gray-300" />
                                                 </div>
                                             {:else}
-                                                <a
-                                                    href={getWeaponUrl(match.weapon.id, $splitEquipmentView)}
-                                                    class="block w-full h-full rounded border border-gray-300 dark:border-[#333] border-b-[3px] scale-110 overflow-hidden bg-gradient-to-br from-gray-50 to-gray-200 dark:from-[#3a3a3a] dark:to-[#1a1a1a] flex items-center justify-center shadow-sm transition-all duration-300 hover:ring-2 hover:ring-white dark:hover:ring-white hover:border-white"
+                                                <button
+                                                    type="button"
+                                                    on:click={() => openItemModal(match.weapon.id)}
+                                                    class="block w-full h-full rounded border border-gray-300 dark:border-[#333] border-b-[3px] scale-110 overflow-hidden bg-gradient-to-br from-gray-50 to-gray-200 dark:from-[#3a3a3a] dark:to-[#1a1a1a] flex items-center justify-center shadow-sm transition-all duration-300 hover:ring-2 hover:ring-white dark:hover:ring-white hover:border-white cursor-pointer"
                                                     style="border-bottom-color: {getRarityColor(
                                                         match.weapon.rarity
                                                     )};"
@@ -1495,7 +1497,7 @@
                                                         className="w-full h-full scale-110 pt-1 pr-0.5 object-contain drop-shadow-md rotate-[0.01deg] transition-transform duration-300 group-hover/icon:scale-110"
                                                         alt={match.weapon.name}
                                                     />
-                                                </a>
+                                                </button>
                                             {/if}
                                             {#if isPrimary}
                                                 <div
@@ -1721,9 +1723,10 @@
                                                                                         <Icon name="sword" class="w-4 h-4 text-gray-400 dark:text-gray-300" />
                                                                                     </div>
                                                                                 {:else}
-                                                                                    <a
-                                                                                        href={getWeaponUrl(wp.id, $splitEquipmentView)}
-                                                                                        class="hover:ring-2 hover:ring-white/70 ring-inset duration-300"
+                                                                                    <button
+                                                                                        type="button"
+                                                                                        on:click={() => openItemModal(wp.id)}
+                                                                                        class="w-full h-full flex items-center justify-center hover:ring-2 hover:ring-white/70 ring-inset duration-300 cursor-pointer"
                                                                                     >
                                                                                         <Image
                                                                                             id={wp.id}
@@ -1731,7 +1734,7 @@
                                                                                             variant="weapon-icon"
                                                                                             className="w-[90%] h-[90%] object-contain drop-shadow-sm scale-110"
                                                                                         />
-                                                                                    </a>
+                                                                                    </button>
                                                                                 {/if}
                                                                             </div>
 
@@ -1817,7 +1820,8 @@
                                         <WeaponCard
                                             weapon={match.weapon}
                                             isNew={match.weapon.isNew}
-                                            asLink={true}
+                                            asLink={false}
+                                            onClick={() => openItemModal(match.weapon.id)}
                                             className="w-full h-full"
                                         />
                                     </div>
@@ -1848,7 +1852,8 @@
                                         <WeaponCard
                                             weapon={match.weapon}
                                             isNew={match.weapon.isNew}
-                                            asLink={true}
+                                            asLink={false}
+                                            onClick={() => openItemModal(match.weapon.id)}
                                             className="w-full h-full"
                                         />
                                     </div>
@@ -1881,7 +1886,8 @@
                                         <WeaponCard
                                             weapon={match.weapon}
                                             isNew={match.weapon.isNew}
-                                            asLink={true}
+                                            asLink={false}
+                                            onClick={() => openItemModal(match.weapon.id)}
                                             className="w-full h-full"
                                         />
                                     </div>

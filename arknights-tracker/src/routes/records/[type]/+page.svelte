@@ -6,6 +6,7 @@
     import Image from "$lib/components/Image.svelte";
     import BannerModal from "$lib/components/modals/BannerModal.svelte";
     import MultiSelect from "$lib/components/MultiSelect.svelte";
+    import FilterPills from "$lib/components/FilterPills.svelte";
     import AnalyticsCharts from "$lib/components/records/AnalyticsCharts.svelte";
     import Tooltip from "$lib/components/Tooltip.svelte";
     import { banners } from "$lib/data/banners";
@@ -20,7 +21,7 @@
     import { splitEquipmentView } from "$lib/stores/settings.js";
     import { formatDate } from "$lib/utils/dateUtils";
     import { getRarityColor, getWeaponBg } from "$lib/utils/colorUtils";
-    import { getWeaponUrl } from "$lib/utils/linkUtils";
+    import { openItemModal } from "$lib/stores/itemModal";
     import { getWeaponCategory } from "$lib/utils/importUtils";
     import { PullDateHelper } from "$lib/classes/pulls/PullDateHelper";
     import { onMount } from "svelte";
@@ -577,20 +578,12 @@
 
     let selectedRarities = [6, 5, 4];
 
-    function toggleRarity(rarity) {
-        if (selectedRarities.length === 3) {
-            selectedRarities = [rarity];
-        } else if (selectedRarities.includes(rarity)) {
-            if (selectedRarities.length === 1) {
-                selectedRarities = [6, 5, 4];
-            } else {
-                selectedRarities = selectedRarities.filter((r) => r !== rarity);
-            }
-        } else {
-            selectedRarities = [...selectedRarities, rarity];
-        }
-        if (selectedRarities.length === 0) selectedRarities = [6, 5, 4];
-    }
+    const rarityPillOptions = [6, 5, 4].map((rarity) => ({
+        id: rarity,
+        label: String(rarity),
+        icon: "star",
+        color: getRarityColor(rarity),
+    }));
 
     let selectedBanners = [];
     $: {
@@ -946,26 +939,10 @@
         </div>
         <div class="flex flex-col gap-3 order-2 xl:order-1 min-w-0">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 select-none">
-                <div class="flex gap-2">
-                    {#each [6, 5, 4] as rarity}
-                        {@const isSelected = selectedRarities.includes(rarity)}
-                        {@const color = getRarityColor(rarity)}
-                        <button
-                            on:click={() => toggleRarity(rarity)}
-                            class="flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-bold transition-all border shadow-sm select-none"
-                            style="
-                                background-color: {isSelected
-                                ? color + '20'
-                                : 'rgba(156, 163, 175, 0.1)'};
-                                color: {isSelected ? color : '#9CA3AF'};
-                                border-color: {isSelected ? color : 'transparent'};
-                            "
-                        >
-                            <span>{rarity}</span>
-                            <Icon name="star" class="w-3.5 h-3.5" />
-                        </button>
-                    {/each}
-                </div>
+                <FilterPills
+                    options={rarityPillOptions}
+                    bind:selected={selectedRarities}
+                />
 
                 {#if bannerOptions.length > 1}
                     <div class="w-full sm:w-80">
@@ -1121,8 +1098,8 @@
                                                 <div
                                                     role="button"
                                                     tabindex="0"
-                                                    on:click={() => goto(isWeapon ? getWeaponUrl(itemId, $splitEquipmentView) : `/operators/${itemId}`)}
-                                                    on:keydown={(e) => (e.key === 'Enter' || e.key === ' ') && goto(isWeapon ? getWeaponUrl(itemId, $splitEquipmentView) : `/operators/${itemId}`)}
+                                                    on:click={() => isWeapon ? openItemModal(itemId) : goto(`/operators/${itemId}`)}
+                                                    on:keydown={(e) => (e.key === 'Enter' || e.key === ' ') && (isWeapon ? openItemModal(itemId) : goto(`/operators/${itemId}`))}
                                                     class="relative inline-flex items-center max-w-full cursor-pointer group/item outline-none"
                                                 >
                                                     <div

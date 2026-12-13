@@ -57,6 +57,11 @@ export function getEquipmentUrl(id: string, isSplitView = false): string {
     return isSplitView ? `/equipment?id=${id}` : `/equipment/${id}`;
 }
 
+export function getFoodUrl(id: string, isSplitView = false): string {
+    if (!id) return "";
+    return isSplitView ? `/food?tab=overview&itemId=${id}` : `/food/${id}`;
+}
+
 export function getEnemyUrl(id: string, isSplitView = false, params?: { variant?: string; level?: number | string }): string {
     if (!id) return "";
     const searchParams = new URLSearchParams();

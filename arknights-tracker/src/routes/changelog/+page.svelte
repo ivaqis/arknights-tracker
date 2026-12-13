@@ -13,10 +13,11 @@
     import { enemies } from "$lib/data/enemies";
     import { banners } from "$lib/data/banners";
     import { rawEvents } from "$lib/data/timeline";
-    import { achievements } from "$lib/data/achievements";
+    import { achievements, achievementCategories } from "$lib/data/achievements";
     import AchievementCard from "$lib/components/achievements/AchievementCard.svelte";
 
     import Select from "$lib/components/Select.svelte";
+    import FilterPills from "$lib/components/FilterPills.svelte";
     import WeaponCard from "$lib/components/cards/WeaponCard.svelte";
     import OperatorCard from "$lib/components/cards/OperatorCard.svelte";
     import Icon from "$lib/components/Icon.svelte";
@@ -133,9 +134,33 @@
         ...enemies[id],
     }));
 
+    const achCategoryIcons = {
+        achv_type_quest: "achQuest",
+        achv_type_battle: "achBattle",
+        achv_type_adventure: "achAdventure",
+        achv_type_growth: "achGrowth",
+        achv_type_factory: "achFactory",
+        achv_type_social: "achSocial",
+        achv_type_event: "achEvent",
+        achv_type_hide: "achHide",
+    };
+
     $: displayAchievements = (currentVersionData.achievements || [])
         .map((id) => achievements[id])
         .filter(Boolean);
+
+    $: achievementsByType = displayAchievements.reduce((acc, ach) => {
+        const typeKey = ach.type || "achv_type_other";
+        if (!acc[typeKey]) acc[typeKey] = [];
+        acc[typeKey].push(ach);
+        return acc;
+    }, {});
+
+    $: sortedAchievementTypes = Object.keys(achievementsByType).sort(
+        (a, b) =>
+            (achievementCategories[a]?.priority ?? 99) -
+            (achievementCategories[b]?.priority ?? 99),
+    );
 
     $: displayItems = (currentVersionData.items || [])
         .map((id) => itemStorage.byId.get(id))
@@ -244,6 +269,41 @@
 
     $: packKeys = Object.keys(equipmentByPack).sort();
 
+    $: availableSections = [
+        { id: "banners", label: $t("systemNames.banners"), count: displayBanners.length },
+        { id: "characters", label: $t("pages.operators"), count: displayCharacters.length },
+        { id: "weapons", label: $t("pages.weapons"), count: displayWeapons.length },
+        { id: "equipment", label: $t("pages.equipment"), count: displayEquipment.length },
+        { id: "enemies", label: $t("pages.enemies"), count: displayEnemies.length },
+        { id: "items", label: $t("pages.items"), count: displayItems.length },
+        { id: "events", label: $t("sidebar.events"), count: displayEvents.length },
+        { id: "achievements", label: $t("pages.achievements"), count: displayAchievements.length },
+    ].filter((s) => s.count > 0);
+
+    let selectedSections = [];
+    let isAllSectionsSelected = true;
+
+    $: {
+        const allIds = availableSections.map((s) => s.id);
+        if (isAllSectionsSelected) {
+            selectedSections = allIds;
+        } else {
+            const valid = selectedSections.filter((id) => allIds.includes(id));
+            if (valid.length === 0) {
+                selectedSections = allIds;
+                isAllSectionsSelected = true;
+            } else if (valid.length !== selectedSections.length) {
+                selectedSections = valid;
+            }
+        }
+    }
+
+    function handleSectionsChange(next) {
+        const allIds = availableSections.map((s) => s.id);
+        isAllSectionsSelected = next.length === allIds.length;
+        selectedSections = next;
+    }
+
     function formatBannerDate(dateStr, loc) {
         if (!dateStr) return "";
         try {
@@ -299,8 +359,18 @@
         />
     </div>
 
+    {#if availableSections.length > 1}
+        <div class="mb-6">
+            <FilterPills
+                options={availableSections}
+                selected={selectedSections}
+                on:change={(e) => handleSectionsChange(e.detail)}
+            />
+        </div>
+    {/if}
+
     <div class="w-full xl:w-[80%] pb-12 flex flex-col gap-3 relative">
-        {#if displayBanners.length > 0}
+        {#if displayBanners.length > 0 && selectedSections.includes("banners")}
             <div class="flex flex-col gap-3 animate-fadeIn">
                 <h3
                     class="text-2xl font-bold text-[#21272C] dark:text-[#E4E4E4] font-sdk flex items-center gap-2"
@@ -376,7 +446,7 @@
             </div>
         {/if}
 
-        {#if displayCharacters.length > 0}
+        {#if displayCharacters.length > 0 && selectedSections.includes("characters")}
             <div class="flex flex-col gap-4 animate-fadeIn">
                 <h3
                     class="text-2xl font-bold text-[#21272C] dark:text-[#E4E4E4] font-sdk flex items-center gap-2"
@@ -396,7 +466,7 @@
             </div>
         {/if}
 
-        {#if displayWeapons.length > 0}
+        {#if displayWeapons.length > 0 && selectedSections.includes("weapons")}
             <div class="flex flex-col gap-4 animate-fadeIn">
                 <h3
                     class="text-2xl font-bold text-[#21272C] dark:text-[#E4E4E4] font-sdk flex items-center gap-2 mt-4"
@@ -409,14 +479,14 @@
                 >
                     {#each displayWeapons as wpn (wpn.id)}
                         <div class="flex justify-center transition-transform">
-                            <WeaponCard weapon={wpn} isNew={false} isEquipment={false} />
+                            <WeaponCard weapon={wpn} isNew={false} isEquipment={false} asLink={false} onClick={() => openItemModal(wpn.id)} />
                         </div>
                     {/each}
                 </div>
             </div>
         {/if}
 
-        {#if displayEquipment.length > 0}
+        {#if displayEquipment.length > 0 && selectedSections.includes("equipment")}
             <div class="flex flex-col gap-4 animate-fadeIn">
                 <h3
                     class="text-2xl font-bold text-[#21272C] dark:text-[#E4E4E4] font-sdk flex items-center gap-2 mt-4"
@@ -454,7 +524,7 @@
             </div>
         {/if}
 
-        {#if displayEnemies.length > 0}
+        {#if displayEnemies.length > 0 && selectedSections.includes("enemies")}
             <div class="flex flex-col gap-4 animate-fadeIn">
                 <h3
                     class="text-2xl font-bold text-[#21272C] dark:text-[#E4E4E4] font-sdk flex items-center gap-2 mt-4"
@@ -474,7 +544,7 @@
             </div>
         {/if}
 
-        {#if displayItems.length > 0}
+        {#if displayItems.length > 0 && selectedSections.includes("items")}
             <div class="flex flex-col gap-4 animate-fadeIn">
                 <h3
                     class="text-2xl font-bold text-[#21272C] dark:text-[#E4E4E4] font-sdk flex items-center gap-2 mt-4"
@@ -515,7 +585,7 @@
             </div>
         {/if}
 
-        {#if displayEvents.length > 0}
+        {#if displayEvents.length > 0 && selectedSections.includes("events")}
             <div class="flex flex-col gap-6 animate-fadeIn mt-4">
                 <h3
                     class="text-2xl font-bold text-[#21272C] dark:text-[#E4E4E4] font-sdk flex items-center gap-2"
@@ -598,7 +668,7 @@
             </div>
         {/if}
 
-        {#if displayAchievements.length > 0}
+        {#if displayAchievements.length > 0 && selectedSections.includes("achievements")}
             <div class="flex flex-col gap-4 animate-fadeIn mt-4">
                 <h3
                     class="text-2xl font-bold text-[#21272C] dark:text-[#E4E4E4] font-sdk flex items-center gap-2"
@@ -606,19 +676,37 @@
                     {$t("pages.achievements")}
                 </h3>
 
-                <div
-                    class="grid gap-4"
-                    style="grid-template-columns: repeat(auto-fill, minmax(min(100%, 445px), 1fr));"
-                >
-                    {#each displayAchievements as ach (ach.id)}
-                        <AchievementCard
-                            achievement={ach}
-                            localeData={achievementsLocaleData[ach.id]}
-                            isNew={false}
-                            {latestVersion}
-                            addedVersion={$selectedVersionStore}
-                            hideAddedVersion={true}
-                        />
+                <div class="flex flex-col gap-5">
+                    {#each sortedAchievementTypes as typeKey (typeKey)}
+                        <div class="flex flex-col gap-2.5">
+                            <h4
+                                class="text-lg font-bold text-gray-600 dark:text-[#B7B6B3] font-sdk flex items-center gap-2"
+                            >
+                                {#if achCategoryIcons[typeKey]}
+                                    <Icon
+                                        name={achCategoryIcons[typeKey]}
+                                        class="w-5 h-5 opacity-80"
+                                    />
+                                {/if}
+                                <span>{$t(`achCategories.${typeKey}`)}</span>
+                            </h4>
+
+                            <div
+                                class="grid gap-4"
+                                style="grid-template-columns: repeat(auto-fill, minmax(min(100%, 445px), 1fr));"
+                            >
+                                {#each achievementsByType[typeKey] as ach (ach.id)}
+                                    <AchievementCard
+                                        achievement={ach}
+                                        localeData={achievementsLocaleData[ach.id]}
+                                        isNew={false}
+                                        {latestVersion}
+                                        addedVersion={$selectedVersionStore}
+                                        hideAddedVersion={true}
+                                    />
+                                {/each}
+                            </div>
+                        </div>
                     {/each}
                 </div>
             </div>

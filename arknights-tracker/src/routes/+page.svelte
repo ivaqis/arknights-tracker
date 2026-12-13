@@ -2,6 +2,7 @@
   import { goto } from "$app/navigation";
   import Button from "$lib/components/Button.svelte";
   import WeaponCard from "$lib/components/cards/WeaponCard.svelte";
+  import { openItemModal } from "$lib/stores/itemModal";
   import Icon from "$lib/components/Icon.svelte";
   import Image from "$lib/components/Image.svelte";
   import ItemTags from "$lib/components/ItemTags.svelte";
@@ -910,7 +911,7 @@
               <div class="flex gap-2.5 justify-center md:justify-left flex-wrap mt-2">
                 {#if currentWeekly6}
                   <div class="flex flex-col items-center gap-1.5 shrink-0">
-                    <WeaponCard weapon={currentWeekly6} variant="small" isEquipment={false} className="w-[60px] h-[60px] 2xl:w-[75px] 2xl:h-[75px]" />
+                    <WeaponCard weapon={currentWeekly6} variant="small" isEquipment={false} asLink={false} onClick={() => openItemModal(currentWeekly6.id)} className="w-[60px] h-[60px] 2xl:w-[75px] 2xl:h-[75px]" />
                     <div class="flex items-center gap-0.5 text-[10px] font-black text-gray-800 dark:text-white leading-none font-nums">
                       <Icon name="arsenalTicket" class="w-3.5 h-3.5 text-white" style="filter: drop-shadow(0 0 2px #3b82f6) drop-shadow(0 0 4px #3b82f6);" />
                       <span>2480</span>
@@ -919,7 +920,7 @@
                 {/if}
                 {#if currentWeekly5}
                   <div class="flex flex-col items-center gap-1.5 shrink-0">
-                    <WeaponCard weapon={currentWeekly5} variant="small" isEquipment={false} className="w-[60px] h-[60px] 2xl:w-[75px] 2xl:h-[75px]" />
+                    <WeaponCard weapon={currentWeekly5} variant="small" isEquipment={false} asLink={false} onClick={() => openItemModal(currentWeekly5.id)} className="w-[60px] h-[60px] 2xl:w-[75px] 2xl:h-[75px]" />
                     <div class="flex items-center gap-0.5 text-[10px] font-black text-gray-800 dark:text-white leading-none font-nums">
                       <Icon name="arsenalTicket" class="w-3.5 h-3.5 text-white" style="filter: drop-shadow(0 0 2px #3b82f6) drop-shadow(0 0 4px #3b82f6);" />
                       <span>400</span>
@@ -950,7 +951,7 @@
               <div class="flex gap-2.5 flex-wrap justify-center md:justify-left mt-2">
                 {#if nextWeekly6}
                   <div class="flex flex-col items-center gap-1.5 shrink-0">
-                    <WeaponCard weapon={nextWeekly6} variant="small" isEquipment={false} className="w-[60px] h-[60px] 2xl:w-[75px] 2xl:h-[75px]" />
+                    <WeaponCard weapon={nextWeekly6} variant="small" isEquipment={false} asLink={false} onClick={() => openItemModal(nextWeekly6.id)} className="w-[60px] h-[60px] 2xl:w-[75px] 2xl:h-[75px]" />
                     <div class="flex items-center gap-0.5 text-[10px] font-black text-gray-800 dark:text-white leading-none font-nums">
                       <Icon name="arsenalTicket" class="w-3.5 h-3.5 text-white" style="filter: drop-shadow(0 0 2px #3b82f6) drop-shadow(0 0 4px #3b82f6);" />
                       <span>2480</span>
@@ -959,7 +960,7 @@
                 {/if}
                 {#if nextWeekly5}
                   <div class="flex flex-col items-center gap-1.5 shrink-0">
-                    <WeaponCard weapon={nextWeekly5} variant="small" isEquipment={false} className="w-[60px] h-[60px] 2xl:w-[75px] 2xl:h-[75px]" />
+                    <WeaponCard weapon={nextWeekly5} variant="small" isEquipment={false} asLink={false} onClick={() => openItemModal(nextWeekly5.id)} className="w-[60px] h-[60px] 2xl:w-[75px] 2xl:h-[75px]" />
                     <div class="flex items-center gap-0.5 text-[10px] font-black text-gray-800 dark:text-white leading-none font-nums">
                       <Icon name="arsenalTicket" class="w-3.5 h-3.5 text-white" style="filter: drop-shadow(0 0 2px #3b82f6) drop-shadow(0 0 4px #3b82f6);" />
                       <span>400</span>
@@ -990,7 +991,7 @@
               <div class="flex gap-2.5 flex-wrap justify-center md:justify-left mt-2">
                 {#each todayWeapons as wpn}
                   <div class="flex flex-col items-center gap-1.5 shrink-0">
-                    <WeaponCard weapon={wpn} variant="small" isEquipment={false} className="w-[60px] h-[60px] 2xl:w-[75px] 2xl:h-[75px]" />
+                    <WeaponCard weapon={wpn} variant="small" isEquipment={false} asLink={false} onClick={() => openItemModal(wpn.id)} className="w-[60px] h-[60px] 2xl:w-[75px] 2xl:h-[75px]" />
                     <div class="flex items-center gap-0.5 text-[10px] font-black text-gray-800 dark:text-white leading-none font-nums">
                       <Icon name="arsenalTicket" class="w-3.5 h-3.5 text-white" style="filter: drop-shadow(0 0 2px #3b82f6) drop-shadow(0 0 4px #3b82f6);" />
                       <span>{wpn.rarity === 6 ? 2480 : 400}</span>
@@ -1014,7 +1015,7 @@
               <div class="flex gap-2.5 flex-wrap justify-center md:justify-left mt-2">
                 {#each tomorrowWeapons as wpn}
                   <div class="flex flex-col items-center gap-1.5 shrink-0">
-                    <WeaponCard weapon={wpn} variant="small" isEquipment={false} className="w-[60px] h-[60px] 2xl:w-[75px] 2xl:h-[75px]" />
+                    <WeaponCard weapon={wpn} variant="small" isEquipment={false} asLink={false} onClick={() => openItemModal(wpn.id)} className="w-[60px] h-[60px] 2xl:w-[75px] 2xl:h-[75px]" />
                     <div class="flex items-center gap-0.5 text-[10px] font-black text-gray-800 dark:text-white leading-none font-nums">
                       <Icon name="arsenalTicket" class="w-3.5 h-3.5 text-white" style="filter: drop-shadow(0 0 2px #3b82f6) drop-shadow(0 0 4px #3b82f6);" />
                       <span>{wpn.rarity === 6 ? 2480 : 400}</span>
@@ -1254,7 +1255,7 @@
                         <td class="py-4 px-2 border-r dark:border-[#444]">
                             <div class="flex justify-center">
                                 {#if weapons[w.weekly6]}
-                                    <WeaponCard weapon={{ id: w.weekly6, ...weapons[w.weekly6] }} variant="small" isEquipment={false} isStatic={true} />
+                                    <WeaponCard weapon={{ id: w.weekly6, ...weapons[w.weekly6] }} variant="small" isEquipment={false} isStatic={true} asLink={false} onClick={() => openItemModal(w.weekly6)} />
                                 {:else}
                                     <span class="text-xs">{w.weekly6}</span>
                                   {/if}
@@ -1263,7 +1264,7 @@
                         <td class="py-4 px-2 border-r dark:border-[#444]">
                             <div class="flex justify-center">
                                 {#if weapons[w.weekly5]}
-                                    <WeaponCard weapon={{ id: w.weekly5, ...weapons[w.weekly5] }} variant="small" isEquipment={false} isStatic={true} />
+                                    <WeaponCard weapon={{ id: w.weekly5, ...weapons[w.weekly5] }} variant="small" isEquipment={false} isStatic={true} asLink={false} onClick={() => openItemModal(w.weekly5)} />
                                 {:else}
                                     <span class="text-xs">{w.weekly5}</span>
                                 {/if}
@@ -1276,7 +1277,7 @@
                                 <div class="flex flex-col gap-1.5 items-center justify-center">
                                     {#each dayWeaponIds as id}
                                         {#if weapons[id]}
-                                            <WeaponCard weapon={{ id, ...weapons[id] }} variant="small" isEquipment={false} isStatic={true} />
+                                            <WeaponCard weapon={{ id, ...weapons[id] }} variant="small" isEquipment={false} isStatic={true} asLink={false} onClick={() => openItemModal(id)} />
                                         {:else}
                                             <span class="text-[10px]">{id}</span>
                                         {/if}

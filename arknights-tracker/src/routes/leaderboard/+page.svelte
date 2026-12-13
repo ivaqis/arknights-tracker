@@ -1,5 +1,5 @@
 <script>
-    import { onMount } from "svelte";
+    import { onMount, tick } from "svelte";
     import { browser } from "$app/environment";
     import { page } from "$app/stores";
     import { t } from "$lib/i18n";
@@ -550,8 +550,11 @@
         return acc;
     }, {});
 
+    let leaderboardRequestId = 0;
+
     async function loadLeaderboard() {
         if (!browser) return;
+        const requestId = ++leaderboardRequestId;
         loading = true;
         try {
             const data = await fetchLeaderboard({
@@ -569,6 +572,7 @@
                 page: currentPage,
                 recordsOnPage: pageSize
             });
+            if (requestId !== leaderboardRequestId) return;
             entries = data.list || [];
             totalEntries = data.totalCount || 0;
             rawCharFilters = data.filters?.chars || [];
@@ -579,20 +583,23 @@
                 stageTotalRuns = data.totalCount || 0;
             }
         } catch (e) {
+            if (requestId !== leaderboardRequestId) return;
             addNotification("error", $t("leaderboard.load_failed"));
         } finally {
-            loading = false;
+            if (requestId === leaderboardRequestId) {
+                loading = false;
+            }
         }
     }
 
-    $: if (selectedEvent !== prevEvent) {
+    $: if (mounted && selectedEvent !== prevEvent) {
         prevEvent = selectedEvent;
         sortField = "default";
         currentPage = 1;
         loadLeaderboard();
     }
 
-    $: if (currentDungeonId !== prevDungeon) {
+    $: if (mounted && currentDungeonId !== prevDungeon) {
         prevDungeon = currentDungeonId;
         currentPage = 1;
         loadLeaderboard();
@@ -601,26 +608,26 @@
     let prevWarEchoesGroup = `s${selectedWarEchoesSeason}_w${selectedWarEchoesCycle}`;
     $: currentWarEchoesGroup = `s${selectedWarEchoesSeason}_w${selectedWarEchoesCycle}`;
 
-    $: if (selectedEvent === 'echoesOfWar' && currentWarEchoesGroup !== prevWarEchoesGroup) {
+    $: if (mounted && selectedEvent === 'echoesOfWar' && currentWarEchoesGroup !== prevWarEchoesGroup) {
         prevWarEchoesGroup = currentWarEchoesGroup;
         currentPage = 1;
         loadLeaderboard();
     }
 
-    $: if (serverFilter !== prevServer) {
+    $: if (mounted && serverFilter !== prevServer) {
         prevServer = serverFilter;
         currentPage = 1;
         loadLeaderboard();
     }
 
-    $: if (teamSizeFilter !== prevTeamSize) {
+    $: if (mounted && teamSizeFilter !== prevTeamSize) {
         prevTeamSize = teamSizeFilter;
         currentPage = 1;
         loadLeaderboard();
     }
 
     let prevContractId = selectedContractId;
-    $: if (selectedEvent === 'contract' && selectedContractId !== prevContractId) {
+    $: if (mounted && selectedEvent === 'contract' && selectedContractId !== prevContractId) {
         prevContractId = selectedContractId;
         currentPage = 1;
         if (browser && typeof localStorage !== "undefined") {
@@ -630,7 +637,7 @@
     }
 
     let prevWithVideo = withVideoFilter;
-    $: if (withVideoFilter !== prevWithVideo) {
+    $: if (mounted && withVideoFilter !== prevWithVideo) {
         prevWithVideo = withVideoFilter;
         currentPage = 1;
         loadLeaderboard();
@@ -638,7 +645,7 @@
 
     let prevIncludedChars = [];
     let prevExcludedChars = [];
-    $: if (JSON.stringify(includedChars) !== JSON.stringify(prevIncludedChars) || JSON.stringify(excludedChars) !== JSON.stringify(prevExcludedChars)) {
+    $: if (mounted && (JSON.stringify(includedChars) !== JSON.stringify(prevIncludedChars) || JSON.stringify(excludedChars) !== JSON.stringify(prevExcludedChars))) {
         prevIncludedChars = [...includedChars];
         prevExcludedChars = [...excludedChars];
         currentPage = 1;
@@ -721,7 +728,7 @@
         loadLeaderboard();
     }
 
-    onMount(() => {
+    onMount(async () => {
         const p = $page.url.searchParams;
         if (!p.has("pageSize")) {
             const savedSize = Number(localStorage.getItem("leaderboard_page_size"));
@@ -767,6 +774,18 @@
             const savedVideo = localStorage.getItem("leaderboard_with_video");
             if (savedVideo !== null) withVideoFilter = savedVideo === "true";
         }
+
+        await tick();
+
+        prevEvent = selectedEvent;
+        prevDungeon = currentDungeonId;
+        prevWarEchoesGroup = currentWarEchoesGroup;
+        prevServer = serverFilter;
+        prevTeamSize = teamSizeFilter;
+        prevContractId = selectedContractId;
+        prevWithVideo = withVideoFilter;
+        prevIncludedChars = [...includedChars];
+        prevExcludedChars = [...excludedChars];
 
         mounted = true;
         loadLeaderboard();

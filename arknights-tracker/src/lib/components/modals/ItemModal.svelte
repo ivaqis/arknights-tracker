@@ -3,12 +3,16 @@
     import { currentLocale } from "$lib/stores/locale";
     import { selectedItemId, closeItemModal, openItemModal } from "$lib/stores/itemModal";
     import { splitEquipmentView } from "$lib/stores/settings";
-    import { getEnemyUrl, getWeaponUrl } from "$lib/utils/linkUtils";
+    import { getEnemyUrl, getFoodUrl, getWeaponUrl } from "$lib/utils/linkUtils";
+    import { getImagePath } from "$lib/utils/imageUtils.js";
     import { items } from "$lib/data/items/items";
+    import { foodStorage } from "$lib/dataStorages/items/foodStorage";
+    import { RichTextParamParser } from "$lib/classes/richText/expressions/RichTextParamParser";
     import { characters } from "$lib/data/characters.js";
     import { getRarityColor } from "$lib/utils/colorUtils";
     import { loadLocaleItem } from "$lib/utils/localeLoader";
-    import { parseRichText } from "$lib/utils/richText.js";
+    import { interpolateBlackboard } from "$lib/utils/blackboardUtils";
+    import { parseRichText, hyperlinkAction } from "$lib/utils/richText.js";
     import Image from "$lib/components/Image.svelte";
     import Icon from "$lib/components/Icon.svelte";
     import OperatorCard from "$lib/components/cards/OperatorCard.svelte";
@@ -61,7 +65,20 @@
         obtainWays: string[];
     }
 
+    interface WeaponLocaleData {
+        name?: string;
+        description?: string;
+        decoDesc?: string;
+        skills?: Array<{ name?: string; description?: string }>;
+    }
+
+    const weaponDataModules = import.meta.glob<Record<string, any>>("/src/lib/data/weaponsData/*.json");
+    const weaponDataCache: Record<string, any> = {};
+
     let currentItemLocale: ItemLocaleData | null = null;
+    let currentFoodLocale: { desc?: string } | null = null;
+    let currentWeaponLocale: WeaponLocaleData | null = null;
+    let currentWeaponData: any = null;
     let copiedSuccess = false;
 
     const latestVersion = [...changelogData].sort((a, b) =>
@@ -72,48 +89,163 @@
     const latestWeapons = new Set(latestVersion?.weapons || []);
 
     $: itemId = $selectedItemId;
-    $: isNew = itemId ? latestItems.has(itemId) : false;
     $: isOpen = Boolean(itemId);
     $: itemData = itemId ? items[itemId] : null;
-    $: rarity = itemData?.rarity || 3;
+    $: weaponBase = itemId && !itemData
+        ? ((weapons as Record<string, any>)[itemId] || Object.values(weapons).find((w: any) => w.id === itemId || w.gameId === itemId) || null)
+        : null;
+    $: isWeapon = Boolean(weaponBase);
+    $: isForesightWeapon = Boolean(isWeapon && weaponBase?.isForesight);
+    $: foodItem = itemId ? (foodStorage.byGameId.get(itemId) ?? null) : null;
+    $: isFood = Boolean(foodItem);
+    $: isNew = isWeapon && weaponBase
+        ? latestWeapons.has(weaponBase.id)
+        : (itemId ? latestItems.has(itemId) : false);
+    $: rarity = isWeapon ? (weaponBase?.rarity || 3) : (itemData?.rarity || 3);
     $: rarityColor = getRarityColor(rarity);
+    $: detailsUrl = isWeapon && weaponBase
+        ? getWeaponUrl(weaponBase.id, $splitEquipmentView)
+        : (isFood && itemId ? getFoodUrl(itemId, $splitEquipmentView) : null);
 
     $: if (itemId && $currentLocale) {
-        loadLocale(itemId, $currentLocale);
+        if (weaponBase) {
+            loadWeaponInfo(weaponBase.id, $currentLocale);
+        } else {
+            currentWeaponLocale = null;
+            currentWeaponData = null;
+            loadLocale(itemId, $currentLocale);
+        }
     }
 
     async function loadLocale(id: string, lang: string) {
         currentItemLocale = (await loadLocaleItem("items", id, lang)) as ItemLocaleData | null;
+        currentFoodLocale = foodStorage.byGameId.has(id)
+            ? ((await loadLocaleItem("usableItems", id, lang)) as { desc?: string } | null)
+            : null;
     }
 
-    $: itemName = currentItemLocale?.name || (itemId ? $t(`itemNames.${itemId}`) : "");
-    $: itemType = currentItemLocale?.type || "";
-    $: itemDesc = currentItemLocale?.desc || "";
-    $: itemDecoDesc = currentItemLocale?.decoDesc || "";
-    $: obtainWays = currentItemLocale?.obtainWays || [];
+    async function loadWeaponInfo(id: string, lang: string) {
+        currentItemLocale = null;
+        currentFoodLocale = null;
+        if (weaponBase?.isForesight) {
+            currentWeaponData = null;
+            const loc = await loadLocaleItem("weapons", id, lang);
+            if (weaponBase?.id === id) {
+                currentWeaponLocale = loc as WeaponLocaleData | null;
+            }
+            return;
+        }
+        if (weaponDataCache[id]) {
+            currentWeaponData = weaponDataCache[id];
+        } else {
+            currentWeaponData = null;
+        }
+        const localePromise = loadLocaleItem("weapons", id, lang);
+        const dataPromise = weaponDataCache[id]
+            ? Promise.resolve(weaponDataCache[id])
+            : (async () => {
+                const loader = weaponDataModules[`/src/lib/data/weaponsData/${id}.json`];
+                if (!loader) return null;
+                try {
+                    const mod = await loader();
+                    const parsed = mod?.default ?? mod ?? null;
+                    weaponDataCache[id] = parsed;
+                    return parsed;
+                } catch {
+                    return null;
+                }
+            })();
 
-    $: usedByChars = itemData?.usedByChars || [];
-    $: charObjects = usedByChars
-        .map((charId: string) => {
-            const found = (characters as Record<string, any>)[charId] || Object.values(characters).find((c: any) => c.id === charId || c.gameId === charId);
-            return found || null;
-        })
-        .filter(Boolean);
+        const [loc, data] = await Promise.all([localePromise, dataPromise]);
+        if (weaponBase?.id === id) {
+            currentWeaponLocale = loc as WeaponLocaleData | null;
+            currentWeaponData = data;
+        }
+    }
 
-    $: usedByWeapons = itemData?.usedByWeapons || [];
-    $: weaponObjects = [
-        ...usedByWeapons
-            .map((wId: string) => (weapons as Record<string, any>)[wId] || Object.values(weapons).find((w: any) => w.id === wId || w.gameId === wId) || null),
-        ...Object.values(weapons).filter((w: any) => w.isForesight && w.materials && (w.materials.includes(itemId) || (itemData?.id && w.materials.includes(itemData.id))))
-    ].filter((w, idx, self) => w && self.findIndex((other: any) => other?.id === w.id) === idx);
+    $: itemName = isWeapon && weaponBase
+        ? $t(`weaponsList.${weaponBase.id}`)
+        : (currentItemLocale?.name || (itemId ? $t(`itemNames.${itemId}`) : ""));
+    $: itemType = isWeapon && weaponBase
+        ? $t(`weapons.${weaponBase.weapon}`)
+        : (currentItemLocale?.type || "");
+    $: itemDesc = isWeapon
+        ? (currentWeaponLocale?.decoDesc || "")
+        : (currentItemLocale?.desc || "");
+    $: itemDecoDesc = isWeapon ? "" : (currentItemLocale?.decoDesc || "");
+    $: obtainWays = isWeapon ? [] : (currentItemLocale?.obtainWays || []);
 
-    $: droppedByEnemies = (itemData?.droppedByEnemies || []).filter((enemyId: string) => {
-        const baseId = (enemyVariantMap as Record<string, any>)[enemyId]?.baseId || enemyId;
-        const enemy = (enemies as Record<string, any>)[baseId];
-        return enemy?.rarity !== undefined || $t(`enemies.${baseId}`) !== `enemies.${baseId}`;
-    });
+    $: foodEffectDesc = (() => {
+        if (!foodItem || !currentFoodLocale?.desc) return "";
+        const parser = new RichTextParamParser((key) => foodItem.getValue(key));
+        return currentFoodLocale.desc.replace(RichTextParamParser.REGEX, (_match, expr) => parser.parseSafe(expr));
+    })();
 
-    $: itemRecipes = getItemRecipes(itemId);
+    $: weaponBaseAtk = (() => {
+        if (!isWeapon) return null;
+        const arr = currentWeaponData?.levels?.baseAtk;
+        if (!Array.isArray(arr) || arr.length === 0) return null;
+        return { min: arr[0], max: arr[arr.length - 1] };
+    })();
+
+    function getWeaponSkillBb(skillIndex: number, data: any): Record<string, number> {
+        const raw = data?.blackboard?.[`skill${skillIndex}`];
+        if (!raw || typeof raw !== "object") return {};
+        const bb: Record<string, number> = {};
+        for (const [k, v] of Object.entries(raw)) {
+            if (Array.isArray(v) && v.length > 0) {
+                bb[k] = Number(v[v.length - 1]);
+            } else if (typeof v === "number") {
+                bb[k] = v;
+            }
+        }
+        return bb;
+    }
+
+    $: weaponSkills = (() => {
+        if (!isWeapon || !weaponBase) return [];
+        const locSkills = currentWeaponLocale?.skills;
+        if (Array.isArray(locSkills) && locSkills.length > 0) {
+            return locSkills
+                .map((s, idx) => {
+                    const name = s.name || "";
+                    const bb = getWeaponSkillBb(idx + 1, currentWeaponData);
+                    const description = s.description ? interpolateBlackboard(s.description, bb) : "";
+                    return { name, description };
+                })
+                .filter((s) => Boolean(s.name));
+        }
+        return (weaponBase.skills || []).map((s: string) => ({ name: $t(`skills.${s}`), description: "" }));
+    })();
+
+    $: usedByChars = isWeapon ? [] : (itemData?.usedByChars || []);
+    $: charObjects = isWeapon
+        ? []
+        : usedByChars
+            .map((charId: string) => {
+                const found = (characters as Record<string, any>)[charId] || Object.values(characters).find((c: any) => c.id === charId || c.gameId === charId);
+                return found || null;
+            })
+            .filter(Boolean);
+
+    $: usedByWeapons = isWeapon ? [] : (itemData?.usedByWeapons || []);
+    $: weaponObjects = isWeapon
+        ? []
+        : [
+            ...usedByWeapons
+                .map((wId: string) => (weapons as Record<string, any>)[wId] || Object.values(weapons).find((w: any) => w.id === wId || w.gameId === wId) || null),
+            ...Object.values(weapons).filter((w: any) => w.isForesight && w.materials && (w.materials.includes(itemId) || (itemData?.id && w.materials.includes(itemData.id))))
+        ].filter((w, idx, self) => w && self.findIndex((other: any) => other?.id === w.id) === idx);
+
+    $: droppedByEnemies = isWeapon
+        ? []
+        : (itemData?.droppedByEnemies || []).filter((enemyId: string) => {
+            const baseId = (enemyVariantMap as Record<string, any>)[enemyId]?.baseId || enemyId;
+            const enemy = (enemies as Record<string, any>)[baseId];
+            return enemy?.rarity !== undefined || $t(`enemies.${baseId}`) !== `enemies.${baseId}`;
+        });
+
+    $: itemRecipes = isWeapon ? [] : getItemRecipes(itemId);
 
     function getItemRecipes(id: string | null): ModalRecipe[] {
         if (!id) return [];
@@ -208,7 +340,7 @@
         return result;
     }
 
-    $: usedInRecipes = getUsedInRecipes(itemId);
+    $: usedInRecipes = isWeapon ? [] : getUsedInRecipes(itemId);
 
     function getUsedInRecipes(id: string | null): ModalRecipe[] {
         if (!id) return [];
@@ -315,13 +447,19 @@
         }
     }
 
-    $: iconId = itemData?.iconId || itemId;
-    $: chestData = itemId ? chests[itemId] : null;
+    $: iconId = isWeapon && weaponBase ? weaponBase.id : (itemData?.iconId || itemId);
+    $: imageVariant = isWeapon ? "weapon-icon" : "item-game";
+    $: chestData = !isWeapon && itemId ? chests[itemId] : null;
+
+    function getDownloadUrl(): string {
+        if (!iconId) return "";
+        return isWeapon ? getImagePath(iconId, "weapon-icon") : `/images/items/${iconId}.png`;
+    }
 
     async function copyImage() {
         if (!iconId) return;
         try {
-            const imageUrl = `/images/items/${iconId}.png`;
+            const imageUrl = getDownloadUrl();
             const response = await fetch(imageUrl);
             const blob = await response.blob();
             await navigator.clipboard.write([
@@ -341,7 +479,7 @@
     function downloadImage() {
         if (!iconId) return;
         const link = document.createElement("a");
-        link.href = `/images/items/${iconId}.png`;
+        link.href = getDownloadUrl();
         link.download = `${iconId}.png`;
         document.body.appendChild(link);
         link.click();
@@ -366,7 +504,20 @@
             <Icon name="close" class="w-5 h-5" />
         </button>
 
-        {#if isNew}
+        {#if isForesightWeapon}
+            <div
+                class="absolute right-0 mr-[-3px] top-[68px] sm:top-[74px] h-[18px] sm:h-[20px] flex items-stretch z-30 pointer-events-none"
+            >
+                <div class="w-[3px] mr-[1.5px] bg-[#00E5FF]/85 -skew-x-[24deg]"></div>
+                <div class="w-[3px] mr-[1.5px] bg-[#00E5FF]/85 -skew-x-[24deg]"></div>
+                <div class="relative bg-[#00E5FF]/85 pl-1 pr-1.5 -skew-x-[24deg] flex items-center justify-center">
+                    <div class="absolute left-[-4px] w-[8px] top-0 bottom-0"></div>
+                    <span class="relative z-10 text-[#111111] font-black text-[10px] sm:text-[11px] -skew-x-[-24deg] tracking-widest leading-none uppercase">
+                        {$t("systemNames.foresight")}
+                    </span>
+                </div>
+            </div>
+        {:else if isNew}
             <div
                 class="absolute right-0 mr-[-3px] top-[68px] sm:top-[74px] h-[18px] sm:h-[20px] flex items-stretch z-30 pointer-events-none"
             >
@@ -387,7 +538,7 @@
                     <div class="w-[120px] sm:w-[145px] aspect-square flex items-center justify-center">
                         <Image
                             id={iconId}
-                            variant="item-game"
+                            variant={imageVariant}
                             interactive={false}
                             className="w-full h-full object-contain drop-shadow-[0_8px_16px_rgba(0,0,0,0.25)] dark:drop-shadow-[0_8px_20px_rgba(0,0,0,0.6)]"
                             alt={itemName}
@@ -430,12 +581,19 @@
                 {/if}
 
                 <h2 class="text-2xl font-bold font-sdk text-[#21272C] dark:text-white leading-tight break-words pr-2">
-                    {itemName}
+                    <span>{itemName}</span>{#if detailsUrl}<a
+                            href={detailsUrl}
+                            on:click={closeItemModal}
+                            class="inline-flex items-center align-middle ml-2 text-xs font-sans font-medium text-amber-600 dark:text-[#FFD800] hover:underline whitespace-nowrap"
+                        >{$t("profile.more")}</a>{/if}
                 </h2>
 
                 {#if itemType}
-                    <div class="text-sm font-medium text-gray-500 dark:text-gray-400 mt-1">
-                        {itemType}
+                    <div class="flex items-center gap-1.5 text-sm font-medium text-gray-500 dark:text-gray-400 mt-1">
+                        {#if isWeapon && weaponBase?.weapon}
+                            <Icon name={weaponBase.weapon} class="w-4 h-4 shrink-0" />
+                        {/if}
+                        <span>{itemType}</span>
                     </div>
                 {/if}
 
@@ -446,7 +604,7 @@
                 </div>
 
                 {#if itemDesc}
-                    <div class="text-sm text-gray-700 dark:text-gray-200 leading-relaxed break-words">
+                    <div class="text-sm text-gray-700 dark:text-gray-200 leading-relaxed break-words" use:hyperlinkAction>
                         {@html parseRichText(itemDesc)}
                     </div>
                 {/if}
@@ -457,6 +615,60 @@
                     </div>
                 {/if}
             </div>
+
+            {#if isFood && foodEffectDesc}
+                <div class="border-y border-gray-200 dark:border-[#444444] py-3.5 text-sm text-gray-700 dark:text-gray-200 leading-relaxed whitespace-pre-wrap break-words" use:hyperlinkAction>
+                    {@html parseRichText(foodEffectDesc)}
+                </div>
+            {/if}
+
+            {#if isWeapon && !isForesightWeapon && weaponBaseAtk}
+                <div class="border-t border-gray-200 dark:border-[#444444] pt-3.5">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-7 h-7 rounded bg-[#8F8F8F] flex items-center justify-center shadow-sm shrink-0">
+                            <Icon name="atk" class="w-4 h-4 text-white" />
+                        </div>
+                        <span class="text-sm font-bold text-[#21272C] dark:text-[#E4E4E4]">
+                            {$t("stats.baseAtk")}
+                        </span>
+                        <span class="text-lg font-sdk font-bold text-[#21272C] dark:text-[#E4E4E4] leading-none ml-1">
+                            {weaponBaseAtk.min} → {weaponBaseAtk.max}
+                        </span>
+                    </div>
+                </div>
+            {/if}
+
+            {#if isWeapon && weaponSkills.length > 0}
+                <div class="border-t border-gray-200 dark:border-[#444444] pt-3.5 flex flex-col gap-2.5">
+                    <div class="flex items-center gap-2">
+                        <h3 class="font-bold text-[#21272C] dark:text-white font-sdk">
+                            {$t("sort.stats")}
+                        </h3>
+                        {#if !isForesightWeapon}
+                            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-600 dark:text-[#FFD800] border border-amber-500/20">
+                                MAX
+                            </span>
+                        {/if}
+                    </div>
+                    <div class="flex flex-col gap-3">
+                        {#each weaponSkills as skill}
+                            <div class="flex flex-col gap-1">
+                                <div class="flex items-center gap-2">
+                                    <Icon name="circle" class="w-3 h-3 text-[#888888] shrink-0" />
+                                    <span class="font-medium text-[#21272C] dark:text-[#E4E4E4] text-sm leading-tight">
+                                        {skill.name}
+                                    </span>
+                                </div>
+                                {#if !isForesightWeapon && skill.description}
+                                    <div class="text-xs text-gray-600 dark:text-[#A0A0A0] leading-relaxed pl-5 whitespace-pre-wrap" use:hyperlinkAction>
+                                        {@html parseRichText(skill.description)}
+                                    </div>
+                                {/if}
+                            </div>
+                        {/each}
+                    </div>
+                </div>
+            {/if}
 
             {#if chestData}
                 <div class="flex flex-col gap-2.5">
@@ -479,10 +691,10 @@
                                 {@const optItem = opt[0]}
                                 {#if optItem.type === "weapon"}
                                     {@const wObj = (weapons as Record<string, any>)[optItem.id] || Object.values(weapons).find((w: any) => w.id === optItem.id || w.gameId === optItem.id)}
-                                    <a
-                                        href={getWeaponUrl(optItem.id, $splitEquipmentView)}
-                                        class="block w-[72px] sm:w-[80px] aspect-square shrink-0 cursor-pointer"
-                                        on:click={closeItemModal}
+                                    <button
+                                        type="button"
+                                        class="block w-[72px] sm:w-[80px] aspect-square shrink-0 cursor-pointer text-left focus:outline-none"
+                                        on:click={() => navigateToItem(wObj?.id || optItem.id)}
                                     >
                                         <WeaponCard
                                             weapon={wObj || { id: optItem.id }}
@@ -491,7 +703,7 @@
                                             isNew={latestWeapons.has(optItem.id)}
                                             className="w-full h-full"
                                         />
-                                    </a>
+                                    </button>
                                 {:else if optItem.type === "character"}
                                     {@const cObj = (characters as Record<string, any>)[optItem.id] || Object.values(characters).find((c: any) => c.id === optItem.id || c.gameId === optItem.id)}
                                     <a
@@ -553,10 +765,10 @@
                                         {/if}
                                         {#if optItem.type === "weapon"}
                                             {@const wObj = (weapons as Record<string, any>)[optItem.id] || Object.values(weapons).find((w: any) => w.id === optItem.id || w.gameId === optItem.id)}
-                                            <a
-                                                href={getWeaponUrl(optItem.id, $splitEquipmentView)}
-                                                class="block w-[64px] sm:w-[72px] aspect-square shrink-0 cursor-pointer"
-                                                on:click={closeItemModal}
+                                            <button
+                                                type="button"
+                                                class="block w-[64px] sm:w-[72px] aspect-square shrink-0 cursor-pointer text-left focus:outline-none"
+                                                on:click={() => navigateToItem(wObj?.id || optItem.id)}
                                             >
                                                 <WeaponCard
                                                     weapon={wObj || { id: optItem.id }}
@@ -565,7 +777,7 @@
                                                     isNew={latestWeapons.has(optItem.id)}
                                                     className="w-full h-full"
                                                 />
-                                            </a>
+                                            </button>
                                         {:else if optItem.type === "character"}
                                             {@const cObj = (characters as Record<string, any>)[optItem.id] || Object.values(characters).find((c: any) => c.id === optItem.id || c.gameId === optItem.id)}
                                             <a
@@ -893,10 +1105,10 @@
                             </span>
                             <div class="grid grid-cols-4 sm:grid-cols-5 gap-2.5">
                                 {#each weaponObjects as weapon (weapon.id)}
-                                    <a
-                                        href={getWeaponUrl(weapon.id, $splitEquipmentView)}
-                                        class="block w-full aspect-square cursor-pointer"
-                                        on:click={closeItemModal}
+                                    <button
+                                        type="button"
+                                        class="block w-full aspect-square cursor-pointer text-left focus:outline-none"
+                                        on:click={() => navigateToItem(weapon.id)}
                                     >
                                         <WeaponCard
                                             {weapon}
@@ -905,7 +1117,7 @@
                                             isNew={latestWeapons.has(weapon.id)}
                                             className="w-full h-full"
                                         />
-                                    </a>
+                                    </button>
                                 {/each}
                             </div>
                         </div>
