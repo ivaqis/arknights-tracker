@@ -1023,7 +1023,11 @@
     "updateExpected": "Diharapkan",
     "versionLabel": "Versi {version}",
     "goToChangelog": "Catatan Perubahan",
-    "currentGameVersion": "Versi game saat ini: {version}"
+    "currentGameVersion": "Versi game saat ini: {version}",
+    "siteCreator": "Pembuat situs:",
+    "specialThanksPrefix": "Terima kasih khusus kepada",
+    "specialThanksSuffix": "atas pengerjaan ulang backend, halaman resep dan makanan, serta banyak pull request lainnya.",
+    "thanksSupporters": "Dan terima kasih kepada semua orang lain yang mendukung situs ini!"
   },
   "characters": {
     "catcher": "Catcher",

@@ -1062,7 +1062,11 @@
     "updateExpected": "Dự kiến",
     "versionLabel": "Phiên bản {version}",
     "goToChangelog": "Nhật ký thay đổi",
-    "currentGameVersion": "Phiên bản trò chơi hiện tại: {version}"
+    "currentGameVersion": "Phiên bản trò chơi hiện tại: {version}",
+    "siteCreator": "Người tạo trang web:",
+    "specialThanksPrefix": "Cảm ơn đặc biệt tới",
+    "specialThanksSuffix": "vì đã làm lại backend, trang công thức, trang thức ăn và rất nhiều pull request khác.",
+    "thanksSupporters": "Và cảm ơn tất cả những người ủng hộ khác của trang web!"
   },
   "characters": {
     "catcher": "Catcher",

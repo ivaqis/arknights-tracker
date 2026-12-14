@@ -1062,7 +1062,11 @@
     "updateExpected": "预计",
     "versionLabel": "版本 {version}",
     "goToChangelog": "更新日志",
-    "currentGameVersion": "当前游戏版本：{version}"
+    "currentGameVersion": "当前游戏版本：{version}",
+    "siteCreator": "网站作者：",
+    "specialThanksPrefix": "特别感谢",
+    "specialThanksSuffix": "重构后端、配方与料理页面以及提交的大量 Pull Request。",
+    "thanksSupporters": "也感谢所有其他支持本网站的赞助者们！"
   },
   "characters": {
     "catcher": "卡契尔",

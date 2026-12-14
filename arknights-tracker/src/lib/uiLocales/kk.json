@@ -742,7 +742,11 @@
     "updateExpected": "Күтілуде",
     "versionLabel": "Нұсқа {version}",
     "goToChangelog": "Өзгерістер тізімі",
-    "currentGameVersion": "Ағымдағы ойын нұсқасы: {version}"
+    "currentGameVersion": "Ағымдағы ойын нұсқасы: {version}",
+    "siteCreator": "Сайт жасаушысы:",
+    "specialThanksPrefix": "Бөлек алғыс",
+    "specialThanksSuffix": "бекендті, рецепттер мен тағам беттерін қайта жасағаны және көптеген басқа pull request-тер үшін.",
+    "thanksSupporters": "Және осы сайтты қолдайтын барлық басқа жандарға рақмет!"
   },
   "cookies": {
     "title": "Біз cookie файлдарын қолданамыз",

@@ -1023,7 +1023,11 @@
     "updateExpected": "Previsto",
     "versionLabel": "Versão {version}",
     "goToChangelog": "Notas de Atualização",
-    "currentGameVersion": "Versão atual do jogo: {version}"
+    "currentGameVersion": "Versão atual do jogo: {version}",
+    "siteCreator": "Criador do site:",
+    "specialThanksPrefix": "Agradecimento especial a",
+    "specialThanksSuffix": "pela reformulação do backend, das páginas de receitas e comida e de muitos outros pull requests.",
+    "thanksSupporters": "E obrigado a todos os outros apoiadores do site pelo suporte!"
   },
   "characters": {
     "catcher": "Catcher",

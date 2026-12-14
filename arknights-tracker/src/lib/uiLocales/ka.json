@@ -742,7 +742,11 @@
     "updateExpected": "მოსალოდნელია",
     "versionLabel": "ვერსია {version}",
     "goToChangelog": "ცვლილებების სია",
-    "currentGameVersion": "თამაშის მიმდინარე ვერსია: {version}"
+    "currentGameVersion": "თამაშის მიმდინარე ვერსია: {version}",
+    "siteCreator": "საიტის შემქმნელი:",
+    "specialThanksPrefix": "განსაკუთრებული მადლობა",
+    "specialThanksSuffix": "ბექენდის, რეცეპტებისა და საკვების გვერდების გადამუშავებისთვის და მრავალი სხვა pull request-ისთვის.",
+    "thanksSupporters": "და მადლობა ყველა სხვას, ვინც მხარს უჭერს ამ საიტს!"
   },
   "cookies": {
     "title": "ჩვენ ვიყენებთ cookie ფაილებს",

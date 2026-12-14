@@ -742,7 +742,11 @@
     "updateExpected": "Очікується",
     "versionLabel": "Версія {version}",
     "goToChangelog": "Список змін",
-    "currentGameVersion": "Поточна версія гри: {version}"
+    "currentGameVersion": "Поточна версія гри: {version}",
+    "siteCreator": "Творець сайту:",
+    "specialThanksPrefix": "Окрема подяка",
+    "specialThanksSuffix": "за переробку бекенду, сторінок рецептів і їжі та безліч інших пул-реквестів.",
+    "thanksSupporters": "І дякуємо всім іншим саппортерам сайту за підтримку!"
   },
   "cookies": {
     "title": "Ми використовуємо файли cookie",

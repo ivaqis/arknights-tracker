@@ -1062,7 +1062,11 @@
     "updateExpected": "預計",
     "versionLabel": "版本 {version}",
     "goToChangelog": "更新日誌",
-    "currentGameVersion": "當前遊戲版本：{version}"
+    "currentGameVersion": "當前遊戲版本：{version}",
+    "siteCreator": "網站作者：",
+    "specialThanksPrefix": "特別感謝",
+    "specialThanksSuffix": "重構後端、配方與料理頁面以及提交的大量 Pull Request。",
+    "thanksSupporters": "也感謝所有其他支持本網站的贊助者們！"
   },
   "characters": {
     "catcher": "卡契爾",

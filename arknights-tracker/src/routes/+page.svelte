@@ -1,5 +1,14 @@
+<script module>
+  const creditAvatarsCache = {
+    loaded: false,
+    ivawa: "",
+    goht: ""
+  };
+</script>
+
 <script>
   import { goto } from "$app/navigation";
+  import { getAvatarUrl, getUserProfileByName } from "$lib/api.js";
   import Button from "$lib/components/Button.svelte";
   import WeaponCard from "$lib/components/cards/WeaponCard.svelte";
   import { openItemModal } from "$lib/stores/itemModal";
@@ -27,6 +36,10 @@
   let currentServerId = "3";
   let showServerTime = false;
   let isSupportOpen = false;
+  let creditAvatars = {
+    ivawa: creditAvatarsCache.ivawa,
+    goht: creditAvatarsCache.goht
+  };
 
   const parseDate = (dateStr, fallback = new Date(9999, 11, 31)) =>
     parseWithServerOffset(dateStr, currentServerId, fallback);
@@ -256,6 +269,21 @@
       now = new Date();
     }, 1000);
     startBannerRotation();
+
+    if (!creditAvatarsCache.loaded) {
+      creditAvatarsCache.loaded = true;
+      Promise.all([
+        getUserProfileByName("ivawa"),
+        getUserProfileByName("goht")
+      ]).then(([ivawaProfile, gohtProfile]) => {
+        creditAvatarsCache.ivawa = ivawaProfile?.picture ? getAvatarUrl(ivawaProfile.picture) : "";
+        creditAvatarsCache.goht = gohtProfile?.picture ? getAvatarUrl(gohtProfile.picture) : "";
+        creditAvatars = {
+          ivawa: creditAvatarsCache.ivawa,
+          goht: creditAvatarsCache.goht
+        };
+      });
+    }
   });
 
   onDestroy(() => {
@@ -1131,39 +1159,6 @@
         />
       </a>
 
-      <a
-        href="https://goyfield-developers.github.io/"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="flex items-center justify-between p-3 bg-white dark:bg-[#383838] rounded-xl border border-gray-100 dark:border-[#444444] shadow-sm hover:border-[#FACC15] dark:hover:border-[#FACC15] transition-all group"
-      >
-        <div class="flex items-center gap-3">
-          <div
-            class="rounded-lg overflow-hidden shrink-0 flex items-center justify-center"
-          >
-            <img
-              src="/logo-goyfield-dev.png"
-              class="w-10 h-10 object-contain"
-              alt="Dev Docs"
-            />
-          </div>
-          <div class="flex flex-col min-w-0">
-            <span
-              class="font-bold text-sm text-[#21272C] dark:text-[#FDFDFD] group-hover:text-[#FACC15] transition-colors truncate"
-            >
-              {$t("home.docsTitle")}
-            </span>
-            <span class="text-xs text-gray-400 truncate">
-              {$t("home.docsAuthor")}
-            </span>
-          </div>
-        </div>
-        <Icon
-          name="sendToLink"
-          class="w-4 h-4 text-gray-400 group-hover:text-[#FACC15] transition-colors shrink-0"
-        />
-      </a>
-
       <button
         on:click={() => (isSupportOpen = true)}
         class="w-full flex items-center justify-between p-3 bg-white dark:bg-[#383838] border border-gray-100 dark:border-[#444444] hover:border-amber-400 dark:hover:border-amber-500 rounded-xl shadow-sm transition-colors group"
@@ -1181,6 +1176,51 @@
           >
         </div>
       </button>
+
+      <div class="flex flex-col gap-2 px-1 mt-1 text-xs text-gray-500 dark:text-[#B7B6B3] leading-relaxed">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span>{$t("home.siteCreator")}</span>
+          <a
+            href="/u/ivawa"
+            class="inline-flex items-center gap-1.5 pl-0.5 pr-2 py-0.5 rounded-full bg-black/5 dark:bg-white/10 font-medium text-inherit hover:text-[#FACC15] dark:hover:text-[#FACC15] transition-colors"
+          >
+            {#if creditAvatars.ivawa}
+              <img
+                src={creditAvatars.ivawa}
+                alt="ivawa"
+                class="w-4 h-4 rounded-full object-cover shrink-0"
+              />
+            {:else}
+              <span class="w-4 h-4 rounded-full bg-black/10 dark:bg-white/15 flex items-center justify-center text-[9px] font-bold shrink-0">i</span>
+            {/if}
+            <span>ivawa</span>
+          </a>
+        </div>
+
+        <p class="leading-relaxed">
+          {$t("home.specialThanksPrefix")}
+          <a
+            href="/u/goht"
+            class="inline-flex items-center gap-1.5 align-middle mx-0.5 pl-0.5 pr-2 py-0.5 rounded-full bg-black/5 dark:bg-white/10 font-medium text-inherit hover:text-[#FACC15] dark:hover:text-[#FACC15] transition-colors"
+          >
+            {#if creditAvatars.goht}
+              <img
+                src={creditAvatars.goht}
+                alt="goht"
+                class="w-4 h-4 rounded-full object-cover shrink-0"
+              />
+            {:else}
+              <span class="w-4 h-4 rounded-full bg-black/10 dark:bg-white/15 flex items-center justify-center text-[9px] font-bold shrink-0">g</span>
+            {/if}
+            <span>goht</span>
+          </a>
+          {$t("home.specialThanksSuffix")}
+        </p>
+
+        <p>
+          {$t("home.thanksSupporters")}
+        </p>
+      </div>
 
       <div class="flex mt-2">
         <div
