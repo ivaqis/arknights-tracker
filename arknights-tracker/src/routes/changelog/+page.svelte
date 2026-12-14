@@ -495,8 +495,8 @@
                 </h3>
 
                 <div class="flex flex-col gap-3">
-                    {#each packKeys as packName}
-                        <div class="flex flex-col gap-2">
+                    {#each packKeys as packName (packName)}
+                        <div class="flex flex-col gap-2" style="content-visibility: auto; contain-intrinsic-size: auto 220px;">
                             <h4
                                 class="text-lg font-bold text-gray-600 dark:text-[#B7B6B3] font-sdk"
                             >
@@ -525,7 +525,7 @@
         {/if}
 
         {#if displayEnemies.length > 0 && selectedSections.includes("enemies")}
-            <div class="flex flex-col gap-4 animate-fadeIn">
+            <div class="flex flex-col gap-4 animate-fadeIn" style="content-visibility: auto; contain-intrinsic-size: auto 320px;">
                 <h3
                     class="text-2xl font-bold text-[#21272C] dark:text-[#E4E4E4] font-sdk flex items-center gap-2 mt-4"
                 >
@@ -553,8 +553,8 @@
                 </h3>
 
                 <div class="flex flex-col gap-4">
-                    {#each sortedItemCategories as category}
-                        <div class="flex flex-col gap-2">
+                    {#each sortedItemCategories as category (category)}
+                        <div class="flex flex-col gap-2" style="content-visibility: auto; contain-intrinsic-size: auto 260px;">
                             <h4
                                 class="text-lg font-bold text-gray-600 dark:text-[#B7B6B3] font-sdk"
                             >
@@ -594,8 +594,8 @@
                 </h3>
 
                 <div class="flex flex-col gap-6">
-                    {#each sortedEventTypes as type}
-                        <div class="flex flex-col gap-2">
+                    {#each sortedEventTypes as type (type)}
+                        <div class="flex flex-col gap-2" style="content-visibility: auto; contain-intrinsic-size: auto 240px;">
                             <h4
                                 class="text-lg font-bold text-gray-600 dark:text-[#B7B6B3] font-sdk pb-1 border-b border-gray-300 dark:border-[#3b3b3b] flex items-center gap-2"
                             >
@@ -678,7 +678,7 @@
 
                 <div class="flex flex-col gap-5">
                     {#each sortedAchievementTypes as typeKey (typeKey)}
-                        <div class="flex flex-col gap-2.5">
+                        <div class="flex flex-col gap-2.5" style="content-visibility: auto; contain-intrinsic-size: auto 320px;">
                             <h4
                                 class="text-lg font-bold text-gray-600 dark:text-[#B7B6B3] font-sdk flex items-center gap-2"
                             >

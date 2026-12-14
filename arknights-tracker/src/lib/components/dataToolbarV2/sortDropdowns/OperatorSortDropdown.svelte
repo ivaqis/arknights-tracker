@@ -8,6 +8,7 @@
     import AlphabeticSortSelector from "$lib/components/dataToolbarV2/sortDropdowns/AlphabeticSortSelector.svelte";
     import DraggableParamList from "$lib/components/dataToolbarV2/sortDropdowns/DraggableParamList.svelte";
     import DraggableSortGroups from "$lib/components/dataToolbarV2/sortDropdowns/DraggableSortGroups.svelte";
+    import NumericSortSelector from "$lib/components/dataToolbarV2/sortDropdowns/NumericSortSelector.svelte";
     import { t } from "$lib/i18n";
     import type { OperatorSortField, OperatorSortParams } from "$lib/stores/filters/operators/OperatorTypes";
 
@@ -19,6 +20,8 @@
         switch (field) {
             case "rarity":
                 return $t("sort.rarity");
+            case "release":
+                return $t("systemNames.sortByRelease");
             case "class":
                 return $t("sort.class");
             case "element":
@@ -55,6 +58,12 @@
                 paramBox={RarityParamBox}
                 getLocaleFunc={(rarity) => String(rarity)}
                 bind:paramList={sortParams.sortFieldParams.rarity}
+            />
+
+        {:else if openedSortField === "release"}
+
+            <NumericSortSelector
+                bind:selectedDirection={sortParams.sortFieldParams.release}
             />
 
         {:else if openedSortField === "class"}

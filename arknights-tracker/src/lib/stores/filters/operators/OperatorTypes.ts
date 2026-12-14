@@ -1,6 +1,7 @@
 import type { LocaleOrder } from "$lib/classes/comparators/LocaleOrder";
 import type { IFilterSelector } from "$lib/classes/filters/IFilterSelector";
 import type { Rarity } from "$lib/classes/Rarity";
+import type { SortDirection } from "$lib/classes/SortDirection";
 
 export type OperatorAttribute = "str" | "agi" | "int" | "will";
 
@@ -8,6 +9,7 @@ export type OperatorSkillMaterialType = "any" | "basic_combo" | "battle_ultimate
 
 export type OperatorSortField =
     | "rarity"
+    | "release"
     | "class"
     | "element"
     | "weapon"
@@ -45,6 +47,7 @@ export interface OperatorDetails {
 
 export interface OperatorSortParamMap {
     rarity: Rarity[];
+    release: SortDirection;
     class: string[];
     element: string[];
     weapon: string[];
@@ -69,6 +72,6 @@ export interface OperatorFilters {
     skillMaterial: IFilterSelector<OperatorItem, string>;
 }
 
-export type OperatorGroupField = OperatorSortField;
+export type OperatorGroupField = Exclude<OperatorSortField, "release">;
 
 export type OperatorGroupOption = OperatorGroupField | "inherit_sort";

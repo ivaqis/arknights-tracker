@@ -98,6 +98,7 @@ export function getDefaultOperatorSortParams(): OperatorSortParams {
     return {
         sortFieldOrder: [
             "rarity",
+            "release",
             "class",
             "element",
             "weapon",
@@ -107,6 +108,7 @@ export function getDefaultOperatorSortParams(): OperatorSortParams {
         ],
         sortFieldParams: {
             rarity: [6, 5, 4],
+            release: "desc",
             class: ["guard", "vanguard", "caster", "defender", "supporter", "striker"],
             element: ["cryo", "nature", "heat", "electric", "physical"],
             weapon: ["sword", "polearm", "artsUnit", "greatSword", "handcannon"],
