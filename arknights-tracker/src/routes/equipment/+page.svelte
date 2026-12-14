@@ -713,7 +713,10 @@
         <div class="w-full {$splitEquipmentView ? '' : 'xl:w-[69%]'} pb-12 flex flex-col gap-5 relative">
             {#if isGrouped}
                 {#each displayedGroups as group (group.key)}
-                    <div class="flex flex-col gap-1 animate-fadeIn">
+                    <div
+                        class="flex flex-col gap-1 animate-fadeIn p-1 -m-1"
+                        style="content-visibility: auto; contain-intrinsic-size: auto 260px;"
+                    >
                         <div class="flex items-center gap-2 pb-2">
 
                             {#if groupField === "partType"}

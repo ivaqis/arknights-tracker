@@ -648,11 +648,14 @@
 
             {#if $itemGroupMode}
 
-                {#each displayedGroups as group}
+                {#each displayedGroups as group (group.key)}
 
                     {@const title = group.title}
 
-                    <div class="flex flex-col gap-1 animate-fadeIn pb-5">
+                    <div
+                        class="flex flex-col gap-1 animate-fadeIn pb-5 p-1 -m-1"
+                        style="content-visibility: auto; contain-intrinsic-size: auto 260px;"
+                    >
 
                         <div class="flex items-center gap-2 mb-2">
 
@@ -673,7 +676,7 @@
 
                         <div class="grid grid-cols-[repeat(auto-fill,minmax(110px,1fr))] md:grid-cols-[repeat(auto-fill,110px)] gap-3 justify-start">
 
-                            {#each group.list as item}
+                            {#each group.list as item (item.gameId)}
 
                                 <button
                                     tabindex="0"
@@ -703,7 +706,7 @@
 
                 <div class="grid grid-cols-[repeat(auto-fill,minmax(110px,1fr))] md:grid-cols-[repeat(auto-fill,110px)] gap-3 justify-start">
 
-                    {#each displayedItems as item}
+                    {#each displayedItems as item (item.gameId)}
 
                         <button
                             tabindex="0"

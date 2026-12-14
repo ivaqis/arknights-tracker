@@ -1,12 +1,22 @@
+<script module>
+    import { changelogData } from "$lib/data/versions.js";
+
+    const latestChangelog = [...changelogData].sort((a, b) =>
+        b.version.localeCompare(a.version, undefined, { numeric: true })
+    )[0];
+    const latestEquipmentIds = new Set(latestChangelog?.equipment || []);
+    const latestEnemyIds = new Set(latestChangelog?.enemies || []);
+    const latestWeaponIds = new Set(latestChangelog?.weapons || []);
+</script>
+
 <script>
     import { t } from "$lib/i18n";
-    import { pullData } from "$lib/stores/pulls.js";
+    import { pullIndex, getPullCount } from "$lib/stores/pulls.js";
     import { manualPotentials } from "$lib/stores/potentials.js";
     import { weaponEssences } from "$lib/stores/weaponEssences.js";
     import { accountStore } from "$lib/stores/accounts.js";
     import { disableDarkening, splitEquipmentView } from "$lib/stores/settings.js";
     import { getEnemyUrl, getEquipmentUrl, getWeaponUrl } from "$lib/utils/linkUtils";
-    import { changelogData } from "$lib/data/versions.js";
     import { getRarityColor } from "$lib/utils/colorUtils";
     import { enemies, enemyVariantMap } from "$lib/data/enemies.js";
 
@@ -34,22 +44,13 @@
     $: computedIsNew =
         isNew !== undefined
             ? isNew
-            : (() => {
-                  if (!weapon || !weapon.id) return false;
-                  const latest = [...changelogData].sort((a, b) =>
-                      b.version.localeCompare(a.version, undefined, {
-                          numeric: true,
-                      }),
-                  )[0];
-                  if (isEquipment) {
-                      return latest?.equipment?.includes(weapon.id) || false;
-                  }
-                  if (isEnemy) {
-                      return latest?.enemies?.includes(resolvedEnemyId) || false;
-                  } else {
-                      return latest?.weapons?.includes(weapon.id) || false;
-                  }
-              })();
+            : !weapon?.id
+              ? false
+              : isEquipment
+                ? latestEquipmentIds.has(weapon.id)
+                : isEnemy
+                  ? latestEnemyIds.has(resolvedEnemyId)
+                  : latestWeaponIds.has(weapon.id);
 
     $: enemyMapping = isEnemy && weapon ? (enemyVariantMap[weapon.id] || null) : null;
     $: resolvedEnemyId = isEnemy && weapon ? (enemyMapping?.baseId || weapon.baseId || weapon.id) : (weapon?.id || "");
@@ -108,25 +109,9 @@
             ? `relative flex flex-col cursor-pointer select-none group flex-shrink-0 ${className || "w-[80px] h-[80px]"}`
             : `relative flex flex-col cursor-pointer select-none group flex-shrink-0 ${className || "w-[110px] h-[110px]"}`;
 
-    $: gachaPulls = (() => {
-        if (isStatic || isEquipment || !$pullData) return 0;
-
-        let count = 0;
-        Object.entries($pullData).forEach(([_, banner]) => {
-            const pulls = banner?.pulls || [];
-            const matches = pulls.filter(
-                (p) =>
-                    p.id === weapon.id ||
-                    p.name === weapon.id ||
-                    p.itemId === weapon.id ||
-                    (p.name &&
-                        weapon.name &&
-                        p.name.toLowerCase() === weapon.name.toLowerCase()),
-            );
-            count += matches.length;
-        });
-        return count;
-    })();
+    $: gachaPulls = isStatic || isEquipment
+        ? 0
+        : getPullCount($pullIndex, weapon.id, weapon.name);
 
     const { selectedId } = accountStore;
     $: currentAccountId = isStatic ? null : $selectedId;
@@ -151,15 +136,7 @@
 
     $: constCount = hasWeapon ? currentPot : 0;
     $: isMaxPot = constCount >= 5;
-    $: isAccountEmpty = (() => {
-        if (isStatic || !$pullData) return true;
-        for (const key in $pullData) {
-            if ($pullData[key]?.pulls?.length > 0) {
-                return false;
-            }
-        }
-        return true;
-    })();
+    $: isAccountEmpty = isStatic || $pullIndex.isEmpty;
     $: shouldDarken =
         !isStatic && !hasWeapon && !isEquipment && !isAccountEmpty && !$disableDarkening;
 

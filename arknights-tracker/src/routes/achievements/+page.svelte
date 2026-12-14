@@ -548,7 +548,11 @@
 
                         <div class="flex flex-col gap-8">
                             {#each catSection.groups as group (group.groupId)}
-                                <div id={group.groupId} class="scroll-mt-6 flex flex-col gap-3.5">
+                                <div
+                                    id={group.groupId}
+                                    class="scroll-mt-6 flex flex-col gap-3.5"
+                                    style="content-visibility: auto; contain-intrinsic-size: auto 320px;"
+                                >
                                     {#if catSection.groups.length > 1}
                                         <h4 class="text-base md:text-lg font-bold text-gray-600 dark:text-gray-300 tracking-wide">
                                             {group.groupName}

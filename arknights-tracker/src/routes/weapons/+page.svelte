@@ -52,7 +52,7 @@
     } from "$lib/stores/filterStore";
     import { currentLocale, normalizeLocale } from "$lib/stores/locale";
     import { manualPotentials } from "$lib/stores/potentials";
-    import { pullData } from "$lib/stores/pulls";
+    import { getPullCount, pullIndex } from "$lib/stores/pulls";
     import { weaponEssences } from "$lib/stores/weaponEssences.js";
     import { groupPreservingOrderAndName, isListItemsEqual } from "$lib/utils/collectionUtils";
 
@@ -137,19 +137,7 @@
         const activeId = $selectedId;
         const manualPots = ($manualPotentials as Record<string, Record<string, number>>)[activeId] || {};
 
-        let pullsCount = 0;
-        if ($pullData) {
-            Object.values($pullData).forEach((banner: any) => {
-                const pulls = banner?.pulls || [];
-                pullsCount += pulls.filter((p: any) =>
-                    p.id === wp.id ||
-                    p.name === wp.id ||
-                    p.itemId === wp.id ||
-                    (p.name && wp.name && p.name.toLowerCase() === wp.name.toLowerCase())
-                ).length;
-            });
-        }
-
+        const pullsCount = getPullCount($pullIndex, wp.id, wp.name);
         const basePot = pullsCount > 0 ? pullsCount - 1 : -1;
         const finalPot = manualPots[wp.id] !== undefined ? manualPots[wp.id] : basePot;
         return finalPot >= 0;
@@ -250,7 +238,7 @@
     let filteredWeapons: WeaponItem[] = [];
 
     $: {
-        void [accountEssences, $selectedId, $manualPotentials, $pullData];
+        void [accountEssences, $selectedId, $manualPotentials, $pullIndex];
         filteredWeapons = getFilteredWeapons(allWeapons, $comparatorChain, reverseMultiplier, $filterChain, $weaponOwnedOnly);
     }
 

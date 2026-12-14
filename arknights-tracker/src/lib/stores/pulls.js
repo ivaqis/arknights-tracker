@@ -1,4 +1,4 @@
-import { writable, get } from "svelte/store";
+import { writable, derived, get } from "svelte/store";
 import { browser } from "$app/environment";
 import {
     mergePulls,
@@ -413,3 +413,58 @@ function createPullStore() {
 }
 
 export const pullData = createPullStore();
+
+export const pullIndex = derived(pullData, ($pullData) => {
+    const byExact = new Map();
+    const byLowerName = new Map();
+    let isEmpty = true;
+    let idx = 0;
+
+    if ($pullData && typeof $pullData === "object") {
+        for (const key in $pullData) {
+            const pulls = $pullData[key]?.pulls;
+            if (!Array.isArray(pulls) || pulls.length === 0) continue;
+            isEmpty = false;
+            for (let i = 0; i < pulls.length; i++) {
+                const p = pulls[i];
+                const pullIdx = idx++;
+                if (p.id) {
+                    let set = byExact.get(p.id);
+                    if (!set) { set = new Set(); byExact.set(p.id, set); }
+                    set.add(pullIdx);
+                }
+                if (p.itemId) {
+                    let set = byExact.get(p.itemId);
+                    if (!set) { set = new Set(); byExact.set(p.itemId, set); }
+                    set.add(pullIdx);
+                }
+                if (p.name) {
+                    let set = byExact.get(p.name);
+                    if (!set) { set = new Set(); byExact.set(p.name, set); }
+                    set.add(pullIdx);
+
+                    const lower = p.name.toLowerCase();
+                    let lcSet = byLowerName.get(lower);
+                    if (!lcSet) { lcSet = new Set(); byLowerName.set(lower, lcSet); }
+                    lcSet.add(pullIdx);
+                }
+            }
+        }
+    }
+
+    return { byExact, byLowerName, isEmpty };
+});
+
+export function getPullCount(index, id, name) {
+    if (!index || index.isEmpty) return 0;
+    const s1 = id ? index.byExact.get(id) : undefined;
+    const s2 = name ? index.byLowerName.get(name.toLowerCase()) : undefined;
+    if (!s1 && !s2) return 0;
+    if (s1 && !s2) return s1.size;
+    if (!s1 && s2) return s2.size;
+    let count = s1.size;
+    for (const v of s2) {
+        if (!s1.has(v)) count++;
+    }
+    return count;
+}

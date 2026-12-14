@@ -1,10 +1,18 @@
+<script module>
+    import { changelogData } from "$lib/data/versions.js";
+
+    const latestChangelog = [...changelogData].sort((a, b) =>
+        b.version.localeCompare(a.version, undefined, { numeric: true })
+    )[0];
+    const latestCharacterIds = new Set(latestChangelog?.characters || []);
+</script>
+
 <script>
     import { t } from "$lib/i18n";
-    import { pullData } from "$lib/stores/pulls.js";
+    import { pullIndex, getPullCount } from "$lib/stores/pulls.js";
     import { manualPotentials } from "$lib/stores/potentials.js";
     import { accountStore } from "$lib/stores/accounts.js";
     import { disableDarkening } from "$lib/stores/settings.js";
-    import { changelogData } from "$lib/data/versions.js";
 
     import Icon from "$lib/components/Icon.svelte";
     import Tooltip from "$lib/components/Tooltip.svelte";
@@ -52,34 +60,9 @@
     $: computedIsNew =
         isNew !== undefined
             ? isNew
-            : (() => {
-                  if (!operator || !operator.id) return false;
-                  const latest = [...changelogData].sort((a, b) =>
-                      b.version.localeCompare(a.version, undefined, {
-                          numeric: true,
-                      }),
-                  )[0];
-                  return latest?.characters?.includes(operator.id) || false;
-              })();
+            : Boolean(operator?.id && latestCharacterIds.has(operator.id));
 
-    $: gachaPulls = (() => {
-        if (!$pullData) return 0;
-        let count = 0;
-        Object.entries($pullData).forEach(([_, banner]) => {
-            const pulls = banner?.pulls || [];
-            const matches = pulls.filter(
-                (p) =>
-                    p.id === operator.id ||
-                    p.name === operator.id ||
-                    p.itemId === operator.id ||
-                    (p.name &&
-                        operator.name &&
-                        p.name.toLowerCase() === operator.name.toLowerCase()),
-            );
-            count += matches.length;
-        });
-        return count;
-    })();
+    $: gachaPulls = getPullCount($pullIndex, operator.id, operator.name);
 
     const { selectedId } = accountStore;
     $: currentAccountId = $selectedId;
@@ -108,15 +91,7 @@
     $: hasOperator = owned !== undefined ? owned : currentPot >= 0;
     $: constCount = hasOperator ? currentPot : 0;
     $: isMaxPot = constCount >= 5;
-    $: isAccountEmpty = (() => {
-        if (!$pullData) return true;
-        for (const key in $pullData) {
-            if ($pullData[key]?.pulls?.length > 0) {
-                return false;
-            }
-        }
-        return true;
-    })();
+    $: isAccountEmpty = $pullIndex.isEmpty;
     $: shouldDarken =
         !hasOperator &&
         variant === "default" &&

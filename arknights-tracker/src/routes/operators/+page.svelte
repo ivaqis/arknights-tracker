@@ -5,6 +5,7 @@
     import type { ILocaleComparator } from "$lib/classes/comparators/ILocaleComparator";
     import type { IReactiveComparator } from "$lib/classes/comparators/IReactiveComparator";
     import { LocaleComparator } from "$lib/classes/comparators/LocaleComparator";
+    import { NumberComparator } from "$lib/classes/comparators/NumberComparator";
     import { ReactiveNamedComparatorChain } from "$lib/classes/comparators/ReactiveNamedComparatorChain";
     import type { IFilter } from "$lib/classes/filters/IFilter";
     import type { IReactiveFilterChain } from "$lib/classes/filters/IReactiveFilterChain";
@@ -47,7 +48,7 @@
     } from "$lib/stores/filterStore";
     import { currentLocale, normalizeLocale } from "$lib/stores/locale";
     import { manualPotentials } from "$lib/stores/potentials";
-    import { pullData } from "$lib/stores/pulls";
+    import { getPullCount, pullIndex } from "$lib/stores/pulls";
     import { groupPreservingOrderAndName, isListItemsEqual } from "$lib/utils/collectionUtils";
 
     const allOperators: OperatorItem[] = (Object.values(characters || {}) as unknown as OperatorItem[]).filter(
@@ -160,19 +161,7 @@
         const activeId = $selectedId;
         const manualPots = ($manualPotentials as Record<string, Record<string, number>>)[activeId] || {};
 
-        let pullsCount = 0;
-        if ($pullData) {
-            Object.values($pullData).forEach((banner: any) => {
-                const pulls = banner?.pulls || [];
-                pullsCount += pulls.filter((p: any) =>
-                    p.id === op.id ||
-                    p.name === op.id ||
-                    p.itemId === op.id ||
-                    (p.name && op.name && p.name.toLowerCase() === op.name.toLowerCase())
-                ).length;
-            });
-        }
-
+        const pullsCount = getPullCount($pullIndex, op.id, op.name);
         const basePot = pullsCount > 0 ? pullsCount - 1 : -1;
         const finalPot = manualPots[op.id] !== undefined ? manualPots[op.id] : basePot;
         return finalPot >= 0;
@@ -237,6 +226,7 @@
     }
 
     const rarityComparator: IFieldValueComparator<OperatorItem, Rarity> = new FieldValueComparator(op => op.rarity);
+    const releaseComparator = new NumberComparator<OperatorItem>(op => charOrderMap[op.id] ?? 0, $operatorSortParams.sortFieldParams.release);
     const classComparator: IFieldValueComparator<OperatorItem, string> = new FieldValueComparator(op => (op.class ?? "").toLowerCase());
     const elementComparator: IFieldValueComparator<OperatorItem, string> = new FieldValueComparator(op => (op.element ?? "").toLowerCase());
     const weaponComparator: IFieldValueComparator<OperatorItem, string> = new FieldValueComparator(op => op.weapon ?? "");
@@ -258,6 +248,7 @@
 
         comparatorChain.setOrderAliased($operatorSortParams.sortFieldOrder);
         rarityComparator.setValueOrder($operatorSortParams.sortFieldParams.rarity);
+        releaseComparator.direction = $operatorSortParams.sortFieldParams.release;
         classComparator.setValueOrder($operatorSortParams.sortFieldParams.class);
         elementComparator.setValueOrder($operatorSortParams.sortFieldParams.element);
         weaponComparator.setValueOrder($operatorSortParams.sortFieldParams.weapon);
@@ -274,6 +265,8 @@
         switch (name) {
             case "rarity":
                 return rarityComparator;
+            case "release":
+                return releaseComparator;
             case "class":
                 return classComparator;
             case "element":
@@ -300,7 +293,7 @@
     let filteredOperators: OperatorItem[] = [];
 
     $: {
-        void [characterDetailsMap, selectedSkillMaterialType, $selectedId, $manualPotentials, $pullData];
+        void [characterDetailsMap, selectedSkillMaterialType, $selectedId, $manualPotentials, $pullIndex];
         filteredOperators = getFilteredOperators(allOperators, $comparatorChain, reverseMultiplier, $filterChain, $operatorOwnedOnly);
     }
 
@@ -361,8 +354,12 @@
             return false;
         }
 
-        const { localeName, ...rest } = defaults.sortFieldParams;
+        const { localeName, release, ...rest } = defaults.sortFieldParams;
         const keys = Object.keys(rest) as OperatorFilterGroup[];
+
+        if (current.sortFieldParams.release !== "asc" && current.sortFieldParams.release !== "desc") {
+            return false;
+        }
 
         for (const key of keys) {
             if (!(key in current.sortFieldParams)) {
@@ -416,7 +413,8 @@
     let groupField: OperatorGroupField;
 
     $: if ($operatorGroupOption === "inherit_sort") {
-        groupField = $operatorSortParams.sortFieldOrder[0];
+        const firstField = $operatorSortParams.sortFieldOrder[0];
+        groupField = firstField === "release" ? "rarity" : firstField;
     } else {
         groupField = $operatorGroupOption;
     }

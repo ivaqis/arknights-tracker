@@ -1,3 +1,14 @@
+<script module>
+    const savedSelection = {
+        activeTab: "optimizer",
+        ids: new Set(),
+        primaryId: null,
+        invAttr1: null,
+        invAttr2: null,
+        invAttr3: null
+    };
+</script>
+
 <script>
     import { browser } from "$app/environment";
     import { page } from "$app/stores";
@@ -36,7 +47,7 @@
     import { currentLocale, normalizeLocale } from "$lib/stores/locale";
     import { isListItemsEqual } from "$lib/utils/collectionUtils";
     import { manualPotentials } from "$lib/stores/potentials";
-    import { pullData } from "$lib/stores/pulls";
+    import { getPullCount, pullIndex } from "$lib/stores/pulls";
     import { weaponEssences } from "$lib/stores/weaponEssences.js";
     import { splitEquipmentView } from "$lib/stores/settings.js";
     import { openItemModal } from "$lib/stores/itemModal";
@@ -243,20 +254,7 @@
     function isWeaponOwned(wp) {
         const activeId = $selectedId;
         const manualPots = $manualPotentials[activeId] || {};
-        let pullsCount = 0;
-        if ($pullData) {
-            Object.values($pullData).forEach((banner) => {
-                pullsCount += (banner?.pulls || []).filter(
-                    (p) =>
-                        p.id === wp.id ||
-                        p.name === wp.id ||
-                        p.itemId === wp.id ||
-                        (p.name &&
-                            wp.name &&
-                            p.name.toLowerCase() === wp.name.toLowerCase()),
-                ).length;
-            });
-        }
+        const pullsCount = getPullCount($pullIndex, wp.id, wp.name);
         const basePot = pullsCount > 0 ? pullsCount - 1 : -1;
         const finalPot =
             manualPots[wp.id] !== undefined ? manualPots[wp.id] : basePot;
@@ -345,7 +343,7 @@
     $: nameComparator.locale = normalizeLocale($currentLocale);
 
     $: filteredWeapons = (() => {
-        void [accountEssences, $selectedId, $manualPotentials, $pullData];
+        void [accountEssences, $selectedId, $manualPotentials, $pullIndex];
         const result = baseWeapons.filter((wp) => {
             if ($essenceWeaponOwnedOnly && !isWeaponOwned(wp)) return false;
             return $filterChain.satisfies(wp);
@@ -409,16 +407,39 @@
         };
     }
 
-    let activeTab = "optimizer";
-    let isBottomSheetOpen = false;
+    let activeTab = browser ? savedSelection.activeTab : "optimizer";
+    let isBottomSheetOpen = browser
+        ? (activeTab === "inventory"
+            ? Boolean(savedSelection.invAttr1 || savedSelection.invAttr2 || savedSelection.invAttr3)
+            : savedSelection.ids.size > 0)
+        : false;
 
     const invAttr1Selector = new FilterSelector(attr1Skills, x => x, 1);
     const invAttr2Selector = new FilterSelector(attr2Skills, x => x, 1);
     const invAttr3Selector = new FilterSelector(attr3Skills, x => x, 1);
 
+    if (browser) {
+        if (savedSelection.invAttr1 && invAttr1Selector.isValidParam(savedSelection.invAttr1)) {
+            invAttr1Selector.add(savedSelection.invAttr1);
+        }
+        if (savedSelection.invAttr2 && invAttr2Selector.isValidParam(savedSelection.invAttr2)) {
+            invAttr2Selector.add(savedSelection.invAttr2);
+        }
+        if (savedSelection.invAttr3 && invAttr3Selector.isValidParam(savedSelection.invAttr3)) {
+            invAttr3Selector.add(savedSelection.invAttr3);
+        }
+    }
+
     $: invAttr1 = $invAttr1Selector.paramList.find(p => $invAttr1Selector.isSelected(p)) ?? null;
     $: invAttr2 = $invAttr2Selector.paramList.find(p => $invAttr2Selector.isSelected(p)) ?? null;
     $: invAttr3 = $invAttr3Selector.paramList.find(p => $invAttr3Selector.isSelected(p)) ?? null;
+
+    $: if (browser) {
+        savedSelection.activeTab = activeTab;
+        savedSelection.invAttr1 = invAttr1;
+        savedSelection.invAttr2 = invAttr2;
+        savedSelection.invAttr3 = invAttr3;
+    }
 
     $: if (activeTab === "inventory") {
         isBottomSheetOpen = Boolean(invAttr1 || invAttr2 || invAttr3);
@@ -459,9 +480,14 @@
     $: invGroup1 = invMatches
         .filter((m) => m.matchCount === 1)
         .sort((a, b) => b.weapon.rarity - a.weapon.rarity);
-    let selectedWeaponIds = new Set();
-    let primaryWeaponId = null;
+    let selectedWeaponIds = browser ? new Set(savedSelection.ids) : new Set();
+    let primaryWeaponId = browser ? savedSelection.primaryId : null;
     let hasLoadedUrlParam = false;
+
+    $: if (browser) {
+        savedSelection.ids = selectedWeaponIds;
+        savedSelection.primaryId = primaryWeaponId;
+    }
 
     $: if (browser && $page?.url && !hasLoadedUrlParam) {
         const wpParam =
