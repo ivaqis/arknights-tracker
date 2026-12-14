@@ -1,43 +1,18 @@
-<script>
+<script lang="ts">
     import DropdownTemplate from "$lib/components/dataToolbarV2/DropdownTemplate.svelte";
-    import SelectableParamList from "$lib/components/dataToolbarV2/filterDropdowns/SelectableParamList.svelte";
     import GroupTitle from "$lib/components/dataToolbarV2/GroupTitle.svelte";
+    import EssenceParamBox from "$lib/components/dataToolbarV2/paramBoxes/EssenceParamBox.svelte";
     import RarityParamBox from "$lib/components/dataToolbarV2/paramBoxes/RarityParamBox.svelte";
     import SkillParamBox from "$lib/components/dataToolbarV2/paramBoxes/SkillParamBox.svelte";
     import WeaponTypeParamBox from "$lib/components/dataToolbarV2/paramBoxes/WeaponTypeParamBox.svelte";
-    import EssenceParamBox from "$lib/components/dataToolbarV2/paramBoxes/EssenceParamBox.svelte";
+    import ParamSelector from "$lib/components/selectors/ParamSelector.svelte";
     import SwitchButton from "$lib/components/SwitchButton.svelte";
     import { t } from "$lib/i18n";
+    import type { WeaponFilters } from "$lib/stores/filters/weapon/WeaponTypes";
 
-    export let filters = {};
-
-    export let selectedFilters = {};
-    export let showOwnedOnly;
-
-    export let onFilterReset = () => selectedFilters = {};
-
-    function toggleFilterGroup(groupName) {
-        if (!selectedFilters[groupName]) {
-            selectedFilters[groupName] = new Set();
-        }
-
-        let set = selectedFilters[groupName];
-
-        if (set.size === 0) {
-            for (let filter of filters[groupName]) {
-                set.add(filter);
-            }
-        } else {
-            set.clear();
-        }
-
-        forceFiltersUpdate();
-    }
-
-    function forceFiltersUpdate() {
-        selectedFilters = selectedFilters;
-    }
-
+    export let filters: WeaponFilters;
+    export let showOwnedOnly: boolean;
+    export let onFilterReset: () => void;
 </script>
 
 <DropdownTemplate
@@ -64,15 +39,14 @@
 
         <GroupTitle
             asButton={true}
-            onClick={() => toggleFilterGroup("rarity")}
+            onClick={() => filters.rarity.toggleAll()}
         >
             {$t("sort.rarity")}
         </GroupTitle>
 
-        <SelectableParamList
-            paramList={filters.rarity}
+        <ParamSelector
+            selector={filters.rarity}
             paramBox={RarityParamBox}
-            bind:selectedParamSet={selectedFilters.rarity}
         />
 
     </div>
@@ -81,15 +55,14 @@
 
         <GroupTitle
             asButton={true}
-            onClick={() => toggleFilterGroup("type")}
+            onClick={() => filters.type.toggleAll()}
         >
             {$t("sort.type")}
         </GroupTitle>
 
-        <SelectableParamList
+        <ParamSelector
+            selector={filters.type}
             paramBox={WeaponTypeParamBox}
-            paramList={filters.type}
-            bind:selectedParamSet={selectedFilters.type}
         />
 
     </div>
@@ -98,15 +71,14 @@
 
         <GroupTitle
             asButton={true}
-            onClick={() => toggleFilterGroup("attr1")}
+            onClick={() => filters.attr1.toggleAll()}
         >
             {$t("sort.attribute1")}
         </GroupTitle>
 
-        <SelectableParamList
+        <ParamSelector
+            selector={filters.attr1}
             paramBox={SkillParamBox}
-            paramList={filters.attr1}
-            bind:selectedParamSet={selectedFilters.attr1}
         />
 
     </div>
@@ -115,15 +87,14 @@
 
         <GroupTitle
             asButton={true}
-            onClick={() => toggleFilterGroup("attr2")}
+            onClick={() => filters.attr2.toggleAll()}
         >
             {$t("sort.attribute2")}
         </GroupTitle>
 
-        <SelectableParamList
+        <ParamSelector
+            selector={filters.attr2}
             paramBox={SkillParamBox}
-            paramList={filters.attr2}
-            bind:selectedParamSet={selectedFilters.attr2}
         />
 
     </div>
@@ -132,15 +103,14 @@
 
         <GroupTitle
             asButton={true}
-            onClick={() => toggleFilterGroup("attr3")}
+            onClick={() => filters.attr3.toggleAll()}
         >
             {$t("sort.attribute3")}
         </GroupTitle>
 
-        <SelectableParamList
+        <ParamSelector
+            selector={filters.attr3}
             paramBox={SkillParamBox}
-            paramList={filters.attr3}
-            bind:selectedParamSet={selectedFilters.attr3}
         />
 
     </div>
@@ -149,15 +119,14 @@
 
         <GroupTitle
             asButton={true}
-            onClick={() => toggleFilterGroup("essence")}
+            onClick={() => filters.essence.toggleAll()}
         >
             {$t("stats.essence")}
         </GroupTitle>
 
-        <SelectableParamList
+        <ParamSelector
+            selector={filters.essence}
             paramBox={EssenceParamBox}
-            paramList={filters.essence}
-            bind:selectedParamSet={selectedFilters.essence}
         />
 
     </div>

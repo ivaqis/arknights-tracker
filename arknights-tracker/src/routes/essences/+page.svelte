@@ -4,12 +4,18 @@
     import BottomSheet from "$lib/components/BottomSheet.svelte";
     import Button from "$lib/components/Button.svelte";
     import WeaponCard from "$lib/components/cards/WeaponCard.svelte";
+    import { FieldValueComparator } from "$lib/classes/comparators/FieldValueComparator";
+    import { LocaleComparator } from "$lib/classes/comparators/LocaleComparator";
+    import { ReactiveNamedComparatorChain } from "$lib/classes/comparators/ReactiveNamedComparatorChain";
+    import { FilterSelector } from "$lib/classes/filters/FilterSelector";
+    import { ReactiveFilterChain } from "$lib/classes/filters/ReactiveFilterChain";
+    import { SearchFilter } from "$lib/classes/filters/SearchFilter";
     import DataToolbar from "$lib/components/dataToolbarV2/DataToolbar.svelte";
-    import SelectableParamList from "$lib/components/dataToolbarV2/filterDropdowns/SelectableParamList.svelte";
     import WeaponFilterDropdown from "$lib/components/dataToolbarV2/filterDropdowns/WeaponFilterDropdown.svelte";
     import GroupTitle from "$lib/components/dataToolbarV2/GroupTitle.svelte";
     import SkillParamBox from "$lib/components/dataToolbarV2/paramBoxes/SkillParamBox.svelte";
-    import SortSelectorDropdown from "$lib/components/dataToolbarV2/sortDropdowns/SortSelectorDropdown.svelte";
+    import WeaponSortDropdown from "$lib/components/dataToolbarV2/sortDropdowns/WeaponSortDropdown.svelte";
+    import ParamSelector from "$lib/components/selectors/ParamSelector.svelte";
     import Icon from "$lib/components/Icon.svelte";
     import Image from "$lib/components/Image.svelte";
     import Modal from "$lib/components/modals/Modal.svelte";
@@ -21,12 +27,14 @@
     import { t } from "$lib/i18n";
     import { accountStore } from "$lib/stores/accounts";
     import {
-        essenceWeaponFilters,
         essenceWeaponOwnedOnly,
         essenceWeaponSearch,
-        getWeaponFilters,
-        getWeaponSortOptions
+        essenceWeaponSortParams,
+        getDefaultWeaponSortParams,
+        getWeaponFilters
     } from "$lib/stores/filterStore";
+    import { currentLocale, normalizeLocale } from "$lib/stores/locale";
+    import { isListItemsEqual } from "$lib/utils/collectionUtils";
     import { manualPotentials } from "$lib/stores/potentials";
     import { pullData } from "$lib/stores/pulls";
     import { weaponEssences } from "$lib/stores/weaponEssences.js";
@@ -34,12 +42,7 @@
     import { openItemModal } from "$lib/stores/itemModal";
     import { getEnemyUrl } from "$lib/utils/linkUtils";
     import { getRarityColor } from "$lib/utils/colorUtils";
-    import { filterCheck, filterCheckLowerCase } from "$lib/utils/filterUtils";
     import { scale } from "svelte/transition";
-
-    $: selectedFilters = $essenceWeaponFilters;
-    $: searchQuery = $essenceWeaponSearch;
-    $: showOwnedOnly = $essenceWeaponOwnedOnly;
 
     const baseWeapons = Object.values(weapons || {}).filter((wp) => wp && wp.id);
     let customWeapon = (() => {
@@ -55,23 +58,56 @@
     $: allWeapons = customWeapon ? [...baseWeapons, customWeapon] : baseWeapons;
 
     let isCustomModalOpen = false;
-    let modalAttr1Set = new Set();
-    let modalAttr2Set = new Set();
-    let modalAttr3Set = new Set();
+    const modalAttr1Selector = new FilterSelector(["attr_agi", "attr_str", "attr_will", "attr_wisd", "attr_main"], x => x, 1);
+    const modalAttr2Selector = new FilterSelector([
+        "attr_firedam",
+        "attr_icedam",
+        "attr_naturaldam",
+        "attr_pulsedam",
+        "attr_phydam",
+        "attr_atk",
+        "attr_crirate",
+        "attr_hp",
+        "attr_heal",
+        "attr_usp",
+        "attr_physpell",
+        "attr_magicdam"
+    ], x => x, 1);
+    const modalAttr3Selector = new FilterSelector([
+        "tacafter",
+        "magabn",
+        "burst",
+        "spirit",
+        "tactic",
+        "ult",
+        "break",
+        "combo",
+        "crit",
+        "force",
+        "heal",
+        "keyword",
+        "phyabn",
+        "smash"
+    ], x => x, 1);
 
-    $: modalAttr1 = modalAttr1Set.size > 0 ? Array.from(modalAttr1Set)[0] : null;
-    $: modalAttr2 = modalAttr2Set.size > 0 ? Array.from(modalAttr2Set)[0] : null;
-    $: modalAttr3 = modalAttr3Set.size > 0 ? Array.from(modalAttr3Set)[0] : null;
+    $: modalAttr1 = $modalAttr1Selector.paramList.find(p => $modalAttr1Selector.isSelected(p)) ?? null;
+    $: modalAttr2 = $modalAttr2Selector.paramList.find(p => $modalAttr2Selector.isSelected(p)) ?? null;
+    $: modalAttr3 = $modalAttr3Selector.paramList.find(p => $modalAttr3Selector.isSelected(p)) ?? null;
 
     function openCustomModal() {
+        modalAttr1Selector.clear();
+        modalAttr2Selector.clear();
+        modalAttr3Selector.clear();
         if (customWeapon && customWeapon.skills) {
-            modalAttr1Set = new Set(customWeapon.skills[0] ? [customWeapon.skills[0]] : []);
-            modalAttr2Set = new Set(customWeapon.skills[1] ? [customWeapon.skills[1]] : []);
-            modalAttr3Set = new Set(customWeapon.skills[2] ? [customWeapon.skills[2]] : []);
-        } else {
-            modalAttr1Set = new Set();
-            modalAttr2Set = new Set();
-            modalAttr3Set = new Set();
+            if (customWeapon.skills[0] && modalAttr1Selector.isValidParam(customWeapon.skills[0])) {
+                modalAttr1Selector.add(customWeapon.skills[0]);
+            }
+            if (customWeapon.skills[1] && modalAttr2Selector.isValidParam(customWeapon.skills[1])) {
+                modalAttr2Selector.add(customWeapon.skills[1]);
+            }
+            if (customWeapon.skills[2] && modalAttr3Selector.isValidParam(customWeapon.skills[2])) {
+                modalAttr3Selector.add(customWeapon.skills[2]);
+            }
         }
         isCustomModalOpen = true;
     }
@@ -104,10 +140,9 @@
         isCustomModalOpen = false;
     }
 
-    let sortField = "rarity";
-    let sortDirection = "desc";
-    let searchQuery = "";
-    let showOwnedOnly = false;
+    let sortDirection = "asc";
+    let reverseMultiplier = 1;
+    $: reverseMultiplier = sortDirection === "desc" ? -1 : 1;
 
     const skillIcons = {
         attr_atk: "atk",
@@ -176,97 +211,181 @@
     const { selectedId } = accountStore;
     $: accountEssences = $weaponEssences[$selectedId] || {};
 
-    $: filteredWeapons = baseWeapons
-        .filter((wp) => {
-            if (showOwnedOnly) {
-                const activeId = $selectedId;
-                const manualPots = $manualPotentials[activeId] || {};
-                let pullsCount = 0;
-                if ($pullData) {
-                    Object.values($pullData).forEach((banner) => {
-                        pullsCount += (banner?.pulls || []).filter(
-                            (p) =>
-                                p.id === wp.id ||
-                                p.name === wp.id ||
-                                p.itemId === wp.id ||
-                                (p.name &&
-                                    wp.name &&
-                                    p.name.toLowerCase() ===
-                                        wp.name.toLowerCase()),
-                        ).length;
-                    });
-                }
-                const basePot = pullsCount > 0 ? pullsCount - 1 : -1;
-                const finalPot =
-                    manualPots[wp.id] !== undefined
-                        ? manualPots[wp.id]
-                        : basePot;
-                if (finalPot < 0) return false;
-            }
+    const defaultSortParams = getDefaultWeaponSortParams();
 
-            const locName = ($t(`weaponsList.${wp.id}`) || "").toLowerCase();
-            const query = searchQuery.toLowerCase().trim();
-            const baseName = (wp.name || "").toLowerCase();
-            const idName = wp.id.toLowerCase();
-            const matchesSearch =
-                !query ||
-                baseName.includes(query) ||
-                locName.includes(query) ||
-                idName.includes(query);
-            if (!matchesSearch) return false;
-
-            const matchesRarity = filterCheck(selectedFilters.rarity, wp.rarity);
-            const wpType = wp.type || wp.weapon;
-            const matchesType = filterCheckLowerCase(selectedFilters.type, wpType);
-            const wpEssence = accountEssences[wp.id] || 0;
-            const matchesEssence = filterCheck(selectedFilters.essence, wpEssence);
-            const passesAttr1 = wp.skills?.some((skill) => filterCheck(selectedFilters.attr1, skill));
-            const passesAttr2 = wp.skills?.some((skill) => filterCheck(selectedFilters.attr2, skill));
-            const passesAttr3 = wp.skills?.some((skill) => filterCheck(selectedFilters.attr3, skill));
-
-            return matchesRarity && matchesType && matchesEssence && passesAttr1 && passesAttr2 && passesAttr3;
-        })
-        .sort((a, b) => {
-            let valA = sortField === "type" ? a.type || a.weapon : a[sortField];
-            let valB = sortField === "type" ? b.type || b.weapon : b[sortField];
-            if (sortField === "rarity") {
-                let rarityDiff =
-                    sortDirection === "asc" ? valA - valB : valB - valA;
-                if (rarityDiff === 0) {
-                    let typeA = String(a.type || a.weapon || "");
-                    let typeB = String(b.type || b.weapon || "");
-                    return typeA.localeCompare(typeB);
-                }
-                return rarityDiff;
+    function checkSortParams(current, defaults) {
+        if (!current || !current.sortFieldOrder || !current.sortFieldParams) {
+            return false;
+        }
+        if (!isListItemsEqual(current.sortFieldOrder, defaults.sortFieldOrder)) {
+            return false;
+        }
+        for (const key of ["rarity", "type", "essence"]) {
+            if (!(key in current.sortFieldParams)) {
+                return false;
             }
-            if (!valA) valA = "";
-            if (!valB) valB = "";
-            let compareResult =
-                sortDirection === "asc"
-                    ? String(valA).localeCompare(String(valB))
-                    : String(valB).localeCompare(String(valA));
-            if (sortField === "type" && compareResult === 0) {
-                return (b.rarity || 0) - (a.rarity || 0);
+            if (!isListItemsEqual(current.sortFieldParams[key], defaults.sortFieldParams[key])) {
+                return false;
             }
-            return compareResult;
+        }
+        return true;
+    }
+
+    $: {
+        const isSortParamsCorrect = $essenceWeaponSortParams
+            ? checkSortParams($essenceWeaponSortParams, defaultSortParams)
+            : true;
+        if (!isSortParamsCorrect) {
+            resetSort();
+        }
+    }
+
+    function isWeaponOwned(wp) {
+        const activeId = $selectedId;
+        const manualPots = $manualPotentials[activeId] || {};
+        let pullsCount = 0;
+        if ($pullData) {
+            Object.values($pullData).forEach((banner) => {
+                pullsCount += (banner?.pulls || []).filter(
+                    (p) =>
+                        p.id === wp.id ||
+                        p.name === wp.id ||
+                        p.itemId === wp.id ||
+                        (p.name &&
+                            wp.name &&
+                            p.name.toLowerCase() === wp.name.toLowerCase()),
+                ).length;
+            });
+        }
+        const basePot = pullsCount > 0 ? pullsCount - 1 : -1;
+        const finalPot =
+            manualPots[wp.id] !== undefined ? manualPots[wp.id] : basePot;
+        return finalPot >= 0;
+    }
+
+    const weaponFiltersObj = getWeaponFilters(
+        (weaponId) => accountEssences[weaponId] || 0,
+        essenceWeaponSortParams
+    );
+
+    const rarityFilter = weaponFiltersObj.rarity;
+    const typeFilter = weaponFiltersObj.type;
+    const attr1Filter = weaponFiltersObj.attr1;
+    const attr2Filter = weaponFiltersObj.attr2;
+    const attr3Filter = weaponFiltersObj.attr3;
+    const essenceFilter = weaponFiltersObj.essence;
+
+    const locNameFilter = new SearchFilter(wp => $t(`weaponsList.${wp.id}`));
+    const engNameFilter = new SearchFilter(wp => wp.name || "");
+    const idFilter = new SearchFilter(wp => wp.id);
+
+    const searchChain = new ReactiveFilterChain()
+        .or(locNameFilter)
+        .or(engNameFilter)
+        .or(idFilter);
+
+    const filterChain = new ReactiveFilterChain()
+        .and(searchChain)
+        .and(rarityFilter)
+        .and(typeFilter)
+        .and(attr1Filter)
+        .and(attr2Filter)
+        .and(attr3Filter)
+        .and(essenceFilter);
+
+    $: {
+        searchChain.beginManual();
+        locNameFilter.searchString = $essenceWeaponSearch;
+        engNameFilter.searchString = $essenceWeaponSearch;
+        idFilter.searchString = $essenceWeaponSearch;
+        searchChain.endManual();
+    }
+
+    $: {
+        filterChain.beginManual();
+        rarityFilter.paramList = $essenceWeaponSortParams.sortFieldParams.rarity;
+        typeFilter.paramList = $essenceWeaponSortParams.sortFieldParams.type;
+        essenceFilter.paramList = $essenceWeaponSortParams.sortFieldParams.essence;
+        filterChain.endManual();
+    }
+
+    const rarityComparator = new FieldValueComparator(wp => wp.rarity);
+    const typeComparator = new FieldValueComparator(wp => wp.type || wp.weapon || "");
+    const essenceComparator = new FieldValueComparator(wp => accountEssences[wp.id] || 0);
+    const nameComparator = new LocaleComparator(
+        wp => $t(`weaponsList.${wp.id}`),
+        normalizeLocale($currentLocale)
+    );
+
+    function getComparator(name) {
+        switch (name) {
+            case "rarity":
+                return rarityComparator;
+            case "type":
+                return typeComparator;
+            case "essence":
+                return essenceComparator;
+            case "localeName":
+                return nameComparator;
+        }
+    }
+
+    const comparatorChain = new ReactiveNamedComparatorChain(getComparator);
+
+    $: {
+        comparatorChain.beginManual();
+        comparatorChain.setOrderAliased($essenceWeaponSortParams.sortFieldOrder);
+        rarityComparator.setValueOrder($essenceWeaponSortParams.sortFieldParams.rarity);
+        typeComparator.setValueOrder($essenceWeaponSortParams.sortFieldParams.type);
+        essenceComparator.setValueOrder($essenceWeaponSortParams.sortFieldParams.essence);
+        nameComparator.order = $essenceWeaponSortParams.sortFieldParams.localeName;
+        comparatorChain.endManual();
+    }
+
+    $: nameComparator.locale = normalizeLocale($currentLocale);
+
+    $: filteredWeapons = (() => {
+        void [accountEssences, $selectedId, $manualPotentials, $pullData];
+        const result = baseWeapons.filter((wp) => {
+            if ($essenceWeaponOwnedOnly && !isWeaponOwned(wp)) return false;
+            return $filterChain.satisfies(wp);
         });
+        result.sort((a, b) => $comparatorChain.compare(a, b) * reverseMultiplier);
+        return result;
+    })();
 
     let isFilterActive = false;
-    $: isFilterActive = Object.values(selectedFilters).some((set) => set.size > 0)
+    $: isFilterActive = !$rarityFilter.isEmpty
+        || !$typeFilter.isEmpty
+        || !$attr1Filter.isEmpty
+        || !$attr2Filter.isEmpty
+        || !$attr3Filter.isEmpty
+        || !$essenceFilter.isEmpty
         || $essenceWeaponOwnedOnly;
 
+    function resetSort() {
+        $essenceWeaponSortParams = getDefaultWeaponSortParams();
+    }
+
     function resetFilters() {
-        $essenceWeaponFilters = {};
+        filterChain.beginManual();
+        rarityFilter.clear();
+        typeFilter.clear();
+        attr1Filter.clear();
+        attr2Filter.clear();
+        attr3Filter.clear();
+        essenceFilter.clear();
+        filterChain.endManual();
         $essenceWeaponOwnedOnly = false;
     }
 
     let displayLimit = 40;
     $: if (
-        searchQuery !== undefined ||
-        filters ||
-        sortField ||
+        $essenceWeaponSearch !== undefined ||
+        isFilterActive !== undefined ||
+        $essenceWeaponSortParams ||
         sortDirection ||
-        showOwnedOnly
+        $essenceWeaponOwnedOnly
     )
         displayLimit = 40;
     $: displayedWeapons = filteredWeapons.slice(0, displayLimit);
@@ -292,56 +411,24 @@
 
     let activeTab = "optimizer";
     let isBottomSheetOpen = false;
-    let invAttr1 = null;
-    let invAttr2 = null;
-    let invAttr3 = null;
 
-    let invAttr1Set = new Set();
-    let invAttr2Set = new Set();
-    let invAttr3Set = new Set();
+    const invAttr1Selector = new FilterSelector(attr1Skills, x => x, 1);
+    const invAttr2Selector = new FilterSelector(attr2Skills, x => x, 1);
+    const invAttr3Selector = new FilterSelector(attr3Skills, x => x, 1);
 
-    $: if (invAttr1Set) {
-        let skill = invAttr1Set.values().next().value ?? null;
+    $: invAttr1 = $invAttr1Selector.paramList.find(p => $invAttr1Selector.isSelected(p)) ?? null;
+    $: invAttr2 = $invAttr2Selector.paramList.find(p => $invAttr2Selector.isSelected(p)) ?? null;
+    $: invAttr3 = $invAttr3Selector.paramList.find(p => $invAttr3Selector.isSelected(p)) ?? null;
 
-        setInvAttr(1, skill);
-    }
-
-    $: if (invAttr2Set) {
-        let skill = invAttr2Set.values().next().value ?? null;
-
-        setInvAttr(2, skill);
-    }
-
-    $: if (invAttr3Set) {
-        let skill = invAttr3Set.values().next().value ?? null;
-
-        setInvAttr(3, skill);
-    }
-
-
-
-    function setInvAttr(group, skillId) {
-        if (group === 1) invAttr1 = invAttr1 === skillId ? null : skillId;
-        if (group === 2) invAttr2 = invAttr2 === skillId ? null : skillId;
-        if (group === 3) invAttr3 = invAttr3 === skillId ? null : skillId;
-
-        const hasSelection = invAttr1 || invAttr2 || invAttr3;
-        if (hasSelection) {
-            isBottomSheetOpen = true;
-        } else {
-            isBottomSheetOpen = false;
-        }
+    $: if (activeTab === "inventory") {
+        isBottomSheetOpen = Boolean(invAttr1 || invAttr2 || invAttr3);
     }
 
     function clearInvFilters() {
-        invAttr1 = null;
-        invAttr2 = null;
-        invAttr3 = null;
+        invAttr1Selector.clear();
+        invAttr2Selector.clear();
+        invAttr3Selector.clear();
         isBottomSheetOpen = false;
-
-        invAttr1Set = new Set();
-        invAttr2Set = new Set();
-        invAttr3Set = new Set();
     }
 
     $: invSelectedCount = [invAttr1, invAttr2, invAttr3].filter(Boolean).length;
@@ -1017,17 +1104,16 @@
                     bind:sortDirection={sortDirection}
                 >
 
-                    <SortSelectorDropdown
+                    <WeaponSortDropdown
                         slot="sortDropdown"
-                        optionList={getWeaponSortOptions()}
-                        bind:selectedOption={sortField}
+                        onSortReset={resetSort}
+                        bind:sortParams={$essenceWeaponSortParams}
                     />
 
                     <WeaponFilterDropdown
                         slot="filterDropdown"
-                        filters={getWeaponFilters()}
+                        filters={weaponFiltersObj}
                         onFilterReset={resetFilters}
-                        bind:selectedFilters={$essenceWeaponFilters}
                         bind:showOwnedOnly={$essenceWeaponOwnedOnly}
                     />
 
@@ -1190,11 +1276,9 @@
                         {$t("essencesPage.attr1")}
                     </GroupTitle>
 
-                    <SelectableParamList
+                    <ParamSelector
                         paramBox={SkillParamBox}
-                        paramList={attr1Skills}
-                        maxSelectedParams={1}
-                        bind:selectedParamSet={invAttr1Set}
+                        selector={invAttr1Selector}
                     />
 
                 </div>
@@ -1205,11 +1289,9 @@
                         {$t("essencesPage.attr2")}
                     </GroupTitle>
 
-                    <SelectableParamList
+                    <ParamSelector
                         paramBox={SkillParamBox}
-                        paramList={attr2Skills}
-                        maxSelectedParams={1}
-                        bind:selectedParamSet={invAttr2Set}
+                        selector={invAttr2Selector}
                     />
 
                 </div>
@@ -1220,11 +1302,9 @@
                         {$t("essencesPage.attr3")}
                     </GroupTitle>
 
-                    <SelectableParamList
+                    <ParamSelector
                         paramBox={SkillParamBox}
-                        paramList={attr3Skills}
-                        maxSelectedParams={1}
-                        bind:selectedParamSet={invAttr3Set}
+                        selector={invAttr3Selector}
                     />
 
                 </div>
@@ -2039,11 +2119,9 @@
                 <GroupTitle>
                     {$t("essencesPage.attr1")}
                 </GroupTitle>
-                <SelectableParamList
+                <ParamSelector
                     paramBox={SkillParamBox}
-                    paramList={attr1Skills}
-                    maxSelectedParams={1}
-                    bind:selectedParamSet={modalAttr1Set}
+                    selector={modalAttr1Selector}
                 />
             </div>
 
@@ -2051,11 +2129,9 @@
                 <GroupTitle>
                     {$t("essencesPage.attr2")}
                 </GroupTitle>
-                <SelectableParamList
+                <ParamSelector
                     paramBox={SkillParamBox}
-                    paramList={attr2Skills}
-                    maxSelectedParams={1}
-                    bind:selectedParamSet={modalAttr2Set}
+                    selector={modalAttr2Selector}
                 />
             </div>
 
@@ -2063,11 +2139,9 @@
                 <GroupTitle>
                     {$t("essencesPage.attr3")}
                 </GroupTitle>
-                <SelectableParamList
+                <ParamSelector
                     paramBox={SkillParamBox}
-                    paramList={attr3Skills}
-                    maxSelectedParams={1}
-                    bind:selectedParamSet={modalAttr3Set}
+                    selector={modalAttr3Selector}
                 />
             </div>
         </div>
