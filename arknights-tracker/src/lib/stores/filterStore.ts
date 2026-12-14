@@ -51,13 +51,32 @@ import { get, type Writable, writable } from "svelte/store";
 
 function createPersistentStore<T>(key: string, startValue: T): Writable<T> {
     const isBrowser = typeof window !== "undefined";
-    const storedValue = isBrowser ? localStorage.getItem(key) : null;
-    const initial = storedValue !== null ? JSON.parse(storedValue) as T : startValue;
+    let initial = startValue;
+
+    if (isBrowser) {
+        try {
+            const storedValue = localStorage.getItem(key);
+            if (storedValue !== null) {
+                initial = JSON.parse(storedValue) as T;
+            }
+        } catch {
+            initial = startValue;
+        }
+    }
+
     const store = writable(initial);
 
     if (isBrowser) {
+        let isFirstRun = true;
         store.subscribe(value => {
-            localStorage.setItem(key, JSON.stringify(value));
+            if (isFirstRun) {
+                isFirstRun = false;
+                return;
+            }
+            try {
+                localStorage.setItem(key, JSON.stringify(value));
+            } catch {
+            }
         });
     }
 
