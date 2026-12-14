@@ -34,7 +34,6 @@
     import {
         enemySearch,
         enemyGroupMode,
-        getEnemyFilters,
         enemySortParams, getDefaultEnemySortParams, enemyGroupOption, enemyGroupSort
     } from "$lib/stores/filterStore";
 
@@ -91,7 +90,6 @@
 
     let sortField = savedSortField;
     let sortDirection = savedSortDirection;
-    let filters = getEnemyFilters();
 
     $: rawQueryId = $page.url.searchParams.get("id");
     $: mapping = enemyVariantMap[rawQueryId];
