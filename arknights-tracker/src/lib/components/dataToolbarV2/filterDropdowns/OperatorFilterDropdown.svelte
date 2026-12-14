@@ -1,76 +1,48 @@
-<script>
+<script lang="ts">
     import DropdownTemplate from "$lib/components/dataToolbarV2/DropdownTemplate.svelte";
     import CategorySelector from "$lib/components/dataToolbarV2/filterDropdowns/CategorySelector.svelte";
-    import SelectableParamList from "$lib/components/dataToolbarV2/filterDropdowns/SelectableParamList.svelte";
     import GroupTitle from "$lib/components/dataToolbarV2/GroupTitle.svelte";
+    import BaseSkillParamBox from "$lib/components/dataToolbarV2/paramBoxes/BaseSkillParamBox.svelte";
     import ElementParamBox from "$lib/components/dataToolbarV2/paramBoxes/ElementParamBox.svelte";
+    import EquipSkillParamBox from "$lib/components/dataToolbarV2/paramBoxes/EquipSkillParamBox.svelte";
     import ItemLegacyParamBox from "$lib/components/dataToolbarV2/paramBoxes/ItemLegacyParamBox.svelte";
     import OperatorClassParamBox from "$lib/components/dataToolbarV2/paramBoxes/OperatorClassParamBox.svelte";
     import RarityParamBox from "$lib/components/dataToolbarV2/paramBoxes/RarityParamBox.svelte";
     import WeaponTypeParamBox from "$lib/components/dataToolbarV2/paramBoxes/WeaponTypeParamBox.svelte";
-    import TextParamBox from "$lib/components/dataToolbarV2/paramBoxes/TextParamBox.svelte";
-    import BaseSkillParamBox from "$lib/components/dataToolbarV2/paramBoxes/BaseSkillParamBox.svelte";
+    import ParamSelector from "$lib/components/selectors/ParamSelector.svelte";
     import SwitchButton from "$lib/components/SwitchButton.svelte";
     import { t } from "$lib/i18n";
+    import type {
+        OperatorFilters,
+        OperatorSkillMaterialType
+    } from "$lib/stores/filters/operators/OperatorTypes";
+    import { operatorSkillMaterialTypes } from "$lib/stores/filterStore";
 
-    export let filters = {};
+    export let filters: OperatorFilters;
+    export let showOwnedOnly: boolean;
+    export let selectedSkillMaterialType: OperatorSkillMaterialType;
+    export let onFilterReset: () => void;
 
-    export let selectedFilters = {};
-    export let showOwnedOnly;
-    export let selectedSkillMaterialType;
-
-    export let onFilterReset = () => selectedFilters = {};
-
-    function toggleFilterGroup(groupName) {
-        if (!selectedFilters[groupName]) {
-            selectedFilters[groupName] = new Set();
-        }
-
-        let set = selectedFilters[groupName];
-
-        if (set.size === 0) {
-            for (let filter of filters[groupName]) {
-                set.add(filter);
-            }
-        } else {
-            set.clear();
-        }
-
-        forceFiltersUpdate();
-    }
-
-    function resetFilterGroup(groupName) {
-        if (!selectedFilters[groupName]) {
-            selectedFilters[groupName] = new Set();
-        }
-
-        let set = selectedFilters[groupName];
-
-        set.clear();
-
-        forceFiltersUpdate();
-    }
-
-    function forceFiltersUpdate() {
-        selectedFilters = selectedFilters;
-    }
-
-    function getSkillMaterialTypeLocale(skillMaterialType) {
+    function getSkillMaterialTypeLocale(skillMaterialType: OperatorSkillMaterialType): string {
         switch (skillMaterialType) {
             case "any":
                 return $t("sort.any");
-
             case "basic_combo":
                 return `${$t("menu.basicAttack")} + ${$t("menu.comboSkill")}`;
-
             case "battle_ultimate":
                 return `${$t("menu.battleSkill")} + ${$t("menu.ultimate")}`;
-
             case "ascension":
                 return $t("stats.ascension");
         }
     }
 
+    function getBaseSkillLocale(paramId: string): string {
+        if (paramId.startsWith("moodDropHour_")) {
+            const roomKey = paramId.substring("moodDropHour_".length);
+            return `${$t("baseSkillsFilters.moodDropHour")} (${$t(`baseSkillsPositions.${roomKey}`)})`;
+        }
+        return $t(`baseSkillsFilters.${paramId}`);
+    }
 </script>
 
 <DropdownTemplate
@@ -97,15 +69,14 @@
 
         <GroupTitle
             asButton={true}
-            onClick={() => toggleFilterGroup("rarity")}
+            onClick={() => filters.rarity.toggleAll()}
         >
             {$t("sort.rarity")}
         </GroupTitle>
 
-        <SelectableParamList
-            paramList={filters.rarity}
+        <ParamSelector
+            selector={filters.rarity}
             paramBox={RarityParamBox}
-            bind:selectedParamSet={selectedFilters.rarity}
         />
 
     </div>
@@ -114,15 +85,14 @@
 
         <GroupTitle
             asButton={true}
-            onClick={() => toggleFilterGroup("class")}
+            onClick={() => filters.class.toggleAll()}
         >
             {$t("sort.class")}
         </GroupTitle>
 
-        <SelectableParamList
+        <ParamSelector
+            selector={filters.class}
             paramBox={OperatorClassParamBox}
-            paramList={filters.class}
-            bind:selectedParamSet={selectedFilters.class}
         />
 
     </div>
@@ -131,15 +101,14 @@
 
         <GroupTitle
             asButton={true}
-            onClick={() => toggleFilterGroup("element")}
+            onClick={() => filters.element.toggleAll()}
         >
             {$t("sort.element")}
         </GroupTitle>
 
-        <SelectableParamList
+        <ParamSelector
+            selector={filters.element}
             paramBox={ElementParamBox}
-            paramList={filters.element}
-            bind:selectedParamSet={selectedFilters.element}
         />
 
     </div>
@@ -148,15 +117,14 @@
 
         <GroupTitle
             asButton={true}
-            onClick={() => toggleFilterGroup("weapon")}
+            onClick={() => filters.weapon.toggleAll()}
         >
             {$t("sort.weapon")}
         </GroupTitle>
 
-        <SelectableParamList
+        <ParamSelector
+            selector={filters.weapon}
             paramBox={WeaponTypeParamBox}
-            paramList={filters.weapon}
-            bind:selectedParamSet={selectedFilters.weapon}
         />
 
     </div>
@@ -165,24 +133,15 @@
 
         <GroupTitle
             asButton={true}
-            onClick={() => toggleFilterGroup("baseSkill")}
+            onClick={() => filters.baseSkill.toggleAll()}
         >
             {$t("menu.baseSkills")}
         </GroupTitle>
 
-        <SelectableParamList
+        <ParamSelector
+            selector={filters.baseSkill}
             paramBox={BaseSkillParamBox}
-            paramList={filters.baseSkill}
-            bind:selectedParamSet={selectedFilters.baseSkill}
-            getLocaleFunc={(paramId) => {
-                if (paramId.startsWith("moodDropHour_")) {
-                    const roomKey = paramId.substring("moodDropHour_".length);
-                    const moodDropText = $t("baseSkillsFilters.moodDropHour");
-                    const roomText = $t(`baseSkillsPositions.${roomKey}`) || roomKey;
-                    return `${moodDropText} (${roomText})`;
-                }
-                return $t(`baseSkillsFilters.${paramId}`) || paramId;
-            }}
+            getLocaleFn={getBaseSkillLocale}
         />
 
     </div>
@@ -191,22 +150,54 @@
 
         <GroupTitle
             asButton={true}
-            onClick={() => resetFilterGroup("skillMaterial")}
+            onClick={() => filters.mainAttribute.toggleAll()}
+        >
+            {$t("stats.mainAttr")}
+        </GroupTitle>
+
+        <ParamSelector
+            selector={filters.mainAttribute}
+            paramBox={EquipSkillParamBox}
+            getLocaleFn={(attr) => $t(`stats.${attr}`)}
+        />
+
+    </div>
+
+    <div class="flex flex-col items-start gap-2">
+
+        <GroupTitle
+            asButton={true}
+            onClick={() => filters.secondaryAttribute.toggleAll()}
+        >
+            {$t("stats.secAttr")}
+        </GroupTitle>
+
+        <ParamSelector
+            selector={filters.secondaryAttribute}
+            paramBox={EquipSkillParamBox}
+            getLocaleFn={(attr) => $t(`stats.${attr}`)}
+        />
+
+    </div>
+
+    <div class="flex flex-col items-start gap-2">
+
+        <GroupTitle
+            asButton={true}
+            onClick={() => filters.skillMaterial.clear()}
         >
             {$t("stats.materials")}
         </GroupTitle>
 
         <CategorySelector
-            categoryList={filters.skillMaterialType}
+            categoryList={operatorSkillMaterialTypes}
             getLocaleFunc={getSkillMaterialTypeLocale}
             bind:selectedCategory={selectedSkillMaterialType}
         />
 
-        <SelectableParamList
+        <ParamSelector
+            selector={filters.skillMaterial}
             paramBox={ItemLegacyParamBox}
-            paramList={filters.skillMaterial}
-            maxSelectedParams={1}
-            bind:selectedParamSet={selectedFilters.skillMaterial}
         />
 
     </div>

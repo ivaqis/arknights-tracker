@@ -13,13 +13,11 @@ import { ItemGroup } from "$lib/classes/gameData/items/ItemGroup";
 import { ItemMaterial } from "$lib/classes/gameData/items/ItemMaterial";
 import { ItemType } from "$lib/classes/gameData/items/ItemType";
 import { UsableTargetType } from "$lib/classes/gameData/items/usable/UsableTargetType";
-import type { EnemyFilterOptions } from "$lib/stores/filters/enemies/EnemyFilterOptions";
 import type { EnemyFilters } from "$lib/stores/filters/enemies/EnemyFilters";
 import type { EnemyGroupOption } from "$lib/stores/filters/enemies/EnemyGroupField";
 import type { EnemySortParams } from "$lib/stores/filters/enemies/EnemySortParams";
 import type { EquipmentFilters } from "$lib/stores/filters/equipment/EquipmentFilters";
 import type { EquipmentGroupOption } from "$lib/stores/filters/equipment/EquipmentGroupField";
-import type { EquipmentSelectedFilters } from "$lib/stores/filters/equipment/EquipmentSelectedFilters";
 import type { EquipmentSortParams } from "$lib/stores/filters/equipment/EquipmentSortParams";
 import { changelogData } from "$lib/data/versions.js";
 import type {
@@ -30,15 +28,25 @@ import type {
 import type { FoodFilters } from "$lib/stores/filters/food/FoodFilters";
 import type { FoodGroupOption } from "$lib/stores/filters/food/FoodGroupField";
 import type { FoodSortParams } from "$lib/stores/filters/food/FoodSortParams";
-import type { OperatorFilterOptions } from "$lib/stores/filters/operators/OperatorFilterOptions";
-import type { OperatorSelectedFilters } from "$lib/stores/filters/operators/OperatorSelectedFilters";
-import type { OperatorSortOption } from "$lib/stores/filters/operators/OperatorSortOption";
+import type {
+    OperatorAttribute,
+    OperatorDetails,
+    OperatorFilters,
+    OperatorGroupOption,
+    OperatorItem,
+    OperatorSkillMaterialType,
+    OperatorSortParams
+} from "$lib/stores/filters/operators/OperatorTypes";
+import { getBaseSkillMappedFilter } from "$lib/utils/filterUtils";
 import type { RecipeFilters } from "$lib/stores/filters/recipes/RecipeFilters";
 import type { RecipeGroupOption } from "$lib/stores/filters/recipes/RecipeGroupField";
 import type { RecipeSortParams } from "$lib/stores/filters/recipes/RecipeSortParams";
-import type { WeaponFilterOptions } from "$lib/stores/filters/weapon/WeaponFilterOptions";
-import type { WeaponSelectedFilters } from "$lib/stores/filters/weapon/WeaponSelectedFilters";
-import type { WeaponSortOption } from "$lib/stores/filters/weapon/WeaponSortOption";
+import type {
+    WeaponFilters,
+    WeaponGroupOption,
+    WeaponItem,
+    WeaponSortParams
+} from "$lib/stores/filters/weapon/WeaponTypes";
 import { get, type Writable, writable } from "svelte/store";
 
 function createPersistentStore<T>(key: string, startValue: T): Writable<T> {
@@ -56,79 +64,173 @@ function createPersistentStore<T>(key: string, startValue: T): Writable<T> {
     return store;
 }
 
-export function getOperatorFilters(): OperatorFilterOptions {
+export const operatorSkillMaterialTypes: OperatorSkillMaterialType[] = [
+    "any",
+    "basic_combo",
+    "battle_ultimate",
+    "ascension"
+];
+
+export const operatorSkillMaterials: string[] = [
+    "item_char_skill_specialize_1",
+    "item_char_skill_specialize_2",
+    "item_char_skill_specialize_3",
+    "item_char_skill_specialize_4",
+    "item_char_skill_specialize_5",
+    "item_char_skill_specialize_6"
+];
+
+export const operatorBaseSkills: string[] = [
+    "weaponMaterialEfficiency",
+    "operatorMaterialEfficiency",
+    "operatorClueCollectingEfficiency",
+    "fungiGrowthEfficiency",
+    "vitrosGrowthEfficiency",
+    "mineralGrowthEfficiency",
+    "moodRegen",
+    "clueEfficiencyBoost",
+    "moodDropHour_receptionRoom",
+    "moodDropHour_manufacturingCabin",
+    "moodDropHour_growthChamber"
+];
+
+export function getDefaultOperatorSortParams(): OperatorSortParams {
     return {
-        rarity: [6, 5, 4],
-        class: ["guard", "vanguard", "caster", "defender", "supporter", "striker"],
-        element: ["cryo", "nature", "heat", "electric", "physical"],
-        weapon: ["sword", "polearm", "artsUnit", "greatSword", "handcannon"],
-        skillMaterialType: ["any", "basic_combo", "battle_ultimate", "ascension"],
-        skillMaterial: [
-            "item_char_skill_specialize_1",
-            "item_char_skill_specialize_2",
-            "item_char_skill_specialize_3",
-            "item_char_skill_specialize_4",
-            "item_char_skill_specialize_5",
-            "item_char_skill_specialize_6"
+        sortFieldOrder: [
+            "rarity",
+            "class",
+            "element",
+            "weapon",
+            "mainAttribute",
+            "secondaryAttribute",
+            "localeName"
         ],
-        baseSkill: [
-            "weaponMaterialEfficiency",
-            "operatorMaterialEfficiency",
-            "operatorClueCollectingEfficiency",
-            "fungiGrowthEfficiency",
-            "vitrosGrowthEfficiency",
-            "mineralGrowthEfficiency",
-            "moodRegen",
-            "clueEfficiencyBoost",
-            "moodDropHour_receptionRoom",
-            "moodDropHour_manufacturingCabin",
-            "moodDropHour_growthChamber"
-        ]
+        sortFieldParams: {
+            rarity: [6, 5, 4],
+            class: ["guard", "vanguard", "caster", "defender", "supporter", "striker"],
+            element: ["cryo", "nature", "heat", "electric", "physical"],
+            weapon: ["sword", "polearm", "artsUnit", "greatSword", "handcannon"],
+            mainAttribute: ["str", "agi", "int", "will"],
+            secondaryAttribute: ["str", "agi", "int", "will"],
+            localeName: LocaleOrder.A_Z
+        }
     };
 }
 
-export function getWeaponFilters(): WeaponFilterOptions {
+export function getOperatorFilters(
+    getDetails: (opId: string) => OperatorDetails | undefined,
+    getSkillMaterialCount: (opId: string, matId: string, category: OperatorSkillMaterialType) => number,
+    getSkillMaterialType: () => OperatorSkillMaterialType
+): OperatorFilters {
+    const params = get(operatorSortParams).sortFieldParams;
+
     return {
-        rarity: [6, 5, 4, 3],
-        type: ["sword", "polearm", "artsUnit", "greatSword", "handcannon"],
-        essence: [0, 1, 2, 3],
-        attr1: [
-            "attr_agi",
-            "attr_str",
-            "attr_will",
-            "attr_wisd",
-            "attr_main"
+        rarity: new FilterSelector(params.rarity, (op: OperatorItem) => op.rarity),
+        class: new FilterSelector(params.class, (op: OperatorItem) => (op.class ?? "").toLowerCase()),
+        element: new FilterSelector(params.element, (op: OperatorItem) => (op.element ?? "").toLowerCase()),
+        weapon: new FilterSelector(params.weapon, (op: OperatorItem) => op.weapon ?? ""),
+        baseSkill: new FilterSelectorMany(operatorBaseSkills, (op: OperatorItem) => {
+            const facSkills = getDetails(op.id)?.facSkills;
+            if (!facSkills) return [];
+            const mapped: string[] = [];
+            for (const key of Object.keys(facSkills)) {
+                const skill = facSkills[key];
+                if (skill?.name) {
+                    const filterId = getBaseSkillMappedFilter(op.id, skill.name);
+                    if (filterId) mapped.push(filterId);
+                }
+            }
+            return mapped;
+        }),
+        mainAttribute: new FilterSelector(
+            params.mainAttribute,
+            (op: OperatorItem) => (getDetails(op.id)?.mainAttribute ?? "") as OperatorAttribute
+        ),
+        secondaryAttribute: new FilterSelector(
+            params.secondaryAttribute,
+            (op: OperatorItem) => (getDetails(op.id)?.secondaryAttribute ?? "") as OperatorAttribute
+        ),
+        skillMaterial: new FilterSelectorMany(
+            operatorSkillMaterials,
+            (op: OperatorItem) => {
+                const category = getSkillMaterialType();
+                return operatorSkillMaterials.filter(matId => getSkillMaterialCount(op.id, matId, category) > 0);
+            },
+            1
+        )
+    };
+}
+
+export const weaponAttr1Skills: string[] = [
+    "attr_agi",
+    "attr_str",
+    "attr_will",
+    "attr_wisd",
+    "attr_main"
+];
+
+export const weaponAttr2Skills: string[] = [
+    "attr_firedam",
+    "attr_icedam",
+    "attr_naturaldam",
+    "attr_pulsedam",
+    "attr_phydam",
+    "attr_atk",
+    "attr_crirate",
+    "attr_hp",
+    "attr_heal",
+    "attr_usp",
+    "attr_physpell",
+    "attr_magicdam"
+];
+
+export const weaponAttr3Skills: string[] = [
+    "tacafter",
+    "magabn",
+    "burst",
+    "spirit",
+    "tactic",
+    "ult",
+    "break",
+    "combo",
+    "crit",
+    "force",
+    "heal",
+    "keyword",
+    "phyabn",
+    "smash"
+];
+
+export function getDefaultWeaponSortParams(): WeaponSortParams {
+    return {
+        sortFieldOrder: [
+            "rarity",
+            "type",
+            "essence",
+            "localeName"
         ],
-        attr2: [
-            "attr_firedam",
-            "attr_icedam",
-            "attr_naturaldam",
-            "attr_pulsedam",
-            "attr_phydam",
-            "attr_atk",
-            "attr_crirate",
-            "attr_hp",
-            "attr_heal",
-            "attr_usp",
-            "attr_physpell",
-            "attr_magicdam",
-        ],
-        attr3: [
-            "tacafter",
-            "magabn",
-            "burst",
-            "spirit",
-            "tactic",
-            "ult",
-            "break",
-            "combo",
-            "crit",
-            "force",
-            "heal",
-            "keyword",
-            "phyabn",
-            "smash"
-        ]
+        sortFieldParams: {
+            rarity: [6, 5, 4, 3],
+            type: ["sword", "polearm", "artsUnit", "greatSword", "handcannon"],
+            essence: [0, 1, 2, 3],
+            localeName: LocaleOrder.A_Z
+        }
+    };
+}
+
+export function getWeaponFilters(
+    getEssence: (weaponId: string) => number,
+    sortParamsStore: Writable<WeaponSortParams> = weaponSortParams
+): WeaponFilters {
+    const params = get(sortParamsStore).sortFieldParams;
+
+    return {
+        rarity: new FilterSelector(params.rarity, (wp: WeaponItem) => wp.rarity),
+        type: new FilterSelector(params.type, (wp: WeaponItem) => wp.type || wp.weapon || ""),
+        attr1: new FilterSelectorMany(weaponAttr1Skills, (wp: WeaponItem) => wp.skills ?? []),
+        attr2: new FilterSelectorMany(weaponAttr2Skills, (wp: WeaponItem) => wp.skills ?? []),
+        attr3: new FilterSelectorMany(weaponAttr3Skills, (wp: WeaponItem) => wp.skills ?? []),
+        essence: new FilterSelector(params.essence, (wp: WeaponItem) => getEssence(wp.id))
     };
 }
 
@@ -261,20 +363,6 @@ export function getEquipmentFilters(): EquipmentFilters {
         stats_2: new GroupedFilterSelector([], item => item.displayAttr.length >= 4 ? item.displayAttr[2].attrType : "NoAttr"),
         stats_3: new GroupedFilterSelector([], item => item.displayAttr.length >= 2 ? item.displayAttr.at(-1).attrType : "NoAttr"),
     };
-}
-
-export function getEnemyFilters(): EnemyFilterOptions {
-    return {
-        rarity: [6, 5, 4, 3]
-    };
-}
-
-export function getOperatorSortOptions(): OperatorSortOption[] {
-    return ["rarity", "class", "element", "weapon"];
-}
-
-export function getWeaponSortOptions(): WeaponSortOption[] {
-    return ["rarity", "type"];
 }
 
 export function getDefaultEnemySortParams(): EnemySortParams {
@@ -504,24 +592,29 @@ export function getFoodFilters(): FoodFilters {
     };
 }
 
-export const equipmentFilters: Writable<EquipmentSelectedFilters> = writable({});
 export const equipmentSortParams: Writable<EquipmentSortParams> = createPersistentStore("equipmentSortParams", getDefaultEquipmentSortParams());
 export const equipmentSearch: Writable<string> = writable("");
 export const equipmentGroupMode: Writable<boolean> = createPersistentStore("equipmentGroupMode", true);
 export const equipmentGroupOption: Writable<EquipmentGroupOption> = createPersistentStore("equipmentGroupOption", "pack");
 export const equipmentGroupSort: Writable<boolean> = createPersistentStore("equipmentGroupSort", false);
 
-export const weaponFilters: Writable<WeaponSelectedFilters> = writable({});
+export const weaponSortParams: Writable<WeaponSortParams> = createPersistentStore("weaponSortParams", getDefaultWeaponSortParams());
 export const weaponSearch: Writable<string> = writable("");
 export const weaponOwnedOnly: Writable<boolean> = writable(false);
+export const weaponGroupMode: Writable<boolean> = createPersistentStore("weaponGroupMode", false);
+export const weaponGroupOption: Writable<WeaponGroupOption> = createPersistentStore("weaponGroupOption", "inherit_sort");
+export const weaponGroupSort: Writable<boolean> = createPersistentStore("weaponGroupSort", false);
 
-export const essenceWeaponFilters: Writable<WeaponSelectedFilters> = writable({});
+export const essenceWeaponSortParams: Writable<WeaponSortParams> = createPersistentStore("essenceWeaponSortParams", getDefaultWeaponSortParams());
 export const essenceWeaponSearch: Writable<string> = writable("");
 export const essenceWeaponOwnedOnly: Writable<boolean> = writable(false);
 
-export const operatorFilters: Writable<OperatorSelectedFilters> = writable({});
+export const operatorSortParams: Writable<OperatorSortParams> = createPersistentStore("operatorSortParams", getDefaultOperatorSortParams());
 export const operatorSearch: Writable<string> = writable("");
 export const operatorOwnedOnly: Writable<boolean> = writable(false);
+export const operatorGroupMode: Writable<boolean> = createPersistentStore("operatorGroupMode", false);
+export const operatorGroupOption: Writable<OperatorGroupOption> = createPersistentStore("operatorGroupOption", "inherit_sort");
+export const operatorGroupSort: Writable<boolean> = createPersistentStore("operatorGroupSort", false);
 
 export const enemySortParams: Writable<EnemySortParams> = createPersistentStore("enemySortParams", getDefaultEnemySortParams());
 export const enemySearch: Writable<string> = writable("");
