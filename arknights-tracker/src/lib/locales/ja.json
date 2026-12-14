@@ -1023,7 +1023,11 @@
     "updateExpected": "予定",
     "versionLabel": "バージョン {version}",
     "goToChangelog": "更新履歴",
-    "currentGameVersion": "現在のゲームバージョン: {version}"
+    "currentGameVersion": "現在のゲームバージョン: {version}",
+    "siteCreator": "サイト制作者：",
+    "specialThanksPrefix": "特別な感謝を",
+    "specialThanksSuffix": "へ（バックエンド、レシピ・料理ページの刷新、その他多数のプルリクエストに感謝します）。",
+    "thanksSupporters": "そして、サイトを支援してくださっているすべてのサポーターの皆様にも感謝いたします！"
   },
   "characters": {
     "catcher": "キャッチャー",

@@ -1023,7 +1023,11 @@
     "updateExpected": "คาดว่าจะมา",
     "versionLabel": "เวอร์ชัน {version}",
     "goToChangelog": "บันทึกการเปลี่ยนแปลง",
-    "currentGameVersion": "เวอร์ชันเกมปัจจุบัน: {version}"
+    "currentGameVersion": "เวอร์ชันเกมปัจจุบัน: {version}",
+    "siteCreator": "ผู้สร้างเว็บไซต์:",
+    "specialThanksPrefix": "ขอขอบคุณเป็นพิเศษแก่",
+    "specialThanksSuffix": "สำหรับการปรับปรุงแบ็กเอนด์ หน้าสูตรอาหารและอาหาร รวมถึงพูลรีเควสต์อีกมากมาย",
+    "thanksSupporters": "และขอขอบคุณทุกคนที่ช่วยสนับสนุนเว็บไซต์นี้!"
   },
   "characters": {
     "catcher": "แคท​เชอร์",

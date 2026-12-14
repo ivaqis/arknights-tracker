@@ -742,7 +742,11 @@
     "updateExpected": "မျှော်လင့်ထားသည်",
     "versionLabel": "ဗားရှင်း {version}",
     "goToChangelog": "ပြောင်းလဲမှုမှတ်တမ်း",
-    "currentGameVersion": "လက်ရှိ ဂိမ်းဗားရှင်း: {version}"
+    "currentGameVersion": "လက်ရှိ ဂိမ်းဗားရှင်း: {version}",
+    "siteCreator": "Pencipta laman:",
+    "specialThanksPrefix": "Terima kasih khas kepada",
+    "specialThanksSuffix": "atas pengolahan semula backend, halaman resipi dan makanan, serta banyak pull request lain.",
+    "thanksSupporters": "Dan terima kasih kepada semua pihak lain yang menyokong laman ini!"
   },
   "cookies": {
     "title": "Kami menggunakan kuki",

@@ -1201,7 +1201,11 @@
     "updateExpected": "Ожидается",
     "versionLabel": "Версия {version}",
     "goToChangelog": "Список изменений",
-    "currentGameVersion": "Текущая версия игры: {version}"
+    "currentGameVersion": "Текущая версия игры: {version}",
+    "siteCreator": "Создатель сайта:",
+    "specialThanksPrefix": "Отдельное спасибо",
+    "specialThanksSuffix": "за переработку бекенда, странички рецептов, еды и множество других пулл реквестов.",
+    "thanksSupporters": "И спасибо всем остальным саппортерам сайта за поддержку!"
   },
   "characters": {
     "catcher": "Кэтчер",

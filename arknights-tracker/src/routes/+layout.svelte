@@ -631,15 +631,6 @@
 
                         <div class="flex flex-col gap-3 min-w-[200px]">
                             <a
-                                href="https://goyfield-developers.github.io/"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="flex items-center gap-1 text-left text-[15px] text-[#21272C]/80 dark:text-[#B7B6B3] hover:text-black dark:hover:text-white transition-colors"
-                            >
-                                {$t("home.docsTitle")}
-                                <Icon name="sendToLink" class="w-4 h-4" />
-                            </a>
-                            <a
                                 href="https://opendfieldmap.org/"
                                 target="_blank"
                                 rel="noopener noreferrer"

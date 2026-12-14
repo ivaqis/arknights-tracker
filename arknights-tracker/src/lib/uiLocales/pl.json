@@ -742,7 +742,11 @@
     "updateExpected": "Oczekiwana",
     "versionLabel": "Wersja {version}",
     "goToChangelog": "Dziennik zmian",
-    "currentGameVersion": "Aktualna wersja gry: {version}"
+    "currentGameVersion": "Aktualna wersja gry: {version}",
+    "siteCreator": "Twórca strony:",
+    "specialThanksPrefix": "Specjalne podziękowania dla",
+    "specialThanksSuffix": "za przebudowę backendu, stron przepisów i jedzenia oraz wiele innych pull requestów.",
+    "thanksSupporters": "I dziękujemy wszystkim pozostałym osobom wspierającym stronę!"
   },
   "cookies": {
     "title": "Używamy plików cookie",

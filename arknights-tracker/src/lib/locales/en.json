@@ -1197,7 +1197,11 @@
     "updateExpected": "Expected",
     "versionLabel": "Version {version}",
     "goToChangelog": "Changelog",
-    "currentGameVersion": "Current game version: {version}"
+    "currentGameVersion": "Current game version: {version}",
+    "siteCreator": "Site creator:",
+    "specialThanksPrefix": "Special thanks to",
+    "specialThanksSuffix": "for reworking the backend, recipes and food pages, and many other pull requests.",
+    "thanksSupporters": "And thanks to everyone else who supports the site!"
   },
   "characters": {
     "catcher": "Catcher",

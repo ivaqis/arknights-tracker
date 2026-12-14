@@ -742,7 +742,11 @@
     "updateExpected": "Odotettu",
     "versionLabel": "Versio {version}",
     "goToChangelog": "Muutosloki",
-    "currentGameVersion": "Pelin nykyinen versio: {version}"
+    "currentGameVersion": "Pelin nykyinen versio: {version}",
+    "siteCreator": "Sivuston tekijä:",
+    "specialThanksPrefix": "Erityiskiitos",
+    "specialThanksSuffix": "taustajärjestelmän, resepti- ja ruokasivujen uudistamisesta sekä lukuisista muista pull requesteista.",
+    "thanksSupporters": "Ja kiitos kaikille muille, jotka tukevat tätä sivustoa!"
   },
   "cookies": {
     "title": "Käytämme evästeitä",

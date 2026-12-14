@@ -1023,7 +1023,11 @@
     "updateExpected": "예정",
     "versionLabel": "버전 {version}",
     "goToChangelog": "업데이트 내역",
-    "currentGameVersion": "현재 게임 버전: {version}"
+    "currentGameVersion": "현재 게임 버전: {version}",
+    "siteCreator": "사이트 제작자:",
+    "specialThanksPrefix": "특별한 감사를 전합니다 —",
+    "specialThanksSuffix": "(백엔드, 레시피·음식 페이지 개편 및 수많은 풀 리퀘스트에 감사드립니다).",
+    "thanksSupporters": "그리고 사이트를 응원해 주시는 모든 서포터 여러분께도 감사드립니다!"
   },
   "characters": {
     "catcher": "카치르",

@@ -742,7 +742,11 @@
     "updateExpected": "متوقع",
     "versionLabel": "الإصدار {version}",
     "goToChangelog": "سجل التغييرات",
-    "currentGameVersion": "إصدار اللعبة الحالي: {version}"
+    "currentGameVersion": "إصدار اللعبة الحالي: {version}",
+    "siteCreator": "منشئ الموقع:",
+    "specialThanksPrefix": "شكر خاص لـ",
+    "specialThanksSuffix": "لإعادة تطوير الواجهة الخلفية وصفحتي الوصفات والطعام والعديد من طلبات الدمج الأخرى.",
+    "thanksSupporters": "وشكراً لكل من يساهم في دعم هذا الموقع!"
   },
   "cookies": {
     "title": "نحن نستخدم ملفات تعريف الارتباط",
