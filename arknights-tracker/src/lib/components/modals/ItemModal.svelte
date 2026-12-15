@@ -210,6 +210,70 @@
     $: itemDecoDesc = isWeapon ? "" : currentItemLocale?.decoDesc || "";
     $: obtainWays = isWeapon ? [] : currentItemLocale?.obtainWays || [];
 
+    $: isProfileTheme = Boolean(itemId && itemId.startsWith("business_card_topic_"));
+    $: isPortrait = Boolean(itemId && itemId.startsWith("item_user_avatar_"));
+    $: isPhotoSticker = Boolean(itemId && itemId.startsWith("item_shot_sticker_"));
+    $: isSquarePreview = isPortrait || isPhotoSticker;
+    $: previewArtUrl = (() => {
+        if (!itemId) return "";
+        if (isProfileTheme) return `/images/profileThemes/${itemId}.webp`;
+        if (isPortrait) return `/images/portraits/${itemId}.png`;
+        if (isPhotoSticker) return `/images/photoStickers/${itemId}.png`;
+        return "";
+    })();
+
+    let previewArtCopied = false;
+    let previewArtZoomed = false;
+    let previewArtFailed = false;
+
+    $: if (itemId || !isOpen) {
+        previewArtCopied = false;
+        previewArtZoomed = false;
+        previewArtFailed = false;
+    }
+
+    async function copyPreviewArt() {
+        if (!previewArtUrl) return;
+        try {
+            const response = await fetch(previewArtUrl);
+            let blob = await response.blob();
+            if (blob.type !== "image/png") {
+                const bitmap = await createImageBitmap(blob);
+                const canvas = document.createElement("canvas");
+                canvas.width = bitmap.width;
+                canvas.height = bitmap.height;
+                const ctx = canvas.getContext("2d");
+                ctx?.drawImage(bitmap, 0, 0);
+                bitmap.close();
+                blob = await new Promise<Blob>((resolve, reject) =>
+                    canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("toBlob failed"))), "image/png")
+                );
+            }
+            await navigator.clipboard.write([
+                new ClipboardItem({
+                    "image/png": blob,
+                }),
+            ]);
+            previewArtCopied = true;
+            setTimeout(() => {
+                previewArtCopied = false;
+            }, 2000);
+        } catch (err) {
+            console.error("Error copying:", err);
+        }
+    }
+
+    function downloadPreviewArt() {
+        if (!previewArtUrl || !itemId) return;
+        const ext = previewArtUrl.endsWith(".webp") ? "webp" : "png";
+        const link = document.createElement("a");
+        link.href = previewArtUrl;
+        link.download = `${itemId}.${ext}`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+
     $: foodEffectDesc = (() => {
         if (!foodItem || !currentFoodLocale?.desc) return "";
         const parser = new RichTextParamParser((key) => foodItem.getValue(key));
@@ -1547,6 +1611,84 @@
                     </div>
                 </div>
             {/if}
+            {#if previewArtUrl && !previewArtFailed}
+                <div class="border-t border-gray-200 dark:border-[#444444] pt-4 flex flex-col gap-2">
+                    <div
+                        role="button"
+                        tabindex="0"
+                        class="relative rounded-xl {isPhotoSticker ? 'bg-[#262626] dark:bg-[#1E1E1E]' : 'bg-gray-100 dark:bg-[#1E1E1E]'} border border-gray-200 dark:border-[#444444] overflow-hidden cursor-zoom-in flex items-center justify-center {isSquarePreview ? 'py-5 px-4' : ''}"
+                        on:click={() => (previewArtZoomed = true)}
+                        on:keydown={(e) =>
+                            (e.key === "Enter" || e.key === " ") &&
+                            (previewArtZoomed = true)}
+                    >
+                        <img
+                            src={previewArtUrl}
+                            alt={itemName}
+                            class="{isSquarePreview
+                                ? 'w-40 h-40 rounded-lg object-contain'
+                                : 'w-full h-auto rounded-lg object-contain'} select-none"
+                            on:error={() => (previewArtFailed = true)}
+                        />
+
+                        <div class="absolute top-2.5 right-2.5 z-20 flex items-center gap-1.5">
+                            <button
+                                type="button"
+                                class="flex items-center justify-center w-8 h-8 bg-black/60 hover:bg-[#FFD800] text-white hover:text-black backdrop-blur rounded-full transition-all duration-200 shadow-md cursor-pointer"
+                                on:click|stopPropagation={copyPreviewArt}
+                            >
+                                {#if previewArtCopied}
+                                    <Icon name="success" class="w-3.5 h-3.5 text-yellow-400" />
+                                {:else}
+                                    <Icon name="copy" class="w-4 h-4" />
+                                {/if}
+                            </button>
+
+                            <button
+                                type="button"
+                                class="flex items-center justify-center w-8 h-8 bg-black/60 hover:bg-[#FFD800] text-white hover:text-black backdrop-blur rounded-full transition-all duration-200 shadow-md cursor-pointer"
+                                on:click|stopPropagation={downloadPreviewArt}
+                            >
+                                <Icon name="import" class="w-4 h-4" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            {/if}
         </div>
     </div>
 </Modal>
+
+{#if previewArtZoomed && previewArtUrl}
+    <div
+        role="dialog"
+        aria-modal="true"
+        tabindex="-1"
+        class="md:ml-[var(--sb-w)] fixed inset-0 z-[100010] flex items-center justify-center bg-black/90 backdrop-blur-md p-4 md:p-10 animate-fadeIn outline-none cursor-zoom-out overflow-hidden"
+        on:click={() => (previewArtZoomed = false)}
+        on:keydown={(e) =>
+            (e.key === "Enter" || e.key === "Escape" || e.key === " ") &&
+            (previewArtZoomed = false)}
+    >
+        <div
+            role="presentation"
+            class="relative max-w-full max-h-[90vh] flex items-center justify-center cursor-auto"
+            on:click|stopPropagation
+            on:keydown|stopPropagation
+        >
+            <img
+                src={previewArtUrl}
+                alt={itemName}
+                class="max-w-full max-h-[85vh] object-contain rounded-lg drop-shadow-2xl select-none"
+            />
+
+            <button
+                type="button"
+                class="absolute -top-4 -right-4 md:top-4 md:right-4 p-3 bg-black/40 hover:bg-[#FFD800] text-white hover:text-black rounded-full transition-colors backdrop-blur-sm z-10 shadow-lg cursor-pointer"
+                on:click={() => (previewArtZoomed = false)}
+            >
+                <Icon name="close" class="w-6 h-6" />
+            </button>
+        </div>
+    </div>
+{/if}
