@@ -1,6 +1,7 @@
 import { browser } from '$app/environment';
 import { writable } from 'svelte/store';
 import { achievements, type AchievementData } from '$lib/data/achievements';
+import { readCompressedJson, writeCompressedJson } from '$lib/utils/pullStorage';
 
 export interface TrackedAchievement {
     level: number;
@@ -34,9 +35,9 @@ const nameToAchievementIdMap: Record<string, string> = (() => {
 function loadInitialData(): Record<string, TrackedAchievement> {
     if (!browser) return {};
     try {
-        const stored = localStorage.getItem(STORAGE_KEY);
-        if (stored) {
-            return JSON.parse(stored);
+        const stored = readCompressedJson(STORAGE_KEY);
+        if (stored && typeof stored === 'object') {
+            return stored;
         }
     } catch (e) {}
     return {};
@@ -47,7 +48,7 @@ export const achievementStore = writable<Record<string, TrackedAchievement>>(loa
 if (browser) {
     achievementStore.subscribe((value) => {
         try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(value));
+            writeCompressedJson(STORAGE_KEY, value);
         } catch (e) {}
     });
 }

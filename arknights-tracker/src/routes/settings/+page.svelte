@@ -23,6 +23,7 @@
     import { get } from "svelte/store";
     import { fade } from "svelte/transition";
     import { formatDate } from "$lib/utils/dateUtils";
+    import { compactLegacyPullStorage, readAccountPullData, writeAccountPullData } from "$lib/utils/pullStorage";
 
     let showCacheModal = false;
     let isEmailVisible = false;
@@ -174,22 +175,17 @@
             };
 
             currentAccounts.forEach((acc) => {
-                const key = `ark_tracker_data_${acc.id}`;
-                const rawData = localStorage.getItem(key);
-                if (rawData) {
-                    try {
-                        fullBackup.data[acc.id] = JSON.parse(rawData);
-                    } catch (e) {
-                        console.error(
-                            `Error exporting data for account ${acc.id}`,
-                            e,
-                        );
-                        fullBackup.data[acc.id] = {
-                            standard: { pulls: [], stats: {} },
-                        };
-                    }
-                } else {
-                    fullBackup.data[acc.id] = null;
+                try {
+                    const parsed = readAccountPullData(acc.id);
+                    fullBackup.data[acc.id] = parsed ?? null;
+                } catch (e) {
+                    console.error(
+                        `Error exporting data for account ${acc.id}`,
+                        e,
+                    );
+                    fullBackup.data[acc.id] = {
+                        standard: { pulls: [], stats: {} },
+                    };
                 }
             });
 
@@ -276,13 +272,10 @@
         if (!importedJsonData) return;
 
         try {
+            compactLegacyPullStorage();
             Object.entries(importedJsonData.data).forEach(
                 ([accId, accData]) => {
-                    if (accData)
-                        localStorage.setItem(
-                            `ark_tracker_data_${accId}`,
-                            JSON.stringify(accData),
-                        );
+                    if (accData) writeAccountPullData(accId, accData);
                 },
             );
             accountStore.accounts.set(importedJsonData.meta.accounts);
