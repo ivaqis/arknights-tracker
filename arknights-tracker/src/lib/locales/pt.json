@@ -3566,7 +3566,7 @@
     "item_shot_sticker_channel_v1d7_3": "Adesivo: Padrão dos Ecos",
     "item_shot_sticker_channel_v1d7_4": "Adesivo: Bastão OriGO-GO",
     "item_shot_sticker_channel_v1d7_5": "Adesivo: Coroa Metal Scar",
-    "item_spaceship_exhibits_mushroom": "Mascote de Cogumelo Luxuosa",
+    "item_spaceship_exhibits_mushroom": "Cogumelo Luxuoso",
     "item_ticketgacha_special_single_lt_1_7_1": "Permissão para CT Garra Selvagem Errante",
     "item_user_avatar_bp_1_7": "Cogumelos Caseiros",
     "item_user_avatar_chr_0040_sweetpie": "Kay",
@@ -3584,7 +3584,11 @@
     "sysbp_wuling_magic_spawner_1_heng_01": "Produtos \"E\"",
     "sysbp_wuling_xiranite_enr_easy_01": "Forja do Equilíbrio: Xiranita Pesada",
     "sysbp_wuling_xiranite_enr_easy_02": "Xiranita Pesada Eficiente",
-    "ticketgacha_special_single_lt_1_7_1": "Permissão para CT Garra Selvagem Errante"
+    "ticketgacha_special_single_lt_1_7_1": "Permissão para CT Garra Selvagem Errante",
+    "item_activity_cardgame_token_1": "Pagapel Cenoura",
+    "item_cardgame_gold_1": "Ouro de Bruxa",
+    "item_charpotentialup_chr_0039_mimino": "Símbolo de Mimino",
+    "item_user_avatar_chr_0039_mimino": "Mimino"
   },
   "buildingNames": {
     "component_mc_1": "Unidade de Montagem",

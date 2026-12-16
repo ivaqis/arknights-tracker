@@ -753,6 +753,18 @@ export const weapons = {
       "burst"
     ]
   },
+  "starOfTomorrow": {
+    "id": "starOfTomorrow",
+    "gameId": "wpn_pistol_0013",
+    "name": "Star of Tomorrow",
+    "rarity": 5,
+    "weapon": "handcannon",
+    "skills": [
+      "attr_str",
+      "attr_usp",
+      "force"
+    ]
+  },
   "tarr11": {
     "id": "tarr11",
     "gameId": "wpn_sword_0003",
@@ -1027,27 +1039,5 @@ export const weapons = {
       "attr_physpell",
       "force"
     ]
-  },
-  "starOfTomorrow": {
-    "id": "starOfTomorrow",
-    "gameId": "wpn_pistol_0013",
-    "name": "Star of Tomorrow",
-    "rarity": 5,
-    "weapon": "handcannon",
-    "skills": [
-      "attr_str",
-      "attr_usp",
-      "force"
-    ],
-    "materials": [
-      "item_weapon_break_low",
-      "item_plant_spcstone_1_1",
-      "item_plant_spcstone_1_2",
-      "item_weapon_break_high",
-      "item_plant_spcstone_1_3",
-      "item_plant_spcstone_2_3",
-      "item_char_skill_specialize_6"
-    ],
-    "isForesight": true
   }
 };

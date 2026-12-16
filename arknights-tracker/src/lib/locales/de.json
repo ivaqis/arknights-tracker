@@ -3566,7 +3566,7 @@
     "item_shot_sticker_channel_v1d7_3": "Sticker: Muster der Echos",
     "item_shot_sticker_channel_v1d7_4": "Sticker: OriGO-GO-Stab",
     "item_shot_sticker_channel_v1d7_5": "Sticker: Schartige Metallkrone",
-    "item_spaceship_exhibits_mushroom": "Luxuriöses Pilzmaskottchen",
+    "item_spaceship_exhibits_mushroom": "Luxuriöser Pilz",
     "item_ticketgacha_special_single_lt_1_7_1": "„Wandernde Wildpfote“-RK-Genehmigung",
     "item_user_avatar_bp_1_7": "Einheimische Pilze",
     "item_user_avatar_chr_0040_sweetpie": "Kay",
@@ -3584,7 +3584,11 @@
     "sysbp_wuling_magic_spawner_1_heng_01": "„E“-Produkte",
     "sysbp_wuling_xiranite_enr_easy_01": "Schmiede des Equilibriums: Schweres Xiranit",
     "sysbp_wuling_xiranite_enr_easy_02": "Effizientes schweres Xiranit",
-    "ticketgacha_special_single_lt_1_7_1": "„Wandernde Wildpfote“-RK-Genehmigung"
+    "ticketgacha_special_single_lt_1_7_1": "„Wandernde Wildpfote“-RK-Genehmigung",
+    "item_activity_cardgame_token_1": "Karottenscheyn",
+    "item_cardgame_gold_1": "Hexengeld",
+    "item_charpotentialup_chr_0039_mimino": "Miminos Token",
+    "item_user_avatar_chr_0039_mimino": "Mimino"
   },
   "buildingNames": {
     "component_mc_1": "Einpasseinheit",

@@ -3605,7 +3605,7 @@
     "item_shot_sticker_channel_v1d7_3": "Nhãn Dán: Họa Tiết Vọng Âm",
     "item_shot_sticker_channel_v1d7_4": "Nhãn Dán: Que Cổ Vũ OriGO-GO",
     "item_shot_sticker_channel_v1d7_5": "Nhãn Dán: Vương Miện Sẹo Kim Loại",
-    "item_spaceship_exhibits_mushroom": "Linh Vật Nấm Sang Trọng",
+    "item_spaceship_exhibits_mushroom": "Nấm Xa Hoa",
     "item_ticketgacha_special_single_lt_1_7_1": "Vé Chiêu Mộ Thám Hiểm Hoang Dã",
     "item_user_avatar_bp_1_7": "Nấm Thân Thiện",
     "item_user_avatar_chr_0040_sweetpie": "Kay",
@@ -3623,7 +3623,11 @@
     "sysbp_wuling_magic_spawner_1_heng_01": "Sản Phẩm \"E\"",
     "sysbp_wuling_xiranite_enr_easy_01": "Lò Cân Bằng: Xiranite Nặng",
     "sysbp_wuling_xiranite_enr_easy_02": "Xiranite Nặng Hiệu Quả",
-    "ticketgacha_special_single_lt_1_7_1": "Vé Chiêu Mộ Thám Hiểm Hoang Dã"
+    "ticketgacha_special_single_lt_1_7_1": "Vé Chiêu Mộ Thám Hiểm Hoang Dã",
+    "item_activity_cardgame_token_1": "Tiền Giấy Cà Rốt",
+    "item_cardgame_gold_1": "Phù Tệ",
+    "item_charpotentialup_chr_0039_mimino": "Tín Vật của Mimino",
+    "item_user_avatar_chr_0039_mimino": "Mimino"
   },
   "buildingNames": {
     "component_mc_1": "Máy Lắp Ráp",

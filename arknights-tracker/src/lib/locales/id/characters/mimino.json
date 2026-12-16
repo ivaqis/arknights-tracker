@@ -1,0 +1,578 @@
+{
+  "baseInfo": {
+    "tags": [
+      "Protect",
+      "Vulnerable",
+      "Amp"
+    ],
+    "behaviourHateTags": [
+      "Fesyen"
+    ],
+    "behaviourUnavailableTags": [],
+    "blocTag": "United Workers’ Syndicates of Talos II",
+    "expertTags": [
+      "Teknik Tempur",
+      "Kondisi Tubuh"
+    ],
+    "giftPreferTags": [
+      "Pilihan Wisatawan Wuling"
+    ],
+    "hobbyTags": [
+      "Olahraga",
+      "Teknologi"
+    ],
+    "raceTag": "Feline"
+  },
+  "skills": {
+    "basicAttack": {
+      "name": "CQB Tactics",
+      "description": "SERANGAN DASAR: \nSerangan dengan maksimum 5 tahap yang akan menimbulkan <@ba.pd>Physical DMG</>. Jika digunakan oleh operator terkontrol, <#ba.lastcombo>Final Strike</> juga akan menimbulkan <@ba.poise>{poise:0}</> Stagger. \n\nSERANGAN MENUKIK: \nSerangan dasar yang dilancarkan sambil melayang akan menjadi serangan menukik yang akan menimbulkan <@ba.pd>Physical DMG</> kepada musuh di sekitar. \n\nPENUNTAS: \nSerangan dasar yang dilancarkan di dekat musuh yang terkena Staggered akan menjadi serangan penuntas yang akan menimbulkan <@ba.pd>Physical DMG</> sangat besar dan memulihkan sebagian SP.",
+      "batkSeq1Multiplier": "Pengganda BATK SEQ 1",
+      "batkSeq2Multiplier": "Pengganda BATK SEQ 2",
+      "batkSeq3Multiplier": "Pengganda BATK SEQ 3",
+      "batkSeq4Multiplier": "Pengganda BATK SEQ 4",
+      "batkSeq5Multiplier": "Pengganda BATK SEQ 5",
+      "finisherAtkMultiplier": "Pengganda ATK Penuntas",
+      "diveAtkMultiplier": "Pengganda ATK Menukik"
+    },
+    "battleSkill": {
+      "name": "Counter-Assault Tactic",
+      "description": "Skill tarung ini punya 2 gerakan berbeda jika dilancarkan secara berurutan. GERAKAN 1 Skill Tarung adalah <@ba.key>Penandaan Zona</>.\n<@ba.key>GERAKAN 1 - Penandaan Zona</>: Butuh <@ba.vup>100</> SP. Mimino akan melemparkan <@ba.key>Defender Portabel</> yang akan menempel pada target untuk sementara. Jika melancarkan skill ini, <@ba.vup>50</> SP akan <#ba.return>dikembalikan</> dan skill tarung akan berubah menjadi <@ba.key>GERAKAN 2 - Pembersihan Zona</> untuk sementara.\nSaat <@ba.key>Defender Portabel</> menempel pada target, skill kombo <@ba.key>Concentrating Fusillade</> bisa memperkuat dan memicu <@ba.key>Defender Portabel</>. <@ba.key>Defender Portabel</> yang diperkuat kemudian meledak setelah jeda 1,5 dtk untuk membuat <@ba.key>Zona DEF Bersenjata</>, serta menimbulkan <@ba.pd>Physical DMG</> sangat besar dan mengakibatkan 1 tumpuk <#ba.noguard>Vulnerability</> kepada musuh dalam area efek (AOE) besar.\n<@ba.key>GERAKAN 2 - Pembersihan Zona</>: Butuh <@ba.vup>50</> SP. Mimino akan meledakkan <@ba.key>Defender Portabel</> untuk membuat <@ba.key>Zona DEF Sementara</>, serta menimbulkan <@ba.pd>Physical DMG</> dan mengakibatkan 1 tumpuk <#ba.noguard>Vulnerability</> kepada musuh dalam AOE kecil.\nOperator yang memasuki <@ba.key>Zona DEF Sementara</> atau <@ba.key>Zona DEF Bersenjata</> akan mendapatkan <#ba.guard>Protection</> dan <#ba.physicalenhance>Physical Amp</>.\n<@ba.info>Jika gagal mengenai musuh, Defender Portabel akan langsung meledak dan menimbulkan Physical DMG dan mengakibatkan 1 tumpuk Vulnerability kepada musuh dalam AOE kecil, serta membuat Zona DEF Sementara.</>",
+      "portableDefenderDmgMultiplier": "Pengganda DMG Defender Portabel",
+      "portableDefenderStagger": "Stagger Defender Portabel",
+      "baseProtection": "Protection Dasar",
+      "basePhysicalAmp": "Physical Amp Dasar",
+      "enhancedPortableDefenderDmgMultiplier": "Penambahan Pengganda DMG Defender Portabel",
+      "enhancedPortableDefenderProtection": "Penambahan Protection Defender Portabel",
+      "enhancedPortableDefenderPhysicalAmp": "Penambahan Physical Amp Defender Portabel",
+      "tempDefzoneDurationS": "Durasi Zona DEF Sementara (dtk)",
+      "armedDefzoneDurationS": "Durasi Zona DEF Bersenjata (dtk)"
+    },
+    "comboSkill": {
+      "name": "Concentrating Fusillade",
+      "description": "PEMICU KOMBO: Saat mengakibatkan <#ba.airborne>Lift</>, <#ba.knockdown>Knock Down</>, <#ba.frozen>Solidification</>, atau <#ba.static>Immobilization</> kepada musuh yang sudah ditempeli <@ba.key>Defender Portabel</>.\nMimino akan melepaskan rentetan tembakan beruntun dengan <@ba.key>Senapan Putar “Peacekeeper”</> miliknya untuk menimbulkan <@ba.pd>Physical DMG</>, lalu memperkuat dan menembak jatuh <@ba.key>Defender Portabel</> yang menempel pada musuh.",
+      "dmgMultiplier": "Pengganda DMG",
+      "stagger": "Stagger",
+      "ultimateEnergyGain": "Perolehan Energi Ultimate"
+    },
+    "ultimate": {
+      "name": "Direct LoS Firing",
+      "description": "Mimino akan menerjang ke depan dan mengakibatkan Force <#ba.airborne>Lift</> serta <#ba.physicalvul>Physical Susceptibility</> sementara kepada target di depannya. Lalu, dia akan melepaskan rentetan tembakan beruntun dengan <@ba.key>Senapan Putar “Peacekeeper”</> miliknya untuk menimbulkan <@ba.pd>Physical DMG</>. Atribut Will akan meningkatkan efek <#ba.physicalvul>Physical Susceptibility</> itu.",
+      "dmgMultiplier": "Pengganda DMG",
+      "stagger": "Stagger",
+      "basePhysicalSusceptibility": "Physical Susceptibility Dasar",
+      "durationS": "Durasi (dtk)",
+      "susceptibilityIncreasePerWill": "Peningkatan Susceptibility per Will",
+      "maxSusceptibilityFromWill": "Susceptibility Maks dari Will"
+    },
+    "indicator": {
+      "levels": [
+        "Strength Operator +10.",
+        "Strength Operator +15.",
+        "Strength Operator +15.",
+        "Strength Operator +20."
+      ],
+      "name": "Forged"
+    },
+    "talent1": {
+      "levels": [
+        "Operator terkontrol yang memasuki <@ba.key>Zona DEF Sementara</> dan <@ba.key>Zona DEF Bersenjata</> akan mendapatkan tambahan Regenerasi Stamina <@ba.vup>+{DashRecover_scale:0%}</>.",
+        "Operator terkontrol yang memasuki <@ba.key>Zona DEF Sementara</> dan <@ba.key>Zona DEF Bersenjata</> akan mendapatkan tambahan Regenerasi Stamina <@ba.vup>+{DashRecover_scale:0%}</>."
+      ],
+      "name": "Pre-Ops Mobilization"
+    },
+    "talent2": {
+      "levels": [
+        "<@ba.key>Zona DEF Sementara</> dan <@ba.key>Zona DEF Bersenjata</> akan memberikan <#ba.guard>Protection</> dengan bonus sebesar <@ba.vup>+{Shelter_scale:0%}</>. Setelah operator meninggalkan <@ba.key>Zona DEF Sementara</> atau <@ba.key>Zona DEF Bersenjata</>, efek Zona DEF akan bertahan selama <@ba.vup>{delaytime:0.0}</> dtk.",
+        "<@ba.key>Zona DEF Sementara</> dan <@ba.key>Zona DEF Bersenjata</> akan memberikan <#ba.guard>Protection</> dengan bonus sebesar <@ba.vup>+{Shelter_scale:0%}</>. Setelah operator meninggalkan <@ba.key>Zona DEF Sementara</> atau <@ba.key>Zona DEF Bersenjata</>, efek Zona DEF akan bertahan selama <@ba.vup>{delaytime:0.0}</> dtk."
+      ],
+      "name": "Expertise Honing"
+    },
+    "baseSkill1": {
+      "levels": [
+        "Saat ditugaskan ke Ruang Pertumbuhan, Penurunan Suasana Hati semua operator di dalamnya akan melambat sebesar 10%",
+        "Saat ditugaskan ke Ruang Pertumbuhan, Penurunan Suasana Hati semua operator di dalamnya akan melambat sebesar 14%"
+      ],
+      "name": "Glorious is the Laborer"
+    },
+    "baseSkill2": {
+      "levels": [
+        "Saat ditugaskan ke Nexus Kontrol, Regen Suasana Hati semua operator akan meningkat sebesar +12%",
+        "Saat ditugaskan ke Nexus Kontrol, Regen Suasana Hati semua operator akan meningkat sebesar +16%"
+      ],
+      "name": "Victory Through Unity"
+    },
+    "files": {
+      "main": "NAMA SANDI: Mimino \nGENDER: Perempuan \nAUTENTIKASI: United Workers’ Syndicates of Talos II \nTANGGAL LAHIR: 29 Maret \nRAS: Feline \n[STATUS INFEKSI ORIPATI] \nNegatif Oripati, berdasarkan laporan pemeriksaan medis. \n\n[PEMERIKSAAN FISIK TERPADU] \nKEKUATAN FISIOLOGIS: Normal \nKEMAMPUAN TEMPUR: Sangat Baik \nKECERDASAN TAKTIS: Sangat Baik \nASIMILASI ORIGINIUM ARTS: Normal",
+      "humanResources": "Mimino, nama asli Magdaline Kryukova, merupakan anggota Penjaga Pekerja dari United Workers’ Syndicates of Talos II. Saat ini, dia sudah memperoleh persetujuan dari Komite Kementerian Pusat untuk menjalani magang di Endfield Industries, membantu personel terkait dalam pengawasan keamanan dan operasi tempur khusus. \n\nMimino lahir di Lembah IV, kemudian pindah kembali bersama kedua orang tuanya yang berprofesi sebagai arsitek ke “Mat’ Gorodov”, Simonch dari UWST. Sejak kecil, dia merupakan murid berprestasi dengan nilai dan perilaku yang sangat baik, hingga kemudian menjadi salah satu anggota elite termuda di Penjaga Pekerja. Walau kemudian tak terpilih dalam pelatihan praktik sebelum keberangkatannya ke Front Utara, dia tak patah semangat. Sebaliknya, dia berinisiatif mengajukan permohonan agar bisa kembali ke Lembah IV untuk berpartisipasi dan membantu kegiatan magang di Endfield. Lewat percakapan dengannya, kami mendapati bahwa Mimino ternyata sudah mengenal kisah-kisah tentang Endministrator sejak kecil. Walau agak ... dilebih-lebihkan, kisah-kisah itu tampaknya sudah menjadi motivasi terbesarnya untuk terus belajar dan berkembang. Mungkin pola pikirnya saat menangani pekerjaan sehari-hari dan berinteraksi dengan orang lain belum sematang yang dia tunjukkan saat menghadapi ujian dan pertempuran. Tapi di luar itu, Mimino adalah seorang pejuang sekaligus penyelenggara kegiatan dengan potensi yang sangat besar. Selama semua orang bisa memaklumi sifatnya yang sederhana dan agak keras kepala, serta sikapnya yang terlalu serius dalam melakukan berbagai hal, dia akan menjadi rekan yang baik. \n—Martin Marvin Malen, Asisten, Divisi SDM, Endfield Industries",
+      "file1": "[Catatan yang terselip dalam berkas personel Mimino] \nInstruktur: Santai saja, Nak .... Ini cuma tanya jawab sederhana. Tak perlu sekaku itu. \nMagdaline: Ini sudah jadi kebiasaanku, Kapten. \nInstruktur: Tak perlu memanggilku Kapten juga. Aku cuma pengajar yang mendadak dipanggil untuk kerja lembur, dan kau sendiri juga belum jadi anggota Penjaga Pekerja. Aku tahu kau sudah mengajukan lamaran, tapi setidaknya untuk saat ini, itu belum pasti. \nMagdaline: Baik, Pak. \nInstruktur: Bahkan aku harus mencatatnya sendiri .... Baiklah, sebutkan nama, usia, identitas, dan apa yang sudah kaulakukan. \nMagdaline: Magdaline Kryukova, enam belas tahun, murid. Selama festival ini ... aku membantu Biro Sekuriti menjaga ketertiban. \nInstruktur: Harusnya aku tak perlu repot-repot bertanya. Lagi pula, kau lumayan terkenal di sekolah. Aksimu tadi siang bahkan sudah masuk berita utama .... “Menjaga ketertiban”, ya? Pandai sekali bicaramu. \nMagdaline: Pak, aku cuma melakukan apa yang dianjurkan dalam buku panduan siswa saat melihat seseorang ditindas. \nInstruktur: Buku panduan tak menganjurkanmu untuk menghajar mereka bertiga sampai babak belur, Magdaline. Beberapa di antara mereka bahkan bisa mengalami cacat permanen! \nMagdaline: Sekolah tak pernah mengajariku untuk tak melukai lawan saat berkelahi, Pak. \nInstruktur: Tapi, kekerasan tak akan menyelesaikan masalah. \nMagdaline: Cuma peningkatan kualitas pendidikan yang bisa menyelesaikan masalah ini. Akan kutunggu, Pak. \nInstruktur: Jadi, bisakah kaujelaskan kenapa kau sampai memilih jalan kekerasan, Magdaline? \nMagdaline: Baik, Pak. Mereka yang ditindas itu semuanya datang dari luar kota khusus untuk menghadiri festival ini. Lalu, kedua pria itu sengaja menghampiri mereka untuk mencari keributan, keduanya jelas sedang mabuk berat. Sedangkan yang satunya lagi, Bapak lihat gaya rambut dan pakaiannya? \nInstruktur: Kau tak boleh menilai seseorang dari penampilannya saja, Magdaline. \nMagdaline: Tapi, bukankah festival ini secara tegas melarang orang-orang yang berperilaku tidak pantas dan berpenampilan tidak rapi untuk masuk? \nInstruktur: Kalau begitu, apa kau tahu siapa ketiga orang itu sebenarnya? \nMagdaline: Apa aku boleh tahu, Pak? \nInstruktur: Lupakan saja. Kalau tahu, mungkin kau malah akan jadi bangga. \nMagdaline: Aku pasti akan bangga, Pak. Dengan memakai seragam sekolah ini, orang-orang bisa langsung tahu bahwa aku adalah murid setempat, jadi aku harus memberikan teladan yang baik. \nInstruktur: Biar kuganti pertanyaanku. Apa kau benar-benar berniat menolong orang lain, atau cuma memanfaatkan kesempatan ini untuk melampiaskan emosi dan menikmatinya? Sejujurnya, dalam posisiku, aku sudah lihat cukup banyak siswa berprestasi sepertimu—terlalu menahan diri, memendam kecenderungan untuk melakukan kekerasan, beberapa bahkan jauh lebih berbahaya. \nMagdaline: Bapak bisa memeriksa nilai tes psikologiku, Pak. Tapi, harus kuakui, aku memang sangat benci situasi seperti itu. Aku benci melihat semua orang di sekitar awalnya diam saja, aku benci anak-anak yang ditindas tak berani melawan, dan aku benci saat ketiga berandal itu bilang, “Orang luar cuma makan hasil bumi Simonch, sekarang giliran kami memungut pajak,” masih ada orang-orang di dekat sana yang ikut tertawa. \nInstruktur: Jadi, kau tak sekadar memukuli ketiga orang itu, ‘kan? \nMagdaline: Ya .... Kuharap mereka mengerti aku memihak siapa. \nInstruktur: Menurutmu, siapa yang kaubela? \nMagdaline: Atas nama mereka semua, atas nama sisi “baik” dalam diri mereka. Entah karena nurani atau rasa takut, dengan melakukan ini akan kubangkitkan sisi “baik” itu. Hanya jika semuanya bersatu padu, barulah bisa mewakili semangat UWST. \nInstruktur: Dari mana asalmu tadi? \nMagdaline: Lembah IV, Pak. \nInstruktur: Tampaknya kualitas pendidikan kita memang sudah jauh ditingkatkan. Atau mungkin Lembah IV memang tempat yang luar biasa, aku sudah merasakannya sendiri sejak lama. Baiklah, cukup untuk pertanyaan hari ini. Kembalilah ke asramamu dan tunggu kabar selanjutnya. Ingat, jangan menarik perhatian di jalan. \nMagdaline: Tapi, bukankah hukumanku harusnya langsung dijatuhkan sesuai dengan peraturan, Pak? \nInstruktur: Hukuman? Memangnya aku pernah bilang ini sidang kedisiplinan? Oh, aku belum memperkenalkan diri .... Aku adalah instruktur dari Penjaga Pekerja. Kau mengajukan lamaran sebelumnya, dan karena kebetulan aksimu masuk berita, aku diutus untuk melihat seperti apa dirimu sebenarnya. \nMagdaline: Aku ... aku merasa sangat terhormat. \nInstruktur: Ini pertama kalinya aku melihatmu bereaksi layaknya orang normal, Magdaline. Atau mungkin kupanggil saja dengan nama sandi yang kauajukan kepada kami, “Mimino”. \nMagdaline: Boleh saja! \nInstruktur: Lakukan yang terbaik, Mimino. Ada kesempatan yang sangat istimewa tahun depan. Kalau kinerjamu memuaskan, bisa saja kau dikirim ke Front Utara dan berlatih bersama Order of Steel Oath .... Tunggu, apa itu kabar baik bagimu? \nMagdaline: Sulit membayangkan kabar yang lebih baik dari itu, Instruktur. \nInstruktur: Kau bisa kehilangan nyawa di sana, tahu. Banyak orang bahkan tak berani berangkat. \nMagdaline: Itu malah makin baik, Instruktur.",
+      "file2": "Kau mungkin pernah dengar bahwa di “Mat’ Gorodov”, Simonch kami ini, hambatan terbesar dalam menikmati masa muda bukanlah aksen atau kelas sosial, melainkan aturan permainan kartu yang tak seragam. Banyak penghuni asrama berdebat berlarut-larut soal ini, hingga pada akhirnya tak sempat main satu permainan pun sebelum lulus. Sampai akhirnya Mimino turun tangan. Dia memang sudah lama dikenal dengan julukan itu, sampai banyak orang bahkan tak pernah memanggilnya dengan nama asli. Sebagai pengurus dewan siswa, dia mengumpulkan beberapa pakar permainan kartu. Layaknya menggelar rapat, mereka mendata semua gaya bermain dari seluruh Terra, lalu membandingkannya satu per satu: Ursus, Victoria, dan seterusnya. Setelah itu, mereka menyempurnakan dan memadukan aturan-aturan itu. Sejak saat itu, semua orang bermain menggunakan aturan baru ini, dan aturan itu pun menyebar ke seluruh sekolah menengah pertama. Tapi, Mimino sendiri sama sekali tak tahu cara bermain kartu. Menurutnya, itu karena dia “tak suka sensasi judi”, serta tak bisa menikmati keseruan bertarung melawan orang lain. Sebenarnya, yang benar-benar menyusun aturan itu adalah para pakar tadi. Ya, aku salah satunya. \nLantas, kenapa orang sepertiku yang menempati peringkat terbawah dan cuma malas-malasan seharian mau menyetujuinya? Pertama, tak ada yang bisa mengalahkannya dalam debat. Kedua, tak ada yang bisa mengalahkannya dalam adu fisik. Aku cukup yakin para guru pun belum tentu bisa menang melawannya, setidaknya guru olahraga kami tak bisa. Kami semua menyaksikannya langsung di kelas. Dan ya, dua tahun berselang, aksinya menghajar putra seorang pengawas di sebuah festival bahkan jadi berita utama tahun itu. Masuk akal, ‘kan? \nSetelah lulus dari sekolah menengah pertama, aku mengambil alih pekerjaan ayahku dan bekerja di pabrik. Dari rekan-rekan yang baru masuk pabrik, katanya aturan itu masih populer di sekolah sampai sekarang. Jadi, diseret oleh Mimino untuk mengajari semua orang bermain kartu jadi salah satu dari segelintir hal yang tak terlalu buruk yang pernah kulakukan semasa remaja. Setelah itu, kami berdua putus kontak. Dia tak terlalu peduli dengan teman sekelasnya. Siapa pun teman sekelasnya, baginya sama saja. Aku tak berniat berterima kasih kepadanya cuma karena perkara sepele begitu, tapi setidaknya, mengerahkan kemampuan terbaik untuk meninggalkan jejak dalam suatu kelompok bukanlah hal yang buruk. \n—Annie, teman sekelas Mimino semasa sekolah menengah pertama",
+      "file3": "Memorandum Tinjauan Daftar Pelamar Pelatihan Praktik Garis Depan Penjaga Pekerja\nSubjek: Mimino \nKesimpulan: Disarankan untuk menunda sementara persetujuan kualifikasi pelatihan praktiknya, tapi tetap sisakan satu slot pelatihan khusus untuknya. \nAnak magang Penjaga Pekerja dengan nama sandi “Mimino”, Magdaline Kryukova, meraih hasil keseluruhan yang luar biasa dalam babak tes kualifikasi kali ini, dengan performa yang amat menonjol dalam aspek kebugaran fisik dan tekad bertarung. Pada bagian akhir tes tembak, walau membawa dua senjata dengan daya tembak besar, dia tetap mampu terus menekan musuh simulasi dengan tembakan yang stabil, sebuah pencapaian yang sangat mengesankan. \nDi samping itu, Mimino bersungguh-sungguh dan bertanggung jawab. Dia mengingat tugas dengan baik serta tak pernah terlambat bangun, mempersiapkan perlengkapan, ataupun melapor bertugas. Dia menaati perintah, mengikuti komando, dan tak pernah meninggalkan unit tanpa izin. Selama masa tes, dia tak pernah mengejek atau mengeluhkan rekan tim, serta dengan tulus menghormati dan memercayai setiap rekan seperjuangan sementaranya. Hal ini membuatnya bisa segera bekerja sama dengan rekan tim yang belum dikenalnya setiap saat. Oleh karena itu, kalau dinilai murni berdasarkan performa tempur, Mimino tak diragukan lagi adalah peserta yang paling menonjol dalam tes seleksi pelatihan praktik ini. Bahkan dalam Order of Steel Oath sekalipun, tak diragukan lagi dia akan menjadi bintang muda yang menjanjikan. \nTapi, berdasarkan pengalaman pribadiku, aku tetap menyarankan agar persetujuan kualifikasinya untuk mengikuti pelatihan praktik ini ditunda sementara. Alasannya adalah kelemahan kepribadian yang dia tunjukkan selama tes, yang sudah berulang kali membuatnya melakukan kesalahan serupa. Mimino bertindak terlalu kaku saat menjalankan operasi selama tes. Kekakuan ini bukan ketegasan, melainkan “keras kepala” (maaf karena menggunakan kata yang terlalu terus terang). Walau cerdas dan tanggap, dia terlalu percaya pada prinsip “kegigihan adalah kunci kemenangan” dan jadi sulit menyesuaikan diri. Begitu dalam simulasi dia memutuskan bahwa suatu rute adalah “yang paling benar”, sangat sulit baginya untuk mempertimbangkan perubahan di tengah jalan. Alih-alih menyesuaikan diri dengan keadaan, dia lebih memilih menggertakkan gigi dan bertahan, mengandalkan tekad semata untuk melewati situasi yang tak menguntungkan. Saat menghadapi krisis, reaksi pertamanya selalu menambah daya tembak dan menerjang ke garis paling depan, alih-alih menilai situasi dan mengubah pendekatannya. \nKarena itu, walau dalam tes ini dia mampu mengandalkan kondisi fisiknya untuk membantu timnya melewati krisis dan meraih kemenangan, medan pertempuran yang sesungguhnya tak akan selalu memberinya kesempatan seperti ini. Walau banyak murid melakukan kesalahan serupa karena masih muda, berdasarkan pengamatanku terhadap Mimino di sepanjang tes, hal ini jelas merupakan kebiasaan yang terbentuk dari masa kecilnya (walau peninjauan tak menemukan adanya trauma dalam latar belakangnya). Hal ini tak bisa sepenuhnya diperbaiki hanya dalam satu atau dua operasi. \nAku sama sekali tak meragukan kemampuan tempur maupun tekad Mimino. Malahan, dia menunjukkan kedua hal itu secara berlebihan, sampai-sampai dia tampak ingin menjadikan pengorbanan diri sebagai semacam jawaban atas hidup. Aku sangat khawatir kalau baginya, wilayah utara bukanlah bahaya, melainkan godaan. Dia memang memiliki bakat luar biasa dan potensi besar dalam bertarung, tapi untuk saat ini, harus ada yang memperbaiki kelemahan kepribadian yang terbentuk sejak kecil sebelum kita bisa tenang membiarkannya berkontribusi bagi Sentrapolis di medan pertempuran. \nHal-hal di atas menjadi alasanku mengusulkan agar persetujuan keikutsertaan Mimino dalam pelatihan praktik di utara ditunda sementara. Ini bukan penyangkalan atas kemampuannya, melainkan langkah untuk terus membinanya dan memiliki harapan jangka panjang terhadapnya. Mimino dari Penjaga Pekerja tetap harus menerima pelatihan dan pengawasan sebagai subjek binaan utama, hanya saja arah pembinaannya perlu disesuaikan. Dia harus belajar bahwa tak semua kemenangan perlu dikejar, dan tak setiap pertempuran harus diperjuangkan apa pun pengorbanannya. Musuh yang sesungguhnya di Talos-II tak menyisakan banyak kesempatan bagi kita, jadi dia harus belajar menghargai setiap kesempatan yang ada. \nAku menantikan saat dia kembali mengikuti seleksi berikutnya, ketika dia bisa belajar bertindak dengan mengandalkan kekuatan kelompok tanpa kehilangan kemampuan dan tekadnya, dan dengan demikian meraih kemenangan yang paling gemilang.",
+      "file4": "Pertama kali aku ingat menangis tersedu-sedu adalah saat aku berumur enam tahun. Sebelum itu, aku selalu mengira diriku adalah anak paling pemberani di seluruh Lembah IV. \nKedua orang tuaku adalah arsitek, dan rak buku di rumah dipenuhi tumpukan cetak biru, panduan teknis, serta buku-buku referensi profesi. Berkat pengaruh mereka, sejak kecil aku sudah mengerti sedikit lebih banyak hal dibanding anak-anak sebayaku, dan aku pun suka pamer di hadapan semua orang. Kelak, hanya berbekal hafalan sekadarnya tentang beberapa istilah industri yang tak banyak berguna di lembah dan hampir mustahil ketahuan oleh anak-anak kala itu, aku berhasil meraih status sementara sebagai orang yang bisa memimpin anak-anak dalam petualangan di luar setiap kali Aleeza sedang tidak ada. \nMaka aku pun mulai mempergunakan otoritas itu. Hari itu aku memandu teman-teman ke sebuah pabrik yang letaknya jauh untuk bermain petak umpet. Aku merangkak masuk jauh ke dalam tumpukan pipa dan mendadak tersesat. Tangan dan kakiku tergelincir, lalu aku terjerembap ke sebuah bengkel yang tak kukenal dengan wajah mendarat duluan. Hingga detik ini, aku masih tak bisa mengingat apa aku menangis karena hidungku terasa perih akibat benturan itu, karena takut akan tersesat selamanya dan tak bisa pulang, atau karena takut kalah main petak umpet, lalu diejek oleh anak-anak lain. Entahlah, yang jelas saat itu aku hanya bisa menangis. Aku menangis teramat keras hingga nyaris tak bisa bernapas. \nDi tengah kepanikanku, seseorang berjalan tertatih-tatih menghampiri dari ujung lorong. Aku mengenalinya sebagai “nenek tua penjaga gerbang”. Anak-anak kerap berbisik di belakangnya tentang betapa mengerikannya dia, bahwa anak mana pun yang menyusup tanpa izin akan disekap olehnya di dalam kurungan besi yang konon dihuni oleh tuskbeast buas. Tapi, nyatanya tidak demikian. Di sana hanya ada seekor kuping panjang. Baru saja aku hendak berdiri dan melarikan diri, dia sudah merengkuh tubuhku dengan satu lengan dan membawaku ke pos jaga kecil tempatnya berjaga. Dia menyapu debu yang menempel di badanku. Sebagian debu itu berasal dari ruangan yang sama, yang bau apek dan begitu menyesakkan. \n“Kau anak dari keluarga arsitek yang datang dari Simonch itu, ‘kan? Kok bisa nyasar sampai ke sini?” Dia menatapku. Walau wajahnya tampak tidak ramah, matanya sama sekali tak memancarkan kengerian seperti yang diceritakan. \nKarena aku diam saja, dia merogoh sebutir permen dari sakunya, lalu menyodorkannya ke telapak tanganku. Harusnya kutolak, tapi aku melihat lambang UWST terpasang pada mantel usangnya. Ayah dan Ibu pernah bilang bahwa lambang itu menandakan bahwa dia adalah bagian dari kita. Jadi, kuterima permen itu. Saat rasa manisnya lumer di mulut, rasa perih di hidungku sudah hilang. \nDi tengah hawa hangat yang memancar dari tungku batu bara yang merah membara, dia tersenyum. “Kau mau mendengar sebuah kisah? Kisah tentang Endministrator.” \nItu bukan pertama kalinya aku mendengar nama “Endministrator”. Saat itu, aku sibuk menerka-nerka di mana pernah mendengar nama itu. Karena aku masih belum menjawab, dia pun mulai menceritakan kisahnya. Dia bercerita tentang bagaimana lebih dari seratus tahun yang lalu, ketenteraman dan hiruk-pikuk kehidupan di Sentrapolis dihancurkan oleh Aggelos, dan bagaimana Endministrator memimpin para pejuang heroik itu dalam ekspedisi tersebut, layaknya bilah pedang yang terhunus dari sarungnya, hingga pada akhirnya pengorbanan mereka ditukar dengan kedamaian yang kita nikmati hari ini. Kisah itu diceritakannya dengan sungguh-sungguh dan penuh semangat, membuatku lambat laun hanyut ke dalamnya. Ini bukanlah sesuatu yang bisa dibaca dalam dongeng, ini sesuatu yang benar-benar terjadi di negeri ini! Baru di akhir cerita, aku sangat ingin menyanggah, karena aku tahu betul seberapa besar ukuran Ankhor, sehingga mustahil ada yang bisa menumbangkan dua ribu Ankhor hanya dengan satu tinju. Dulu aku memang pintar, tapi justru karena itulah aku melakukan hal kekanak-kanakan seperti itu. \nSaat itu, dia tak berdebat denganku. Dia hanya menatapku dalam diam, lalu bilang bahwa dia lelah dan ingin istirahat. Saat itu, tungku sudah makin hangat, dan orang tuaku pun datang mencariku untuk membawaku pulang. \nDua tahun berikutnya berlalu. Tugas orang tuaku di lembah sudah selesai. Sebelum pergi, setelah berpamitan kepada Aleeza dan yang lain, nenek tua itu terlintas di benakku. Diam-diam aku bergegas sendirian menuju pabrik untuk menemuinya, tapi ruangan mungil itu ternyata sudah kosong. Angin berembus melewati jendela yang pecah, hanya menyisakan bau apek yang kembali menusuk hidungku. Aku tahu tak ada lagi yang akan menjawab. \nSuatu hari, setelah kembali ke Simonch, aku tak sengaja menceritakan kejadian kecil ini kepada orang tuaku. Mereka berdua saling menatap dalam diam, sebelum ibuku perlahan bilang bahwa nenek tua itu pernah punya seorang anak bernama “Mimino”, yang sudah meninggal dalam serangan “Astarron” sebelumnya. Saat itu, usia anak tersebut mungkin sebaya denganku. Aku merenungkannya sangat lama, dan mendapati betapa banyak hal di dunia ini yang belum bisa kupahami. Sekolah memang tak pernah menguji hal-hal seperti ini, tapi aku tetap merasa sangat kecewa karena tak kunjung menemukan jawabannya. \nTapi, aku tak akan menangis lagi. Bahkan saat mendekap surat pemberitahuan bahwa diriku tak terpilih dalam seleksi pelatihan praktik di utara. Bagaimanapun, dunia ini sangat luas, dan masih ada banyak waktu untuk semuanya. Mungkin suatu hari, setelah Endministrator memulihkan kembali kekuatannya, dia benar-benar bisa menumbangkan dua atau tiga ribu Ankhor sekaligus dalam satu serangan. Atau mungkin aku, dan banyak orang lainnya, bisa membantu mewujudkannya bersama-sama. Dan kelak aku bisa bilang kepada generasi penerus: Itu benar. Itu nyata. Karena aku ada di sana saat itu terjadi. Suatu hari, sejarah akan berubah jadi legenda, dan aku hanya berharap bisa menjadi bagiannya, bagi mereka yang tak selamat dan bagi mereka yang ingin tetap hidup."
+    },
+    "tags": {
+      "expert1": {
+        "name": "Teknik Tempur",
+        "description": "Teknik Tempur: Prajurit Pekerja\n“Angkat senjata kalian, rekan-rekan pekerja! Bersama-sama, akan kita buat setiap Aggelos dan Landbreaker dari selatan hingga utara gemetar!”"
+      },
+      "expert2": {
+        "name": "Kondisi Tubuh",
+        "description": "Kondisi Tubuh: Tak Sebatas Hari Esok\n“Hidupku akan menyatu dengan tanah yang kita pijak! Bajaklah! Bangun di atasnya! Tanah ini akan melahirkan hari esok yang kita impikan.”"
+      },
+      "hobby1": {
+        "name": "Olahraga",
+        "description": "Olahraga: Demi Mat’ Gorodov\nDemi memastikan kemenangan, dia memilih untuk memacu tubuhnya hingga batas ekstrem. “Kegigihan adalah kemenangan.”"
+      },
+      "hobby2": {
+        "name": "Teknologi",
+        "description": "Teknologi: Bintang Penuntun\nSetiap kali merasa tersesat, dia selalu menatap langit, karena dia percaya bahwa teknologi yang membawa umat manusia ke angkasa juga akan membuka jalan menuju masa depan."
+      }
+    },
+    "voiceLines": [
+      {
+        "voId": "chr_0039_mimino_chrbark_squad_01",
+        "title": "Persiapan Operasi 1",
+        "text": "Untuk operasi kita berikutnya, firasatku bilang aku pilihan terbaikmu, ‘kan?"
+      },
+      {
+        "voId": "chr_0039_mimino_chrbark_squad_02",
+        "title": "Persiapan Operasi 2",
+        "text": "Ada yang meminta bantuan tembakan?! Ah .... Oke. Mungkin aku salah dengar."
+      },
+      {
+        "voId": "chr_0039_mimino_chrbark_join_01",
+        "title": "Menambahkan ke Tim 1",
+        "text": "Kau pasti sudah lama menunggu ini! Izinkan aku menunjukkan hasil latihanku selama ini!"
+      },
+      {
+        "voId": "chr_0039_mimino_chrbark_join_02",
+        "title": "Menambahkan ke Tim 2",
+        "text": "Pilihan yang sangat bijak! Atas nama Serikat Sindikat, akan kuberi kau KEADILAN!"
+      },
+      {
+        "voId": "chr_0039_mimino_chrbark_weap_01",
+        "title": "Berganti Senjata",
+        "text": "Aku bisa memodifikasi ini sendiri. Percayalah. Aku dapat nilai sempurna di kursus penyetelan senjata!"
+      },
+      {
+        "voId": "chr_0039_mimino_chrbark_gear_01",
+        "title": "Berganti Gear",
+        "text": "Produk buatanmu ternyata lebih tangguh dari kelihatannya .... Berarti aku tak perlu menahan diri! HEBAAAT!"
+      },
+      {
+        "voId": "chr_0039_mimino_chrup_skill_01",
+        "title": "Aktivasi Nodus Talent",
+        "text": "Mat’ Gorodov, aku sudah selangkah lebih dekat dalam menyelesaikan rencana agungmu!"
+      },
+      {
+        "voId": "chr_0039_mimino_chrup_level_01",
+        "title": "Menonton Rekaman Pertarungan",
+        "text": "Hmm .... Menarik. Akademi tak pernah mengajarkan taktik ini. Aku harus mempelajari semuanya selagi ada kesempatan."
+      },
+      {
+        "voId": "chr_0039_mimino_chrup_promt01_01",
+        "title": "Promosi Operator 1",
+        "text": "Aku sudah dapat banyak penghargaan di sekolah, tapi ini promosi pertamaku di Endfield. Waktunya membagikan kabar ini ke teman-temanku. Mereka pasti akan memberi tahu para pembenciku dan membuat mereka meledak!"
+      },
+      {
+        "voId": "chr_0039_mimino_chrup_promt02_01",
+        "title": "Promosi Operator 2",
+        "text": "Ini kali kedua aku menerima pujian resmi darimu, ‘kan? Harus kukabari keluargaku soal ini. Kalau tidak, mereka akan mengira aku membuat postingan bohong lagi."
+      },
+      {
+        "voId": "chr_0039_mimino_chrup_promt03_01",
+        "title": "Promosi Operator 3",
+        "text": "Luar biasa! Aku akan menulis laporan ke Simonch dan memberi tahu semua orang bahwa aku sudah dapat tiga promosi resmi di tempatmu! Atasanku akan memberi tahu mereka apa artinya ini!"
+      },
+      {
+        "voId": "chr_0039_mimino_chrup_promt04_01",
+        "title": "Promosi Operator 4",
+        "text": "Endmin, kehormatan besar yang kauberikan ini melambangkan kepercayaan dan harapanmu .... Bagus. Ayo kita bertarung bersama di ekspedisi berikutnya. Tak akan ada yang tahu, janji ini khusus untukmu! Tolong jadilah saksi saat aku mewujudkannya!"
+      },
+      {
+        "voId": "chr_0039_mimino_introduce_01",
+        "title": "Operator Siap Bertugas",
+        "text": "Mimino dari United Workers’ Syndicates of Talos II resmi melapor untuk bertugas, Rekan Endministrator. Sesuai surat rekomendasi, aku menantikan tugas tempur yang sudah kausiapkan .... Apa? Kau belum menerima suratnya? Apa-apaan .... Ugh. Tunjukkan saja musuh yang paling merepotkan, biar kubereskan!"
+      },
+      {
+        "voId": "chr_0039_mimino_mono_switch_01",
+        "title": "Siaga 1",
+        "text": "Tugas selesai. Meminta izin untuk operasi tempur berikutnya!"
+      },
+      {
+        "voId": "chr_0039_mimino_mono_switch_02",
+        "title": "Siaga 2",
+        "text": "Berapa catatan hasil tempurku dari operasi terakhir? Semoga ada yang mencatatnya."
+      },
+      {
+        "voId": "chr_0039_mimino_sim_assign_work_01",
+        "title": "Menugaskan ke Fasilitas",
+        "text": "Setelah semua pekerjaan ini selesai, kau harus menerjunkanku ke medan tempur sungguhan. Janji, ya!"
+      },
+      {
+        "voId": "chr_0039_mimino_sim_hello_lower_01",
+        "title": "Menyapa 1",
+        "text": "Terima kasih atas kerja kerasmu, Endministrator!"
+      },
+      {
+        "voId": "chr_0039_mimino_sim_hello_max_01",
+        "title": "Menyapa 2",
+        "text": "Endmin, ke mana kita akan menyerang selanjutnya? Boleh ikut tidak?"
+      },
+      {
+        "voId": "chr_0039_mimino_sim_talk_lv01_01",
+        "title": "Obrolan Santai di Dijiang 1",
+        "text": "Endmin, bagaimana performaku akhir-akhir ini ...? Oh ... ya. Aku tahu. Aku masih baru di departemen ini, tapi kau tak perlu khawatir. Aku terus mengikuti Estella ke mana-mana, menghafal nama dan wajah semua orang. Aku tak akan mengulangi kesalahan konyol itu lagi. Silakan beri aku kuis dadakan kapan saja!"
+      },
+      {
+        "voId": "chr_0039_mimino_sim_talk_lv02_01",
+        "title": "Obrolan Santai di Dijiang 2",
+        "text": "Bekerja di sini tak seperti sekolah. Tidak ada pelajaran, tidak ada UTS atau UAS, bahkan tidak bisa pamer nilai sempurna .... Rasanya aku jadi kurang bersemangat. Untungnya, aku masih bisa meraih pencapaian tempur, dan itu jauh lebih mengesankan daripada nilai bagus. Jadi, tolong beri aku lebih banyak misi pertarungan!"
+      },
+      {
+        "voId": "chr_0039_mimino_sim_talk_lv02_02",
+        "title": "Obrolan Santai di Dijiang 3",
+        "text": "Dek Dijiang adalah satu-satunya tempat kita bisa berjalan-jalan setelah meninggalkan permukaan .... Mungkin alam semesta tidak terlalu menyukai kita .... Hei, apa maksudmu? Aku juga warga Sentrapolis. Sesekali aku juga memikirkan pertanyaan yang berbobot, tahu!"
+      },
+      {
+        "voId": "chr_0039_mimino_sim_talk_max_01",
+        "title": "Obrolan Santai di Dijiang 4",
+        "text": "Tolong jangan khawatir! Aku sudah terbiasa dengan kehidupan di atas Dijiang sekarang. Aku punya banyak teman di sini, dan bahkan menguasai taktik-taktik baru. Akan kuajak Chen untuk menunjukkan apa yang bisa kami lakukan ...! Nyet! Ini bukan Konser Budaya Pekerja! Kami akan menampilkan demo taktis! Untuk pertempuran sungguhan!"
+      },
+      {
+        "voId": "chr_0039_mimino_sim_talk_max_02",
+        "title": "Obrolan Santai di Dijiang 5",
+        "text": "Endmin, aku baru saja mengajak beberapa teman ke gym untuk latih tanding. Mau datang menonton? Tidak mudah mengaturnya. Aku hanya mengundang orang-orang kuat yang bisa menerima kekalahan, dan tahu cara menahan diri saat merayakan kemenangan .... HEI! Kenapa tatapanmu begitu? Aku selalu menahan diri saat pamer, kok!"
+      },
+      {
+        "voId": "chr_0039_mimino_sim_talk_max_03",
+        "title": "Obrolan Santai di Dijiang 6",
+        "text": "Aku merasa sentimental setiap kali memandangi Talos-II dari jendela .... Sentrapolis begitu kecil dan hidup tidaklah mudah. Tapi, saat kita bersatu, kita bisa membangun keajaiban seperti kapal ini, tempat kita bisa menikmati pemandangan yang begitu memukau .... Oh, aku harus menuliskan renungan mendalam ini dan mengirimkannya ke rubrik penulis!"
+      },
+      {
+        "voId": "chr_0039_mimino_sim_gift_give_01",
+        "title": "Menawarkan Hadiah",
+        "text": "Endmin, karena kau sudah bekerja keras, ini untukmu ...! Buka saja! Menurut firasatku, kali ini hadiahku tepat!"
+      },
+      {
+        "voId": "chr_0039_mimino_sim_gift_recv_01",
+        "title": "Menerima Hadiah",
+        "text": "Apa ... t-terima kasih, Endmin! A-aku ... aku akan membalas pemberianmu .... Hah? Tidak perlu? Kalau begitu, aku akan merawat ini baik-baik."
+      },
+      {
+        "voId": "chr_0039_mimino_mono_self_line01",
+        "title": "Dialog Kepercayaan 1",
+        "text": "Orang tuaku penduduk asli Simonch. Setelah Astarron menyerang Lembah IV, mereka ditugaskan ke Lembah IV sebagai arsitek untuk proyek rekonstruksi yang panjang. Lalu ... aku lahir di Lembah itu. Aku tumbuh besar mendengarkan kisah legendarismu. Karena itulah orang tuaku mengizinkanku bekerja di tempatmu .... Ugh. Mereka tak peduli berapa banyak monster batu yang kubunuh, Endmin. Papa dan Mama selalu berpikir aku akan terluka parah kalau ikut bertempur."
+      },
+      {
+        "voId": "chr_0039_mimino_mono_self_line02",
+        "title": "Dialog Kepercayaan 2",
+        "text": "Terjun ke medan tempur tak sesulit itu. Tapi, setiap kali aku bilang ingin jadi Pahlawan Perang Talos-II, instrukturku selalu bilang masih terlalu dini untuk memutuskan. Aku memang memikirkan berbagai cara untuk membuat Sentrapolis jadi lebih baik, tapi pada akhirnya, semua kerja keras ini kulakukan agar bisa bertarung bersama legenda sepertimu, Endmin. Aku takkan pernah melepas landasan keyakinanku ini .... Apa? Tentu saja aku bangun pagi bukan karena aku menyukainya."
+      },
+      {
+        "voId": "chr_0039_mimino_mono_self_line03",
+        "title": "Dialog Kepercayaan 3",
+        "text": "Di Simonch maupun Dijiang, selalu ada orang yang tidak menyukaiku. Aku tidak peduli selama mereka tidak menghalangi jalanku. Yang penting, orang-orang bisa mengenalku lewat buku, prasasti, basis data, puisi, atau lagu seratus bahkan dua ratus tahun ke depan. Aku memimpikan ini sejak kecil di Lembah sambil mendengarkan kisah pahlawan-pahlawan hebat."
+      },
+      {
+        "voId": "chr_0039_mimino_mono_self_line04",
+        "title": "Dialog Kepercayaan 4",
+        "text": "Aku baru saja dapat penghargaan lagi, Endmin! Sebanyak apa pun medaliku, aku tetap sangat senang tiap kali mendapatkannya, karena itu berarti aku selangkah lebih dekat menuju Ekspedisi ...! Aku percaya kau memperlakukan semua orang dengan adil, termasuk aku, dan aku percaya kau tahu apa yang paling kuinginkan. Ya, Rekan Endministrator. Aku melakukan semuanya bukan karena aku memahamimu, tapi karena aku percaya kepadamu."
+      },
+      {
+        "voId": "chr_0039_mimino_mono_self_line05",
+        "title": "Dialog Kepercayaan 5",
+        "text": "A-aku ... punya permintaan. Apa aku boleh mengajakmu berkeliling Lembah IV kalau kau senggang? Ini ... caraku untuk lebih mengenalmu. Kau bukan cuma pahlawan legendaris yang sangat kukagumi, tapi juga teman yang paling kupercaya! Aku hanya ingin belajar lebih banyak tentangmu agar kita bisa pergi lebih jauh lagi di Ekspedisi mendatang .... Ah! Semua itu murni dari lubuk hatiku yang terdalam! Aku tak menyiapkan teks, jadi mungkin agak .... Ya sudah, sepakat, ya. Aku siap kapan pun kau siap!"
+      },
+      {
+        "voId": "chr_0039_mimino_mono_chat_line01",
+        "title": "Obrolan 1",
+        "text": "Endmin, kuharap Aleeza tidak menjelek-jelekkanku. Si Collins itu tak pernah berhenti membual dan bahkan pernah membodohiku waktu masih kecil. Dia bersumpah akan memperlakukanku seperti adik sendiri, tapi ujung-ujungnya, aku malah dipaksa mendukung bualannya! Yah, dia memang menyelamatkanku beberapa kali waktu aku berkeliaran di Lembah dulu. Menyelamatkan dari apa? Kau tanya dia saja, ya."
+      },
+      {
+        "voId": "chr_0039_mimino_mono_chat_line02",
+        "title": "Obrolan 2",
+        "text": "Endmin, apa kau tahu banyak tentang sejarah Terra? Aku mempelajarinya dari buku teks dan daftar bacaan dari sekolah. Aku tahu orang-orang bilang ... siapa pun bisa menulis sejarah dan menceritakannya sesuka hati mereka. Tapi, aku percaya bahwa semangat yang besar berhasil bertahan melewati masa-masa tergelap, dan semangat itulah yang membangun rumah yang kita tinggali hari ini. Cita-cita dan kobaran semangat itu nyata adanya, dan aku merasa terhormat bisa menjadi penerus semangat besar itu! Aku bangga menjadi orang Terra di Talos-II."
+      },
+      {
+        "voId": "chr_0039_mimino_mono_chat_line03",
+        "title": "Obrolan 3",
+        "text": "Ah? Maaf, ya, aku sedang mendengarkan musik .... Cuma beberapa lagu acak. Stasiunnya memutar rekomendasi lagu hardbass dan rap underground .... Mmm .... Aku tidak punya artis favorit dan belum pernah menonton pertunjukan langsung. Aku cuma butuh musik latar untuk membuatku bersemangat, dan selalu aku yang memimpin. Endmin, ada musik yang kausuka? Minta rekomendasi, dong!"
+      },
+      {
+        "voId": "chr_0039_mimino_mono_chat_line04",
+        "title": "Obrolan 4",
+        "text": "Kesan pertamaku tentangmu? Aku tumbuh besar mendengarkan kisah legendarismu. Tentu saja aku tahu Aleeza itu tukang bohong, tapi Fabian tidak, ‘kan? Fabe bilang kau pernah meremukkan monster batu dengan tangan kosong dan menjadikannya bagian cuprium .... Tunggu, cerita itu karangan juga? NYET! Itu pasti nyata! Setelah ingatanmu kembali, kau pasti akan meleburkan Aggelos dengan tangan kosong lagi demi mendapatkan cuprium ...! Ugh. Jangan tertawa. Kau memang sehebat itu, ‘kan? Kembalikan Endmin legendarisku!"
+      },
+      {
+        "voId": "chr_0039_mimino_mono_chat_line05",
+        "title": "Obrolan 5",
+        "text": "Huh. Rambutku mencuat lagi, ya? Terima kasih sudah memberi tahu. Instrukturku yang menyarankan potongan rambut ini. Awalnya aku tak peduli, tapi dia sampai serius sekali. Dia bilang generasinya tidak berkorban hanya untuk melihat anak-anak berkeliaran dengan rambut mirip kain pel kotor. Merawat rambut kadang merepotkan, tapi aku mulai menikmatinya. Mungkin aku mulai jadi babushka. *Huft*. Hilang sudah masa mudaku ...."
+      },
+      {
+        "voId": "chr_0039_mimino_mono_about_line01",
+        "title": "Topik: Perang Aggelos",
+        "text": "Aku tak pernah bertempur di Perang Aggelos, tapi aku tumbuh besar di Lembah IV. Aku melihat jejak mengerikan yang ditinggalkan Astarron. Aku tak tahu monster-monster batu itu sebenarnya apa, tapi mereka musuh kita. Membunuh mereka memang tidak menyenangkan, tapi aku bangga dengan banyaknya nyawa yang kuselamatkan dari serangan Aggelos."
+      },
+      {
+        "voId": "chr_0039_mimino_mono_about_line02",
+        "title": "Topik: Senjata di Punggungnya",
+        "text": "Benar sekali. Aku membawanya ke mana-mana. Bahkan saat makan. Aku mengujinya dalam berbagai situasi, melakukan pemeliharaan sendiri, dan menulis laporan pengujian secara rutin. Tugas-tugas ini adalah misi *SEKALIGUS* hak istimewaku. Banyak orang mencoba mencekokiku dengan omong kosong bahwa senjata ini sangat berbahaya di pertempuran lapangan .... Kalau tak mampu mengendalikan daya tembaknya, lebih baik bertarung pakai ranting kayu saja."
+      },
+      {
+        "voId": "chr_0039_mimino_mono_about_line03",
+        "title": "Topik: Front Utara",
+        "text": "Endmin, seperti apa bayanganmu tentang Front Utara? Aku dengar tentang para Oathkeeper yang ditempatkan di sana. Mereka mengemban tugas paling sulit dan berbahaya, tapi tetap berhasil mengubah tempat itu menjadi rumah yang menyenangkan bagi para pejuang yang penuh semangat. Suatu hari nanti aku pasti ke utara. Memang sudah panggilanku untuk menikmati hidup dan pertempuran. Jangan khawatir. Aku tak berniat cari mati, kok. Aku akan bersiap betul-betul. Lihat! Aku bahkan sudah membuat daftar toko yang mau kukunjungi!"
+      },
+      {
+        "voId": "chr_0039_mimino_mono_about_line04",
+        "title": "Topik: Simonch",
+        "text": "Orang luar punya berbagai macam stereotipe tentang Mat’ Gorodov. Mereka melebih-lebihkan Ibu Segala Kota itu dan menyebutnya surga sempurna, atau makam raksasa dari ferrium dan baja. Tapi, Simonch sama saja seperti kota besar lainnya, dengan gedung pencakar langit, kemacetan, hiburan, dan kriminalitas. Walau begitu, kota ini berbeda karena merupakan kelanjutan dari Semangat Besar Pekerja Terra. Kami bekerja keras di sepanjang sosok megahnya, dan bersamanya, membuka babak baru yang penuh harapan bagi Talos-II."
+      },
+      {
+        "voId": "chr_0039_mimino_mono_about_line05",
+        "title": "Topik: Lembah IV",
+        "text": "Sebenarnya, Lembah IV adalah rumahku. Saat keluargaku pindah ke Simonch, kukira itu cuma kunjungan singkat. Butuh waktu bertahun-tahun sampai akhirnya aku kembali ... dan mendapati Lembah itu sudah sangat berbeda. Pemandangan yang kuingat sudah hilang, tapi aku tahu semuanya tak lenyap begitu saja. Lembah di masa kecilku telah menjadikanku seperti sekarang ini. Aku akan selalu menjadi bagian dari Lembah, dan terus berjuang demi cita-cita luhur Sentrapolis."
+      },
+      {
+        "voId": "chr_0039_mimino_explore_point_common_01",
+        "title": "Sumber Daya/Barang Koleksi Terdeteksi 1",
+        "text": "Ada barang bagus. Dan aku duluan yang lihat!"
+      },
+      {
+        "voId": "chr_0039_mimino_explore_point_valub_01",
+        "title": "Sumber Daya/Barang Koleksi Terdeteksi 2",
+        "text": "Pasokan bernilai tinggi terdeteksi di dekat sini. Ayo kita amankan sebelum membombardir tempat ini."
+      },
+      {
+        "voId": "chr_0039_mimino_explore_find_locked_01",
+        "title": "Area yang Belum Dijelajahi Terdeteksi",
+        "text": "Area ini belum disurvei. Kita harus hati-hati."
+      },
+      {
+        "voId": "chr_0039_mimino_explore_find_danger_01",
+        "title": "Musuh Kuat Ditemukan",
+        "text": "Pertarungan ini mungkin akan berat. Biar aku yang maju duluan kalau sampai harus bertarung."
+      },
+      {
+        "voId": "chr_0039_mimino_interact_mine_valub_01",
+        "title": "Penambangan 1",
+        "text": "Kelihatannya berguna. Aku akan ambil lagi!"
+      },
+      {
+        "voId": "chr_0039_mimino_interact_mine_valub_echo2_01",
+        "title": "Penambangan 2",
+        "text": "Kita tim pekerja keras, dan rasanya menyenangkan."
+      },
+      {
+        "voId": "chr_0039_mimino_interact_treasure_valub_01",
+        "title": "Membuka Kerat",
+        "text": "Bagus sekali. Kita harus mencatat temuan ini di laporan."
+      },
+      {
+        "voId": "chr_0039_mimino_interact_etherium_01",
+        "title": "Mendapatkan Aurylene",
+        "text": "Sebenarnya Aurylene itu apa, sih ...? Ah, sudahlah. Orang-orang menginginkannya, jadi aku mengantarkannya."
+      },
+      {
+        "voId": "chr_0039_mimino_interact_blight_break_01",
+        "title": "Menyingkirkan Hawar",
+        "text": "Satu langkah kecil lagi untuk membebaskan Talos-II dari Hawar."
+      },
+      {
+        "voId": "chr_0039_mimino_interact_rest_01",
+        "title": "Istirahat",
+        "text": "Sudah pulih sepenuhnya dan meminta izin untuk kembali ke medan tempur!"
+      },
+      {
+        "voId": "chr_0039_mimino_combat_suppuse_using_01",
+        "title": "Penggunaan Taktis 1",
+        "text": "Pakai ini! Tangkap!"
+      },
+      {
+        "voId": "chr_0039_mimino_combat_suppuse_getheal_01",
+        "title": "Penggunaan Taktis 2",
+        "text": "Aku masih sanggup. Ayo lanjutkan!"
+      },
+      {
+        "voId": "chr_0039_mimino_combat_remind_danger_01",
+        "title": "Peringatan Bahaya",
+        "text": "Menghindar! Bahaya!"
+      },
+      {
+        "voId": "chr_0039_mimino_combat_hurt_lowhp_01",
+        "title": "Cedera",
+        "text": "Maaf, sepertinya aku butuh bantuan ...."
+      },
+      {
+        "voId": "chr_0039_mimino_combat_dead_01",
+        "title": "0 HP",
+        "text": "Bagaimana bisa ... aku mengacaukan ini ...."
+      },
+      {
+        "voId": "chr_0039_mimino_combat_remind_praise_01",
+        "title": "Penyemangat Tim 1",
+        "text": "Luar biasa! Aku harus belajar darimu."
+      },
+      {
+        "voId": "chr_0039_mimino_combat_remind_praise_02",
+        "title": "Penyemangat Tim 2",
+        "text": "Sempurna! Pertahankan terus!"
+      },
+      {
+        "voId": "chr_0039_mimino_combat_remind_praise_echo2_01",
+        "title": "Respons Penyemangat 1",
+        "text": "Terima kasih dan sama-sama."
+      },
+      {
+        "voId": "chr_0039_mimino_combat_remind_praise_echo2_02",
+        "title": "Respons Penyemangat 2",
+        "text": "Kita berhasil berkat kerja sama tim! Bagus, Semuanya!"
+      },
+      {
+        "voId": "chr_0039_mimino_combat_intobattle_01",
+        "title": "Mulai Pertarungan 1",
+        "text": "Demi Serikat Sindikat!"
+      },
+      {
+        "voId": "chr_0039_mimino_combat_intobattle_echo2_01",
+        "title": "Mulai Pertarungan 2",
+        "text": "Jangan takut. Aku di sini."
+      },
+      {
+        "voId": "chr_0039_mimino_combat_outbattle_nor_01",
+        "title": "Menang Pertarungan 1",
+        "text": "Hasilnya luar biasa! Harus dicatat untuk laporan mingguan."
+      },
+      {
+        "voId": "chr_0039_mimino_combat_outbattle_nor_02",
+        "title": "Menang Pertarungan 2",
+        "text": "Bagus, Semuanya. Ada hasil jarahan yang bagus?"
+      },
+      {
+        "voId": "chr_0039_mimino_combat_outbattle_nor_echo2_01",
+        "title": "Menang Pertarungan 3",
+        "text": "Suatu kehormatan bisa menyaksikan kemenangan besar ini."
+      },
+      {
+        "voId": "chr_0039_mimino_combat_outbattle_hard_01",
+        "title": "Menang Pertarungan 4",
+        "text": "Setelah susah payah, akhirnya menang. Semuanya baik-baik saja?"
+      },
+      {
+        "voId": "chr_0039_mimino_combat_battle_defeat_01",
+        "title": "Kalah Bertarung",
+        "text": "Maaf. Seharusnya aku bisa bertarung lebih baik."
+      },
+      {
+        "voId": "chr_0039_mimino_mono_attack_last_01",
+        "title": "Final Strike 1",
+        "text": "Binasakan!"
+      },
+      {
+        "voId": "chr_0039_mimino_mono_attack_last_02",
+        "title": "Final Strike 2",
+        "text": "Musnahkan!"
+      },
+      {
+        "voId": "chr_0039_mimino_mono_skill_nor_01",
+        "title": "Skill Tarung 1",
+        "text": "Bebaskan negeri ini!"
+      },
+      {
+        "voId": "chr_0039_mimino_mono_skill_nor_02",
+        "title": "Skill Tarung 2",
+        "text": "Bertarung sampai akhir!"
+      },
+      {
+        "voId": "chr_0039_mimino_mono_skill_nor_03",
+        "title": "Skill Tarung 3",
+        "text": "Pantang mundur selangkah pun!"
+      },
+      {
+        "voId": "chr_0039_mimino_combat_skill_comb_ready_01",
+        "title": "Skill Kombo Siap 1",
+        "text": "Siap bertempur!"
+      },
+      {
+        "voId": "chr_0039_mimino_combat_skill_comb_ready_02",
+        "title": "Skill Kombo Siap 2",
+        "text": "Sudah di posisi!"
+      },
+      {
+        "voId": "chr_0039_mimino_mono_skill_comb_release_01",
+        "title": "Penggunaan Kombo 1",
+        "text": "Ayo!"
+      },
+      {
+        "voId": "chr_0039_mimino_mono_skill_comb_release_02",
+        "title": "Penggunaan Kombo 2",
+        "text": "Jangan buang waktu!"
+      },
+      {
+        "voId": "chr_0039_mimino_mono_attack_extra_01",
+        "title": "Penuntas 1",
+        "text": "Minggir!"
+      },
+      {
+        "voId": "chr_0039_mimino_mono_attack_extra_02",
+        "title": "Penuntas 2",
+        "text": "Enyah kau!"
+      },
+      {
+        "voId": "chr_0039_mimino_mono_skill_ultimate_01",
+        "title": "Ultimate 1",
+        "text": "Aku akan menjalankan tugasku!"
+      },
+      {
+        "voId": "chr_0039_mimino_mono_skill_ultimate_02",
+        "title": "Ultimate 2",
+        "text": "Aku takkan menahan diri!"
+      },
+      {
+        "voId": "chr_0039_mimino_mono_skill_ultimate_03",
+        "title": "Ultimate 3",
+        "text": "Biarkan peluru melenyapkan segalanya!"
+      }
+    ]
+  },
+  "potentials": {
+    "potential1": {
+      "description": "Talent <@ba.key>Pre-Ops Mobilization</> meningkat: Regenerasi Stamina akan meningkat lagi sebesar<@ba.vup> +{DashRecover_scale:0%}</>.",
+      "name": "Armament Prep"
+    },
+    "potential2": {
+      "description": "Strength <@ba.vup>+{Str:0}</>, Physical DMG Dealt <@ba.vup>+{PhysicalDamageIncrease:0%}</>.",
+      "name": "Latihan Militer"
+    },
+    "potential3": {
+      "description": "Skill kombo <@ba.key>Concentrating Fusillade</> meningkat: Durasi cooldown <@ba.vup>{coolDown:0}</> dtk. Penambahan Pengganda DMG <@ba.key>Defender Portabel</> dan efek <#ba.guard>Protection</> <@ba.key>Zona DEF Bersenjata</> meningkat hingga <@ba.vup>{atk_scale2:0.00}</> kali nilai aslinya.",
+      "name": "Parametric Correction"
+    },
+    "potential4": {
+      "description": "Ultimate <@ba.key>Direct LoS Firing</> meningkat: Biaya Energi Ultimate <@ba.vup>-{1-costvalue:0%}</>.",
+      "name": "Artillery Scheduling"
+    },
+    "potential5": {
+      "description": "Ultimate <@ba.key>Direct LoS Firing</> meningkat: Pengganda DMG dan efek <#ba.physicalvul>Physical Susceptibility</> yang diberikan akan meningkat hingga <@ba.vup>{atk_scale:0.0}</> kali nilai aslinya.",
+      "name": "Continuous Suppression"
+    }
+  },
+  "arts": {
+    "potential1": {
+      "name": "Pagi di Simonch",
+      "author": "migolu",
+      "description": "Pagi itu begitu memikat, dengan semilir angin sepoi-sepoi dan butiran embun yang bergulir. Tapi, gadis kecil itu hanya berdiri diam di sampingmu."
+    },
+    "potential3": {
+      "name": "Undangan setelah Operasi",
+      "author": "寺田てら",
+      "description": "“Jadi aku membaca datanya, menghitung lintasan, menyampaikan urutan penembakan, mengonfirmasi hasilnya, dan mengakhiri operasi. Nah, apa kamu ingin makan sesuatu?”"
+    },
+    "potential5": {
+      "name": "Momen Santai Usai Latihan",
+      "author": "a0ri",
+      "description": "Anggota elite Penjaga Pekerja yang tegas, pekerja keras, dan selalu serius sekalipun bisa menikmati momen santai setelah sesi latihan yang melelahkan."
+    }
+  }
+}

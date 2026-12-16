@@ -1180,6 +1180,25 @@
       }
     ]
   },
+  "starOfTomorrow": {
+    "name": "Star of Tomorrow",
+    "description": "Salutations, Vallée-IV ! \nQuelle surprise absolue ! L'agence de sécurité et la Garde ouvrière viennent de désamorcer trois bombes ! \nGrâce aux Brise-Terres qui se sont sacrifiés pour mon grand projet, toutes les autres bombes sont encore prêtes et armées ! \nPuisque vous avez travaillé si dur, je vous offre une session de questions-réponses ! QUESTION : Qu'est-ce que le soleil qui brille au-dessus de nos têtes ? \nATTENDEZ ! Je viens de me rendre compte que je n'entends aucune de vos réponses ! Je vais vous la donner alors ! Le soleil est une immense boule de feu qui explose sans cesse ! \nBA-BOUM, BA-BOUM ?! Attendez. Qui est là ? Qui frappe à la porte ? \nSTOP ! Personne ne frappe à la porte ! C'est le bruit de battements de cœur ! Pas du mien, et certainement pas du vôtre. C'est le battement du soleil ! Puissant et empli d'énergie ! \nMais vous n'en aviez jamais entendu parler. \nPas même toi. \nAttends. Tu l'as entendu. Oh, Mimino, ma chère Mimino, tu l'as entendu ! TU L'AS VRAIMENT ENTENDU ! \nEt pourtant tu n'as rien fait. \nTu as même refusé de croire à mes paroles, ma chère amie... \nNe trouves-tu pas que le soleil est un peu trop seul là-haut ? N'as-tu pas conscience de la tyrannie qu'il symbolise ! \nUn tyran qui décide quand il fait jour ou nuit ! Quand les saisons changent ! Quand il fait chaud et quand le froid s'installe. \nIl dicte même le moment où nous pouvons vivre au soleil et celui où nous devons nous terrer dans le béton. \nVous ! Vous tous ! Vous me prenez tous pour un fou, Rayvan le dément ! \nMais avez-vous seulement envisagé sérieusement... ce qui se passerait si nous avions deux soleils ? \nDeux soleils ! Qui purgeraient toute ombre de Talos-II ! L'ombre où se cachent tant de choses ! \nSans cachette, il n'y aurait plus de péché ! Les conflits prendraient fin ! Les Aggeloi cesseraient d'exister...! \nMême mes imbéciles de « compagnons » disparaîtraient ! Il n'y aurait plus de Brise-Terres ! \nVOUS M'ÉCOUTEZ ? \nÉvidemment ! Vous écoutez toujours, mais vous êtes comme eux. \nVous vous cachez dans cette immense ville nomade appelée Simonch... vous vous cachez derrière les lois et les clauses de l'Accord de la Ceinture... \nMAIS TANT DE GUERRES ONT ÉTÉ LIVRÉES ! TANT DE MORTS... \nEt vous ! Vous tous ! Aucun parmi vous n'y croit ! Seul le soleil peut nous apporter la lumière ! \nUne lumière chaude... magnifique... capable de tout purifier ! \nÇA DOIT S'ARRÊTER ! ÇA VA S'ARRÊTER, C'EST SÛR ! \nCe sera la dernière nuit noire avant l'aube. \nJe vais créer un monde sans obscurité ! Sans ombre ! Sans recoin aveugle ! Sans soi-disant sauveurs qui gambadent dans le monde invisible ! \nAHHHH... Je le vois ! JE LE VOIS ! Un nouveau soleil ! Plus brillant ! Plus chaud ! \nVous ! Vous tous ! Vous me remercierez ! VOUS SEREZ RECONNAISSANTS ! \nFais tes adieux, Ceinture civilisée. Dis au revoir, Talos D... \n— Discours inachevé destiné à la diffusion, soumis aux archives de l'agence de sécurité du STUT par Magdaline Kryukova",
+    "decoDesc": "Une arme standard conçue par l'Armurerie de Triglava. De conception simple, elle est facile à fabriquer et son prix est abordable. Les gravures sur l'arme témoignent du passé méritoire de son porteur au sein de la Garde ouvrière.",
+    "skills": [
+      {
+        "name": "Force [M]",
+        "description": "Force <@ba.vup>+{str}</>."
+      },
+      {
+        "name": "Vitesse ULT [M]",
+        "description": "Vitesse de gain d'ultime <@ba.vup>+{usgs:0.0%}</>."
+      },
+      {
+        "name": "Assaut : Soutien total",
+        "description": "Trait secondaire <@ba.vup>+{second_attr_up:0.0%}</>.\nLorsque l'utilisateur applique une <#ba.noguard>Vulnérabilité</> ou une <#ba.spellinflict>altération des Arts</> à l'ennemi, octroie à toute l'équipe <@ba.vup>+{dmg_up:0.0%}</> de DÉG physiques et de DÉG des Arts infligés pendant {duration:0} s.\n<@ba.info>L'effet ne peut pas être cumulé.</>"
+      }
+    ]
+  },
   "tarr11": {
     "name": "Tarr 11",
     "description": "ENTRÉE A : Mayday. Mayday. Il y a quelqu'un, à vous ? Ici l'équipe de géologues d'Endfield dans la zone gangrénée... [STATIQUE]... vivants. Nous avons été attaqués par des gangromorphes... [STATIQUE]... communicateur longue portée est compromis. Nous continuerons de transmettre nos données de localisation sur ce canal. Ceci est un appel à l'aide ! Répondez, s'il vous plaît ! Mayday !\n\nENTRÉE B : Six heures, et toujours aucune réponse. On dirait que nous allons devoir nous débrouiller tout seuls. La Gangrène a endommagé l'équipement standard de l'équipe... Il nous faut des armes si nous voulons nous en sortir. Le manuel de survie nous a donné de nombreux conseils, mais je doute fort que des pierres aiguisées et des fusées de détresse puissent repousser les Brise-Terres.\n\nENTRÉE C : J'ai une idée. Heureusement que j'ai de l'imagination ! Les hélices de notre drone sont cassées. Je me suis dit que je pouvais retirer les pales du rotor et les fixer au trépied de nos instruments géodésiques... Ces pales ont été fabriquées dans un alliage assez résistant, et leurs bords sont plutôt tranchants. Pour l'instant, ce système D devrait faire l'affaire.\n\nENTRÉE D : Nous avons réussi à vaincre ce qui nous bloquait la route... sans trop essuyer de pertes... Bordel ! Je ne pensais pas que ces armes artisanales allaient fonctionner. Encore une demi-journée de marche, et nous devrions être sortis de cette zone gangrénée. Nous pourrons nous rapprocher d'une colonie du cartel et demander de l'aide. J'espère juste qu'ils ne vont pas nous voler effrontément en allongeant la facture...\n\nENTRÉE E : J'ai enfin terminé les dessins et conceptions sur mon lit d'hôpital. Faites que cette épée plaise à ce vieux grincheux de gardien de l'arsenal... J'ai perdu deux doigts dans cette affaire. J'espère que les résultats seront à la hauteur de mon sacrifice.",
@@ -1610,25 +1629,6 @@
       {
         "name": "Assaut : Vision d'avenir",
         "description": "Au début du combat, toute l'équipe gagne le bonus <@ba.key>Aspiration onirique</> qui augmente les DÉG infligés de <@ba.vup>{dmg_up:0.0%}</>, l'intensité des Arts de <@ba.vup>{phy_spell_up:0}</> et la DÉF de <@ba.vup>{def_up:0.0%}</> pendant {duration:0} s. Quand <@ba.key>Aspiration onirique</> prend fin, l'utilisateur soigne toute l'équipe à hauteur de <@ba.heal>{hp_up_c:0}</> PV.\n<@ba.info>Les effets du même nom ne sont pas cumulables.</>"
-      }
-    ]
-  },
-  "starOfTomorrow": {
-    "name": "Étoile de demain",
-    "description": "",
-    "decoDesc": "",
-    "skills": [
-      {
-        "name": "Force [M]",
-        "description": "Force <@ba.vup>+{str}</>."
-      },
-      {
-        "name": "Vitesse ULT [M]",
-        "description": "Vitesse de gain d'ultime <@ba.vup>+{usgs:0.0%}</>."
-      },
-      {
-        "name": "Assaut : Soutien total",
-        "description": ""
       }
     ]
   }

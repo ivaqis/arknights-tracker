@@ -404,27 +404,8 @@ export const characters = {
     element: "physical",
     class: "supporter",
     weapon: "handcannon",
-    birthDate: "",
+    birthDate: "29-03",
     apiId: "",
-    gameId: "chr_0039_mimino",
-    materials: [
-      "item_plant_mushroom_2_3",
-      "item_char_skill_specialize_6",
-      "item_plant_crylplant_2_3",
-      "item_char_skill_crown",
-      "item_char_skill_specialize_3",
-      "item_char_skill_specialize_4",
-      "item_plant_crylplant_1_1",
-      "item_plant_crylplant_1_2",
-      "item_plant_mushroom_1_1",
-      "item_plant_mushroom_1_2",
-      "item_plant_crylplant_1_3",
-      "item_char_skill_level_7_12",
-      "item_char_break_stage_3_4",
-      "item_plant_mushroom_1_3",
-      "item_char_skill_level_1_6",
-      "item_char_break_stage_1_2"
-    ],
-    isForesight: true
+    gameId: "chr_0039_mimino"
   }
 };

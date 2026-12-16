@@ -435,6 +435,13 @@
       "Cassa di ingredienti."
     ]
   },
+  "item_activity_cardgame_token_1": {
+    "name": "Bancarota",
+    "type": "Valuta evento",
+    "desc": "\n\nUna valuta ottenuta completando gli incarichi Sfida nei giochi. Si può scambiare con ricompense allo [Scambio souvenir] dei [Giochi delle meraviglie di Carota fortunata]. La valuta verrà rimossa alla chiusura dello [Scambio souvenir].\n",
+    "decoDesc": "Accorrete, gente! Ammirate \"Carota fortunata\" nel suo epico tripudio di lusso e sfarzo!",
+    "obtainWays": []
+  },
   "item_activity_contract_gold_0": {
     "name": "Moneta vetrificata",
     "type": "Valuta evento",
@@ -1921,6 +1928,13 @@
     "decoDesc": "Il carbonio può essere frantumato per creare un prodotto in polvere.",
     "obtainWays": []
   },
+  "item_cardgame_gold_1": {
+    "name": "Stregororia",
+    "type": "Valuta gioco di carte",
+    "desc": "Una valuta ottenuta nella modalità di gioco [Giochi delle meraviglie di Carota fortunata]: [Darkjack della strega]. Si può usare per acquistare oggetti nella [bottega della strega].",
+    "decoDesc": "Molti, molti anni fa... il destino delle persone poteva essere acquistato con questi pezzi d'oro.",
+    "obtainWays": []
+  },
   "item_case_bp_random_1": {
     "name": "Cassa a sorpresa (S)",
     "type": "Cassa",
@@ -3002,6 +3016,15 @@
     "type": "Gettone operatore",
     "desc": "Aumenta il potenziale di Purrchena.",
     "decoDesc": "Una medaglia a forma di torta con inciso il nome di Purrchena. Sembra emanare il profumo dolce di una torta appena sfornata. Ma per che cosa ha ottenuto questa medaglia? Eccellenti risultati? Per il ruolo di Ambasciatore del marchio? Oppure è un dono da parte di un paziente che Purrchena ha aiutato? Il suo scopo resta un mistero, ma Purrchena la vorrebbe tenere stretta anche nel sonno. Di certo è un ricordo di un'esperienza bellissima.",
+    "obtainWays": [
+      "Regalo: reclutamento operatori"
+    ]
+  },
+  "item_charpotentialup_chr_0039_mimino": {
+    "name": "Gettone di Mimino",
+    "type": "Gettone operatore",
+    "desc": "Aumenta il potenziale di Mimino.",
+    "decoDesc": "Un bossolo da munizioni incise, all'apparenza del tutto ordinario. Eppure lei lo ha stretto forte, trasmettendovi il suo calore speciale. Non proviene da una grande operazione, è solo un frammento casuale raccolto durante un addestramento. Hai percepito il suo calore, che ti ha comunicato la sua determinazione. Dal momento stesso in cui le sue dita hanno avvolto il bossolo, ha saputo di essere pronta.",
     "obtainWays": [
       "Regalo: reclutamento operatori"
     ]
@@ -9153,7 +9176,7 @@
   "item_proc_battery_6": {
     "name": "Batteria AC di Wuling",
     "type": "Materiale",
-    "desc": "Una batteria confezionata dalle strutture della fabbrica del SIA, utilizzabile per fornire alimentazione, caricare le strutture o commerciare con gli avamposti.",
+    "desc": "Una batteria confezionata dalle strutture della fabbrica del SIA, utilizzabile per fornire alimentazione o caricare le strutture.",
     "decoDesc": "Una batteria progettata per durare quanto l'universo stesso. È questo l'obiettivo principale delle batterie AC.",
     "obtainWays": []
   },
@@ -10703,10 +10726,10 @@
     ]
   },
   "item_spaceship_exhibits_mushroom": {
-    "name": "Mascotte fungo sfarzoso",
+    "name": "Fungo lussuoso",
     "type": "Dijiang: oggetti da esposizione",
     "desc": "Si può esporre alla Torre dei sentieri nell'anello centrale della Dijiang.",
-    "decoDesc": "Una mascotte commemorativa per il parco ecologico della Diga vecchia di Wuling. Si dice che l'ispirazione sia arrivata al designer in sogno. La mascotte simboleggia l'amicizia tra l'USLT e l'Accademia scientifica di Hongshan.",
+    "decoDesc": "Una mascotte commemorativa per l'Ecoparco della diga Du-Shubina. Si dice che l'ispirazione sia arrivata al designer in sogno. La mascotte simboleggia l'amicizia tra l'USLT e l'Accademia scientifica di Hongshan.",
     "obtainWays": []
   },
   "item_spaceship_exhibits_shanshantu": {
@@ -11650,6 +11673,15 @@
   },
   "item_user_avatar_chr_0038_purrche": {
     "name": "Purrchena",
+    "type": "Ritratto",
+    "desc": "Un ritratto selezionabile nella schermata Profilo. I ritratti del profilo sono visibili in vari contesti.",
+    "decoDesc": "",
+    "obtainWays": [
+      "Regalo: reclutamento operatori"
+    ]
+  },
+  "item_user_avatar_chr_0039_mimino": {
+    "name": "Mimino",
     "type": "Ritratto",
     "desc": "Un ritratto selezionabile nella schermata Profilo. I ritratti del profilo sono visibili in vari contesti.",
     "decoDesc": "",

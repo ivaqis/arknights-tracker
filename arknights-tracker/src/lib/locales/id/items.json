@@ -435,6 +435,13 @@
       "Kerat Bahan"
     ]
   },
+  "item_activity_cardgame_token_1": {
+    "name": "Kertas Wortel",
+    "type": "Mata Uang Event",
+    "desc": "\n\nMata uang yang didapatkan dengan menyelesaikan tugas Tantangan Game. Bisa ditukarkan dengan imbalan di [Bursa Suvenir] dalam [Permainan Penuh Keajaiban Wortel Hoki]. Mata uang ini akan dihapus setelah [Bursa Suvenir] ditutup.\n",
+    "decoDesc": "Ayo, ayo, semuanya! Saksikan kemilau kemewahan “Wortel Hoki” yang epik!",
+    "obtainWays": []
+  },
   "item_activity_contract_gold_0": {
     "name": "Koin Vitrifikasi",
     "type": "Mata Uang Event",
@@ -1921,6 +1928,13 @@
     "decoDesc": "Karbon bisa dicacah untuk menghasilkan produk bubuk.",
     "obtainWays": []
   },
+  "item_cardgame_gold_1": {
+    "name": "Witchgeld",
+    "type": "Mata Uang Game Kartu",
+    "desc": "Mata uang yang didapatkan dari mode game [Permainan Penuh Keajaiban Wortel Hoki]: [Witch’s Darkjack]. Bisa digunakan untuk membeli item dari [Toko Penyihir].",
+    "decoDesc": "Bertahun-tahun yang lalu ... nasib seseorang bisa dibeli dengan kepingan emas ini.",
+    "obtainWays": []
+  },
   "item_case_bp_random_1": {
     "name": "Kerat Kejutan Bursa [S]",
     "type": "Kerat",
@@ -3002,6 +3016,15 @@
     "type": "Token Operator",
     "desc": "Meningkatkan potensi Purrchena.",
     "decoDesc": "Sebuah medali berbentuk kue yang dihiasi ukiran nama Purrchena. Aroma manis kue yang baru dipanggang menguar dari sana. Tapi, itu medali apa? Prestasi akademik? Penghargaan sebagai Duta Merek? Atau hadiah dari pasien yang pernah Purrchena bantu? Tujuannya memang masih misterius, tapi Purrchena selalu menggenggamnya erat-erat, bahkan saat tidur. Tak diragukan lagi, medali itu adalah kenang-kenangan dari pengalaman yang indah.",
+    "obtainWays": [
+      "Hadiah: Orientasi Operator"
+    ]
+  },
+  "item_charpotentialup_chr_0039_mimino": {
+    "name": "Token Mimino",
+    "type": "Token Operator",
+    "desc": "Meningkatkan potensi Mimino.",
+    "decoDesc": "Selongsong amunisi ukir yang tampak sangat biasa. Tapi, dia menggenggamnya erat-erat hingga meninggalkan kehangatan khasnya. Selongsong ini bukan berasal dari operasi besar, melainkan serpihan biasa yang dipungut saat sesi latihan. Kamu merasakan kehangatannya, dan itu menunjukkan tekadnya. Begitu jemarinya menggenggam selongsong itu, dia tahu dirinya sudah siap.",
     "obtainWays": [
       "Hadiah: Orientasi Operator"
     ]
@@ -9153,7 +9176,7 @@
   "item_proc_battery_6": {
     "name": "Baterai KT Wuling",
     "type": "Material",
-    "desc": "Baterai yang dikemas oleh fasilitas Pabrik AIC. Bisa digunakan untuk mengalirkan listrik, mengisi daya fasilitas, atau diperdagangkan di pos depan.",
+    "desc": "Baterai yang dikemas oleh fasilitas Pabrik AIC. Bisa digunakan untuk mengalirkan listrik atau mengisi daya fasilitas.",
     "decoDesc": "Baterai yang mampu bertahan selama alam semesta itu sendiri. Inilah tujuan utama dari rancangan baterai KT.",
     "obtainWays": []
   },
@@ -10703,10 +10726,10 @@
     ]
   },
   "item_spaceship_exhibits_mushroom": {
-    "name": "Maskot Jamur Mewah",
+    "name": "Jamur Mewah",
     "type": "Dijiang: Item Pajangan",
     "desc": "Bisa dipamerkan di Menara Jalur di Ring Pusat Dijiang.",
-    "decoDesc": "Maskot peringatan untuk Taman Ekologi Bendungan Lama Wuling. Konon, sang perancang mendapatkan inspirasinya lewat mimpi. Maskot ini ditujukan untuk melambangkan persahabatan antara UWST dan Hongshan Academy of Sciences.",
+    "decoDesc": "Maskot peringatan untuk Taman Ekologi Bendungan Du-Shubina. Konon, sang perancang mendapatkan inspirasinya lewat mimpi. Maskot ini ditujukan untuk melambangkan persahabatan antara UWST dan Hongshan Academy of Sciences.",
     "obtainWays": []
   },
   "item_spaceship_exhibits_shanshantu": {
@@ -11650,6 +11673,15 @@
   },
   "item_user_avatar_chr_0038_purrche": {
     "name": "Purrchena",
+    "type": "Potret",
+    "desc": "Potret yang bisa diganti melalui layar Profil. Potret profil ditampilkan di berbagai lokasi.",
+    "decoDesc": "",
+    "obtainWays": [
+      "Hadiah: Orientasi Operator"
+    ]
+  },
+  "item_user_avatar_chr_0039_mimino": {
+    "name": "Mimino",
     "type": "Potret",
     "desc": "Potret yang bisa diganti melalui layar Profil. Potret profil ditampilkan di berbagai lokasi.",
     "decoDesc": "",

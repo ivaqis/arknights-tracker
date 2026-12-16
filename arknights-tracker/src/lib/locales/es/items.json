@@ -435,6 +435,13 @@
       "Caja de ingredientes"
     ]
   },
+  "item_activity_cardgame_token_1": {
+    "name": "Billete Zanahoria",
+    "type": "Moneda de evento",
+    "desc": "\n\nUna moneda que se obtiene al completar tareas de Desafío de Juegos. Puede canjearse por recompensas en el [Intercambio de souvenirs] de [Los Juegos Maravillosos de Zanahoria de la suerte]. La moneda se eliminará cuando cierre el [Intercambio de souvenirs].\n",
+    "decoDesc": "¡Vengan todos! ¡Contemplen a “Zanahoria de la suerte” con un brillo épico!",
+    "obtainWays": []
+  },
   "item_activity_contract_gold_0": {
     "name": "Moneda vitrificada",
     "type": "Moneda de evento",
@@ -1921,6 +1928,13 @@
     "decoDesc": "El carbono se puede triturar para producir un producto en polvo.",
     "obtainWays": []
   },
+  "item_cardgame_gold_1": {
+    "name": "Witchgeld",
+    "type": "Moneda del juego de cartas",
+    "desc": "Una moneda que se obtiene en el modo de juego [Los Juegos Maravillosos de Zanahoria de la suerte]: [Darkjack de la Bruja]. Sirve para comprar objetos en la [Tienda de la Bruja].",
+    "decoDesc": "Hace muchos, muchos años... el destino de personas reales podía comprarse con estas piezas de oro.",
+    "obtainWays": []
+  },
   "item_case_bp_random_1": {
     "name": "Caja sorpresa de intercambio [P]",
     "type": "Caja",
@@ -3008,6 +3022,15 @@
     "type": "Ficha de operador",
     "desc": "Aumenta el potencial de Purrchena.",
     "decoDesc": "Una medalla con forma de pastel que lleva inscrito el nombre de Purrchena. Parece desprender el dulce aroma de un pastel recién horneado. Pero ¿por qué es esta medalla? ¿Por sus excelentes calificaciones? ¿Por ser Embajadora de Marca? ¿O será un regalo de algún paciente al que Purrchena ayudó una vez? Su propósito puede ser un misterio, pero Purrchena la mantiene cerca incluso mientras duerme. No cabe duda de que es el recuerdo de una hermosa experiencia.",
+    "obtainWays": [
+      "Regalo: Incorporación de operador"
+    ]
+  },
+  "item_charpotentialup_chr_0039_mimino": {
+    "name": "Ficha de Mimino",
+    "type": "Ficha de operador",
+    "desc": "Aumenta el potencial de Mimino.",
+    "decoDesc": "Un casquillo de munición grabada de lo más común. Sin embargo, lo sostuvo con fuerza para dejar en él su calidez especial. El casquillo no provino de una operación importante. En realidad, era un fragmento cualquiera recogido durante una sesión de entrenamiento. Sentiste su calidez y esta transmitía su determinación. Supo, desde el mismo instante en que sus dedos rodearon el casquillo, que estaba preparada para esto.",
     "obtainWays": [
       "Regalo: Incorporación de operador"
     ]
@@ -9159,7 +9182,7 @@
   "item_proc_battery_6": {
     "name": "Batería de CA de Wuling",
     "type": "Material",
-    "desc": "Batería empaquetada por instalaciones de la Fábrica del CAI. Puede usarse para suministrar energía, cargar instalaciones o intercambiarse en diversos puestos de avanzada.",
+    "desc": "Batería empaquetada por instalaciones de la Fábrica del CAI. Puede usarse para suministrar energía o cargar instalaciones.",
     "decoDesc": "Una batería que dura tanto como el propio universo. Ese es el objetivo principal del diseño de las baterías de CA.",
     "obtainWays": []
   },
@@ -10709,10 +10732,10 @@
     ]
   },
   "item_spaceship_exhibits_mushroom": {
-    "name": "Mascota lujosa de hongo",
+    "name": "Hongo lujoso",
     "type": "Dijiang: artículos de exhibición",
     "desc": "Este objeto puede exhibirse en la Torre de senderos del Anillo Central de la Dijiang.",
-    "decoDesc": "Una mascota conmemorativa del Ecoparque de la Presa Antigua de Wuling. Se rumorea que el diseñador encontró la inspiración en un sueño. La mascota pretende simbolizar la amistad entre los S.T.U.T. y la Academia Científica Hongshan.",
+    "decoDesc": "Una mascota conmemorativa del Ecoparque de la Presa Du-Shubina. Se rumorea que el diseñador encontró la inspiración en un sueño. La mascota pretende simbolizar la amistad entre los S.T.U.T. y la Academia Científica Hongshan.",
     "obtainWays": []
   },
   "item_spaceship_exhibits_shanshantu": {
@@ -11658,6 +11681,15 @@
     "name": "Purrchena",
     "type": "Retrato",
     "desc": "Un retrato que puede cambiarse desde la pantalla de Perfil. Los retratos de Perfil se muestran en varios lugares.",
+    "decoDesc": "",
+    "obtainWays": [
+      "Regalo: Incorporación de operador"
+    ]
+  },
+  "item_user_avatar_chr_0039_mimino": {
+    "name": "Mimino",
+    "type": "Retrato",
+    "desc": "Un retrato que puedes cambiar en la pantalla de Perfil. Los retratos de perfil se muestran en varios lugares.",
     "decoDesc": "",
     "obtainWays": [
       "Regalo: Incorporación de operador"

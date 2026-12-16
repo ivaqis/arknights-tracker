@@ -1,0 +1,578 @@
+{
+  "baseInfo": {
+    "tags": [
+      "Protection",
+      "Vulnérable",
+      "Amplification"
+    ],
+    "behaviourHateTags": [
+      "Mode"
+    ],
+    "behaviourUnavailableTags": [],
+    "blocTag": "Syndicat des Travailleurs Unis de Talos-II",
+    "expertTags": [
+      "Techniques de combat",
+      "Constitution"
+    ],
+    "giftPreferTags": [
+      "Sélection du touriste de Wuling"
+    ],
+    "hobbyTags": [
+      "Sports",
+      "Technologie"
+    ],
+    "raceTag": "Feli"
+  },
+  "skills": {
+    "basicAttack": {
+      "name": "Tactiques de CR",
+      "description": "ATTAQUE DE BASE : \nUne attaque comprenant jusqu'à 5 séquences qui inflige des <@ba.pd>DÉG physiques</>. Si vous contrôlez l'opérateur, le <#ba.lastcombo>Coup final</> inflige également <@ba.poise>{poise:0}</> points de Déséquilibre. \n\nATTAQUE PLONGEANTE : \nUne attaque de base lancée depuis les airs devient une attaque plongeante, qui inflige des <@ba.pd>DÉG physiques</> aux ennemis à proximité. \n\nCOUP FATAL : \nUne attaque de base lancée près d'un ennemi déséquilibré devient un coup fatal, qui inflige de lourds <@ba.pd>DÉG physiques</> et restaure quelques PC.",
+      "batkSeq1Multiplier": "Multiplicateur d'ATQ-B SÉQ 1",
+      "batkSeq2Multiplier": "Multiplicateur d'ATQ-B SÉQ 2",
+      "batkSeq3Multiplier": "Multiplicateur d'ATQ-B SÉQ 3",
+      "batkSeq4Multiplier": "Multiplicateur d'ATQ-B SÉQ 4",
+      "batkSeq5Multiplier": "Multiplicateur d'ATQ-B SÉQ 5",
+      "finisherAtkMultiplier": "Multiplicateur d'ATQ de coup fatal",
+      "diveAtkMultiplier": "Multiplicateur d'ATQ plongeante"
+    },
+    "battleSkill": {
+      "name": "Tactique de contre-attaque",
+      "description": "La compétence de combat possède 2 attaques différentes lorsqu'elles sont lancées à la suite. La première ATTAQUE de la compétence de combat est le <@ba.key>Marquage de zone</>.\n<@ba.key>ATTAQUE 1 - Marquage de zone</> : coûte <@ba.vup>100</> PC. Mimino lance une <@ba.key>Défense portative</> qui s'accroche temporairement à la cible. L'utilisation de cette compétence <#ba.return>restaure</> <@ba.vup>50</> PC et change temporairement la compétence de combat en <@ba.key>ATTAQUE 2 - Purge de zone</>.\nLorsque la <@ba.key>Défense portative</> s'accroche à la cible, l'utilisation de la compétence de combo <@ba.key>Fusillade à concentration</> peut améliorer et déclencher la <@ba.key>Défense portative</>. La <@ba.key>Défense portative</> améliorée explose ensuite après un délai de 1,5 s pour créer une <@ba.key>Zone de DÉF armée</> et infliger des <@ba.pd>DÉG physiques</> considérables et appliquer 1 cumul de <#ba.noguard>Vulnérabilité</> sur les ennemis dans une large zone d'effet.\n<@ba.key>ATTAQUE 2 - Purge de zone</> : coûte <@ba.vup>50</> PC. Mimino fait exploser la <@ba.key>Défense portative</> pour créer une <@ba.key>Zone de DÉF temporaire</> et infliger des <@ba.pd>DÉG physiques</> en appliquant 1 cumul de <#ba.noguard>Vulnérabilité</> aux ennemis dans une petite zone d'effet.\nLes opérateurs qui entrent dans une <@ba.key>Zone de DÉF temporaire</> ou dans une <@ba.key>Zone de DÉF armée</> bénéficient de <#ba.guard>Protection</> et d'<#ba.physicalenhance>Amplification physique</>.\n<@ba.info>Si la Défense portative ne touche pas l'ennemi, elle explosera rapidement pour infliger des DÉG physiques, appliquera 1 cumul de Vulnérabilité aux ennemis dans une petite zone d'effet et créera une Zone de DÉF temporaire.</>",
+      "portableDefenderDmgMultiplier": "Multiplicateur de DÉG de Défense portative",
+      "portableDefenderStagger": "Déséquilibre de Défense portative",
+      "baseProtection": "Protection de base",
+      "basePhysicalAmp": "Amplification physique de base",
+      "enhancedPortableDefenderDmgMultiplier": "Multiplicateur de DÉG amélioré de Défense portative",
+      "enhancedPortableDefenderProtection": "Protection améliorée de Défense portative",
+      "enhancedPortableDefenderPhysicalAmp": "Amplification physique améliorée de Défense portative",
+      "tempDefzoneDurationS": "Durée de Zone de DÉF temporaire (s)",
+      "armedDefzoneDurationS": "Durée de Zone de DÉF armée (s)"
+    },
+    "comboSkill": {
+      "name": "Fusillade à concentration",
+      "description": "DÉCLENCHEMENT DE COMBO : lorsqu'un <#ba.airborne>Soulèvement</>, un <#ba.knockdown>Renversement</>, une <#ba.frozen>Solidification</> ou une <#ba.static>Immobilisation</> est appliquée à un ennemi sur lequel est accrochée une <@ba.key>Défense portative</>.\nMimino lance une rafale continue avec ses <@ba.key>Pistolets rotatifs « Gardien de la paix »</> pour infliger des <@ba.pd>DÉG physiques</>, puis renforce et détruit la <@ba.key>Défense portative</> accrochée à l'ennemi.",
+      "dmgMultiplier": "Multiplicateur de DÉG",
+      "stagger": "Déséquilibre",
+      "ultimateEnergyGain": "Gain d'énergie d'ultime"
+    },
+    "ultimate": {
+      "name": "Ligne de tir direct",
+      "description": "Mimino se précipite en avant et applique un <#ba.airborne>Soulèvement</> forcé et une <#ba.physicalvul>Sensibilité physique</> temporaire aux cibles devant elle. Elle lance ensuite une rafale continue avec ses <@ba.key>Pistolets rotatifs « Gardien de la paix »</> pour infliger des <@ba.pd>DÉG physiques</>. Le trait Volonté augmente l'effet de la <#ba.physicalvul>Sensibilité physique</>.",
+      "dmgMultiplier": "Multiplicateur de DÉG",
+      "stagger": "Déséquilibre",
+      "basePhysicalSusceptibility": "Sensibilité physique de base",
+      "durationS": "Durée (s)",
+      "susceptibilityIncreasePerWill": "Augmentation de la sensibilité par Volonté",
+      "maxSusceptibilityFromWill": "Sensibilité max. par Volonté"
+    },
+    "indicator": {
+      "levels": [
+        "Force de l'opérateur +10.",
+        "Force de l'opérateur +15.",
+        "Force de l'opérateur +15.",
+        "Force de l'opérateur +20."
+      ],
+      "name": "Galvanisation"
+    },
+    "talent1": {
+      "levels": [
+        "Le fait d'entrer dans la <@ba.key>Zone de DÉF temporaire</> et la <@ba.key>Zone de DÉF armée</> confère à l'opérateur contrôlé un bonus de régénération d'endurance de <@ba.vup>+{DashRecover_scale:0%}</>.",
+        "Le fait d'entrer dans la <@ba.key>Zone de DÉF temporaire</> et la <@ba.key>Zone de DÉF armée</> confère à l'opérateur contrôlé un bonus de régénération d'endurance de <@ba.vup>+{DashRecover_scale:0%}</>."
+      ],
+      "name": "Mobilisation préop"
+    },
+    "talent2": {
+      "levels": [
+        "La <@ba.key>Zone de DÉF temporaire</> et la <@ba.key>Zone de DÉF armée</> offrent une <#ba.guard>Protection</> avec un bonus de <@ba.vup>+{Shelter_scale:0%}</>. Lorsqu'un opérateur quitte la <@ba.key>Zone de DÉF temporaire</> ou la <@ba.key>Zone de DÉF armée</>, les effets de Zone de DÉF persistent pendant <@ba.vup>{delaytime:0.0}</> s.",
+        "La <@ba.key>Zone de DÉF temporaire</> et la <@ba.key>Zone de DÉF armée</> offrent une <#ba.guard>Protection</> avec un bonus de <@ba.vup>+{Shelter_scale:0%}</>. Lorsqu'un opérateur quitte la <@ba.key>Zone de DÉF temporaire</> ou la <@ba.key>Zone de DÉF armée</>, les effets de Zone de DÉF persistent pendant <@ba.vup>{delaytime:0.0}</> s."
+      ],
+      "name": "Affinement de l'expertise"
+    },
+    "baseSkill1": {
+      "levels": [
+        "En l'affectant à la chambre de culture, ralentit la baisse d'humeur de tous les opérateurs qui s'y trouvent de 10 %.",
+        "En l'affectant à la chambre de culture, ralentit la baisse d'humeur de tous les opérateurs qui s'y trouvent de 14 %."
+      ],
+      "name": "Gloire aux travailleurs"
+    },
+    "baseSkill2": {
+      "levels": [
+        "En l'affectant au Nexus de contrôle, augmente l'amélioration d'humeur de tous les opérateurs de 12 %.",
+        "En l'affectant au Nexus de contrôle, augmente l'amélioration d'humeur de tous les opérateurs de 16 %."
+      ],
+      "name": "La victoire par l'union"
+    },
+    "files": {
+      "main": "NOM DE CODE : Mimino \nSEXE : Féminin \nAUTHENTIFICATION : Syndicat des travailleurs unis de Talos-II \nDATE DE NAISSANCE : 29 mars \nRACE : Feli \n[STATUT D'INFECTION À L'ORIPATHIE] \nOrinégative, d'après les rapports médicaux. \n\n[EXAMEN PHYSIQUE INTÉGRÉ] \nVIGUEUR PHYSIOLOGIQUE : Normale \nCAPACITÉS AU COMBAT : Excellentes \nSENS TACTIQUE : Excellent \nASSIMILATION DES ARTS DE L'ORIGINIUM : Normale",
+      "humanResources": "Mimino, de son vrai nom Magdaline Kryukova, affiliée à la garde ouvrière du Syndicat des travailleurs unis de Talos-II, est actuellement autorisée par le comité ministériel central à effectuer un stage au sein des Industries Endfield afin d'aider le personnel concerné à garantir la sécurité et à effectuer des opérations de combat spéciales. \n\nNée dans la Vallée-IV, Mimino est ensuite rentrée avec ses parents architectes à « Mat' Gorodov », Simonch du Syndicat. Brillante élève, elle a toujours obtenu d'excellentes notes et s'est distinguée par sa conduite, devenant l'une des plus jeunes élites de la garde ouvrière. Bien qu'elle n'ait pas été retenue lors de sa formation pratique avant l'envoi sur le front nord, elle n'a pas baissé les bras. Au contraire, elle a demandé d'elle-même à retourner à la Vallée-IV pour participer et travailler comme stagiaire chez Endfield. Au fil des entretiens, nous avons découvert que Mimino connaissait les histoires de l'Endministrator depuis l'enfance. Bien que ces récits soient quelque peu... exagérés, ils semblent être devenus sa plus grande source de motivation pour apprendre et s'améliorer. Si elle n'est peut-être pas aussi mature dans son travail quotidien et ses interactions sociales que ce qu'elle montre lors des examens et sur le champ de bataille, Mimino est toutefois une guerrière et une organisatrice d'activités à fort potentiel. Ceux qui parviendront à tolérer sa personnalité simple, parfois obstinée, et sa manière excessivement sérieuse d'aborder les choses trouveront en elle une excellente camarade. \n— Martin Marvin Malen, assistant, division des RH, Industries Endfield",
+      "file1": "[Document glissé dans le dossier du personnel de Mimino] \nInstructeur : Détends-toi, petite... Ce n'est qu'une simple enquête. Pas besoin d'être si tendue. \nMagdaline : C'est l'habitude, capitaine. \nInstructeur : Pas besoin de m'appeler capitaine non plus. Je ne suis qu'un prof appelé en urgence pour faire des heures sup', et tu n'es pas membre de la garde ouvrière. Je sais que tu as postulé, mais pour l'instant, rien n'est gravé dans le marbre. \nMagdaline : Oui, monsieur. \nInstructeur : Je dois prendre les notes moi-même... Bon, allez, dis-moi ton nom, ton âge, ton identité et ce que tu as fait. \nMagdaline : Magdaline Kryukova, seize ans, étudiante. J'ai aidé l'agence de sécurité... à maintenir l'ordre pendant ce festival. \nInstructeur : C'était juste pour la forme. T'es plutôt connue à l'école. Ce que tu as fait aujourd'hui a déjà fait la une... « Maintenir l'ordre », hein ? Tu sais choisir tes mots. \nMagdaline : Monsieur, j'ai juste fait ce que le manuel de l'étudiant nous encourage à faire quand quelqu'un se fait harceler. \nInstructeur : Le manuel n'encourage pas à tabasser trois types, Magdaline. Certains risquent d'avoir des séquelles à vie ! \nMagdaline : On ne nous apprend pas à éviter de blesser l'autre camp lors d'un combat, monsieur. \nInstructeur : Mais la violence n'est pas la solution. \nMagdaline : Seule l'éducation peut résoudre ce problème. J'attendrai, monsieur. \nInstructeur : Peux-tu me dire pourquoi tu as eu recours à la violence, Magdaline ? \nMagdaline : Oui, monsieur. Les personnes harcelées étaient toutes venues de l'extérieur pour assister à l'événement. Les deux types ont commencé à les provoquer, ils avaient clairement bu. Quant à l'autre, avez-vous vu sa coiffure et sa tenue ? \nInstructeur : L'habit ne fait pas le moine, Magdaline. \nMagdaline : Mais cet événement interdisait explicitement l'entrée aux personnes au comportement déplacé et à l'apparence négligée, non ? \nInstructeur : Tu sais qui sont ces trois personnes ? \nMagdaline : Ai-je le droit de savoir, monsieur ? \nInstructeur : Laisse tomber. Cela ne ferait que te rendre fière. \nMagdaline : C'est certain, monsieur. Quand je porte cet uniforme, on voit tout de suite que j'étudie ici, alors je dois montrer l'exemple. \nInstructeur : Je vais te poser la question autrement. Tu voulais vraiment aider les autres, ou tu en as profité pour te défouler gratuitement ? Franchement, à mon poste, j'ai vu pas mal de bons élèves comme toi, qui se répriment et ont des tendances violentes, voire dangereuses. \nMagdaline : Vous pouvez vérifier mes notes au test psychologique, monsieur. Mais je dois avouer que je déteste ce genre de situation. Je déteste que tout le monde garde le silence, je déteste que les victimes n'osent pas se défendre, et je déteste qu'à l'instant où ces trois voyous disent : « Les étrangers ne font que manger le grain de Simonch, c'est à notre tour de collecter l'impôt », il y ait encore des gens pour rire avec eux. \nInstructeur : Donc, tu ne te contentais pas de tabasser ces trois personnes ? \nMagdaline : Oui... J'espère qu'ils comprendront de quel côté je suis. \nInstructeur : Pour qui pensais-tu te battre ? \nMagdaline : Pour chacun d'entre eux, pour la part de « bon » qui leur reste. Que ce soit par la prise de conscience ou par la peur, en agissant ainsi, je réveille le « bon » qui est en eux. L'union de ces bonnes volontés incarne l'esprit du Syndicat. \nInstructeur : D'où viens-tu, déjà ? \nMagdaline : De la Vallée-IV, monsieur. \nInstructeur : On dirait que nos principes ont bien été enseignés. Ou alors la Vallée-IV est vraiment un endroit remarquable, je peux en témoigner depuis longtemps. Bon, ça suffit pour aujourd'hui. Retourne à ton dortoir et attends les nouvelles. Et fais-toi discrète. \nMagdaline : Mais ma sanction ne devrait-elle pas être appliquée immédiatement selon le règlement ? \nInstructeur : Une sanction ? J'ai dit que c'était une audience disciplinaire ? Ah, je ne me suis pas présenté... Je suis un instructeur de la garde ouvrière. Tu as postulé, et vu que tu as fait la une, on m'a envoyé voir qui tu étais vraiment. \nMagdaline : C'est... c'est un honneur. \nInstructeur : C'est la première fois que je te vois réagir comme une personne normale, Magdaline. Ou devrais-je utiliser le nom de code que tu nous as donné, « Mimino » ? \nMagdaline : Aucun problème ! \nInstructeur : Travaille dur, Mimino. Une opportunité unique se présentera l'an prochain. Si tu sors du lot, tu pourrais partir sur le front nord t'entraîner avec l'Ordre du serment d'acier... Attends, c'est une bonne nouvelle pour toi ? \nMagdaline : Il n'y a guère de meilleure nouvelle, Instructeur. \nInstructeur : Tu pourrais mourir, tu sais. Beaucoup n'osent même pas y aller. \nMagdaline : C'est encore mieux, Instructeur.",
+      "file2": "Vous avez sans doute entendu dire que dans des endroits comme notre « Mat' Gorodov », Simonch, le plus grand frein pour profiter de sa jeunesse, ce ne sont pas les accents ni la classe sociale, mais les règles de jeux de cartes incohérentes. De nombreux dortoirs se disputaient là-dessus à longueur de temps, et au final, personne ne jouait avant la fin des études. Jusqu'à ce que Mimino intervienne. Elle a toujours eu ce surnom, ce qui fait que beaucoup ne l'appelaient jamais par son vrai nom. Au nom d'un membre de l'association des élèves, elle a rassemblé plusieurs experts en jeux de cartes. Ensemble, ils ont listé tous les styles de jeu de Terra et les ont comparés un à un : Ursus, Victoria, etc. Puis ils ont optimisé et intégré les règles. Tout le monde a alors commencé à jouer avec ces nouvelles règles, qui se sont répandues dans tout le collège. Mais Mimino elle-même ne sait absolument pas jouer aux cartes. Selon elle, c'est parce qu'elle « n'apprécie pas les jeux de hasard », et elle ne ressent aucun plaisir à affronter d'autres personnes. En réalité, ce sont ces quelques experts qui ont élaboré ces règles. Oui, j'en faisais partie. \nPourquoi une personne comme moi, flemmarde et dernière du classement, a-t-elle accepté de participer ? D'abord, elle avait toujours le dernier mot. Ensuite, personne ne pouvait la battre au combat. Je suis sûre que bon nombre de profs n'y arriveraient pas non plus (en tout cas, le prof de sport n'a pas réussi). On l'a tous vu en cours. Et oui, deux ans plus tard, son exploit d'avoir mis une raclée au fils d'un superviseur lors d'un festival a fait la une de l'année. Parfaitement logique. \nAprès le collège, j'ai repris le boulot de mon père et je suis allée bosser à l'usine. Des collègues arrivés plus tard m'ont dit que les règles étaient toujours populaires à l'école. Je ne regrette pas que Mimino m'ait persuadée d'apprendre aux autres à jouer aux cartes, c'est l'une des rares choses potables que j'ai faite pendant mon adolescence. Après ça, on s'est perdues de vue. Les relations entre camarades ne l'ont jamais vraiment intéressée. Peu importe le type de camarade, tout le monde a l'air pareil pour elle. Je ne vais pas lui être reconnaissante pour quelque chose d'aussi anodin, mais ce n'est pas si mal d'utiliser ses points forts pour laisser une trace dans un groupe. \n— Annie, camarade de classe de Mimino au collège",
+      "file3": "Note sur l'examen de la liste des candidats à la formation pratique sur le front de la garde ouvrière\nSujet : Mimino \nConclusion : recommandons de suspendre temporairement l'approbation de sa qualification à la formation pratique et de lui réserver une formation ciblée. \nLa stagiaire de la garde ouvrière Magdaline Kryukova, nom de code « Mimino », a obtenu des résultats exceptionnels lors de cette série de tests de qualification, avec des performances remarquables en condition physique et volonté de combat. Lors du test final en conditions réelles, tout en portant deux armes de gros calibre, elle a systématiquement réussi à neutraliser les ennemis simulés, ce qui est très impressionnant. \nEn même temps, Mimino fait preuve de sérieux et de responsabilité. Elle retient bien les consignes, se lève toujours à l'heure et n'est jamais en retard pour s'équiper ou faire son rapport. Elle obéit aux ordres, respecte la chaîne de commandement et ne quitte jamais l'unité sans autorisation. Durant la période de test, elle ne s'est jamais moquée ni plainte de ses coéquipiers et a toujours manifesté un respect et une confiance sincères envers ses camarades d'armes temporaires. Cela lui permet de se coordonner rapidement avec de nouveaux coéquipiers à tout moment. Ainsi, sur le plan des performances au combat, Mimino est incontestablement la meilleure de cette sélection. Son avenir serait prometteur même au sein de l'Ordre du serment d'acier. \nCependant, d'après mon expérience personnelle, je recommande tout de même de suspendre temporairement son accès à la formation pratique, notamment à cause des défauts de personnalité qu'elle a montrés lors des tests, qui se sont répétés au fil des épreuves. Mimino s'est montrée trop rigide lors des opérations de test. Cette rigidité n'est pas de la rigueur, mais de l'« obstination » (je m'excuse d'employer ce terme abrupt). Bien qu'elle soit intelligente et vive d'esprit, elle est persuadée que « la persévérance est la clé de la victoire » et ne s'adapte pas suffisamment. Une fois qu'elle décide qu'une voie est « optimale », elle a du mal à changer ses plans. Au lieu de s'adapter, elle préfère serrer les dents et tenir bon, en espérant surmonter les difficultés grâce à sa volonté. En cas de crise, sa première réaction est toujours de renforcer sa puissance de feu et de foncer tête baissée, plutôt que d'évaluer la situation et de changer d'approche. \nAinsi, même si elle a pu compter sur sa condition physique pour sauver son équipe et remporter la victoire lors de ce test, le vrai champ de bataille ne lui offrira pas toujours cette chance. De nombreux jeunes tombent dans cet écueil, mais d'après mes observations, cette habitude semble ancrée depuis l'enfance chez Mimino (bien que l'enquête n'ait révélé aucun traumatisme). Cela ne se corrige pas en une ou deux opérations. \nJe n'ai aucun doute quant à ses capacités et sa volonté de combat. Elle les exprime même avec une telle force qu'elle semble considérer le sacrifice de soi comme une réponse à la vie. Je crains que pour elle, le Nord ne soit pas un danger, mais une tentation. Son talent et son potentiel en combat sont absolument remarquables, mais ses défauts de personnalité développés depuis l'enfance doivent être corrigés avant de la laisser combattre pour la Ceinture civilisée. \nVoilà pourquoi je propose de suspendre provisoirement sa participation à la formation pratique dans le Nord. Le but n'est pas de nier ses compétences, mais de favoriser son épanouissement, car nous avons de grandes attentes pour elle à long terme. Mimino de la garde ouvrière doit continuer à être formée et observée en tant que sujet clé, mais l'orientation de son développement doit être ajustée. Elle doit comprendre que la victoire n'est pas une fin en soi, et que chaque bataille ne doit pas être menée à n'importe quel prix. Elle doit apprendre à chérir les rares opportunités que les véritables ennemis de Talos-II nous ont laissées. \nJ'attends avec impatience qu'elle participe à la prochaine sélection et nous montre qu'elle sait agir en s'appuyant sur le collectif, sans sacrifier son talent ni sa volonté, pour remporter la plus éclatante des victoires.",
+      "file4": "Je me souviens avoir fondu en larmes pour la première fois à l'âge de six ans. Avant ça, je pensais être la petite fille la plus courageuse de toute la Vallée-IV. \nMes parents sont tous les deux architectes, et les étagères de la maison débordaient toujours de plans, de manuels et de livres professionnels. Grâce à eux, je comprenais un peu plus de choses que les autres enfants de mon âge, et j'adorais me vanter devant tout le monde. Plus tard, après avoir appris quelques termes industriels peu utiles dans la Vallée que les autres gamins ne risquaient pas de connaître, j'ai acquis le statut temporaire de cheffe des expéditions en plein air en l'absence d'Aleeza. \nJ'ai donc commencé à exercer cette autorité. Ce jour-là, j'ai emmené tout le monde dans une usine éloignée pour jouer à cache-cache. Je me suis faufilée dans des tuyaux et je me suis vite perdue. Mes mains et mes pieds ont glissé, et je suis tombée dans un atelier inconnu, face contre terre. Aujourd'hui encore, j'ignore si j'ai pleuré car j'avais mal au nez, par peur d'être perdue à jamais et de ne plus jamais rentrer chez moi, ou par crainte de perdre à cache-cache et que les autres se moquent de moi. Quoi qu'il en soit, j'ai pleuré. À tel point que j'en avais du mal à respirer. \nÀ ce moment-là, une silhouette est arrivée en titubant de l'autre côté du couloir. J'ai vaguement reconnu « la vieille dame qui surveille la porte ». Les gamins disaient dans son dos qu'elle était terrifiante et enfermait tout enfant qui s'aventurait ici sans autorisation dans une cage de fer avec un hyenard féroce. En réalité, il n'y avait qu'un longauris. Alors que je songeais à m'enfuir, elle tendit la main, me souleva et me porta jusqu'à sa petite loge de gardienne. Elle m'épousseta. Une partie de la poussière provenait de la pièce, l'odeur de renfermé était particulièrement étouffante. \n« Tu es la fille de la famille d'architectes de Simonch, n'est-ce pas ? Qu'est-ce que tu fabriques ici ? », me demanda-t-elle en me regardant. Son visage était peu avenant, mais je ne voyais nulle trace du regard de gorgone effrayant qu'on lui prêtait. \nDevant mon silence, elle sortit un bonbon de sa poche et me le mit dans la main. J'aurais dû le refuser, mais j'ai vu l'emblème du STUT sur son manteau usé. Papa et maman disaient que cet emblème signifiait qu'elle était des nôtres. Alors, j'ai accepté le bonbon. En sentant le sucre fondre dans ma bouche, j'ai réalisé que je n'avais plus mal au nez. \nDans la chaleur du poêle à charbon rougeoyant, elle m'a souri. « Veux-tu que je te raconte une histoire ? Celle de l'Endministrator. » \nCe n'était pas la première fois que j'entendais ce nom. J'essayais de me rappeler où je l'avais entendu. Comme je ne répondais toujours pas, elle a commencé son récit. Elle m'a raconté comment, il y a plus de cent ans, les Aggeloi ont fait voler en éclats la tranquillité et le dynamisme de la Ceinture civilisée, et comment l'Endministrator a mené ces guerriers héroïques lors de cette expédition, telle une lame sortie de son fourreau, se sacrifiant pour instaurer la paix. Je me suis peu à peu laissée emporter par son récit passionné et sincère. Ce n'étaient pas des contes de fées, mais la réalité de ce qu'il s'est vraiment passé sur cette terre ! Je n'ai pas pu m'empêcher de pinailler vers la toute fin, car je connaissais la taille d'un Ankhor et je pensais que personne ne pouvait en abattre deux mille d'un seul coup de poing. J'avais l'esprit vif, c'est d'ailleurs pour ça que j'ai fait cette bêtise. \nElle n'a pas cherché à me contredire. Elle m'a juste regardée en silence, puis a dit qu'elle était fatiguée et voulait se reposer. Le poêle était plus chaud, et mes parents sont venus me chercher pour me ramener. \nDeux ans ont passé. La mission de mes parents dans la Vallée s'est terminée. Avant de partir, après avoir dit au revoir à Aleeza et aux autres, j'ai repensé à cette vieille dame. J'ai filé en douce à l'usine pour la retrouver, et j'ai découvert que la petite pièce était déjà vide. Le vent soufflait à travers la fenêtre brisée, et seule cette odeur familière de renfermé embaumait les lieux. Je savais que plus personne ne répondrait. \nUn jour, de retour à Simonch, j'ai raconté ce petit incident à mes parents. Ils ont échangé un regard silencieux, puis ma mère m'a expliqué que la vieille dame avait un enfant appelé « Mimino », décédé lors de la précédente attaque d'Astarron. Il ou elle devait avoir à peu près mon âge. J'ai réfléchi longtemps, et j'ai réalisé qu'il y avait beaucoup de choses que je ne comprenais pas. On ne m'interrogerait jamais sur ces choses à l'école, mais j'étais déçue de ne pas trouver de réponse. \nMais je ne pleurerai plus. Même aujourd'hui, après avoir appris que je ne pourrai pas participer à la formation pratique du Nord. Le monde est vaste, et j'ai encore beaucoup de temps devant moi. Peut-être qu'un jour, quand l'Endministrator aura regagné ses pouvoirs, deux ou trois mille Ankhors disparaîtront vraiment d'un seul coup. Ou peut-être que moi et beaucoup d'autres, nous l'aiderons à réaliser cet exploit. Et j'aurai la chance de raconter aux générations suivantes : « Oui, c'est vrai. J'y étais ». Un jour, l'histoire deviendra légende, et je veux juste en faire partie, pour ceux qui n'ont pas survécu et pour ceux qui veulent survivre."
+    },
+    "tags": {
+      "expert1": {
+        "name": "Techniques de combat",
+        "description": "Techniques de combat : Soldat des travailleurs\n« Prenez les armes, camarades ! Ensemble, nous ferons trembler tous les Aggeloi et tous les Brise-Terres, du nord au sud ! »"
+      },
+      "expert2": {
+        "name": "Constitution",
+        "description": "Constitution : Après demain\n« Ma vie ne fera plus qu'un avec la terre que nous foulons. Labourez-la ! Construisez dessus ! Qu'elle donne naissance à l'avenir dont nous rêvons. »"
+      },
+      "hobby1": {
+        "name": "Sports",
+        "description": "Sports : Pour Mat' Gorodov\nPour assurer sa victoire, elle a choisi de pousser son corps à l'extrême. « La persévérance, c'est la victoire. »"
+      },
+      "hobby2": {
+        "name": "Technologie",
+        "description": "Technologie : Étoile polaire\nChaque fois qu'elle se sentait perdue, elle levait les yeux au ciel. Elle était convaincue que la technologie permettant à l'humanité de s'élever dans les cieux ouvrirait également la voie vers l'avenir."
+      }
+    },
+    "voiceLines": [
+      {
+        "voId": "chr_0039_mimino_chrbark_squad_01",
+        "title": "Préparation de l'opération 1",
+        "text": "Pour la prochaine opération, j'ai le pressentiment que vous allez me choisir d'office, non ?"
+      },
+      {
+        "voId": "chr_0039_mimino_chrbark_squad_02",
+        "title": "Préparation de l'opération 2",
+        "text": "Quelqu'un a demandé des tirs d'appui ?! Ah... Bon, j'ai peut-être mal entendu."
+      },
+      {
+        "voId": "chr_0039_mimino_chrbark_join_01",
+        "title": "Intégration à l'équipe 1",
+        "text": "Vous avez dû attendre ce moment depuis longtemps ! Laissez-moi vous montrer le résultat de mon entraînement !"
+      },
+      {
+        "voId": "chr_0039_mimino_chrbark_join_02",
+        "title": "Intégration à l'équipe 2",
+        "text": "Un choix super avisé ! Au nom des Travailleurs unis, je vais vous apporter la JUSTICE !"
+      },
+      {
+        "voId": "chr_0039_mimino_chrbark_weap_01",
+        "title": "Changement d'arme",
+        "text": "Je peux ajuster ça toute seule. Faites-moi confiance. J'ai eu la meilleure note à mon cours d'optimisation d'armes !"
+      },
+      {
+        "voId": "chr_0039_mimino_chrbark_gear_01",
+        "title": "Changement d'équipement",
+        "text": "Vos produits sont plus résistants qu'ils en ont l'air... Ça veut dire que je n'ai pas besoin d'y aller doucement ! GÉNIAL !"
+      },
+      {
+        "voId": "chr_0039_mimino_chrup_skill_01",
+        "title": "Activation du nœud de talent",
+        "text": "Mat' Gorodov, j'ai franchi une nouvelle étape vers l'accomplissement de ton grand œuvre !"
+      },
+      {
+        "voId": "chr_0039_mimino_chrup_level_01",
+        "title": "Visionnage d'archives de combat",
+        "text": "Hmm... Intéressant. L'Académie n'a jamais enseigné cette tactique. Je dois profiter de cette occasion et en apprendre le plus possible."
+      },
+      {
+        "voId": "chr_0039_mimino_chrup_promt01_01",
+        "title": "Promotion d'opérateur 1",
+        "text": "J'ai remporté plein de distinctions à l'école, mais c'est ma première promotion chez Endfield. Il est temps d'annoncer la nouvelle à mes amis. Ils vont sûrement prévenir mes détracteurs, ça va les faire exploser de rage !"
+      },
+      {
+        "voId": "chr_0039_mimino_chrup_promt02_01",
+        "title": "Promotion d'opérateur 2",
+        "text": "C'est la deuxième fois que vous me faites des éloges officiels, non ? Je dois porter un toast à ma famille, sinon ils vont encore croire que je fais des publications juste pour me vanter."
+      },
+      {
+        "voId": "chr_0039_mimino_chrup_promt03_01",
+        "title": "Promotion d'opérateur 3",
+        "text": "Génial ! Je vais rédiger un rapport pour Simonch et annoncer à tout le monde que j'ai obtenu trois promotions officielles à Endfield ! Mes supérieurs leur expliqueront ce que ça veut dire !"
+      },
+      {
+        "voId": "chr_0039_mimino_chrup_promt04_01",
+        "title": "Promotion d'opérateur 4",
+        "text": "Endmin, ces grands honneurs que vous m'avez accordés sont autant de symboles de votre confiance et de vos attentes... Parfait. Luttons côte à côte lors de la prochaine expédition. Personne d'autre ne le saura, je vous fais cette promesse, et à personne d'autre ! Soyez-en témoin, car je vais la tenir !"
+      },
+      {
+        "voId": "chr_0039_mimino_introduce_01",
+        "title": "Opératrice au rapport",
+        "text": "Mimino du Syndicat des Travailleurs Unis de Talos-II officiellement au rapport, camarade Endministrator. Conformément aux lettres de recommandation, j'attends avec impatience la mission de combat que vous avez préparée pour moi... Quoi ? Vous n'avez pas reçu les lettres ? Mais enfin... Argh. Montrez-moi juste l'ennemi le plus coriace et laissez-moi faire !"
+      },
+      {
+        "voId": "chr_0039_mimino_mono_switch_01",
+        "title": "En attente 1",
+        "text": "Mission accomplie. Demande d'autorisation pour la prochaine opération de combat !"
+      },
+      {
+        "voId": "chr_0039_mimino_mono_switch_02",
+        "title": "En attente 2",
+        "text": "Quel était mon score à la dernière opération ? J'espère que quelqu'un en a pris note."
+      },
+      {
+        "voId": "chr_0039_mimino_sim_assign_work_01",
+        "title": "Affectation à une installation",
+        "text": "Une fois que j'aurai fini cette mission, vous me laisserez participer à un vrai combat. Marché conclu ?"
+      },
+      {
+        "voId": "chr_0039_mimino_sim_hello_lower_01",
+        "title": "Salutation 1",
+        "text": "Merci pour tout le travail que vous faites, Endministrator !"
+      },
+      {
+        "voId": "chr_0039_mimino_sim_hello_max_01",
+        "title": "Salutation 2",
+        "text": "Endmin, quelle sera votre prochaine cible ? Je peux venir avec vous ?"
+      },
+      {
+        "voId": "chr_0039_mimino_sim_talk_lv01_01",
+        "title": "Bavardage sur le Dijiang 1",
+        "text": "Endmin, comment vous trouvez mes résultats, en ce moment...? Oh... oui. Je sais. C'est tout nouveau pour moi, mais soyez tranquille. Je suis Estella partout pour apprendre les noms et les visages de tout le monde. Je ne referai pas ces erreurs de débutante. Vous pouvez me soumettre à un quiz surprise quand vous voulez !"
+      },
+      {
+        "voId": "chr_0039_mimino_sim_talk_lv02_01",
+        "title": "Bavardage sur le Dijiang 2",
+        "text": "Travailler ici, ce n'est pas comme à l'école. Pas de cours, pas de partiels ou d'examens à réussir pour se vanter... Je crois que mon rythme baisse déjà. Heureusement, je peux toujours remporter des succès au combat, et ça, c'est bien plus impressionnant que de bonnes notes. Alors donnez-moi plus de missions de combat !"
+      },
+      {
+        "voId": "chr_0039_mimino_sim_talk_lv02_02",
+        "title": "Bavardage sur le Dijiang 3",
+        "text": "Les ponts du Dijiang sont le seul endroit où l'on peut se promener une fois qu'on a quitté la surface... Peut-être que l'univers ne nous porte pas dans son cœur... Hé, qu'est-ce que vous insinuez ? Je suis une fille de la Ceinture, moi aussi. Je me pose parfois des questions profondes !"
+      },
+      {
+        "voId": "chr_0039_mimino_sim_talk_max_01",
+        "title": "Bavardage sur le Dijiang 4",
+        "text": "Ne vous inquiétez pas ! Je me suis habituée à la vie à bord du Dijiang. Je me suis fait plein d'amis ici, et j'ai même maîtrisé de nouvelles tactiques. Je vais demander à Chen de venir avec moi pour vous montrer de quoi on est capables... Non ! Rien à voir avec un concert culturel des Travailleurs ! C'est une démonstration tactique ! Pour les vrais combats !"
+      },
+      {
+        "voId": "chr_0039_mimino_sim_talk_max_02",
+        "title": "Bavardage sur le Dijiang 5",
+        "text": "Endmin, j'ai invité quelques amis à la salle pour une séance d'entraînement. Vous voulez venir regarder ? Ce n'est pas facile à organiser. Je n'invite que des gens forts, qui savent accepter la défaite et être humbles en cas de victoire... HÉ ! C'est quoi ce regard ? Je sais me tenir, moi !"
+      },
+      {
+        "voId": "chr_0039_mimino_sim_talk_max_03",
+        "title": "Bavardage sur le Dijiang 6",
+        "text": "Je me sens toujours nostalgique quand je regarde Talos-II par la fenêtre... La Ceinture est minuscule et la vie n'est pas facile. Mais quand on est soudés, on peut bâtir des merveilles comme ce vaisseau, où l'on profite de panoramas à couper le souffle... Oh, il faut que je note cette réflexion et que je l'envoie à la rubrique des écrivains !"
+      },
+      {
+        "voId": "chr_0039_mimino_sim_gift_give_01",
+        "title": "Cadeaux offerts",
+        "text": "Endmin, j'ai trouvé ça pour vous, pour vous récompenser pour tout votre travail...! Ouvrez-le vite ! Je sens que cette fois, j'ai trouvé le cadeau parfait !"
+      },
+      {
+        "voId": "chr_0039_mimino_sim_gift_recv_01",
+        "title": "Cadeaux acceptés",
+        "text": "Aah... m-merci, Endmin ! J-Je... Je vous rendrai la pareille... Hein ? Pas besoin ? Bon, alors je vais vraiment chérir ce cadeau."
+      },
+      {
+        "voId": "chr_0039_mimino_mono_self_line01",
+        "title": "Dialogue à cœur ouvert 1",
+        "text": "Mes parents sont originaires de Simonch. Ils sont architectes et ont été envoyés à la Vallée-IV après l'attaque d'Astarron pour travailler sur le long projet de reconstruction. Et puis... je suis née dans la Vallée. J'ai grandi bercée par vos légendes. C'est aussi pour ça que mes parents m'ont permis de travailler chez vous... Pff. Peu importe combien de saletés de cailloux je terrasse, Endmin. Papa et maman pensent toujours que je vais me faire mal si je pars au combat."
+      },
+      {
+        "voId": "chr_0039_mimino_mono_self_line02",
+        "title": "Dialogue à cœur ouvert 2",
+        "text": "Aller sur le champ de bataille n'est pas si difficile. Mais chaque fois que je disais vouloir devenir une héroïne de guerre de Talos-II, mon instructeur me répondait qu'il était trop tôt pour décider. J'ai réfléchi à d'autres façons de faire de la Ceinture un endroit plus doux, mais au final, j'ai fait tout ça pour pouvoir me battre aux côtés de légendes comme vous, Endmin. Je n'abandonnerai jamais ce fondement de ma foi... Quoi ? Vous croyez que je me lève tôt juste parce que j'aime ça ?"
+      },
+      {
+        "voId": "chr_0039_mimino_mono_self_line03",
+        "title": "Dialogue à cœur ouvert 3",
+        "text": "Que ce soit à Simonch ou sur le Dijiang, il y a toujours des gens qui ne m'aiment pas. Je m'en fiche, tant qu'ils ne se mettent pas en travers de ma route. Ce qui compte, c'est que les gens entendent parler de moi dans les livres, les inscriptions, les bases de données, les poèmes ou les chansons, dans cent ou deux cents ans. J'ai fait ce vœu quand j'étais petite, dans la Vallée, en écoutant les légendes des grands héros."
+      },
+      {
+        "voId": "chr_0039_mimino_mono_self_line04",
+        "title": "Dialogue à cœur ouvert 4",
+        "text": "Je viens de recevoir une nouvelle distinction, Endmin ! Peu importe le nombre de médailles que je gagne, elles sont toutes précieuses, car chacune me rapproche de l'expédition...! Je crois que vous êtes juste avec tout le monde, moi y compris, et je pense que vous savez ce que je veux vraiment. Oui, camarade Endministrator. Je ne fais pas tout ça parce que je vous comprends, mais parce que j'ai foi en vous."
+      },
+      {
+        "voId": "chr_0039_mimino_mono_self_line05",
+        "title": "Dialogue à cœur ouvert 5",
+        "text": "Euh... J'ai une faveur à vous demander. Est-ce que je pourrais vous faire visiter la Vallée-IV quand vous aurez un moment ? C'est... pour mieux vous connaître. Je n'ai pas seulement de l'admiration pour la légende que vous êtes, notre amitié fait également que j'ai toute confiance en vous ! J'aimerais juste en savoir plus sur vous pour qu'on puisse aller encore plus loin lors de la prochaine expédition... Ah ! Je dis ça du fond du cœur ! Je n'avais rien préparé, donc c'est un peu... Enfin, c'est entendu, alors. Je suis prête, quand vous voudrez !"
+      },
+      {
+        "voId": "chr_0039_mimino_mono_chat_line01",
+        "title": "Discussion 1",
+        "text": "Endmin, j'espère qu'Aleeza n'a pas dit du mal de moi. Elle passe son temps à se vanter et elle m'a même menti quand j'étais petite. Elle avait juré qu'elle me traiterait comme sa petite sœur, mais finalement, je servais juste à donner du crédit à ses fanfaronnades ! Bon, elle m'a aussi sauvée plusieurs fois quand je traînais dans la Vallée. Sauvée de quoi ? Hmpf, vous pourrez le lui demander directement."
+      },
+      {
+        "voId": "chr_0039_mimino_mono_chat_line02",
+        "title": "Discussion 2",
+        "text": "Endmin, vous vous y connaissez en histoire de Terra ? Moi, je l'ai apprise grâce aux manuels scolaires et aux livres conseillés par l'école. Je sais qu'on dit que... n'importe qui peut écrire l'histoire et la raconter comme il veut. Mais je crois qu'une grande volonté a traversé les heures les plus sombres, et c'est cette volonté qui a construit le foyer où nous vivons aujourd'hui. Les idéaux et la ferveur ont vraiment existé, et je suis honorée d'être l'héritière de cette grande volonté ! Je suis fière d'être une Terranne de Talos-II."
+      },
+      {
+        "voId": "chr_0039_mimino_mono_chat_line03",
+        "title": "Discussion 3",
+        "text": "Ah ? Désolée, j'écoutais un peu de musique... Juste quelques morceaux au hasard. La station m'a recommandé du hardbass et du rap underground... Mmm... Je n'ai pas vraiment d'artiste préféré et je n'ai jamais assisté à un concert. J'ai juste besoin d'un fond musical pour être dans mon élément, et c'est toujours moi qui prends les devants. Endmin, vous avez des morceaux préférés ? J'attends vos recommandations !"
+      },
+      {
+        "voId": "chr_0039_mimino_mono_chat_line04",
+        "title": "Discussion 4",
+        "text": "Ce que je pense de vous ? Vos légendes ont bercé mon enfance. Bien sûr, je sais qu'Aleeza est une menteuse invétérée, mais Fabian, c'est différent, non ? Il m'a dit que vous avez broyé une saleté de rocher à mains nues pour en faire des pièces en cuprium... Quoi, cette histoire aussi est inventée ? NYET ! Elle est forcément vraie ! Quand vous aurez retrouvé vos souvenirs, vous recommencerez à faire fondre à mains nues les Aggeloi pour en faire du cuprium...! Pff. Arrêtez de rire. Vous êtes bien assez incroyable pour ça ! Rendez-moi l'Endmin légendaire !"
+      },
+      {
+        "voId": "chr_0039_mimino_mono_chat_line05",
+        "title": "Discussion 5",
+        "text": "Hmpf. J'ai encore des mèches de cheveux qui ressortent ? Merci de me l'avoir signalé. Mon instructrice m'a dit de les couper. Au début, je m'en fichais, mais elle est devenue super sérieuse. Elle disait que sa génération n'avait pas versé tout ce sang pour voir des enfants se balader avec des tignasses sales. Prendre soin de ses cheveux, c'est plutôt contraignant, mais je commence à trouver ça amusant aussi. Peut-être que je deviens une babouchka. *Soupir* Adieu ma jeunesse, je suppose..."
+      },
+      {
+        "voId": "chr_0039_mimino_mono_about_line01",
+        "title": "Thème : la Guerre des Aggeloi",
+        "text": "Je n'ai pas combattu durant la Guerre des Aggeloi, mais j'ai grandi dans la Vallée-IV. J'ai vu les terribles traces laissées par Astarron. Je ne comprends pas bien ce que sont au juste ces saletés de rochers, mais je sais que ce sont nos ennemis. Les tuer n'est pas très amusant, mais je suis fière du nombre de vies que j'ai sauvées des attaques aggeloïdes."
+      },
+      {
+        "voId": "chr_0039_mimino_mono_about_line02",
+        "title": "Thème : les armes sur son dos",
+        "text": "Exact, je les ai toujours sur moi. Même pendant les repas. Je les teste dans toutes sortes de situations, je les entretiens moi-même et je rédige des rapports de tests réguliers. C'est ma mission *ET* mon privilège spécial d'accomplir toutes ces tâches. Beaucoup de gens essaient de me raconter n'importe quoi en disant qu'elles sont dangereuses en combat... Si on ne sait pas gérer la puissance, autant se battre avec des bâtons."
+      },
+      {
+        "voId": "chr_0039_mimino_mono_about_line03",
+        "title": "Thème : le front nord",
+        "text": "Endmin, à votre avis, à quoi ressemble le front nord ? J'ai entendu parler des palladiums qui sont stationnés là-bas. Ils ont accepté une tâche à la fois difficile et dangereuse, et ont réussi à transformer cet endroit en un foyer formidable pour les guerriers passionnés. Un jour, je partirai pour le Nord. Ma vocation, c'est de profiter de la vie et des combats. Ne vous en faites pas, je ne compte pas me faire tuer. Je serai parfaitement préparée. Regardez ça ! J'ai même fait une liste de boutiques où m'approvisionner !"
+      },
+      {
+        "voId": "chr_0039_mimino_mono_about_line04",
+        "title": "Thème : Simonch",
+        "text": "Les clichés sur Mat' Gorodov sont nombreux. Les étrangers voient la Mère de toutes les villes soit comme un paradis parfait, soit comme un immense tombeau de ferrium et d'acier. Mais Simonch, c'est juste une grande ville comme les autres, avec ses gratte-ciels, ses embouteillages, ses loisirs et ses crimes. Pourtant, elle est différente, parce qu'elle perpétue la grande volonté des Travailleurs de Terra. On a travaillé dur sur sa silhouette majestueuse et, avec elle, on a ouvert un nouveau chapitre plein d'espoir pour Talos-II."
+      },
+      {
+        "voId": "chr_0039_mimino_mono_about_line05",
+        "title": "Thème : la Vallée-IV",
+        "text": "Pour tout dire, la Vallée-IV est mon chez-moi. Quand ma famille a déménagé à Simonch, je croyais qu'on ne faisait que passer. Des années ont passé avant que je revienne... et j'ai trouvé la Vallée tellement différente. Les paysages dont je me souvenais ont disparu, mais je sais qu'ils ne se sont pas évaporés. La Vallée de mon enfance a fait de moi ce que je suis aujourd'hui. Je lui resterai toujours liée, et je continuerai à me battre pour le grand projet de la Ceinture civilisée."
+      },
+      {
+        "voId": "chr_0039_mimino_explore_point_common_01",
+        "title": "Détection de ressource/objet à collecter 1",
+        "text": "Il y a un truc intéressant, là. Et c'est moi qui l'ai vu la première !"
+      },
+      {
+        "voId": "chr_0039_mimino_explore_point_valub_01",
+        "title": "Détection de ressource/objet à collecter 2",
+        "text": "Fournitures de grande valeur détectées à proximité. Récupérons-les avant de bombarder la zone."
+      },
+      {
+        "voId": "chr_0039_mimino_explore_find_locked_01",
+        "title": "Zone inexplorée détectée",
+        "text": "Cette zone n'a pas encore été explorée. Restons prudents."
+      },
+      {
+        "voId": "chr_0039_mimino_explore_find_danger_01",
+        "title": "Découverte d'un ennemi puissant",
+        "text": "Ça risque d'être un affrontement difficile. Laissez-moi passer en premier, si on doit engager le combat."
+      },
+      {
+        "voId": "chr_0039_mimino_interact_mine_valub_01",
+        "title": "Extraction 1",
+        "text": "Ça a l'air utile. Je vais en récupérer encore plus !"
+      },
+      {
+        "voId": "chr_0039_mimino_interact_mine_valub_echo2_01",
+        "title": "Extraction 2",
+        "text": "On est une sacrée équipe de bosseurs, ça fait plaisir."
+      },
+      {
+        "voId": "chr_0039_mimino_interact_treasure_valub_01",
+        "title": "Ouverture de caisse",
+        "text": "Super trouvaille. On devrait noter ça dans le rapport."
+      },
+      {
+        "voId": "chr_0039_mimino_interact_etherium_01",
+        "title": "Obtention d'aurylène",
+        "text": "Mais c'est quoi, l'aurylène, au juste... ? Bah, peu importe. Tant que les gens en veulent, j'en livre."
+      },
+      {
+        "voId": "chr_0039_mimino_interact_blight_break_01",
+        "title": "Élimination de la Gangrène",
+        "text": "Un petit pas de plus pour débarrasser Talos-II de la Gangrène."
+      },
+      {
+        "voId": "chr_0039_mimino_interact_rest_01",
+        "title": "Repos",
+        "text": "Entièrement reposée, demande la permission de retourner sur le champ de bataille !"
+      },
+      {
+        "voId": "chr_0039_mimino_combat_suppuse_using_01",
+        "title": "Utilisation d'objet tactique 1",
+        "text": "Tiens, utilise ça !"
+      },
+      {
+        "voId": "chr_0039_mimino_combat_suppuse_getheal_01",
+        "title": "Utilisation d'objet tactique 2",
+        "text": "Je vais bien. Continuons !"
+      },
+      {
+        "voId": "chr_0039_mimino_combat_remind_danger_01",
+        "title": "Avertissement de danger",
+        "text": "Esquive ça ! C'est dangereux !"
+      },
+      {
+        "voId": "chr_0039_mimino_combat_hurt_lowhp_01",
+        "title": "Blessure",
+        "text": "Désolée, je crois que j'ai besoin d'aide..."
+      },
+      {
+        "voId": "chr_0039_mimino_combat_dead_01",
+        "title": "0 PV",
+        "text": "Comment... j'ai pu me rater comme ça..."
+      },
+      {
+        "voId": "chr_0039_mimino_combat_remind_praise_01",
+        "title": "Encouragement de l'équipe 1",
+        "text": "Magnifique ! Je devrais prendre exemple sur toi."
+      },
+      {
+        "voId": "chr_0039_mimino_combat_remind_praise_02",
+        "title": "Encouragement de l'équipe 2",
+        "text": "Parfait ! Continuons comme ça !"
+      },
+      {
+        "voId": "chr_0039_mimino_combat_remind_praise_echo2_01",
+        "title": "Réaction face aux encouragements 1",
+        "text": "Merci et de rien."
+      },
+      {
+        "voId": "chr_0039_mimino_combat_remind_praise_echo2_02",
+        "title": "Réaction face aux encouragements 2",
+        "text": "Nous avons accompli tout ça en équipe ! Bravo, tout le monde !"
+      },
+      {
+        "voId": "chr_0039_mimino_combat_intobattle_01",
+        "title": "Début du combat 1",
+        "text": "Pour les Travailleurs unis !"
+      },
+      {
+        "voId": "chr_0039_mimino_combat_intobattle_echo2_01",
+        "title": "Début du combat 2",
+        "text": "N'ayez crainte. Je suis là."
+      },
+      {
+        "voId": "chr_0039_mimino_combat_outbattle_nor_01",
+        "title": "Victoire au combat 1",
+        "text": "Quels excellents résultats ! Il faut le noter dans les rapports hebdomadaires."
+      },
+      {
+        "voId": "chr_0039_mimino_combat_outbattle_nor_02",
+        "title": "Victoire au combat 2",
+        "text": "Beau travail, tout le monde. On a récupéré quelque chose d'intéressant ?"
+      },
+      {
+        "voId": "chr_0039_mimino_combat_outbattle_nor_echo2_01",
+        "title": "Victoire au combat 3",
+        "text": "Je suis honorée d'être témoin de cette grande victoire."
+      },
+      {
+        "voId": "chr_0039_mimino_combat_outbattle_hard_01",
+        "title": "Victoire au combat 4",
+        "text": "Une victoire durement acquise. Tout le monde va bien ?"
+      },
+      {
+        "voId": "chr_0039_mimino_combat_battle_defeat_01",
+        "title": "Défaite au combat",
+        "text": "Désolée. J'aurais dû faire mieux."
+      },
+      {
+        "voId": "chr_0039_mimino_mono_attack_last_01",
+        "title": "Coup final 1",
+        "text": "Exterminons-les !"
+      },
+      {
+        "voId": "chr_0039_mimino_mono_attack_last_02",
+        "title": "Coup final 2",
+        "text": "Anéantissons-les !"
+      },
+      {
+        "voId": "chr_0039_mimino_mono_skill_nor_01",
+        "title": "Compétence de combat 1",
+        "text": "Libérons ces terres !"
+      },
+      {
+        "voId": "chr_0039_mimino_mono_skill_nor_02",
+        "title": "Compétence de combat 2",
+        "text": "On se battra jusqu'au bout !"
+      },
+      {
+        "voId": "chr_0039_mimino_mono_skill_nor_03",
+        "title": "Compétence de combat 3",
+        "text": "On ne reculera pas d'un pouce !"
+      },
+      {
+        "voId": "chr_0039_mimino_combat_skill_comb_ready_01",
+        "title": "Compétence de combo prête 1",
+        "text": "Prête à agir !"
+      },
+      {
+        "voId": "chr_0039_mimino_combat_skill_comb_ready_02",
+        "title": "Compétence de combo prête 2",
+        "text": "En position !"
+      },
+      {
+        "voId": "chr_0039_mimino_mono_skill_comb_release_01",
+        "title": "Utilisation de combo 1",
+        "text": "Allons-y !"
+      },
+      {
+        "voId": "chr_0039_mimino_mono_skill_comb_release_02",
+        "title": "Utilisation de combo 2",
+        "text": "Il n'y a pas une minute à perdre !"
+      },
+      {
+        "voId": "chr_0039_mimino_mono_attack_extra_01",
+        "title": "Coup fatal 1",
+        "text": "Dégage de là !"
+      },
+      {
+        "voId": "chr_0039_mimino_mono_attack_extra_02",
+        "title": "Coup fatal 2",
+        "text": "Disparais !"
+      },
+      {
+        "voId": "chr_0039_mimino_mono_skill_ultimate_01",
+        "title": "Ultime 1",
+        "text": "J'accomplirai mon devoir !"
+      },
+      {
+        "voId": "chr_0039_mimino_mono_skill_ultimate_02",
+        "title": "Ultime 2",
+        "text": "Je ne retiendrai pas mes coups !"
+      },
+      {
+        "voId": "chr_0039_mimino_mono_skill_ultimate_03",
+        "title": "Ultime 3",
+        "text": "Que mes balles purifient tout !"
+      }
+    ]
+  },
+  "potentials": {
+    "potential1": {
+      "description": "Amélioration du talent <@ba.key>Mobilisation préop</> : la régénération d'endurance augmente encore de <@ba.vup> +{DashRecover_scale:0%}</>.",
+      "name": "Préparation militaire"
+    },
+    "potential2": {
+      "description": "Force <@ba.vup>+{Str:0}</>, DÉG physiques infligés <@ba.vup>+{PhysicalDamageIncrease:0%}</>.",
+      "name": "Entraînement militaire"
+    },
+    "potential3": {
+      "description": "Amélioration de la compétence de combo <@ba.key>Fusillade à concentration</> : le temps de recharge passe à <@ba.vup>{coolDown:0}</> s. Amélioration du multiplicateur de DÉG de <@ba.key>Défense portative</> et des effets de <#ba.guard>Protection</> de <@ba.key>Zone de DÉF armée</> qui passent à <@ba.vup>{atk_scale2:0.00}</> fois leur valeur d'origine.",
+      "name": "Correction paramétrique"
+    },
+    "potential4": {
+      "description": "Amélioration de l'ultime <@ba.key>Ligne de tir direct</> : coût en énergie d'ultime <@ba.vup>-{1-costvalue:0%}</>.",
+      "name": "Programme d'artillerie"
+    },
+    "potential5": {
+      "description": "Amélioration de l'ultime <@ba.key>Ligne de tir direct</> : le multiplicateur de DÉG et les effets de <#ba.physicalvul>Sensibilité physique</> passent à <@ba.vup>{atk_scale:0.0}</> fois leur valeur d'origine.",
+      "name": "Suppression totale"
+    }
+  },
+  "arts": {
+    "potential1": {
+      "name": "Un matin à Simonch",
+      "author": "migolu",
+      "description": "C'était une matinée enchanteresse, avec une brise douce et de belles gouttes de rosée. Pourtant, la jeune fille se tenait silencieusement à vos côtés."
+    },
+    "potential3": {
+      "name": "Une invitation après une opération",
+      "author": "寺田てら",
+      "description": "« Alors, j'ai fait le relevé, calculé la trajectoire, transmis l'ordre de tir, confirmé les résultats et terminé l'opération. Bien, maintenant, qui a faim ? »"
+    },
+    "potential5": {
+      "name": "Un moment de détente après l'entraînement",
+      "author": "a0ri",
+      "description": "Même une membre d'élite de la Garde ouvrière, stricte, travailleuse et sérieuse mérite un instant de répit après une séance d'entraînement intense."
+    }
+  }
+}

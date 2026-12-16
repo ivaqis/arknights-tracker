@@ -3567,7 +3567,7 @@
     "item_shot_sticker_channel_v1d7_3": "Calcomanía: Patrón de los ecos",
     "item_shot_sticker_channel_v1d7_4": "Calcomanía: Bastón OriGO-GO",
     "item_shot_sticker_channel_v1d7_5": "Calcomanía: Corona de Cicatriz Metálica",
-    "item_spaceship_exhibits_mushroom": "Mascota lujosa de hongo",
+    "item_spaceship_exhibits_mushroom": "Hongo lujoso",
     "item_ticketgacha_special_single_lt_1_7_1": "Permiso de C.R. de Garra Salvaje Errante",
     "item_user_avatar_bp_1_7": "Hongos residentes",
     "item_user_avatar_chr_0040_sweetpie": "Kay",
@@ -3585,7 +3585,11 @@
     "sysbp_wuling_magic_spawner_1_heng_01": "Productos “E”",
     "sysbp_wuling_xiranite_enr_easy_01": "Forja de equilibrio: Xiranita pesada",
     "sysbp_wuling_xiranite_enr_easy_02": "Xiranita pesada eficiente",
-    "ticketgacha_special_single_lt_1_7_1": "Permiso de C.R. de Garra Salvaje Errante"
+    "ticketgacha_special_single_lt_1_7_1": "Permiso de C.R. de Garra Salvaje Errante",
+    "item_activity_cardgame_token_1": "Billete Zanahoria",
+    "item_cardgame_gold_1": "Witchgeld",
+    "item_charpotentialup_chr_0039_mimino": "Ficha de Mimino",
+    "item_user_avatar_chr_0039_mimino": "Mimino"
   },
   "buildingNames": {
     "component_mc_1": "Unidad de ajuste",

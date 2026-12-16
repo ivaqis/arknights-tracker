@@ -3297,6 +3297,7 @@ export const items: Readonly<Record<string, ItemData>> = {
             "lifeng",
             "liino",
             "mifu",
+            "mimino",
             "perlica",
             "pogranichnik",
             "purrchena",
@@ -3350,6 +3351,7 @@ export const items: Readonly<Record<string, ItemData>> = {
             "lifeng",
             "liino",
             "mifu",
+            "mimino",
             "perlica",
             "pogranichnik",
             "purrchena",
@@ -3401,6 +3403,7 @@ export const items: Readonly<Record<string, ItemData>> = {
             "lifeng",
             "liino",
             "mifu",
+            "mimino",
             "perlica",
             "pogranichnik",
             "purrchena",
@@ -3452,6 +3455,7 @@ export const items: Readonly<Record<string, ItemData>> = {
             "lifeng",
             "liino",
             "mifu",
+            "mimino",
             "perlica",
             "pogranichnik",
             "purrchena",
@@ -3505,6 +3509,7 @@ export const items: Readonly<Record<string, ItemData>> = {
             "lifeng",
             "liino",
             "mifu",
+            "mimino",
             "perlica",
             "pogranichnik",
             "purrchena",
@@ -3556,6 +3561,7 @@ export const items: Readonly<Record<string, ItemData>> = {
             "lifeng",
             "liino",
             "mifu",
+            "mimino",
             "perlica",
             "pogranichnik",
             "purrchena",
@@ -7069,6 +7075,7 @@ export const items: Readonly<Record<string, ItemData>> = {
             "lifeng",
             "liino",
             "mifu",
+            "mimino",
             "perlica",
             "pogranichnik",
             "purrchena",
@@ -7122,6 +7129,7 @@ export const items: Readonly<Record<string, ItemData>> = {
             "lifeng",
             "liino",
             "mifu",
+            "mimino",
             "perlica",
             "pogranichnik",
             "purrchena",
@@ -7213,6 +7221,7 @@ export const items: Readonly<Record<string, ItemData>> = {
             "lifeng",
             "liino",
             "mifu",
+            "mimino",
             "perlica",
             "pogranichnik",
             "purrchena",
@@ -7276,6 +7285,7 @@ export const items: Readonly<Record<string, ItemData>> = {
             "lifeng",
             "liino",
             "mifu",
+            "mimino",
             "perlica",
             "pogranichnik",
             "purrchena",
@@ -7329,6 +7339,7 @@ export const items: Readonly<Record<string, ItemData>> = {
             "lifeng",
             "liino",
             "mifu",
+            "mimino",
             "perlica",
             "pogranichnik",
             "purrchena",
@@ -7498,6 +7509,7 @@ export const items: Readonly<Record<string, ItemData>> = {
             "fluorite",
             "gilberta",
             "lastRite",
+            "mimino",
             "perlica",
             "rossi",
             "si",
@@ -7557,6 +7569,7 @@ export const items: Readonly<Record<string, ItemData>> = {
             "lifeng",
             "liino",
             "mifu",
+            "mimino",
             "pogranichnik",
             "rossi",
             "snowshine",
@@ -7659,6 +7672,7 @@ export const items: Readonly<Record<string, ItemData>> = {
         "usedByChars": [
             "argentFlow",
             "kay",
+            "mimino",
             "si"
         ],
         "usedByWeapons": [
@@ -9600,6 +9614,7 @@ export const items: Readonly<Record<string, ItemData>> = {
             "lifeng",
             "liino",
             "mifu",
+            "mimino",
             "perlica",
             "pogranichnik",
             "purrchena",
@@ -10921,6 +10936,7 @@ export const items: Readonly<Record<string, ItemData>> = {
         "usedByChars": [
             "arcane",
             "argentFlow",
+            "mimino",
             "typhoeus"
         ]
     },
@@ -11067,6 +11083,7 @@ export const items: Readonly<Record<string, ItemData>> = {
             "arcane",
             "argentFlow",
             "liino",
+            "mimino",
             "purrchena",
             "typhoeus"
         ]
@@ -19098,6 +19115,44 @@ export const items: Readonly<Record<string, ItemData>> = {
         "material": null,
         "obtainWayIds": [
             "item_obtain_payshop_pack"
+        ]
+    },
+    "item_activity_cardgame_token_1": {
+        "id": "item_activity_cardgame_token_1",
+        "iconId": "item_cardgame_activity_token",
+        "rarity": 5,
+        "groupId": "usable",
+        "type": 3,
+        "material": null
+    },
+    "item_cardgame_gold_1": {
+        "id": "item_cardgame_gold_1",
+        "iconId": "item_cardgame_gold",
+        "rarity": 5,
+        "groupId": "usable",
+        "type": 132,
+        "material": null
+    },
+    "item_charpotentialup_chr_0039_mimino": {
+        "id": "item_charpotentialup_chr_0039_mimino",
+        "iconId": "item_charpotentialup_chr_0039_mimino",
+        "rarity": 5,
+        "groupId": "usable",
+        "type": 42,
+        "material": null,
+        "obtainWayIds": [
+            "item_obtain_char_potential"
+        ]
+    },
+    "item_user_avatar_chr_0039_mimino": {
+        "id": "item_user_avatar_chr_0039_mimino",
+        "iconId": "item_chr_0039_mimino",
+        "rarity": 5,
+        "groupId": "usable",
+        "type": 66,
+        "material": null,
+        "obtainWayIds": [
+            "item_obtain_char_potential"
         ]
     }
 };

@@ -1,3 +1,5 @@
+// src/lib/data/contractTags.js
+
 export const tags = {
   "activity_contract_tag_201": {
     "score": 3,

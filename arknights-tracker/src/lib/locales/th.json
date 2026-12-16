@@ -3566,7 +3566,7 @@
     "item_shot_sticker_channel_v1d7_3": "สติกเกอร์​: ลวดลาย​แห่ง​เสียงสะท้อน",
     "item_shot_sticker_channel_v1d7_4": "สติกเกอร์​: แท่ง​ไฟ​ออ​ริ​โก​-​โก",
     "item_shot_sticker_channel_v1d7_5": "สติกเกอร์​: มงกุฎ​โลหะ​แห่ง​บาดแผล",
-    "item_spaceship_exhibits_mushroom": "มาสคอต​เห็ด​สุด​หรู",
+    "item_spaceship_exhibits_mushroom": "เห็ด​สุด​หรู",
     "item_ticketgacha_special_single_lt_1_7_1": "ใบอนุญาต​ HH ไวล์​เดอร์​พอ​ว์​พเนจร",
     "item_user_avatar_bp_1_7": "ชาว​เห็ด",
     "item_user_avatar_chr_0040_sweetpie": "เค​ย์",
@@ -3584,7 +3584,11 @@
     "sysbp_wuling_magic_spawner_1_heng_01": "ผลิตภัณฑ์​ \"E\"",
     "sysbp_wuling_xiranite_enr_easy_01": "เตา​หลอม​ปรับ​สมดุล​: ซี​เรน​ไนต์​หนัก",
     "sysbp_wuling_xiranite_enr_easy_02": "ซี​เรน​ไนต์​หนัก​ประสิทธิภาพ​สูง",
-    "ticketgacha_special_single_lt_1_7_1": "ใบอนุญาต​ HH ไวล์​เดอร์​พอ​ว์​พเนจร"
+    "ticketgacha_special_single_lt_1_7_1": "ใบอนุญาต​ HH ไวล์​เดอร์​พอ​ว์​พเนจร",
+    "item_activity_cardgame_token_1": "แบงก์​แครอท",
+    "item_cardgame_gold_1": "วิท​ช์​เกล​ด์",
+    "item_charpotentialup_chr_0039_mimino": "โท​เคน​ของ​มิ​มิ​โน",
+    "item_user_avatar_chr_0039_mimino": "มิ​มิ​โน"
   },
   "buildingNames": {
     "component_mc_1": "ยู​นิต​พิมพ์​แบบ",

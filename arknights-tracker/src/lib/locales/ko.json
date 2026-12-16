@@ -3566,7 +3566,7 @@
     "item_shot_sticker_channel_v1d7_3": "스티커 · 메아리의 무늬",
     "item_shot_sticker_channel_v1d7_4": "스티커 · 오리지늄 응원봉",
     "item_shot_sticker_channel_v1d7_5": "스티커 · 메탈 스카의 왕관",
-    "item_spaceship_exhibits_mushroom": "화려한 버섯 마스코트",
+    "item_spaceship_exhibits_mushroom": "화려한 버섯",
     "item_ticketgacha_special_single_lt_1_7_1": "들판의 모험 헤드헌팅 허가증",
     "item_user_avatar_bp_1_7": "버섯 동산의 주민들",
     "item_user_avatar_chr_0040_sweetpie": "케르",
@@ -3584,7 +3584,11 @@
     "sysbp_wuling_magic_spawner_1_heng_01": "'형' 특성 생산품",
     "sysbp_wuling_xiranite_enr_easy_01": "균형로 중식양",
     "sysbp_wuling_xiranite_enr_easy_02": "고효율 중식양",
-    "ticketgacha_special_single_lt_1_7_1": "들판의 모험 헤드헌팅 허가증"
+    "ticketgacha_special_single_lt_1_7_1": "들판의 모험 헤드헌팅 허가증",
+    "item_activity_cardgame_token_1": "당근 돈다발",
+    "item_cardgame_gold_1": "주술 금괴",
+    "item_charpotentialup_chr_0039_mimino": "미미노의 증표",
+    "item_user_avatar_chr_0039_mimino": "미미노"
   },
   "buildingNames": {
     "component_mc_1": "부품 가공기",

@@ -1180,6 +1180,25 @@
       }
     ]
   },
+  "starOfTomorrow": {
+    "name": "Star of Tomorrow",
+    "description": "Sei gegrüßt, Tal IV! \nIch bin völlig überrascht! Das Sicherheitsbüro und die Arbeitergarde haben gerade drei Bomben entschärft! \nDank der Landbrecher, die sich bereitwillig für meine große Unternehmung geopfert haben, bleiben alle Bomben weiterhin scharf und einsatzbereit! \nDu hast ja so schwer dafür gearbeitet, also belohne ich dich mit einer Frage-Antwort-Runde! FRAGE: Warum scheint die Sonne oben am Firmament? \nWARTE! Gerade ist es mir klargeworden, dass ich keine Antworten hören konnte! Dann werde ich es dir sagen! Die Sonne ist ein riesiger und kontinuierlich explodierender Feuerball! \nTA-DUMP, TA-DUMP?! Moment. Wer ist da? Wer klopft an der Tür? \nHALT! Niemand klopft an der Tür! Du hörst ein Herzklopfen! Nicht meins und ganz sicher nicht deins. Es ist das Klopfen der Sonne! Stark und voller Energie! \nAber du hast es noch nie zuvor gehört. \nNicht einmal du. \nWarte. Du hast es gehört. Oh Mimino, meine liebe Mimino, du hast es gehört! DU HAST ES ABSOLUT GEHÖRT! \nUnd doch hast du nichts getan. \nDu hast dich sogar geweigert, mir zu glauben, meine Freundin … \nGlaubst du nicht, dass die Sonne sich da oben etwas einsam fühlt? Ist es dir denn nicht klar, wie tyrannisch sie ist? \nSie ist eine Tyrannin, die bestimmt, wann der Tag oder die Nacht anbricht! Wann die vier Jahreszeiten wechseln! Wann es warm ist und wann die Temperaturen sinken. \nSie schreibt sogar vor, wann wir draußen in der Sonne leben können oder uns in eine Betonwelt verkriechen müssen. \nIhr! Ihr alle! Ihr alle behandelt mich wie einen Irren, Rayvan der Verrückte! \nAber habt ihr überhaupt je ernsthaft in Betracht gezogen, wie es wäre … wenn wir zwei Sonnen hätten? \nZwei Sonnen! Zwei, um all die Schatten aus Talos-II zu vertreiben! Schatten, in denen sich Dinge verstecken können! \nEs wird keine Sünde mehr geben, wenn ihre Verstecke alle fort sind! Konflikte werden zu Ende gehen! Die Aggeloi wird es nicht mehr geben …! \nSelbst meine unvernünftigen „Begleiter“ werden fort sein! Es wird keine Landbrecher mehr geben! \nHÖRT IHR MIR ZU? \nNatürlich tut ihr das! Ihr hört immer zu, aber ihr seid genauso wie sie. \nIhr versteckt euch in dieser gewaltigen Nomadenstadt Simonch … Versteckt euch hinter den Gesetzen und Vorschriften des Gürtelabkommens … \nABER SO VIELE KRIEGE WURDEN GEFÜHRT! SO VIELE SIND GESTORBEN! \nDoch ihr! Ihr alle! Kein Einziger von euch glaubt es! Nur die Sonne kann uns Licht bringen! \nLicht ist Wärme … wunderschön … und kann alles läutern! \nDAS HIER MUSS ENDEN! DAS HIER WIRD DEFINITIV ENDEN! \nDies wird die letzte Nacht vor dem Morgengrauen. \nIch werde eine Welt ohne Dunkelheit erschaffen! Ohne Schatten! Ohne tote Winkel! Ohne sogenannte Retter, die ungesehen umherhuschen! \nAHHHH … Ich sehe sie! JETZT SEHE ICH SIE! Eine neue Sonne! Heller! Wärmer! \nIhr! Ihr alle! Ihr werdet mir danken! IHR WERDET DANKBAR SEIN! \nVerabschiede dich, Zivilisationsgürtel. Nimm deinen Abschied, Talos T … \n– Eine unvollendete Rundfunkrede, eingereicht von Magdaline Kryukova im Archiv des GBT-Sicherheitsbüros.",
+    "decoDesc": "Eine Standardwaffe, entwickelt im Triglava-Arsenal. Die einfache Bauweise ist schnell herzustellen und daher kostengünstig zu erwerben. Die Gravuren auf der Waffe bestätigen die vorbildliche Pflichterfüllung des Trägers in der Arbeitergarde.",
+    "skills": [
+      {
+        "name": "Stärke [M]",
+        "description": "Stärke <@ba.vup>+{str}</>."
+      },
+      {
+        "name": "ULT-Effizienz [M]",
+        "description": "Ultimative Effizienzsteigerung <@ba.vup>+{usgs:0.0%}</>."
+      },
+      {
+        "name": "Sturmangriff: Absolute Unterstützung",
+        "description": "Sekundärattribut <@ba.vup>+{second_attr_up:0.0%}</>.\nWenn der Anwender den Gegner mit <#ba.noguard>Anfälligkeit</> oder <#ba.spellinflict>Technikkumulierung</> belegt, erhält das gesamte Team für {duration:0} Sek. Verursachter Physischer SDN und Verursachter Technik-SDN <@ba.vup>+{dmg_up:0.0%}</>.\n<@ba.info>Dieser Effekt kann nicht kumuliert werden.</>"
+      }
+    ]
+  },
   "tarr11": {
     "name": "Tarr 11",
     "description": "LOGBUCH A: Mayday. Mayday. Ist da jemand? Hier ist das Endfield-Vermessungsteam in der Verderbniszone … [STATIK] …lebende. Wir wurden von Verderbnismorphen angegriffen … [STATIK] … Fernkommunikationsgerät ist ausgefallen. Wir senden weiterhin unsere Position auf diesem Kanal. Dies ist ein Notruf! Bitte antworten! Mayday!\n\nLOGBUCH B: Sechs Stunden sind vergangen, und niemand hat geantwortet. Sieht aus, als wären wir auf uns allein gestellt. Die Standardausrüstung des Teams wurde … von der Verderbnis unbrauchbar gemacht. Wir brauchen neue Waffen, um hier rauszukommen. Der Überlebensführer hatte viele Überlebenstipps parat, aber ich glaube nicht, dass scharfe Steine und Leuchtraketen die Landbrecher abwehren können.\n\nLOGBUCH C: Mir ist gerade etwas eingefallen. Kreativität war schon immer meine Stärke! Das Flugsystem unserer UAV-Drohne ist kaputt, aber mir ist eingefallen, dass ich die Rotorblätter abnehmen und am Stativ unserer Vermessungsinstrumente befestigen kann … Die Rotorblätter sind aus einer ziemlich robusten Legierung und die Kanten sind ziemlich scharf. Diese Vorrichtungen sollten für den Moment ausreichen.\n\nLOGBUCH D: Wir … haben es tatsächlich geschafft, etwas zu bekämpfen, das sich uns in den Weg stellte. Die Verluste waren minimal. Verdammter Talos, ich hätte nie gedacht, dass diese Behelfswaffen funktionieren! Nach einem halben Tag Marsch sollten wir die Verderbniszone hinter uns gelassen haben. Dann müssten wir nahe genug an einer Kartellsiedlung sein, um Hilfe zu holen! Ich hoffe nur, dass sie uns mit ihren verdammten Rechnungen nichts ausnehmen …\n\nLOGBUCH E: Ich habe die Zeichnungen und Entwürfe fertiggestellt, während ich mich im Bett ausgeruht habe. Hoffentlich gefällt dem mürrischen alten Waffenmeister dieses Schwert. Ich habe zwei Finger an diesem Ding verloren. Hoffentlich ist das Ergebnis mein Opfer wert.",
@@ -1610,25 +1629,6 @@
       {
         "name": "Sturmangriff: Vision für morgen",
         "description": "Zu Kampfbeginn erhält das gesamte Team den Buff <@ba.key>Traumstreben</>. Dieser gewährt {duration:0} Sek. lang <@ba.vup>+{dmg_up:0.0%}</> Verursachter SDN, <@ba.vup>+{phy_spell_up:0}</> Technik-Intensität und <@ba.vup>+{def_up:0.0%}</> VERT. Wenn <@ba.key>Traumstreben</> endet, stellt der Anwender <@ba.heal>{hp_up_c:0}</> LP für das gesamte Team wieder her.\n<@ba.info>Effekte desselben Namens sind nicht kumulierbar.</>"
-      }
-    ]
-  },
-  "starOfTomorrow": {
-    "name": "Stern von morgen",
-    "description": "",
-    "decoDesc": "",
-    "skills": [
-      {
-        "name": "Stärke [M]",
-        "description": "Stärke <@ba.vup>+{str}</>."
-      },
-      {
-        "name": "ULT-Effizienz [M]",
-        "description": "Ultimative Effizienzsteigerung <@ba.vup>+{usgs:0.0%}</>."
-      },
-      {
-        "name": "Sturmangriff: Absolute Unterstützung",
-        "description": ""
       }
     ]
   }

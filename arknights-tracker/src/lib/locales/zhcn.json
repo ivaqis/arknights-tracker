@@ -3605,7 +3605,7 @@
     "item_shot_sticker_channel_v1d7_3": "贴纸·留声图样",
     "item_shot_sticker_channel_v1d7_4": "贴纸·源石支持",
     "item_shot_sticker_channel_v1d7_5": "贴纸·铁痕的王冠",
-    "item_spaceship_exhibits_mushroom": "华丽蘑菇吉祥物",
+    "item_spaceship_exhibits_mushroom": "华丽蘑菇",
     "item_ticketgacha_special_single_lt_1_7_1": "漫野探奇寻访凭证",
     "item_user_avatar_bp_1_7": "蕈类住民",
     "item_user_avatar_chr_0040_sweetpie": "小刻",
@@ -3623,7 +3623,11 @@
     "sysbp_wuling_magic_spawner_1_heng_01": "“衡”特性产物",
     "sysbp_wuling_xiranite_enr_easy_01": "平衡炉重息壤",
     "sysbp_wuling_xiranite_enr_easy_02": "高效重息壤",
-    "ticketgacha_special_single_lt_1_7_1": "漫野探奇寻访凭证"
+    "ticketgacha_special_single_lt_1_7_1": "漫野探奇寻访凭证",
+    "item_activity_cardgame_token_1": "萝卜大钞",
+    "item_cardgame_gold_1": "巫术金块",
+    "item_charpotentialup_chr_0039_mimino": "米米诺的信物",
+    "item_user_avatar_chr_0039_mimino": "米米诺"
   },
   "buildingNames": {
     "component_mc_1": "配件机",
