@@ -41,17 +41,28 @@ export class GetWarEchoesListQueryValidator extends Validator<GetWarEchoesListQu
         );
     }
 
+    private static isValidCharList(value: unknown, maxItems: number): boolean {
+        if (value === undefined || value === "") {
+            return true;
+        }
+        if (typeof value !== "string" || value.length > 2048) {
+            return false;
+        }
+        const items = value.split(",").map(s => s.trim()).filter(Boolean);
+        return items.length <= maxItems && items.every(id => /^[a-zA-Z0-9_]{1,64}$/.test(id));
+    }
+
     private static getIncludeCharsRule(): ValidationRule<GetWarEchoesListQuery> {
         return new ValidationRule(
-            item => item.includeChars === undefined || typeof item.includeChars === "string",
-            "includeChars must be a comma-separated string"
+            item => this.isValidCharList(item.includeChars, 16),
+            "includeChars must be a comma-separated list of up to 16 valid character ids"
         );
     }
 
     private static getExcludeCharsRule(): ValidationRule<GetWarEchoesListQuery> {
         return new ValidationRule(
-            item => item.excludeChars === undefined || typeof item.excludeChars === "string",
-            "excludeChars must be a comma-separated string"
+            item => this.isValidCharList(item.excludeChars, 64),
+            "excludeChars must be a comma-separated list of up to 64 valid character ids"
         );
     }
 

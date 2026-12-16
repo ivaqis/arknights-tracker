@@ -18,6 +18,8 @@ export class UploadAvatar extends Controller<
     UploadAvatarRequest,
     UploadAvatarQuery
 > {
+    private static readonly _inFlightUploads = new Set<string>();
+
     public readonly name = "UploadAvatar";
 
     private readonly _database: Database = database;
@@ -66,74 +68,94 @@ export class UploadAvatar extends Controller<
 
         const firebaseUid = authData.firebaseUid;
 
-        const profile = await this._database.users.findUserByPublicUid(this._uid);
-
-        if (!profile) {
-            this.status = 404;
-            this.message = "Profile not found";
-
-            return;
-        }
-
-        if (profile.firebaseUid.initValue !== firebaseUid) {
-            this.status = 403;
-            this.message = "No access";
-
-            return;
-        }
-
-        profile.resetUploadsIfMust();
-
-        if (profile.uploadCount.value >= this._dailyUploadLimit) {
+        if (UploadAvatar._inFlightUploads.has(firebaseUid)) {
             this.status = 429;
-            this.message = "Reached upload limit";
+            this.message = "Upload already in progress";
 
             return;
         }
 
-        const nsfwCheckResult = await this._nsfwValidator.isNsfwImage(this._image, this._filename ?? undefined);
+        UploadAvatar._inFlightUploads.add(firebaseUid);
 
-        if (!nsfwCheckResult.success) {
-            this.status = 503;
-            this.message = "NSFW service unavailable";
+        try {
+            const profile = await this._database.users.findUserByPublicUid(this._uid);
 
-            return;
-        }
+            if (!profile) {
+                this.status = 404;
+                this.message = "Profile not found";
 
-        if (nsfwCheckResult.isNsfw) {
-            this.status = 200;
-            this.message = "NSFW image";
-            this.data = {
-                avatarId: null,
-                code: 1,
-                nsfw: true
-            };
+                return;
+            }
 
-            profile.displayAvatar.value = false;
+            if (profile.firebaseUid.initValue !== firebaseUid) {
+                this.status = 403;
+                this.message = "No access";
+
+                return;
+            }
+
+            profile.resetUploadsIfMust();
+
+            if (profile.uploadCount.value >= this._dailyUploadLimit) {
+                this.status = 429;
+                this.message = "Reached upload limit";
+
+                return;
+            }
+
+            const nsfwCheckResult = await this._nsfwValidator.isNsfwImage(this._image, this._filename ?? undefined);
+
+            if (!nsfwCheckResult.success) {
+                this.status = 503;
+                this.message = "NSFW service unavailable";
+
+                return;
+            }
+
+            if (nsfwCheckResult.isNsfw) {
+                this.status = 200;
+                this.message = "NSFW image";
+                this.data = {
+                    avatarId: null,
+                    code: 1,
+                    nsfw: true
+                };
+
+                profile.displayAvatar.value = false;
+                profile.uploadCount.value += 1;
+
+                await this._database.users.updateUser(profile);
+
+                return;
+            }
+
+            const avatarId = await this._uploader.uploadAvatar(this._image);
+
+            if (!avatarId) {
+                this.status = 400;
+                this.message = "Invalid image";
+
+                return;
+            }
+
+            if (profile.avatarId.initValue) {
+                await this._uploader.deleteAvatar(profile.avatarId.initValue);
+            }
+
+            profile.avatarId.value = avatarId;
+            profile.displayAvatar.value = true;
             profile.uploadCount.value += 1;
 
             await this._database.users.updateUser(profile);
 
-            return;
+            this.status = 200;
+            this.data = {
+                avatarId,
+                nsfw: false,
+                code: 0
+            };
+        } finally {
+            UploadAvatar._inFlightUploads.delete(firebaseUid);
         }
-
-        if (profile.avatarId.initValue) {
-            await this._uploader.deleteAvatar(profile.avatarId.initValue);
-        }
-
-        const avatarId = await this._uploader.uploadAvatar(this._image);
-
-        profile.avatarId.value = avatarId;
-        profile.displayAvatar.value = true;
-        profile.uploadCount.value += 1;
-
-        await this._database.users.updateUser(profile);
-
-        this.status = 200;
-        this.data = {
-            avatarId,
-            nsfw: false,
-            code: 0
-        };
     }
 }

@@ -22,10 +22,24 @@ export class RequestLogger extends Middleware<
         await handler.safeExecute();
     }
 
+    private static redact(obj: unknown): unknown {
+        if (!obj || typeof obj !== "object") {
+            return obj;
+        }
+        const copy: Record<string, unknown> = { ...(obj as Record<string, unknown>) };
+        for (const key of Object.keys(copy)) {
+            if (/token|secret|password/i.test(key)) {
+                copy[key] = "[REDACTED]";
+            }
+        }
+        return copy;
+    }
+
     protected async execute(): Promise<void> {
-        logger.http(`[REQUEST RECEIVED] ${this.req.method.toUpperCase()} ${this.fullPath}`);
+        const safePath = `${this.req.baseUrl}${this.req.path}`;
+        logger.http(`[REQUEST RECEIVED] ${this.req.method.toUpperCase()} ${safePath}`);
         logger.debug(`[REQUEST PARAMS] ${JSON.stringify(this.req.params, null, 2)}`);
-        logger.debug(`[REQUEST QUERY] ${JSON.stringify(this.req.query, null, 2)}`);
-        logger.debug(`[REQUEST BODY] ${JSON.stringify(this.req.body, null, 2)}`);
+        logger.debug(`[REQUEST QUERY] ${JSON.stringify(RequestLogger.redact(this.req.query), null, 2)}`);
+        logger.debug(`[REQUEST BODY] ${JSON.stringify(RequestLogger.redact(this.req.body), null, 2)}`);
     }
 }

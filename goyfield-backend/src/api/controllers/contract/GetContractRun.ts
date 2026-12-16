@@ -33,7 +33,7 @@ export class GetContractRun extends Controller<
         const data = record.data.getEntity();
         data.recordId = record.id;
         data.videoUrl = record.videoUrl;
-        data.videoCode = overrideVideoCode ?? record.videoCode;
+        data.videoCode = overrideVideoCode !== undefined ? overrideVideoCode : record.videoCode;
         return data;
     }
 

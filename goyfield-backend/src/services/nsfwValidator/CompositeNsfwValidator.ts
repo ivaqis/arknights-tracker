@@ -26,7 +26,7 @@ export class CompositeNsfwValidator implements INsfwValidator {
             logger.warn("CompositeNsfwValidator: No active NSFW validators available");
 
             return {
-                success: true,
+                success: false,
                 isNsfw: false
             };
         }

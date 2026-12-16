@@ -27,7 +27,11 @@ export class UserContractCharactersTable extends Table<Prisma.UserContractCharac
             FROM "UserContractCharacter" C
             WHERE C."userRecordId" IN (SELECT L.id
                                        FROM "UserContractLeaderboard" L
-                                       WHERE L."contractId" = ${contractId})
+                                       INNER JOIN "UserGameProfile" GP ON L."gameUid" = GP."gameUid"
+                                       INNER JOIN "User" U ON GP.uid = U.uid
+                                       WHERE L."contractId" = ${contractId}
+                                         AND U."isPrivate" = false
+                                         AND U."hideLeaderboard" = false)
             GROUP BY C."charId"
             ORDER BY n DESC`;
 
@@ -49,7 +53,11 @@ export class UserContractCharactersTable extends Table<Prisma.UserContractCharac
                   FROM "UserContractCharacter" C
                   WHERE C."userRecordId" IN (SELECT L.id
                                              FROM "UserContractLeaderboard" L
-                                             WHERE L."contractId" = ${contractId})
+                                             INNER JOIN "UserGameProfile" GP ON L."gameUid" = GP."gameUid"
+                                             INNER JOIN "User" U ON GP.uid = U.uid
+                                             WHERE L."contractId" = ${contractId}
+                                               AND U."isPrivate" = false
+                                               AND U."hideLeaderboard" = false)
                   GROUP BY C."userRecordId") as CharCount
             GROUP BY CharCount.n
             ORDER BY CharCount.n DESC`;

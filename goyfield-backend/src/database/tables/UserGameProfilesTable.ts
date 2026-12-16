@@ -72,7 +72,6 @@ export class UserGameProfilesTable extends Table<Prisma.UserGameProfileDelegate>
                 bannerProfileId: record.bannerProfileId.value
             },
             update: {
-                uid: record.uid,
                 level: record.level.value,
                 data: record.getStringData(),
                 bannerProfileId: record.bannerProfileId.value

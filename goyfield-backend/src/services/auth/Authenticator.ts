@@ -6,6 +6,7 @@ import { Credentials } from "@services/auth/Credentials.js";
 import { FirebaseAuthResult } from "@services/auth/FirebaseAuthResult.js";
 import { FirebaseAuthenticator } from "@services/firebaseAuth/FirebaseAuthenticator.js";
 import { IService } from "@services/IService.js";
+import crypto from "node:crypto";
 import e from "express";
 import * as core from "express-serve-static-core";
 
@@ -112,7 +113,17 @@ export class Authenticator implements IService {
             return false;
         }
 
-        return adminSecret === config.adminSecret;
+        if (config.adminSecret === "your_admin_secret_here" || config.adminSecret === "super_secret_fallback_key_123") {
+            return false;
+        }
+
+        const a = Buffer.from(adminSecret);
+        const b = Buffer.from(config.adminSecret);
+        if (a.length !== b.length) {
+            return false;
+        }
+
+        return crypto.timingSafeEqual(a, b);
     }
 
     public isActive(): boolean {

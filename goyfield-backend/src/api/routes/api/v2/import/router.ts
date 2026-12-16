@@ -18,6 +18,18 @@ import { Router } from "express";
 
 export const importRouter = Router();
 
+importRouter.use((req, _res, next) => {
+    const headerToken = req.header("x-import-token");
+    if (headerToken && !req.query.token) {
+        Object.defineProperty(req, "query", {
+            value: { ...req.query, token: headerToken },
+            configurable: true,
+            enumerable: true
+        });
+    }
+    next();
+});
+
 importRouter.get("/",
     importLimiter,
     RequestValidator.with(GetImportRequestValidator),

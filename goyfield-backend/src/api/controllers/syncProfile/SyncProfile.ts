@@ -29,6 +29,7 @@ export class SyncProfile extends Controller<
     SyncProfileQuery
 > {
     public static readonly SYNC_COOLDOWN = 7 * 60 * 1000;
+    private static readonly _inFlightSyncs = new Set<string>();
 
     public readonly name = "SyncProfile";
 
@@ -78,72 +79,95 @@ export class SyncProfile extends Controller<
             }
         }
 
-        const profile = await this._database.users.findUserByPublicUid(this._uid);
-
-        if (!profile) {
-            this.status = 404;
-            this.message = "Profile not found";
+        if (SyncProfile._inFlightSyncs.has(firebaseUid)) {
+            this.status = 429;
+            this.message = "Sync already in progress";
 
             return;
         }
 
-        if (profile.firebaseUid.initValue !== firebaseUid) {
-            this.status = 403;
-            this.message = "No access";
+        SyncProfile._inFlightSyncs.add(firebaseUid);
 
-            return;
-        }
+        try {
+            const profile = await this._database.users.findUserByPublicUid(this._uid);
 
-        const endfieldDataFetcher = await EndfieldDataFetcher.create(this._token);
-
-        if (!endfieldDataFetcher) {
-            this.status = 400;
-            this.message = "Gryphline auth failed";
-
-            return;
-        }
-
-        const result: Record<string, boolean> = {};
-        const existingProfiles = await this._database.gameProfiles.findByUid(profile.uid);
-        const existingUids = new Set(existingProfiles.map(p => p.gameUid));
-
-        for (const serverId of this._serverIds) {
-            const profileData = await endfieldDataFetcher.getDetailData(serverId);
-
-            if (!profileData) {
-                result[serverId] = false;
-                continue;
-            }
-
-            const gameProfile = GameProfile.getFromData(profileData, serverId);
-            const roleId = gameProfile.base.roleId;
-
-            if (!existingUids.has(roleId) && existingUids.size >= 3) {
-                this.status = 400;
-                this.message = "Max profiles reached";
+            if (!profile) {
+                this.status = 404;
+                this.message = "Profile not found";
 
                 return;
             }
 
-            const existingProfile = existingProfiles.find(p => p.gameUid === roleId) || await this._database.gameProfiles.find(roleId);
-            const bannerProfileId = existingProfile?.bannerProfileId.initValue ?? null;
+            if (profile.firebaseUid.initValue !== firebaseUid) {
+                this.status = 403;
+                this.message = "No access";
 
-            const gameProfileRecord = UserGameProfileRecord.createFromData(roleId, serverId, profile.uid, gameProfile, bannerProfileId);
+                return;
+            }
 
-            await this._database.gameProfiles.upsert(gameProfileRecord);
+            const endfieldDataFetcher = await EndfieldDataFetcher.create(this._token);
 
-            const contractStatuses = ContractStatus.getList(profileData.crisisContract);
+            if (!endfieldDataFetcher) {
+                this.status = 400;
+                this.message = "Gryphline auth failed";
 
-            await this.updateContractDataList(endfieldDataFetcher, serverId, roleId, contractStatuses, gameProfile.chars);
-            await this.updateMonumentData(endfieldDataFetcher, serverId, roleId, gameProfile.chars);
-            await this.updateWarEchoesData(endfieldDataFetcher, serverId, roleId, gameProfile.chars);
+                return;
+            }
 
-            existingUids.add(roleId);
-            result[serverId] = true;
+            const result: Record<string, boolean> = {};
+            const existingProfiles = await this._database.gameProfiles.findByUid(profile.uid);
+            const existingUids = new Set(existingProfiles.map(p => p.gameUid));
+
+            for (const serverId of this._serverIds) {
+                const profileData = await endfieldDataFetcher.getDetailData(serverId);
+
+                if (!profileData) {
+                    result[serverId] = false;
+                    continue;
+                }
+
+                const gameProfile = GameProfile.getFromData(profileData, serverId);
+                const roleId = gameProfile.base.roleId;
+
+                if (!existingUids.has(roleId) && existingUids.size >= 3) {
+                    this.status = 400;
+                    this.message = "Max profiles reached";
+
+                    return;
+                }
+
+                let existingProfile = existingProfiles.find(p => p.gameUid === roleId) ?? null;
+                if (!existingProfile) {
+                    const globalProfile = await this._database.gameProfiles.find(roleId);
+                    if (globalProfile && globalProfile.uid !== profile.uid) {
+                        this.status = 409;
+                        this.message = "Game profile is already linked to another account";
+
+                        return;
+                    }
+                    existingProfile = globalProfile;
+                }
+                const bannerProfileId = existingProfile?.bannerProfileId.initValue ?? null;
+
+                const gameProfileRecord = UserGameProfileRecord.createFromData(roleId, serverId, profile.uid, gameProfile, bannerProfileId);
+
+                await this._database.gameProfiles.upsert(gameProfileRecord);
+
+                const contractStatuses = ContractStatus.getList(profileData.crisisContract);
+
+                await this.updateContractDataList(endfieldDataFetcher, serverId, roleId, contractStatuses, gameProfile.chars);
+                await this.updateMonumentData(endfieldDataFetcher, serverId, roleId, gameProfile.chars);
+                await this.updateWarEchoesData(endfieldDataFetcher, serverId, roleId, gameProfile.chars);
+
+                existingUids.add(roleId);
+                result[serverId] = true;
+            }
+
+            this.data = result;
+            this._cache.set(firebaseUid, new Date());
+        } finally {
+            SyncProfile._inFlightSyncs.delete(firebaseUid);
         }
-
-        this.data = result;
-        this._cache.set(firebaseUid, new Date());
     }
 
     private async updateMonumentData(fetcher: EndfieldDataFetcher, serverId: string, gameUid: string, profileChars: Character[]): Promise<void> {

@@ -37,7 +37,11 @@ export class UserMonumentCharactersTable extends Table<Prisma.UserMonumentCharac
             FROM "UserMonumentCharacter" C
             WHERE C."recordId" IN (SELECT L.id
                                    FROM "UserMonumentLeaderboard" L
-                                   WHERE L."dungeonId" = ${dungeonId})
+                                   INNER JOIN "UserGameProfile" GP ON L."gameUid" = GP."gameUid"
+                                   INNER JOIN "User" U ON GP.uid = U.uid
+                                   WHERE L."dungeonId" = ${dungeonId}
+                                     AND U."isPrivate" = false
+                                     AND U."hideLeaderboard" = false)
             GROUP BY C."charId"
             ORDER BY n DESC`;
 
@@ -60,8 +64,12 @@ export class UserMonumentCharactersTable extends Table<Prisma.UserMonumentCharac
             FROM "UserMonumentCharacter" C
             WHERE C."userGroupId" IN (SELECT G.id
                                       FROM "UserMonumentGroup" G
+                                      INNER JOIN "UserGameProfile" GP ON G."gameUid" = GP."gameUid"
+                                      INNER JOIN "User" U ON GP.uid = U.uid
                                       WHERE G."groupId" = ${groupId}
-                                        AND G."isHard" = ${isHard})
+                                        AND G."isHard" = ${isHard}
+                                        AND U."isPrivate" = false
+                                        AND U."hideLeaderboard" = false)
             GROUP BY C."charId"
             ORDER BY n DESC`;
 
@@ -85,7 +93,11 @@ export class UserMonumentCharactersTable extends Table<Prisma.UserMonumentCharac
                   FROM "UserMonumentCharacter" C
                   WHERE C."recordId" IN (SELECT L.id
                                          FROM "UserMonumentLeaderboard" L
-                                         WHERE L."dungeonId" = ${dungeonId})
+                                         INNER JOIN "UserGameProfile" GP ON L."gameUid" = GP."gameUid"
+                                         INNER JOIN "User" U ON GP.uid = U.uid
+                                         WHERE L."dungeonId" = ${dungeonId}
+                                           AND U."isPrivate" = false
+                                           AND U."hideLeaderboard" = false)
                   GROUP BY C."recordId") as CharCount
             GROUP BY CharCount.n
             ORDER BY CharCount.n DESC`;
@@ -110,8 +122,12 @@ export class UserMonumentCharactersTable extends Table<Prisma.UserMonumentCharac
                   FROM "UserMonumentCharacter" C
                   WHERE C."userGroupId" IN (SELECT G.id
                                             FROM "UserMonumentGroup" G
+                                            INNER JOIN "UserGameProfile" GP ON G."gameUid" = GP."gameUid"
+                                            INNER JOIN "User" U ON GP.uid = U.uid
                                             WHERE G."groupId" = ${groupId}
-                                              AND G."isHard" = ${isHard})
+                                              AND G."isHard" = ${isHard}
+                                              AND U."isPrivate" = false
+                                              AND U."hideLeaderboard" = false)
                   GROUP BY C."userGroupId") as CharCount
             GROUP BY CharCount.n
             ORDER BY CharCount.n DESC`;

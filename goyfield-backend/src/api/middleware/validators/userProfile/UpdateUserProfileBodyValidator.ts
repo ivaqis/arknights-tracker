@@ -16,6 +16,7 @@ export class UpdateUserProfileBodyValidator extends Validator<UpdateUserProfileR
             this.getHideLeaderboardRule(),
             this.getHideUidRule(),
             this.getBackgroundIdRule(),
+            this.getFavoriteCharsRule(),
             this.getNewUidRule()
         ];
     }
@@ -42,11 +43,26 @@ export class UpdateUserProfileBodyValidator extends Validator<UpdateUserProfileR
     }
 
     private static getBackgroundIdRule(): ValidationRule<UpdateUserProfileRequest> {
-        const rule = new OptionalValidationRule(new StringValidationRule(true));
+        const rule = new OptionalValidationRule(
+            new ValidationRule<unknown>(val => new StringValidationRule(true).isValid(val) && (val as string).length <= 128)
+        );
 
         return new ValidationRule(
             item => rule.isValid(item.backgroundId),
-            "backgroundId must be a string",
+            "backgroundId must be a string up to 128 characters",
+        );
+    }
+
+    private static getFavoriteCharsRule(): ValidationRule<UpdateUserProfileRequest> {
+        return new ValidationRule(
+            item => item.favoriteChars === undefined
+                || item.favoriteChars === null
+                || (
+                    Array.isArray(item.favoriteChars)
+                    && item.favoriteChars.length <= 20
+                    && item.favoriteChars.every(c => typeof c === "string" && c.length > 0 && c.length <= 64 && /^[a-zA-Z0-9_-]+$/.test(c))
+                ),
+            "favoriteChars must be an array of up to 20 valid character ids",
         );
     }
 

@@ -37,8 +37,12 @@ export class UserWarEchoesCharactersTable extends Table<Prisma.UserWarEchoesChar
             FROM "UserWarEchoesCharacter" C
             WHERE C."recordId" IN (SELECT L.id
                                    FROM "UserWarEchoesLeaderboard" L
+                                   INNER JOIN "UserGameProfile" GP ON L."gameUid" = GP."gameUid"
+                                   INNER JOIN "User" U ON GP.uid = U.uid
                                    WHERE L."dungeonId" = ${dungeonId}
-                                   ${groupId ? Prisma.sql`AND L."groupId" = ${groupId}` : Prisma.sql``})
+                                   ${groupId ? Prisma.sql`AND L."groupId" = ${groupId}` : Prisma.sql``}
+                                     AND U."isPrivate" = false
+                                     AND U."hideLeaderboard" = false)
             GROUP BY C."charId"
             ORDER BY n DESC`;
 
@@ -61,8 +65,12 @@ export class UserWarEchoesCharactersTable extends Table<Prisma.UserWarEchoesChar
             FROM "UserWarEchoesCharacter" C
             WHERE C."userGroupId" IN (SELECT G.id
                                       FROM "UserWarEchoesGroup" G
+                                      INNER JOIN "UserGameProfile" GP ON G."gameUid" = GP."gameUid"
+                                      INNER JOIN "User" U ON GP.uid = U.uid
                                       WHERE G."groupId" = ${groupId}
-                                        AND G."difficulty" = ${difficulty})
+                                        AND G."difficulty" = ${difficulty}
+                                        AND U."isPrivate" = false
+                                        AND U."hideLeaderboard" = false)
             GROUP BY C."charId"
             ORDER BY n DESC`;
 
@@ -86,8 +94,12 @@ export class UserWarEchoesCharactersTable extends Table<Prisma.UserWarEchoesChar
                   FROM "UserWarEchoesCharacter" C
                   WHERE C."recordId" IN (SELECT L.id
                                          FROM "UserWarEchoesLeaderboard" L
+                                         INNER JOIN "UserGameProfile" GP ON L."gameUid" = GP."gameUid"
+                                         INNER JOIN "User" U ON GP.uid = U.uid
                                          WHERE L."dungeonId" = ${dungeonId}
-                                         ${groupId ? Prisma.sql`AND L."groupId" = ${groupId}` : Prisma.sql``})
+                                         ${groupId ? Prisma.sql`AND L."groupId" = ${groupId}` : Prisma.sql``}
+                                           AND U."isPrivate" = false
+                                           AND U."hideLeaderboard" = false)
                   GROUP BY C."recordId") as CharCount
             GROUP BY CharCount.n
             ORDER BY CharCount.n DESC`;
@@ -112,8 +124,12 @@ export class UserWarEchoesCharactersTable extends Table<Prisma.UserWarEchoesChar
                   FROM "UserWarEchoesCharacter" C
                   WHERE C."userGroupId" IN (SELECT G.id
                                             FROM "UserWarEchoesGroup" G
+                                            INNER JOIN "UserGameProfile" GP ON G."gameUid" = GP."gameUid"
+                                            INNER JOIN "User" U ON GP.uid = U.uid
                                             WHERE G."groupId" = ${groupId}
-                                              AND G."difficulty" = ${difficulty})
+                                              AND G."difficulty" = ${difficulty}
+                                              AND U."isPrivate" = false
+                                              AND U."hideLeaderboard" = false)
                   GROUP BY C."userGroupId") as CharCount
             GROUP BY CharCount.n
             ORDER BY CharCount.n DESC`;

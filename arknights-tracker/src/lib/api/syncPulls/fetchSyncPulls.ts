@@ -3,12 +3,13 @@ import type { SyncPullsResponse } from "$lib/api/syncPulls/contracts/SyncPullsRe
 import { config } from "$lib/config";
 
 export async function fetchSyncPulls(token: string, confirm: boolean): Promise<SyncPullsResponse> {
-    const url = `${config.API_BASE}/api/v2/import/sync?token=${encodeURIComponent(token)}`;
+    const url = `${config.API_BASE}/api/v2/import/sync`;
 
     const response = await fetch(url, {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
+            "X-Import-Token": token
         },
         body: JSON.stringify({ confirm: confirm }),
     });

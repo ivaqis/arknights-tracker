@@ -62,7 +62,13 @@ export class BannedWords {
         return this.containsBannedRootNormalized(normalized);
     }
 
+    public static readonly MAX_INPUT_LENGTH = 256;
+
     public containsAnyBanned(str: string): boolean {
+        if (str.length > BannedWords.MAX_INPUT_LENGTH) {
+            return true;
+        }
+
         const tokens = BannedWords.getTokens(str);
 
         const isAnyWord = tokens.some(token => this.isBannedWordNormalized(token));

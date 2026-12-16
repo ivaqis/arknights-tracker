@@ -65,9 +65,9 @@ export class SyncImport extends Controller<
             return;
         }
 
-        if (!this._confirm) {
-            this.setTokenAsUsed();
+        this.setTokenAsUsed();
 
+        if (!this._confirm) {
             this.status = 200;
             this.data = {
                 profile: null
@@ -109,8 +109,6 @@ export class SyncImport extends Controller<
 
             await this._database.userBannerProfiles.updateUserBannerProfile(profile);
         }
-
-        this.setTokenAsUsed();
 
         this.status = 200;
         this.data = {

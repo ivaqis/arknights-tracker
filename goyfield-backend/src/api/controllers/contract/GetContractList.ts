@@ -42,8 +42,8 @@ export class GetContractList extends Controller<
         this._recordsOnPage = parseInt(req.query.recordsOnPage, 10);
         this._charCountFilter = req.query.charCountFilter ? parseInt(req.query.charCountFilter, 10) : null;
         this._withVideo = req.query.withVideo === "true";
-        this._includeChars = req.query.includeChars ? req.query.includeChars.split(',').map(s => s.trim()).filter(Boolean) : [];
-        this._excludeChars = req.query.excludeChars ? req.query.excludeChars.split(',').map(s => s.trim()).filter(Boolean) : [];
+        this._includeChars = req.query.includeChars ? Array.from(new Set(req.query.includeChars.split(',').map(s => s.trim()).filter(Boolean))) : [];
+        this._excludeChars = req.query.excludeChars ? Array.from(new Set(req.query.excludeChars.split(',').map(s => s.trim()).filter(Boolean))) : [];
     }
 
     protected async execute(): Promise<void> {
