@@ -381,7 +381,11 @@
     "dayN": "วันที่ {n}",
     "addedInVersion": "เพิ่มในเวอร์ชัน {version}",
     "currentlyUnavailable": "ไม่สามารถใช้ได้ตอนนี้",
-    "foresight": "พรีวิว"
+    "foresight": "พรีวิว",
+    "uniqueRewards": "รางวัลพิเศษ",
+    "protoPassFree": "เสบียงพื้นฐาน",
+    "protoPassOriginium": "ซัพพลายออริจิเนียม",
+    "protoPassPay": "โปรโตคอลที่ปรับแต่ง"
   },
   "status": {
     "won": "ชนะ 50:50",

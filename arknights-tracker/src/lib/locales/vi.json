@@ -384,7 +384,11 @@
     "dayN": "Ngày {n}",
     "addedInVersion": "Đã thêm trong phiên bản {version}",
     "currentlyUnavailable": "Hiện Không Khả Dụng",
-    "foresight": "Xem trước"
+    "foresight": "Xem trước",
+    "uniqueRewards": "Phần thưởng độc quyền",
+    "protoPassFree": "Tiếp Tế Cơ Bản",
+    "protoPassOriginium": "Tiếp Tế Originium",
+    "protoPassPay": "Giao Thức Tùy Chỉnh"
   },
   "status": {
     "won": "Thắng 50:50",

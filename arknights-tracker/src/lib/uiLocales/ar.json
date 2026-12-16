@@ -318,7 +318,11 @@
     "emptyPageMsg": "المكان فارغ جداً هنا",
     "rewards": "المكافآت",
     "dayN": "اليوم {n}",
-    "addedInVersion": "تمت إضافته في الإصدار {version}"
+    "addedInVersion": "تمت إضافته في الإصدار {version}",
+    "uniqueRewards": "مكافآت فريدة",
+    "protoPassFree": "إمداد أساسي",
+    "protoPassOriginium": "إمداد أوريجينيوم",
+    "protoPassPay": "بروتوكول مخصص"
   },
   "status": {
     "won": "ربح 50:50",

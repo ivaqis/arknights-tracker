@@ -318,7 +318,11 @@
     "emptyPageMsg": "Мұнда өте бос",
     "rewards": "Марапаттар",
     "dayN": "{n}-күн",
-    "addedInVersion": "{version} нұсқасында қосылды"
+    "addedInVersion": "{version} нұсқасында қосылды",
+    "uniqueRewards": "Бірегей сыйлықтар",
+    "protoPassFree": "Негізгі жеткізілім",
+    "protoPassOriginium": "Ориджиний жеткізілімі",
+    "protoPassPay": "Бапталған хаттама"
   },
   "status": {
     "won": "50:50 ұтып алды",

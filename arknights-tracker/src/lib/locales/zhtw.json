@@ -384,7 +384,11 @@
     "dayN": "第 {n} 天",
     "addedInVersion": "在 {version} 版本中新增",
     "currentlyUnavailable": "目前尚無",
-    "foresight": "預告"
+    "foresight": "預告",
+    "uniqueRewards": "限定獎勵",
+    "protoPassFree": "基礎配給",
+    "protoPassOriginium": "源石配給",
+    "protoPassPay": "協議客製化"
   },
   "status": {
     "won": "勝出 50:50",

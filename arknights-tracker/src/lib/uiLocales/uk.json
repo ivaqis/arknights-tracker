@@ -318,7 +318,11 @@
     "emptyPageMsg": "Тут так порожньо",
     "rewards": "Нагороди",
     "dayN": "День {n}",
-    "addedInVersion": "Додано у версії {version}"
+    "addedInVersion": "Додано у версії {version}",
+    "uniqueRewards": "Унікальні нагороди",
+    "protoPassFree": "Базове постачання",
+    "protoPassOriginium": "Постачання ориджинію",
+    "protoPassPay": "Налаштований протокол"
   },
   "status": {
     "won": "Виграно 50:50",

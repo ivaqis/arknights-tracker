@@ -211,7 +211,11 @@
     $: obtainWays = isWeapon ? [] : currentItemLocale?.obtainWays || [];
 
     $: isProfileTheme = Boolean(itemId && itemId.startsWith("business_card_topic_"));
-    $: isPortrait = Boolean(itemId && itemId.startsWith("item_user_avatar_"));
+    $: isPortrait = Boolean(
+        itemId &&
+            itemId.startsWith("item_user_avatar_") &&
+            !itemId.startsWith("item_user_avatar_frame_"),
+    );
     $: isPhotoSticker = Boolean(itemId && itemId.startsWith("item_shot_sticker_"));
     $: isSquarePreview = isPortrait || isPhotoSticker;
     $: previewArtUrl = (() => {

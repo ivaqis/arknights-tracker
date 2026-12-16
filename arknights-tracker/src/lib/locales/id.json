@@ -381,7 +381,11 @@
     "dayN": "Hari {n}",
     "addedInVersion": "Ditambahkan di versi {version}",
     "currentlyUnavailable": "Saat Ini Tidak Tersedia",
-    "foresight": "Pratinjau"
+    "foresight": "Pratinjau",
+    "uniqueRewards": "Hadiah Unik",
+    "protoPassFree": "Pasokan Dasar",
+    "protoPassOriginium": "Pasokan Originium",
+    "protoPassPay": "Protokol Kustom"
   },
   "status": {
     "won": "Menang 50:50",

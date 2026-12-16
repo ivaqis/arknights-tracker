@@ -381,7 +381,11 @@
     "dayN": "{n}日目",
     "addedInVersion": "バージョン{version}で追加",
     "currentlyUnavailable": "未開放",
-    "foresight": "プレビュー"
+    "foresight": "プレビュー",
+    "uniqueRewards": "限定報酬",
+    "protoPassFree": "基本配給",
+    "protoPassOriginium": "源石配給",
+    "protoPassPay": "協約特注"
   },
   "status": {
     "won": "勝利 50:50",
