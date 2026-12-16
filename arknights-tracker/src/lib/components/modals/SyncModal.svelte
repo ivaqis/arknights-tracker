@@ -4,6 +4,7 @@
     import { syncStatus, cloudDataBuffer, applyCloudData, uploadLocalData } from "$lib/stores/cloudStore.js";
     import { accountStore } from "$lib/stores/accounts.js";
     import { pullData } from "$lib/stores/pulls.js";
+    import { readAccountPullData } from "$lib/utils/pullStorage.js";
 
     import ConfirmationModal from "$lib/components/modals/ConfirmationModal.svelte";
     import Button from "$lib/components/Button.svelte";
@@ -50,15 +51,14 @@
                     if (catData?.pulls) total += catData.pulls.length; 
                 });
             } else {
-                const raw = localStorage.getItem(`ark_tracker_data_${acc.id}`);
-                if (raw) {
-                    try {
-                        const data = JSON.parse(raw);
-                        Object.values(data).forEach(catData => { 
-                            if (catData?.pulls) total += catData.pulls.length; 
+                try {
+                    const data = readAccountPullData(acc.id);
+                    if (data) {
+                        Object.values(data).forEach(catData => {
+                            if (catData?.pulls) total += catData.pulls.length;
                         });
-                    } catch (e) {}
-                }
+                    }
+                } catch (e) {}
             }
         });
         return total;

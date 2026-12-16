@@ -9,6 +9,7 @@ import { t } from "$lib/i18n";
 import { addNotification } from "$lib/stores/notifications";
 import { manualPotentials } from "$lib/stores/potentials";
 import { weaponEssences } from "$lib/stores/weaponEssences";
+import { compactLegacyPullStorage, readAccountPullData, writeAccountPullData } from "$lib/utils/pullStorage";
 
 export const user = writable(null);
 export const syncStatus = writable("idle");
@@ -127,15 +128,14 @@ function countAllLocalPulls() {
     if (!accounts || !accounts.length) accounts = [{ id: 'main' }];
     let total = 0;
     accounts.forEach(acc => {
-        const raw = localStorage.getItem(`ark_tracker_data_${acc.id}`);
-        if (raw) {
-            try {
-                const data = JSON.parse(raw);
+        try {
+            const data = readAccountPullData(acc.id);
+            if (data) {
                 Object.values(data).forEach(catData => {
                     if (catData?.pulls) total += catData.pulls.length;
                 });
-            } catch (e) { console.error(e); }
-        }
+            }
+        } catch (e) { console.error(e); }
     });
     return total;
 }
@@ -185,15 +185,14 @@ export async function checkSync(currentUser, freshSnapshot = null) {
                     if (catData?.pulls) localTotal += catData.pulls.length;
                 });
             } else {
-                const raw = localStorage.getItem(`ark_tracker_data_${acc.id}`);
-                if (raw) {
-                    try {
-                        const data = JSON.parse(raw);
+                try {
+                    const data = readAccountPullData(acc.id);
+                    if (data) {
                         Object.values(data).forEach(catData => {
                             if (catData?.pulls) localTotal += catData.pulls.length;
                         });
-                    } catch (e) { console.error(e); }
-                }
+                    }
+                } catch (e) { console.error(e); }
             }
         });
 
@@ -278,6 +277,7 @@ export function applyCloudData() {
             } catch (err) { console.error(err); }
         }
         if (data) {
+            compactLegacyPullStorage();
             Object.entries(data).forEach(([accId, accData]) => {
                 const restoredAccData = {};
                 
@@ -302,7 +302,7 @@ export function applyCloudData() {
                     };
                 });
 
-                localStorage.setItem(`ark_tracker_data_${accId}`, JSON.stringify(restoredAccData));
+                writeAccountPullData(accId, restoredAccData);
             });
         }
         if (potentials) {
@@ -360,9 +360,8 @@ export async function uploadLocalData(freshSnapshot = null) {
                     sixStars += list.filter(p => p.rarity === 6).length;
                 });
             } else {
-                const rawData = localStorage.getItem(`ark_tracker_data_${acc.id}`);
-                if (rawData) {
-                    const parsed = JSON.parse(rawData);
+                const parsed = readAccountPullData(acc.id);
+                if (parsed) {
                     fullBackup.data[acc.id] = parsed;
                     console.log(`[Firebase] Packed (Disk): ${acc.name}`);
                     Object.values(parsed).forEach(catData => {

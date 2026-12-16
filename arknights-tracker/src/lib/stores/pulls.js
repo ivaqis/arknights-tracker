@@ -12,6 +12,7 @@ import {
 } from "$lib/utils/importUtils";
 import { accountStore } from "./accounts";
 import { uploadLocalData, user } from "$lib/stores/cloudStore";
+import { readAccountPullData, writeAccountPullData } from "$lib/utils/pullStorage";
 
 const defaultData = {
     "standard": { pulls: [], stats: {} },
@@ -191,7 +192,7 @@ function createPullStore() {
     const saveDataToStorage = (id, data) => {
         if (browser && id) {
             try {
-                localStorage.setItem(`ark_tracker_data_${id}`, JSON.stringify(data));
+                writeAccountPullData(id, data);
             } catch (e) {
                 console.error("Failed to save to localStorage:", e);
             }
@@ -205,13 +206,10 @@ function createPullStore() {
 
         currentAccountId = id;
 
-        const storageKey = `ark_tracker_data_${id}`;
-
         try {
-            const stored = localStorage.getItem(storageKey);
+            const parsed = readAccountPullData(id);
 
-            if (stored) {
-                const parsed = JSON.parse(stored);
+            if (parsed) {
                 const wasMigrated = migrateLegacyRerunPulls(parsed);
 
                 restoreDatesAndStats(parsed, serverId);
