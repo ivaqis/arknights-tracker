@@ -318,7 +318,11 @@
     "emptyPageMsg": "Tak tu pusto",
     "rewards": "Nagrody",
     "dayN": "Dzień {n}",
-    "addedInVersion": "Dodano w wersji {version}"
+    "addedInVersion": "Dodano w wersji {version}",
+    "uniqueRewards": "Unikalne nagrody",
+    "protoPassFree": "Podstawowe zaopatrzenie",
+    "protoPassOriginium": "Zaopatrzenie Originium",
+    "protoPassPay": "Dostosowany protokół"
   },
   "status": {
     "won": "Wygrana 50:50",

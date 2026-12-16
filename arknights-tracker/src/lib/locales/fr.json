@@ -381,7 +381,11 @@
     "dayN": "Jour {n}",
     "addedInVersion": "Ajouté dans la version {version}",
     "currentlyUnavailable": "Actuellement indisponible",
-    "foresight": "Aperçu"
+    "foresight": "Aperçu",
+    "uniqueRewards": "Récompenses uniques",
+    "protoPassFree": "Approvisionnement de base",
+    "protoPassOriginium": "Appro. en originium",
+    "protoPassPay": "Protocole personnalisé"
   },
   "status": {
     "won": "Gagné 50:50",

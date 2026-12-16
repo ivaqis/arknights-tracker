@@ -318,7 +318,11 @@
     "emptyPageMsg": "Täällä on niin tyhjää",
     "rewards": "Palkinnot",
     "dayN": "Päivä {n}",
-    "addedInVersion": "Lisätty versiossa {version}"
+    "addedInVersion": "Lisätty versiossa {version}",
+    "uniqueRewards": "Ainutlaatuiset palkinnot",
+    "protoPassFree": "Perustoimitus",
+    "protoPassOriginium": "Originium-toimitus",
+    "protoPassPay": "Mukautettu protokolla"
   },
   "status": {
     "won": "Voitettu 50:50",

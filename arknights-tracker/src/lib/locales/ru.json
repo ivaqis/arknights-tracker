@@ -396,7 +396,11 @@
     "blueprintLocation": "Локация шаблона снаряжения",
     "currentlyUnavailable": "Сейчас недоступно",
     "addedInVersion": "Добавлено в версии {version}",
-    "foresight": "Превью"
+    "foresight": "Превью",
+    "uniqueRewards": "Уникальные награды",
+    "protoPassFree": "Базовая поставка",
+    "protoPassOriginium": "Поставка ориджиния",
+    "protoPassPay": "Настроенный протокол"
   },
   "status": {
     "won": "Выигрыш 50:50",

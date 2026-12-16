@@ -381,7 +381,11 @@
     "dayN": "Tag {n}",
     "addedInVersion": "Hinzugefügt in Version {version}",
     "currentlyUnavailable": "Derzeit nicht verfügbar.",
-    "foresight": "Vorschau"
+    "foresight": "Vorschau",
+    "uniqueRewards": "Einzigartige Belohnungen",
+    "protoPassFree": "Grundversorgung",
+    "protoPassOriginium": "Originium-Versorgung",
+    "protoPassPay": "Protokoll-Optimierung"
   },
   "status": {
     "won": "Gewonnen 50:50",

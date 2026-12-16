@@ -398,7 +398,11 @@
     "blueprintLocation": "Gear template location",
     "currentlyUnavailable": "Currently Unavailable",
     "addedInVersion": "Added in version {version}",
-    "foresight": "Preview"
+    "foresight": "Preview",
+    "uniqueRewards": "Unique Rewards",
+    "protoPassFree": "Basic Supply",
+    "protoPassOriginium": "Originium Supply",
+    "protoPassPay": "Protocol Customized"
   },
   "status": {
     "won": "Won 50:50",

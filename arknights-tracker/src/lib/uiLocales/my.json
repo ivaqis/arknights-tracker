@@ -318,7 +318,11 @@
     "emptyPageMsg": "Agak kosong di sini",
     "rewards": "Ganjaran",
     "dayN": "Hari {n}",
-    "addedInVersion": "ဗားရှင်း {version} တွင် ထည့်သွင်းထားသည်"
+    "addedInVersion": "ဗားရှင်း {version} တွင် ထည့်သွင်းထားသည်",
+    "uniqueRewards": "ထူးခြားသော ဆုလာဘ်များ",
+    "protoPassFree": "အခြေခံထောက်ပံ့မှု",
+    "protoPassOriginium": "Originium ထောက်ပံ့မှု",
+    "protoPassPay": "စိတ်ကြိုက်ပရိုတိုကော"
   },
   "status": {
     "won": "Menang 50:50",

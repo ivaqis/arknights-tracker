@@ -381,7 +381,11 @@
     "dayN": "{n}일차",
     "addedInVersion": "버전 {version}에 추가됨",
     "currentlyUnavailable": "현재 없음",
-    "foresight": "미리보기"
+    "foresight": "미리보기",
+    "uniqueRewards": "고유 보상",
+    "protoPassFree": "기초 배급",
+    "protoPassOriginium": "오리지늄 배급",
+    "protoPassPay": "프로토콜 커스터마이즈"
   },
   "status": {
     "won": "승리 50:50",

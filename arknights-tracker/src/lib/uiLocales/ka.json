@@ -318,7 +318,11 @@
     "emptyPageMsg": "აქ ძალიან ცარიელია",
     "rewards": "ჯილდოები",
     "dayN": "დღე {n}",
-    "addedInVersion": "დამატებულია {version} ვერსიაში"
+    "addedInVersion": "დამატებულია {version} ვერსიაში",
+    "uniqueRewards": "უნიკალური ჯილდოები",
+    "protoPassFree": "საბაზისო მომარაგება",
+    "protoPassOriginium": "ორიჯინიუმის მომარაგება",
+    "protoPassPay": "მორგებული პროტოკოლი"
   },
   "status": {
     "won": "მოიგო 50:50",

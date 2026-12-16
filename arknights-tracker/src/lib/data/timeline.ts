@@ -212,7 +212,16 @@ export const rawEvents: GenericEventData[] = [
         type: "protoPass",
         iconPosition: 22,
         version: "1.0",
-        passWeapons: ["umbralTorch", "opusEtchFigure", "navigator"]
+        passWeapons: ["umbralTorch", "opusEtchFigure", "navigator"],
+        uniqueRewards: [
+            { label: "systemNames.protoPassOriginium", items: [{ id: "item_shot_sticker_bp_1" }, { id: "item_shot_filter_sp_1" }, { id: "item_case_wpn_selfselect_bp_1" }] },
+            { label: "systemNames.protoPassPay", items: [{ id: "item_char_ap_supply_laevat" }, { id: "item_user_avatar_bp_1_0" }, { id: "item_user_avatar_frame_bp_1_0" }, { id: "item_case_wpn_selfselect_bp_1" }, { id: "item_char_ap_supply_aglina" }, { id: "business_card_topic_bp_1_0" }, { id: "item_char_ap_supply_yvonne" }] },
+        ],
+        rewards: [
+            { label: "systemNames.protoPassFree", items: [{ id: "item_expcard_stage1_mid", count: 20 }, { id: "item_weapon_expcard_mid", count: 20 }, { id: "ap_supply_lt_n", count: 2 }, { id: "item_diamond", count: 600 }, { id: "item_char_break_stage_1_2", count: 3 }, { id: "item_gold", count: 285000 }, { id: "item_weapon_break_low", count: 3 }, { id: "item_case_bp_random_2", count: 26 }, { id: "item_expcard_stage1_high", count: 5 }, { id: "item_weapon_expcard_high", count: 35 }, { id: "item_ticketgacha_standard_single", count: 2 }, { id: "item_char_skill_level_1_6", count: 30 }, { id: "item_expcard_stage2_high", count: 12 }, { id: "item_char_break_stage_3_4", count: 9 }, { id: "item_weapon_break_high", count: 9 }, { id: "item_char_skill_level_7_12", count: 36 }] },
+            { label: "systemNames.protoPassOriginium", items: [{ id: "ap_supply_lt_n", count: 8 }, { id: "item_expcard_stage1_mid", count: 60 }, { id: "item_weapon_expcard_mid", count: 60 }, { id: "item_gold", count: 415000 }, { id: "item_originium_recharge", count: 32 }, { id: "item_bp_double_reward", count: 120 }, { id: "item_char_break_stage_1_2", count: 15 }, { id: "item_weapon_break_low", count: 15 }, { id: "item_expcard_stage1_high", count: 10 }, { id: "item_weapon_expcard_high", count: 85 }, { id: "item_ticketgacha_standard_single", count: 4 }, { id: "item_char_skill_level_1_6", count: 100 }, { id: "item_expcard_stage2_high", count: 30 }, { id: "item_char_break_stage_3_4", count: 30 }, { id: "item_weapon_break_high", count: 30 }, { id: "item_char_skill_level_7_12", count: 100 }, { id: "item_char_skill_crown", count: 6 }] },
+            { label: "systemNames.protoPassPay", items: [{ id: "item_expcard_stage1_mid", count: 50 }, { id: "item_weapon_expcard_mid", count: 50 }, { id: "item_gold", count: 690000 }, { id: "item_originium_recharge", count: 16 }, { id: "ap_supply_lt_n", count: 7 }, { id: "item_bp_double_reward", count: 180 }, { id: "item_expcard_stage1_high", count: 10 }, { id: "item_char_break_stage_1_2", count: 25 }, { id: "item_weapon_break_low", count: 25 }, { id: "item_weapon_expcard_high", count: 45 }, { id: "item_char_skill_level_1_6", count: 75 }, { id: "item_ap_feed_in", count: 10 }, { id: "item_gachabyproducts_weapongold", count: 2400 }, { id: "item_expcard_stage2_high", count: 46 }, { id: "item_wpnpotentialup_bp", count: 2 }, { id: "item_char_break_stage_3_4", count: 20 }, { id: "item_weapon_break_high", count: 60 }, { id: "item_case_bp_selfselect_skillsp_1", count: 36 }, { id: "item_char_skill_crown", count: 10 }, { id: "item_char_skill_level_7_12", count: 50 }] },
+        ]
     },
     {
         id: "ev11-v1.0",
@@ -575,7 +584,16 @@ export const rawEvents: GenericEventData[] = [
         type: "protoPass",
         iconPosition: 72,
         version: "1.1",
-        passWeapons: ["gloriousMemory", "homeLonging"]
+        passWeapons: ["gloriousMemory", "homeLonging"],
+        uniqueRewards: [
+            { label: "systemNames.protoPassOriginium", items: [{ id: "item_shot_sticker_bp_2" }, { id: "item_shot_filter_sp_2" }, { id: "item_case_wpn_selfselect_bp_2" }] },
+            { label: "systemNames.protoPassPay", items: [{ id: "item_char_ap_supply_tangtang" }, { id: "item_user_avatar_bp_1_1" }, { id: "item_user_avatar_frame_bp_1_1" }, { id: "item_case_wpn_selfselect_bp_2" }, { id: "item_char_ap_supply_wulfa" }, { id: "business_card_topic_bp_1_1" }] },
+        ],
+        rewards: [
+            { label: "systemNames.protoPassFree", items: [{ id: "item_expcard_stage1_mid", count: 20 }, { id: "item_weapon_expcard_mid", count: 20 }, { id: "ap_supply_lt_n", count: 2 }, { id: "item_diamond", count: 600 }, { id: "item_char_break_stage_1_2", count: 3 }, { id: "item_gold", count: 285000 }, { id: "item_weapon_break_low", count: 3 }, { id: "item_case_bp_random_2", count: 26 }, { id: "item_expcard_stage1_high", count: 5 }, { id: "item_weapon_expcard_high", count: 35 }, { id: "item_ticketgacha_standard_single", count: 2 }, { id: "item_char_skill_level_1_6", count: 30 }, { id: "item_expcard_stage2_high", count: 12 }, { id: "item_char_break_stage_3_4", count: 9 }, { id: "item_weapon_break_high", count: 9 }, { id: "item_char_skill_level_7_12", count: 36 }] },
+            { label: "systemNames.protoPassOriginium", items: [{ id: "ap_supply_lt_n", count: 8 }, { id: "item_expcard_stage1_mid", count: 60 }, { id: "item_weapon_expcard_mid", count: 60 }, { id: "item_gold", count: 415000 }, { id: "item_originium_recharge", count: 32 }, { id: "item_bp_double_reward", count: 120 }, { id: "item_char_break_stage_1_2", count: 15 }, { id: "item_weapon_break_low", count: 15 }, { id: "item_expcard_stage1_high", count: 10 }, { id: "item_weapon_expcard_high", count: 85 }, { id: "item_ticketgacha_standard_single", count: 4 }, { id: "item_char_skill_level_1_6", count: 100 }, { id: "item_expcard_stage2_high", count: 30 }, { id: "item_char_break_stage_3_4", count: 30 }, { id: "item_weapon_break_high", count: 30 }, { id: "item_char_skill_level_7_12", count: 100 }, { id: "item_char_skill_crown", count: 6 }] },
+            { label: "systemNames.protoPassPay", items: [{ id: "item_expcard_stage1_mid", count: 50 }, { id: "item_weapon_expcard_mid", count: 50 }, { id: "item_gold", count: 690000 }, { id: "item_originium_recharge", count: 16 }, { id: "ap_supply_lt_n", count: 9 }, { id: "item_bp_double_reward", count: 180 }, { id: "item_expcard_stage1_high", count: 10 }, { id: "item_char_break_stage_1_2", count: 25 }, { id: "item_weapon_break_low", count: 25 }, { id: "item_weapon_expcard_high", count: 45 }, { id: "item_char_skill_level_1_6", count: 75 }, { id: "item_ap_feed_in", count: 10 }, { id: "item_gachabyproducts_weapongold", count: 2400 }, { id: "item_expcard_stage2_high", count: 46 }, { id: "item_wpnpotentialup_bp", count: 2 }, { id: "item_char_break_stage_3_4", count: 20 }, { id: "item_weapon_break_high", count: 60 }, { id: "item_case_bp_selfselect_skillsp_1", count: 36 }, { id: "item_char_skill_crown", count: 10 }, { id: "item_char_skill_level_7_12", count: 50 }] },
+        ]
     },
     {
         id: "ev14-v1.1",
@@ -752,7 +770,16 @@ export const rawEvents: GenericEventData[] = [
         type: "protoPass",
         iconPosition: 50,
         version: "1.2",
-        passWeapons: ["flickersInTheMist"]
+        passWeapons: ["flickersInTheMist"],
+        uniqueRewards: [
+            { label: "systemNames.protoPassOriginium", items: [{ id: "item_shot_sticker_bp_3" }, { id: "item_shot_filter_sp_3" }, { id: "item_case_wpn_selfselect_bp_3" }] },
+            { label: "systemNames.protoPassPay", items: [{ id: "item_char_ap_supply_zhuangfy" }, { id: "item_user_avatar_bp_1_2" }, { id: "item_user_avatar_frame_bp_1_2" }, { id: "item_case_wpn_selfselect_bp_3" }, { id: "business_card_topic_bp_1_2" }] },
+        ],
+        rewards: [
+            { label: "systemNames.protoPassFree", items: [{ id: "item_expcard_stage1_mid", count: 20 }, { id: "item_weapon_expcard_mid", count: 20 }, { id: "ap_supply_lt_n", count: 2 }, { id: "item_diamond", count: 600 }, { id: "item_char_break_stage_1_2", count: 3 }, { id: "item_gold", count: 285000 }, { id: "item_weapon_break_low", count: 3 }, { id: "item_case_bp_random_2", count: 26 }, { id: "item_expcard_stage1_high", count: 5 }, { id: "item_weapon_expcard_high", count: 35 }, { id: "item_ticketgacha_standard_single", count: 2 }, { id: "item_char_skill_level_1_6", count: 30 }, { id: "item_expcard_stage2_high", count: 12 }, { id: "item_char_break_stage_3_4", count: 9 }, { id: "item_weapon_break_high", count: 9 }, { id: "item_char_skill_level_7_12", count: 36 }] },
+            { label: "systemNames.protoPassOriginium", items: [{ id: "ap_supply_lt_n", count: 8 }, { id: "item_expcard_stage1_mid", count: 60 }, { id: "item_weapon_expcard_mid", count: 60 }, { id: "item_gold", count: 415000 }, { id: "item_originium_recharge", count: 32 }, { id: "item_bp_double_reward", count: 120 }, { id: "item_char_break_stage_1_2", count: 15 }, { id: "item_weapon_break_low", count: 15 }, { id: "item_expcard_stage1_high", count: 10 }, { id: "item_weapon_expcard_high", count: 85 }, { id: "item_ticketgacha_standard_single", count: 4 }, { id: "item_char_skill_level_1_6", count: 100 }, { id: "item_expcard_stage2_high", count: 30 }, { id: "item_char_break_stage_3_4", count: 30 }, { id: "item_weapon_break_high", count: 30 }, { id: "item_char_skill_level_7_12", count: 100 }, { id: "item_char_skill_crown", count: 6 }] },
+            { label: "systemNames.protoPassPay", items: [{ id: "item_expcard_stage1_mid", count: 50 }, { id: "item_weapon_expcard_mid", count: 50 }, { id: "item_gold", count: 690000 }, { id: "item_originium_recharge", count: 16 }, { id: "ap_supply_lt_n", count: 11 }, { id: "item_bp_double_reward", count: 180 }, { id: "item_expcard_stage1_high", count: 10 }, { id: "item_char_break_stage_1_2", count: 25 }, { id: "item_weapon_break_low", count: 25 }, { id: "item_weapon_expcard_high", count: 45 }, { id: "item_char_skill_level_1_6", count: 75 }, { id: "item_ap_feed_in", count: 10 }, { id: "item_gachabyproducts_weapongold", count: 2400 }, { id: "item_expcard_stage2_high", count: 46 }, { id: "item_wpnpotentialup_bp", count: 2 }, { id: "item_char_break_stage_3_4", count: 20 }, { id: "item_weapon_break_high", count: 60 }, { id: "item_case_bp_selfselect_skillsp_1", count: 36 }, { id: "item_char_skill_crown", count: 10 }, { id: "item_char_skill_level_7_12", count: 50 }] },
+        ]
     },
     {
         id: "ev8-v1.2",
@@ -1191,7 +1218,16 @@ export const rawEvents: GenericEventData[] = [
         type: "protoPass",
         iconPosition: 50,
         version: "1.3",
-        passWeapons: ["phantomPain", "beaconOfDuty"]
+        passWeapons: ["phantomPain", "beaconOfDuty"],
+        uniqueRewards: [
+            { label: "systemNames.protoPassOriginium", items: [{ id: "item_shot_sticker_bp_4" }, { id: "item_shot_filter_sp_4" }, { id: "item_case_wpn_selfselect_bp_4" }] },
+            { label: "systemNames.protoPassPay", items: [{ id: "item_char_ap_supply_mifu" }, { id: "item_user_avatar_bp_1_3" }, { id: "item_user_avatar_frame_bp_1_3" }, { id: "item_case_wpn_selfselect_bp_4" }, { id: "item_char_ap_supply_camille" }, { id: "business_card_topic_bp_1_3" }] },
+        ],
+        rewards: [
+            { label: "systemNames.protoPassFree", items: [{ id: "item_expcard_stage1_mid", count: 20 }, { id: "item_weapon_expcard_mid", count: 20 }, { id: "ap_supply_lt_n", count: 2 }, { id: "item_diamond", count: 600 }, { id: "item_char_break_stage_1_2", count: 3 }, { id: "item_gold", count: 285000 }, { id: "item_weapon_break_low", count: 3 }, { id: "item_case_bp_random_2", count: 26 }, { id: "item_expcard_stage1_high", count: 5 }, { id: "item_weapon_expcard_high", count: 35 }, { id: "item_ticketgacha_standard_single", count: 2 }, { id: "item_char_skill_level_1_6", count: 30 }, { id: "item_expcard_stage2_high", count: 12 }, { id: "item_char_break_stage_3_4", count: 9 }, { id: "item_weapon_break_high", count: 9 }, { id: "item_char_skill_level_7_12", count: 36 }] },
+            { label: "systemNames.protoPassOriginium", items: [{ id: "ap_supply_lt_n", count: 8 }, { id: "item_expcard_stage1_mid", count: 60 }, { id: "item_weapon_expcard_mid", count: 60 }, { id: "item_gold", count: 415000 }, { id: "item_originium_recharge", count: 32 }, { id: "item_bp_double_reward", count: 120 }, { id: "item_char_break_stage_1_2", count: 15 }, { id: "item_weapon_break_low", count: 15 }, { id: "item_expcard_stage1_high", count: 10 }, { id: "item_weapon_expcard_high", count: 85 }, { id: "item_ticketgacha_standard_single", count: 4 }, { id: "item_char_skill_level_1_6", count: 100 }, { id: "item_expcard_stage2_high", count: 30 }, { id: "item_char_break_stage_3_4", count: 30 }, { id: "item_weapon_break_high", count: 30 }, { id: "item_char_skill_level_7_12", count: 100 }, { id: "item_char_skill_crown", count: 6 }] },
+            { label: "systemNames.protoPassPay", items: [{ id: "item_expcard_stage1_mid", count: 50 }, { id: "item_weapon_expcard_mid", count: 50 }, { id: "item_gold", count: 690000 }, { id: "item_originium_recharge", count: 16 }, { id: "ap_supply_lt_n", count: 9 }, { id: "item_bp_double_reward", count: 180 }, { id: "item_expcard_stage1_high", count: 10 }, { id: "item_char_break_stage_1_2", count: 25 }, { id: "item_weapon_break_low", count: 25 }, { id: "item_weapon_expcard_high", count: 45 }, { id: "item_char_skill_level_1_6", count: 75 }, { id: "item_ap_feed_in", count: 10 }, { id: "item_gachabyproducts_weapongold", count: 2400 }, { id: "item_expcard_stage2_high", count: 46 }, { id: "item_wpnpotentialup_bp", count: 2 }, { id: "item_char_break_stage_3_4", count: 20 }, { id: "item_weapon_break_high", count: 60 }, { id: "item_case_bp_selfselect_skillsp_1", count: 36 }, { id: "item_char_skill_crown", count: 10 }, { id: "item_char_skill_level_7_12", count: 50 }] },
+        ]
     },
     {
         id: "ev10-v1.3",
@@ -1505,7 +1541,16 @@ export const rawEvents: GenericEventData[] = [
         type: "protoPass",
         iconPosition: 50,
         version: "1.4",
-        passWeapons: ["junctionPoint", "goldenAge"]
+        passWeapons: ["junctionPoint", "goldenAge"],
+        uniqueRewards: [
+            { label: "systemNames.protoPassOriginium", items: [{ id: "item_shot_sticker_bp_5" }, { id: "item_shot_filter_sp_5" }, { id: "item_case_wpn_selfselect_bp_5" }] },
+            { label: "systemNames.protoPassPay", items: [{ id: "item_char_ap_supply_lizhiyan" }, { id: "item_user_avatar_bp_1_4" }, { id: "item_user_avatar_frame_bp_1_4" }, { id: "item_case_wpn_selfselect_bp_5" }, { id: "item_char_ap_supply_liino" }, { id: "business_card_topic_bp_1_4" }] },
+        ],
+        rewards: [
+            { label: "systemNames.protoPassFree", items: [{ id: "item_expcard_stage1_mid", count: 20 }, { id: "item_weapon_expcard_mid", count: 20 }, { id: "ap_supply_lt_n", count: 2 }, { id: "item_diamond", count: 600 }, { id: "item_char_break_stage_1_2", count: 3 }, { id: "item_gold", count: 285000 }, { id: "item_weapon_break_low", count: 3 }, { id: "item_case_bp_random_2", count: 26 }, { id: "item_expcard_stage1_high", count: 5 }, { id: "item_weapon_expcard_high", count: 35 }, { id: "item_ticketgacha_standard_single", count: 2 }, { id: "item_char_skill_level_1_6", count: 30 }, { id: "item_expcard_stage2_high", count: 12 }, { id: "item_char_break_stage_3_4", count: 9 }, { id: "item_weapon_break_high", count: 9 }, { id: "item_char_skill_level_7_12", count: 36 }] },
+            { label: "systemNames.protoPassOriginium", items: [{ id: "ap_supply_lt_n", count: 8 }, { id: "item_expcard_stage1_mid", count: 60 }, { id: "item_weapon_expcard_mid", count: 60 }, { id: "item_gold", count: 415000 }, { id: "item_originium_recharge", count: 32 }, { id: "item_bp_double_reward", count: 120 }, { id: "item_char_break_stage_1_2", count: 15 }, { id: "item_weapon_break_low", count: 15 }, { id: "item_expcard_stage1_high", count: 10 }, { id: "item_weapon_expcard_high", count: 85 }, { id: "item_ticketgacha_standard_single", count: 4 }, { id: "item_char_skill_level_1_6", count: 100 }, { id: "item_expcard_stage2_high", count: 30 }, { id: "item_char_break_stage_3_4", count: 30 }, { id: "item_weapon_break_high", count: 30 }, { id: "item_char_skill_level_7_12", count: 100 }, { id: "item_char_skill_crown", count: 6 }] },
+            { label: "systemNames.protoPassPay", items: [{ id: "item_expcard_stage1_mid", count: 50 }, { id: "item_weapon_expcard_mid", count: 50 }, { id: "item_gold", count: 690000 }, { id: "item_originium_recharge", count: 16 }, { id: "ap_supply_lt_n", count: 9 }, { id: "item_bp_double_reward", count: 180 }, { id: "item_expcard_stage1_high", count: 10 }, { id: "item_char_break_stage_1_2", count: 25 }, { id: "item_weapon_break_low", count: 25 }, { id: "item_weapon_expcard_high", count: 45 }, { id: "item_char_skill_level_1_6", count: 75 }, { id: "item_ap_feed_in", count: 10 }, { id: "item_gachabyproducts_weapongold", count: 2400 }, { id: "item_expcard_stage2_high", count: 46 }, { id: "item_wpnpotentialup_bp", count: 2 }, { id: "item_char_break_stage_3_4", count: 20 }, { id: "item_weapon_break_high", count: 60 }, { id: "item_case_bp_selfselect_skillsp_1", count: 36 }, { id: "item_char_skill_crown", count: 10 }, { id: "item_char_skill_level_7_12", count: 50 }] },
+        ]
     },
     {
         id: "ev13-v1.4",
@@ -1892,7 +1937,16 @@ export const rawEvents: GenericEventData[] = [
         type: "protoPass",
         iconPosition: 50,
         version: "1.5",
-        passWeapons: ["sufferingsEnd"]
+        passWeapons: ["sufferingsEnd"],
+        uniqueRewards: [
+            { label: "systemNames.protoPassOriginium", items: [{ id: "item_shot_sticker_bp_6" }, { id: "item_shot_filter_sp_6" }, { id: "item_case_wpn_selfselect_bp_6" }] },
+            { label: "systemNames.protoPassPay", items: [{ id: "item_char_ap_supply_typhoea" }, { id: "item_user_avatar_bp_1_5" }, { id: "item_user_avatar_frame_bp_1_5" }, { id: "item_case_wpn_selfselect_bp_6" }, { id: "business_card_topic_bp_1_5" }] },
+        ],
+        rewards: [
+            { label: "systemNames.protoPassFree", items: [{ id: "item_expcard_stage1_mid", count: 20 }, { id: "item_weapon_expcard_mid", count: 20 }, { id: "ap_supply_lt_n", count: 2 }, { id: "item_diamond", count: 600 }, { id: "item_char_break_stage_1_2", count: 3 }, { id: "item_gold", count: 285000 }, { id: "item_weapon_break_low", count: 3 }, { id: "item_case_bp_random_2", count: 26 }, { id: "item_expcard_stage1_high", count: 5 }, { id: "item_weapon_expcard_high", count: 35 }, { id: "item_ticketgacha_standard_single", count: 2 }, { id: "item_char_skill_level_1_6", count: 30 }, { id: "item_expcard_stage2_high", count: 12 }, { id: "item_char_break_stage_3_4", count: 9 }, { id: "item_weapon_break_high", count: 9 }, { id: "item_char_skill_level_7_12", count: 36 }] },
+            { label: "systemNames.protoPassOriginium", items: [{ id: "ap_supply_lt_n", count: 8 }, { id: "item_expcard_stage1_mid", count: 60 }, { id: "item_weapon_expcard_mid", count: 60 }, { id: "item_gold", count: 415000 }, { id: "item_originium_recharge", count: 32 }, { id: "item_bp_double_reward", count: 120 }, { id: "item_char_break_stage_1_2", count: 15 }, { id: "item_weapon_break_low", count: 15 }, { id: "item_expcard_stage1_high", count: 10 }, { id: "item_weapon_expcard_high", count: 85 }, { id: "item_ticketgacha_standard_single", count: 4 }, { id: "item_char_skill_level_1_6", count: 100 }, { id: "item_expcard_stage2_high", count: 30 }, { id: "item_char_break_stage_3_4", count: 30 }, { id: "item_weapon_break_high", count: 30 }, { id: "item_char_skill_level_7_12", count: 100 }, { id: "item_char_skill_crown", count: 6 }] },
+            { label: "systemNames.protoPassPay", items: [{ id: "item_expcard_stage1_mid", count: 50 }, { id: "item_weapon_expcard_mid", count: 50 }, { id: "item_gold", count: 690000 }, { id: "item_originium_recharge", count: 16 }, { id: "ap_supply_lt_n", count: 11 }, { id: "item_bp_double_reward", count: 180 }, { id: "item_expcard_stage1_high", count: 10 }, { id: "item_char_break_stage_1_2", count: 25 }, { id: "item_weapon_break_low", count: 25 }, { id: "item_weapon_expcard_high", count: 45 }, { id: "item_char_skill_level_1_6", count: 75 }, { id: "item_ap_feed_in", count: 10 }, { id: "item_gachabyproducts_weapongold", count: 2400 }, { id: "item_expcard_stage2_high", count: 46 }, { id: "item_wpnpotentialup_bp", count: 2 }, { id: "item_char_break_stage_3_4", count: 20 }, { id: "item_weapon_break_high", count: 60 }, { id: "item_case_bp_selfselect_skillsp_1", count: 36 }, { id: "item_char_skill_crown", count: 10 }, { id: "item_char_skill_level_7_12", count: 50 }] },
+        ]
     },
     {
         id: "ev16-v1.5",
@@ -2211,7 +2265,16 @@ export const rawEvents: GenericEventData[] = [
         type: "protoPass",
         iconPosition: 40,
         version: "1.6",
-        passWeapons: ["longHeritage", "complexedIndustry"]
+        passWeapons: ["longHeritage", "complexedIndustry"],
+        uniqueRewards: [
+            { label: "systemNames.protoPassOriginium", items: [{ id: "item_shot_sticker_bp_7" }, { id: "item_shot_filter_sp_7" }, { id: "item_case_wpn_selfselect_bp_7" }] },
+            { label: "systemNames.protoPassPay", items: [{ id: "item_char_ap_supply_jsspsi" }, { id: "item_user_avatar_bp_1_6" }, { id: "item_user_avatar_frame_bp_1_6" }, { id: "item_case_wpn_selfselect_bp_7" }, { id: "item_char_ap_supply_minghe" }, { id: "business_card_topic_bp_1_6" }] },
+        ],
+        rewards: [
+            { label: "systemNames.protoPassFree", items: [{ id: "item_expcard_stage1_mid", count: 20 }, { id: "item_weapon_expcard_mid", count: 20 }, { id: "ap_supply_lt_n", count: 2 }, { id: "item_diamond", count: 600 }, { id: "item_char_break_stage_1_2", count: 3 }, { id: "item_gold", count: 285000 }, { id: "item_weapon_break_low", count: 3 }, { id: "item_case_bp_random_2", count: 26 }, { id: "item_expcard_stage1_high", count: 5 }, { id: "item_weapon_expcard_high", count: 35 }, { id: "item_ticketgacha_standard_single", count: 2 }, { id: "item_char_skill_level_1_6", count: 30 }, { id: "item_expcard_stage2_high", count: 12 }, { id: "item_char_break_stage_3_4", count: 9 }, { id: "item_weapon_break_high", count: 9 }, { id: "item_char_skill_level_7_12", count: 36 }] },
+            { label: "systemNames.protoPassOriginium", items: [{ id: "ap_supply_lt_n", count: 8 }, { id: "item_expcard_stage1_mid", count: 60 }, { id: "item_weapon_expcard_mid", count: 60 }, { id: "item_gold", count: 415000 }, { id: "item_originium_recharge", count: 32 }, { id: "item_bp_double_reward", count: 120 }, { id: "item_char_break_stage_1_2", count: 15 }, { id: "item_weapon_break_low", count: 15 }, { id: "item_expcard_stage1_high", count: 10 }, { id: "item_weapon_expcard_high", count: 85 }, { id: "item_ticketgacha_standard_single", count: 4 }, { id: "item_char_skill_level_1_6", count: 100 }, { id: "item_expcard_stage2_high", count: 30 }, { id: "item_char_break_stage_3_4", count: 30 }, { id: "item_weapon_break_high", count: 30 }, { id: "item_char_skill_level_7_12", count: 100 }, { id: "item_char_skill_crown", count: 6 }] },
+            { label: "systemNames.protoPassPay", items: [{ id: "item_expcard_stage1_mid", count: 50 }, { id: "item_weapon_expcard_mid", count: 50 }, { id: "item_gold", count: 690000 }, { id: "item_originium_recharge", count: 16 }, { id: "ap_supply_lt_n", count: 9 }, { id: "item_bp_double_reward", count: 180 }, { id: "item_expcard_stage1_high", count: 10 }, { id: "item_char_break_stage_1_2", count: 25 }, { id: "item_weapon_break_low", count: 25 }, { id: "item_weapon_expcard_high", count: 45 }, { id: "item_char_skill_level_1_6", count: 75 }, { id: "item_ap_feed_in", count: 10 }, { id: "item_gachabyproducts_weapongold", count: 2400 }, { id: "item_expcard_stage2_high", count: 46 }, { id: "item_wpnpotentialup_bp", count: 2 }, { id: "item_char_break_stage_3_4", count: 20 }, { id: "item_weapon_break_high", count: 60 }, { id: "item_case_bp_selfselect_skillsp_2", count: 36 }, { id: "item_char_skill_crown", count: 10 }, { id: "item_char_skill_level_7_12", count: 50 }] },
+        ]
     },
     {
         id: "ev11-v1.6",
@@ -2364,7 +2427,16 @@ export const rawEvents: GenericEventData[] = [
         layer: 3,
         type: "inGame",
         iconPosition: 20,
-        version: "1.7"
+        version: "1.7",
+        rewards: [
+            { id: "item_diamond", count: 1000 },
+            { id: "item_char_skill_crown" },
+            { id: "item_case_bp_selfselect_skillsp_2" },
+            { id: "item_expcard_stage2_high" },
+            { id: "item_char_skill_level_7_12" },
+            { id: "item_char_break_stage_3_4" },
+            { id: "item_gold" },
+        ]
     },
     {
         id: "ev4-v1.7",
@@ -2578,7 +2650,16 @@ export const rawEvents: GenericEventData[] = [
         type: "protoPass",
         iconPosition: 50,
         version: "1.7",
-        passWeapons: ["raidComet"]
+        passWeapons: ["raidComet"],
+        uniqueRewards: [
+            { label: "systemNames.protoPassOriginium", items: [{ id: "item_shot_sticker_bp_8" }, { id: "item_shot_filter_sp_8" }, { id: "item_case_wpn_selfselect_bp_8" }] },
+            { label: "systemNames.protoPassPay", items: [{ id: "item_char_ap_supply_sweetpie" }, { id: "item_user_avatar_bp_1_7" }, { id: "item_user_avatar_frame_bp_1_7" }, { id: "item_case_wpn_selfselect_bp_8" }, { id: "business_card_topic_bp_1_7" }] },
+        ],
+        rewards: [
+            { label: "systemNames.protoPassFree", items: [{ id: "item_expcard_stage1_mid", count: 20 }, { id: "item_weapon_expcard_mid", count: 20 }, { id: "ap_supply_lt_n", count: 2 }, { id: "item_diamond", count: 600 }, { id: "item_char_break_stage_1_2", count: 3 }, { id: "item_gold", count: 285000 }, { id: "item_weapon_break_low", count: 3 }, { id: "item_case_bp_random_2", count: 26 }, { id: "item_expcard_stage1_high", count: 5 }, { id: "item_weapon_expcard_high", count: 35 }, { id: "item_ticketgacha_standard_single", count: 2 }, { id: "item_char_skill_level_1_6", count: 30 }, { id: "item_expcard_stage2_high", count: 12 }, { id: "item_char_break_stage_3_4", count: 9 }, { id: "item_weapon_break_high", count: 9 }, { id: "item_char_skill_level_7_12", count: 36 }] },
+            { label: "systemNames.protoPassOriginium", items: [{ id: "ap_supply_lt_n", count: 8 }, { id: "item_expcard_stage1_mid", count: 60 }, { id: "item_weapon_expcard_mid", count: 60 }, { id: "item_gold", count: 415000 }, { id: "item_originium_recharge", count: 32 }, { id: "item_bp_double_reward", count: 120 }, { id: "item_char_break_stage_1_2", count: 15 }, { id: "item_weapon_break_low", count: 15 }, { id: "item_expcard_stage1_high", count: 10 }, { id: "item_weapon_expcard_high", count: 85 }, { id: "item_ticketgacha_standard_single", count: 4 }, { id: "item_char_skill_level_1_6", count: 100 }, { id: "item_expcard_stage2_high", count: 30 }, { id: "item_char_break_stage_3_4", count: 30 }, { id: "item_weapon_break_high", count: 30 }, { id: "item_char_skill_level_7_12", count: 100 }, { id: "item_char_skill_crown", count: 6 }] },
+            { label: "systemNames.protoPassPay", items: [{ id: "item_expcard_stage1_mid", count: 50 }, { id: "item_weapon_expcard_mid", count: 50 }, { id: "item_gold", count: 690000 }, { id: "item_originium_recharge", count: 16 }, { id: "ap_supply_lt_n", count: 11 }, { id: "item_bp_double_reward", count: 180 }, { id: "item_expcard_stage1_high", count: 10 }, { id: "item_char_break_stage_1_2", count: 25 }, { id: "item_weapon_break_low", count: 25 }, { id: "item_weapon_expcard_high", count: 45 }, { id: "item_char_skill_level_1_6", count: 75 }, { id: "item_ap_feed_in", count: 10 }, { id: "item_gachabyproducts_weapongold", count: 2400 }, { id: "item_expcard_stage2_high", count: 46 }, { id: "item_wpnpotentialup_bp", count: 2 }, { id: "item_char_break_stage_3_4", count: 20 }, { id: "item_weapon_break_high", count: 60 }, { id: "item_case_bp_selfselect_skillsp_2", count: 36 }, { id: "item_char_skill_crown", count: 10 }, { id: "item_char_skill_level_7_12", count: 50 }] },
+        ]
     },
     {
         id: "ev13-v1.7",

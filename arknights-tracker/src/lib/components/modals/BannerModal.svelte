@@ -450,25 +450,40 @@
             banner.rewards[0]?.items !== undefined ||
             banner.rewards[0]?.label !== undefined);
 
+    function sortRewardList(list) {
+        return [...list].sort((a, b) => {
+            const charA = findCharacterReward(a.id);
+            const charB = findCharacterReward(b.id);
+            const wpnA = findWeaponReward(a.id);
+            const wpnB = findWeaponReward(b.id);
+            const typeRankA = charA ? 2 : wpnA ? 1 : 0;
+            const typeRankB = charB ? 2 : wpnB ? 1 : 0;
+            if (typeRankB !== typeRankA) return typeRankB - typeRankA;
+            const itemA = itemStorage.byGameId.get(a.id);
+            const itemB = itemStorage.byGameId.get(b.id);
+            const rarityA = charA?.rarity ?? wpnA?.rarity ?? itemA?.rarity ?? items?.[a.id]?.rarity ?? 3;
+            const rarityB = charB?.rarity ?? wpnB?.rarity ?? itemB?.rarity ?? items?.[b.id]?.rarity ?? 3;
+            if (rarityB !== rarityA) return rarityB - rarityA;
+            const countA = Number(a.count) || 0;
+            const countB = Number(b.count) || 0;
+            if ((countB > 0) !== (countA > 0)) return countB > 0 ? 1 : -1;
+            return countB - countA;
+        });
+    }
+
+    $: isGroupedUniqueRewards =
+        Array.isArray(banner?.uniqueRewards) &&
+        banner.uniqueRewards.length > 0 &&
+        (banner.uniqueRewards[0]?.day !== undefined ||
+            banner.uniqueRewards[0]?.items !== undefined ||
+            banner.uniqueRewards[0]?.label !== undefined);
+
+    $: sortedUniqueRewards = !isGroupedUniqueRewards && Array.isArray(banner?.uniqueRewards)
+        ? sortRewardList(banner.uniqueRewards)
+        : [];
+
     $: sortedFlatRewards = !isGroupedRewards && Array.isArray(banner?.rewards)
-        ? [...banner.rewards].sort((a, b) => {
-              const charA = findCharacterReward(a.id);
-              const charB = findCharacterReward(b.id);
-              const wpnA = findWeaponReward(a.id);
-              const wpnB = findWeaponReward(b.id);
-              const typeRankA = charA ? 2 : wpnA ? 1 : 0;
-              const typeRankB = charB ? 2 : wpnB ? 1 : 0;
-              if (typeRankB !== typeRankA) return typeRankB - typeRankA;
-              const itemA = itemStorage.byGameId.get(a.id);
-              const itemB = itemStorage.byGameId.get(b.id);
-              const rarityA = charA?.rarity ?? wpnA?.rarity ?? itemA?.rarity ?? items?.[a.id]?.rarity ?? 3;
-              const rarityB = charB?.rarity ?? wpnB?.rarity ?? itemB?.rarity ?? items?.[b.id]?.rarity ?? 3;
-              if (rarityB !== rarityA) return rarityB - rarityA;
-              const countA = Number(a.count) || 0;
-              const countB = Number(b.count) || 0;
-              if ((countB > 0) !== (countA > 0)) return countB > 0 ? 1 : -1;
-              return countB - countA;
-          })
+        ? sortRewardList(banner.rewards)
         : [];
 
     function marquee(node, _dep) {
@@ -831,6 +846,91 @@
                     {/if}
                 </div>
 
+                {#if banner.uniqueRewards && banner.uniqueRewards.length > 0}
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-2">
+                            <span
+                                class="text-gray-400 text-[10px] font-bold uppercase tracking-widest"
+                            >
+                                {$t("systemNames.uniqueRewards")}
+                            </span>
+                            <div
+                                class="h-px flex-1 bg-gray-100 dark:bg-[#444444]"
+                            ></div>
+                        </div>
+
+                        {#if isGroupedUniqueRewards}
+                            <div class="space-y-1.5">
+                                {#each banner.uniqueRewards as group, index}
+                                    {@const groupItems = sortRewardList(
+                                        group.items ||
+                                            group.rewards ||
+                                            (group.id ? [group] : []),
+                                    )}
+                                    <div class="flex flex-col items-start gap-2 py-2 px-3 rounded-xl bg-gray-50/80 dark:bg-[#343434]/80 border border-gray-100 dark:border-[#444444]/60">
+                                        <span class="shrink-0 min-w-[56px] text-center px-2 py-0.5 rounded-lg text-[11px] font-bold bg-gray-200/80 dark:bg-[#444444] text-gray-700 dark:text-gray-200 select-none">
+                                            {#if group.label}
+                                                {$t(group.label) !== group.label ? $t(group.label) : group.label}
+                                            {:else if group.name}
+                                                {$t(group.name) !== group.name ? $t(group.name) : group.name}
+                                            {:else}
+                                                {$t("systemNames.dayN", {
+                                                    n: group.day ?? index + 1,
+                                                })}
+                                            {/if}
+                                        </span>
+                                        <div class="flex flex-wrap gap-1.5 items-end">
+                                            {#each groupItems as reward (reward.id)}
+                                                {@const sItem = itemStorage.byGameId.get(reward.id)}
+                                                {#if sItem}
+                                                    <button
+                                                        type="button"
+                                                        class="shrink-0 cursor-pointer text-left focus:outline-none"
+                                                        on:click={() => openItemModal(reward.id)}
+                                                    >
+                                                        <ItemStackCard
+                                                            item={sItem}
+                                                            amount={reward.count && Number(reward.count) > 0 ? Number(reward.count) : null}
+                                                            size={CardSize.MICRO}
+                                                            showTooltip={true}
+                                                            showHoverEffect={true}
+                                                        />
+                                                    </button>
+                                                {:else}
+                                                    <ItemTags size="md" rewards={[reward]} />
+                                                {/if}
+                                            {/each}
+                                        </div>
+                                    </div>
+                                {/each}
+                            </div>
+                        {:else}
+                            <div class="flex flex-wrap gap-1.5 items-end">
+                                {#each sortedUniqueRewards as reward (reward.id)}
+                                    {@const sItem = itemStorage.byGameId.get(reward.id)}
+                                    {#if sItem}
+                                        <button
+                                            type="button"
+                                            class="shrink-0 cursor-pointer text-left focus:outline-none"
+                                            on:click={() => openItemModal(reward.id)}
+                                        >
+                                            <ItemStackCard
+                                                item={sItem}
+                                                amount={reward.count && Number(reward.count) > 0 ? Number(reward.count) : null}
+                                                size={CardSize.MICRO}
+                                                showTooltip={true}
+                                                showHoverEffect={true}
+                                            />
+                                        </button>
+                                    {:else}
+                                        <ItemTags size="md" rewards={[reward]} />
+                                    {/if}
+                                {/each}
+                            </div>
+                        {/if}
+                    </div>
+                {/if}
+
                 {#if banner.rewards && banner.rewards.length > 0}
                     <div class="space-y-3">
                         <div class="flex items-center gap-2">
@@ -847,12 +947,17 @@
                         {#if isGroupedRewards}
                             <div class="space-y-1.5">
                                 {#each banner.rewards as group, index}
-                                    <div class="flex items-center gap-2.5 flex-wrap sm:flex-nowrap py-1.5 px-2.5 rounded-xl bg-gray-50/80 dark:bg-[#343434]/80 border border-gray-100 dark:border-[#444444]/60">
+                                    {@const isTierGroup = Boolean(group.label || group.name)}
+                                    <div
+                                        class="flex {isTierGroup
+                                            ? 'flex-col items-start gap-2 py-2 px-3'
+                                            : 'items-center gap-2.5 flex-wrap sm:flex-nowrap py-1.5 px-2.5'} rounded-xl bg-gray-50/80 dark:bg-[#343434]/80 border border-gray-100 dark:border-[#444444]/60"
+                                    >
                                         <span class="shrink-0 min-w-[56px] text-center px-2 py-0.5 rounded-lg text-[11px] font-bold bg-gray-200/80 dark:bg-[#444444] text-gray-700 dark:text-gray-200 select-none">
                                             {#if group.label}
-                                                {group.label}
+                                                {$t(group.label) !== group.label ? $t(group.label) : group.label}
                                             {:else if group.name}
-                                                {group.name}
+                                                {$t(group.name) !== group.name ? $t(group.name) : group.name}
                                             {:else if group.day !== undefined}
                                                 {$t("systemNames.dayN", {
                                                     n: group.day,
