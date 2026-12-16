@@ -67,7 +67,7 @@ export class FirebaseAuthenticator implements IService {
     }
 
     private async verify(token: string): Promise<FirebaseAuthData> {
-        if (token.startsWith("mock_") && config.envName !== "production") {
+        if (token.startsWith("mock_") && config.allowMockAuth) {
             return {
                 sub: token,
                 name: token.replace("mock_", ""),

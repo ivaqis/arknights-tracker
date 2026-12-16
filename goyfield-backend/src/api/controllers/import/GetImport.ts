@@ -10,6 +10,7 @@ import { LastPullsMap } from "@services/bannerDataFetcher/LastPullsMap.js";
 import { importErrorCallback } from "@utils/errorCallbacks.js";
 import { getUniqueElements } from "@utils/generalUtils.js";
 import e from "express";
+import { createHash } from "node:crypto";
 
 export class GetImport extends StreamController<
     {},
@@ -27,7 +28,8 @@ export class GetImport extends StreamController<
 
     public constructor(req: e.Request<{}, {}, undefined, GetImportQuery>, res: e.Response<{}>) {
         const cb = async (e: Error) => {
-            const err = new ImportError(e.stack ?? e.message, this._token, this._currentServerId);
+            const tokenHash = this._token ? `sha256:${createHash("sha256").update(this._token).digest("hex").slice(0, 16)}` : "[none]";
+            const err = new ImportError(e.stack ?? e.message, tokenHash, this._currentServerId);
             await importErrorCallback(err);
         };
 

@@ -9,6 +9,7 @@ const skportBaseDomain = process.env.SKPORT_BASE_DOMAIN || null;
 
 export const config = {
     envName: process.env.NODE_ENV || null,
+    allowMockAuth: process.env.ALLOW_MOCK_AUTH === "true" && (process.env.NODE_ENV === "dev" || process.env.NODE_ENV === "development"),
     port: Number(process.env.PORT) || 3001,
     databaseUrl: process.env.DATABASE_URL || null,
     adminSecret: process.env.ADMIN_SECRET || null,

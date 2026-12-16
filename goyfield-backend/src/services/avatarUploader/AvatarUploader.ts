@@ -8,6 +8,9 @@ import sharp, { Sharp } from "sharp";
 
 export class AvatarUploader implements IService {
     public static readonly UPLOADS_DIR_PATH = path.resolve(process.cwd(), "uploads");
+    public static readonly MAX_IMAGE_BYTES = 1024 * 1024;
+    public static readonly MAX_IMAGE_DIMENSION = 4096;
+    public static readonly MAX_IMAGE_PIXELS = AvatarUploader.MAX_IMAGE_DIMENSION * AvatarUploader.MAX_IMAGE_DIMENSION;
 
     public readonly name: string = "AvatarUploader";
 
@@ -15,9 +18,11 @@ export class AvatarUploader implements IService {
 
     public constructor() {
         this._imageValidator = new ImageValidator({
-            maxSize: 1024 * 1024,
+            maxSize: AvatarUploader.MAX_IMAGE_BYTES,
             minHeight: 128,
-            minWidth: 128
+            minWidth: 128,
+            maxHeight: AvatarUploader.MAX_IMAGE_DIMENSION,
+            maxWidth: AvatarUploader.MAX_IMAGE_DIMENSION
         });
 
         if (!fs.existsSync(AvatarUploader.UPLOADS_DIR_PATH)) {
@@ -48,10 +53,28 @@ export class AvatarUploader implements IService {
         }
 
         const base64Str = match[2];
-        const buffer = Buffer.from(base64Str, "base64");
+        if (base64Str.length > Math.ceil(AvatarUploader.MAX_IMAGE_BYTES * 4 / 3) + 4) {
+            logger.info("Invalid image upload attempt: payload too large");
 
-        const img = sharp(buffer);
-        const metadata = await img.metadata();
+            return null;
+        }
+
+        const buffer = Buffer.from(base64Str, "base64");
+        if (buffer.length > AvatarUploader.MAX_IMAGE_BYTES) {
+            logger.info("Invalid image upload attempt: buffer too large");
+
+            return null;
+        }
+
+        const img = sharp(buffer, { limitInputPixels: AvatarUploader.MAX_IMAGE_PIXELS });
+        let metadata;
+        try {
+            metadata = await img.metadata();
+        } catch {
+            logger.info("Invalid image upload attempt: failed to read metadata");
+
+            return null;
+        }
 
         const isValid = this._imageValidator.isValid(metadata);
 
@@ -61,7 +84,14 @@ export class AvatarUploader implements IService {
             return null;
         }
 
-        const processedBuffer = await AvatarUploader.getBuffer(img);
+        let processedBuffer: Buffer;
+        try {
+            processedBuffer = await AvatarUploader.getBuffer(img);
+        } catch {
+            logger.info("Invalid image upload attempt: failed to process image");
+
+            return null;
+        }
 
         const imageId = randomUUID();
         const filename = `${imageId}.webp`;

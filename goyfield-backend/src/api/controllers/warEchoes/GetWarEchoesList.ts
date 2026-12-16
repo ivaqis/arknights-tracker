@@ -47,8 +47,8 @@ export class GetWarEchoesList extends Controller<
         this._charsFilter = req.query.charsFilter.split(",").filter(Boolean);
         this._charCountFilter = req.query.charCountFilter.split(",").filter(Boolean).map(Number);
         this._withVideo = req.query.withVideo === "true";
-        this._includeChars = req.query.includeChars ? req.query.includeChars.split(',').map(s => s.trim()).filter(Boolean) : [];
-        this._excludeChars = req.query.excludeChars ? req.query.excludeChars.split(',').map(s => s.trim()).filter(Boolean) : [];
+        this._includeChars = req.query.includeChars ? Array.from(new Set(req.query.includeChars.split(',').map(s => s.trim()).filter(Boolean))) : [];
+        this._excludeChars = req.query.excludeChars ? Array.from(new Set(req.query.excludeChars.split(',').map(s => s.trim()).filter(Boolean))) : [];
     }
 
     protected async execute(): Promise<void> {

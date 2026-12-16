@@ -273,17 +273,20 @@ export class UserWarEchoesLeaderboardsTable extends Table<Prisma.UserWarEchoesLe
     private static getCharFilterSql(includeChars?: string[], excludeChars?: string[]): Prisma.Sql {
         let charFilterSql = Prisma.sql``;
         if (includeChars && includeChars.length > 0) {
-            for (const charId of includeChars) {
-                if (charId === "chr_0002_endminm" || charId === "chr_0003_endminf") {
-                    charFilterSql = Prisma.sql`${charFilterSql} AND EXISTS (SELECT 1 FROM "UserWarEchoesCharacter" uc WHERE uc."recordId" = L.id AND uc."charId" IN ('chr_0002_endminm', 'chr_0003_endminf'))`;
-                } else {
-                    charFilterSql = Prisma.sql`${charFilterSql} AND EXISTS (SELECT 1 FROM "UserWarEchoesCharacter" uc WHERE uc."recordId" = L.id AND uc."charId" = ${charId})`;
-                }
+            const uniqueIncludes = Array.from(new Set(includeChars));
+            const hasEndmin = uniqueIncludes.includes("chr_0002_endminm") || uniqueIncludes.includes("chr_0003_endminf");
+            const regularIncludes = uniqueIncludes.filter(c => c !== "chr_0002_endminm" && c !== "chr_0003_endminf");
+            if (hasEndmin) {
+                charFilterSql = Prisma.sql`${charFilterSql} AND EXISTS (SELECT 1 FROM "UserWarEchoesCharacter" uc WHERE uc."recordId" = L.id AND uc."charId" IN ('chr_0002_endminm', 'chr_0003_endminf'))`;
+            }
+            if (regularIncludes.length > 0) {
+                charFilterSql = Prisma.sql`${charFilterSql} AND (SELECT COUNT(DISTINCT uc."charId") FROM "UserWarEchoesCharacter" uc WHERE uc."recordId" = L.id AND uc."charId" = ANY(${regularIncludes}::text[])) = ${regularIncludes.length}`;
             }
         }
         if (excludeChars && excludeChars.length > 0) {
-            const hasEndmin = excludeChars.includes("chr_0002_endminm") || excludeChars.includes("chr_0003_endminf");
-            const regularExcludes = excludeChars.filter(c => c !== "chr_0002_endminm" && c !== "chr_0003_endminf");
+            const uniqueExcludes = Array.from(new Set(excludeChars));
+            const hasEndmin = uniqueExcludes.includes("chr_0002_endminm") || uniqueExcludes.includes("chr_0003_endminf");
+            const regularExcludes = uniqueExcludes.filter(c => c !== "chr_0002_endminm" && c !== "chr_0003_endminf");
             if (hasEndmin) {
                 charFilterSql = Prisma.sql`${charFilterSql} AND NOT EXISTS (SELECT 1 FROM "UserWarEchoesCharacter" uc WHERE uc."recordId" = L.id AND uc."charId" IN ('chr_0002_endminm', 'chr_0003_endminf'))`;
             }

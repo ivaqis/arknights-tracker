@@ -3,15 +3,15 @@ import { parseStream } from "$lib/api/parseStream";
 import { config } from "$lib/config";
 
 export async function fetchPostImport(token: string, serverIds: string[], privateId: string | null, recovery: boolean = false, lastPulls?: Record<string, number>): Promise<AsyncGenerator<PostImportGenericResponse, void, unknown>> {
-    const encodedToken = encodeURIComponent(token);
     const encodedServerIds = encodeURIComponent(serverIds.join(","));
-    const url = `${config.API_BASE}/api/v2/import?token=${encodedToken}&serverIds=${encodedServerIds}`;
+    const url = `${config.API_BASE}/api/v2/import?serverIds=${encodedServerIds}`;
 
     const response = await fetch(url, {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
-            "Accept": "text/event-stream"
+            "Accept": "text/event-stream",
+            "X-Import-Token": token
         },
         body: JSON.stringify({ privateId: privateId, recovery: recovery, lastPulls: lastPulls })
     });

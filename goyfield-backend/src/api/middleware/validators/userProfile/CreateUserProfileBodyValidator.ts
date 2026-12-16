@@ -57,17 +57,17 @@ export class CreateUserProfileBodyValidator extends Validator<CreateUserProfileR
         const rule = new StringValidationRule(true);
 
         return new ValidationRule(
-            item => rule.isValid(item.filename) || item.filename === null,
-            "filename must be a string or null"
-        )
+            item => item.filename === null || (rule.isValid(item.filename) && item.filename.length <= 255),
+            "filename must be a string up to 255 characters or null"
+        );
     }
 
     private static getBackgroundIdRule(): ValidationRule<CreateUserProfileRequest> {
         const rule = new StringValidationRule(true);
 
         return new ValidationRule(
-            item => rule.isValid(item.backgroundId) || item.backgroundId === null,
-            "backgroundId must be a string or null"
+            item => item.backgroundId === null || (rule.isValid(item.backgroundId) && item.backgroundId.length <= 128),
+            "backgroundId must be a string up to 128 characters or null"
         );
     }
 }

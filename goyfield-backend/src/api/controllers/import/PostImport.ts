@@ -25,7 +25,7 @@ import { importErrorCallback } from "@utils/errorCallbacks.js";
 import { getUniqueElements } from "@utils/generalUtils.js";
 import e from "express";
 import { StringValue } from "ms";
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 
 export class PostImport extends StreamController<
     {},
@@ -53,7 +53,8 @@ export class PostImport extends StreamController<
 
     public constructor(req: e.Request<{}, {}, PostImportRequest, PostImportQuery>, res: e.Response<{}>) {
         const cb = async (e: Error) => {
-            const err = new ImportError(e.stack ?? e.message, this._token, this._currentServerId);
+            const tokenHash = this._token ? `sha256:${createHash("sha256").update(this._token).digest("hex").slice(0, 16)}` : "[none]";
+            const err = new ImportError(e.stack ?? e.message, tokenHash, this._currentServerId);
             await importErrorCallback(err);
         };
 
