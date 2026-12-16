@@ -3566,7 +3566,7 @@
     "item_shot_sticker_channel_v1d7_3": "Autocollant : motif des échos",
     "item_shot_sticker_channel_v1d7_4": "Autocollant : bâton OriGo-GO",
     "item_shot_sticker_channel_v1d7_5": "Autocollant : couronne en métal abîmée",
-    "item_spaceship_exhibits_mushroom": "Mascotte champignon luxueux",
+    "item_spaceship_exhibits_mushroom": "Champignon luxueux",
     "item_ticketgacha_special_single_lt_1_7_1": "Permis REC Sylvepatte errante",
     "item_user_avatar_bp_1_7": "Champis accueillants",
     "item_user_avatar_chr_0040_sweetpie": "Kay",
@@ -3584,7 +3584,11 @@
     "sysbp_wuling_magic_spawner_1_heng_01": "Produits « E »",
     "sysbp_wuling_xiranite_enr_easy_01": "Forge d'équilibre : xiranite lourde",
     "sysbp_wuling_xiranite_enr_easy_02": "Xiranite lourde efficace",
-    "ticketgacha_special_single_lt_1_7_1": "Permis REC Sylvepatte errante"
+    "ticketgacha_special_single_lt_1_7_1": "Permis REC Sylvepatte errante",
+    "item_activity_cardgame_token_1": "Espèces de Carotte",
+    "item_cardgame_gold_1": "Witchgeld",
+    "item_charpotentialup_chr_0039_mimino": "Jeton de Mimino",
+    "item_user_avatar_chr_0039_mimino": "Mimino"
   },
   "buildingNames": {
     "component_mc_1": "Unité d'ajustage",

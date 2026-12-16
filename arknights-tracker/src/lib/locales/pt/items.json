@@ -435,6 +435,13 @@
       "Caixote de Ingredientes"
     ]
   },
+  "item_activity_cardgame_token_1": {
+    "name": "Pagapel Cenoura",
+    "type": "Moeda do Evento",
+    "desc": "\n\nUma moeda adquirida ao completar tarefas de Desafio dos Jogos. Pode ser trocada por recompensas na [Troca de Lembranças] de [Jogos das Maravilhas de Cenoura da Sorte]. A moeda será removida assim que a [Troca de Lembranças] for fechada.\n",
+    "decoDesc": "Venha um, venham todos! Testemunhe \"Cenoura da Sorte\" em um luxo épico e ostentoso!",
+    "obtainWays": []
+  },
   "item_activity_contract_gold_0": {
     "name": "Moeda Vitrificada",
     "type": "Moeda do Evento",
@@ -1921,6 +1928,13 @@
     "decoDesc": "O carbono pode ser triturado para produzir um pó.",
     "obtainWays": []
   },
+  "item_cardgame_gold_1": {
+    "name": "Ouro de Bruxa",
+    "type": "Moeda do Jogo de Cartas",
+    "desc": "Uma moeda adquirida no modo de jogo [Jogos das Maravilhas de Cenoura da Sorte]: [Darkjack da Bruxa]. Ela pode ser usada para comprar itens na [Loja da Bruxa].",
+    "decoDesc": "Há muitos e muitos anos... o destino de pessoas reais podia ser comprado com essas peças de ouro.",
+    "obtainWays": []
+  },
   "item_case_bp_random_1": {
     "name": "Caixote de Surpresas de Troca [P]",
     "type": "Caixote",
@@ -3002,6 +3016,15 @@
     "type": "Símbolo do Operador",
     "desc": "Aumenta o Potencial de Purrchena.",
     "decoDesc": "Uma medalha em forma de bolo com o nome de Purrchena gravado que parece exalar o doce aroma de um bolo quentinho. Mas por que será que ela ganhou essa medalha? Foi por tirar notas excelentes? Por ser uma Embaixadora da Marca? Ou será um presente de um paciente que Purrchena ajudou? Sua história pode ser um mistério, mas Purrchena nunca se separou dela, até mesmo na hora de domir. Sem dúvida, é uma lembrança de uma experiência maravilhosa.",
+    "obtainWays": [
+      "Presente: Integração do Operador"
+    ]
+  },
+  "item_charpotentialup_chr_0039_mimino": {
+    "name": "Símbolo de Mimino",
+    "type": "Símbolo do Operador",
+    "desc": "Aumenta o potencial de Mimino.",
+    "decoDesc": "Uma cápsula de munição entalhada que não poderia ser mais banal. No entanto, Mimino a segurou com força para deixar ali seu calor especial. A cápsula não veio de uma grande operação. Em vez disso, trata-se de um fragmento aleatório catado durante uma sessão de treinamento. Você sentiu o calor dela, e isso transmitiu a determinação de Mimino. Ela soube, no exato momento em que seus dedos envolveram a cápsula, que estava preparada para isso.",
     "obtainWays": [
       "Presente: Integração do Operador"
     ]
@@ -9153,7 +9176,7 @@
   "item_proc_battery_6": {
     "name": "Bateria CA de Wuling",
     "type": "Material",
-    "desc": "Uma bateria embalada por instalações da Fábrica do CAI. Ela pode ser usada para fornecer energia e para carregar instalações ou pode ser negociada em vários postos avançados.",
+    "desc": "Uma bateria embalada por instalações da Fábrica do CAI. Ela pode ser usada para fornecer energia ou carregar instalações.",
     "decoDesc": "Uma bateria feita para durar tanto quanto o próprio universo. Este é o principal objetivo do projeto das baterias CA.",
     "obtainWays": []
   },
@@ -10703,10 +10726,10 @@
     ]
   },
   "item_spaceship_exhibits_mushroom": {
-    "name": "Mascote de Cogumelo Luxuosa",
+    "name": "Cogumelo Luxuoso",
     "type": "Dijiang: Itens de Exibição",
     "desc": "Esse item pode ser mostrado na Torre das Trilhas no Anel Central da Dijiang.",
-    "decoDesc": "Um mascote em memória do Parque Ecológico da Barragem Antiga de Wuling. Dizem que a inspiração veio ao designer em um sonho. O mascote tem como objetivo simbolizar a amizade entre o STUT e a Academia de Ciências de Hongshan.",
+    "decoDesc": "Uma mascote comemorativa do Parque Ecológico da Barragem de Du-Shubina. Dizem que a inspiração veio ao designer em um sonho. A mascote tem como objetivo simbolizar a amizade entre o STUT e a Academia de Ciências de Hongshan.",
     "obtainWays": []
   },
   "item_spaceship_exhibits_shanshantu": {
@@ -11650,6 +11673,15 @@
   },
   "item_user_avatar_chr_0038_purrche": {
     "name": "Purrchena",
+    "type": "Retrato",
+    "desc": "Um retrato que pode ser alterado na tela de Perfil. Os retratos de perfil são mostrados em vários lugares.",
+    "decoDesc": "",
+    "obtainWays": [
+      "Presente: Integração do Operador"
+    ]
+  },
+  "item_user_avatar_chr_0039_mimino": {
+    "name": "Mimino",
     "type": "Retrato",
     "desc": "Um retrato que pode ser alterado na tela de Perfil. Os retratos de perfil são mostrados em vários lugares.",
     "decoDesc": "",

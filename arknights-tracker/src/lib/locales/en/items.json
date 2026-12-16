@@ -435,6 +435,13 @@
       "Ingredients Crate"
     ]
   },
+  "item_activity_cardgame_token_1": {
+    "name": "Carrot Payper",
+    "type": "Event Currency",
+    "desc": "\n\nA currency acquired by completing Games Challenge tasks. It is exchangeable for rewards at the [Souvenir Exchange] of [Lucky Carrot's Games of Wonder]. The currency will be removed once [Souvenir Exchange] is closed.\n",
+    "decoDesc": "Come one, come all! Witness \"Lucky Carrot\" in epic luxury bling-bling!",
+    "obtainWays": []
+  },
   "item_activity_contract_gold_0": {
     "name": "Vitrified Coin",
     "type": "Event Currency",
@@ -1921,6 +1928,13 @@
     "decoDesc": "Carbon can be shredded to yield a powdered product.",
     "obtainWays": []
   },
+  "item_cardgame_gold_1": {
+    "name": "Witchgeld",
+    "type": "Card Game Currency",
+    "desc": "A currency acquired from the [Lucky Carrot's Games of Wonder] game mode: [Witch's Darkjack]. It can be used for purchasing items from the [Witch's Shoppe].",
+    "decoDesc": "Many, many years ago ... the fate of actual people can be purchased with these pieces of gold.",
+    "obtainWays": []
+  },
   "item_case_bp_random_1": {
     "name": "Exchange Crate-o-Surprise [S]",
     "type": "Crate",
@@ -3002,6 +3016,15 @@
     "type": "Operator Token",
     "desc": "Raises Purrchena's Potential.",
     "decoDesc": "A cake-shaped medal inscribed with Purrchena's name. It seems to be giving off the sweet smell of a freshly baked cake. But what is this medal for? Excellent grades? For being a Brand Ambassador? Or is it a gift from a patient whom Purrchena once helped? Its purpose may be a mystery, but Purrchena would hold it close, even while asleep. There is no doubt that it is a keepsake of a beautiful experience.",
+    "obtainWays": [
+      "Gift: Operator Onboarding"
+    ]
+  },
+  "item_charpotentialup_chr_0039_mimino": {
+    "name": "Mimino's Token",
+    "type": "Operator Token",
+    "desc": "Raises Mimino's potential.",
+    "decoDesc": "An etched ammo casing that cannot be more mundane. However, she held on to it tightly to leave her special warmth. The casing did not come from a major operation. Instead, it was a random fragment picked up from a training session. You felt her warmth, and it conveyed her determination. She knew, from the very moment when her fingers wrapped around the casing, that she had been ready for this.",
     "obtainWays": [
       "Gift: Operator Onboarding"
     ]
@@ -9153,7 +9176,7 @@
   "item_proc_battery_6": {
     "name": "HC Wuling Battery",
     "type": "Material",
-    "desc": "A battery packaged by AIC Factory facilities. It can be used to supply power, charge up facilities, or traded at various outposts.",
+    "desc": "A battery packaged by AIC Factory facilities. It can be used to supply power or charge up facilities.",
     "decoDesc": "A battery to last as long as the universe itself. This is the core design goal of the HC batteries.",
     "obtainWays": []
   },
@@ -10703,10 +10726,10 @@
     ]
   },
   "item_spaceship_exhibits_mushroom": {
-    "name": "Luxurious Mushroom Mascot",
+    "name": "Luxurious Mushroom",
     "type": "Dijiang: Display Items",
     "desc": "This can be showcased at the Tower of Trails at the Central Ring of Dijiang.",
-    "decoDesc": "A memorial mascot for the Wuling Old Dam Eco-Park. Rumor has it that the inspirations came to the designer in a dream. The mascot is intended to symbolize the friendship of UWST and Hongshan Academy of Sciences.",
+    "decoDesc": "A memorial mascot for the Du-Shubina Dam Eco-Park. Rumor has it that the inspirations came to the designer in a dream. The mascot is intended to symbolize the friendship of UWST and Hongshan Academy of Sciences.",
     "obtainWays": []
   },
   "item_spaceship_exhibits_shanshantu": {
@@ -11650,6 +11673,15 @@
   },
   "item_user_avatar_chr_0038_purrche": {
     "name": "Purrchena",
+    "type": "Portrait",
+    "desc": "A portrait that can be switched to at the Profile screen. Profile portraits are shown at various places.",
+    "decoDesc": "",
+    "obtainWays": [
+      "Gift: Operator Onboarding"
+    ]
+  },
+  "item_user_avatar_chr_0039_mimino": {
+    "name": "Mimino",
     "type": "Portrait",
     "desc": "A portrait that can be switched to at the Profile screen. Profile portraits are shown at various places.",
     "decoDesc": "",

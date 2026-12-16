@@ -435,6 +435,13 @@
       "Thùng Nguyên Liệu"
     ]
   },
+  "item_activity_cardgame_token_1": {
+    "name": "Tiền Giấy Cà Rốt",
+    "type": "Tiền Sự Kiện",
+    "desc": "\n\nMột loại tiền tệ nhận được khi hoàn thành nhiệm vụ Thử Thách Trò Chơi. Có thể đổi lấy phần thưởng tại [Quầy Đổi Quà Lưu Niệm] của [Trò Chơi Kỳ Diệu của Cà Rốt May Mắn]. Loại tiền tệ này sẽ bị xóa bỏ khi [Quầy Đổi Quà Lưu Niệm] đóng cửa.\n",
+    "decoDesc": "Mau đến xem nào! Chiêm ngưỡng \"Cà Rốt May Mắn\" trong phong thái hào nhoáng lấp lánh bậc nhất!",
+    "obtainWays": []
+  },
   "item_activity_contract_gold_0": {
     "name": "Xu Thủy Tinh Hóa",
     "type": "Tiền Sự Kiện",
@@ -1921,6 +1928,13 @@
     "decoDesc": "Carbon có thể được cắt nhỏ để tạo ra sản phẩm dạng bột.",
     "obtainWays": []
   },
+  "item_cardgame_gold_1": {
+    "name": "Phù Tệ",
+    "type": "Tiền Trò Chơi Thẻ Bài",
+    "desc": "Một loại tiền tệ nhận được từ chế độ chơi [Trò Chơi Kỳ Diệu của Cà Rốt May Mắn]: [Xì Dách Hắc Thuật]. Có thể dùng để mua vật phẩm tại [Tiệm Hắc Thuật].",
+    "decoDesc": "Rất, rất nhiều năm về trước... vận mệnh của những con người bằng xương bằng thịt có thể được mua bằng những đồng vàng này.",
+    "obtainWays": []
+  },
   "item_case_bp_random_1": {
     "name": "Rương Đổi Bất Ngờ [Nhỏ]",
     "type": "Thùng",
@@ -3002,6 +3016,15 @@
     "type": "Tín vật Cán Viên",
     "desc": "Tăng Tiềm Năng Của Purrchena.",
     "decoDesc": "Một tấm huy chương hình bánh kem có khắc tên Purrchena, dường như còn phảng phất hương thơm ngọt ngào của chiếc bánh vừa ra lò. Nhưng rốt cuộc tấm huy chương này được trao vì điều gì? Thành tích học tập xuất sắc? Hoàn thành tốt vai trò Đại Sứ Thương Hiệu? Hay đó là món quà từ một bệnh nhân từng được Purrchena giúp đỡ? Công dụng thật sự của nó có lẽ vẫn là một điều bí ẩn. Chỉ biết rằng ngay cả khi ngủ say, Purrchena vẫn luôn ôm nó thật chặt trong lòng. Không nghi ngờ gì nữa, đây hẳn là kỷ vật lưu giữ một kỷ niệm vô cùng đẹp đẽ.",
+    "obtainWays": [
+      "Quà Tặng: Cán Viên Mới Gia Nhập"
+    ]
+  },
+  "item_charpotentialup_chr_0039_mimino": {
+    "name": "Tín Vật của Mimino",
+    "type": "Tín vật Cán Viên",
+    "desc": "Tăng tiềm năng của Mimino.",
+    "decoDesc": "Một vỏ đạn khắc không có gì đặc biệt. Thế nhưng, nó lại được cô nắm chặt để truyền lại hơi ấm đặc biệt của mình. Vỏ đạn này không đến từ một chiến dịch lớn, mà chỉ là một mảnh vỡ cô tình cờ nhặt được trong một buổi huấn luyện. Bạn cảm nhận được hơi ấm của cô và sự quyết tâm của cô được thể hiện qua đó. Ngay từ khoảnh khắc những ngón tay chạm vỏ đạn, cô đã biết mình sẵn sàng cho việc này.",
     "obtainWays": [
       "Quà Tặng: Cán Viên Mới Gia Nhập"
     ]
@@ -9153,7 +9176,7 @@
   "item_proc_battery_6": {
     "name": "Pin Võ Lăng Dung Lượng Cao",
     "type": "Vật liệu",
-    "desc": "Một viên pin đóng gói tại công trình Nhà Máy Khu Phức Hợp. Có thể dùng để cấp điện, sạc các công trình hoặc trao đổi tại các tiền đồn.",
+    "desc": "Một viên pin đóng gói của công trình Nhà Máy Khu Phức Hợp. Có thể dùng để cấp điện hoặc sạc các công trình.",
     "decoDesc": "Một viên pin được tạo ra để trường tồn lâu như chính vũ trụ. Đây chính là mục tiêu cốt lõi trong thiết kế của dòng pin dung lượng cao.",
     "obtainWays": []
   },
@@ -10703,10 +10726,10 @@
     ]
   },
   "item_spaceship_exhibits_mushroom": {
-    "name": "Linh Vật Nấm Sang Trọng",
+    "name": "Nấm Xa Hoa",
     "type": "Dijiang: Vật Phẩm Trưng Bày",
     "desc": "Những vật phẩm này có thể được trưng bày tại Tháp Theo Dấu ở Khoang Trung Tâm của Dijiang.",
-    "decoDesc": "Linh vật kỷ niệm dành cho Công Viên Sinh Thái Đập Nước Cũ Võ Lăng. Nghe đồn ý tưởng đến với nhà thiết kế trong một giấc mơ. Linh vật này được tạo ra để hình tượng hóa tình hữu nghị giữa Đại Công Đoàn Talos II và Học Viện Khoa Học Hongshan.",
+    "decoDesc": "Linh vật kỷ niệm của Công Viên Sinh Thái Đập Du-Shubina. Nghe nói nguồn cảm hứng thiết kế linh vật này đến với người thiết kế trong một giấc mơ. Linh vật tượng trưng cho tình hữu nghị giữa Công Đoàn và Học viện Khoa học Hongshan.",
     "obtainWays": []
   },
   "item_spaceship_exhibits_shanshantu": {
@@ -11650,6 +11673,15 @@
   },
   "item_user_avatar_chr_0038_purrche": {
     "name": "Purrchena",
+    "type": "Chân dung",
+    "desc": "Chân dung có thể thay đổi trong màn hình Hồ Sơ. Chân dung hồ sơ sẽ được hiển thị ở nhiều vị trí khác nhau.",
+    "decoDesc": "",
+    "obtainWays": [
+      "Quà Tặng: Cán Viên Mới Gia Nhập"
+    ]
+  },
+  "item_user_avatar_chr_0039_mimino": {
+    "name": "Mimino",
     "type": "Chân dung",
     "desc": "Chân dung có thể thay đổi trong màn hình Hồ Sơ. Chân dung hồ sơ sẽ được hiển thị ở nhiều vị trí khác nhau.",
     "decoDesc": "",

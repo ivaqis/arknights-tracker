@@ -3566,7 +3566,7 @@
     "item_shot_sticker_channel_v1d7_3": "Adesivo: Trama degli echi",
     "item_shot_sticker_channel_v1d7_4": "Adesivo: Bastoncino luminoso OriGO-GO",
     "item_shot_sticker_channel_v1d7_5": "Adesivo: Corona sfregiata del metal",
-    "item_spaceship_exhibits_mushroom": "Mascotte fungo sfarzoso",
+    "item_spaceship_exhibits_mushroom": "Fungo lussuoso",
     "item_ticketgacha_special_single_lt_1_7_1": "Permesso CT: Bradazampa girovaga",
     "item_user_avatar_bp_1_7": "Funghi familiari",
     "item_user_avatar_chr_0040_sweetpie": "Kay",
@@ -3584,7 +3584,11 @@
     "sysbp_wuling_magic_spawner_1_heng_01": "Prodotti \"E\"",
     "sysbp_wuling_xiranite_enr_easy_01": "Forgia dell'equilibrio: xiranite pesante",
     "sysbp_wuling_xiranite_enr_easy_02": "Xiranite pesante efficiente",
-    "ticketgacha_special_single_lt_1_7_1": "Permesso CT: Bradazampa girovaga"
+    "ticketgacha_special_single_lt_1_7_1": "Permesso CT: Bradazampa girovaga",
+    "item_activity_cardgame_token_1": "Bancarota",
+    "item_cardgame_gold_1": "Stregororia",
+    "item_charpotentialup_chr_0039_mimino": "Gettone di Mimino",
+    "item_user_avatar_chr_0039_mimino": "Mimino"
   },
   "buildingNames": {
     "component_mc_1": "Unità di adattamento",

@@ -1180,6 +1180,25 @@
       }
     ]
   },
+  "starOfTomorrow": {
+    "name": "Star of Tomorrow",
+    "description": "¡Saludos, Valle IV! \n¡Estoy completamente sorprendido! ¡La Agencia de Seguridad y la Guardia de trabajadores acaban de desactivar tres bombas! \n¡Gracias a los Rompesuelos que se sacrificaron voluntariamente por mi gran empresa, todas las demás bombas siguen armadas y listas! \n¡Como se esforzaron tanto por esto, los recompensaré con una sesión de preguntas y respuestas! PREGUNTA: ¿Qué es el sol que brilla sobre nuestras cabezas? \n¡ESPEREN! ¡Acabo de darme cuenta de que no puedo oír ninguna de sus respuestas! ¡Entonces se las diré yo! ¡El sol... es una gigantesca bola de fuego que explota constantemente! \n¡¿TUM-TUM, TUM-TUM?! Espera. ¿Quién anda ahí? ¿Quién está llamando a la puerta? \n¡UN MOMENTO! ¡Nadie está llamando a la puerta! ¡Es el sonido de latidos! No son los míos y definitivamente tampoco los suyos. ¡Es el latido del sol! ¡Poderoso y rebosante de energía! \nPero nunca lo habían oído antes. \nNi siquiera tú. \nEspera. Tú lo oíste. Oh, Mimino, mi querida Mimino, ¡tú lo oíste! ¡CLARO QUE LO OÍSTE! \nY aun así no hiciste nada. \nIncluso te negaste a creer en mis palabras, vieja amiga... \n¿No crees que el sol está un poco solo allá arriba? ¡¿No te das cuenta de la absoluta tiranía que representa?! \n¡Es un tirano que decide cuándo es de día y cuándo de noche! ¡Cuándo cambian las cuatro estaciones! Cuándo hace calor y cuándo todo se enfría. \nIncluso dicta cuándo podemos vivir bajo el sol y cuándo debemos refugiarnos entre el concreto. \n¡Tú! ¡Todos ustedes! ¡Todos me tratan como a un maniático, Rayvan el Loco! \nPero ¿alguna vez se han planteado en serio... qué pasaría si tuviéramos dos soles? \n¡Dos soles! ¡Dos para purgar toda sombra de Talos-II! ¡Sombras que permiten que las cosas se oculten! \n¡Sin escondites, el pecado dejará de existir! ¡Los conflictos terminarán! ¡Los Aggeloi dejarán de existir...! \n¡Incluso mis necios “compañeros” desaparecerán! ¡No habrá Rompesuelos! \n¿ME ESTÁS ESCUCHANDO? \n¡Claro que sí! Siempre escuchas, pero eres igual que ellos. \nTe escondes en esa enorme ciudad nómada llamada Simonch... te escondes tras las leyes y disposiciones del Acuerdo entre franjas... \n¡PERO SE HAN LIBRADO TANTAS GUERRAS! TANTOS HAN MUERTO — \n¡Y aun así tú! ¡Todos ustedes! ¡Ni una sola alma entre ustedes lo cree! ¡Solo el sol puede traernos luz! \n¡Una luz cálida... hermosa... y capaz de purgarlo todo! \n¡ESTO DEBE TERMINAR! ¡ESTO TERMINARÁ SIN DUDA! \nEsta será la última noche oscura antes del amanecer. \n¡Crearé un mundo sin oscuridad! ¡Sin sombras! ¡Sin puntos ciegos! ¡Sin supuestos salvadores correteando por lugares ocultos! \nAHHHH... ¡Lo veo! ¡AHORA LO VEO! ¡Un nuevo sol! ¡Más brillante! ¡Más cálido! \n¡Tú! ¡Todos ustedes! ¡Me darán las gracias! ¡ESTARÁN AGRADECIDOS! \nDespídete, Franja de la Civilización. Di adiós, Talos T... \n— Discurso inconcluso para transmisión, enviado a los Archivos de la Agencia de Seguridad de los S.T.U.T. por Magdaline Kryukova",
+    "decoDesc": "Un arma reglamentaria desarrollada por la Armería de Triglava. Tiene una construcción sencilla, es fácil de fabricar y cuenta con un precio asequible. Los grabados del arma demuestran el historial de servicio meritorio de quien la empuña en la Guardia de Trabajadores.",
+    "skills": [
+      {
+        "name": "Fuerza [M]",
+        "description": "Fuerza <@ba.vup>+{str}</>"
+      },
+      {
+        "name": "Eficiencia MÁX. [M]",
+        "description": "Eficiencia de ganancia máxima <@ba.vup>+{usgs:0.0%}</>"
+      },
+      {
+        "name": "Asalto: Soporte total",
+        "description": "Atributo secundario <@ba.vup>+{second_attr_up:0.0%}</>.\nCuando el portador aplica <#ba.noguard>Vulnerabilidad</> o <#ba.spellinflict>Imposición de artes</> al enemigo, todo el equipo obtiene DAÑ físico y DAÑ por artes infligido <@ba.vup>+{dmg_up:0.0%}</> durante {duration:0} s.\n<@ba.info>Este efecto no se puede acumular.</>"
+      }
+    ]
+  },
   "tarr11": {
     "name": "Tarr 11",
     "description": "REGISTRO A: Mayday. Mayday. ¿Alguien, respondan? Habla un equipo de reconocimiento de Endfield en la Zona contaminada... [ESTÁTICA]...pervivientes. Fuimos atacados por Plagamorfos... [ESTÁTICA]...dispositivo de comunicación deshabilitado. Continuaremos transmitiendo nuestros datos de posición por este canal. ¡Esta es una llamada de auxilio! ¡Por favor, respondan! ¡Mayday!\n\nREGISTRO B: Han pasado seis horas sin respuesta. Parece que estamos por nuestra cuenta. El equipo estándar del grupo ha quedado... inutilizado por la Plaga. Necesitamos armas nuevas para abrirnos paso y salir de aquí. El manual de supervivencia nos dio muchos consejos, pero no creo que piedras afiladas y bengalas sirvan para ahuyentar a los Rompesuelos.\n\nREGISTRO C: Se me acaba de ocurrir algo. ¡Ser creativo siempre ha sido mi fortaleza! Nuestro dron U.A.V. se quedó sin sistema de vuelo y me di cuenta de que podía quitarle las palas del rotor y fijarlas al trípode de nuestros instrumentos geodésicos... Las palas estaban hechas de una aleación bastante resistente y los bordes eran algo afilados. Estos artilugios deberían servir por ahora.\n\nREGISTRO D: Logramos... de hecho logramos repeler algo que bloqueaba nuestro paso. Las bajas fueron... mínimas. Maldito Talos, ¡nunca pensé que estas armas improvisadas funcionarían! Deberíamos salir de esta Zona contaminada tras medio día de caminata. ¡Eso debería acercar al equipo lo suficiente a un asentamiento de la Cámara para conseguir ayuda! Solo espero que no nos dejen en los huesos con sus condenados vales de crédito...\n\nREGISTRO E: Terminé los planos y diseños mientras me recuperaba en mi cama. Espero que esta espada complazca al viejo cascarrabias encargado del arsenal. Perdí 2 dedos con esa cosa. Espero que los resultados valgan con creces mi sacrificio.",
@@ -1610,25 +1629,6 @@
       {
         "name": "Asalto: Visión del mañana",
         "description": "Al entrar en batalla, todo el equipo obtiene la mejora <@ba.key>Lucha por un sueño</>, que otorga DAÑ infligido <@ba.vup>+{dmg_up:0.0%}</>, Intensidad de artes <@ba.vup>+{phy_spell_up:0}</> y DEF <@ba.vup>+{def_up:0.0%}</> durante {duration:0}s. Cuando termina <@ba.key>Lucha por un sueño</>, el portador restaura <@ba.heal>{hp_up_c:0}</> PV a todo el equipo.\n<@ba.info>Los efectos con el mismo nombre no se pueden acumular.</>"
-      }
-    ]
-  },
-  "starOfTomorrow": {
-    "name": "Estrella del mañana",
-    "description": "",
-    "decoDesc": "",
-    "skills": [
-      {
-        "name": "Fuerza [M]",
-        "description": "Fuerza <@ba.vup>+{str}</>"
-      },
-      {
-        "name": "Eficiencia MÁX. [M]",
-        "description": "Eficiencia de ganancia máxima <@ba.vup>+{usgs:0.0%}</>"
-      },
-      {
-        "name": "Asalto: Soporte total",
-        "description": ""
       }
     ]
   }

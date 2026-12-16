@@ -435,6 +435,13 @@
       "Caisse d'ingrédients"
     ]
   },
+  "item_activity_cardgame_token_1": {
+    "name": "Espèces de Carotte",
+    "type": "Monnaie d'événement",
+    "desc": "\n\nUne monnaie obtenue en terminant des missions de défi de jeux. Elle peut être échangée contre des récompenses auprès de l'[échange de souvenirs] des [Jeux merveilleux de Carotte porte-bonheur]. Cette monnaie disparaîtra lorsque l'[échange de souvenirs] sera fermé.\n",
+    "decoDesc": "Venez nombreux ! Découvrez « Carotte porte-bonheur » dans une débauche de luxe et de bling-bling !",
+    "obtainWays": []
+  },
   "item_activity_contract_gold_0": {
     "name": "Pièce vitrifiée",
     "type": "Monnaie d'événement",
@@ -1921,6 +1928,13 @@
     "decoDesc": "Le carbone peut être concassé pour obtenir un produit en poudre.",
     "obtainWays": []
   },
+  "item_cardgame_gold_1": {
+    "name": "Witchgeld",
+    "type": "Monnaie du jeu de cartes",
+    "desc": "Une monnaie obtenue dans le mode de jeu [Jeux merveilleux de Carotte porte-bonheur] : [Darkjack de la sorcière]. Elle peut être utilisée pour acheter des objets dans l'[échoppe de la sorcière].",
+    "decoDesc": "Il y a fort longtemps... le destin de véritables personnes pouvait se monnayer contre ces pièces d'or.",
+    "obtainWays": []
+  },
   "item_case_bp_random_1": {
     "name": "Échange de caisse-à-surprises [P]",
     "type": "Caisse",
@@ -3002,6 +3016,15 @@
     "type": "Jeton d'opérateur",
     "desc": "Augmente le potentiel de Purrchena.",
     "decoDesc": "Une médaille en forme de gâteau, sur laquelle est gravé le nom de Purrchena. Elle dégage une odeur sucrée de gâteau tout juste sorti du four. Mais que célèbre-t-elle ? D'excellentes notes ? Son statut d'ambassadrice de marque ? Ou s'agit-il d'un cadeau d'un patient que Purrchena a aidé ? Son utilité reste un mystère, mais Purrchena la garde toujours près d'elle, même pour dormir. Il ne fait aucun doute qu'elle lui rappelle un magnifique souvenir.",
+    "obtainWays": [
+      "Cadeau : intégration d'opérateur"
+    ]
+  },
+  "item_charpotentialup_chr_0039_mimino": {
+    "name": "Jeton de Mimino",
+    "type": "Jeton d'opérateur",
+    "desc": "Augmente le potentiel de Mimino.",
+    "decoDesc": "Un étui de munition gravée qui n'a rien d'extraordinaire. Pourtant, elle ne s'en est jamais départie et lui a imprégné cette chaleur qui lui est propre. L'étui ne provient pas d'une opération d'envergure, mais d'un fragment ramassé lors d'une séance d'entraînement. Vous avez ressenti sa chaleur, et elle vous a transmis sa détermination. Dès l'instant où ses doigts se sont refermés sur l'étui, elle savait qu'elle était prête pour cela.",
     "obtainWays": [
       "Cadeau : intégration d'opérateur"
     ]
@@ -9153,7 +9176,7 @@
   "item_proc_battery_6": {
     "name": "Batterie de Wuling HC",
     "type": "Matériau",
-    "desc": "Une batterie emballée par les installations de l'usine du GIA. Elle peut être utilisée pour fournir de l'électricité, charger les installations ou être échangée dans divers avant-postes.",
+    "desc": "Une batterie emballée par les installations de l'usine du GIA. Elle peut être utilisée pour fournir de l'électricité ou charger les installations.",
     "decoDesc": "Une batterie conçue pour durer aussi longtemps que l'univers lui-même. Tel est le principal objectif des batteries HC.",
     "obtainWays": []
   },
@@ -10703,10 +10726,10 @@
     ]
   },
   "item_spaceship_exhibits_mushroom": {
-    "name": "Mascotte champignon luxueux",
+    "name": "Champignon luxueux",
     "type": "Dijiang : objets d'exposition",
     "desc": "Ceci peut être exposé dans la tour des sentiers de l'espace central du Dijiang.",
-    "decoDesc": "Une mascotte commémorative du parc écologique de l'ancien barrage de Wuling. On dit que son créateur a trouvé l'inspiration dans un rêve. Elle symbolise l'amitié entre le Syndicat des Travailleurs Unis de Talos-II et l'Académie des sciences de Hongshan.",
+    "decoDesc": "Une mascotte commémorative du parc écologique du barrage de Du-Shubina. On dit que son créateur a trouvé l'inspiration dans un rêve. Elle symbolise l'amitié entre le Syndicat des Travailleurs Unis de Talos-II et l'Académie des sciences de Hongshan.",
     "obtainWays": []
   },
   "item_spaceship_exhibits_shanshantu": {
@@ -11652,6 +11675,15 @@
     "name": "Purrchena",
     "type": "Portrait",
     "desc": "Un portrait que vous pouvez choisir sur l'écran Profil. Les portraits de profil s'affichent à divers endroits.",
+    "decoDesc": "",
+    "obtainWays": [
+      "Cadeau : intégration d'opérateur"
+    ]
+  },
+  "item_user_avatar_chr_0039_mimino": {
+    "name": "Mimino",
+    "type": "Portrait",
+    "desc": "Un portrait que vous pouvez choisir sur l'écran Profil. Les portraits du profil s'affichent à divers endroits.",
     "decoDesc": "",
     "obtainWays": [
       "Cadeau : intégration d'opérateur"

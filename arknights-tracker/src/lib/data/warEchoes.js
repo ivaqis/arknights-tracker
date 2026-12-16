@@ -15,7 +15,7 @@ export const warEchoesSeasons = [
                         "id": "indie_battletower022",
                         "hardId": "indie_battletower022_s",
                         "brutalId": "indie_battletower022_ex",
-                        "name": "Codex File: Measurer-N",
+                        "name": "Codex File: Measurer",
                         "picPath": "",
                         "enemyIds": [
                             "eny_0133_inklion_tower022"
@@ -34,7 +34,7 @@ export const warEchoesSeasons = [
                         "id": "indie_battletower023",
                         "hardId": "indie_battletower023_s",
                         "brutalId": "indie_battletower023_ex",
-                        "name": "Traced File: Hunter-N",
+                        "name": "Traced File: Hunter",
                         "picPath": "",
                         "enemyIds": [
                             "eny_0131_inkscroll_tower021",
@@ -92,7 +92,7 @@ export const warEchoesSeasons = [
                         "id": "indie_battletower026",
                         "hardId": "indie_battletower026_s",
                         "brutalId": "indie_battletower026_ex",
-                        "name": "Destruction File: Æthillu-N",
+                        "name": "Destruction File: Æthillu",
                         "picPath": "",
                         "enemyIds": [
                             "eny_0095_ethillu_tower026"
@@ -248,7 +248,7 @@ export const warEchoesSeasons = [
                         "id": "indie_battletower021",
                         "hardId": "indie_battletower021_s",
                         "brutalId": "indie_battletower021_ex",
-                        "name": "Dominance File: Howler-N",
+                        "name": "Dominance File: Howler",
                         "picPath": "",
                         "enemyIds": [
                             "eny_0114_jzmking_tower021"
@@ -267,7 +267,7 @@ export const warEchoesSeasons = [
                         "id": "indie_battletower024",
                         "hardId": "indie_battletower024_s",
                         "brutalId": "indie_battletower024_ex",
-                        "name": "Siege File: Heavy Armor-N",
+                        "name": "Siege File: Heavy Armor",
                         "picPath": "",
                         "enemyIds": [
                             "eny_0075_lbroshan_tower024"
@@ -325,7 +325,7 @@ export const warEchoesSeasons = [
                         "id": "indie_battletower025",
                         "hardId": "indie_battletower025_s",
                         "brutalId": "indie_battletower025_ex",
-                        "name": "Pierced File: Ballista-N",
+                        "name": "Pierced File: Ballista",
                         "picPath": "",
                         "enemyIds": [
                             "eny_0048_hvybow_tower025"

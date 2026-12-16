@@ -1180,6 +1180,25 @@
       }
     ]
   },
+  "starOfTomorrow": {
+    "name": "Star of Tomorrow",
+    "description": "Xin chào, Thung Lũng IV! \nTa thật sự vô cùng bất ngờ! Cục An Ninh và Vệ Binh Công Nhân vừa tháo gỡ ba quả bom! \nNhờ các Landbreaker đã tự nguyện hy sinh vì sự nghiệp vĩ đại của ta, tất cả số bom còn lại vẫn còn nguyên vẹn và sẵn sàng phát nổ! \nVì các người đã cố gắng hết sức mình, ta sẽ tặng thưởng cho các người một sự kiện Hỏi & Đáp! CÂU HỎI: Mặt trời đang chiếu sáng trên đầu chúng ta là gì? \nKHOAN ĐÃ! Ta vừa nhận ra là mình không thể nghe thấy câu trả lời từ các người! Thôi thì để ta trả lời luôn vậy! Mặt trời... là một quả cầu lửa khổng lồ bùng nổ liên tục! \nBÙM, BÙM?! Khoan. Là ai? Ai đang gõ cửa vậy? \nÀ! Không có ai gõ cửa cả! Đó là tiếng tim đập! Không phải của ta, cũng không phải của các người. Đó là nhịp tim của mặt trời! Mạnh mẽ và tràn trề năng lượng! \nNhưng các người chưa từng nghe thấy. \nNgay cả cô cũng vậy. \nKhoan đã. Cô đã nghe được rồi. Ôi Mimino, Mimino thân yêu của ta, cô đã nghe thấy! CÔ ĐÃ NGHE ĐƯỢC! \nNhưng cô chẳng làm gì cả. \nThậm chí cô còn từ chối tin lời ta, bạn cũ... \nCác người không nghĩ mặt trời thật cô đơn ở trên đó sao? Các người không nhận thức được sự chuyên chế tuyệt đối mà mặt trời đại diện sao! \nĐó là thứ quyết định ngày và đêm! Quyết định bốn mùa thay đổi! Quyết định thời điểm ấm áp, thời khắc giá băng. \nThậm chí còn quyết định thời gian chúng ta phải sống dưới ánh nắng hay phải chui rúc dưới lớp bê tông. \nCác người! Tất cả các người! Các người đều xem ta là kẻ điên, Rayvan Điên Loạn! \nNhưng các người đã từng nghiêm túc suy nghĩ... nếu như có hai mặt trời thì sao chưa? \nHai mặt trời! Hai mặt trời để thanh tẩy bóng tối khỏi Talos-II! Bóng tối là nơi mọi thứ ẩn náu! \nKhông còn chỗ ẩn nấp, tội lỗi sẽ không còn! Xung đột sẽ chấm dứt! Aggeloi cũng không thể tồn tại...! \nNgay cả những \"đồng đội\" ngốc nghếch của ta cũng thế! Sẽ không còn Landbreaker nữa! \nCÁC NGƯỜI CÓ NGHE TA NÓI KHÔNG? \nTất nhiên là có rồi! Các người luôn nghe, nhưng các người cũng giống như bọn chúng. \nCác người chỉ biết trốn trong thành phố du mục khổng lồ mang tên Simonch... các người lẩn tránh sau những luật lệ và điều khoản của Hiệp Ước Vành Đai... \nNHƯNG ĐÃ CÓ QUÁ NHIỀU CUỘC CHIẾN! BIẾT BAO NGƯỜI ĐÃ CHẾT... \nNhưng các người! Tất cả các người! Không một ai tin cả! Chỉ có mặt trời mới đem lại ánh sáng! \nÁnh sáng ấm áp... tuyệt đẹp... có thể thanh tẩy tất cả mọi thứ! \nCHUYỆN NÀY PHẢI KẾT THÚC! NHẤT ĐỊNH SẼ KẾT THÚC! \nĐây sẽ là đêm tối cuối cùng trước bình minh. \nTa sẽ tạo ra một thế giới không còn bóng tối! Không còn đêm đen! Không còn góc khuất! Không còn những kẻ tự xưng là cứu tinh lẩn quẩn ở nơi không ai thấy! \nAHHHH... Ta thấy rồi! TA ĐÃ THẤY RỒI! Một mặt trời mới! Sáng hơn! Ấm áp hơn! \nCác người! Tất cả các người! Các người rồi sẽ cảm ơn ta! CÁC NGƯỜI SẼ BIẾT ƠN TA! \nHãy tạm biệt, Vành Đai Văn Minh. Hãy nói lời chia tay, Talos T... \n- Một bài phát biểu chưa hoàn chỉnh dùng để phát sóng, được Magdaline Kryukova gửi lên Kho Lưu Trữ Cục An Ninh của Đại Công Đoàn Talos II",
+    "decoDesc": "Một loại vũ khí tiêu chuẩn do Triglava Armoury phát triển. Cấu tạo đơn giản, dễ sản xuất và giá thành hợp lý. Những hoa văn khắc trên vũ khí chứng minh lịch sử phục vụ đầy thành tích của người sử dụng trong lực lượng Vệ Binh Công Nhân.",
+    "skills": [
+      {
+        "name": "Sức Mạnh [Vừa]",
+        "description": "Sức Mạnh <@ba.vup>+{str}</>"
+      },
+      {
+        "name": "Hiệu Quả Nhận TK [Vừa]",
+        "description": "Hiệu Quả Nhận Tuyệt Kỹ <@ba.vup>+{usgs:0.0%}</>"
+      },
+      {
+        "name": "Đột Kích: Hỗ Trợ Toàn Diện",
+        "description": "Thuộc Tính Phụ <@ba.vup>+{second_attr_up:0.0%}</>.\nKhi người thi triển áp dụng <#ba.noguard>Trừ Giáp</> hoặc <#ba.spellinflict>Nhiễm Thuật Pháp</> lên kẻ địch, toàn đội nhận ST Vật Lý Gây Ra và ST Thuật Pháp Gây Ra <@ba.vup>+{dmg_up:0.0%}</> trong {duration:0} giây.\n<@ba.info>Hiệu ứng này không thể cộng dồn.</>"
+      }
+    ]
+  },
   "tarr11": {
     "name": "Tarr 11",
     "description": "BẢN GHI A: Cấp cứu. Cấp cứu. Có ai nghe không? Đây là đội khảo sát Endfield tại Khu Nhiễm Khuẩn... [NHIỄU]... sót. Chúng tôi bị Blightmorph tấn công... [NHIỄU]... thiết bị liên lạc tầm xa đã hỏng. Chúng tôi sẽ tiếp tục phát tín hiệu vị trí qua kênh này. Đây là cuộc gọi khẩn cấp! Làm ơn hãy trả lời. Cấp cứu!\n\nBẢN GHI B: Đã 6 tiếng không nhận được bất kỳ phản hồi nào. Xem ra chúng ta phải tự lo thôi. Toàn bộ trang thiết bị tiêu chuẩn của cả đội... Đã bị đám Nhiễm Khuẩn phá hủy. Chúng ta cần vũ khí mới để mở đường sống. Sách hướng dẫn sinh tồn bảo rằng chúng ta có thể chống lại bọn Landbreaker bằng đá nhọn và pháo sáng. Nhưng với bọn Nhiễm Khuẩn thì chắc vô dụng rồi.\n\nBẢN GHI C: Tôi vừa nảy ra một ý. Sáng tạo luôn là thế mạnh của tôi mà! Chiếc drone UAV đã bị hỏng hệ thống bay, tôi nghĩ có thể tháo cánh quạt và gắn vào chân đế của thiết bị đo địa hình... Hợp kim dùng làm cánh quạt cũng khá chắc chắn, bề mặt cạnh cũng sắc bén. Chắc sẽ đủ xài tạm.\n\nBẢN GHI D: Chúng ta... thực sự chống lại được đám Khuẩn Biến Dị. Thiệt hại là... tối thiểu! Trời đất Talos ơi, mấy món vũ khí chắp vá ấy mà hiệu quả thật! Nếu đi bộ thêm nửa ngày nữa, chúng ta sẽ ra khỏi Khu Nhiễm Khuẩn. Chúng ta sẽ tiếp cận được khu tái định cư Phòng Thương Mại Tổng Hợp và tìm kiếm sự giúp đỡ! Mong là họ không chém đẹp mình bằng đống hóa đơn trời ơi đất hỡi...\n\nBẢN GHI E: Mình đã hoàn thiện bản vẽ và thiết kế trong lúc nằm dưỡng thương. Hy vọng thanh kiếm này đủ để làm hài lòng ông già khó tính trông kho vũ khí. Mất 2 ngón tay chỉ vì thứ quái này. Mong là nó đáng giá với sự hi sinh này.",
@@ -1610,25 +1629,6 @@
       {
         "name": "Đột Kích: Viễn Cảnh Ngày Mai",
         "description": "Khi vào trận, toàn đội nhận hiệu ứng tăng cường <@ba.key>Theo Đuổi Giấc Mơ</>, ST Gây Ra <@ba.vup>+{dmg_up:0.0%}</>, Công Phép <@ba.vup>+{phy_spell_up:0}</> và Thủ <@ba.vup>+{def_up:0.0%}</> trong {duration:0} giây. Khi <@ba.key>Theo Đuổi Giấc Mơ</> kết thúc, người thi triển hồi lại <@ba.heal>{hp_up_c:0}</> HP cho toàn đội.\n<@ba.info>Hiệu ứng cùng tên không cộng dồn.</>"
-      }
-    ]
-  },
-  "starOfTomorrow": {
-    "name": "Ngôi Sao Ngày Mai",
-    "description": "",
-    "decoDesc": "",
-    "skills": [
-      {
-        "name": "Sức Mạnh [Vừa]",
-        "description": "Sức Mạnh <@ba.vup>+{str}</>"
-      },
-      {
-        "name": "Hiệu Quả Nhận TK [Vừa]",
-        "description": "Hiệu Quả Nhận Tuyệt Kỹ <@ba.vup>+{usgs:0.0%}</>"
-      },
-      {
-        "name": "Đột Kích: Hỗ Trợ Toàn Diện",
-        "description": ""
       }
     ]
   }

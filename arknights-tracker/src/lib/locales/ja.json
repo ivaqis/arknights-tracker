@@ -3566,7 +3566,7 @@
     "item_shot_sticker_channel_v1d7_3": "ステッカー・残響の模様",
     "item_shot_sticker_channel_v1d7_4": "ステッカー・源石ペンライト",
     "item_shot_sticker_channel_v1d7_5": "ステッカー・メタルスカーの王冠",
-    "item_spaceship_exhibits_mushroom": "晴れ姿キノコのマスコット",
+    "item_spaceship_exhibits_mushroom": "晴れ姿キノコ",
     "item_ticketgacha_special_single_lt_1_7_1": "「気ままな探索」スカウト券",
     "item_user_avatar_bp_1_7": "キノコの住民たち",
     "item_user_avatar_chr_0040_sweetpie": "ケーちゃん",
@@ -3584,7 +3584,11 @@
     "sysbp_wuling_magic_spawner_1_heng_01": "製品：「衡」特性",
     "sysbp_wuling_xiranite_enr_easy_01": "均衡炉重息壌",
     "sysbp_wuling_xiranite_enr_easy_02": "重息壌効率化",
-    "ticketgacha_special_single_lt_1_7_1": "「気ままな探索」スカウト券"
+    "ticketgacha_special_single_lt_1_7_1": "「気ままな探索」スカウト券",
+    "item_activity_cardgame_token_1": "キャロット幣",
+    "item_cardgame_gold_1": "巫術コイン",
+    "item_charpotentialup_chr_0039_mimino": "ミミノの印",
+    "item_user_avatar_chr_0039_mimino": "ミミノ"
   },
   "buildingNames": {
     "component_mc_1": "組立機",

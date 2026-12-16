@@ -435,6 +435,13 @@
       "Zutatenkiste"
     ]
   },
+  "item_activity_cardgame_token_1": {
+    "name": "Karottenscheyn",
+    "type": "Event-Währung",
+    "desc": "\n\nEine Währung für den Abschluss von Herausforderungen im Spiel. Kann in der [Souvenir-Eintausch] des Events [Glückskarottes Wundersame Spiele] gegen Belohnungen eingetauscht werden. Die Währung wird entfernt, sobald der [Souvenir-Eintausch] schließt.\n",
+    "decoDesc": "Kommt herbei! Erlebe Glückskarotte in epischem Luxus-Bling-Bling!",
+    "obtainWays": []
+  },
   "item_activity_contract_gold_0": {
     "name": "Kristallisierte Münze",
     "type": "Event-Währung",
@@ -1921,6 +1928,13 @@
     "decoDesc": "Carbon kann zu Pulver zermahlen werden.",
     "obtainWays": []
   },
+  "item_cardgame_gold_1": {
+    "name": "Hexengeld",
+    "type": "Kartenspiel-Währung",
+    "desc": "Eine Währung aus dem Spielmodus [Hexen-Darkjack] in [Glückskarottes Wundersame Spiele]. Kann für den Kauf von Gegenständen in der [Hexenstube] verwendet werden.",
+    "decoDesc": "Es war einmal, vor langer, langer Zeit … Mit diesen Goldstücken kann man die Geschichten realer Personen kaufen.",
+    "obtainWays": []
+  },
   "item_case_bp_random_1": {
     "name": "Kiste des Unerwarteten [S]",
     "type": "Kiste",
@@ -3002,6 +3016,15 @@
     "type": "Operator-Token",
     "desc": "Erhöht Purrchenas Potenzial.",
     "decoDesc": "Eine Medaille in Kuchenformat, die mit Purrchenas Namen geschmückt ist. Wenn man an ihr schnuppert, werden Erinnerungen an einen frisch gebackenen Kuchen wach. Aber wofür wird diese Medaille verliehen? Ausgezeichnete Noten? Die Rolle einer Markenbotschafterin? Oder ist sie ein Geschenk eines Patienten, dem Purrchena einst geholfen hat? Auch mag ihr Zweck für Purrchena nicht erkenntlich sein, so trägt Purrchena sie doch immer bei sich – auch während des Schlafens. Zweifelsohne handelt es sich hierbei um ein Andenken an ein wunderschönes Erlebnis.",
+    "obtainWays": [
+      "Geschenk: Operator-Einarbeitung"
+    ]
+  },
+  "item_charpotentialup_chr_0039_mimino": {
+    "name": "Miminos Token",
+    "type": "Operator-Token",
+    "desc": "Erhöht Miminos Potenzial.",
+    "decoDesc": "Eine geätzte Patronenhülle, die gewöhnlicher nicht sein könnte. Allerdings drückt sie sie gerne an sich, um die besondere Wärme zu spüren. Die Hülle stammt von keiner wichtigen Mission. Sie ist einfach nur ein zufälliges Fundstück aus einer Trainingseinheit. Sie spürte ihre Wärme, und diese Wärme stärkte ihre Entschlusskraft. Von dem Augenblick an, in dem sie ihre Finger um die Hülle schloss, wusste sie, dass dies ihre Bestimmung ist.",
     "obtainWays": [
       "Geschenk: Operator-Einarbeitung"
     ]
@@ -9153,7 +9176,7 @@
   "item_proc_battery_6": {
     "name": "Wuling-HC-Batterie",
     "type": "Material",
-    "desc": "Eine von AIK-Fabrikanlagen abgepackte Batterie. Sie kann zur Stromversorgung, zum Aufladen von Anlagen oder zum Handel an verschiedenen Außenposten verwendet werden.",
+    "desc": "Eine von AIK-Fabrikanlagen abgepackte Batterie. Sie kann zur Stromversorgung oder zum Aufladen von Anlagen verwendet werden.",
     "decoDesc": "Eine Batterie, die so lange hält wie das Universum. Darauf sind die HC-Batterien ausgelegt.",
     "obtainWays": []
   },
@@ -10703,10 +10726,10 @@
     ]
   },
   "item_spaceship_exhibits_mushroom": {
-    "name": "Luxuriöses Pilzmaskottchen",
+    "name": "Luxuriöser Pilz",
     "type": "Dijiang: Ausstellungsgegenstände",
     "desc": "Kann man im Turm der Pfade am Zentralring der Dijiang anschauen.",
-    "decoDesc": "Ein Maskottchen, das dem Alter Damm-Ökopark in Wuling City gedenkt. Gerüchten zufolge ereilte den Schöpfer die Inspiration in einem Traum. Das Maskottchen soll ein Symbol der Freundschaft zwischen dem GBT und der Hongshan-Akademie der Wissenschaften sein.",
+    "decoDesc": "Ein Maskottchen, das dem Du-Shubina-Damm-Ökopark gedenkt. Gerüchten zufolge ereilte den Schöpfer die Inspiration in einem Traum. Das Maskottchen soll ein Symbol der Freundschaft zwischen dem GBT und der Hongshan-Akademie der Wissenschaften sein.",
     "obtainWays": []
   },
   "item_spaceship_exhibits_shanshantu": {
@@ -11652,6 +11675,15 @@
     "name": "Purrchena",
     "type": "Porträt",
     "desc": "Ein Porträt, das im Profilbildschirm geändert werden kann. Porträts werden an verschiedenen Stellen angezeigt.",
+    "decoDesc": "",
+    "obtainWays": [
+      "Geschenk: Operator-Einarbeitung"
+    ]
+  },
+  "item_user_avatar_chr_0039_mimino": {
+    "name": "Mimino",
+    "type": "Porträt",
+    "desc": "Ein Porträt, das im Profilbildschirm geändert werden kann. Profilbilder werden an verschiedenen Stellen angezeigt.",
     "decoDesc": "",
     "obtainWays": [
       "Geschenk: Operator-Einarbeitung"

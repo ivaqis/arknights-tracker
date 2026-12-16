@@ -3566,7 +3566,7 @@
     "item_shot_sticker_channel_v1d7_3": "Stiker: Pola Gema",
     "item_shot_sticker_channel_v1d7_4": "Stiker: Stik OriGO-GO",
     "item_shot_sticker_channel_v1d7_5": "Stiker: Mahkota Logam yang Tergores",
-    "item_spaceship_exhibits_mushroom": "Maskot Jamur Mewah",
+    "item_spaceship_exhibits_mushroom": "Jamur Mewah",
     "item_ticketgacha_special_single_lt_1_7_1": "Surat Izin HH Wilderpaw Pengembara",
     "item_user_avatar_bp_1_7": "Jamur nan Nyaman",
     "item_user_avatar_chr_0040_sweetpie": "Kay",
@@ -3584,7 +3584,11 @@
     "sysbp_wuling_magic_spawner_1_heng_01": "Produk “E”",
     "sysbp_wuling_xiranite_enr_easy_01": "Tempaan Ekuilibrium: Xiranite Berat",
     "sysbp_wuling_xiranite_enr_easy_02": "Xiranite Berat Efisien",
-    "ticketgacha_special_single_lt_1_7_1": "Surat Izin HH Wilderpaw Pengembara"
+    "ticketgacha_special_single_lt_1_7_1": "Surat Izin HH Wilderpaw Pengembara",
+    "item_activity_cardgame_token_1": "Kertas Wortel",
+    "item_cardgame_gold_1": "Witchgeld",
+    "item_charpotentialup_chr_0039_mimino": "Token Mimino",
+    "item_user_avatar_chr_0039_mimino": "Mimino"
   },
   "buildingNames": {
     "component_mc_1": "Unit Pengepas",

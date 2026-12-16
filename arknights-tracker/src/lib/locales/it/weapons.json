@@ -1180,6 +1180,25 @@
       }
     ]
   },
+  "starOfTomorrow": {
+    "name": "Star of Tomorrow",
+    "description": "Saluti, Valle IV! \nSono davvero sorpreso! Il Dipartimento di sicurezza e le Guardie dei lavoratori hanno appena disinnescato tre bombe! \nGrazie ai Fenditerra che si sono sacrificati volontariamente per la mia grande impresa, tutte le altre bombe sono ancora armate e pronte! \nVisto che avete lavorato così duramente, vi premio con un evento D&R! DOMANDA: Cos'è il sole che splende sopra le nostre teste? \nUN ATTIMO! Mi sono appena accorto che non posso sentire nessuna delle vostre risposte! Allora rispondo io! Il sole è una gigantesca palla di fuoco che esplode in continuazione! \nTU-TUM, TU-TUM?! Ehi, chi è? Qualcuno bussa alla porta? \nFERMI TUTTI! No, non c'è nessuno! È il suono dei battiti del cuore! Non del mio, e sicuramente non dei vostri. È il battito del sole! Potente e pieno di energia! \nMa non ne avete mai sentito parlare prima. \nNemmeno tu. \nAspetta. Tu l'hai sentito. Oh Mimino, mia cara Mimino, tu l'hai sentito! L'HAI SENTITO DAVVERO! \nEppure non hai fatto nulla. \nHai persino rifiutato di credere alle mie parole, mia vecchia amica... \nNon pensi che il sole sia un po' troppo solo lassù? Non ti rendi conto della pura tirannia che rappresenta?! \nÈ un tiranno che decide quando è giorno e quando è notte! Quando cambiano le quattro stagioni! Quando fa caldo e quando fa freddo. \nDecide persino quando possiamo vivere alla luce e quando dobbiamo nasconderci dietro il cemento. \nVoi! Tutti voi! Mi trattate come un pazzo, Rayvan il matto! \nMa vi siete mai domandati seriamente... e se avessimo due soli? \nDue soli! Due per eliminare ogni ombra da Talos-II! Quell'ombra che offre un nascondiglio! \nSenza luoghi in cui nascondersi, il peccato non esisterebbe più! I conflitti si estinguerebbero! Gli Aggeloi cesserebbero di esistere...! \nAnche i miei stolti \"compagni\" sparirebbero! Non ci sarebbero più Fenditerra! \nMI STATE ASCOLTANDO? \nCerto che sì! Ascoltate sempre, ma siete proprio come loro. \nVi nascondete in quella gigantesca città nomade, Simonch... vi nascondete dietro le leggi e le disposizioni dell'Intesa della Cintura... \nMA QUANTE GUERRE SONO STATE COMBATTUTE! QUANTI SONO MORTI... \nEppure voi! Tutti voi! Nessuno di voi ci crede! Solamente il sole può portarci la luce! \nLuce calda... meravigliosa... e capace di epurare! \nDEVE FINIRE! FINIRÀ SICURAMENTE! \nQuesta sarà l'ultima notte oscura prima dell'alba. \nCreerò un mondo senza oscurità! Senza ombra! Senza angoli ciechi! Senza \"salvatori\" che si aggirano nell'invisibile! \nAHHHH... Lo vedo! ORA LO VEDO! Un nuovo sole! Più brillante! Più caldo! \nVoi! Tutti voi! Mi ringrazierete! SARETE GRATI! \nDi' addio, Cintura civilizzata. Prendi commiato, Talos T... \n- Discorso incompleto destinato alla trasmissione, inviato agli archivi del Dipartimento di sicurezza dell'USLT da Magdaline Kryukova",
+    "decoDesc": "Un'arma standard sviluppata dalla Triglava Armoury. Ha una struttura semplice, è facile da produrre ed è in vendita a un prezzo accessibile. Le incisioni sull'arma raccontano la storia di meritorio zelo di chi l'ha brandita tra le fila delle Guardie dei lavoratori.",
+    "skills": [
+      {
+        "name": "Forza [M]",
+        "description": "Forza <@ba.vup>+{str}</>"
+      },
+      {
+        "name": "Velocità SUP [M]",
+        "description": "Velocità di incremento dell'energia suprema <@ba.vup>+{usgs:0.0%}</>"
+      },
+      {
+        "name": "Assalto: Supporto totale",
+        "description": "<@ba.vup>+{second_attr_up:0.0%}</> all'attributo secondario.\nQuando l'attaccante applica <#ba.noguard>Vulnerabilità</> o <#ba.spellinflict>Afflizione da Arti</> al nemico, l'intera squadra ottiene <@ba.vup>+{dmg_up:0.0%}</> di danni fisici e danni da Arti inflitti per {duration:0} s.\n<@ba.info>Questo effetto non si accumula.</>"
+      }
+    ]
+  },
   "tarr11": {
     "name": "Tarr 11",
     "description": "REGISTRO A: Mayday, mayday. C'è nessuno? Questa è un'unità di ispezione della Endfield nella Zona contaminata... [rumore statico] ... vvissuti. Siamo stati attaccati dai Mutamorfi... [rumore statico] ... attrezzatura di comunicazione a distanza è disattivata. Continueremo a diffondere i dati della nostra posizione su questo canale. Questa è una chiamata di mayday! Rispondete! Mayday!\n\nREGISTRO B: Sono passate sei ore senza risposta. A quanto pare, siamo soli. L'equipaggiamento standard della squadra è stato... reso inutilizzabile dalla Contaminazione. Ci servono nuove armi per andarcene da qui. La guida di sopravvivenza ci ha fornito tanti consigli utili, ma non penso che pietre affilate e razzi di segnalazione siano sufficienti a respingere i Fenditerra.\n\nREGISTRO C: Ho avuto un'idea, la creatività è sempre stata il mio punto di forza! Il sistema di volo del nostro drone UAV è stato distrutto, e ho capito che avrei potuto rimuovere le eliche del rotore e attaccarle al cavalletto dei nostri strumenti geodetici... Le eliche sono fatte di una lega piuttosto resistente, e sono abbastanza affilate. Questi congegni dovrebbero fare al caso nostro, per ora.\n\nREGISTRO D: Siamo riusciti a... liberarci di qualcosa che ci bloccava il passaggio. Le perdite sono state... minime. Per Talos, non mi aspettavo che queste armi di fortuna potessero funzionare! Dovremmo uscire da questa Zona contaminata dopo un giorno di camminata. In questo modo, la squadra dovrebbe riuscire ad avvicinarsi a un insediamento del Cartello e trovare aiuto! Spero solo che non ci prosciughino le tasche con le loro dannate fatture...\n\nREGISTRO E: Ho terminato i disegni e i progetti mentre recuperavo le forze a letto. Spero che questa spada possa soddisfare quel vecchio custode dell'arsenale scorbutico. Ho perso due dita per quel coso. Mi auguro che i risultati valgano il mio sacrificio.",
@@ -1610,25 +1629,6 @@
       {
         "name": "Assalto: Visione del domani",
         "description": "All'inizio della battaglia, l'intera squadra ottiene il potenziamento <@ba.key>Slancio verso il sogno</>, che conferisce <@ba.vup>+{dmg_up:0.0%}</> di danni inflitti, <@ba.vup>+{phy_spell_up:0}</> di intensità delle Arti e <@ba.vup>+{def_up:0.0%}</> di DIF per {duration:0} s. Quando <@ba.key>Slancio verso il sogno</> termina, l'attaccante restituisce <@ba.heal>{hp_up_c:0}</> PS all'intera squadra.\n<@ba.info>Gli effetti dello stesso tipo non si accumulano.</>"
-      }
-    ]
-  },
-  "starOfTomorrow": {
-    "name": "Stella del domani",
-    "description": "",
-    "decoDesc": "",
-    "skills": [
-      {
-        "name": "Forza [M]",
-        "description": "Forza <@ba.vup>+{str}</>"
-      },
-      {
-        "name": "Velocità SUP [M]",
-        "description": "Velocità di incremento dell'energia suprema <@ba.vup>+{usgs:0.0%}</>"
-      },
-      {
-        "name": "Assalto: Supporto totale",
-        "description": ""
       }
     ]
   }

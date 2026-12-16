@@ -1180,6 +1180,25 @@
       }
     ]
   },
+  "starOfTomorrow": {
+    "name": "Star of Tomorrow",
+    "description": "Saudações, Vale IV! \nÉ surpreendente! O Departamento de Segurança e os Guardas dos Trabalhadores acabaram de desarmar três bombas! \nGraças aos Invasores de Terras que se sacrificaram voluntariamente pela minha grande empreitada, todas as outras bombas permanecem armadas e prontas para uso! \nJá que vocês se esforçaram tanto para isso, vou recompensá-los com um evento de Perguntas e Respostas! PERGUNTA: O que é o sol brilhando acima de nossas cabeças? \nESPERE! Acabei de perceber que não consegui ouvir nenhuma das suas respostas! Então eu vou responder! O sol... é uma enorme bola de fogo que explode sem parar! \nTÁ-DAM, TÁ-DAM?! Espere. Quem está aí? Quem está batendo na porta? \nESPERE! Ninguém está batendo na porta! É o som dos batimentos cardíacos! Não é meu, e definitivamente não é de vocês. É o ritmo do sol! Poderoso e cheio de energia! \nMas vocês nunca ouviram isso antes. \nNem mesmo você. \nEspere. Você ouviu. Oh Mimino, minha querida Mimino, você ouviu! VOCÊ CERTAMENTE OUVIU! \nE ainda assim não fez nada. \nVocê até se recusou a acreditar em minhas palavras, minha velha amiga... \nVocê não acha que o sol está um pouco solitário demais lá em cima? Você não tem noção da tirania selvagem que isso representa! \nÉ um tirano que decide quando é dia e quando é noite! Quando as quatro estações mudam! Quando está quente e quando esfria. \nEle determina até mesmo o momento em que podemos viver sob o sol ou quando devemos nos encolher no concreto. \nVocês! Todos vocês! Todos vocês me tratam como um maníaco, Rayvan, o Louco! \nMas você já parou para pensar seriamente... se tivéssemos dois sóis? \nDois sóis! Dois para expurgar todas as sombras de Talos-II! Sombras que permitem que as coisas se escondam! \nSem seus esconderijos, não haverá mais pecados! Os conflitos vão terminar! Os Aggeloi deixarão de existir...! \nAté mesmo meus tolos \"companheiros\" desaparecerão! Não haverá Invasores de Terras! \nVOCÊ ESTÁ ME OUVINDO? \nClaro que sim! Você está sempre ouvindo, mas é igual a eles. \nVocê se esconde naquela enorme cidade nômade chamada Simonch... você se esconde atrás das leis e disposições do Acordo do Cinturão... \nMAS TANTAS GUERRAS FORAM TRAVADAS! TANTOS MORRERAM... \nE, no entanto, vocês! Todos vocês! Nem uma única alma entre vocês acredita nisso! Somente o sol pode nos trazer luz! \nLuz quente... bela... e capaz de purificar tudo! \nISSO TEM QUE ACABAR! ISSO DEFINITIVAMENTE VAI ACABAR! \nEsta será a última noite escura antes do amanhecer. \nEu vou criar um mundo sem trevas! Sem sombras! Sem cantos cegos! Sem os chamados salvadores à espreita nas sombras! \nAHHHH... Eu vejo! EU VEJO AGORA! Um novo sol! Mais brilhante! Mais quente! \nVocês! Todos vocês! Vocês vão me agradecer! VOCÊS FICARÃO GRATOS! \nDigam adeus, Cinturão da Civilização. Digam adeus, Talos T... \n— Um Discurso inacabado para transmissão enviado aos Arquivos do Departamento de Segurança do STUT por Magdaline Kryukova",
+    "decoDesc": "Uma arma padrão desenvolvida pela Triglava Armoury. Sua construção é simples, ela é fácil de fabricar e tem um preço acessível. As gravações na arma comprovam o histórico de serviços prestados do portador nos Guardas dos Trabalhadores.",
+    "skills": [
+      {
+        "name": "Força [M]",
+        "description": "Força <@ba.vup>+ {str}</>"
+      },
+      {
+        "name": "Eficiência SUP [M]",
+        "description": "Eficiência de Ganho Supremo <@ba.vup>+ {usgs:0.0%}</>"
+      },
+      {
+        "name": "Assalto: Apoio Total",
+        "description": "Atributo Secundário <@ba.vup>+ {second_attr_up:0.0%}</>.\nQuando o portador aplicar <#ba.noguard>Vulnerabilidade</> ou <#ba.spellinflict>Inflição de Artes</> ao inimigo, a equipe inteira ganhará DNO Físico e DNO Artes Causado <@ba.vup>+ {dmg_up:0.0%}</> por {duration:0} s.\n<@ba.info>Esse efeito não pode se acumular.</>"
+      }
+    ]
+  },
   "tarr11": {
     "name": "Tarr 11",
     "description": "LOG A: SOS. SOS. Alguém na escuta? Aqui é uma equipe da pesquisa da Endfield na Zona da Praga... [ESTÁTICA] ...sobreviventes. Fomos atacados por Morfos da Praga... [ESTÁTICA] ...dispositivo de comunicação de longo alcance desabilitado. Continuaremos a transmitir nossos dados de posição neste canal. Este é um pedido de socorro! Por favor, respondam! SOS!\n\nLOG B: Seis horas se passaram sem resposta. Parece que estamos por conta própria. O equipamento padrão da equipe foi... inutilizado pela Praga. Precisamos de novas armas para sair daqui. O guia de sobrevivência nos deu muitas dicas de sobrevivência, mas não acho que pedras afiadas e sinalizadores seriam capazes de afastar os Invasores de Terras.\n\nLOG C: Acabei de inventar uma coisa. Ser criativo sempre foi meu ponto forte! Nosso drone UAV teve seu sistema de voo quebrado e eu percebi que poderia tirar as pás do rotor e prendê-las ao tripé de nossos instrumentos geodésicos... As pás do rotor eram feitas de uma liga bem resistente e as bordas eram meio afiadas. Essas engenhocas devem servir por enquanto.\n\nLOG D: Nós... realmente conseguimos lutar contra algo que estava bloqueando nosso caminho. As perdas foram... mínimas. Maldito Talos, eu nunca imaginei que essas armas improvisadas pudessem funcionar! Devemos sair desta Zona da Praga depois de meio dia de caminhada. Isso deve deixar a equipe perto o suficiente de um assentamento do Cartel para que possamos conseguir alguma ajuda! Só espero que eles não nos roubem tudo com suas malditas contas...\n\nLOG E: Finalizei os desenhos e designs enquanto me recuperava na cama. Espero que esta espada possa agradar aquele guardião do arsenal velho e rabugento. Perdi dois dos meus próprios dedos para aquela coisa. Espero que os resultados valham o meu sacrifício.",
@@ -1610,25 +1629,6 @@
       {
         "name": "Assalto: Visão para o Amanhã",
         "description": "Ao entrar em batalha, a equipe inteira ganha o benefício <@ba.key>Sonhe Lutando</> que concede DNO Causado <@ba.vup>+ {dmg_up:0.0%}</>, Intensidade das Artes <@ba.vup>+ {phy_spell_up:0}</> e DEF <@ba.vup>+ {def_up:0.0%}</> por {duration:0} s. Quando <@ba.key>Sonhe Lutando</> termina, o portador restaura <@ba.heal>{hp_up_c:0}</> PV para a equipe inteira.\n<@ba.info>Efeitos com o mesmo nome não podem se acumular.</>"
-      }
-    ]
-  },
-  "starOfTomorrow": {
-    "name": "Estrela do Amanhã",
-    "description": "",
-    "decoDesc": "",
-    "skills": [
-      {
-        "name": "Força [M]",
-        "description": "Força <@ba.vup>+ {str}</>"
-      },
-      {
-        "name": "Eficiência SUP [M]",
-        "description": "Eficiência de Ganho Supremo <@ba.vup>+ {usgs:0.0%}</>"
-      },
-      {
-        "name": "Assalto: Apoio Total",
-        "description": ""
       }
     ]
   }

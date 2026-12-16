@@ -3744,7 +3744,7 @@
     "item_shot_sticker_channel_v1d7_3": "Стикер «Узор отголосков»",
     "item_shot_sticker_channel_v1d7_4": "Стикер «Светящаяся палочка ориджеФАНА»",
     "item_shot_sticker_channel_v1d7_5": "Стикер «Шрам на короне из металла»",
-    "item_spaceship_exhibits_mushroom": "Роскошный грибной талисман",
+    "item_spaceship_exhibits_mushroom": "Роскошный гриб",
     "item_ticketgacha_special_single_lt_1_7_1": "Разрешение на наем «Бродячий диколап»",
     "item_user_avatar_bp_1_7": "Уютные грибы",
     "item_user_avatar_chr_0040_sweetpie": "Кей",
@@ -3762,7 +3762,11 @@
     "sysbp_wuling_magic_spawner_1_heng_01": "Р-изделия",
     "sysbp_wuling_xiranite_enr_easy_01": "Равновесная кузница: тяжелый ксиранит",
     "sysbp_wuling_xiranite_enr_easy_02": "Эффективный тяжелый ксиранит",
-    "ticketgacha_special_single_lt_1_7_1": "Разрешение на наем «Бродячий диколап»"
+    "ticketgacha_special_single_lt_1_7_1": "Разрешение на наем «Бродячий диколап»",
+    "item_activity_cardgame_token_1": "Моркокупюра",
+    "item_cardgame_gold_1": "Колдозлато",
+    "item_charpotentialup_chr_0039_mimino": "Жетон Мимино",
+    "item_user_avatar_chr_0039_mimino": "Мимино"
   },
   "buildingNames": {
     "component_mc_1": "Модуль штамповки",

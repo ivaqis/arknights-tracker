@@ -1180,6 +1180,25 @@
       }
     ]
   },
+  "starOfTomorrow": {
+    "name": "Star of Tomorrow",
+    "description": "Greetings, Valley IV! \nI'm totally surprised! The Security Bureau and the Workers' Guards just defused three bombs! \nThanks to the Landbreakers who willingly sacrificed themselves for my great enterprise, all other bombs remain armed and ready! \nSince you worked so hard for this, I'm rewarding you with a Q&A event! QUESTION: What is the sun shining above our heads? \nWAIT! I just realized I couldn't hear any of your answers! I'll give it to you then! The sun — is a massive and constantly exploding ball of fire! \nTA-DUMP, TA-DUMP?! Wait. Who's there? Who's knocking on the door? \nHOLD IT! No one's knocking on the door! It's the sound of heartbeats! Not mine, and definitely not yours. It's the beat of the sun! Powerful and filled with energy! \nBut you never heard of it before. \nNot even you. \nWait. You heard it. Oh Mimino, my dear Mimino, you heard it! YOU TOTALLY HEARD IT! \nYet you did nothing. \nYou even refused to believe in my words, my old friend... \nDon't you think the sun is a little too lonely up there? Aren't you aware of the sheer tyranny it represents! \nIt is a tyrant that decides when it is day or night! When the four seasons change! When it is warm and when things get cold. \nIt even dictates the time when we can live in the sun or when we must cower in concrete. \nYou! The lot of you! All of you treat me as a maniac, Rayvan the Mad! \nBut have you even once seriously considered ... if we had two suns? \nTwo suns! Two to purge all shadow from Talos-II! Shadow that allows things to hide in! \nWithout their hiding places, sin will be no more! Conflicts will end! The Aggeloi will cease to exist...! \nEven my foolish \"companions\" will be gone! There will be no Landbreakers! \nARE YOU LISTENING TO ME? \nOf course you are! You're always listening, but you're just like them. \nYou hide in that massive nomadic city called Simonch ... you hide behind the laws and provisions of the Band Accord... \nBUT SO MANY WARS HAVE BEEN FOUGHT! SO MANY HAVE DIED — \nYet you! The lot of you! Not a single soul amongst you believes it! Only the sun can bring us light! \nLight that is warm ... beautiful ... and capable of purging it all! \nTHIS MUST END! THIS WILL DEFINITELY END! \nThis shall be the last dark night before dawn. \nI shall create a world without darkness! Without shadow! Without blind corners! Without so-called saviors scampering about in the unseen! \nAHHHH... I see it! I SEE IT NOW! A new sun! Brighter! Warmer! \nYou! All of you! You will thank me! YOU WILL BE GRATEFUL! \nSay good bye, Civilization Band. Say your farewell, Talos T... \n— An unfinished speech for broadcasting, submitted to the UWST Security Bureau Archives by Magdaline Kryukova",
+    "decoDesc": "A standard issue weapon developed by Triglava Armoury. It has a simple construction, is easy to manufacture, and features an affordable price tag. The engravings on the weapon prove the wielder's history of meritorious duty with the Workers' Guards.",
+    "skills": [
+      {
+        "name": "Strength [M]",
+        "description": "Strength <@ba.vup>+{str}</>"
+      },
+      {
+        "name": "ULT Efficiency [M]",
+        "description": "Ultimate Gain Efficiency <@ba.vup>+{usgs:0.0%}</>"
+      },
+      {
+        "name": "Assault: Total Support",
+        "description": "Secondary Attribute <@ba.vup>+{second_attr_up:0.0%}</>.\nWhen the wielder applies <#ba.noguard>Vulnerability</> or <#ba.spellinflict>Arts Infliction</> on the enemy, the entire team gains Physical DMG and Arts DMG Dealt <@ba.vup>+{dmg_up:0.0%}</> for {duration:0}s.\n<@ba.info>This effect cannot stack.</>"
+      }
+    ]
+  },
   "tarr11": {
     "name": "Tarr 11",
     "description": "LOG A: Mayday. Mayday. Anyone, respond? This is an Endfield survey team in the Blight Zone... [STATIC] ...vivors. We were attacked by Blightmorphs... [STATIC] ...long-range comm device disabled. We shall continue to broadcast our positional data on this channel. This is a mayday call! Please respond! Mayday!\n\nLOG B: Six hours have passed with no response. Looks like we're on our own. Standard issue equipment of the team has been ... rendered unusable by the Blight. We need new weapons to make our way out of here. The survivalist guidebook gave us plenty of survival tips but I don't think sharp stones and signal flares could fight off the Landbreakers.\n\nLOG C: Just came up with something. Being creative has always been my strength! Our UAV drone got its flight system busted and I realized that I could take off the rotor blades and attach them to the tripod of our geodetic instruments... The rotor blades were made out of a pretty tough alloy and the edges were kinda sharp. These contraptions should make do for now.\n\nLOG D: We ... actually managed to fight off something that blocked our way. Losses were ... minimal. Bloody Talos, I never expected these makeshift weapons could work! We should be out of this Blight Zone after half a day of walking. That should bring the team close enough to a Cartel settlement and get some help! I just hope they won't rob us blind with their bloody bills...\n\nLOG E: I finalized the drawings and designs while recovering in my bed. Hope this sword could please that old cranky arsenal keeper. Lost two of my own fingers to that thing. Hope the results are well worth my sacrifice.",
@@ -1610,25 +1629,6 @@
       {
         "name": "Assault: Vision for Tomorrow",
         "description": "When entering battle, the entire team gains the <@ba.key>Dream Striving</> buff that grants DMG Dealt <@ba.vup>+{dmg_up:0.0%}</>, Arts Intensity <@ba.vup>+{phy_spell_up:0}</>, and DEF <@ba.vup>+{def_up:0.0%}</> for {duration:0}s. When <@ba.key>Dream Striving</> ends, the wielder restores the entire team for <@ba.heal>{hp_up_c:0}</> HP.\n<@ba.info>Effects of the same name cannot stack.</>"
-      }
-    ]
-  },
-  "starOfTomorrow": {
-    "name": "Star of Tomorrow",
-    "description": "",
-    "decoDesc": "",
-    "skills": [
-      {
-        "name": "Strength [M]",
-        "description": "Strength <@ba.vup>+{str}</>"
-      },
-      {
-        "name": "ULT Efficiency [M]",
-        "description": "Ultimate Gain Efficiency <@ba.vup>+{usgs:0.0%}</>"
-      },
-      {
-        "name": "Assault: Total Support",
-        "description": ""
       }
     ]
   }

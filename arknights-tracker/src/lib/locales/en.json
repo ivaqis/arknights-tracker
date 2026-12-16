@@ -3740,7 +3740,7 @@
     "item_shot_sticker_channel_v1d7_3": "Sticker: Pattern of the Echoes",
     "item_shot_sticker_channel_v1d7_4": "Sticker: OriGO-GO Stick",
     "item_shot_sticker_channel_v1d7_5": "Sticker: Scarred Crown of Metal",
-    "item_spaceship_exhibits_mushroom": "Luxurious Mushroom Mascot",
+    "item_spaceship_exhibits_mushroom": "Luxurious Mushroom",
     "item_ticketgacha_special_single_lt_1_7_1": "Roaming Wilderpaw HH Permit",
     "item_user_avatar_bp_1_7": "Homely Shrooms",
     "item_user_avatar_chr_0040_sweetpie": "Kay",
@@ -3758,7 +3758,11 @@
     "sysbp_wuling_magic_spawner_1_heng_01": "\"E\" Products",
     "sysbp_wuling_xiranite_enr_easy_01": "Forge of Equilibrium: Heavy Xiranite",
     "sysbp_wuling_xiranite_enr_easy_02": "Efficient Heavy Xiranite",
-    "ticketgacha_special_single_lt_1_7_1": "Roaming Wilderpaw HH Permit"
+    "ticketgacha_special_single_lt_1_7_1": "Roaming Wilderpaw HH Permit",
+    "item_activity_cardgame_token_1": "Carrot Payper",
+    "item_cardgame_gold_1": "Witchgeld",
+    "item_charpotentialup_chr_0039_mimino": "Mimino's Token",
+    "item_user_avatar_chr_0039_mimino": "Mimino"
   },
   "buildingNames": {
     "component_mc_1": "Fitting Unit",

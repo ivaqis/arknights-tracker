@@ -1180,6 +1180,25 @@
       }
     ]
   },
+  "starOfTomorrow": {
+    "name": "Star of Tomorrow",
+    "description": "Halo, Lembah IV! \nAku benar-benar kaget! Biro Sekuriti dan Penjaga Pekerja baru saja menjinakkan tiga bom! \nBerkat para Landbreaker yang rela mengorbankan diri demi rencana agungku, semua bom lainnya masih aktif dan siap meledak! \nKarena sudah berusaha keras, kalian akan mendapatkan event tanya jawab dariku! PERTANYAAN: Apa sebenarnya matahari yang bersinar di atas kepala kita? \nTUNGGU! Aku baru sadar kalau aku sama sekali tak bisa dengar jawaban kalian! Kalau begitu, akan kujawab! Matahari—adalah bola api raksasa yang terus meledak! \nDUG-DUG, DUG-DUG?! Tunggu. Siapa di sana? Siapa yang mengetuk pintu? \nTUNGGU DULU! Tak ada yang mengetuk pintu! Itu suara detak jantung! Bukan jantungku, dan jelas bukan jantung kalian. Itu detak jantung matahari! Begitu kuat dan penuh energi! \nTapi kalian belum pernah mendengarnya. \nKau pun belum. \nTunggu. Kau mendengarnya. Oh Mimino, Mimino-ku sayang, kau mendengarnya! KAU BENAR-BENAR MENDENGARNYA! \nTapi kau tak melakukan apa-apa. \nKau bahkan tak percaya kata-kataku, kawan lamaku .... \nApa menurut kalian matahari tidak kesepian di atas sana? Apa kalian tak sadar betapa kejam tirani yang diwakilinya! \nIa adalah tiran yang menentukan kapan siang atau malam! Kapan empat musim berganti! Kapan cuacanya hangat dan kapan segalanya jadi dingin. \nIa bahkan menentukan kapan kita bisa beraktivitas di bawah sinar matahari atau kapan kita harus berlindung di balik beton. \nKalian! Kalian semua! Kalian memperlakukanku seperti orang gila, Rayvan si Gila! \nTapi apa kalian pernah sekali saja memikirkannya secara serius ... kalau kita punya dua matahari? \nDua matahari! Dua matahari untuk melenyapkan semua bayangan dari Talos-II! Bayangan yang digunakan untuk sembunyi! \nTanpa tempat persembunyian, dosa takkan ada lagi! Pertikaian akan berakhir! Aggelos akan lenyap ...! \nBahkan “rekan-rekan” bodohku pun akan musnah! Takkan ada lagi Landbreaker! \nAPA KALIAN MENDENGARKANKU? \nTentu saja kalian mendengarkan! Kalian selalu mendengarkan, tapi kalian sama saja seperti mereka. \nKalian bersembunyi di kota nomaden raksasa bernama Simonch itu ... kalian bersembunyi di balik hukum dan ketentuan Kesepakatan Sentrapolis .... \nTAPI BEGITU BANYAK PERANG YANG TERJADI! BEGITU BANYAK YANG TELAH TEWAS— \nTapi kalian! Kalian semua! Tak satu pun di antara kalian yang percaya! Hanya matahari yang bisa memberi kita cahaya! \nCahaya yang hangat ... indah ... dan mampu memusnahkan segalanya! \nINI HARUS BERAKHIR! INI PASTI AKAN BERAKHIR! \nIni akan jadi malam gelap terakhir sebelum fajar menyingsing. \nAkan kuciptakan dunia tanpa kegelapan! Tanpa bayangan! Tanpa sudut mati! Tanpa “penyelamat” yang berkeliaran di kegelapan! \nAAAHHH ... Aku paham! AKU PAHAM SEKARANG! Matahari baru! Lebih terang! Lebih hangat! \nKalian! Kalian semua! Kalian akan berterima kasih kepadaku! KALIAN AKAN BERSYUKUR! \nUcapkan selamat tinggal, Sentrapolis. Ucapkan salam perpisahanmu, Talos T .... \n—Pidato siaran yang belum rampung, diserahkan ke Arsip Biro Sekuriti UWST oleh Magdaline Kryukova",
+    "decoDesc": "Senjata standar yang dikembangkan oleh Triglava Armoury. Konstruksinya sederhana, mudah diproduksi, dan harganya terjangkau. Ukiran pada senjata ini menunjukkan riwayat pengabdian berjasa si pemakai bersama Penjaga Pekerja.",
+    "skills": [
+      {
+        "name": "Strength [M]",
+        "description": "Strength <@ba.vup>+{str}</>"
+      },
+      {
+        "name": "Efisiensi ULT [M]",
+        "description": "Efisiensi Perolehan Ultimate <@ba.vup>+{usgs:0.0%}</>"
+      },
+      {
+        "name": "Assault: Total Support",
+        "description": "Atribut Sekunder <@ba.vup>+{second_attr_up:0.0%}</>.\nSaat si pemakai mengakibatkan <#ba.noguard>Vulnerability</> atau <#ba.spellinflict>Arts Infliction</> kepada musuh, seluruh tim akan mendapatkan Physical DMG dan Arts DMG Dealt <@ba.vup>+{dmg_up:0.0%}</> selama {duration:0} dtk.\n<@ba.info>Efek ini tidak bisa ditumpuk.</>"
+      }
+    ]
+  },
   "tarr11": {
     "name": "Tarr 11",
     "description": "LOG A: Mayday. Mayday. Siapa saja, tolong jawab. Aku penyintas dari tim survei Endfield di ... [SUARA STATIS] ... Zona Hawar. Kami diserang Blightmorph ... [SUARA STATIS] ... perangkat komunikasi jarak jauh nonaktif. Kami akan terus menyiarkan data posisi di saluran ini. Ini panggilan darurat! Tolong jawab! Mayday!\n\nLOG B: Enam jam telah berlalu tanpa jawaban. Sepertinya kami sendirian. Peralatan standar tim ... tak bisa digunakan karena Hawar. Kami butuh senjata baru untuk keluar dari sini. Kami memang belajar banyak cara dari buku panduan bertahan hidup itu, tapi menurutku batu tajam dan suar sinyal tak akan mempan untuk mengusir kawanan Landbreaker itu.\n\nLOG C: Aku baru saja menemukan sesuatu. Kreativitas memang kelebihanku! Ada kerusakan pada sistem penerbangan drone UAV kami dan aku baru sadar bahwa bilah rotornya bisa dilepas dan dipasang pada tripod instrumen geodetik .... Baling-baling rotor itu terbuat dari logam campuran yang cukup kuat dan tepiannya lumayan tajam. Alat ini bisa digunakan untuk sementara waktu.\n\nLOG D: Kami ... ternyata berhasil menghalau sesuatu yang menghalangi jalan kami. Korban di pihak kami ... tak banyak. Talos sialan, tak pernah kusangka senjata darurat ini berfungsi dengan baik! Mestinya kami bisa keluar dari Zona Hawar ini setelah berjalan setengah hari. Mestinya tim kami bisa cukup dekat dengan permukiman Kartel dan bisa dapat bantuan! Kuharap mereka tak akan memperdaya kami dengan tagihan yang tinggi nilainya ....\n\nLOG E: Aku sudah menyelesaikan gambar dan desainnya sambil beristirahat di ranjang. Semoga pedang ini bisa menghibur pak tua rewel yang menjaga gudang senjata itu. Aku kehilangan dua jariku sendiri gara-gara benda itu. Semoga hasilnya sepadan dengan pengorbananku.",
@@ -1610,25 +1629,6 @@
       {
         "name": "Assault: Vision for Tomorrow",
         "description": "Saat memasuki pertarungan, seluruh tim akan mendapatkan buff <@ba.key>Dream Striving</> yang akan memberikan DMG Dealt <@ba.vup>+{dmg_up:0.0%}</>, Intensitas Arts <@ba.vup>+{phy_spell_up:0}</>, dan DEF <@ba.vup>+{def_up:0.0%}</> kepada tim selama {duration:0} dtk. Saat <@ba.key>Dream Striving</> berakhir, si pemakai akan memulihkan HP seluruh tim sebesar <@ba.heal>{hp_up_c:0}</>.\n<@ba.info>Efek yang namanya sama tidak bisa ditumpuk.</>"
-      }
-    ]
-  },
-  "starOfTomorrow": {
-    "name": "Star of Tomorrow",
-    "description": "",
-    "decoDesc": "",
-    "skills": [
-      {
-        "name": "Strength [M]",
-        "description": "Strength <@ba.vup>+{str}</>"
-      },
-      {
-        "name": "Efisiensi ULT [M]",
-        "description": "Efisiensi Perolehan Ultimate <@ba.vup>+{usgs:0.0%}</>"
-      },
-      {
-        "name": "Assault: Total Support",
-        "description": ""
       }
     ]
   }

@@ -35,6 +35,10 @@
           "id": "item_equip_t4_suit_atb01_body_06",
           "t": [
             [
+              "Agi",
+              3
+            ],
+            [
               "UltimateSpGainScalar",
               3
             ]
@@ -44,6 +48,10 @@
           "id": "item_equip_t4_suit_atb01_hand_04",
           "t": [
             [
+              "Agi",
+              3
+            ],
+            [
               "UltimateSpGainScalar",
               3
             ]
@@ -52,6 +60,10 @@
         "acc1": {
           "id": "item_equip_t4_parts_wuling02_edc_02",
           "t": [
+            [
+              "Agi",
+              3
+            ],
             [
               "UltimateSpGainScalar",
               3
@@ -107,6 +119,14 @@
           "id": "item_equip_t4_suit_atb01_edc_07",
           "t": [
             [
+              "Agi",
+              3
+            ],
+            [
+              "Str",
+              3
+            ],
+            [
               "Sub",
               3
             ]
@@ -116,6 +136,10 @@
           "id": "item_equip_t4_suit_usp02_edc_06",
           "t": [
             [
+              "Str",
+              3
+            ],
+            [
               "UltimateSpGainScalar",
               3
             ]
@@ -123,10 +147,62 @@
         }
       },
       {
-        "body": "item_equip_t4_suit_atb01_body_06",
-        "arm": "item_equip_t4_suit_atb01_hand_04",
-        "acc1": "item_equip_t4_suit_atb01_edc_07",
-        "acc2": "item_equip_t4_suit_atb01_edc_07"
+        "body": {
+          "id": "item_equip_t4_suit_atb01_body_06",
+          "t": [
+            [
+              "Agi",
+              3
+            ],
+            [
+              "Str",
+              3
+            ],
+            [
+              "UltimateSpGainScalar",
+              3
+            ]
+          ]
+        },
+        "arm": {
+          "id": "item_equip_t4_suit_atb01_hand_04",
+          "t": [
+            [
+              "Agi",
+              3
+            ],
+            [
+              "Str",
+              3
+            ],
+            [
+              "UltimateSpGainScalar",
+              3
+            ]
+          ]
+        },
+        "acc1": {
+          "id": "item_equip_t4_parts_wuling02_edc_02",
+          "t": [
+            [
+              "Agi",
+              3
+            ],
+            [
+              "UltimateSpGainScalar",
+              3
+            ]
+          ]
+        },
+        "acc2": {
+          "id": "item_equip_t4_suit_atb01_edc_08",
+          "t": [
+            [
+              "OriginiumArts",
+              3
+            ]
+          ]
+        }
       }
     ]
   },
@@ -152,7 +228,7 @@
       },
       {
         "id": "whiteNightNova",
-        "lvl": 80,
+        "lvl": 90,
         "terms": [
           "attr_main",
           "attr_physpell",
@@ -184,6 +260,10 @@
           "t": [
             [
               "Will",
+              3
+            ],
+            [
+              "Str",
               3
             ],
             [
@@ -228,6 +308,10 @@
               3
             ],
             [
+              "Str",
+              3
+            ],
+            [
               "CrystAndPulseDamageIncrease",
               3
             ]
@@ -238,6 +322,10 @@
           "t": [
             [
               "Will",
+              3
+            ],
+            [
+              "Str",
               3
             ],
             [
@@ -766,18 +854,14 @@
           ]
         },
         "arm": {
-          "id": "item_equip_t4_suit_spellburst_hand_01",
+          "id": "item_equip_t4_parts_wuling02_hand_06",
           "t": [
             [
               "Agi",
               3
             ],
             [
-              "Will",
-              3
-            ],
-            [
-              "OriginiumArts",
+              "FireAndNaturalDamageIncrease",
               3
             ]
           ]
@@ -800,18 +884,18 @@
           ]
         },
         "acc2": {
-          "id": "item_equip_t4_suit_usp02_edc_05",
+          "id": "item_equip_t4_suit_spellburst_edc_01",
           "t": [
-            [
-              "Will",
-              3
-            ],
             [
               "Agi",
               3
             ],
             [
-              "UltimateSpGainScalar",
+              "Will",
+              3
+            ],
+            [
+              "OriginiumArts",
               3
             ]
           ]
@@ -841,7 +925,7 @@
       },
       {
         "id": "jet",
-        "lvl": 90,
+        "lvl": 80,
         "terms": [
           "attr_main",
           "attr_atk",
@@ -945,7 +1029,7 @@
           ]
         },
         "acc2": {
-          "id": "item_equip_t4_suit_usp02_edc_03",
+          "id": "item_equip_t4_suit_usp02_edc_05",
           "t": [
             [
               "Will",
@@ -999,7 +1083,7 @@
           ]
         },
         "acc2": {
-          "id": "item_equip_t4_suit_usp02_edc_05",
+          "id": "item_equip_t4_suit_usp02_edc_03",
           "t": [
             [
               "Will",
@@ -1068,7 +1152,7 @@
             ],
             [
               "Wisd",
-              1
+              3
             ],
             [
               "UltimateSpGainScalar",
@@ -1105,8 +1189,12 @@
       },
       {
         "body": {
-          "id": "item_equip_t4_suit_usp02_body_03",
+          "id": "item_equip_t4_suit_burst01_body_02",
           "t": [
+            [
+              "Wisd",
+              3
+            ],
             [
               "Will",
               3
@@ -1118,40 +1206,52 @@
           ]
         },
         "arm": {
-          "id": "item_equip_t4_suit_usp02_hand_03",
+          "id": "item_equip_t4_suit_burst01_hand_02",
           "t": [
+            [
+              "Wisd",
+              3
+            ],
             [
               "Will",
               3
             ],
             [
-              "UltimateSpGainScalar",
+              "AllSkillDamageIncrease",
               3
             ]
           ]
         },
         "acc1": {
-          "id": "item_equip_t4_suit_usp02_edc_03",
+          "id": "item_equip_t4_suit_burst01_edc_03",
           "t": [
             [
-              "Will",
+              "Wisd",
               3
             ],
             [
-              "UltimateSpGainScalar",
+              "Will",
+              2
+            ],
+            [
+              "FireAndNaturalDamageIncrease",
               3
             ]
           ]
         },
         "acc2": {
-          "id": "item_equip_t4_suit_usp02_edc_04",
+          "id": "item_equip_t4_suit_heal01_edc_03",
           "t": [
             [
               "Will",
               3
             ],
             [
-              "Sub",
+              "Wisd",
+              3
+            ],
+            [
+              "Main",
               3
             ]
           ]
@@ -1159,7 +1259,7 @@
       },
       {
         "body": {
-          "id": "item_equip_t4_suit_usp02_body_04",
+          "id": "item_equip_t4_suit_fire_natr01_body_02",
           "t": [
             [
               "Wisd",
@@ -1170,13 +1270,47 @@
               3
             ],
             [
-              "Sub",
+              "FireAndNaturalDamageIncrease",
               3
             ]
           ]
         },
         "arm": {
-          "id": "item_equip_t4_suit_usp02_hand_03",
+          "id": "item_equip_t4_suit_fire_natr01_hand_04",
+          "t": [
+            [
+              "Wisd",
+              3
+            ],
+            [
+              "Will",
+              3
+            ],
+            [
+              "FireAndNaturalDamageIncrease",
+              3
+            ]
+          ]
+        },
+        "acc1": {
+          "id": "item_equip_t4_suit_fire_natr01_edc_04",
+          "t": [
+            [
+              "Wisd",
+              3
+            ],
+            [
+              "Will",
+              3
+            ],
+            [
+              "AllSkillDamageIncrease",
+              3
+            ]
+          ]
+        },
+        "acc2": {
+          "id": "item_equip_t4_suit_heal01_edc_03",
           "t": [
             [
               "Will",
@@ -1187,33 +1321,7 @@
               3
             ],
             [
-              "UltimateSpGainScalar",
-              3
-            ]
-          ]
-        },
-        "acc1": {
-          "id": "item_equip_t4_suit_usp02_edc_04",
-          "t": [
-            [
-              "Will",
-              3
-            ],
-            [
-              "Sub",
-              3
-            ]
-          ]
-        },
-        "acc2": {
-          "id": "item_equip_t4_suit_usp02_edc_04",
-          "t": [
-            [
-              "Will",
-              3
-            ],
-            [
-              "Sub",
+              "Main",
               3
             ]
           ]
@@ -1286,6 +1394,10 @@
         "body": {
           "id": "item_equip_t4_suit_atb01_body_05",
           "t": [
+            [
+              "Wisd",
+              3
+            ],
             [
               "Agi",
               3
@@ -2142,6 +2254,10 @@
               3
             ],
             [
+              "Str",
+              3
+            ],
+            [
               "CrystAndPulseDamageIncrease",
               3
             ]
@@ -2295,6 +2411,10 @@
               3
             ],
             [
+              "Str",
+              3
+            ],
+            [
               "NormalSkillEfficiency",
               3
             ]
@@ -2324,21 +2444,21 @@
         ]
       },
       {
+        "id": "stanzaOfMemorials",
+        "lvl": 80,
+        "terms": [
+          "attr_wisd",
+          "attr_atk",
+          "ult"
+        ]
+      },
+      {
         "id": "oblivion",
         "lvl": 90,
         "terms": [
           "attr_wisd",
           "attr_magicdam",
           "ult"
-        ]
-      },
-      {
-        "id": "chivalricVirtues",
-        "lvl": 80,
-        "terms": [
-          "attr_will",
-          "attr_hp",
-          "heal"
         ]
       }
     ],
@@ -2479,6 +2599,10 @@
           "t": [
             [
               "Str",
+              3
+            ],
+            [
+              "Will",
               3
             ],
             [
@@ -2667,6 +2791,10 @@
           "t": [
             [
               "Agi",
+              3
+            ],
+            [
+              "Str",
               3
             ],
             [
@@ -2949,6 +3077,10 @@
           "id": "item_equip_t4_suit_usp02_edc_03",
           "t": [
             [
+              "Will",
+              3
+            ],
+            [
               "UltimateSpGainScalar",
               3
             ]
@@ -2957,6 +3089,10 @@
         "acc2": {
           "id": "item_equip_t4_suit_usp02_edc_03",
           "t": [
+            [
+              "Will",
+              3
+            ],
             [
               "UltimateSpGainScalar",
               3
@@ -2966,7 +3102,7 @@
       },
       {
         "body": {
-          "id": "item_equip_t4_parts_wuling01_body_02",
+          "id": "item_equip_t4_suit_phy01_body_01",
           "t": [
             [
               "UltimateSpGainScalar",
@@ -2975,7 +3111,7 @@
           ]
         },
         "arm": {
-          "id": "item_equip_t4_suit_usp02_hand_02",
+          "id": "item_equip_t4_suit_usp02_hand_03",
           "t": [
             [
               "UltimateSpGainScalar",
@@ -2984,19 +3120,19 @@
           ]
         },
         "acc1": {
-          "id": "item_equip_t4_suit_usp02_edc_03",
+          "id": "item_equip_t4_suit_phy01_edc_01",
           "t": [
             [
-              "UltimateSpGainScalar",
+              "OriginiumArts",
               3
             ]
           ]
         },
         "acc2": {
-          "id": "item_equip_t4_suit_usp02_edc_03",
+          "id": "item_equip_t4_suit_phy01_edc_01",
           "t": [
             [
-              "UltimateSpGainScalar",
+              "OriginiumArts",
               3
             ]
           ]
@@ -3338,6 +3474,10 @@
               3
             ],
             [
+              "Will",
+              3
+            ],
+            [
               "CrystAndPulseDamageIncrease",
               3
             ]
@@ -3454,7 +3594,7 @@
     "weapons": [
       {
         "id": "valiant",
-        "lvl": 80,
+        "lvl": 90,
         "terms": [
           "attr_agi",
           "attr_phydam",
@@ -3533,52 +3673,6 @@
             ]
           ]
         },
-        "arm": "item_equip_t4_suit_phy01_hand_02",
-        "acc1": {
-          "id": "item_equip_t4_suit_phy01_edc_03",
-          "t": [
-            [
-              "Agi",
-              3
-            ],
-            [
-              "Str",
-              3
-            ],
-            [
-              "PhysicalDamageIncrease",
-              3
-            ]
-          ]
-        },
-        "acc2": {
-          "id": "item_equip_t4_suit_phy01_edc_03",
-          "t": [
-            [
-              "Agi",
-              3
-            ],
-            [
-              "Str",
-              3
-            ],
-            [
-              "PhysicalDamageIncrease",
-              3
-            ]
-          ]
-        }
-      },
-      {
-        "body": {
-          "id": "item_equip_t4_suit_atk02_body_02",
-          "t": [
-            [
-              "UltimateSpGainScalar",
-              3
-            ]
-          ]
-        },
         "arm": {
           "id": "item_equip_t4_suit_usp02_hand_04",
           "t": [
@@ -3610,6 +3704,72 @@
             ],
             [
               "UltimateSpGainScalar",
+              3
+            ]
+          ]
+        }
+      },
+      {
+        "body": {
+          "id": "item_equip_t4_suit_atk02_body_02",
+          "t": [
+            [
+              "Agi",
+              3
+            ],
+            [
+              "Str",
+              3
+            ],
+            [
+              "UltimateSpGainScalar",
+              3
+            ]
+          ]
+        },
+        "arm": {
+          "id": "item_equip_t4_suit_phy01_hand_02",
+          "t": [
+            [
+              "Agi",
+              3
+            ],
+            [
+              "UltimateSkillEfficiency",
+              3
+            ]
+          ]
+        },
+        "acc1": {
+          "id": "item_equip_t4_suit_phy01_edc_03",
+          "t": [
+            [
+              "Agi",
+              3
+            ],
+            [
+              "Str",
+              3
+            ],
+            [
+              "PhysicalDamageIncrease",
+              3
+            ]
+          ]
+        },
+        "acc2": {
+          "id": "item_equip_t4_suit_phy01_edc_03",
+          "t": [
+            [
+              "Agi",
+              3
+            ],
+            [
+              "Str",
+              3
+            ],
+            [
+              "PhysicalDamageIncrease",
               3
             ]
           ]
@@ -3650,6 +3810,90 @@
     "equips": [
       {
         "body": {
+          "id": "item_equip_t4_suit_atb01_body_07",
+          "t": [
+            [
+              "UltimateSpGainScalar",
+              3
+            ]
+          ]
+        },
+        "arm": {
+          "id": "item_equip_t4_suit_atb01_hand_05",
+          "t": [
+            [
+              "UltimateSpGainScalar",
+              3
+            ]
+          ]
+        },
+        "acc1": {
+          "id": "item_equip_t4_suit_atb01_edc_08",
+          "t": [
+            [
+              "OriginiumArts",
+              3
+            ]
+          ]
+        },
+        "acc2": {
+          "id": "item_equip_t4_suit_usp02_edc_05",
+          "t": [
+            [
+              "UltimateSpGainScalar",
+              3
+            ]
+          ]
+        }
+      },
+      {
+        "body": {
+          "id": "item_equip_t4_suit_atb01_body_07",
+          "t": [
+            [
+              "UltimateSpGainScalar",
+              3
+            ]
+          ]
+        },
+        "arm": {
+          "id": "item_equip_t4_suit_atb01_hand_05",
+          "t": [
+            [
+              "UltimateSpGainScalar",
+              3
+            ]
+          ]
+        },
+        "acc1": {
+          "id": "item_equip_t4_suit_atb01_edc_08",
+          "t": [
+            [
+              "Will",
+              3
+            ],
+            [
+              "OriginiumArts",
+              3
+            ]
+          ]
+        },
+        "acc2": {
+          "id": "item_equip_t4_suit_atb01_edc_08",
+          "t": [
+            [
+              "Will",
+              3
+            ],
+            [
+              "OriginiumArts",
+              3
+            ]
+          ]
+        }
+      },
+      {
+        "body": {
           "id": "item_equip_t4_suit_atb01_body_05",
           "t": [
             [
@@ -3677,34 +3921,6 @@
             ]
           ]
         }
-      },
-      {
-        "body": "item_equip_t4_suit_attri01_body_04",
-        "arm": "item_equip_t4_suit_atb01_hand_02",
-        "acc1": "item_equip_t4_suit_atb01_edc_05",
-        "acc2": "item_equip_t4_suit_atb01_edc_05"
-      },
-      {
-        "body": {
-          "id": "item_equip_t4_suit_atb01_body_05",
-          "t": [
-            [
-              "UltimateSpGainScalar",
-              3
-            ]
-          ]
-        },
-        "arm": {
-          "id": "item_equip_t4_suit_atb01_hand_03",
-          "t": [
-            [
-              "UltimateSpGainScalar",
-              3
-            ]
-          ]
-        },
-        "acc1": "item_equip_t4_parts_wuling02_edc_02",
-        "acc2": "item_equip_t4_suit_atb01_edc_05"
       }
     ]
   },
@@ -3964,10 +4180,10 @@
         ]
       },
       {
-        "id": "rapidAscent",
+        "id": "gloriousMemory",
         "lvl": 90,
         "terms": [
-          "attr_main",
+          "attr_agi",
           "attr_crirate",
           "ult"
         ]
@@ -3999,8 +4215,24 @@
       {
         "body": "item_equip_t4_suit_phy01_body_01",
         "arm": "item_equip_t4_suit_usp02_hand_01",
-        "acc1": "item_equip_t4_suit_usp02_edc_06",
-        "acc2": "item_equip_t4_suit_usp02_edc_06"
+        "acc1": {
+          "id": "item_equip_t4_suit_usp02_edc_06",
+          "t": [
+            [
+              "UltimateSpGainScalar",
+              3
+            ]
+          ]
+        },
+        "acc2": {
+          "id": "item_equip_t4_suit_usp02_edc_06",
+          "t": [
+            [
+              "UltimateSpGainScalar",
+              3
+            ]
+          ]
+        }
       },
       {
         "body": "item_equip_t4_suit_usp02_body_03",
@@ -4013,15 +4245,6 @@
   "alesh": {
     "weapons": [
       {
-        "id": "objEdgeOfLightness",
-        "lvl": 80,
-        "terms": [
-          "attr_agi",
-          "attr_atk",
-          "tacafter"
-        ]
-      },
-      {
         "id": "thermiteCutter",
         "lvl": 80,
         "terms": [
@@ -4031,8 +4254,17 @@
         ]
       },
       {
+        "id": "fortmaker",
+        "lvl": 60,
+        "terms": [
+          "attr_wisd",
+          "attr_usp",
+          "spirit"
+        ]
+      },
+      {
         "id": "finchaser30",
-        "lvl": 80,
+        "lvl": 60,
         "terms": [
           "attr_str",
           "attr_icedam",
@@ -4042,22 +4274,22 @@
     ],
     "equips": [
       {
-        "body": "item_equip_t4_parts_wuling01_body_02",
-        "arm": "item_equip_t4_suit_usp02_hand_01",
-        "acc1": "item_equip_t4_parts_wuling01_edc_03",
-        "acc2": "item_equip_t4_parts_wuling01_edc_03"
-      },
-      {
         "body": "item_equip_t4_suit_atb01_body_05",
         "arm": "item_equip_t4_suit_atb01_hand_03",
         "acc1": "item_equip_t4_parts_wuling01_edc_03",
         "acc2": "item_equip_t4_suit_atb01_edc_06"
       },
       {
-        "body": "item_equip_t4_suit_atb01_body_05",
+        "body": "item_equip_t4_parts_wuling01_body_02",
         "arm": "item_equip_t4_suit_atb01_hand_03",
         "acc1": "item_equip_t4_suit_atb01_edc_06",
         "acc2": "item_equip_t4_suit_atb01_edc_06"
+      },
+      {
+        "body": "item_equip_t4_suit_atb01_body_05",
+        "arm": "item_equip_t4_suit_atb01_hand_03",
+        "acc1": "item_equip_t4_suit_atb01_edc_05",
+        "acc2": "item_equip_t4_suit_phy01_edc_02"
       }
     ]
   },
@@ -4083,7 +4315,7 @@
       },
       {
         "id": "whiteNightNova",
-        "lvl": 80,
+        "lvl": 90,
         "terms": [
           "attr_main",
           "attr_physpell",
@@ -4133,12 +4365,12 @@
         ]
       },
       {
-        "id": "beaconOfDuty",
+        "id": "chimericJustice",
         "lvl": 80,
         "terms": [
-          "attr_agi",
+          "attr_str",
           "attr_usp",
-          "keyword"
+          "break"
         ]
       }
     ],
@@ -4288,28 +4520,16 @@
               3
             ],
             [
-              "Agi",
-              3
-            ],
-            [
               "UltimateSpGainScalar",
               3
             ]
           ]
         },
         "arm": {
-          "id": "item_equip_t4_suit_attri01_hand_03",
+          "id": "item_equip_t4_parts_wuling02_hand_02",
           "t": [
             [
-              "Will",
-              3
-            ],
-            [
-              "Agi",
-              3
-            ],
-            [
-              "CrystAndPulseDamageIncrease",
+              "NormalSkillEfficiency",
               3
             ]
           ]
@@ -4417,6 +4637,10 @@
               3
             ],
             [
+              "Str",
+              3
+            ],
+            [
               "UltimateSkillEfficiency",
               3
             ]
@@ -4430,6 +4654,10 @@
               3
             ],
             [
+              "Str",
+              3
+            ],
+            [
               "UltimateSkillEfficiency",
               3
             ]
@@ -4437,13 +4665,41 @@
         }
       },
       {
-        "body": "item_equip_t4_suit_phy01_body_03",
-        "arm": "item_equip_t4_suit_combo_cd01_hand_01",
+        "body": {
+          "id": "item_equip_t4_suit_phy01_body_03",
+          "t": [
+            [
+              "Agi",
+              3
+            ],
+            [
+              "PhysicalDamageIncrease",
+              3
+            ]
+          ]
+        },
+        "arm": {
+          "id": "item_equip_t4_suit_combo_cd01_hand_01",
+          "t": [
+            [
+              "Agi",
+              3
+            ],
+            [
+              "AllSkillDamageIncrease",
+              3
+            ]
+          ]
+        },
         "acc1": {
           "id": "item_equip_t4_suit_combo_cd01_edc_04",
           "t": [
             [
               "Agi",
+              3
+            ],
+            [
+              "Str",
               3
             ],
             [
@@ -4457,6 +4713,10 @@
           "t": [
             [
               "Agi",
+              3
+            ],
+            [
+              "Str",
               3
             ],
             [
@@ -4471,17 +4731,37 @@
           "id": "item_equip_t4_suit_phy01_body_03",
           "t": [
             [
+              "Agi",
+              3
+            ],
+            [
               "PhysicalDamageIncrease",
               3
             ]
           ]
         },
-        "arm": "item_equip_t4_parts_wuling01_hand_01",
+        "arm": {
+          "id": "item_equip_t4_parts_wuling01_hand_01",
+          "t": [
+            [
+              "Agi",
+              3
+            ],
+            [
+              "UltimateSkillEfficiency",
+              3
+            ]
+          ]
+        },
         "acc1": {
           "id": "item_equip_t4_suit_phy01_edc_03",
           "t": [
             [
               "Agi",
+              3
+            ],
+            [
+              "Str",
               3
             ],
             [
@@ -4495,6 +4775,10 @@
           "t": [
             [
               "Agi",
+              3
+            ],
+            [
+              "Str",
               3
             ],
             [
@@ -4527,12 +4811,12 @@
         ]
       },
       {
-        "id": "ancientCanal",
-        "lvl": 80,
+        "id": "phantomPain",
+        "lvl": 90,
         "terms": [
           "attr_str",
           "attr_physpell",
-          "break"
+          "tactic"
         ]
       }
     ],
@@ -4563,10 +4847,6 @@
               3
             ],
             [
-              "Will",
-              3
-            ],
-            [
               "OriginiumArts",
               3
             ]
@@ -4577,10 +4857,6 @@
           "t": [
             [
               "Str",
-              3
-            ],
-            [
-              "Will",
               3
             ],
             [
@@ -4604,150 +4880,37 @@
         }
       },
       {
-        "body": {
-          "id": "item_equip_t4_suit_atk02_body_01",
-          "t": [
-            [
-              "Str",
-              3
-            ],
-            [
-              "Will",
-              3
-            ],
-            [
-              "PhysicalDamageIncrease",
-              3
-            ]
-          ]
-        },
-        "arm": {
-          "id": "item_equip_t4_suit_phy01_hand_01",
-          "t": [
-            [
-              "Str",
-              3
-            ],
-            [
-              "Will",
-              3
-            ],
-            [
-              "PhysicalDamageIncrease",
-              3
-            ]
-          ]
-        },
+        "body": "item_equip_t4_parts_wuling02_body_01",
+        "arm": "item_equip_t4_suit_phy01_hand_03",
         "acc1": {
-          "id": "item_equip_t4_suit_atk02_edc_01",
+          "id": "item_equip_t4_suit_phy01_edc_01",
           "t": [
             [
-              "Str",
-              3
-            ],
-            [
-              "Will",
-              3
-            ],
-            [
-              "PhysicalDamageIncrease",
+              "OriginiumArts",
               3
             ]
           ]
         },
         "acc2": {
-          "id": "item_equip_t4_suit_atk02_edc_01",
+          "id": "item_equip_t4_suit_phy01_edc_01",
           "t": [
             [
-              "Str",
-              3
-            ],
-            [
-              "Will",
-              3
-            ],
-            [
-              "PhysicalDamageIncrease",
+              "OriginiumArts",
               3
             ]
           ]
         }
       },
       {
-        "body": {
-          "id": "item_equip_t4_suit_poise01_body_01",
-          "t": [
-            [
-              "Str",
-              3
-            ],
-            [
-              "Will",
-              3
-            ],
-            [
-              "AttrDamageToBrokenUnitIncrease",
-              3
-            ]
-          ]
-        },
-        "arm": {
-          "id": "item_equip_t4_suit_fire_natr01_hand_01",
-          "t": [
-            [
-              "Str",
-              3
-            ],
-            [
-              "Will",
-              3
-            ],
-            [
-              "OriginiumArts",
-              3
-            ]
-          ]
-        },
-        "acc1": {
-          "id": "item_equip_t4_suit_poise01_edc_02",
-          "t": [
-            [
-              "Str",
-              3
-            ],
-            [
-              "OriginiumArts",
-              3
-            ]
-          ]
-        },
-        "acc2": {
-          "id": "item_equip_t4_suit_poise01_edc_02",
-          "t": [
-            [
-              "Str",
-              3
-            ],
-            [
-              "OriginiumArts",
-              3
-            ]
-          ]
-        }
+        "body": "item_equip_t4_parts_wuling02_body_01",
+        "arm": "item_equip_t4_suit_crush_fracture_hand_01",
+        "acc1": "item_equip_t4_suit_crush_fracture_edc_01",
+        "acc2": "item_equip_t4_suit_crush_fracture_edc_01"
       }
     ]
   },
   "perlica": {
     "weapons": [
-      {
-        "id": "stanzaOfMemorials",
-        "lvl": 80,
-        "terms": [
-          "attr_wisd",
-          "attr_atk",
-          "ult"
-        ]
-      },
       {
         "id": "wildWanderer",
         "lvl": 80,
@@ -4765,6 +4928,15 @@
           "attr_magicdam",
           "ult"
         ]
+      },
+      {
+        "id": "detonationUnit",
+        "lvl": 90,
+        "terms": [
+          "attr_main",
+          "attr_physpell",
+          "burst"
+        ]
       }
     ],
     "equips": [
@@ -4775,6 +4947,10 @@
           "id": "item_equip_t4_suit_combo_cd01_edc_03",
           "t": [
             [
+              "Wisd",
+              3
+            ],
+            [
               "OriginiumArts",
               3
             ]
@@ -4783,6 +4959,72 @@
         "acc2": {
           "id": "item_equip_t4_suit_combo_cd01_edc_03",
           "t": [
+            [
+              "Wisd",
+              3
+            ],
+            [
+              "OriginiumArts",
+              3
+            ]
+          ]
+        }
+      },
+      {
+        "body": {
+          "id": "item_equip_t4_suit_combo_cd01_body_02",
+          "t": [
+            [
+              "Wisd",
+              3
+            ],
+            [
+              "OriginiumArts",
+              3
+            ]
+          ]
+        },
+        "arm": {
+          "id": "item_equip_t4_suit_pulse_cryst01_hand_01",
+          "t": [
+            [
+              "Wisd",
+              3
+            ],
+            [
+              "CrystAndPulseDamageIncrease",
+              3
+            ]
+          ]
+        },
+        "acc1": {
+          "id": "item_equip_t4_suit_combo_cd01_edc_03",
+          "t": [
+            [
+              "Wisd",
+              3
+            ],
+            [
+              "Will",
+              3
+            ],
+            [
+              "OriginiumArts",
+              3
+            ]
+          ]
+        },
+        "acc2": {
+          "id": "item_equip_t4_suit_combo_cd01_edc_03",
+          "t": [
+            [
+              "Wisd",
+              3
+            ],
+            [
+              "Will",
+              3
+            ],
             [
               "OriginiumArts",
               3
@@ -4793,14 +5035,32 @@
       {
         "body": "item_equip_t4_parts_wuling01_body_02",
         "arm": "item_equip_t4_suit_combo_cd01_hand_02",
-        "acc1": "item_equip_t4_suit_combo_cd01_edc_03",
-        "acc2": "item_equip_t4_suit_combo_cd01_edc_03"
-      },
-      {
-        "body": "item_equip_t4_suit_pulse_cryst01_body_01",
-        "arm": "item_equip_t4_suit_pulse_cryst01_hand_01",
-        "acc1": "item_equip_t4_suit_pulse_cryst01_edc_02",
-        "acc2": "item_equip_t4_suit_pulse_cryst01_edc_02"
+        "acc1": {
+          "id": "item_equip_t4_suit_combo_cd01_edc_03",
+          "t": [
+            [
+              "Wisd",
+              3
+            ],
+            [
+              "OriginiumArts",
+              3
+            ]
+          ]
+        },
+        "acc2": {
+          "id": "item_equip_t4_suit_combo_cd01_edc_03",
+          "t": [
+            [
+              "Wisd",
+              3
+            ],
+            [
+              "OriginiumArts",
+              3
+            ]
+          ]
+        }
       }
     ]
   },
@@ -4808,7 +5068,7 @@
     "weapons": [
       {
         "id": "formerFinery",
-        "lvl": 80,
+        "lvl": 90,
         "terms": [
           "attr_will",
           "attr_hp",
@@ -4825,21 +5085,115 @@
         ]
       },
       {
-        "id": "exemplar",
+        "id": "seekerOfDarkLung",
         "lvl": 80,
         "terms": [
-          "attr_main",
-          "attr_atk",
-          "tactic"
+          "attr_str",
+          "attr_usp",
+          "burst"
         ]
       }
     ],
     "equips": [
       {
+        "body": {
+          "id": "item_equip_t4_suit_heal01_body_01",
+          "t": [
+            [
+              "Str",
+              3
+            ],
+            [
+              "Will",
+              3
+            ],
+            [
+              "HealOutputIncrease",
+              3
+            ]
+          ]
+        },
+        "arm": {
+          "id": "item_equip_t4_suit_heal01_hand_01",
+          "t": [
+            [
+              "Str",
+              3
+            ],
+            [
+              "Will",
+              3
+            ],
+            [
+              "UltimateSpGainScalar",
+              3
+            ]
+          ]
+        },
+        "acc1": {
+          "id": "item_equip_t4_suit_heal01_edc_01",
+          "t": [
+            [
+              "Str",
+              3
+            ],
+            [
+              "Will",
+              3
+            ],
+            [
+              "equip_attr_all_damage_taken_scalar",
+              3
+            ]
+          ]
+        },
+        "acc2": {
+          "id": "item_equip_t4_suit_usp02_edc_06",
+          "t": [
+            [
+              "Str",
+              3
+            ],
+            [
+              "Will",
+              3
+            ],
+            [
+              "UltimateSpGainScalar",
+              3
+            ]
+          ]
+        }
+      },
+      {
         "body": "item_equip_t4_suit_heal01_body_01",
         "arm": "item_equip_t4_suit_heal01_hand_02",
-        "acc1": "item_equip_t4_suit_heal01_edc_04",
-        "acc2": "item_equip_t4_suit_heal01_edc_04"
+        "acc1": {
+          "id": "item_equip_t4_suit_heal01_edc_04",
+          "t": [
+            [
+              "Will",
+              3
+            ],
+            [
+              "HealOutputIncrease",
+              3
+            ]
+          ]
+        },
+        "acc2": {
+          "id": "item_equip_t4_suit_heal01_edc_04",
+          "t": [
+            [
+              "Will",
+              3
+            ],
+            [
+              "HealOutputIncrease",
+              3
+            ]
+          ]
+        }
       },
       {
         "body": {
@@ -4898,12 +5252,6 @@
             ]
           ]
         }
-      },
-      {
-        "body": "item_equip_t4_suit_heal01_body_01",
-        "arm": "item_equip_t4_suit_heal01_hand_01",
-        "acc1": "item_equip_t4_suit_heal01_edc_04",
-        "acc2": "item_equip_t4_suit_heal01_edc_04"
       }
     ]
   },
@@ -4939,7 +5287,15 @@
     ],
     "equips": [
       {
-        "body": "item_equip_t4_suit_fire_natr01_body_01",
+        "body": {
+          "id": "item_equip_t4_suit_fire_natr01_body_01",
+          "t": [
+            [
+              "FireAndNaturalDamageIncrease",
+              3
+            ]
+          ]
+        },
         "arm": "item_equip_t4_suit_poise01_hand_01",
         "acc1": {
           "id": "item_equip_t4_suit_fire_natr01_edc_01",
@@ -4969,8 +5325,27 @@
         }
       },
       {
+        "body": "item_equip_t4_suit_fire_natr01_body_01",
+        "arm": "item_equip_t4_suit_criti01_hand_01",
+        "acc1": "item_equip_t4_suit_fire_natr01_edc_01",
+        "acc2": "item_equip_t4_suit_fire_natr01_edc_01"
+      },
+      {
         "body": {
           "id": "item_equip_t4_suit_fire_natr01_body_01",
+          "t": [
+            [
+              "Str",
+              3
+            ],
+            [
+              "FireAndNaturalDamageIncrease",
+              3
+            ]
+          ]
+        },
+        "arm": {
+          "id": "item_equip_t4_suit_attri01_hand_01",
           "t": [
             [
               "FireAndNaturalDamageIncrease",
@@ -4978,7 +5353,6 @@
             ]
           ]
         },
-        "arm": "item_equip_t4_suit_attri01_hand_01",
         "acc1": {
           "id": "item_equip_t4_suit_fire_natr01_edc_01",
           "t": [
@@ -5013,12 +5387,6 @@
             ]
           ]
         }
-      },
-      {
-        "body": "item_equip_t4_suit_fire_natr01_body_01",
-        "arm": "item_equip_t4_suit_criti01_hand_01",
-        "acc1": "item_equip_t4_suit_fire_natr01_edc_01",
-        "acc2": "item_equip_t4_suit_fire_natr01_edc_01"
       }
     ]
   },
@@ -5035,7 +5403,7 @@
       },
       {
         "id": "chivalricVirtues",
-        "lvl": 80,
+        "lvl": 90,
         "terms": [
           "attr_will",
           "attr_hp",
@@ -5121,6 +5489,10 @@
           "id": "item_equip_t4_suit_usp02_hand_02",
           "t": [
             [
+              "Wisd",
+              3
+            ],
+            [
               "UltimateSpGainScalar",
               3
             ]
@@ -5130,6 +5502,10 @@
           "id": "item_equip_t4_suit_usp02_edc_04",
           "t": [
             [
+              "Will",
+              3
+            ],
+            [
               "Sub",
               3
             ]
@@ -5138,6 +5514,10 @@
         "acc2": {
           "id": "item_equip_t4_suit_usp02_edc_04",
           "t": [
+            [
+              "Will",
+              3
+            ],
             [
               "Sub",
               3
@@ -5146,22 +5526,54 @@
         }
       },
       {
-        "body": "item_equip_t4_parts_wuling01_body_02",
-        "arm": "item_equip_t4_suit_usp02_hand_02",
-        "acc1": {
-          "id": "item_equip_t4_suit_usp02_edc_03",
+        "body": {
+          "id": "item_equip_t4_suit_usp02_body_04",
           "t": [
+            [
+              "Wisd",
+              3
+            ],
+            [
+              "Sub",
+              3
+            ]
+          ]
+        },
+        "arm": {
+          "id": "item_equip_t4_parts_wuling02_hand_01",
+          "t": [
+            [
+              "Wisd",
+              3
+            ],
             [
               "UltimateSpGainScalar",
               3
             ]
           ]
         },
-        "acc2": {
-          "id": "item_equip_t4_suit_usp02_edc_03",
+        "acc1": {
+          "id": "item_equip_t4_suit_usp02_edc_04",
           "t": [
             [
-              "UltimateSpGainScalar",
+              "Will",
+              3
+            ],
+            [
+              "Sub",
+              3
+            ]
+          ]
+        },
+        "acc2": {
+          "id": "item_equip_t4_suit_usp02_edc_04",
+          "t": [
+            [
+              "Will",
+              3
+            ],
+            [
+              "Sub",
               3
             ]
           ]
@@ -5216,7 +5628,15 @@
             ]
           ]
         },
-        "arm": "item_equip_t4_suit_atb01_hand_03",
+        "arm": {
+          "id": "item_equip_t4_suit_atb01_hand_03",
+          "t": [
+            [
+              "UltimateSpGainScalar",
+              3
+            ]
+          ]
+        },
         "acc1": {
           "id": "item_equip_t4_parts_wuling01_edc_03",
           "t": [
@@ -5230,7 +5650,7 @@
       },
       {
         "body": "item_equip_t4_suit_atb01_body_04",
-        "arm": "item_equip_t4_suit_usp02_hand_02",
+        "arm": "item_equip_t4_suit_usp02_hand_01",
         "acc1": "item_equip_t4_suit_atb01_edc_04",
         "acc2": "item_equip_t4_suit_atb01_edc_04"
       }
@@ -5249,7 +5669,7 @@
       },
       {
         "id": "objArtsIdentifier",
-        "lvl": 60,
+        "lvl": 80,
         "terms": [
           "attr_wisd",
           "attr_physpell",
@@ -5257,19 +5677,39 @@
         ]
       },
       {
-        "id": "junctionPoint",
-        "lvl": 80,
+        "id": "stanzaOfMemorials",
+        "lvl": 60,
         "terms": [
           "attr_wisd",
-          "attr_usp",
-          "keyword"
+          "attr_atk",
+          "ult"
         ]
       }
     ],
     "equips": [
       {
-        "body": "item_equip_t4_suit_combo_cd01_body_01",
-        "arm": "item_equip_t4_suit_combo_cd01_hand_02",
+        "body": "item_equip_t4_suit_burst01_body_01",
+        "arm": "item_equip_t4_suit_usp02_hand_01",
+        "acc1": "item_equip_t4_suit_usp02_edc_01",
+        "acc2": "item_equip_t4_suit_usp02_edc_01"
+      },
+      {
+        "body": "item_equip_t4_parts_wuling01_body_02",
+        "arm": "item_equip_t4_suit_usp02_hand_01",
+        "acc1": "item_equip_t4_suit_usp02_edc_01",
+        "acc2": "item_equip_t4_suit_usp02_edc_01"
+      },
+      {
+        "body": {
+          "id": "item_equip_t4_suit_usp02_body_05",
+          "t": [
+            [
+              "UltimateSpGainScalar",
+              3
+            ]
+          ]
+        },
+        "arm": "item_equip_t4_suit_usp02_hand_01",
         "acc1": {
           "id": "item_equip_t4_parts_wuling01_edc_03",
           "t": [
@@ -5279,27 +5719,7 @@
             ]
           ]
         },
-        "acc2": "item_equip_t4_suit_combo_cd01_edc_03"
-      },
-      {
-        "body": "item_equip_t4_suit_atb01_body_05",
-        "arm": "item_equip_t4_suit_atb01_hand_03",
-        "acc1": "item_equip_t4_parts_wuling01_edc_03",
-        "acc2": "item_equip_t4_suit_atb01_edc_02"
-      },
-      {
-        "body": "item_equip_t4_suit_combo_cd01_body_02",
-        "arm": "item_equip_t4_suit_combo_cd01_hand_02",
-        "acc1": {
-          "id": "item_equip_t4_parts_wuling01_edc_03",
-          "t": [
-            [
-              "UltimateSpGainScalar",
-              3
-            ]
-          ]
-        },
-        "acc2": "item_equip_t4_suit_combo_cd01_edc_03"
+        "acc2": "item_equip_t4_suit_usp02_edc_01"
       }
     ]
   },
@@ -5320,7 +5740,7 @@
       },
       {
         "id": "jet",
-        "lvl": 80,
+        "lvl": 90,
         "terms": [
           "attr_main",
           "attr_atk",
@@ -5338,6 +5758,20 @@
       }
     ],
     "equips": [
+      {
+        "body": {
+          "id": "item_equip_t4_suit_phy01_body_04",
+          "t": [
+            [
+              "Will",
+              3
+            ]
+          ]
+        },
+        "arm": "item_equip_t4_suit_phy01_hand_03",
+        "acc1": "item_equip_t4_suit_heal01_edc_03",
+        "acc2": "item_equip_t4_suit_phy01_edc_02"
+      },
       {
         "body": {
           "id": "item_equip_t4_suit_atk02_body_04",
@@ -5409,46 +5843,12 @@
         }
       },
       {
-        "body": "item_equip_t4_suit_atk02_body_04",
-        "arm": "item_equip_t4_suit_phy01_hand_01",
-        "acc1": "item_equip_t4_suit_atk02_edc_01",
-        "acc2": "item_equip_t4_suit_atk02_edc_01"
-      },
-      {
-        "body": {
-          "id": "item_equip_t4_suit_usp02_body_03",
-          "t": [
-            [
-              "UltimateSpGainScalar",
-              3
-            ]
-          ]
-        },
-        "arm": {
-          "id": "item_equip_t4_suit_usp02_hand_03",
-          "t": [
-            [
-              "UltimateSpGainScalar",
-              3
-            ]
-          ]
-        },
-        "acc1": {
-          "id": "item_equip_t4_parts_wuling01_edc_03",
-          "t": [
-            [
-              "UltimateSpGainScalar",
-              3
-            ]
-          ]
-        },
+        "body": "item_equip_t4_suit_usp02_body_03",
+        "arm": "item_equip_t4_suit_usp02_hand_03",
+        "acc1": "item_equip_t4_parts_wuling01_edc_03",
         "acc2": {
           "id": "item_equip_t4_suit_usp02_edc_03",
           "t": [
-            [
-              "Will",
-              3
-            ],
             [
               "UltimateSpGainScalar",
               3

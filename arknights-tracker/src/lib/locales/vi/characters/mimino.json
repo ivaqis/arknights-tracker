@@ -1,0 +1,578 @@
+{
+  "baseInfo": {
+    "tags": [
+      "Bảo Hộ",
+      "Yếu Đuối",
+      "Tăng ST"
+    ],
+    "behaviourHateTags": [
+      "Thời Trang"
+    ],
+    "behaviourUnavailableTags": [],
+    "blocTag": "Đại Công Đoàn Talos II",
+    "expertTags": [
+      "Kỹ Thuật Chiến Đấu",
+      "Hiến pháp"
+    ],
+    "giftPreferTags": [
+      "Lựa Chọn Của Du Khách Võ Lăng"
+    ],
+    "hobbyTags": [
+      "Thể Thao",
+      "Công Nghệ"
+    ],
+    "raceTag": "Feline"
+  },
+  "skills": {
+    "basicAttack": {
+      "name": "Chiến Thuật Cận Chiến",
+      "description": "ĐÒN ĐÁNH THƯỜNG: \nMột đòn tấn công gồm tối đa 5 chuỗi gây <@ba.pd>ST Vật Lý</>. Với cán viên đang điều khiển, <#ba.lastcombo>Đòn Dứt Điểm</> cũng gây <@ba.poise>{poise:0}</> Suy Sụp. \n\nĐÒN BỔ NHÀO: \nĐòn Đánh Thường thi triển trên không trở thành đòn bổ nhào gây <@ba.pd>ST Vật Lý</> cho kẻ địch gần đó. \n\nKẾT LIỄU: \nĐòn Đánh Thường thi triển lên kẻ địch bị Suy Sụp trở thành tấn công kết liễu gây lượng lớn <@ba.pd>ST Vật Lý</> và hồi một phần Điểm KN.",
+      "batkSeq1Multiplier": "Hệ Số Trình Tự Đòn Đánh Thường 1",
+      "batkSeq2Multiplier": "Hệ Số Trình Tự Đòn Đánh Thường 2",
+      "batkSeq3Multiplier": "Hệ Số Trình Tự Đòn Đánh Thường 3",
+      "batkSeq4Multiplier": "Hệ Số Trình Tự Đòn Đánh Thường 4",
+      "batkSeq5Multiplier": "Hệ Số Trình Tự Đòn Đánh Thường 5",
+      "finisherAtkMultiplier": "Hệ Số Đòn Kết Liễu",
+      "diveAtkMultiplier": "Hệ Số Đòn Bổ Nhào"
+    },
+    "battleSkill": {
+      "name": "Chiến Thuật Phản Kích",
+      "description": "KN chiến đấu có 2 đòn khác nhau khi thi triển liên tiếp. KN Chiến Đấu ĐÒN 1 là <@ba.key>Đánh Dấu Khu Vực</>.\n<@ba.key>ĐÒN 1 - Đánh Dấu Khu Vực</>: Tiêu hao <@ba.vup>100</> ĐKN. Mimino ném một <@ba.key>Hộ Vệ Cơ Động</>, tạm thời bám vào mục tiêu. Thi triển kỹ năng này sẽ <#ba.return>hồi</> <@ba.vup>50</> ĐKN và tạm thời đổi KN chiến đấu thành <@ba.key>ĐÒN 2 - Thanh Trừng Khu Vực</>.\nKhi <@ba.key>Hộ Vệ Cơ Động</> bám vào mục tiêu, thi triển KN liên hoàn <@ba.key>Liên Xạ Tập Trung</> có thể cường hóa và kích nổ <@ba.key>Hộ Vệ Cơ Động</>. <@ba.key>Hộ Vệ Cơ Động</> được cường hóa sau đó sẽ phát nổ sau 1,5 giây, tạo một <@ba.key>Vùng Phòng Thủ Vũ Trang</>, gây lượng lớn <@ba.pd>ST Vật Lý</> và áp dụng 1 tầng <#ba.noguard>Trừ Giáp</> lên kẻ địch trong phạm vi ảnh hưởng lớn.\n<@ba.key>ĐÒN 2 - Thanh Trừng Khu Vực</>: Tiêu hao <@ba.vup>50</> ĐKN. Mimino kích nổ <@ba.key>Hộ Vệ Cơ Động</> để tạo một <@ba.key>Vùng Phòng Thủ Tạm Thời</>, gây <@ba.pd>ST Vật Lý</> và áp dụng 1 tầng <#ba.noguard>Trừ Giáp</> lên kẻ địch trong phạm vi ảnh hưởng nhỏ.\nCán viên đi vào <@ba.key>Vùng Phòng Thủ Tạm Thời</> hoặc <@ba.key>Vùng Phòng Thủ Vũ Trang</> sẽ nhận <#ba.guard>Bảo Hộ</> và <#ba.physicalenhance>Tăng ST Vật Lý</>.\n<@ba.info>Nếu Hộ Vệ Cơ Động không đánh trúng kẻ địch, nó sẽ nhanh chóng phát nổ, gây ST Vật Lý và áp dụng 1 tầng Trừ Giáp lên kẻ địch trong phạm vi ảnh hưởng nhỏ, đồng thời tạo một Vùng Phòng Thủ Tạm Thời.</>",
+      "portableDefenderDmgMultiplier": "Hệ Số ST Hộ Vệ Cơ Động",
+      "portableDefenderStagger": "Suy Sụp Hộ Vệ Cơ Động",
+      "baseProtection": "Bảo Hộ Cơ Bản",
+      "basePhysicalAmp": "Tăng Vật Lý Cơ Bản",
+      "enhancedPortableDefenderDmgMultiplier": "Hệ Số ST Hộ Vệ Cơ Động Cường Hóa",
+      "enhancedPortableDefenderProtection": "Bảo Hộ Hộ Vệ Cơ Động Cường Hóa",
+      "enhancedPortableDefenderPhysicalAmp": "Tăng Vật Lý Hộ Vệ Cơ Động Cường Hóa",
+      "tempDefzoneDurationS": "Hiệu Lực Vùng Phòng Thủ TẠM THỜI (giây)",
+      "armedDefzoneDurationS": "Hiệu Lực Vùng Phòng Thủ Vũ Trang (giây)"
+    },
+    "comboSkill": {
+      "name": "Liên Xạ Tập Trung",
+      "description": "KÍCH HOẠT LIÊN HOÀN: Khi áp dụng <#ba.airborne>Hất Tung</>, <#ba.knockdown>Quật Ngã</>, <#ba.frozen>Đông Cứng</> hoặc <#ba.static>Bất Động</> lên kẻ địch đang bị <@ba.key>Hộ Vệ Cơ Động</> bám vào.\nMimino dùng <@ba.key>Súng Gatling \"Hòa Bình\"</> xả đạn liên tục, gây <@ba.pd>ST Vật Lý</>, sau đó cường hóa và bắn rơi <@ba.key>Hộ Vệ Cơ Động</> đang bám trên kẻ địch.",
+      "dmgMultiplier": "Hệ Số ST",
+      "stagger": "Suy Sụp",
+      "ultimateEnergyGain": "Tăng Năng Lượng Tuyệt Kỹ"
+    },
+    "ultimate": {
+      "name": "Hỏa Lực Trực Diện",
+      "description": "Mimino lao về phía trước, Buộc <#ba.airborne>Hất Tung</> và tạm thời áp dụng <#ba.physicalvul>Yếu Hóa Vật Lý</> lên các mục tiêu phía trước. Sau đó, cô dùng <@ba.key>Súng Gatling \"Hòa Bình\"</> xả đạn liên tục, gây <@ba.pd>ST Vật Lý</>. Thuộc tính Ý Chí tăng hiệu quả của <#ba.physicalvul>Yếu Hóa Vật Lý</> nói trên.",
+      "dmgMultiplier": "Hệ Số ST",
+      "stagger": "Suy Sụp",
+      "basePhysicalSusceptibility": "Yếu Hóa Vật Lý Cơ Bản",
+      "durationS": "Hiệu Lực (giây)",
+      "susceptibilityIncreasePerWill": "Tăng Yếu Hóa mỗi Ý Chí",
+      "maxSusceptibilityFromWill": "Yếu Hóa Tối Đa từ Ý Chí"
+    },
+    "indicator": {
+      "levels": [
+        "Sức Mạnh Cán Viên +10.",
+        "Sức Mạnh Cán Viên +15.",
+        "Sức Mạnh Cán Viên +15.",
+        "Sức Mạnh Cán Viên +20."
+      ],
+      "name": "Rèn"
+    },
+    "talent1": {
+      "levels": [
+        "Khi đi vào <@ba.key>Vùng Phòng Thủ Tạm Thời</> và <@ba.key>Vùng Phòng Thủ Vũ Trang</>, cán viên đang điều khiển nhận thêm <@ba.vup>+{DashRecover_scale:0%}</> Hồi Thể Lực.",
+        "Khi đi vào <@ba.key>Vùng Phòng Thủ Tạm Thời</> và <@ba.key>Vùng Phòng Thủ Vũ Trang</>, cán viên đang điều khiển nhận thêm <@ba.vup>+{DashRecover_scale:0%}</> Hồi Thể Lực."
+      ],
+      "name": "Động Viên Trước Chiến Dịch"
+    },
+    "talent2": {
+      "levels": [
+        "<@ba.key>Vùng Phòng Thủ Tạm Thời</> và <@ba.key>Vùng Phòng Thủ Vũ Trang</> cung cấp <#ba.guard>Bảo Hộ</> với hiệu quả tăng thêm <@ba.vup>+{Shelter_scale:0%}</>. Sau khi cán viên rời khỏi <@ba.key>Vùng Phòng Thủ Tạm Thời</> hoặc <@ba.key>Vùng Phòng Thủ Vũ Trang</>, hiệu ứng Vùng Phòng Thủ sẽ tiếp tục duy trì trong <@ba.vup>{delaytime:0.0}</> giây.",
+        "<@ba.key>Vùng Phòng Thủ Tạm Thời</> và <@ba.key>Vùng Phòng Thủ Vũ Trang</> cung cấp <#ba.guard>Bảo Hộ</> với hiệu quả tăng thêm <@ba.vup>+{Shelter_scale:0%}</>. Sau khi cán viên rời khỏi <@ba.key>Vùng Phòng Thủ Tạm Thời</> hoặc <@ba.key>Vùng Phòng Thủ Vũ Trang</>, hiệu ứng Vùng Phòng Thủ sẽ tiếp tục duy trì trong <@ba.vup>{delaytime:0.0}</> giây."
+      ],
+      "name": "Rèn Giũa Chuyên Môn"
+    },
+    "baseSkill1": {
+      "levels": [
+        "Khi phân công vào Buồng Phát Triển, làm chậm Giảm Tâm Trạng của tất cả các cán viên trong đó xuống 10%",
+        "Khi phân công vào Buồng Phát Triển, làm chậm Giảm Tâm Trạng của tất cả các cán viên trong đó đi 14%"
+      ],
+      "name": "Lao Động Là Vinh Quang"
+    },
+    "baseSkill2": {
+      "levels": [
+        "Khi phân công vào Trung Tâm Kiểm Soát, tăng Tái Tạo Tâm Trạng của tất cả các cán viên thêm 12%",
+        "Khi phân công vào Trung Tâm Kiểm Soát, tăng Tái Tạo Tâm Trạng của tất cả các cán viên thêm 16%"
+      ],
+      "name": "Đoàn Kết Làm Nên Chiến Thắng"
+    },
+    "files": {
+      "main": "MẬT DANH: Mimino \nGIỚI TÍNH: Nữ \nNHẬN DẠNG: Đại Công Đoàn Talos II \nNGÀY SINH: 29 Tháng 3 \nCHỦNG TỘC: Feline \n[TÌNH TRẠNG NHIỄM ORIPATHY] \nÂm tính với Oripathy, theo báo cáo kiểm tra y tế. \n\n[KHÁM SỨC KHỎE TỔNG HỢP] \nTHỂ CHẤT: Bình thường \nKN CHIẾN ĐẤU: Xuất sắc \nTƯ DUY CHIẾN THUẬT: Xuất sắc \nĐỒNG HÓA THUẬT PHÁP ORIGINIUM: Bình thường",
+      "humanResources": "Mimino, tên thật là Magdaline Kryukova, trực thuộc Đội Vệ Binh Công Nhân của Đại Công Đoàn Talos II, hiện đã được Ủy Ban Bộ Trưởng Trung Ương phê duyệt cho thực tập tại Tập Đoàn Endfield, hỗ trợ các nhân sự liên quan trong công tác cảnh giới an ninh và tác chiến đặc biệt. \n\nMimino sinh ra tại Thung Lũng IV, sau đó cùng cha mẹ kiến trúc sư chuyển về \"Mat' Gorodov\", Simonch thuộc Đại Công Đoàn Talos-II. Từ nhỏ, cô luôn là học sinh xuất sắc cả về thành tích lẫn hạnh kiểm, và sau này đã trở thành một trong những tinh anh trẻ nhất của Vệ Binh Công Nhân. Dù không được chọn trong kỳ thực tập trước khi lên Mặt Trận Phương Bắc, cô không bỏ cuộc, mà chủ động xin trở lại Thung Lũng IV để tham gia và hỗ trợ công việc thực tập tại Endfield. Qua trò chuyện, chúng tôi nhận thấy Mimino rõ ràng đã biết đến những câu chuyện về Endministrator từ thuở nhỏ. Tuy những câu chuyện ấy có phần... cường điệu, chúng dường như đã trở thành nguồn động lực lớn nhất cho việc học tập và trưởng thành của cô. Có lẽ khi xử lý công việc thường nhật và các mối quan hệ xã hội, cô vẫn chưa chín chắn được như vẻ ngoài trong phòng thi hay trên chiến trường. Ngoài điểm đó ra, Mimino là một chiến binh và người tổ chức hoạt động vô cùng tiềm năng. Chỉ cần mọi người có thể chịu được tính cách thẳng thắn, có phần cố chấp cùng thái độ nghiêm túc quá mức của cô đối với mọi việc, cô chắc chắn sẽ là một người đồng hành đáng tin cậy. \n— Martin Marvin Malen, Trợ Lý, Bộ Phận HR, Tập Đoàn Endfield",
+      "file1": "[Một biên bản được kẹp trong hồ sơ nhân sự của Mimino] \nGiáo quan: Thả lỏng đi, nhóc... Đây chỉ là một buổi hỏi chuyện đơn giản thôi. Không cần phải nghiêm túc như thế. \nMagdaline: Thói quen của tôi rồi, thưa Đội Trưởng. \nGiáo quan: Cũng không cần gọi tôi là Đội Trưởng. Tôi chỉ là một giáo viên bị gọi tới tăng ca đột xuất thôi, còn cô hiện cũng chưa phải thành viên của Đội Vệ Binh Công Nhân. Tôi biết cô đã nộp đơn, nhưng ít nhất lúc này vẫn chưa có gì chắc chắn cả. \nMagdaline: Vâng, thưa thầy. \nGiáo quan: Đến ghi chép cũng phải tự làm... Thôi được rồi. Nào, nói tên, tuổi, thân phận và chuyện cô đã làm đi. \nMagdaline: Magdaline Kryukova, mười sáu tuổi, học sinh. Trong sự kiện lễ hội lần này... tôi đã hỗ trợ Cục An Ninh duy trì trật tự. \nGiáo quan: Biết thế tôi khỏi cần hỏi. Dù sao cô cũng khá nổi tiếng ở trường mà. Chuyện ban ngày đã lên cả trang nhất rồi... \"Duy trì trật tự\", hử? Cô cũng biết lựa lời đấy. \nMagdaline: Thưa thầy, tôi chỉ làm đúng điều mà sổ tay học sinh khuyến khích khi thấy người khác bị bắt nạt. \nGiáo quan: Sổ tay không khuyến khích cô đánh cả ba người đến nhừ tử đâu, Magdaline. Có người thậm chí có thể mang thương tật suốt đời đấy! \nMagdaline: Nhà trường chưa từng dạy tôi phải cố tránh làm đối phương bị thương khi đánh nhau, thưa thầy. \nGiáo quan: Nhưng bạo lực không giải quyết được vấn đề. \nMagdaline: Phổ cập giáo dục mới có thể giải quyết được vấn đề này. Tôi sẽ chờ, thưa thầy. \nGiáo quan: Vậy cô có thể nói cho tôi biết vì sao mình lại dùng đến bạo lực không, Magdaline? \nMagdaline: Vâng, thưa thầy. Những người bị bắt nạt đều từ nơi khác tới đây chỉ để tham dự lễ hội. Hai gã kia chủ động tới gây sự với họ, rõ ràng đã uống rất nhiều. Còn người kia... thầy có thấy kiểu tóc và trang phục của cô ta không? \nGiáo quan: Không thể nhìn bề ngoài mà phán xét người khác, Magdaline. \nMagdaline: Nhưng chẳng phải sự kiện lần này đã quy định rõ những người có hành vi không đứng đắn và ăn mặc nhếch nhác không được phép vào sao? \nGiáo quan: Vậy cô có biết ba người đó là ai không? \nMagdaline: Tôi được phép biết sao, thưa thầy? \nGiáo quan: Thôi bỏ đi. Biết rồi có khi cô lại càng tự hào. \nMagdaline: Chắc chắn là vậy, thưa thầy. Mặc bộ đồng phục này, người ta nhìn qua là biết tôi là học sinh địa phương, nên tôi càng phải làm gương. \nGiáo quan: Vậy để tôi hỏi theo cách khác. Cô thực sự ra tay để giúp người khác, hay chỉ nhân cơ hội trút giận rồi còn thấy thích thú? Nói thật, ở vị trí của tôi, tôi đã gặp không ít học sinh ngoan giống cô - kìm nén bản thân, nhưng lại chất chứa khuynh hướng bạo lực. Có người còn nguy hiểm hơn nhiều. \nMagdaline: Thầy có thể kiểm tra kết quả đánh giá tâm lý của tôi. Nhưng tôi phải thừa nhận rằng tôi thực sự căm ghét cảnh tượng ấy. Tôi ghét việc ban đầu tất cả mọi người xung quanh đều im lặng. Tôi ghét việc những đứa trẻ bị bắt nạt không dám phản kháng. Và tôi ghét nhất là khi ba tên côn đồ đó nói: \"Đám ngoại tỉnh ăn lương thực của Simonch đủ rồi, giờ đến lượt bọn tao thu chút thuế,\" vẫn còn có người đứng bên cạnh cười hùa theo. \nGiáo quan: Vậy tức là cô không chỉ đánh ba người đó thôi, đúng chứ? \nMagdaline: Vâng... Tôi muốn họ hiểu tôi đứng về phía nào. \nGiáo quan: Cô nghĩ mình đang đứng ra vì ai? \nMagdaline: Vì từng người trong số họ. Vì phần \"tốt\" tồn tại trong mỗi người. Dù là do lương tâm hay vì sợ hãi, hành động của tôi sẽ đánh thức phần \"tốt\" ấy. Chỉ khi những phần đó đoàn kết lại với nhau, chúng mới có thể đại diện cho tinh thần của Công Đoàn. \nGiáo quan: Cô nói mình đến từ đâu nhỉ? \nMagdaline: Thung Lũng IV, thưa thầy. \nGiáo quan: Xem ra công tác giáo dục của chúng ta quả thật được phổ cập khá tốt. Hoặc cũng có thể Thung Lũng IV thực sự là một nơi đặc biệt... chuyện này thì tôi đã tự mình trải nghiệm từ lâu rồi. Được, hôm nay hỏi đến đây thôi. Về ký túc xá chờ tin đi. Với cả nhớ kín tiếng một chút trên đường về. \nMagdaline: Nhưng theo quy định, hình phạt của tôi chẳng phải được đưa ra ngay sao? \nGiáo quan: Hình phạt? Tôi có nói đây là buổi xét kỷ luật bao giờ à? À, tôi quên chưa giới thiệu... Tôi là giáo quan của Đội Vệ Binh Công Nhân. Cô đã nộp đơn từ trước, mà đúng lúc lại lên báo, nên tôi được cử tới xem thử rốt cuộc cô là người thế nào. \nMagdaline: Tôi... rất vinh dự. \nGiáo quan: Đây là lần đầu tiên tôi thấy cô phản ứng giống một người bình thường đấy, Magdaline. Hoặc tôi cũng có thể gọi cô bằng mật danh đã nộp trong hồ sơ - \"Mimino\". \nMagdaline: Không vấn đề gì! \nGiáo quan: Cố gắng lên, Mimino. Sang năm sẽ có một cơ hội rất đặc biệt. Nếu thể hiện đủ tốt, cô có thể được tới Mặt Trận Phương Bắc và huấn luyện cùng Hội Lời Thề Thép... Khoan, đó là tin tốt với cô à? \nMagdaline: Khó có tin nào tốt hơn thế, thưa Giáo quan. \nGiáo quan: Cô có thể chết đấy. Rất nhiều người thậm chí còn không dám đi. \nMagdaline: Vậy thì càng là tin tốt, thưa Giáo quan.",
+      "file2": "Có lẽ mọi người cũng từng nghe rồi. Ở những nơi như \"Mat' Gorodov\" Simonch của chúng tôi, trở ngại lớn nhất khiến người ta không thể tận hưởng trọn vẹn tuổi trẻ chẳng phải giọng nói địa phương hay xuất thân giai cấp, mà là... luật chơi bài mỗi nơi một kiểu. Nhiều ký túc xá có thể cãi nhau quanh chuyện này đến tận lúc tốt nghiệp mà vẫn chưa chơi nổi một ván. Cho đến khi Mimino nhúng tay vào. Hồi đó cô ấy đã có biệt danh này rồi, đến mức rất nhiều người chẳng buồn gọi tên thật nữa. Với danh nghĩa cán bộ hội học sinh, cô ấy tập hợp mấy cao thủ chơi bài lại. Cứ như mở hội nghị, cả đám liệt kê từng kiểu chơi trên khắp Terra rồi đem so từng cái một: Ursus, Victoria, đủ cả. Sau đó họ tinh giản, điều chỉnh rồi tổng hợp chúng thành một bộ luật thống nhất. Từ đó, mọi người đều chơi theo bộ luật mới này, rồi chẳng mấy chốc nó phổ biến khắp trường. Nhưng bản thân Mimino lại hoàn toàn không biết chơi bài. Theo lời cô ấy, vì cô ấy \"không thích cảm giác đánh cược\", hơn nữa cũng chẳng thể cảm nhận được thú vui khi đấu trí với người khác. Thực ra, những người thật sự thiết kế bộ luật đó là mấy cao thủ kia. Ừ, tôi cũng là một trong số đó. \nCòn tại sao một đứa xếp gần chót lớp, ngày ngày chỉ biết lêu lổng như tôi lại chịu tham gia ấy à? Thứ nhất, chẳng ai cãi thắng nổi cô ấy. Thứ hai, chẳng ai đánh thắng nổi cô ấy. Tôi dám chắc đến giáo viên trong trường cũng chưa chắc có mấy người thắng nổi cô ấy. Ít nhất là giáo viên thể dục thì không. Cả lớp chúng tôi đều tận mắt chứng kiến rồi. Và đúng vậy, hai năm sau, chuyện cô ấy đánh con trai của một giám sát viên ngay tại lễ hội còn lên cả tiêu đề lớn của năm. Hoàn toàn hợp lý. \nSau khi tốt nghiệp cấp hai, tôi nối nghiệp ông già rồi vào nhà máy làm việc. Về sau nghe mấy anh em mới vào nhà máy kể lại, bộ luật đó đến giờ vẫn còn phổ biến ở trường. Thế nên việc bị Mimino lôi đi dạy cả trường chơi bài có lẽ là một trong số rất ít chuyện thời niên thiếu mà tôi làm không đến nỗi tệ. Sau đó, tôi với cô ấy mất liên lạc. Cô ấy vốn chẳng coi trọng quan hệ bạn học cho lắm. Với cô ấy, dù là bạn học kiểu gì thì hình như cũng chẳng khác nhau bao nhiêu. Tôi cũng chẳng đến mức vì một chuyện cỏn con như vậy mà mang ơn cô ấy. Nhưng ít nhất, dùng thứ mình giỏi nhất để để lại một điều gì đó cho tập thể... Nghĩ kỹ thì cũng không tệ. \n— Annie, bạn học cấp hai của Mimino",
+      "file3": "Bản Ghi Nhớ Về Việc Xét Duyệt Danh Sách Ứng Viên Huấn Luyện Thực Chiến Tiền Tuyến Của Đội Vệ Binh Công Nhân\nĐối tượng: Mimino \nKết luận: Đề nghị tạm thời chưa phê duyệt tư cách tham gia huấn luyện thực chiến, song giữ lại suất đào tạo trọng điểm cho đối tượng. \nThực tập sinh của Đội Vệ Binh Công Nhân mang mật danh \"Mimino\", Magdaline Kryukova, đã đạt thành tích tổng thể xuất sắc trong vòng kiểm tra tư cách lần này, đặc biệt nổi bật về thể lực và ý chí chiến đấu. Trong hạng mục kiểm tra bắn đạn thật cuối cùng, dù mang theo hai loại vũ khí hỏa lực hạng nặng, cô vẫn duy trì được khả năng áp chế ổn định đối với mục tiêu mô phỏng. Màn thể hiện này để lại ấn tượng vô cùng sâu sắc. \nĐồng thời, Mimino có thái độ nghiêm túc và tinh thần trách nhiệm cao. Cô ghi nhớ nhiệm vụ rõ ràng, chưa từng đến muộn trong các khâu thức dậy, chuẩn bị trang bị hay tập hợp báo cáo. Cô tuân thủ mệnh lệnh, phục tùng chỉ huy và tuyệt đối không tự ý rời đơn vị. Trong suốt thời gian kiểm tra, cô chưa từng có hành vi chế giễu hay phàn nàn về đồng đội, đồng thời luôn dành sự tôn trọng và tin tưởng chân thành cho từng chiến hữu tạm thời. Nhờ đó, cô có thể nhanh chóng phối hợp ăn ý ngay cả với những đồng đội hoàn toàn xa lạ. Vì vậy, nếu chỉ xét riêng năng lực chiến đấu, Mimino chắc chắn là người nổi bật nhất trong đợt tuyển chọn huấn luyện thực chiến này. Kể cả trong Hội Lời Thề Thép, cô cũng hoàn toàn có thể trở thành một tân binh đầy triển vọng. \nTuy nhiên, dựa trên kinh nghiệm cá nhân, tôi vẫn đề nghị tạm thời chưa phê duyệt tư cách tham gia huấn luyện thực chiến lần này của cô. Nguyên nhân nằm ở những khiếm khuyết về tính cách thể hiện trong quá trình kiểm tra, và những khiếm khuyết ấy đã nhiều lần dẫn đến cùng một dạng sai lầm. Mimino thể hiện sự cứng nhắc quá mức trong các nhiệm vụ kiểm tra. Sự cứng nhắc này không phải khắc nghiệt, mà đúng hơn là \"cố chấp\" - xin thứ lỗi vì cách dùng từ có phần thẳng thừng. Dù thông minh và phản ứng nhanh, cô lại đặt quá nhiều niềm tin vào quan niệm \"kiên trì ắt sẽ chiến thắng\", đồng thời thiếu khả năng ứng biến. Một khi đã xác định một tuyến hành động nào đó trong diễn tập là \"đúng đắn nhất\", cô rất khó tự mình điều chỉnh giữa chừng. Thay vì tùy cơ ứng biến, cô thà nghiến răng giữ vững phương án ban đầu, dựa vào ý chí để cố chống chọi qua tình thế bất lợi. Khi gặp khủng hoảng, phản ứng đầu tiên của cô luôn là tăng thêm hỏa lực rồi xông lên tuyến đầu, thay vì đánh giá tình hình và thay đổi cách xử lý. \nVì vậy, dù trong lần kiểm tra này cô có thể dựa vào tố chất thể chất của bản thân để giúp cả đội vượt qua nguy cơ và giành chiến thắng, chiến trường thực sự sẽ không phải lần nào cũng cho cô cơ hội như vậy. Rất nhiều học viên trẻ tuổi đều từng vấp phải vấn đề tương tự. Tuy nhiên, dựa trên quan sát của tôi đối với Mimino trong quá trình kiểm tra, đây rõ ràng là một thói quen đã được hình thành từ những trải nghiệm thời thơ ấu của cô - mặc dù quá trình thẩm tra không phát hiện bất kỳ sang chấn nào trong lý lịch. Nó không thể được uốn nắn triệt để chỉ qua một hai nhiệm vụ. \nTôi không hề nghi ngờ năng lực chiến đấu hay ý chí của Mimino. Thậm chí, hai phẩm chất ấy ở cô còn mạnh mẽ đến mức quá mức cần thiết, khiến cô có xu hướng xem sự hy sinh bản thân như một dạng đáp án cho cuộc đời. Tôi thực sự lo rằng đối với cô, phương Bắc không phải mối nguy hiểm, mà là một sự cám dỗ. Cô thực sự sở hữu thiên phú đáng kinh ngạc và tiềm năng chiến đấu vô cùng lớn. Nhưng ở thời điểm hiện tại, cần có người giúp cô điều chỉnh những khiếm khuyết tính cách đã hình thành từ thuở nhỏ, trước khi chúng ta có thể yên tâm để cô cống hiến cho Vành Đai Văn Minh bằng cách chiến đấu. \nTrên đây là những lý do tôi đề nghị tạm thời chưa phê duyệt việc Mimino tham gia huấn luyện thực chiến ở phương Bắc. Đây không phải sự phủ nhận năng lực của cô, mà là vì chúng tôi muốn tiếp tục bồi dưỡng cô và đặt kỳ vọng lâu dài hơn vào cô. Mimino của Đội Vệ Binh Công Nhân vẫn nên tiếp tục được đào tạo và theo dõi với tư cách đối tượng bồi dưỡng trọng điểm, chỉ có điều phương hướng đào tạo cần được điều chỉnh cho phù hợp. Cô cần hiểu rằng không phải chiến thắng nào cũng nhất thiết phải theo đuổi, và không phải trận chiến nào cũng đáng để đánh bằng mọi giá. Những kẻ thù thực sự trên Talos-II chưa từng cho chúng ta nhiều cơ hội, vì vậy cô cần học cách trân trọng từng cơ hội mình có. \nTôi mong chờ lần tiếp theo cô tham gia tuyển chọn. Khi ấy, hy vọng rằng bên cạnh năng lực và ý chí không hề suy giảm, cô cũng đã học được cách hành động dựa vào sức mạnh của tập thể, để từ đó giành lấy một chiến thắng rực rỡ nhất.",
+      "file4": "Lần đầu tiên tôi nhớ mình đã khóc đến mức không thể ngừng lại là khi lên sáu. Trước đó, tôi vẫn luôn nghĩ mình là đứa trẻ gan dạ nhất Thung Lũng IV. \nCha mẹ tôi đều là kiến trúc sư. Giá sách trong nhà lúc nào cũng chất đầy bản vẽ, sổ tay kỹ thuật và sách chuyên ngành. Có lẽ vì chịu ảnh hưởng từ họ, từ nhỏ tôi đã hiểu biết nhiều hơn một chút so với những đứa trẻ cùng tuổi, mà lại còn rất thích khoe khoang trước mặt mọi người. Sau này, nhờ học lỏm đủ vài thuật ngữ công nghiệp chẳng mấy hữu dụng ở Thung Lũng IV - những thứ mà lũ trẻ khi ấy cũng khó lòng vạch trần được - tôi tạm thời giành được địa vị của người dẫn cả bọn đi phiêu lưu ngoài trời mỗi khi Aleeza không có mặt. \nVà thế là tôi bắt đầu sử dụng \"quyền lực\" ấy. Hôm đó, tôi dẫn cả đám đến một nhà máy ở rất xa để chơi trốn tìm. Tôi bò sâu vào giữa một đống đường ống rồi chẳng mấy chốc mất phương hướng. Tay chân trượt đi, tôi rơi thẳng xuống một xưởng máy xa lạ, mặt đập xuống đất. Đến giờ tôi vẫn không nhớ rõ mình khóc vì mũi đau rát sau cú ngã, vì sợ mình sẽ lạc mãi mãi rồi chẳng thể về nhà, hay vì sợ thua trò trốn tìm và bị mấy đứa kia cười nhạo. Dù sao thì tôi cũng đã khóc. Khóc đến mức gần như không thở nổi. \nĐúng lúc ấy, từ phía bên kia hành lang có một bóng người run rẩy bước tới. Tôi lờ mờ nhận ra đó là \"bà lão gác cổng\". Bọn trẻ vẫn thường lén kháo nhau sau lưng rằng bà ấy đáng sợ lắm. Đứa nào tự tiện xông vào sẽ bị bà nhốt trong lồng sắt, mà bên trong nghe đâu còn nuôi một con Thú Ngà hung dữ. Thực ra chẳng có con Thú ngà nào cả. Chỉ có một con tai dài. Tôi vừa định bò dậy chạy thì bà ấy đã vươn tay, bế bổng tôi lên chỉ bằng một cánh tay rồi mang về căn phòng gác cổng nhỏ. Bà phủi bụi trên người tôi. Một phần số bụi ấy vốn đã có sẵn trong căn phòng kia. Nơi đó ám một mùi ẩm mốc rất nặng, ngửi thôi cũng khiến người ta nghẹn họng. \n\"Cháu là con nhà kiến trúc sư từ Simonch tới phải không? Sao lại chạy đến tận đây?\" Bà nhìn tôi. Gương mặt bà quả thực chẳng mấy dễ nhìn, nhưng trong ánh mắt lại không có lấy một chút đáng sợ nào như những lời đồn. \nThấy tôi không trả lời, bà lấy từ túi áo ra một viên kẹo rồi nhét vào tay tôi. Đáng lẽ tôi phải từ chối. Nhưng tôi nhìn thấy phù hiệu Công Đoàn trên chiếc áo khoác cũ kỹ của bà. Cha mẹ từng nói rằng, có phù hiệu ấy nghĩa là bà cũng là người của chúng tôi. Vậy nên tôi nhận viên kẹo. Khi vị ngọt tan trong miệng, tôi mới nhận ra mũi mình đã không còn đau nữa. \nTrong hơi nóng bốc lên từ chiếc lò than đỏ rực, bà mỉm cười. \"Cháu có muốn nghe một câu chuyện không? Chuyện về Endministrator ấy.\" \nĐó không phải lần đầu tiên tôi nghe cái tên \"Endministrator\". Khi ấy tôi còn đang cố nhớ xem mình đã nghe cái tên này ở đâu thì bà thấy tôi vẫn không trả lời, thế là tự kể luôn. Bà kể rằng hơn một trăm năm trước, sự yên bình và phồn thịnh của Vành Đai Văn Minh đã bị Aggeloi phá tan như thế nào. Bà kể rằng Endministrator đã dẫn những chiến binh anh hùng trong cuộc viễn chinh ấy, như một lưỡi kiếm rời khỏi vỏ, rồi cuối cùng đổi chính sự hy sinh của họ lấy nền hòa bình ngày hôm nay. Bà kể rất nghiêm túc, lại đầy nhiệt huyết, còn tôi thì dần bị cuốn vào câu chuyện. Những điều ấy chẳng phải thứ có thể đọc được trong truyện cổ tích. Đó là những chuyện thực sự từng xảy ra trên chính mảnh đất này! Cho đến tận cuối cùng, tôi vẫn không nhịn được mà bắt bẻ. Bởi tôi biết một Ankhor lớn đến mức nào, nên tôi cho rằng không đời nào có người chỉ dùng một cú đấm mà hạ được hai nghìn Ankhor. Hồi đó tôi khá thông minh. Nhưng cũng chính vì vậy mà tôi đã làm một chuyện rất ngốc. \nBà không tranh luận với tôi. Chỉ im lặng nhìn tôi một lúc lâu, rồi nói mình mệt và muốn nghỉ. Đến lúc ấy, chiếc lò đã tỏa hơi ấm khắp căn phòng, còn cha mẹ tôi cũng tìm đến và đưa tôi về. \nHai năm sau, công việc của cha mẹ ở Thung Lũng IV kết thúc. Trước khi rời đi, sau khi chào tạm biệt Aleeza và mọi người, tôi chợt nhớ tới bà lão ấy. Tôi lén một mình chạy tới nhà máy để tìm bà. Nhưng căn phòng nhỏ đã trống không. Gió lùa qua ô cửa sổ vỡ, và chỉ còn mùi ẩm mốc quen thuộc ùa vào mũi. Tôi biết sẽ không còn ai trả lời mình nữa. \nMột ngày nọ sau khi trở về Simonch, tôi tình cờ nhắc lại chuyện này với cha mẹ. Hai người im lặng nhìn nhau. Rồi mẹ chậm rãi nói rằng bà lão ấy từng có một đứa con tên là \"Mimino\", đã chết trong cuộc tấn công \"Astarron\" trước đó. Khi ấy, đứa trẻ ấy chắc cũng chỉ khoảng tuổi tôi. Hồi đó tôi đã nghĩ về chuyện này rất lâu. Nhưng có quá nhiều điều tôi không thể hiểu. Trường học sẽ không kiểm tra những chuyện như thế, vậy mà tôi vẫn buồn bực mãi vì không thể nghĩ ra câu trả lời. \nNhưng giờ tôi sẽ không khóc nữa. Kể cả khi trong tay tôi lúc này là thông báo rằng mình không được chọn trong đợt tuyển huấn luyện thực chiến ở phương Bắc. Dù sao thì thế giới này vẫn còn rất rộng. Mọi thứ phía trước vẫn còn rất nhiều thời gian. Có lẽ một ngày nào đó, sau khi Endministrator khôi phục sức mạnh, ngài ấy thực sự có thể một mình đá văng hai ba nghìn Ankhor. Hoặc cũng có thể tôi, cùng rất nhiều người khác, sẽ giúp biến kỳ tích ấy thành hiện thực. Và khi đó, tôi sẽ có cơ hội kể cho những đứa trẻ của thế hệ sau rằng: Đúng vậy. Chuyện ấy là thật. Bởi vì khi đó, tôi đã ở đó. Rồi một ngày, lịch sử sẽ hóa thành truyền thuyết. Còn tôi chỉ mong mình có thể trở thành một phần trong đó. Vì những người đã không thể sống sót. Và vì những người vẫn đang khao khát được sống."
+    },
+    "tags": {
+      "expert1": {
+        "name": "Kỹ Thuật Chiến Đấu",
+        "description": "Kỹ Thuật Chiến Đấu: Chiến Sĩ Công Nhân\n\"Hãy cầm vũ khí lên, hỡi những người lao động! Chúng ta sẽ cùng khiến mọi Aggeloi và Landbreaker từ Nam chí Bắc phải run sợ!\""
+      },
+      "expert2": {
+        "name": "Hiến pháp",
+        "description": "Thể Chất: Vượt Qua Ngày Mai\n\"Cuộc đời tôi sẽ hòa làm một với mảnh đất dưới chân chúng ta! Hãy cày xới nó! Hãy dựng xây trên đó! Hãy để nó khai sinh tương lai mà chúng ta hằng hướng tới.\""
+      },
+      "hobby1": {
+        "name": "Thể Thao",
+        "description": "Thể Thao: Vì Mat' Gorodov\nĐể nắm chắc chiến thắng trong tay, cô chọn cách đẩy cơ thể mình đến giới hạn. \"Kiên trì chính là chiến thắng.\""
+      },
+      "hobby2": {
+        "name": "Công Nghệ",
+        "description": "Công Nghệ: Sao Dẫn Lối\nMỗi khi cảm thấy lạc lối, cô luôn ngước nhìn bầu trời - bởi cô tin rằng công nghệ đưa nhân loại vươn tới trời cao rồi cũng sẽ dẫn lối đến tương lai."
+      }
+    },
+    "voiceLines": [
+      {
+        "voId": "chr_0039_mimino_chrbark_squad_01",
+        "title": "Chuẩn Bị Tác Chiến 1",
+        "text": "Chiến dịch tiếp theo, tôi có linh cảm mình sẽ là lựa chọn số một của ngài đấy, đúng không?"
+      },
+      {
+        "voId": "chr_0039_mimino_chrbark_squad_02",
+        "title": "Chuẩn Bị Tác Chiến 2",
+        "text": "Có ai gọi hỏa lực yểm trợ à?! À... Được rồi. Chắc tôi nghe nhầm."
+      },
+      {
+        "voId": "chr_0039_mimino_chrbark_join_01",
+        "title": "Đang thêm vào Đội 1",
+        "text": "Ngài hẳn đã chờ lâu lắm rồi! Xin hãy để tôi cho ngài thấy thành quả luyện tập của mình!"
+      },
+      {
+        "voId": "chr_0039_mimino_chrbark_join_02",
+        "title": "Đang thêm vào Đội 2",
+        "text": "Một lựa chọn siêu sáng suốt! Nhân danh Đại Công Đoàn Talos II, tôi sẽ tận tay giành CÔNG LÝ trao lại cho ngài!"
+      },
+      {
+        "voId": "chr_0039_mimino_chrbark_weap_01",
+        "title": "Đang Đổi Vũ Khí",
+        "text": "Cái này tôi tự chỉnh được. Tin tôi đi. Môn hiệu chỉnh vũ khí tôi đạt điểm tuyệt đối đấy!"
+      },
+      {
+        "voId": "chr_0039_mimino_chrbark_gear_01",
+        "title": "Đang Đổi Trang Bị",
+        "text": "Sản phẩm của các vị hóa ra bền hơn vẻ ngoài nhiều... Vậy nghĩa là tôi chẳng cần phải nương tay nữa! TUYỆỆỆT!"
+      },
+      {
+        "voId": "chr_0039_mimino_chrup_skill_01",
+        "title": "Kích Hoạt Mốc Thiên Phú",
+        "text": "Mat' Gorodov, tôi lại tiến thêm một bước trên con đường hoàn thành sự nghiệp vĩ đại của Người!"
+      },
+      {
+        "voId": "chr_0039_mimino_chrup_level_01",
+        "title": "Xem Hồ Sơ Chiến Đấu",
+        "text": "Hmm... Thú vị thật. Học viện chưa từng dạy chiến thuật này. Phải tranh thủ cơ hội học cho thật kỹ mới được."
+      },
+      {
+        "voId": "chr_0039_mimino_chrup_promt01_01",
+        "title": "Thăng Bậc Cán Viên 1",
+        "text": "Ở trường tôi giành được không ít danh hiệu rồi, nhưng đây là lần đầu tiên được thăng cấp ở Endfield. Phải báo ngay cho bạn bè mới được. Họ nhất định sẽ cho mấy kẻ hay nói xấu tôi biết chuyện này, tức đến nổ tung luôn!"
+      },
+      {
+        "voId": "chr_0039_mimino_chrup_promt02_01",
+        "title": "Thăng Bậc Cán Viên 2",
+        "text": "Đây là lần thứ hai ngài chính thức tuyên dương tôi rồi, đúng không? Phải báo tin vui cho cả nhà ngay mới được, không họ lại nghĩ những điều tôi nói trong thư đều là nói phét."
+      },
+      {
+        "voId": "chr_0039_mimino_chrup_promt03_01",
+        "title": "Thăng Bậc Cán Viên 3",
+        "text": "Tuyệt quá! Tôi sẽ viết báo cáo gửi về Simonch, báo cho mọi người biết tôi đã được thăng cấp chính thức ba lần ở chỗ ngài! Cấp trên của tôi sẽ cho họ biết thành tích này có ý nghĩa thế nào!"
+      },
+      {
+        "voId": "chr_0039_mimino_chrup_promt04_01",
+        "title": "Thăng Bậc Cán Viên 4",
+        "text": "Endmin, những vinh dự lớn lao ngài trao cho tôi tượng trưng cho sự tin tưởng và kỳ vọng của ngài... Tốt! Trong chuyến viễn chinh tiếp theo, hãy để chúng ta kề vai sát cánh chiến đấu. Lời hứa này tôi chỉ nói với riêng ngài, tuyệt đối không để ai khác biết! Xin ngài hãy làm chứng, tôi nhất định sẽ biến nó thành hiện thực!"
+      },
+      {
+        "voId": "chr_0039_mimino_introduce_01",
+        "title": "Cán Viên Đang Báo Cáo Nhiệm Vụ",
+        "text": "Mimino thuộc Đại Công Đoàn Talos II chính thức đến báo danh, thưa Đồng Chí Endministrator. Theo thư giới thiệu, tôi rất mong chờ nhiệm vụ tác chiến mà ngài đã chuẩn bị cho... Gì cơ? Ngài chưa nhận được thư à? Cái quái... Ugh. Thôi được, cứ chỉ cho tôi tên địch khó nhằn nhất rồi để phần còn lại cho tôi!"
+      },
+      {
+        "voId": "chr_0039_mimino_mono_switch_01",
+        "title": "Chờ Lệnh 1",
+        "text": "Nhiệm vụ hoàn thành. Xin phép được tham gia chiến dịch tác chiến tiếp theo!"
+      },
+      {
+        "voId": "chr_0039_mimino_mono_switch_02",
+        "title": "Chờ Lệnh 2",
+        "text": "Thành tích của tôi trong nhiệm vụ vừa rồi thế nào? Hy vọng có người vẫn đang ghi lại đầy đủ."
+      },
+      {
+        "voId": "chr_0039_mimino_sim_assign_work_01",
+        "title": "Phân Công Vào Công Trình",
+        "text": "Chỉ cần tôi xử lý xong hết đống việc này, ngài sẽ cho tôi ra chiến trường thật sự. Chúng ta đã thỏa thuận rồi đấy!"
+      },
+      {
+        "voId": "chr_0039_mimino_sim_hello_lower_01",
+        "title": "Lời Chào 1",
+        "text": "Endministrator, ngài vất vả rồi!"
+      },
+      {
+        "voId": "chr_0039_mimino_sim_hello_max_01",
+        "title": "Lời Chào 2",
+        "text": "Endmin, tiếp theo ngài định đánh ở đâu? Cho tôi đi cùng được không?"
+      },
+      {
+        "voId": "chr_0039_mimino_sim_talk_lv01_01",
+        "title": "Tán Gẫu Ở Dijiang 1",
+        "text": "Endmin, dạo này biểu hiện của tôi thế nào...? À... ừm. Tôi biết rồi. Đây là bộ phận mới với tôi, nhưng ngài cứ yên tâm. Dạo này tôi vẫn theo Estella đi khắp nơi để nhớ tên nhớ mặt mọi người. Tôi sẽ không mắc mấy lỗi ngớ ngẩn đó nữa đâu. Ngài muốn kiểm tra đột xuất lúc nào cũng được!"
+      },
+      {
+        "voId": "chr_0039_mimino_sim_talk_lv02_01",
+        "title": "Tán Gẫu Ở Dijiang 2",
+        "text": "Làm việc ở đây không giống đi học. Không có môn học hoặc thi giữa kỳ hay cuối kỳ, cũng chẳng có bài thi điểm tuyệt đối để đem ra khoe... Tôi thấy mình bắt đầu chậm lại rồi. May mà vẫn còn có thể lập chiến công, mà chiến công thì oách hơn điểm cao nhiều. Vậy nên xin hãy giao cho tôi thêm nhiệm vụ chiến đấu!"
+      },
+      {
+        "voId": "chr_0039_mimino_sim_talk_lv02_02",
+        "title": "Tán Gẫu Ở Dijiang 3",
+        "text": "Sau khi rời mặt đất, boong tàu Dijiang là nơi duy nhất chúng ta còn có thể đi lại bên ngoài... Có khi vũ trụ không thích chúng ta cho lắm... Này, ý ngài là sao? Tôi cũng là người của Vành Đai Văn Minh mà. Thỉnh thoảng tôi cũng nghĩ được mấy chuyện sâu sắc chứ bộ!"
+      },
+      {
+        "voId": "chr_0039_mimino_sim_talk_max_01",
+        "title": "Tán Gẫu Ở Dijiang 4",
+        "text": "Ngài đừng lo! Tôi đã quen với cuộc sống trên Dijiang rồi. Tôi cũng kết bạn được với rất nhiều người, còn học thêm cả chiến thuật mới nữa. Tôi sẽ gọi Chen đi cùng rồi biểu diễn cho ngài xem...! Nyet! Không phải chương trình văn nghệ công nhân đâu! Bọn tôi sẽ biểu diễn chiến thuật! Chiến thuật dùng trong thực chiến!"
+      },
+      {
+        "voId": "chr_0039_mimino_sim_talk_max_02",
+        "title": "Tán Gẫu Ở Dijiang 5",
+        "text": "Endmin, tôi vừa rủ mấy người bạn ra phòng tập đấu luyện. Ngài có muốn tới xem không? Tổ chức mấy buổi thế này không dễ đâu. Tôi chỉ mời những người đủ mạnh, biết chấp nhận thất bại, và thắng rồi cũng không khoe khoang quá mức... NÀY! Ánh mắt đó là sao hả? Tôi lúc nào cũng biết kiềm chế chuyện khoe thành tích mà!"
+      },
+      {
+        "voId": "chr_0039_mimino_sim_talk_max_03",
+        "title": "Tán Gẫu Ở Dijiang 6",
+        "text": "Mỗi lần nhìn Talos-II qua khung cửa, tôi lại thấy hơi xúc động... Vành Đai Văn Minh nhỏ bé đến vậy, cuộc sống cũng chẳng dễ dàng gì. Nhưng chỉ cần đoàn kết lại, chúng ta vẫn có thể tạo nên những kỳ tích như con tàu này, để rồi được ngắm nhìn những cảnh tượng ngoạn mục đến thế... À, phải rồi. Tôi nên ghi lại cảm tưởng sâu sắc này rồi gửi sang ban sáng tác mới được!"
+      },
+      {
+        "voId": "chr_0039_mimino_sim_gift_give_01",
+        "title": "Tặng Quà",
+        "text": "Endmin, cái này là tôi chuẩn bị cho ngài, coi như cảm ơn vì đã làm việc vất vả suốt thời gian qua...! Ngài cứ mở ra đi! Lần này tôi có linh cảm rất mạnh là mình chọn đúng quà rồi!"
+      },
+      {
+        "voId": "chr_0039_mimino_sim_gift_recv_01",
+        "title": "Nhận Quà",
+        "text": "Ơ... c-cảm ơn ngài, Endmin! T-tôi... Tôi sẽ tặng lại ngài thứ gì đó... Hả? Không cần sao? Vậy được rồi, tôi sẽ trân trọng món này thật kỹ."
+      },
+      {
+        "voId": "chr_0039_mimino_mono_self_line01",
+        "title": "Đối Thoại Tín Nhiệm 1",
+        "text": "Cha mẹ tôi đều là người Simonch. Sau khi Astarron tấn công Thung Lũng IV, họ được điều tới Thung Lũng IV với tư cách kiến trúc sư để tham gia công cuộc tái thiết kéo dài nhiều năm. Rồi sau đó... tôi được sinh ra ở Thung Lũng. Tôi lớn lên cùng những truyền thuyết về ngài. Cũng chính vì vậy mà cha mẹ mới đồng ý cho tôi tới làm việc ở chỗ ngài... Ugh. Endmin, tôi có giết bao nhiêu rock-bugger đi nữa cũng vô ích thôi. Cha với Mẹ lúc nào cũng nghĩ hễ tôi ra trận là sẽ bị thương nặng."
+      },
+      {
+        "voId": "chr_0039_mimino_mono_self_line02",
+        "title": "Đối Thoại Tín Nhiệm 2",
+        "text": "Ra chiến trường thật ra không khó đến thế. Nhưng mỗi lần tôi nói mình muốn trở thành Anh Hùng Chiến Tranh của Talos-II, huấn luyện viên lại bảo vẫn còn quá sớm để quyết định. Tôi cũng từng nghĩ tới những cách khác để giúp Vành Đai Văn Minh trở nên tốt đẹp hơn, nhưng cuối cùng, mọi việc tôi làm vẫn là để một ngày nào đó có thể kề vai chiến đấu cùng những huyền thoại như ngài, Endmin. Tôi sẽ không bao giờ từ bỏ niềm tin đã đặt nền móng cho tất cả những điều này... Gì cơ? Tất nhiên tôi đâu có dậy sớm chỉ vì thích dậy sớm."
+      },
+      {
+        "voId": "chr_0039_mimino_mono_self_line03",
+        "title": "Đối Thoại Tín Nhiệm 3",
+        "text": "Simonch hay Dijiang cũng vậy thôi. Ở đâu cũng sẽ có người không thích tôi. Tôi chẳng quan tâm, miễn là họ đừng cản đường. Điều quan trọng là một hai trăm năm sau, người ta vẫn còn biết đến tôi qua sách vở, văn bia, cơ sở dữ liệu, thơ ca hay những khúc hát. Tôi đã ước như vậy từ khi còn là một đứa trẻ ở Thung Lũng, ngồi nghe những truyền thuyết về các vị đại anh hùng."
+      },
+      {
+        "voId": "chr_0039_mimino_mono_self_line04",
+        "title": "Đối Thoại Tín Nhiệm 4",
+        "text": "Endmin, tôi lại vừa được tuyên dương nữa rồi! Tôi có giành được bao nhiêu huân chương đi nữa thì mỗi lần nhận được một cái tôi vẫn vui kinh khủng, vì điều đó nghĩa là tôi đã tiến thêm một bước tới gần Cuộc Viễn Chinh...! Tôi tin ngài đối xử công bằng với tất cả mọi người, cả tôi cũng vậy, và tôi tin ngài hiểu điều tôi thực sự mong muốn. Vâng, Đồng Chí Endministrator. Mọi điều tôi làm không phải vì tôi hiểu ngài, mà bởi vì tôi tin vào ngài."
+      },
+      {
+        "voId": "chr_0039_mimino_mono_self_line05",
+        "title": "Đối Thoại Tín Nhiệm 5",
+        "text": "Tôi, ờm... có một chuyện muốn nhờ ngài. Khi nào rảnh, ngài có thể cùng tôi đi tham quan Thung Lũng IV được không? Chỉ là... để tôi có thể hiểu ngài hơn một chút. Với tôi, ngài không chỉ là vị anh hùng huyền thoại mà tôi cực kỳ ngưỡng mộ, ngài còn là người bạn tôi tin tưởng nhất nữa! Tôi chỉ muốn hiểu ngài nhiều hơn, để trong Cuộc Viễn Chinh sắp tới, chúng ta có thể cùng nhau tiến xa hơn nữa... A! Mấy lời vừa rồi đều là thật lòng đấy! Tôi không viết sẵn nên nghe hơi... Thôi, vậy quyết định thế nhé. Chỉ cần ngài sẵn sàng, tôi lúc nào cũng sẵn sàng!"
+      },
+      {
+        "voId": "chr_0039_mimino_mono_chat_line01",
+        "title": "Trò Chuyện 1",
+        "text": "Endmin, tôi mong Aleeza không kể xấu gì về tôi nhé. Collins đó suốt ngày chỉ biết khoác lác, hồi tôi còn bé còn lừa được tôi nữa chứ. Cô ấy thề sẽ coi tôi như em gái ruột, cuối cùng lại bắt tôi hùa theo mấy màn ba hoa của mình! Cơ mà hồi tôi còn chạy khắp Thung Lũng, cô ấy cũng cứu tôi mấy lần thật. Cứu khỏi chuyện gì á? Ừm... cái đó thì ngài cứ hỏi cô ấy đi."
+      },
+      {
+        "voId": "chr_0039_mimino_mono_chat_line02",
+        "title": "Trò Chuyện 2",
+        "text": "Endmin, ngài có biết nhiều về lịch sử Terra không? Những gì tôi biết đều là từ sách giáo khoa và danh mục đọc do trường cung cấp. Tôi biết người ta vẫn nói... vẫn nói lịch sử thì ai viết cũng được, muốn kể thế nào cũng được. Nhưng tôi tin rằng đã từng có một tinh thần vĩ đại vượt qua những thời khắc tăm tối nhất, và chính tinh thần ấy đã dựng nên mái nhà mà chúng ta đang sống hôm nay. Những lý tưởng và nhiệt huyết đó từng thực sự tồn tại, và tôi rất vinh dự khi được kế thừa tinh thần vĩ đại ấy! Tôi tự hào vì mình là một người Terra trên Talos-II."
+      },
+      {
+        "voId": "chr_0039_mimino_mono_chat_line03",
+        "title": "Trò Chuyện 3",
+        "text": "Hả? Xin lỗi nhé, nãy tôi đang nghe nhạc... Chỉ là mấy bài linh tinh thôi. Đài gợi ý cho tôi ít hardbass với rap underground... Ừm... Tôi cũng chẳng có nghệ sĩ nào đặc biệt yêu thích, mà cũng chưa từng đi xem biểu diễn trực tiếp. Tôi chỉ cần chút BGM để vào guồng thôi, dù sao lúc nào tôi cũng là người xông lên trước mà. Endmin, ngài có thích bài nào không? Giới thiệu tôi vài bài đi!"
+      },
+      {
+        "voId": "chr_0039_mimino_mono_chat_line04",
+        "title": "Trò Chuyện 4",
+        "text": "Ấn tượng của tôi về ngài á? Tôi lớn lên nghe truyền thuyết về ngài mà. Tất nhiên tôi biết Aleeza là chuyên gia nói dối đến cháy cả quần, nhưng Fabian thì khác chứ, đúng không? Fabe từng kể với tôi rằng ngài dùng tay không nghiền nát một con rock-bugger rồi biến nó thành các mảnh đồng... Khoan, chuyện đó cũng bịa à? NYET! Nhất định phải là thật! Chờ ngài lấy lại ký ức rồi, ngài sẽ lại tự tay luyện Aggeloi thành đồng thôi...! Ugh. Đừng cười nữa. Ngài thật sự lợi hại đến mức đó mà, đúng không? Trả lại Endmin huyền thoại cho tôi đi!"
+      },
+      {
+        "voId": "chr_0039_mimino_mono_chat_line05",
+        "title": "Trò Chuyện 5",
+        "text": "Hả. Tóc tôi lại vểnh ra nữa à? Cảm ơn ngài đã nhắc. Huấn luyện viên từng bảo tôi nên đi cắt tóc. Ban đầu tôi chẳng để tâm, nhưng bà ấy nói nghiêm túc lắm. Bà ấy bảo thế hệ của bà không đổ bao nhiêu máu như vậy chỉ để nhìn lũ trẻ đi ngoài đường với cái đầu như cây lau nhà bẩn. Chăm tóc đúng là khá phiền, nhưng dạo này tôi bắt đầu thấy nó cũng vui vui. Có khi tôi sắp thành babushka thật rồi. *Thở dài*. Thế là tuổi trẻ của tôi đi tong rồi..."
+      },
+      {
+        "voId": "chr_0039_mimino_mono_about_line01",
+        "title": "Chủ Đề: Cuộc Chiến Aggeloi",
+        "text": "Tôi chưa từng trực tiếp tham gia Cuộc Chiến Aggeloi, nhưng tôi lớn lên ở Thung Lũng IV. Tôi đã tận mắt thấy những dấu tích khủng khiếp mà Astarron để lại. Tôi không biết lũ rock-bugger đó rốt cuộc là thứ gì, nhưng chúng là kẻ thù của chúng ta. Tiêu diệt chúng chẳng có gì vui vẻ, nhưng tôi tự hào về số mạng người mình đã cứu khỏi những cuộc tấn công của Aggeloid."
+      },
+      {
+        "voId": "chr_0039_mimino_mono_about_line02",
+        "title": "Chủ Đề: Vũ Khí Sau Lưng",
+        "text": "Đúng vậy. Tôi mang chúng theo bên mình mọi lúc, kể cả lúc ăn. Tôi thử nghiệm chúng trong đủ loại tình huống, tự mình kiểm tra bảo trì, rồi định kỳ viết báo cáo thử nghiệm. Làm tất cả những việc này vừa là nhiệm vụ, vừa là đặc quyền đặc biệt của tôi! Có khối người cứ nhồi vào đầu tôi mấy lời vớ vẩn rằng chúng nguy hiểm thế nào khi dùng ngoài thực địa... Không chịu nổi hỏa lực thì thà cầm gậy mà đánh còn hơn."
+      },
+      {
+        "voId": "chr_0039_mimino_mono_about_line03",
+        "title": "Chủ Đề: Mặt Trận Phương Bắc",
+        "text": "Endmin, ngài hình dung Mặt Trận Phương Bắc là nơi như thế nào? Tôi từng nghe về Hội Lời Thề Thép đóng quân ở đó. Họ gánh trên vai một nhiệm vụ vô cùng gian khổ và nguy hiểm, vậy mà vẫn biến nơi ấy thành một mái nhà đầy sức sống dành cho những chiến binh nhiệt huyết. Một ngày nào đó tôi nhất định sẽ lên phương Bắc. Vừa sống hết mình vừa chiến đấu chính là tiếng gọi dành cho tôi. Ngài đừng lo, tôi không định lao đầu đi chết đâu. Tôi sẽ chuẩn bị cực kỳ đầy đủ. Nhìn này! Tôi còn lập sẵn cả danh sách cửa hàng phải ghé nữa!"
+      },
+      {
+        "voId": "chr_0039_mimino_mono_about_line04",
+        "title": "Chủ Đề: Simonch",
+        "text": "Người ngoài có đủ kiểu định kiến về Mat' Gorodov. Hoặc họ tâng bốc Thành Mẫu thành một thiên đường hoàn mỹ, hoặc họ ví nó như một lăng mộ khổng lồ bằng sắt và thép. Nhưng Simonch thực ra cũng giống bao đô thị lớn khác thôi, có nhà chọc trời, tắc đường, đủ thứ vui chơi và cả tội phạm. Nhưng nơi này vẫn khác biệt, bởi Simonch là sự tiếp nối của Tinh Thần Vĩ Đại của Người Lao Động Terra. Chúng tôi đã đổ biết bao công sức để dựng nên dáng hình hùng vĩ ấy, và cùng với Simonch mở ra một chương mới tràn đầy hy vọng cho Talos-II."
+      },
+      {
+        "voId": "chr_0039_mimino_mono_about_line05",
+        "title": "Chủ Đề: Thung Lũng IV",
+        "text": "Nói chính xác thì Thung Lũng IV mới là quê hương của tôi. Khi cả nhà chuyển tới Simonch, tôi cứ tưởng đó chỉ là một chuyến ghé thành phố ngắn ngày. Phải nhiều năm sau tôi mới được trở về... và Thung Lũng khi ấy đã khác quá nhiều. Những cảnh vật trong ký ức của tôi đều không còn nữa, nhưng tôi biết chúng không đơn giản là biến mất. Thung Lũng của tuổi thơ đã tạo nên con người tôi hôm nay. Tôi sẽ luôn là một phần của nơi ấy, và sẽ tiếp tục chiến đấu vì đại nghiệp của Vành Đai Văn Minh."
+      },
+      {
+        "voId": "chr_0039_mimino_explore_point_common_01",
+        "title": "Phát hiện Tài Nguyên/Đồ Sưu Tập 1",
+        "text": "Có thứ hay ho này. Mà tôi là người thấy trước nhé!"
+      },
+      {
+        "voId": "chr_0039_mimino_explore_point_valub_01",
+        "title": "Phát hiện Tài Nguyên/Đồ Sưu Tập 2",
+        "text": "Phát hiện vật tư giá trị cao ở gần đây. Mau thu hồi trước khi chúng ta oanh tạc san phẳng chỗ này."
+      },
+      {
+        "voId": "chr_0039_mimino_explore_find_locked_01",
+        "title": "Phát Hiện Khu Vực Chưa Khám Phá",
+        "text": "Khu vực này vẫn chưa được khảo sát. Chúng ta nên cẩn thận."
+      },
+      {
+        "voId": "chr_0039_mimino_explore_find_danger_01",
+        "title": "Phát Hiện Kẻ Địch Mạnh",
+        "text": "Trận này có thể sẽ khá khó đấy. Nếu phải giao chiến thì để tôi lên trước!"
+      },
+      {
+        "voId": "chr_0039_mimino_interact_mine_valub_01",
+        "title": "Khai Thác 1",
+        "text": "Có vẻ hữu dụng. Tôi sẽ kiếm thêm!"
+      },
+      {
+        "voId": "chr_0039_mimino_interact_mine_valub_echo2_01",
+        "title": "Khai Thác 2",
+        "text": "Cả đội làm việc chăm chỉ thật. Cảm giác tuyệt quá!"
+      },
+      {
+        "voId": "chr_0039_mimino_interact_treasure_valub_01",
+        "title": "Mở Thùng",
+        "text": "Rất tốt. Nên ghi phát hiện này vào báo cáo."
+      },
+      {
+        "voId": "chr_0039_mimino_interact_etherium_01",
+        "title": "Nhận Aurylene",
+        "text": "Aurylene rốt cuộc là gì vậy...? À, thôi kệ. Mọi người cần thì tôi đem về là được."
+      },
+      {
+        "voId": "chr_0039_mimino_interact_blight_break_01",
+        "title": "Loại Bỏ Nhiễm Khuẩn",
+        "text": "Lại tiến thêm một bước nhỏ trên con đường thanh trừ Nhiễm Khuẩn khỏi Talos-II."
+      },
+      {
+        "voId": "chr_0039_mimino_interact_rest_01",
+        "title": "Nghỉ ngơi",
+        "text": "Đã nghỉ ngơi đầy đủ, xin phép trở lại chiến trường!"
+      },
+      {
+        "voId": "chr_0039_mimino_combat_suppuse_using_01",
+        "title": "Sử Dụng Vật Phẩm Chiến Thuật 1",
+        "text": "Dùng cái này! Bắt lấy!"
+      },
+      {
+        "voId": "chr_0039_mimino_combat_suppuse_getheal_01",
+        "title": "Sử Dụng Vật Phẩm Chiến Thuật 2",
+        "text": "Tôi vẫn ổn. Tiếp tục thôi!"
+      },
+      {
+        "voId": "chr_0039_mimino_combat_remind_danger_01",
+        "title": "Cảnh Báo Nguy Hiểm",
+        "text": "Tránh ra! Nguy hiểm!"
+      },
+      {
+        "voId": "chr_0039_mimino_combat_hurt_lowhp_01",
+        "title": "Bị Thương",
+        "text": "Xin lỗi, tôi nghĩ mình cần chi viện..."
+      },
+      {
+        "voId": "chr_0039_mimino_combat_dead_01",
+        "title": "0 HP",
+        "text": "Sao... lần này tôi lại làm hỏng được chứ..."
+      },
+      {
+        "voId": "chr_0039_mimino_combat_remind_praise_01",
+        "title": "Cổ Vũ Đội 1",
+        "text": "Đẹp lắm! Tôi phải học hỏi ngài mới được."
+      },
+      {
+        "voId": "chr_0039_mimino_combat_remind_praise_02",
+        "title": "Cổ Vũ Đội 2",
+        "text": "Hoàn hảo! Cứ tiếp tục thế này nhé!"
+      },
+      {
+        "voId": "chr_0039_mimino_combat_remind_praise_echo2_01",
+        "title": "Đáp Lại Lời Cổ Vũ 1",
+        "text": "Cảm ơn, không có gì!"
+      },
+      {
+        "voId": "chr_0039_mimino_combat_remind_praise_echo2_02",
+        "title": "Đáp Lại Lời Cổ Vũ 2",
+        "text": "Cả đội cùng làm được rồi! Làm tốt lắm, mọi người!"
+      },
+      {
+        "voId": "chr_0039_mimino_combat_intobattle_01",
+        "title": "Bắt Đầu Chiến Đấu 1",
+        "text": "Vì Đại Công Đoàn Talos II!"
+      },
+      {
+        "voId": "chr_0039_mimino_combat_intobattle_echo2_01",
+        "title": "Bắt Đầu Chiến Đấu 2",
+        "text": "Đừng sợ. Có tôi đây!"
+      },
+      {
+        "voId": "chr_0039_mimino_combat_outbattle_nor_01",
+        "title": "Thắng Trận 1",
+        "text": "Thành tích xuất sắc! Phải ghi vào báo cáo tuần mới được."
+      },
+      {
+        "voId": "chr_0039_mimino_combat_outbattle_nor_02",
+        "title": "Thắng Trận 2",
+        "text": "Làm tốt lắm, mọi người. Có chiến lợi phẩm gì ngon không?"
+      },
+      {
+        "voId": "chr_0039_mimino_combat_outbattle_nor_echo2_01",
+        "title": "Thắng Trận 3",
+        "text": "Tôi rất vinh dự được chứng kiến chiến thắng vĩ đại này."
+      },
+      {
+        "voId": "chr_0039_mimino_combat_outbattle_hard_01",
+        "title": "Thắng Trận 4",
+        "text": "Một chiến thắng chẳng dễ dàng gì. Mọi người đều ổn chứ?"
+      },
+      {
+        "voId": "chr_0039_mimino_combat_battle_defeat_01",
+        "title": "Bại Trận",
+        "text": "Xin lỗi. Lẽ ra tôi phải làm tốt hơn."
+      },
+      {
+        "voId": "chr_0039_mimino_mono_attack_last_01",
+        "title": "Đòn Dứt Điểm 1",
+        "text": "Nghiền nát chúng!"
+      },
+      {
+        "voId": "chr_0039_mimino_mono_attack_last_02",
+        "title": "Đòn Dứt Điểm 2",
+        "text": "Tiêu diệt!"
+      },
+      {
+        "voId": "chr_0039_mimino_mono_skill_nor_01",
+        "title": "KN Chiến Đấu 1",
+        "text": "Giải phóng vùng đất này!"
+      },
+      {
+        "voId": "chr_0039_mimino_mono_skill_nor_02",
+        "title": "KN Chiến Đấu 2",
+        "text": "Chiến đấu đến cùng!"
+      },
+      {
+        "voId": "chr_0039_mimino_mono_skill_nor_03",
+        "title": "KN Chiến Đấu 3",
+        "text": "Không lùi một bước!"
+      },
+      {
+        "voId": "chr_0039_mimino_combat_skill_comb_ready_01",
+        "title": "Chuẩn Bị KN Liên Hoàn 1",
+        "text": "Vũ trang hoàn tất, sẵn sàng!"
+      },
+      {
+        "voId": "chr_0039_mimino_combat_skill_comb_ready_02",
+        "title": "Chuẩn Bị KN Liên Hoàn 2",
+        "text": "Đã vào vị trí!"
+      },
+      {
+        "voId": "chr_0039_mimino_mono_skill_comb_release_01",
+        "title": "Thi Triển Liên Hoàn 1",
+        "text": "Đi nào!"
+      },
+      {
+        "voId": "chr_0039_mimino_mono_skill_comb_release_02",
+        "title": "Thi Triển Liên Hoàn 2",
+        "text": "Không có thời gian đâu!"
+      },
+      {
+        "voId": "chr_0039_mimino_mono_attack_extra_01",
+        "title": "Kết Liễu 1",
+        "text": "Tránh đường!"
+      },
+      {
+        "voId": "chr_0039_mimino_mono_attack_extra_02",
+        "title": "Kết Liễu 2",
+        "text": "Biến đi!"
+      },
+      {
+        "voId": "chr_0039_mimino_mono_skill_ultimate_01",
+        "title": "Tuyệt Kỹ 1",
+        "text": "Tôi sẽ làm tròn nhiệm vụ!"
+      },
+      {
+        "voId": "chr_0039_mimino_mono_skill_ultimate_02",
+        "title": "Tuyệt Kỹ 2",
+        "text": "Tôi sẽ không nương tay!"
+      },
+      {
+        "voId": "chr_0039_mimino_mono_skill_ultimate_03",
+        "title": "Tuyệt Kỹ 3",
+        "text": "Hãy để đạn dược thanh tẩy tất cả!"
+      }
+    ]
+  },
+  "potentials": {
+    "potential1": {
+      "description": "Thiên phú <@ba.key>Động Viên Trước Chiến Dịch</> được cường hóa: Hồi Thể Lực tăng thêm <@ba.vup> +{DashRecover_scale:0%}</>.",
+      "name": "Chuẩn Bị Vũ Trang"
+    },
+    "potential2": {
+      "description": "Sức Mạnh <@ba.vup>+{Str:0}</>, ST Vật Lý Gây Ra <@ba.vup>+{PhysicalDamageIncrease:0%}</>.",
+      "name": "Huấn Luyện Quân Sự"
+    },
+    "potential3": {
+      "description": "KN liên hoàn <@ba.key>Liên Xạ Tập Trung</> được cường hóa: Thời gian hồi <@ba.vup>{coolDown:0}</> giây. Hệ Số ST <@ba.key>Hộ Vệ Cơ Động</> Cường Hóa và hiệu quả <#ba.guard>Bảo Hộ</> của <@ba.key>Vùng Phòng Thủ Vũ Trang</> tăng lên <@ba.vup>{atk_scale2:0.00}</> lần so với ban đầu.",
+      "name": "Hiệu Chỉnh Tham Số"
+    },
+    "potential4": {
+      "description": "Tuyệt kỹ <@ba.key>Hỏa Lực Trực Diện</> được cường hóa: Tiêu hao Năng Lượng Tuyệt Kỹ <@ba.vup>-{1-costvalue:0%}</>.",
+      "name": "Điều Phối Pháo Binh"
+    },
+    "potential5": {
+      "description": "Tuyệt kỹ <@ba.key>Hỏa Lực Trực Diện</> được cường hóa: Hệ Số ST và hiệu quả <#ba.physicalvul>Yếu Hóa Vật Lý</> áp dụng tăng lên <@ba.vup>{atk_scale:0.0}</> lần so với ban đầu.",
+      "name": "Áp Chế Liên Tục"
+    }
+  },
+  "arts": {
+    "potential1": {
+      "name": "Buổi Sáng ở Simonch",
+      "author": "migolu",
+      "description": "Đó là một buổi sáng mê hoặc, với làn gió nhẹ thôi và những giọt sương lăn tròn. Nhưng cô gái lại đứng lặng lẽ bên cạnh bạn."
+    },
+    "potential3": {
+      "name": "Lời Mời Sau Nhiệm Vụ",
+      "author": "寺田てら",
+      "description": "\"Vậy là tôi đã lấy số liệu, tính toán quỹ đạo, truyền lệnh bắn, xác nhận kết quả và kết thúc nhiệm vụ. Giờ thì, bạn có muốn làm gì nữa không?\""
+    },
+    "potential5": {
+      "name": "Phút Thảnh Thơi Sau Huấn Luyện",
+      "author": "a0ri",
+      "description": "Ngay cả một người lính tinh anh nghiêm khắc, cần cù và tận tụy của Vệ Binh Công Nhân cũng vẫn sẽ có những giây phút thảnh thơi sau một buổi huấn luyện gian khổ."
+    }
+  }
+}
