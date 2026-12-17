@@ -2,9 +2,9 @@
   "common": [
     [
       "lastRite",
+      "si",
       "tangtang",
-      "xaihi",
-      "gilberta"
+      "xaihi"
     ],
     [
       "mifu",
@@ -20,9 +20,9 @@
     ],
     [
       "lastRite",
-      "si",
       "tangtang",
-      "xaihi"
+      "xaihi",
+      "gilberta"
     ],
     [
       "endministrator1",
@@ -40,7 +40,7 @@
       "mifu",
       "chenQianyu",
       "pogranichnik",
-      "endministrator1"
+      "ember"
     ],
     [
       "si",
@@ -55,27 +55,27 @@
       "xaihi"
     ],
     [
+      "endministrator1",
+      "chenQianyu",
+      "pogranichnik",
+      "ember"
+    ],
+    [
+      "mifu",
+      "chenQianyu",
+      "pogranichnik",
+      "endministrator1"
+    ],
+    [
       "pogranichnik",
       "lifeng",
       "chenQianyu",
       "daPan"
     ],
     [
-      "mifu",
-      "chenQianyu",
-      "pogranichnik",
-      "ember"
-    ],
-    [
       "endministrator1",
       "pogranichnik",
       "lifeng",
-      "ardelia"
-    ],
-    [
-      "endministrator1",
-      "lifeng",
-      "chenQianyu",
       "ardelia"
     ],
     [
@@ -92,9 +92,9 @@
     ],
     [
       "endministrator1",
+      "lifeng",
       "chenQianyu",
-      "pogranichnik",
-      "ember"
+      "ardelia"
     ],
     [
       "zhuangfy",
@@ -121,7 +121,7 @@
         "endministrator1",
         "chenQianyu",
         "pogranichnik",
-        "ardelia"
+        "ember"
       ],
       [
         "typhoeus",
@@ -130,13 +130,13 @@
         "liino"
       ],
       [
-        "mifu",
+        "endministrator1",
         "chenQianyu",
-        "pogranichnik",
-        "ember"
+        "lifeng",
+        "pogranichnik"
       ],
       [
-        "endministrator1",
+        "mifu",
         "chenQianyu",
         "pogranichnik",
         "ember"
@@ -148,16 +148,16 @@
         "perlica"
       ],
       [
+        "endministrator1",
+        "chenQianyu",
+        "pogranichnik",
+        "ardelia"
+      ],
+      [
         "mifu",
         "chenQianyu",
         "pogranichnik",
-        "lifeng"
-      ],
-      [
-        "endministrator1",
-        "chenQianyu",
-        "lifeng",
-        "pogranichnik"
+        "ardelia"
       ],
       [
         "typhoeus",
@@ -166,16 +166,22 @@
         "purrchena"
       ],
       [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "ardelia"
-      ],
-      [
         "endministrator1",
         "perlica",
         "chenQianyu",
         "ardelia"
+      ],
+      [
+        "mifu",
+        "chenQianyu",
+        "pogranichnik",
+        "lifeng"
+      ],
+      [
+        "typhoeus",
+        "arcane",
+        "perlica",
+        "gilberta"
       ],
       [
         "typhoeus",
@@ -190,12 +196,6 @@
         "arcane"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "perlica",
-        "gilberta"
-      ],
-      [
         "lastRite",
         "tangtang",
         "xaihi",
@@ -203,20 +203,20 @@
       ],
       [
         "typhoeus",
-        "purrchena",
+        "arcane",
         "perlica",
-        "liino"
+        "purrchena"
+      ],
+      [
+        "arcane",
+        "tangtang",
+        "xaihi",
+        "gilberta"
       ],
       [
         "si",
         "arcane",
         "tangtang",
-        "xaihi"
-      ],
-      [
-        "lastRite",
-        "si",
-        "arcane",
         "xaihi"
       ]
     ],
@@ -228,10 +228,10 @@
         "xaihi"
       ],
       [
-        "endministrator1",
-        "chenQianyu",
-        "pogranichnik",
-        "ember"
+        "typhoeus",
+        "arcane",
+        "perlica",
+        "gilberta"
       ],
       [
         "typhoeus",
@@ -240,7 +240,7 @@
         "gilberta"
       ],
       [
-        "mifu",
+        "endministrator1",
         "chenQianyu",
         "pogranichnik",
         "ember"
@@ -259,9 +259,15 @@
       ],
       [
         "typhoeus",
-        "perlica",
+        "arcane",
         "gilberta",
-        "liino"
+        "ardelia"
+      ],
+      [
+        "mifu",
+        "chenQianyu",
+        "pogranichnik",
+        "ember"
       ],
       [
         "endministrator1",
@@ -270,22 +276,16 @@
         "ardelia"
       ],
       [
+        "typhoeus",
+        "purrchena",
+        "perlica",
+        "liino"
+      ],
+      [
         "mifu",
         "chenQianyu",
         "lifeng",
         "ember"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "perlica",
-        "gilberta"
-      ],
-      [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "lifeng"
       ],
       [
         "endministrator1",
@@ -295,9 +295,9 @@
       ],
       [
         "typhoeus",
-        "arcane",
+        "perlica",
         "gilberta",
-        "ardelia"
+        "liino"
       ],
       [
         "mifu",
@@ -306,28 +306,28 @@
         "ardelia"
       ],
       [
-        "si",
-        "lastRite",
+        "arcane",
         "tangtang",
-        "arcane"
+        "xaihi",
+        "gilberta"
       ],
       [
         "typhoeus",
         "arcane",
-        "xaihi",
-        "gilberta"
+        "perlica",
+        "purrchena"
       ],
       [
-        "arcane",
-        "tangtang",
-        "xaihi",
-        "gilberta"
+        "mifu",
+        "chenQianyu",
+        "pogranichnik",
+        "lifeng"
       ],
       [
         "si",
-        "arcane",
+        "lastRite",
         "tangtang",
-        "xaihi"
+        "arcane"
       ]
     ],
     "indie_hard031": [
@@ -350,16 +350,16 @@
         "gilberta"
       ],
       [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "lifeng"
-      ],
-      [
         "endministrator1",
         "chenQianyu",
         "pogranichnik",
         "ember"
+      ],
+      [
+        "mifu",
+        "chenQianyu",
+        "pogranichnik",
+        "lifeng"
       ],
       [
         "typhoeus",
@@ -368,16 +368,16 @@
         "liino"
       ],
       [
+        "endministrator1",
+        "chenQianyu",
+        "lifeng",
+        "pogranichnik"
+      ],
+      [
         "mifu",
         "chenQianyu",
         "pogranichnik",
         "ember"
-      ],
-      [
-        "endministrator1",
-        "perlica",
-        "chenQianyu",
-        "ardelia"
       ],
       [
         "si",
@@ -387,9 +387,9 @@
       ],
       [
         "endministrator1",
+        "perlica",
         "chenQianyu",
-        "lifeng",
-        "pogranichnik"
+        "ardelia"
       ],
       [
         "mifu",
@@ -411,33 +411,33 @@
       ],
       [
         "lastRite",
-        "si",
-        "arcane",
-        "xaihi"
-      ],
-      [
-        "arcane",
-        "tangtang",
-        "xaihi",
-        "gilberta"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "xaihi",
-        "gilberta"
-      ],
-      [
-        "lastRite",
         "tangtang",
         "xaihi",
         "arcane"
       ],
       [
+        "argentFlow",
+        "endministrator1",
+        "chenQianyu",
+        "pogranichnik"
+      ],
+      [
+        "typhoeus",
+        "arcane",
+        "perlica",
+        "ardelia"
+      ],
+      [
+        "lastRite",
         "si",
         "arcane",
-        "tangtang",
         "xaihi"
+      ],
+      [
+        "arcane",
+        "tangtang",
+        "xaihi",
+        "gilberta"
       ]
     ],
     "indie_hard032": [
@@ -460,16 +460,16 @@
         "gilberta"
       ],
       [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "ember"
-      ],
-      [
         "si",
         "lastRite",
         "tangtang",
         "arcane"
+      ],
+      [
+        "mifu",
+        "chenQianyu",
+        "pogranichnik",
+        "ember"
       ],
       [
         "typhoeus",
@@ -478,16 +478,16 @@
         "xaihi"
       ],
       [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "lifeng"
-      ],
-      [
         "endministrator1",
         "chenQianyu",
         "pogranichnik",
         "ember"
+      ],
+      [
+        "mifu",
+        "chenQianyu",
+        "pogranichnik",
+        "lifeng"
       ],
       [
         "typhoeus",
@@ -496,7 +496,7 @@
         "liino"
       ],
       [
-        "endministrator1",
+        "mifu",
         "chenQianyu",
         "pogranichnik",
         "ardelia"
@@ -508,22 +508,16 @@
         "liino"
       ],
       [
-        "lastRite",
-        "si",
-        "arcane",
-        "xaihi"
-      ],
-      [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "ardelia"
-      ],
-      [
         "endministrator1",
         "chenQianyu",
         "lifeng",
         "pogranichnik"
+      ],
+      [
+        "endministrator1",
+        "chenQianyu",
+        "pogranichnik",
+        "ardelia"
       ],
       [
         "typhoeus",
@@ -532,6 +526,12 @@
         "liino"
       ],
       [
+        "lastRite",
+        "tangtang",
+        "xaihi",
+        "arcane"
+      ],
+      [
         "endministrator1",
         "perlica",
         "chenQianyu",
@@ -541,13 +541,13 @@
         "typhoeus",
         "arcane",
         "perlica",
-        "purrchena"
+        "gilberta"
       ],
       [
         "lastRite",
-        "tangtang",
-        "xaihi",
-        "arcane"
+        "si",
+        "arcane",
+        "xaihi"
       ]
     ],
     "indie_hard029": [
@@ -570,16 +570,16 @@
         "liino"
       ],
       [
-        "tangtang",
-        "lastRite",
-        "xaihi",
-        "snowshine"
-      ],
-      [
         "endministrator1",
         "chenQianyu",
         "pogranichnik",
         "ember"
+      ],
+      [
+        "lastRite",
+        "tangtang",
+        "xaihi",
+        "ardelia"
       ],
       [
         "mifu",
@@ -588,16 +588,40 @@
         "ember"
       ],
       [
-        "lastRite",
         "tangtang",
+        "lastRite",
         "xaihi",
-        "ardelia"
+        "snowshine"
       ],
       [
         "typhoeus",
         "arcane",
         "ardelia",
         "purrchena"
+      ],
+      [
+        "mifu",
+        "chenQianyu",
+        "pogranichnik",
+        "endministrator1"
+      ],
+      [
+        "lastRite",
+        "si",
+        "tangtang",
+        "xaihi"
+      ],
+      [
+        "typhoeus",
+        "purrchena",
+        "perlica",
+        "liino"
+      ],
+      [
+        "endministrator1",
+        "chenQianyu",
+        "lifeng",
+        "pogranichnik"
       ],
       [
         "endministrator1",
@@ -607,9 +631,9 @@
       ],
       [
         "lastRite",
-        "si",
         "tangtang",
-        "xaihi"
+        "xaihi",
+        "gilberta"
       ],
       [
         "typhoeus",
@@ -624,40 +648,16 @@
         "lifeng"
       ],
       [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "endministrator1"
+        "lastRite",
+        "tangtang",
+        "xaihi",
+        "perlica"
       ],
       [
         "typhoeus",
         "arcane",
-        "gilberta",
-        "ardelia"
-      ],
-      [
-        "lastRite",
-        "tangtang",
-        "xaihi",
-        "gilberta"
-      ],
-      [
-        "typhoeus",
-        "purrchena",
         "perlica",
-        "liino"
-      ],
-      [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "ardelia"
-      ],
-      [
-        "endministrator1",
-        "chenQianyu",
-        "lifeng",
-        "pogranichnik"
+        "purrchena"
       ]
     ],
     "indie_hard026": [
@@ -698,16 +698,16 @@
         "ember"
       ],
       [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "lifeng"
-      ],
-      [
         "endministrator1",
         "chenQianyu",
         "pogranichnik",
         "ardelia"
+      ],
+      [
+        "mifu",
+        "chenQianyu",
+        "pogranichnik",
+        "lifeng"
       ],
       [
         "typhoeus",
@@ -722,236 +722,10 @@
         "endministrator1"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "xaihi",
-        "ardelia"
-      ],
-      [
-        "endministrator1",
-        "chenQianyu",
-        "lifeng",
-        "pogranichnik"
-      ],
-      [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "ardelia"
-      ],
-      [
-        "typhoeus",
-        "perlica",
-        "gilberta",
-        "liino"
-      ],
-      [
         "lastRite",
         "tangtang",
         "xaihi",
         "arcane"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "gilberta",
-        "ardelia"
-      ],
-      [
-        "lastRite",
-        "si",
-        "arcane",
-        "xaihi"
-      ],
-      [
-        "si",
-        "lastRite",
-        "tangtang",
-        "arcane"
-      ]
-    ],
-    "indie_hard028": [
-      [
-        "lastRite",
-        "tangtang",
-        "xaihi",
-        "gilberta"
-      ],
-      [
-        "endministrator1",
-        "chenQianyu",
-        "pogranichnik",
-        "gilberta"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "gilberta"
-      ],
-      [
-        "lastRite",
-        "si",
-        "tangtang",
-        "xaihi"
-      ],
-      [
-        "endministrator1",
-        "perlica",
-        "chenQianyu",
-        "gilberta"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "liino"
-      ],
-      [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "lifeng"
-      ],
-      [
-        "endministrator1",
-        "chenQianyu",
-        "pogranichnik",
-        "ember"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "perlica",
-        "gilberta"
-      ],
-      [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "ardelia"
-      ],
-      [
-        "endministrator1",
-        "chenQianyu",
-        "lifeng",
-        "pogranichnik"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "xaihi",
-        "gilberta"
-      ],
-      [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "ember"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "perlica",
-        "ardelia"
-      ],
-      [
-        "si",
-        "lastRite",
-        "tangtang",
-        "arcane"
-      ],
-      [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "gilberta"
-      ],
-      [
-        "laevatain",
-        "si",
-        "camille",
-        "wulfgard"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "perlica",
-        "purrchena"
-      ]
-    ],
-    "indie_hard027": [
-      [
-        "tangtang",
-        "lastRite",
-        "xaihi",
-        "snowshine"
-      ],
-      [
-        "typhoeus",
-        "perlica",
-        "gilberta",
-        "liino"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "gilberta"
-      ],
-      [
-        "lastRite",
-        "tangtang",
-        "xaihi",
-        "ardelia"
-      ],
-      [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "ember"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "liino"
-      ],
-      [
-        "lastRite",
-        "si",
-        "tangtang",
-        "xaihi"
-      ],
-      [
-        "endministrator1",
-        "chenQianyu",
-        "pogranichnik",
-        "ardelia"
-      ],
-      [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "lifeng"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "ardelia",
-        "purrchena"
-      ],
-      [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "ardelia"
-      ],
-      [
-        "endministrator1",
-        "chenQianyu",
-        "pogranichnik",
-        "ember"
       ],
       [
         "typhoeus",
@@ -968,8 +742,234 @@
       [
         "mifu",
         "chenQianyu",
+        "pogranichnik",
+        "ardelia"
+      ],
+      [
+        "typhoeus",
+        "arcane",
+        "fluorite",
+        "purrchena"
+      ],
+      [
+        "typhoeus",
+        "arcane",
+        "perlica",
+        "purrchena"
+      ],
+      [
+        "laevatain",
+        "camille",
+        "wulfgard",
+        "ember"
+      ],
+      [
+        "lastRite",
+        "si",
+        "arcane",
+        "xaihi"
+      ]
+    ],
+    "indie_hard028": [
+      [
+        "lastRite",
+        "tangtang",
+        "xaihi",
+        "gilberta"
+      ],
+      [
+        "endministrator1",
+        "perlica",
+        "chenQianyu",
+        "gilberta"
+      ],
+      [
+        "typhoeus",
+        "arcane",
+        "kay",
+        "gilberta"
+      ],
+      [
+        "lastRite",
+        "si",
+        "tangtang",
+        "xaihi"
+      ],
+      [
+        "endministrator1",
+        "chenQianyu",
+        "pogranichnik",
+        "gilberta"
+      ],
+      [
+        "typhoeus",
+        "arcane",
+        "kay",
+        "liino"
+      ],
+      [
+        "mifu",
+        "chenQianyu",
+        "pogranichnik",
+        "lifeng"
+      ],
+      [
+        "endministrator1",
+        "chenQianyu",
+        "pogranichnik",
+        "ember"
+      ],
+      [
+        "typhoeus",
+        "arcane",
+        "perlica",
+        "gilberta"
+      ],
+      [
+        "mifu",
+        "chenQianyu",
+        "pogranichnik",
+        "gilberta"
+      ],
+      [
+        "endministrator1",
+        "chenQianyu",
+        "lifeng",
+        "pogranichnik"
+      ],
+      [
+        "typhoeus",
+        "arcane",
+        "perlica",
+        "ardelia"
+      ],
+      [
+        "mifu",
+        "chenQianyu",
+        "pogranichnik",
+        "ardelia"
+      ],
+      [
+        "typhoeus",
+        "arcane",
+        "perlica",
+        "purrchena"
+      ],
+      [
+        "si",
+        "lastRite",
+        "tangtang",
+        "arcane"
+      ],
+      [
+        "mifu",
+        "chenQianyu",
+        "pogranichnik",
+        "ember"
+      ],
+      [
+        "laevatain",
+        "si",
+        "camille",
+        "wulfgard"
+      ],
+      [
+        "typhoeus",
+        "arcane",
+        "xaihi",
+        "gilberta"
+      ]
+    ],
+    "indie_hard027": [
+      [
+        "lastRite",
+        "tangtang",
+        "xaihi",
+        "ardelia"
+      ],
+      [
+        "typhoeus",
+        "perlica",
+        "gilberta",
+        "liino"
+      ],
+      [
+        "typhoeus",
+        "arcane",
+        "kay",
+        "gilberta"
+      ],
+      [
+        "lastRite",
+        "si",
+        "tangtang",
+        "xaihi"
+      ],
+      [
+        "mifu",
+        "chenQianyu",
+        "pogranichnik",
+        "ember"
+      ],
+      [
+        "typhoeus",
+        "arcane",
+        "kay",
+        "liino"
+      ],
+      [
+        "tangtang",
+        "lastRite",
+        "xaihi",
+        "snowshine"
+      ],
+      [
+        "endministrator1",
+        "chenQianyu",
+        "pogranichnik",
+        "ardelia"
+      ],
+      [
+        "mifu",
+        "chenQianyu",
+        "pogranichnik",
+        "lifeng"
+      ],
+      [
+        "typhoeus",
+        "purrchena",
+        "perlica",
+        "liino"
+      ],
+      [
+        "mifu",
+        "chenQianyu",
+        "pogranichnik",
+        "ardelia"
+      ],
+      [
+        "endministrator1",
+        "chenQianyu",
+        "pogranichnik",
+        "ember"
+      ],
+      [
+        "endministrator1",
+        "chenQianyu",
+        "lifeng",
+        "pogranichnik"
+      ],
+      [
+        "mifu",
+        "chenQianyu",
         "lifeng",
         "ember"
+      ],
+      [
+        "typhoeus",
+        "arcane",
+        "ardelia",
+        "purrchena"
       ],
       [
         "typhoeus",
@@ -985,9 +985,9 @@
       ],
       [
         "lastRite",
-        "si",
-        "arcane",
-        "xaihi"
+        "tangtang",
+        "xaihi",
+        "arcane"
       ]
     ],
     "indie_hard025": [
@@ -1041,9 +1041,9 @@
       ],
       [
         "typhoeus",
-        "perlica",
+        "arcane",
         "gilberta",
-        "liino"
+        "ardelia"
       ],
       [
         "endministrator1",
@@ -1053,9 +1053,9 @@
       ],
       [
         "typhoeus",
-        "purrchena",
+        "arcane",
         "perlica",
-        "liino"
+        "gilberta"
       ],
       [
         "si",
@@ -1065,15 +1065,9 @@
       ],
       [
         "typhoeus",
-        "arcane",
-        "gilberta",
-        "ardelia"
-      ],
-      [
-        "zhuangfy",
         "perlica",
-        "arclight",
-        "gilberta"
+        "gilberta",
+        "liino"
       ],
       [
         "lastRite",
@@ -1082,22 +1076,28 @@
         "arcane"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "perlica",
-        "gilberta"
-      ],
-      [
         "argentFlow",
         "endministrator1",
         "chenQianyu",
         "pogranichnik"
       ],
       [
+        "typhoeus",
+        "purrchena",
+        "perlica",
+        "liino"
+      ],
+      [
         "lastRite",
         "si",
         "arcane",
         "xaihi"
+      ],
+      [
+        "zhuangfy",
+        "perlica",
+        "arclight",
+        "gilberta"
       ]
     ],
     "indie_hard022": [
@@ -1157,9 +1157,9 @@
       ],
       [
         "typhoeus",
-        "arcane",
+        "purrchena",
         "perlica",
-        "ardelia"
+        "liino"
       ],
       [
         "lastRite",
@@ -1168,20 +1168,32 @@
         "xaihi"
       ],
       [
+        "arcane",
+        "tangtang",
+        "xaihi",
+        "gilberta"
+      ],
+      [
+        "typhoeus",
+        "arcane",
+        "perlica",
+        "ardelia"
+      ],
+      [
         "laevatain",
         "wulfgard",
         "akekuri",
         "ardelia"
       ],
       [
-        "typhoeus",
-        "perlica",
-        "gilberta",
-        "liino"
+        "mifu",
+        "chenQianyu",
+        "pogranichnik",
+        "ember"
       ],
       [
+        "typhoeus",
         "arcane",
-        "tangtang",
         "xaihi",
         "gilberta"
       ],
@@ -1190,18 +1202,6 @@
         "camille",
         "wulfgard",
         "gilberta"
-      ],
-      [
-        "typhoeus",
-        "purrchena",
-        "perlica",
-        "liino"
-      ],
-      [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "ember"
       ],
       [
         "arcane",
@@ -1267,33 +1267,15 @@
       ],
       [
         "typhoeus",
+        "arcane",
         "perlica",
-        "gilberta",
-        "liino"
+        "gilberta"
       ],
       [
         "lastRite",
         "tangtang",
         "xaihi",
         "arcane"
-      ],
-      [
-        "zhuangfy",
-        "perlica",
-        "arclight",
-        "gilberta"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "perlica",
-        "gilberta"
-      ],
-      [
-        "lastRite",
-        "si",
-        "arcane",
-        "xaihi"
       ],
       [
         "argentFlow",
@@ -1303,8 +1285,8 @@
       ],
       [
         "typhoeus",
-        "purrchena",
         "perlica",
+        "gilberta",
         "liino"
       ],
       [
@@ -1314,10 +1296,28 @@
         "gilberta"
       ],
       [
-        "rossi",
-        "tangtang",
-        "gilberta",
-        "perlica"
+        "zhuangfy",
+        "perlica",
+        "arclight",
+        "gilberta"
+      ],
+      [
+        "typhoeus",
+        "purrchena",
+        "perlica",
+        "liino"
+      ],
+      [
+        "lastRite",
+        "si",
+        "arcane",
+        "xaihi"
+      ],
+      [
+        "argentFlow",
+        "mifu",
+        "chenQianyu",
+        "pogranichnik"
       ]
     ],
     "indie_hard024": [
@@ -1346,10 +1346,28 @@
         "xaihi"
       ],
       [
+        "endministrator1",
+        "chenQianyu",
+        "lifeng",
+        "pogranichnik"
+      ],
+      [
+        "typhoeus",
+        "arcane",
+        "kay",
+        "perlica"
+      ],
+      [
         "mifu",
         "chenQianyu",
         "pogranichnik",
         "lifeng"
+      ],
+      [
+        "estella",
+        "alesh",
+        "chenQianyu",
+        "endministrator1"
       ],
       [
         "typhoeus",
@@ -1358,28 +1376,10 @@
         "xaihi"
       ],
       [
-        "endministrator1",
-        "chenQianyu",
-        "pogranichnik",
-        "ardelia"
-      ],
-      [
         "mifu",
         "chenQianyu",
         "pogranichnik",
         "ardelia"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "liino"
-      ],
-      [
-        "endministrator1",
-        "chenQianyu",
-        "lifeng",
-        "pogranichnik"
       ],
       [
         "si",
@@ -1390,14 +1390,20 @@
       [
         "typhoeus",
         "arcane",
-        "ardelia",
-        "purrchena"
+        "perlica",
+        "gilberta"
+      ],
+      [
+        "endministrator1",
+        "chenQianyu",
+        "pogranichnik",
+        "ardelia"
       ],
       [
         "typhoeus",
         "arcane",
-        "perlica",
-        "ardelia"
+        "ardelia",
+        "purrchena"
       ],
       [
         "argentFlow",
@@ -1406,22 +1412,16 @@
         "pogranichnik"
       ],
       [
-        "lastRite",
-        "si",
-        "arcane",
-        "xaihi"
-      ],
-      [
-        "typhoeus",
-        "perlica",
-        "gilberta",
-        "liino"
-      ],
-      [
         "argentFlow",
         "endministrator1",
         "chenQianyu",
         "pogranichnik"
+      ],
+      [
+        "typhoeus",
+        "purrchena",
+        "perlica",
+        "liino"
       ],
       [
         "lastRite",
@@ -1440,8 +1440,8 @@
       [
         "endministrator1",
         "chenQianyu",
-        "pogranichnik",
-        "ember"
+        "lifeng",
+        "pogranichnik"
       ],
       [
         "typhoeus",
@@ -1452,8 +1452,8 @@
       [
         "endministrator1",
         "chenQianyu",
-        "lifeng",
-        "pogranichnik"
+        "pogranichnik",
+        "ember"
       ],
       [
         "mifu",
@@ -1498,10 +1498,10 @@
         "pogranichnik"
       ],
       [
-        "laevatain",
-        "wulfgard",
-        "akekuri",
-        "ardelia"
+        "lastRite",
+        "si",
+        "arcane",
+        "xaihi"
       ],
       [
         "yvonne",
@@ -1510,22 +1510,22 @@
         "gilberta"
       ],
       [
+        "laevatain",
+        "wulfgard",
+        "akekuri",
+        "ardelia"
+      ],
+      [
         "zhuangfy",
         "perlica",
         "arclight",
         "ardelia"
       ],
       [
-        "lastRite",
-        "si",
-        "arcane",
-        "xaihi"
-      ],
-      [
         "laevatain",
+        "camille",
         "wulfgard",
-        "akekuri",
-        "gilberta"
+        "ardelia"
       ],
       [
         "arcane",
@@ -1560,16 +1560,16 @@
         "gilberta"
       ],
       [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "ember"
-      ],
-      [
         "endministrator1",
         "chenQianyu",
         "lifeng",
         "pogranichnik"
+      ],
+      [
+        "mifu",
+        "chenQianyu",
+        "pogranichnik",
+        "ember"
       ],
       [
         "typhoeus",
@@ -1609,9 +1609,9 @@
       ],
       [
         "lastRite",
-        "si",
-        "arcane",
-        "xaihi"
+        "tangtang",
+        "xaihi",
+        "arcane"
       ],
       [
         "typhoeus",
@@ -1621,9 +1621,9 @@
       ],
       [
         "lastRite",
-        "tangtang",
-        "xaihi",
-        "arcane"
+        "si",
+        "arcane",
+        "xaihi"
       ],
       [
         "arcane",
@@ -1644,10 +1644,10 @@
         "gilberta"
       ],
       [
-        "argentFlow",
-        "mifu",
-        "chenQianyu",
-        "pogranichnik"
+        "laevatain",
+        "camille",
+        "wulfgard",
+        "ardelia"
       ]
     ],
     "indie_hard016": [
@@ -1667,24 +1667,6 @@
         "typhoeus",
         "arcane",
         "kay",
-        "ardelia"
-      ],
-      [
-        "endministrator1",
-        "chenQianyu",
-        "pogranichnik",
-        "ember"
-      ],
-      [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "ember"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "kay",
         "gilberta"
       ],
       [
@@ -1698,6 +1680,24 @@
         "chenQianyu",
         "pogranichnik",
         "lifeng"
+      ],
+      [
+        "typhoeus",
+        "arcane",
+        "kay",
+        "ardelia"
+      ],
+      [
+        "endministrator1",
+        "chenQianyu",
+        "pogranichnik",
+        "ember"
+      ],
+      [
+        "mifu",
+        "chenQianyu",
+        "pogranichnik",
+        "ember"
       ],
       [
         "typhoeus",
@@ -1731,15 +1731,15 @@
       ],
       [
         "typhoeus",
+        "arcane",
         "perlica",
-        "gilberta",
-        "liino"
+        "gilberta"
       ],
       [
-        "argentFlow",
-        "mifu",
-        "chenQianyu",
-        "pogranichnik"
+        "lastRite",
+        "tangtang",
+        "xaihi",
+        "arcane"
       ],
       [
         "zhuangfy",
@@ -1751,13 +1751,13 @@
         "typhoeus",
         "arcane",
         "perlica",
-        "gilberta"
+        "ardelia"
       ],
       [
-        "lastRite",
-        "si",
-        "arcane",
-        "xaihi"
+        "argentFlow",
+        "mifu",
+        "chenQianyu",
+        "pogranichnik"
       ]
     ],
     "indie_hard021": [
@@ -1834,16 +1834,16 @@
         "gilberta"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "perlica",
-        "ardelia"
-      ],
-      [
         "lastRite",
         "tangtang",
         "xaihi",
         "arcane"
+      ],
+      [
+        "typhoeus",
+        "arcane",
+        "perlica",
+        "ardelia"
       ],
       [
         "argentFlow",
@@ -1853,9 +1853,9 @@
       ],
       [
         "typhoeus",
-        "arcane",
-        "xaihi",
-        "gilberta"
+        "purrchena",
+        "perlica",
+        "liino"
       ],
       [
         "zhuangfy",
@@ -1915,18 +1915,6 @@
       ],
       [
         "typhoeus",
-        "perlica",
-        "gilberta",
-        "liino"
-      ],
-      [
-        "si",
-        "lastRite",
-        "tangtang",
-        "arcane"
-      ],
-      [
-        "typhoeus",
         "purrchena",
         "perlica",
         "liino"
@@ -1936,6 +1924,36 @@
         "tangtang",
         "xaihi",
         "arcane"
+      ],
+      [
+        "typhoeus",
+        "arcane",
+        "gilberta",
+        "ardelia"
+      ],
+      [
+        "si",
+        "lastRite",
+        "tangtang",
+        "arcane"
+      ],
+      [
+        "argentFlow",
+        "endministrator1",
+        "chenQianyu",
+        "pogranichnik"
+      ],
+      [
+        "typhoeus",
+        "arcane",
+        "perlica",
+        "gilberta"
+      ],
+      [
+        "arcane",
+        "tangtang",
+        "xaihi",
+        "gilberta"
       ],
       [
         "rossi",
@@ -1946,32 +1964,14 @@
       [
         "typhoeus",
         "arcane",
-        "gilberta",
+        "perlica",
         "ardelia"
-      ],
-      [
-        "argentFlow",
-        "endministrator1",
-        "chenQianyu",
-        "pogranichnik"
       ],
       [
         "lastRite",
         "si",
         "arcane",
         "xaihi"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "xaihi",
-        "gilberta"
-      ],
-      [
-        "arcane",
-        "tangtang",
-        "xaihi",
-        "gilberta"
       ],
       [
         "si",
@@ -1982,16 +1982,16 @@
     ],
     "indie_hard018": [
       [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "lifeng"
-      ],
-      [
         "endministrator1",
         "chenQianyu",
         "pogranichnik",
         "ember"
+      ],
+      [
+        "lastRite",
+        "si",
+        "tangtang",
+        "xaihi"
       ],
       [
         "typhoeus",
@@ -2000,16 +2000,16 @@
         "gilberta"
       ],
       [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "ember"
-      ],
-      [
         "ember",
         "alesh",
         "chenQianyu",
         "endministrator1"
+      ],
+      [
+        "mifu",
+        "chenQianyu",
+        "pogranichnik",
+        "ember"
       ],
       [
         "typhoeus",
@@ -2018,16 +2018,16 @@
         "xaihi"
       ],
       [
-        "lastRite",
-        "si",
-        "tangtang",
-        "xaihi"
-      ],
-      [
         "endministrator1",
         "chenQianyu",
         "lifeng",
         "pogranichnik"
+      ],
+      [
+        "mifu",
+        "chenQianyu",
+        "pogranichnik",
+        "lifeng"
       ],
       [
         "typhoeus",
@@ -2036,10 +2036,10 @@
         "si"
       ],
       [
-        "estella",
-        "alesh",
-        "chenQianyu",
-        "endministrator1"
+        "endministrator1",
+        "pogranichnik",
+        "lifeng",
+        "ember"
       ],
       [
         "mifu",
@@ -2048,28 +2048,22 @@
         "ardelia"
       ],
       [
-        "si",
-        "lastRite",
-        "tangtang",
-        "arcane"
-      ],
-      [
-        "endministrator1",
-        "pogranichnik",
-        "lifeng",
-        "ember"
-      ],
-      [
         "argentFlow",
         "mifu",
         "chenQianyu",
         "pogranichnik"
       ],
       [
-        "typhoeus",
-        "purrchena",
-        "perlica",
-        "liino"
+        "estella",
+        "alesh",
+        "chenQianyu",
+        "endministrator1"
+      ],
+      [
+        "si",
+        "lastRite",
+        "tangtang",
+        "arcane"
       ],
       [
         "argentFlow",
@@ -2085,9 +2079,15 @@
       ],
       [
         "typhoeus",
-        "arcane",
+        "purrchena",
         "perlica",
-        "purrchena"
+        "liino"
+      ],
+      [
+        "mifu",
+        "argentFlow",
+        "pogranichnik",
+        "ember"
       ]
     ],
     "indie_hard013": [
@@ -2119,7 +2119,7 @@
         "mifu",
         "chenQianyu",
         "pogranichnik",
-        "lifeng"
+        "ember"
       ],
       [
         "typhoeus",
@@ -2131,7 +2131,7 @@
         "mifu",
         "chenQianyu",
         "pogranichnik",
-        "ember"
+        "lifeng"
       ],
       [
         "typhoeus",
@@ -2146,12 +2146,6 @@
         "arcane"
       ],
       [
-        "laevatain",
-        "wulfgard",
-        "akekuri",
-        "ardelia"
-      ],
-      [
         "typhoeus",
         "arcane",
         "perlica",
@@ -2164,15 +2158,27 @@
         "pogranichnik"
       ],
       [
+        "lastRite",
+        "tangtang",
+        "xaihi",
+        "arcane"
+      ],
+      [
+        "laevatain",
+        "wulfgard",
+        "akekuri",
+        "ardelia"
+      ],
+      [
         "typhoeus",
         "purrchena",
         "perlica",
         "liino"
       ],
       [
-        "yvonne",
-        "tangtang",
-        "xaihi",
+        "zhuangfy",
+        "perlica",
+        "arclight",
         "gilberta"
       ],
       [
@@ -2182,22 +2188,16 @@
         "xaihi"
       ],
       [
-        "zhuangfy",
-        "perlica",
-        "arclight",
+        "laevatain",
+        "camille",
+        "wulfgard",
         "gilberta"
       ],
       [
-        "typhoeus",
         "arcane",
-        "xaihi",
-        "gilberta"
-      ],
-      [
-        "lastRite",
         "tangtang",
         "xaihi",
-        "arcane"
+        "gilberta"
       ]
     ],
     "indie_hard014": [
@@ -2268,10 +2268,10 @@
         "xaihi"
       ],
       [
-        "laevatain",
-        "wulfgard",
-        "akekuri",
-        "ardelia"
+        "arcane",
+        "tangtang",
+        "xaihi",
+        "gilberta"
       ],
       [
         "typhoeus",
@@ -2286,16 +2286,16 @@
         "gilberta"
       ],
       [
-        "arcane",
-        "tangtang",
-        "xaihi",
-        "gilberta"
+        "laevatain",
+        "wulfgard",
+        "akekuri",
+        "ardelia"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "xaihi",
-        "gilberta"
+        "laevatain",
+        "camille",
+        "wulfgard",
+        "ardelia"
       ],
       [
         "zhuangfy",
@@ -2304,10 +2304,10 @@
         "gilberta"
       ],
       [
-        "laevatain",
-        "camille",
-        "wulfgard",
-        "ardelia"
+        "argentFlow",
+        "mifu",
+        "chenQianyu",
+        "pogranichnik"
       ]
     ],
     "indie_hard010": [
@@ -2339,7 +2339,7 @@
         "typhoeus",
         "arcane",
         "perlica",
-        "ardelia"
+        "gilberta"
       ],
       [
         "typhoeus",
@@ -2361,27 +2361,27 @@
       ],
       [
         "lastRite",
-        "si",
-        "arcane",
-        "xaihi"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "perlica",
-        "gilberta"
-      ],
-      [
-        "lastRite",
         "tangtang",
         "xaihi",
         "arcane"
       ],
       [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "lifeng"
+        "typhoeus",
+        "arcane",
+        "perlica",
+        "ardelia"
+      ],
+      [
+        "lastRite",
+        "si",
+        "arcane",
+        "xaihi"
+      ],
+      [
+        "laevatain",
+        "camille",
+        "wulfgard",
+        "ardelia"
       ],
       [
         "typhoeus",
@@ -2393,13 +2393,13 @@
         "laevatain",
         "si",
         "wulfgard",
-        "ardelia"
+        "akekuri"
       ],
       [
         "mifu",
         "chenQianyu",
         "pogranichnik",
-        "ember"
+        "lifeng"
       ],
       [
         "typhoeus",
@@ -2409,8 +2409,8 @@
       ],
       [
         "laevatain",
+        "si",
         "wulfgard",
-        "akekuri",
         "ardelia"
       ],
       [
@@ -2440,16 +2440,16 @@
         "gilberta"
       ],
       [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "endministrator1"
-      ],
-      [
         "endministrator1",
         "chenQianyu",
         "pogranichnik",
         "ember"
+      ],
+      [
+        "mifu",
+        "chenQianyu",
+        "pogranichnik",
+        "lifeng"
       ],
       [
         "typhoeus",
@@ -2467,7 +2467,7 @@
         "mifu",
         "chenQianyu",
         "pogranichnik",
-        "lifeng"
+        "endministrator1"
       ],
       [
         "typhoeus",
@@ -2476,16 +2476,16 @@
         "liino"
       ],
       [
-        "estella",
-        "alesh",
-        "chenQianyu",
-        "endministrator1"
-      ],
-      [
         "mifu",
         "chenQianyu",
         "pogranichnik",
         "ardelia"
+      ],
+      [
+        "estella",
+        "alesh",
+        "chenQianyu",
+        "endministrator1"
       ],
       [
         "estella",
@@ -2506,10 +2506,10 @@
         "arcane"
       ],
       [
-        "lastRite",
-        "si",
-        "arcane",
-        "xaihi"
+        "argentFlow",
+        "mifu",
+        "chenQianyu",
+        "pogranichnik"
       ],
       [
         "mifu",
@@ -2518,16 +2518,16 @@
         "alesh"
       ],
       [
-        "argentFlow",
-        "mifu",
-        "chenQianyu",
-        "pogranichnik"
+        "lastRite",
+        "si",
+        "arcane",
+        "xaihi"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "gilberta",
-        "ardelia"
+        "argentFlow",
+        "endministrator1",
+        "chenQianyu",
+        "pogranichnik"
       ]
     ],
     "indie_hard012": [
@@ -2559,7 +2559,7 @@
         "mifu",
         "chenQianyu",
         "pogranichnik",
-        "lifeng"
+        "ember"
       ],
       [
         "typhoeus",
@@ -2571,7 +2571,7 @@
         "mifu",
         "chenQianyu",
         "pogranichnik",
-        "ember"
+        "lifeng"
       ],
       [
         "si",
@@ -2610,22 +2610,16 @@
         "gilberta"
       ],
       [
-        "laevatain",
-        "wulfgard",
-        "akekuri",
-        "ardelia"
-      ],
-      [
         "lastRite",
         "tangtang",
         "xaihi",
         "arcane"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "xaihi",
-        "gilberta"
+        "argentFlow",
+        "mifu",
+        "chenQianyu",
+        "pogranichnik"
       ],
       [
         "lastRite",
@@ -2634,10 +2628,16 @@
         "xaihi"
       ],
       [
-        "argentFlow",
-        "mifu",
-        "chenQianyu",
-        "pogranichnik"
+        "typhoeus",
+        "arcane",
+        "xaihi",
+        "gilberta"
+      ],
+      [
+        "laevatain",
+        "camille",
+        "wulfgard",
+        "ardelia"
       ]
     ],
     "indie_hard011": [
@@ -2678,16 +2678,16 @@
         "xaihi"
       ],
       [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "lifeng"
-      ],
-      [
         "si",
         "lastRite",
         "tangtang",
         "arcane"
+      ],
+      [
+        "mifu",
+        "chenQianyu",
+        "pogranichnik",
+        "lifeng"
       ],
       [
         "typhoeus",
@@ -2697,33 +2697,9 @@
       ],
       [
         "typhoeus",
-        "arcane",
-        "gilberta",
-        "ardelia"
-      ],
-      [
-        "lastRite",
-        "si",
-        "arcane",
-        "xaihi"
-      ],
-      [
-        "si",
-        "arcane",
-        "tangtang",
-        "xaihi"
-      ],
-      [
-        "typhoeus",
         "perlica",
         "gilberta",
         "liino"
-      ],
-      [
-        "zhuangfy",
-        "perlica",
-        "arclight",
-        "ardelia"
       ],
       [
         "lastRite",
@@ -2732,10 +2708,16 @@
         "arcane"
       ],
       [
+        "arcane",
+        "tangtang",
+        "xaihi",
+        "gilberta"
+      ],
+      [
         "typhoeus",
         "arcane",
-        "perlica",
-        "gilberta"
+        "gilberta",
+        "ardelia"
       ],
       [
         "zhuangfy",
@@ -2748,6 +2730,24 @@
         "endministrator1",
         "chenQianyu",
         "pogranichnik"
+      ],
+      [
+        "typhoeus",
+        "arcane",
+        "perlica",
+        "gilberta"
+      ],
+      [
+        "zhuangfy",
+        "perlica",
+        "arclight",
+        "ardelia"
+      ],
+      [
+        "lastRite",
+        "si",
+        "arcane",
+        "xaihi"
       ]
     ],
     "indie_hard008": [
@@ -2772,8 +2772,8 @@
       [
         "endministrator1",
         "chenQianyu",
-        "pogranichnik",
-        "ardelia"
+        "lifeng",
+        "pogranichnik"
       ],
       [
         "mifu",
@@ -2790,20 +2790,20 @@
       [
         "endministrator1",
         "chenQianyu",
-        "lifeng",
-        "pogranichnik"
-      ],
-      [
-        "mifu",
-        "chenQianyu",
         "pogranichnik",
-        "lifeng"
+        "ardelia"
       ],
       [
         "avywenna",
         "perlica",
         "arclight",
         "gilberta"
+      ],
+      [
+        "mifu",
+        "chenQianyu",
+        "pogranichnik",
+        "lifeng"
       ],
       [
         "typhoeus",
@@ -2836,16 +2836,16 @@
         "arcane"
       ],
       [
-        "laevatain",
-        "wulfgard",
-        "akekuri",
-        "ardelia"
+        "arcane",
+        "tangtang",
+        "xaihi",
+        "gilberta"
       ],
       [
         "typhoeus",
         "arcane",
         "perlica",
-        "ardelia"
+        "gilberta"
       ],
       [
         "lastRite",
@@ -2854,10 +2854,10 @@
         "xaihi"
       ],
       [
-        "arcane",
-        "tangtang",
-        "xaihi",
-        "gilberta"
+        "laevatain",
+        "camille",
+        "wulfgard",
+        "ardelia"
       ]
     ],
     "indie_hard009": [
@@ -2882,8 +2882,8 @@
       [
         "endministrator1",
         "chenQianyu",
-        "pogranichnik",
-        "ardelia"
+        "lifeng",
+        "pogranichnik"
       ],
       [
         "mifu",
@@ -2900,8 +2900,8 @@
       [
         "endministrator1",
         "chenQianyu",
-        "lifeng",
-        "pogranichnik"
+        "pogranichnik",
+        "ardelia"
       ],
       [
         "mifu",
@@ -2935,14 +2935,26 @@
       ],
       [
         "typhoeus",
-        "arcane",
+        "purrchena",
         "perlica",
-        "ardelia"
+        "liino"
       ],
       [
         "yvonne",
         "tangtang",
         "xaihi",
+        "gilberta"
+      ],
+      [
+        "arcane",
+        "tangtang",
+        "xaihi",
+        "gilberta"
+      ],
+      [
+        "typhoeus",
+        "arcane",
+        "perlica",
         "gilberta"
       ],
       [
@@ -2952,22 +2964,10 @@
         "xaihi"
       ],
       [
-        "typhoeus",
-        "purrchena",
-        "perlica",
-        "liino"
-      ],
-      [
-        "arcane",
-        "tangtang",
-        "xaihi",
-        "gilberta"
-      ],
-      [
-        "yvonne",
-        "si",
-        "tangtang",
-        "xaihi"
+        "argentFlow",
+        "mifu",
+        "chenQianyu",
+        "pogranichnik"
       ]
     ],
     "indie_hard007": [
@@ -2978,7 +2978,7 @@
         "xaihi"
       ],
       [
-        "mifu",
+        "endministrator1",
         "chenQianyu",
         "pogranichnik",
         "ember"
@@ -2990,7 +2990,7 @@
         "gilberta"
       ],
       [
-        "endministrator1",
+        "mifu",
         "chenQianyu",
         "pogranichnik",
         "ember"
@@ -3006,6 +3006,18 @@
         "arcane",
         "kay",
         "liino"
+      ],
+      [
+        "endministrator1",
+        "perlica",
+        "chenQianyu",
+        "ardelia"
+      ],
+      [
+        "typhoeus",
+        "arcane",
+        "gilberta",
+        "ardelia"
       ],
       [
         "mifu",
@@ -3021,39 +3033,9 @@
       ],
       [
         "typhoeus",
-        "arcane",
-        "gilberta",
-        "ardelia"
-      ],
-      [
-        "endministrator1",
-        "perlica",
-        "chenQianyu",
-        "ardelia"
-      ],
-      [
-        "typhoeus",
         "purrchena",
         "perlica",
         "liino"
-      ],
-      [
-        "lastRite",
-        "si",
-        "arcane",
-        "xaihi"
-      ],
-      [
-        "endministrator1",
-        "chenQianyu",
-        "pogranichnik",
-        "ardelia"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "xaihi",
-        "ardelia"
       ],
       [
         "lastRite",
@@ -3064,41 +3046,41 @@
       [
         "typhoeus",
         "arcane",
-        "perlica",
-        "gilberta"
+        "xaihi",
+        "ardelia"
       ],
       [
-        "yvonne",
-        "tangtang",
-        "xaihi",
-        "gilberta"
+        "lastRite",
+        "si",
+        "arcane",
+        "xaihi"
       ],
       [
         "arcane",
         "tangtang",
         "xaihi",
         "gilberta"
-      ]
-    ],
-    "indie_hard002": [
-      [
-        "lastRite",
-        "si",
-        "tangtang",
-        "xaihi"
-      ],
-      [
-        "si",
-        "lastRite",
-        "xaihi",
-        "perlica"
       ],
       [
         "typhoeus",
         "arcane",
-        "kay",
+        "perlica",
         "gilberta"
       ],
+      [
+        "argentFlow",
+        "endministrator1",
+        "chenQianyu",
+        "pogranichnik"
+      ],
+      [
+        "zhuangfy",
+        "perlica",
+        "arclight",
+        "gilberta"
+      ]
+    ],
+    "indie_hard002": [
       [
         "lastRite",
         "xaihi",
@@ -3106,6 +3088,24 @@
         "ardelia"
       ],
       [
+        "si",
+        "lastRite",
+        "xaihi",
+        "perlica"
+      ],
+      [
+        "typhoeus",
+        "arcane",
+        "kay",
+        "gilberta"
+      ],
+      [
+        "lastRite",
+        "si",
+        "tangtang",
+        "xaihi"
+      ],
+      [
         "endministrator1",
         "chenQianyu",
         "pogranichnik",
@@ -3176,98 +3176,6 @@
         "purrchena",
         "perlica",
         "liino"
-      ],
-      [
-        "lastRite",
-        "si",
-        "arcane",
-        "xaihi"
-      ],
-      [
-        "laevatain",
-        "wulfgard",
-        "akekuri",
-        "ardelia"
-      ]
-    ],
-    "indie_hard001": [
-      [
-        "lastRite",
-        "si",
-        "tangtang",
-        "xaihi"
-      ],
-      [
-        "endministrator1",
-        "chenQianyu",
-        "pogranichnik",
-        "ardelia"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "gilberta"
-      ],
-      [
-        "endministrator1",
-        "chenQianyu",
-        "lifeng",
-        "pogranichnik"
-      ],
-      [
-        "si",
-        "lastRite",
-        "xaihi",
-        "perlica"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "liino"
-      ],
-      [
-        "endministrator1",
-        "chenQianyu",
-        "pogranichnik",
-        "ember"
-      ],
-      [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "lifeng"
-      ],
-      [
-        "si",
-        "lastRite",
-        "tangtang",
-        "arcane"
-      ],
-      [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "ember"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "gilberta",
-        "ardelia"
-      ],
-      [
-        "argentFlow",
-        "endministrator1",
-        "chenQianyu",
-        "pogranichnik"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "perlica",
-        "ardelia"
       ],
       [
         "lastRite",
@@ -3280,12 +3188,104 @@
         "perlica",
         "arclight",
         "gilberta"
+      ]
+    ],
+    "indie_hard001": [
+      [
+        "lastRite",
+        "si",
+        "tangtang",
+        "xaihi"
+      ],
+      [
+        "endministrator1",
+        "chenQianyu",
+        "lifeng",
+        "pogranichnik"
+      ],
+      [
+        "typhoeus",
+        "arcane",
+        "kay",
+        "gilberta"
+      ],
+      [
+        "endministrator1",
+        "chenQianyu",
+        "pogranichnik",
+        "ardelia"
+      ],
+      [
+        "si",
+        "lastRite",
+        "xaihi",
+        "perlica"
+      ],
+      [
+        "typhoeus",
+        "arcane",
+        "kay",
+        "liino"
+      ],
+      [
+        "endministrator1",
+        "chenQianyu",
+        "pogranichnik",
+        "ember"
+      ],
+      [
+        "mifu",
+        "chenQianyu",
+        "pogranichnik",
+        "lifeng"
+      ],
+      [
+        "si",
+        "lastRite",
+        "tangtang",
+        "arcane"
+      ],
+      [
+        "mifu",
+        "chenQianyu",
+        "pogranichnik",
+        "ember"
+      ],
+      [
+        "typhoeus",
+        "arcane",
+        "gilberta",
+        "ardelia"
+      ],
+      [
+        "argentFlow",
+        "endministrator1",
+        "chenQianyu",
+        "pogranichnik"
       ],
       [
         "typhoeus",
         "purrchena",
         "perlica",
         "liino"
+      ],
+      [
+        "lastRite",
+        "tangtang",
+        "xaihi",
+        "arcane"
+      ],
+      [
+        "arcane",
+        "tangtang",
+        "xaihi",
+        "gilberta"
+      ],
+      [
+        "typhoeus",
+        "arcane",
+        "perlica",
+        "gilberta"
       ],
       [
         "lastRite",
@@ -3310,8 +3310,8 @@
       [
         "endministrator1",
         "chenQianyu",
-        "pogranichnik",
-        "ardelia"
+        "lifeng",
+        "pogranichnik"
       ],
       [
         "typhoeus",
@@ -3322,20 +3322,8 @@
       [
         "endministrator1",
         "chenQianyu",
-        "lifeng",
-        "pogranichnik"
-      ],
-      [
-        "mifu",
-        "chenQianyu",
         "pogranichnik",
-        "lifeng"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "xaihi"
+        "ardelia"
       ],
       [
         "si",
@@ -3344,10 +3332,22 @@
         "perlica"
       ],
       [
+        "typhoeus",
+        "arcane",
+        "kay",
+        "xaihi"
+      ],
+      [
         "endministrator1",
         "chenQianyu",
         "pogranichnik",
         "ember"
+      ],
+      [
+        "mifu",
+        "chenQianyu",
+        "pogranichnik",
+        "lifeng"
       ],
       [
         "typhoeus",
@@ -3362,16 +3362,16 @@
         "fluorite"
       ],
       [
-        "endministrator1",
-        "perlica",
-        "chenQianyu",
-        "ardelia"
-      ],
-      [
         "mifu",
         "chenQianyu",
         "pogranichnik",
         "ember"
+      ],
+      [
+        "endministrator1",
+        "perlica",
+        "chenQianyu",
+        "ardelia"
       ],
       [
         "si",
@@ -3386,16 +3386,16 @@
         "ardelia"
       ],
       [
-        "argentFlow",
-        "endministrator1",
-        "chenQianyu",
-        "pogranichnik"
-      ],
-      [
         "lastRite",
         "si",
         "arcane",
         "xaihi"
+      ],
+      [
+        "argentFlow",
+        "endministrator1",
+        "chenQianyu",
+        "pogranichnik"
       ],
       [
         "typhoeus",
@@ -3404,10 +3404,10 @@
         "liino"
       ],
       [
-        "argentFlow",
-        "mifu",
-        "chenQianyu",
-        "pogranichnik"
+        "lastRite",
+        "tangtang",
+        "xaihi",
+        "arcane"
       ]
     ],
     "indie_hard006": [
@@ -3448,16 +3448,16 @@
         "liino"
       ],
       [
-        "si",
-        "lastRite",
-        "xaihi",
-        "fluorite"
-      ],
-      [
         "endministrator1",
         "chenQianyu",
         "pogranichnik",
         "ardelia"
+      ],
+      [
+        "si",
+        "lastRite",
+        "xaihi",
+        "fluorite"
       ],
       [
         "typhoeus",
@@ -3473,15 +3473,33 @@
       ],
       [
         "typhoeus",
+        "purrchena",
+        "perlica",
+        "liino"
+      ],
+      [
+        "si",
+        "lastRite",
+        "tangtang",
+        "arcane"
+      ],
+      [
+        "endministrator1",
+        "lifeng",
+        "chenQianyu",
+        "ardelia"
+      ],
+      [
+        "typhoeus",
         "arcane",
         "fluorite",
         "ardelia"
       ],
       [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "lifeng"
+        "lastRite",
+        "tangtang",
+        "xaihi",
+        "arcane"
       ],
       [
         "typhoeus",
@@ -3491,33 +3509,15 @@
       ],
       [
         "endministrator1",
-        "lifeng",
-        "chenQianyu",
-        "ardelia"
-      ],
-      [
-        "si",
-        "lastRite",
-        "tangtang",
-        "arcane"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "perlica",
-        "ardelia"
-      ],
-      [
-        "endministrator1",
         "chenQianyu",
         "lifeng",
         "pogranichnik"
       ],
       [
-        "lastRite",
-        "si",
-        "arcane",
-        "xaihi"
+        "mifu",
+        "chenQianyu",
+        "pogranichnik",
+        "lifeng"
       ]
     ],
     "indie_hard005": [
@@ -3564,16 +3564,16 @@
         "ardelia"
       ],
       [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "lifeng"
-      ],
-      [
         "typhoeus",
         "arcane",
         "gilberta",
         "ardelia"
+      ],
+      [
+        "si",
+        "lastRite",
+        "tangtang",
+        "arcane"
       ],
       [
         "endministrator1",
@@ -3582,10 +3582,10 @@
         "pogranichnik"
       ],
       [
-        "si",
-        "lastRite",
-        "tangtang",
-        "arcane"
+        "mifu",
+        "chenQianyu",
+        "pogranichnik",
+        "lifeng"
       ],
       [
         "typhoeus",
@@ -3601,9 +3601,9 @@
       ],
       [
         "lastRite",
-        "si",
-        "arcane",
-        "xaihi"
+        "tangtang",
+        "xaihi",
+        "arcane"
       ],
       [
         "arcane",
@@ -3613,9 +3613,9 @@
       ],
       [
         "lastRite",
-        "tangtang",
-        "xaihi",
-        "arcane"
+        "si",
+        "arcane",
+        "xaihi"
       ],
       [
         "typhoeus",
@@ -3624,10 +3624,10 @@
         "gilberta"
       ],
       [
-        "zhuangfy",
-        "perlica",
-        "arclight",
-        "gilberta"
+        "argentFlow",
+        "endministrator1",
+        "chenQianyu",
+        "pogranichnik"
       ]
     ],
     "indie_hard004": [
@@ -3705,104 +3705,44 @@
       ],
       [
         "typhoeus",
-        "arcane",
-        "fluorite",
-        "ardelia"
-      ],
-      [
-        "lastRite",
-        "si",
-        "arcane",
-        "xaihi"
-      ],
-      [
-        "argentFlow",
-        "endministrator1",
-        "chenQianyu",
-        "pogranichnik"
-      ],
-      [
-        "typhoeus",
         "purrchena",
         "perlica",
         "liino"
       ],
       [
         "lastRite",
+        "si",
+        "arcane",
+        "xaihi"
+      ],
+      [
+        "argentFlow",
+        "endministrator1",
+        "chenQianyu",
+        "pogranichnik"
+      ],
+      [
+        "lastRite",
         "tangtang",
         "xaihi",
         "arcane"
       ],
       [
-        "argentFlow",
-        "mifu",
-        "chenQianyu",
-        "pogranichnik"
+        "typhoeus",
+        "arcane",
+        "perlica",
+        "gilberta"
+      ],
+      [
+        "arcane",
+        "tangtang",
+        "xaihi",
+        "gilberta"
       ]
     ]
   },
   "warEchoes": {
-    "indie_battletower013": [
-      [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "lifeng"
-      ],
-      [
-        "lastRite",
-        "si",
-        "tangtang",
-        "xaihi"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "gilberta"
-      ],
-      [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "endministrator1"
-      ],
-      [
-        "endministrator1",
-        "chenQianyu",
-        "lifeng",
-        "pogranichnik"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "ardelia"
-      ],
-      [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "ember"
-      ],
-      [
-        "endministrator1",
-        "chenQianyu",
-        "pogranichnik",
-        "ember"
-      ],
-      [
-        "typhoeus",
-        "kay",
-        "gilberta",
-        "liino"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "perlica",
-        "gilberta"
-      ],
+    "indie_battletower022": [
       [
         "si",
         "lastRite",
@@ -3816,95 +3756,15 @@
         "pogranichnik"
       ],
       [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "ardelia"
-      ],
-      [
-        "pogranichnik",
-        "lifeng",
-        "chenQianyu",
-        "daPan"
-      ],
-      [
-        "estella",
-        "alesh",
-        "chenQianyu",
-        "endministrator1"
-      ],
-      [
-        "endministrator1",
-        "chenQianyu",
-        "pogranichnik",
-        "ardelia"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "perlica",
-        "ardelia"
-      ],
-      [
-        "lastRite",
-        "tangtang",
-        "xaihi",
-        "arcane"
-      ]
-    ],
-    "indie_battletower005": [
-      [
-        "lastRite",
-        "si",
-        "tangtang",
-        "xaihi"
-      ],
-      [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "endministrator1"
-      ],
-      [
         "typhoeus",
         "arcane",
         "kay",
         "gilberta"
       ],
       [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "lifeng"
-      ],
-      [
-        "si",
         "lastRite",
+        "si",
         "tangtang",
-        "arcane"
-      ],
-      [
-        "typhoeus",
-        "kay",
-        "gilberta",
-        "liino"
-      ],
-      [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "ember"
-      ],
-      [
-        "argentFlow",
-        "mifu",
-        "chenQianyu",
-        "pogranichnik"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "kay",
         "xaihi"
       ],
       [
@@ -3914,101 +3774,9 @@
         "gilberta"
       ],
       [
-        "endministrator1",
-        "chenQianyu",
-        "lifeng",
-        "pogranichnik"
-      ],
-      [
-        "lastRite",
-        "si",
-        "arcane",
-        "xaihi"
-      ],
-      [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "ardelia"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "perlica",
-        "ardelia"
-      ],
-      [
-        "endministrator1",
-        "chenQianyu",
-        "pogranichnik",
-        "ember"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "xaihi",
-        "gilberta"
-      ],
-      [
-        "argentFlow",
-        "endministrator1",
-        "chenQianyu",
-        "pogranichnik"
-      ],
-      [
-        "lastRite",
-        "tangtang",
-        "xaihi",
-        "arcane"
-      ]
-    ],
-    "indie_battletower006": [
-      [
-        "lastRite",
-        "si",
-        "tangtang",
-        "xaihi"
-      ],
-      [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "endministrator1"
-      ],
-      [
         "typhoeus",
         "arcane",
         "kay",
-        "gilberta"
-      ],
-      [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "lifeng"
-      ],
-      [
-        "si",
-        "lastRite",
-        "tangtang",
-        "arcane"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "perlica"
-      ],
-      [
-        "argentFlow",
-        "mifu",
-        "chenQianyu",
-        "pogranichnik"
-      ],
-      [
-        "si",
-        "lastRite",
-        "xaihi",
         "perlica"
       ],
       [
@@ -4018,10 +3786,10 @@
         "liino"
       ],
       [
-        "endministrator1",
-        "chenQianyu",
-        "lifeng",
-        "pogranichnik"
+        "lastRite",
+        "si",
+        "arcane",
+        "xaihi"
       ],
       [
         "argentFlow",
@@ -4032,8 +3800,222 @@
       [
         "typhoeus",
         "arcane",
+        "kay",
+        "ardelia"
+      ],
+      [
+        "lastRite",
+        "tangtang",
+        "xaihi",
+        "arcane"
+      ],
+      [
+        "zhuangfy",
+        "perlica",
+        "arclight",
+        "gilberta"
+      ],
+      [
+        "typhoeus",
+        "arcane",
+        "kay",
+        "purrchena"
+      ],
+      [
+        "mifu",
+        "chenQianyu",
+        "pogranichnik",
+        "lifeng"
+      ],
+      [
+        "zhuangfy",
+        "perlica",
+        "arclight",
+        "liino"
+      ],
+      [
+        "typhoeus",
+        "arcane",
+        "kay",
+        "si"
+      ],
+      [
+        "mifu",
+        "rossi",
+        "si",
+        "pogranichnik"
+      ],
+      [
+        "endministrator1",
+        "chenQianyu",
+        "lifeng",
+        "pogranichnik"
+      ]
+    ],
+    "indie_battletower023": [
+      [
+        "si",
+        "lastRite",
+        "tangtang",
+        "arcane"
+      ],
+      [
+        "lastRite",
+        "si",
+        "tangtang",
+        "xaihi"
+      ],
+      [
+        "typhoeus",
+        "arcane",
+        "kay",
+        "gilberta"
+      ],
+      [
+        "typhoeus",
+        "arcane",
         "perlica",
         "gilberta"
+      ],
+      [
+        "argentFlow",
+        "mifu",
+        "chenQianyu",
+        "pogranichnik"
+      ],
+      [
+        "typhoeus",
+        "arcane",
+        "kay",
+        "perlica"
+      ],
+      [
+        "typhoeus",
+        "kay",
+        "gilberta",
+        "liino"
+      ],
+      [
+        "lastRite",
+        "si",
+        "arcane",
+        "xaihi"
+      ],
+      [
+        "laevatain",
+        "si",
+        "camille",
+        "wulfgard"
+      ],
+      [
+        "typhoeus",
+        "arcane",
+        "kay",
+        "ardelia"
+      ],
+      [
+        "laevatain",
+        "si",
+        "camille",
+        "arcane"
+      ],
+      [
+        "argentFlow",
+        "endministrator1",
+        "chenQianyu",
+        "pogranichnik"
+      ],
+      [
+        "typhoeus",
+        "arcane",
+        "kay",
+        "purrchena"
+      ],
+      [
+        "zhuangfy",
+        "perlica",
+        "arclight",
+        "gilberta"
+      ],
+      [
+        "si",
+        "arcane",
+        "tangtang",
+        "xaihi"
+      ],
+      [
+        "typhoeus",
+        "arcane",
+        "kay",
+        "si"
+      ],
+      [
+        "si",
+        "arcane",
+        "tangtang",
+        "gilberta"
+      ],
+      [
+        "laevatain",
+        "camille",
+        "si",
+        "ardelia"
+      ]
+    ],
+    "indie_battletower019": [
+      [
+        "si",
+        "lastRite",
+        "tangtang",
+        "arcane"
+      ],
+      [
+        "argentFlow",
+        "mifu",
+        "chenQianyu",
+        "pogranichnik"
+      ],
+      [
+        "typhoeus",
+        "arcane",
+        "kay",
+        "gilberta"
+      ],
+      [
+        "lastRite",
+        "si",
+        "tangtang",
+        "xaihi"
+      ],
+      [
+        "mifu",
+        "chenQianyu",
+        "pogranichnik",
+        "lifeng"
+      ],
+      [
+        "typhoeus",
+        "arcane",
+        "kay",
+        "liino"
+      ],
+      [
+        "argentFlow",
+        "endministrator1",
+        "chenQianyu",
+        "pogranichnik"
+      ],
+      [
+        "endministrator1",
+        "chenQianyu",
+        "lifeng",
+        "pogranichnik"
+      ],
+      [
+        "lastRite",
+        "si",
+        "arcane",
+        "xaihi"
       ],
       [
         "mifu",
@@ -4043,33 +4025,51 @@
       ],
       [
         "lastRite",
-        "si",
-        "arcane",
-        "xaihi"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "xaihi",
-        "gilberta"
-      ],
-      [
-        "lastRite",
         "tangtang",
         "xaihi",
         "arcane"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "ardelia"
+        "endministrator1",
+        "chenQianyu",
+        "pogranichnik",
+        "ember"
+      ],
+      [
+        "mifu",
+        "argentFlow",
+        "lifeng",
+        "pogranichnik"
       ],
       [
         "argentFlow",
         "chenQianyu",
         "mifu",
         "lifeng"
+      ],
+      [
+        "typhoeus",
+        "arcane",
+        "perlica",
+        "gilberta"
+      ],
+      [
+        "mifu",
+        "rossi",
+        "si",
+        "pogranichnik"
+      ],
+      [
+        "argentFlow",
+        "endministrator1",
+        "lifeng",
+        "pogranichnik"
+      ],
+      [
+        "typhoeus",
+        "arcane",
+        "perlica",
+        "liino"
       ]
     ]
   }

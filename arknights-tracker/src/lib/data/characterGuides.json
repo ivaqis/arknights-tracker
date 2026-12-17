@@ -39,6 +39,10 @@
               3
             ],
             [
+              "Str",
+              3
+            ],
+            [
               "UltimateSpGainScalar",
               3
             ]
@@ -73,6 +77,10 @@
         "acc2": {
           "id": "item_equip_t4_suit_atb01_edc_07",
           "t": [
+            [
+              "Agi",
+              3
+            ],
             [
               "Sub",
               3
@@ -3114,6 +3122,10 @@
           "id": "item_equip_t4_suit_usp02_hand_03",
           "t": [
             [
+              "Will",
+              3
+            ],
+            [
               "UltimateSpGainScalar",
               3
             ]
@@ -4159,6 +4171,173 @@
       }
     ]
   },
+  "mimino": {
+    "weapons": [
+      {
+        "id": "rationalFarewell",
+        "lvl": 80,
+        "terms": [
+          "attr_str",
+          "attr_firedam",
+          "combo"
+        ]
+      },
+      {
+        "id": "clannibal",
+        "lvl": 80,
+        "terms": [
+          "attr_main",
+          "attr_magicdam",
+          "magabn"
+        ]
+      },
+      {
+        "id": "wedge",
+        "lvl": 90,
+        "terms": [
+          "attr_main",
+          "attr_crirate",
+          "magabn"
+        ]
+      }
+    ],
+    "equips": [
+      {
+        "body": {
+          "id": "item_equip_t4_suit_usp02_body_03",
+          "t": [
+            [
+              "Will",
+              3
+            ],
+            [
+              "UltimateSpGainScalar",
+              3
+            ]
+          ]
+        },
+        "arm": {
+          "id": "item_equip_t4_suit_usp02_hand_06",
+          "t": [
+            [
+              "Will",
+              3
+            ],
+            [
+              "UltimateSpGainScalar",
+              3
+            ]
+          ]
+        },
+        "acc1": {
+          "id": "item_equip_t4_suit_pulse_cryst01_edc_04",
+          "t": [
+            [
+              "Will",
+              3
+            ],
+            [
+              "UltimateSpGainScalar",
+              3
+            ]
+          ]
+        },
+        "acc2": {
+          "id": "item_equip_t4_suit_usp02_edc_04",
+          "t": [
+            [
+              "Will",
+              3
+            ],
+            [
+              "Sub",
+              3
+            ]
+          ]
+        }
+      },
+      {
+        "body": "item_equip_t4_suit_usp02_body_03",
+        "arm": "item_equip_t4_suit_usp02_hand_06",
+        "acc1": {
+          "id": "item_equip_t4_suit_usp02_edc_04",
+          "t": [
+            [
+              "Will",
+              3
+            ],
+            [
+              "Sub",
+              3
+            ]
+          ]
+        },
+        "acc2": {
+          "id": "item_equip_t4_suit_usp02_edc_04",
+          "t": [
+            [
+              "Will",
+              3
+            ],
+            [
+              "Sub",
+              3
+            ]
+          ]
+        }
+      },
+      {
+        "body": {
+          "id": "item_equip_t4_suit_usp02_body_03",
+          "t": [
+            [
+              "Will",
+              3
+            ],
+            [
+              "UltimateSpGainScalar",
+              3
+            ]
+          ]
+        },
+        "arm": {
+          "id": "item_equip_t4_suit_usp02_hand_06",
+          "t": [
+            [
+              "Will",
+              3
+            ],
+            [
+              "UltimateSpGainScalar",
+              3
+            ]
+          ]
+        },
+        "acc1": {
+          "id": "item_equip_t4_suit_usp02_edc_04",
+          "t": [
+            [
+              "Will",
+              3
+            ],
+            [
+              "Sub",
+              3
+            ]
+          ]
+        },
+        "acc2": {
+          "id": "item_equip_t4_suit_usp02_edc_06",
+          "t": [
+            [
+              "UltimateSpGainScalar",
+              3
+            ]
+          ]
+        }
+      }
+    ]
+  },
   "purrchena": {
     "weapons": [
       {
@@ -4432,6 +4611,10 @@
           "t": [
             [
               "Will",
+              3
+            ],
+            [
+              "Wisd",
               3
             ],
             [
@@ -5213,14 +5396,6 @@
           "id": "item_equip_t4_suit_heal01_hand_02",
           "t": [
             [
-              "Will",
-              3
-            ],
-            [
-              "Str",
-              3
-            ],
-            [
               "HealOutputIncrease",
               3
             ]
@@ -5678,7 +5853,7 @@
       },
       {
         "id": "stanzaOfMemorials",
-        "lvl": 60,
+        "lvl": 80,
         "terms": [
           "attr_wisd",
           "attr_atk",
@@ -5709,7 +5884,15 @@
             ]
           ]
         },
-        "arm": "item_equip_t4_suit_usp02_hand_01",
+        "arm": {
+          "id": "item_equip_t4_suit_usp02_hand_01",
+          "t": [
+            [
+              "UltimateSpGainScalar",
+              3
+            ]
+          ]
+        },
         "acc1": {
           "id": "item_equip_t4_parts_wuling01_edc_03",
           "t": [
@@ -5719,7 +5902,15 @@
             ]
           ]
         },
-        "acc2": "item_equip_t4_suit_usp02_edc_01"
+        "acc2": {
+          "id": "item_equip_t4_suit_usp02_edc_01",
+          "t": [
+            [
+              "UltimateSpGainScalar",
+              3
+            ]
+          ]
+        }
       }
     ]
   },
@@ -5880,7 +6071,7 @@
       },
       {
         "id": "navigator",
-        "lvl": 80,
+        "lvl": 90,
         "terms": [
           "attr_wisd",
           "attr_icedam",
