@@ -121,11 +121,11 @@
 </script>
 
 <Modal isOpen={showModal} closeOnOutsideClick={false} closeOnEscape={false} on:close={handleLeftButton}>
-    <div class="bg-white dark:bg-[#383838] rounded-xl w-full max-w-3xl shadow-2xl overflow-hidden flex flex-col">
+    <div class="bg-white dark:bg-[#383838] rounded-xl w-full max-w-3xl max-h-[85dvh] shadow-2xl overflow-hidden flex flex-col">
         
-        <div class="px-6 py-5 border-b border-gray-100 dark:border-[#444444] flex justify-between items-center bg-gray-50 dark:bg-[#343434]">
-            <h2 class="text-xl font-bold text-[#21272C] dark:text-[#FDFDFD] flex items-center gap-3">
-                <Icon name="cloud" class="w-6 h-6 text-[#21272C] dark:text-[#FDFDFD]" />
+        <div class="px-5 py-4 sm:px-6 sm:py-5 border-b border-gray-100 dark:border-[#444444] flex justify-between items-center bg-gray-50 dark:bg-[#343434] shrink-0">
+            <h2 class="text-lg sm:text-xl font-bold text-[#21272C] dark:text-[#FDFDFD] flex items-center gap-3">
+                <Icon name="cloud" class="w-6 h-6 shrink-0 text-[#21272C] dark:text-[#FDFDFD]" />
                 {#if highlightLocal}
                     {$t("settings.cloud.localNewerTitle")}
                 {:else}
@@ -134,7 +134,8 @@
             </h2>
         </div>
 
-        <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="flex-1 min-h-0 overflow-y-auto overscroll-contain">
+        <div class="p-4 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
             
             <div class="relative p-5 rounded-lg border-2 transition-all {highlightLocal ? 'border-green-500 bg-green-50 dark:bg-[#1a382e] dark:border-green-600' : 'border-gray-100 dark:border-[#444444] bg-white dark:bg-[#2C2C2C] opacity-60'}">
                 <div class="flex flex-col gap-2 items-start mb-2">
@@ -191,7 +192,7 @@
             </div>
         </div>
 
-        <div class="px-6 pb-6 text-sm text-gray-500 dark:text-[#B7B6B3] leading-relaxed">
+        <div class="px-4 pb-4 sm:px-6 sm:pb-6 text-sm text-gray-500 dark:text-[#B7B6B3] leading-relaxed">
              {#if $syncStatus === "local_newer"}
                 {@html $t("settings.cloud.localNewerMsg")}
              {:else}
@@ -199,7 +200,7 @@
              {/if}
         </div>
 
-        <div class="px-6 pb-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-t border-gray-100 dark:border-[#444444] pt-4">
+        <div class="px-4 pb-4 sm:px-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-t border-gray-100 dark:border-[#444444] pt-4">
             <span class="text-xs text-gray-500 dark:text-[#787878]">
                 {$t("settings.cloud.syncNotWorking") || "Синхронизация не работает?"}
             </span>
@@ -211,7 +212,8 @@
                 {$t("settings.cloud.clearAccountData") || "Очистить данные аккаунта"}
             </button>
         </div>
-        <div class="p-4 bg-gray-50 dark:bg-[#343434] border-t border-gray-100 dark:border-[#444444] flex justify-end gap-3">
+        </div>
+        <div class="p-3 sm:p-4 bg-gray-50 dark:bg-[#343434] border-t border-gray-100 dark:border-[#444444] flex flex-col sm:flex-row justify-end gap-2.5 sm:gap-3 shrink-0">
 
             <Button variant="black2" onClick={handleLeftButton}>
                 <div slot="icon">
