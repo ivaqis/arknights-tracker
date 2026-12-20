@@ -48,6 +48,7 @@
 <Tooltip
     disabled={!tooltipText}
     text={tooltipText ?? undefined}
+    disableOnTouch={true}
 >
 
     <svelte:element

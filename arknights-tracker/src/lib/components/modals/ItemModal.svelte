@@ -27,6 +27,8 @@
     import WeaponCard from "$lib/components/cards/WeaponCard.svelte";
     import Modal from "$lib/components/modals/Modal.svelte";
     import Button from "$lib/components/Button.svelte";
+    import ImageActionButtons from "$lib/components/ImageActionButtons.svelte";
+    import ImageLightbox from "$lib/components/ImageLightbox.svelte";
     import { weapons } from "$lib/data/weapons.js";
     import { enemies, enemyVariantMap } from "$lib/data/enemies.js";
     import { RecipeDataStorage } from "$lib/classes/storages/recipes/RecipeDataStorage";
@@ -93,7 +95,13 @@
     let currentFoodLocale: { desc?: string } | null = null;
     let currentWeaponLocale: WeaponLocaleData | null = null;
     let currentWeaponData: any = null;
-    let copiedSuccess = false;
+    let zoomedImage: {
+        src?: string;
+        imageId?: string | null;
+        imageVariant?: string;
+        alt: string;
+        filename: string;
+    } | null = null;
 
     const latestVersion = [...changelogData].sort((a, b) =>
         b.version.localeCompare(a.version, undefined, { numeric: true }),
@@ -226,56 +234,11 @@
         return "";
     })();
 
-    let previewArtCopied = false;
-    let previewArtZoomed = false;
     let previewArtFailed = false;
 
     $: if (itemId || !isOpen) {
-        previewArtCopied = false;
-        previewArtZoomed = false;
+        zoomedImage = null;
         previewArtFailed = false;
-    }
-
-    async function copyPreviewArt() {
-        if (!previewArtUrl) return;
-        try {
-            const response = await fetch(previewArtUrl);
-            let blob = await response.blob();
-            if (blob.type !== "image/png") {
-                const bitmap = await createImageBitmap(blob);
-                const canvas = document.createElement("canvas");
-                canvas.width = bitmap.width;
-                canvas.height = bitmap.height;
-                const ctx = canvas.getContext("2d");
-                ctx?.drawImage(bitmap, 0, 0);
-                bitmap.close();
-                blob = await new Promise<Blob>((resolve, reject) =>
-                    canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("toBlob failed"))), "image/png")
-                );
-            }
-            await navigator.clipboard.write([
-                new ClipboardItem({
-                    "image/png": blob,
-                }),
-            ]);
-            previewArtCopied = true;
-            setTimeout(() => {
-                previewArtCopied = false;
-            }, 2000);
-        } catch (err) {
-            console.error("Error copying:", err);
-        }
-    }
-
-    function downloadPreviewArt() {
-        if (!previewArtUrl || !itemId) return;
-        const ext = previewArtUrl.endsWith(".webp") ? "webp" : "png";
-        const link = document.createElement("a");
-        link.href = previewArtUrl;
-        link.download = `${itemId}.${ext}`;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
     }
 
     $: foodEffectDesc = (() => {
@@ -621,44 +584,8 @@
     $: iconId =
         isWeapon && weaponBase ? weaponBase.id : itemData?.iconId || itemId;
     $: imageVariant = isWeapon ? "weapon-icon" : "item-game";
+    $: iconDownloadUrl = iconId ? getImagePath(iconId, imageVariant) : "";
     $: chestData = !isWeapon && itemId ? chests[itemId] : null;
-
-    function getDownloadUrl(): string {
-        if (!iconId) return "";
-        return isWeapon
-            ? getImagePath(iconId, "weapon-icon")
-            : `/images/items/${iconId}.png`;
-    }
-
-    async function copyImage() {
-        if (!iconId) return;
-        try {
-            const imageUrl = getDownloadUrl();
-            const response = await fetch(imageUrl);
-            const blob = await response.blob();
-            await navigator.clipboard.write([
-                new ClipboardItem({
-                    [blob.type]: blob,
-                }),
-            ]);
-            copiedSuccess = true;
-            setTimeout(() => {
-                copiedSuccess = false;
-            }, 2000);
-        } catch {
-            copiedSuccess = false;
-        }
-    }
-
-    function downloadImage() {
-        if (!iconId) return;
-        const link = document.createElement("a");
-        link.href = getDownloadUrl();
-        link.download = `${iconId}.png`;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-    }
 </script>
 
 <Modal {isOpen} on:close={closeItemModal}>
@@ -734,44 +661,31 @@
                 <div
                     class="float-right ml-4 mb-2 flex flex-col items-end select-none -mt-1 sm:-mt-2"
                 >
-                    <div
-                        class="w-[120px] sm:w-[145px] aspect-square flex items-center justify-center"
+                    <button
+                        type="button"
+                        class="w-[120px] sm:w-[145px] aspect-square flex items-center justify-center cursor-zoom-in"
+                        on:click={() =>
+                            (zoomedImage = {
+                                imageId: iconId,
+                                imageVariant,
+                                alt: itemName,
+                                filename: iconId || "",
+                            })}
                     >
                         <Image
                             id={iconId}
                             variant={imageVariant}
-                            interactive={false}
+                            interactive={true}
                             className="w-full h-full object-contain drop-shadow-[0_8px_16px_rgba(0,0,0,0.25)] dark:drop-shadow-[0_8px_20px_rgba(0,0,0,0.6)]"
                             alt={itemName}
                         />
-                    </div>
+                    </button>
 
-                    <div class="flex items-center justify-end w-full gap-2">
-                        <button
-                            class="flex items-center justify-center w-8 h-8 bg-black/60 hover:bg-[#FFD800] text-white hover:text-black backdrop-blur rounded-full transition-all duration-300 shadow-md group/down cursor-pointer"
-                            title={copiedSuccess
-                                ? $t("common.copied")
-                                : $t("common.copy")}
-                            on:click|stopPropagation={copyImage}
-                        >
-                            {#if copiedSuccess}
-                                <Icon
-                                    name="success"
-                                    class="w-3.5 h-3.5 text-yellow-500 dark:text-yellow-400"
-                                />
-                            {:else}
-                                <Icon name="copy" class="w-3.5 h-3.5" />
-                            {/if}
-                        </button>
-
-                        <button
-                            class="flex items-center justify-center w-8 h-8 bg-black/60 hover:bg-[#FFD800] text-white hover:text-black backdrop-blur rounded-full transition-all duration-300 shadow-md group/down cursor-pointer"
-                            title={$t("profile.download_png")}
-                            on:click|stopPropagation={downloadImage}
-                        >
-                            <Icon name="import" class="w-3.5 h-3.5" />
-                        </button>
-                    </div>
+                    <ImageActionButtons
+                        src={iconDownloadUrl}
+                        filename={iconId || ""}
+                        className="justify-end w-full"
+                    />
                 </div>
 
                 {#if canGoBack}
@@ -1621,10 +1535,19 @@
                         role="button"
                         tabindex="0"
                         class="relative rounded-xl {isPhotoSticker ? 'bg-[#262626] dark:bg-[#1E1E1E]' : 'bg-gray-100 dark:bg-[#1E1E1E]'} border border-gray-200 dark:border-[#444444] overflow-hidden cursor-zoom-in flex items-center justify-center {isSquarePreview ? 'py-5 px-4' : ''}"
-                        on:click={() => (previewArtZoomed = true)}
+                        on:click={() =>
+                            (zoomedImage = {
+                                src: previewArtUrl,
+                                alt: itemName,
+                                filename: itemId || "",
+                            })}
                         on:keydown={(e) =>
                             (e.key === "Enter" || e.key === " ") &&
-                            (previewArtZoomed = true)}
+                            (zoomedImage = {
+                                src: previewArtUrl,
+                                alt: itemName,
+                                filename: itemId || "",
+                            })}
                     >
                         <img
                             src={previewArtUrl}
@@ -1635,27 +1558,11 @@
                             on:error={() => (previewArtFailed = true)}
                         />
 
-                        <div class="absolute top-2.5 right-2.5 z-20 flex items-center gap-1.5">
-                            <button
-                                type="button"
-                                class="flex items-center justify-center w-8 h-8 bg-black/60 hover:bg-[#FFD800] text-white hover:text-black backdrop-blur rounded-full transition-all duration-200 shadow-md cursor-pointer"
-                                on:click|stopPropagation={copyPreviewArt}
-                            >
-                                {#if previewArtCopied}
-                                    <Icon name="success" class="w-3.5 h-3.5 text-yellow-400" />
-                                {:else}
-                                    <Icon name="copy" class="w-4 h-4" />
-                                {/if}
-                            </button>
-
-                            <button
-                                type="button"
-                                class="flex items-center justify-center w-8 h-8 bg-black/60 hover:bg-[#FFD800] text-white hover:text-black backdrop-blur rounded-full transition-all duration-200 shadow-md cursor-pointer"
-                                on:click|stopPropagation={downloadPreviewArt}
-                            >
-                                <Icon name="import" class="w-4 h-4" />
-                            </button>
-                        </div>
+                        <ImageActionButtons
+                            src={previewArtUrl}
+                            filename={itemId || ""}
+                            className="absolute top-2.5 right-2.5 z-20"
+                        />
                     </div>
                 </div>
             {/if}
@@ -1663,36 +1570,12 @@
     </div>
 </Modal>
 
-{#if previewArtZoomed && previewArtUrl}
-    <div
-        role="dialog"
-        aria-modal="true"
-        tabindex="-1"
-        class="md:ml-[var(--sb-w)] fixed inset-0 z-[100010] flex items-center justify-center bg-black/90 backdrop-blur-md p-4 md:p-10 animate-fadeIn outline-none cursor-zoom-out overflow-hidden"
-        on:click={() => (previewArtZoomed = false)}
-        on:keydown={(e) =>
-            (e.key === "Enter" || e.key === "Escape" || e.key === " ") &&
-            (previewArtZoomed = false)}
-    >
-        <div
-            role="presentation"
-            class="relative max-w-full max-h-[90vh] flex items-center justify-center cursor-auto"
-            on:click|stopPropagation
-            on:keydown|stopPropagation
-        >
-            <img
-                src={previewArtUrl}
-                alt={itemName}
-                class="max-w-full max-h-[85vh] object-contain rounded-lg drop-shadow-2xl select-none"
-            />
-
-            <button
-                type="button"
-                class="absolute -top-4 -right-4 md:top-4 md:right-4 p-3 bg-black/40 hover:bg-[#FFD800] text-white hover:text-black rounded-full transition-colors backdrop-blur-sm z-10 shadow-lg cursor-pointer"
-                on:click={() => (previewArtZoomed = false)}
-            >
-                <Icon name="close" class="w-6 h-6" />
-            </button>
-        </div>
-    </div>
-{/if}
+<ImageLightbox
+    isOpen={Boolean(zoomedImage)}
+    src={zoomedImage?.src || ""}
+    imageId={zoomedImage?.imageId || null}
+    imageVariant={zoomedImage?.imageVariant || ""}
+    alt={zoomedImage?.alt || ""}
+    filename={zoomedImage?.filename || ""}
+    on:close={() => (zoomedImage = null)}
+/>

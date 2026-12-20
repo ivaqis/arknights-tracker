@@ -7,12 +7,15 @@
     import { getRarityColor } from "$lib/utils/colorUtils";
     import { copyTableToClipboard, formatNumberForSelection as formatNumForSelection } from "$lib/utils/clipboardUtils";
     import { loadLocaleItem } from "$lib/utils/localeLoader";
+    import { getImagePath } from "$lib/utils/imageUtils.js";
     import { replaceState } from "$app/navigation";
 
     import Icon from "$lib/components/Icon.svelte";
     import ItemCard from "$lib/components/cards/ItemCard.svelte";
     import Button from "$lib/components/Button.svelte";
     import Image from "$lib/components/Image.svelte";
+    import ImageActionButtons from "$lib/components/ImageActionButtons.svelte";
+    import ImageLightbox from "$lib/components/ImageLightbox.svelte";
     import NotFound from "$lib/components/NotFound.svelte";
     import Tooltip from "$lib/components/Tooltip.svelte";
     import TableModal from "$lib/components/modals/TableModal.svelte";
@@ -76,7 +79,7 @@
 
     $: formatNumberForSelection = (num) => formatNumForSelection(num, $currentUiLocale);
 
-    let copiedImageId = null;
+    let showImageZoom = false;
     let showStatsTable = false;
     let isTableCopied = false;
 
@@ -239,57 +242,20 @@
                 <div class="relative min-h-[210px] flex p-6 overflow-hidden bg-white dark:bg-[#2b2b2b]">
                     <div class="pointer-events-none absolute inset-0 z-0 pointer-events-none card-gradient" style="--rarity-color: {rarityColor};"></div>
 
-                    <div class="absolute right-[-30px] md:right-[0px] top-1/2 -translate-y-1/2 w-[250px] h-[250px] z-10 pointer-events-none">
+                    <button
+                        type="button"
+                        class="absolute right-[-30px] md:right-[0px] top-1/2 -translate-y-1/2 w-[250px] h-[250px] z-10 cursor-zoom-in"
+                        on:click={() => (showImageZoom = true)}
+                    >
                         <Image id={selectedImageId} variant="enemy-icon" className="w-full h-full object-contain drop-shadow-xl" interactive={true} alt={enemyName} />
-                    </div>
+                    </button>
 
-                    <div class="absolute top-4 right-4 z-20 flex flex-col gap-2">
-                        <button
-                            class="flex items-center justify-center w-8 h-8 bg-black/60 hover:bg-[#FFD800] text-white hover:text-black backdrop-blur rounded-full transition-all duration-300 shadow-md group/copy cursor-pointer"
-                            title="Copy image"
-                            on:click|stopPropagation={async () => {
-                                try {
-                                    const imageUrl = `/images/enemies/${selectedImageId}.png`;
-                                    const response = await fetch(imageUrl);
-                                    const blob = await response.blob();
-                                    await navigator.clipboard.write([
-                                        new ClipboardItem({
-                                            [blob.type]: blob,
-                                        }),
-                                    ]);
-
-                                    copiedImageId = "icon";
-                                    setTimeout(() => {
-                                        if (copiedImageId === "icon")
-                                            copiedImageId = null;
-                                    }, 2000);
-                                } catch (err) {
-                                    console.error("Error copying:", err);
-                                }
-                            }}
-                        >
-                            {#if copiedImageId === "icon"}
-                                <Icon name="success" class="w-3.5 h-3.5 text-yellow-400" />
-                            {:else}
-                                <Icon name="copy" class="w-3.5 h-3.5 transition-transform group-hover/copy:scale-110" />
-                            {/if}
-                        </button>
-
-                        <button
-                            class="flex items-center justify-center w-8 h-8 bg-black/60 hover:bg-[#FFD800] text-white hover:text-black backdrop-blur rounded-full transition-all duration-300 shadow-md group/down cursor-pointer"
-                            title="Download Art"
-                            on:click|stopPropagation={() => {
-                                const link = document.createElement("a");
-                                link.href = `/images/enemies/${selectedImageId}.png`;
-                                link.download = `${selectedImageId}_enemy.png`;
-                                document.body.appendChild(link);
-                                link.click();
-                                document.body.removeChild(link);
-                            }}
-                        >
-                            <Icon name="import" class="w-4 h-4 transition-transform group-hover/down:scale-110" />
-                        </button>
-                    </div>
+                    <ImageActionButtons
+                        src={getImagePath(selectedImageId, "enemy-icon")}
+                        filename={`${selectedImageId}_enemy`}
+                        direction="col"
+                        className="absolute top-4 right-4 z-20"
+                    />
 
                     {#if variantsList.length > 1}
                         <div class="absolute bottom-4 right-4 z-20 flex items-center bg-black/60 backdrop-blur-md rounded-full px-1.5 py-1 text-white shadow-md border border-white/10 select-none">
@@ -629,6 +595,14 @@
         </tbody>
     </table>
 </TableModal>
+<ImageLightbox
+    isOpen={showImageZoom}
+    imageId={selectedImageId}
+    imageVariant="enemy-icon"
+    alt={enemyName}
+    filename={`${selectedImageId}_enemy`}
+    on:close={() => (showImageZoom = false)}
+/>
 {/if}
 <style>
     .card-gradient {

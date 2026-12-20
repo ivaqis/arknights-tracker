@@ -4,7 +4,7 @@
     import Button from "$lib/components/Button.svelte";
     import Icon from "$lib/components/Icon.svelte";
     import Image from "$lib/components/Image.svelte";
-    import Modal from "$lib/components/modals/Modal.svelte";
+    import ImageLightbox from "$lib/components/ImageLightbox.svelte";
     import AccountSummary from "$lib/components/profile/AccountSummary.svelte";
     import OperatorSection from "$lib/components/profile/OperatorSection.svelte";
     import MonumentWidget from "$lib/components/profile/MonumentWidget.svelte";
@@ -382,20 +382,11 @@
         </div>
     {/if}
 
-    <Modal isOpen={showFullAvatarModal} on:close={() => showFullAvatarModal = false}>
-        <div class="relative max-w-[90vw] max-h-[90vh] flex flex-col items-center select-none">
-            <button
-                on:click={() => showFullAvatarModal = false}
-                class="absolute -top-12 right-0 text-white/70 hover:text-white transition-colors bg-black/40 p-2 rounded-full cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#FFE145]"
-                aria-label="Close"
-            >
-                <Icon name="close" class="w-6 h-6" />
-            </button>
-            <img
-                src={getAvatarUrl(profile?.picture)}
-                alt="Avatar Fullsize"
-                class="max-w-full max-h-[80vh] rounded-2xl border border-white/20 shadow-2xl object-contain select-text"
-            />
-        </div>
-    </Modal>
+    <ImageLightbox
+        isOpen={showFullAvatarModal}
+        src={getAvatarUrl(profile?.picture)}
+        alt="Avatar Fullsize"
+        filename={`${profile?.username || username || "avatar"}_avatar`}
+        on:close={() => (showFullAvatarModal = false)}
+    />
 </div>

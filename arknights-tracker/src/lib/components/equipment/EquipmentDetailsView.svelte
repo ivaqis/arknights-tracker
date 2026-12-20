@@ -9,12 +9,15 @@
     import { interpolateBlackboard } from "$lib/utils/blackboardUtils";
     import { copyTableToClipboard } from "$lib/utils/clipboardUtils";
     import { loadLocaleItem } from "$lib/utils/localeLoader";
+    import { getImagePath } from "$lib/utils/imageUtils.js";
 
     import Icon from "$lib/components/Icon.svelte";
     import Tooltip from "$lib/components/Tooltip.svelte";
     import ItemCard from "$lib/components/cards/ItemCard.svelte";
     import Button from "$lib/components/Button.svelte";
     import Image from "$lib/components/Image.svelte";
+    import ImageActionButtons from "$lib/components/ImageActionButtons.svelte";
+    import ImageLightbox from "$lib/components/ImageLightbox.svelte";
     import WeaponCard from "$lib/components/cards/WeaponCard.svelte";
     import NotFound from "$lib/components/NotFound.svelte";
     import { parseRichText, hyperlinkAction } from "$lib/utils/richText.js";
@@ -36,7 +39,6 @@
     $: equipData = equipment[id] || { rarity: 1, partType: 0 };
 
     let equipLocale = {};
-    let copiedImageId = null;
 
     $: loadEquipData(id, $currentLocale);
 
@@ -345,8 +347,6 @@
     let showZoomModal = false;
 </script>
 
-<svelte:window on:keydown={(e) => showZoomModal && e.key === 'Escape' && (showZoomModal = false)} />
-
 {#if !equipment[id]}
     <NotFound />
 {:else}
@@ -378,8 +378,10 @@
                         style="--rarity-color: {rarityColor};"
                     ></div>
 
-                    <div
-                        class="absolute right-[-25px] md:right-[0px] top-1/2 -translate-y-1/2 w-[240px] h-[240px] md:w-[280px] md:h-[280px] z-10 pointer-events-none"
+                    <button
+                        type="button"
+                        class="absolute right-[-25px] md:right-[0px] top-1/2 -translate-y-1/2 w-[240px] h-[240px] md:w-[280px] md:h-[280px] z-10 cursor-zoom-in"
+                        on:click={() => (showZoomModal = true)}
                     >
                         <Image
                             {id}
@@ -388,57 +390,14 @@
                             className="w-full h-full object-contain drop-shadow-[0_10px_15px_rgba(0,0,0,0.5)] transform-gpu scale-100"
                             alt={equipName}
                         />
-                    </div>
+                    </button>
 
-                    <div
-                        class="absolute top-4 right-4 z-20 flex flex-col gap-2"
-                    >
-                        <button
-                            class="flex items-center justify-center w-8 h-8 bg-black/60 hover:bg-[#FFD800] text-white hover:text-black backdrop-blur rounded-full transition-all duration-300 shadow-md group/copy cursor-pointer"
-                            title="Copy image"
-                            on:click|stopPropagation={async () => {
-                                try {
-                                    const imageUrl = `/images/equipment/${id}.png`;
-                                    const response = await fetch(imageUrl);
-                                    const blob = await response.blob();
-                                    await navigator.clipboard.write([
-                                        new ClipboardItem({
-                                            [blob.type]: blob,
-                                        }),
-                                    ]);
-
-                                    copiedImageId = "icon";
-                                    setTimeout(() => {
-                                        if (copiedImageId === "icon")
-                                            copiedImageId = null;
-                                    }, 2000);
-                                } catch (err) {
-                                    console.error("Error copying:", err);
-                                }
-                            }}
-                        >
-                            {#if copiedImageId === "icon"}
-                                <Icon name="success" class="w-3.5 h-3.5 text-yellow-400" />
-                            {:else}
-                                <Icon name="copy" class="w-3.5 h-3.5 transition-transform group-hover/copy:scale-110" />
-                            {/if}
-                        </button>
-
-                        <button
-                            class="flex items-center justify-center w-8 h-8 bg-black/60 hover:bg-[#FFD800] text-white hover:text-black backdrop-blur rounded-full transition-all duration-300 shadow-md group/down cursor-pointer"
-                            title="Download Art"
-                            on:click|stopPropagation={() => {
-                                const link = document.createElement("a");
-                                link.href = `/images/equipment/${id}.png`;
-                                link.download = `${id}_equipment.png`;
-                                document.body.appendChild(link);
-                                link.click();
-                                document.body.removeChild(link);
-                            }}
-                        >
-                            <Icon name="import" class="w-4 h-4 transition-transform group-hover/down:scale-110" />
-                        </button>
-                    </div>
+                    <ImageActionButtons
+                        src={getImagePath(id, "equipment")}
+                        filename={`${id}_equipment`}
+                        direction="col"
+                        className="absolute top-4 right-4 z-20"
+                    />
 
                     <div
                         class="relative z-20 gap-1 flex flex-col h-full w-[65%]"
@@ -1008,6 +967,14 @@
         </div>
     </div>
 </div>
+<ImageLightbox
+    isOpen={showZoomModal}
+    imageId={id}
+    imageVariant="equipment"
+    alt={equipName}
+    filename={`${id}_equipment`}
+    on:close={() => (showZoomModal = false)}
+/>
 {/if}
 
 <style>

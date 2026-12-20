@@ -9,6 +9,8 @@
     import WeaponCard from "$lib/components/cards/WeaponCard.svelte";
     import Icon from "$lib/components/Icon.svelte";
     import Image from "$lib/components/Image.svelte";
+    import ImageActionButtons from "$lib/components/ImageActionButtons.svelte";
+    import ImageLightbox from "$lib/components/ImageLightbox.svelte";
     import Select from "$lib/components/Select.svelte";
     import TableModal from "$lib/components/modals/TableModal.svelte";
     import NotFound from "$lib/components/NotFound.svelte";
@@ -71,7 +73,6 @@
     let equipLocales = {};
     let dungeonLocales = {};
     let charDetails = {};
-    let copiedArtId = null;
 
     $: extraArts = data?.extraArts ?? getCharacterExtraArts(char);
     $: sortedForesightMaterials = (char?.materials || [])
@@ -2349,101 +2350,14 @@
                                                         )}
                                                     </div>
 
-                                                    <div
-                                                        class="absolute top-3 right-3 z-20 flex items-center gap-2"
-                                                    >
-                                                        <button
-                                                            class="flex items-center justify-center w-8 h-8 bg-black/60 hover:bg-[#FFD800] text-white hover:text-black backdrop-blur rounded-full transition-all duration-300 shadow-md group/copy"
-                                                            title="Copy image"
-                                                            on:click|stopPropagation={async () => {
-                                                                try {
-                                                                    const imageUrl =
-                                                                        getImagePath(
-                                                                            `${id}_${realKey}`,
-                                                                            "operator-art",
-                                                                        );
-                                                                    const response =
-                                                                        await fetch(
-                                                                            imageUrl,
-                                                                        );
-                                                                    const blob =
-                                                                        await response.blob();
-                                                                    await navigator.clipboard.write(
-                                                                        [
-                                                                            new ClipboardItem(
-                                                                                {
-                                                                                    [blob.type]:
-                                                                                        blob,
-                                                                                },
-                                                                            ),
-                                                                        ],
-                                                                    );
-
-                                                                    copiedArtId =
-                                                                        realKey;
-
-                                                                    setTimeout(
-                                                                        () => {
-                                                                            if (
-                                                                                copiedArtId ===
-                                                                                realKey
-                                                                            )
-                                                                                copiedArtId =
-                                                                                    null;
-                                                                        },
-                                                                        2000,
-                                                                    );
-                                                                } catch (err) {
-                                                                    console.error(
-                                                                        "Error copying:",
-                                                                        err,
-                                                                    );
-                                                                }
-                                                            }}
-                                                        >
-                                                            {#if copiedArtId === realKey}
-                                                                <Icon
-                                                                    name="success"
-                                                                    class="w-3.5 h-3.5 text-yellow-400"
-                                                                />
-                                                            {:else}
-                                                                <Icon
-                                                                    name="copy"
-                                                                    class="w-4 h-4 transition-transform group-hover/copy:scale-110"
-                                                                />
-                                                            {/if}
-                                                        </button>
-                                                        <button
-                                                            class="flex items-center justify-center w-8 h-8 bg-black/60 hover:bg-[#FFD800] text-white hover:text-black backdrop-blur rounded-full transition-all duration-300 shadow-md group/down"
-                                                            title="Dowanload Art"
-                                                            on:click|stopPropagation={() => {
-                                                                const imageUrl =
-                                                                    getImagePath(
-                                                                        `${id}_${realKey}`,
-                                                                        "operator-art",
-                                                                    );
-                                                                const link =
-                                                                    document.createElement(
-                                                                        "a",
-                                                                    );
-                                                                link.href =
-                                                                    imageUrl;
-                                                                link.download = `${id}_${realKey}.png`;
-                                                                document.body.appendChild(
-                                                                    link,
-                                                                );
-                                                                link.click();
-                                                                document.body.removeChild(
-                                                                    link,
-                                                                );
-                                                            }}
-                                                        >
-                                                            <Icon
-                                                                name="import"
-                                                                class="w-4 h-4 transition-transform group-hover/down:scale-110"
-                                                            />
-                                                        </button>
-                                                    </div>
+                                                    <ImageActionButtons
+                                                        src={getImagePath(
+                                                            `${id}_${realKey}`,
+                                                            "operator-art",
+                                                        )}
+                                                        filename={`${id}_${realKey}`}
+                                                        className="absolute top-3 right-3 z-20"
+                                                    />
                                                 </div>
 
                                                 <div
@@ -2515,93 +2429,11 @@
                                                     Splash
                                                 </div>
 
-                                                <div
-                                                    class="absolute top-3 right-3 z-20 flex items-center gap-2"
-                                                >
-                                                    <button
-                                                        class="flex items-center justify-center w-8 h-8 bg-black/60 hover:bg-[#FFD800] text-white hover:text-black backdrop-blur rounded-full transition-all duration-300 shadow-md group/copy"
-                                                        title="Copy image"
-                                                        on:click|stopPropagation={async () => {
-                                                            try {
-                                                                const imageUrl = getImagePath(id, "operator-splash");
-                                                                const response =
-                                                                    await fetch(
-                                                                        imageUrl,
-                                                                    );
-                                                                const blob =
-                                                                    await response.blob();
-                                                                await navigator.clipboard.write(
-                                                                    [
-                                                                        new ClipboardItem(
-                                                                            {
-                                                                                [blob.type]:
-                                                                                    blob,
-                                                                            },
-                                                                        ),
-                                                                    ],
-                                                                );
-
-                                                                copiedArtId =
-                                                                    "splash";
-                                                                setTimeout(
-                                                                    () => {
-                                                                        if (
-                                                                            copiedArtId ===
-                                                                            "splash"
-                                                                        )
-                                                                            copiedArtId =
-                                                                                null;
-                                                                    },
-                                                                    2000,
-                                                                );
-                                                            } catch (err) {
-                                                                console.error(
-                                                                    "Error copying:",
-                                                                    err,
-                                                                );
-                                                            }
-                                                        }}
-                                                    >
-                                                        {#if copiedArtId === "splash"}
-                                                            <Icon
-                                                                name="success"
-                                                                class="w-3.5 h-3.5 text-yellow-400"
-                                                            />
-                                                        {:else}
-                                                            <Icon
-                                                                name="copy"
-                                                                class="w-4 h-4 transition-transform group-hover/copy:scale-110"
-                                                            />
-                                                        {/if}
-                                                    </button>
-
-                                                    <button
-                                                        class="flex items-center justify-center w-8 h-8 bg-black/60 hover:bg-[#FFD800] text-white hover:text-black backdrop-blur rounded-full transition-all duration-300 shadow-md group/down"
-                                                        title="Download Art"
-                                                        on:click|stopPropagation={() => {
-                                                            const imageUrl = getImagePath(id, "operator-splash");
-                                                            const link =
-                                                                document.createElement(
-                                                                    "a",
-                                                                );
-                                                            link.href =
-                                                                imageUrl;
-                                                            link.download = `${id}_splash.png`;
-                                                            document.body.appendChild(
-                                                                link,
-                                                            );
-                                                            link.click();
-                                                            document.body.removeChild(
-                                                                link,
-                                                            );
-                                                        }}
-                                                    >
-                                                        <Icon
-                                                            name="import"
-                                                            class="w-4 h-4 transition-transform group-hover/down:scale-110"
-                                                        />
-                                                    </button>
-                                                </div>
+                                                <ImageActionButtons
+                                                    src={getImagePath(id, "operator-splash")}
+                                                    filename={`${id}_splash`}
+                                                    className="absolute top-3 right-3 z-20"
+                                                />
                                             </div>
 
                                             <div
@@ -2677,91 +2509,11 @@
                                                         class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-500 pointer-events-none"
                                                     ></div>
 
-                                                    <div
-                                                        class="absolute top-3 right-3 z-20 flex items-center gap-2"
-                                                    >
-                                                        <button
-                                                            class="flex items-center justify-center w-8 h-8 bg-black/60 hover:bg-[#FFD800] text-white hover:text-black backdrop-blur rounded-full transition-all duration-300 shadow-md group/copy"
-                                                            title="Copy image"
-                                                            on:click|stopPropagation={async () => {
-                                                                try {
-                                                                    const response =
-                                                                        await fetch(
-                                                                            art.url,
-                                                                        );
-                                                                    const blob =
-                                                                        await response.blob();
-                                                                    await navigator.clipboard.write(
-                                                                        [
-                                                                            new ClipboardItem(
-                                                                                {
-                                                                                    [blob.type]:
-                                                                                        blob,
-                                                                                },
-                                                                            ),
-                                                                        ],
-                                                                    );
-                                                                    copiedArtId =
-                                                                        art.id;
-                                                                    setTimeout(
-                                                                        () => {
-                                                                            if (
-                                                                                copiedArtId ===
-                                                                                art.id
-                                                                            )
-                                                                                copiedArtId =
-                                                                                    null;
-                                                                        },
-                                                                        2000,
-                                                                    );
-                                                                } catch (
-                                                                    err
-                                                                ) {
-                                                                    console.error(
-                                                                        "Error copying:",
-                                                                        err,
-                                                                    );
-                                                                }
-                                                            }}
-                                                        >
-                                                            {#if copiedArtId === art.id}
-                                                                <Icon
-                                                                    name="success"
-                                                                    class="w-3.5 h-3.5 text-yellow-400"
-                                                                />
-                                                            {:else}
-                                                                <Icon
-                                                                    name="copy"
-                                                                    class="w-4 h-4 transition-transform group-hover/copy:scale-110"
-                                                                />
-                                                            {/if}
-                                                        </button>
-                                                        <button
-                                                            class="flex items-center justify-center w-8 h-8 bg-black/60 hover:bg-[#FFD800] text-white hover:text-black backdrop-blur rounded-full transition-all duration-300 shadow-md group/down"
-                                                            title="Download Art"
-                                                            on:click|stopPropagation={() => {
-                                                                const link =
-                                                                    document.createElement(
-                                                                        "a",
-                                                                    );
-                                                                link.href =
-                                                                    art.url;
-                                                                link.download = `${char.id}_${art.id}.png`;
-                                                                document.body.appendChild(
-                                                                    link,
-                                                                );
-                                                                link.click();
-                                                                document.body.removeChild(
-                                                                    link,
-                                                                );
-                                                            }}
-                                                        >
-                                                            <Icon
-                                                                name="import"
-                                                                class="w-4 h-4 transition-transform group-hover/down:scale-110"
-                                                            />
-                                                        </button>
-                                                    </div>
+                                                    <ImageActionButtons
+                                                        src={art.url}
+                                                        filename={`${char.id}_${art.id}`}
+                                                        className="absolute top-3 right-3 z-20"
+                                                    />
                                                 </div>
                                             </div>
                                         {/each}
@@ -3051,53 +2803,25 @@
             </tbody>
         </table>
     </TableModal>
-    {#if selectedArtId}
-        <div
-            role="dialog"
-            aria-modal="true"
-            tabindex="-1"
-            class="md:ml-[var(--sb-w)] fixed inset-0 z-[100] flex items-center justify-center bg-black/90 backdrop-blur-md p-4 md:p-10 animate-fadeIn outline-none cursor-zoom-out overflow-hidden"
-            on:click={() => (selectedArtId = null)}
-            on:keydown={(e) =>
-                (e.key === "Enter" || e.key === " ") && (selectedArtId = null)}
-        >
-            <div
-                role="presentation"
-                class="relative max-w-full max-h-[90vh] flex items-center justify-center cursor-auto"
-                on:click|stopPropagation
-                on:keydown|stopPropagation
-            >
-                {#if selectedArtId.startsWith("/") || selectedArtId.startsWith("http")}
-                    <img
-                        src={selectedArtId}
-                        class="max-w-full max-h-[90vh] object-contain rounded-lg drop-shadow-2xl select-none"
-                        alt="Full Art"
-                    />
-                {:else if selectedArtId.startsWith("splash_")}
-                    <Image
-                        id={selectedArtId.replace("splash_", "")}
-                        variant="operator-splash"
-                        className="max-w-full max-h-[90vh] object-contain rounded-lg drop-shadow-2xl select-none"
-                        alt="Splash Art Full"
-                    />
-                {:else}
-                    <Image
-                        id={selectedArtId}
-                        interactive={true}
-                        variant="operator-art"
-                        className="max-w-full max-h-[90vh] object-contain rounded-lg drop-shadow-2xl select-none"
-                    />
-                {/if}
-
-                <button
-                    class="absolute -top-4 -right-4 md:top-4 md:right-4 p-3 bg-black/40 hover:bg-[#FFD800] text-white hover:text-black rounded-full transition-colors backdrop-blur-sm z-10 shadow-lg"
-                    on:click={() => (selectedArtId = null)}
-                >
-                    <Icon name="close" class="w-6 h-6" />
-                </button>
-            </div>
-        </div>
-    {/if}
+    <ImageLightbox
+        isOpen={Boolean(selectedArtId)}
+        src={selectedArtId && (selectedArtId.startsWith("/") || selectedArtId.startsWith("http")) ? selectedArtId : ""}
+        imageId={selectedArtId && !selectedArtId.startsWith("/") && !selectedArtId.startsWith("http")
+            ? selectedArtId.startsWith("splash_")
+                ? selectedArtId.replace("splash_", "")
+                : selectedArtId
+            : null}
+        imageVariant={selectedArtId?.startsWith("splash_") ? "operator-splash" : "operator-art"}
+        alt="Full Art"
+        filename={selectedArtId
+            ? selectedArtId.startsWith("/") || selectedArtId.startsWith("http")
+                ? selectedArtId.split("/").pop() || ""
+                : selectedArtId.startsWith("splash_")
+                    ? `${selectedArtId.replace("splash_", "")}_splash`
+                    : selectedArtId
+            : ""}
+        on:close={() => (selectedArtId = null)}
+    />
 {/if}
 
 <style>

@@ -24,7 +24,7 @@
     import { splitEquipmentView } from "$lib/stores/settings.js";
     import BottomSheet from "$lib/components/BottomSheet.svelte";
     import EquipmentDetailsView from "$lib/components/equipment/EquipmentDetailsView.svelte";
-    import Modal from "$lib/components/modals/Modal.svelte";
+    import ImageLightbox from "$lib/components/ImageLightbox.svelte";
     import WeaponCard from "$lib/components/cards/WeaponCard.svelte";
     import DataToolbar from "$lib/components/dataToolbarV2/DataToolbar.svelte";
     import EquipmentFilterDropdown from "$lib/components/dataToolbarV2/filterDropdowns/EquipmentFilterDropdown.svelte";
@@ -866,23 +866,10 @@
     </button>
 {/if}
 
-<Modal isOpen={!!zoomImageUrl} on:close={() => zoomImageUrl = null}>
-    {#if zoomImageUrl}
-        <div class="relative max-w-[90vw] max-h-[90vh] flex items-center justify-center group pointer-events-auto">
-            <img
-                src="https://cdn.opendfieldmap.org/_dev/endfield/atlos/seo/og/r2/{zoomImageUrl}.jpg"
-                alt="Blueprint location map full screen"
-                class="max-w-full max-h-[85vh] object-contain rounded-2xl shadow-2xl border border-white/10 select-none"
-                referrerpolicy="no-referrer"
-            />
-            
-            <button
-                type="button"
-                class="absolute -top-12 right-0 md:-right-12 flex items-center justify-center w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-all cursor-pointer"
-                on:click={() => zoomImageUrl = null}
-            >
-                <Icon name="close" class="w-6 h-6 text-white" />
-            </button>
-        </div>
-    {/if}
-</Modal>
+<ImageLightbox
+    isOpen={!!zoomImageUrl}
+    src={zoomImageUrl ? `https://cdn.opendfieldmap.org/_dev/endfield/atlos/seo/og/r2/${zoomImageUrl}.jpg` : ""}
+    alt="Blueprint location map full screen"
+    showActions={false}
+    on:close={() => (zoomImageUrl = null)}
+/>

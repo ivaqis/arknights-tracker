@@ -34,6 +34,8 @@
     import MapPreview from "$lib/components/MapPreview.svelte";
     import OperatorCard from "$lib/components/cards/OperatorCard.svelte";
     import WeaponCard from "$lib/components/cards/WeaponCard.svelte";
+    import ImageActionButtons from "$lib/components/ImageActionButtons.svelte";
+    import ImageLightbox from "$lib/components/ImageLightbox.svelte";
 
     export let id = "";
     export let showBackButton = true;
@@ -101,7 +103,6 @@
 
     let weaponData = {};
     let weaponLocale = {};
-    let copiedImageId = null;
     let selectedImageVariant = null;
     let isDraggingRank = false;
     let activeDraggingSkill = null;
@@ -748,8 +749,10 @@
                         style="--rarity-color: {rarityColor};"
                     ></div>
 
-                    <div
-                        class="absolute right-[-50px] md:right-[0px] top-1/2 -translate-y-1/2 w-[300px] h-[300px] pt-10 z-10 pointer-events-none"
+                    <button
+                        type="button"
+                        class="absolute right-[-50px] md:right-[0px] top-1/2 -translate-y-1/2 w-[300px] h-[300px] pt-10 z-10 cursor-zoom-in"
+                        on:click={() => openImageZoom("weapon-icon")}
                     >
                         <Image
                             {id}
@@ -758,7 +761,7 @@
                             className="w-full h-full object-contain drop-shadow-xl blur-[0.3px] rotate-[0.01deg] backface-hidden transform-gpu scale-100"
                             alt={weaponName}
                         />
-                    </div>
+                    </button>
 
                     <div
                         class="relative z-20 flex flex-col gap-4 h-full w-[65%]"
@@ -1549,64 +1552,11 @@
                             Icon
                         </div>
 
-                        <div
-                            class="absolute top-3 right-3 z-20 flex items-center gap-2"
-                        >
-                            <button
-                                class="flex items-center justify-center w-8 h-8 bg-black/60 hover:bg-[#FFD800] text-white hover:text-black backdrop-blur rounded-full transition-all duration-300 shadow-md group/copy"
-                                title="Copy image"
-                                on:click|stopPropagation={async () => {
-                                    try {
-                                        const imageUrl = getImagePath(id, 'weapon-icon');
-                                        const response = await fetch(imageUrl);
-                                        const blob = await response.blob();
-                                        await navigator.clipboard.write([
-                                            new ClipboardItem({
-                                                [blob.type]: blob,
-                                            }),
-                                        ]);
-
-                                        copiedImageId = "icon";
-                                        setTimeout(() => {
-                                            if (copiedImageId === "icon")
-                                                copiedImageId = null;
-                                        }, 2000);
-                                    } catch (err) {
-                                        console.error("Error copying:", err);
-                                    }
-                                }}
-                            >
-                                {#if copiedImageId === "icon"}
-                                    <Icon
-                                        name="success"
-                                        class="w-3.5 h-3.5 text-yellow-400"
-                                    />
-                                {:else}
-                                    <Icon
-                                        name="copy"
-                                        class="w-4 h-4 transition-transform group-hover/copy:scale-110"
-                                    />
-                                {/if}
-                            </button>
-
-                            <button
-                                class="flex items-center justify-center w-8 h-8 bg-black/60 hover:bg-[#FFD800] text-white hover:text-black backdrop-blur rounded-full transition-all duration-300 shadow-md group/down"
-                                title="Download Art"
-                                on:click|stopPropagation={() => {
-                                    const link = document.createElement("a");
-                                    link.href = getImagePath(id, 'weapon-icon');
-                                    link.download = `${id}_icon.png`;
-                                    document.body.appendChild(link);
-                                    link.click();
-                                    document.body.removeChild(link);
-                                }}
-                            >
-                                <Icon
-                                    name="import"
-                                    class="w-4 h-4 transition-transform group-hover/down:scale-110"
-                                />
-                            </button>
-                        </div>
+                        <ImageActionButtons
+                            src={getImagePath(id, "weapon-icon")}
+                            filename={`${id}_icon`}
+                            className="absolute top-3 right-3 z-20"
+                        />
                     </div>
 
                     {#if !weaponBase.isForesight}
@@ -1641,64 +1591,11 @@
                                 Full Art
                             </div>
 
-                            <div
-                                class="absolute top-3 right-3 z-20 flex items-center gap-2"
-                            >
-                                <button
-                                    class="flex items-center justify-center w-8 h-8 bg-black/60 hover:bg-[#FFD800] text-white hover:text-black backdrop-blur rounded-full transition-all duration-300 shadow-md group/copy"
-                                    title="Copy image"
-                                    on:click|stopPropagation={async () => {
-                                        try {
-                                            const imageUrl = getImagePath(id, 'weapons-big');
-                                            const response = await fetch(imageUrl);
-                                            const blob = await response.blob();
-                                            await navigator.clipboard.write([
-                                                new ClipboardItem({
-                                                    [blob.type]: blob,
-                                                }),
-                                            ]);
-
-                                            copiedImageId = "big";
-                                            setTimeout(() => {
-                                                if (copiedImageId === "big")
-                                                    copiedImageId = null;
-                                            }, 2000);
-                                        } catch (err) {
-                                            console.error("Error copying:", err);
-                                        }
-                                    }}
-                                >
-                                    {#if copiedImageId === "big"}
-                                        <Icon
-                                            name="success"
-                                            class="w-3.5 h-3.5 text-yellow-400"
-                                        />
-                                    {:else}
-                                        <Icon
-                                            name="copy"
-                                            class="w-4 h-4 transition-transform group-hover/copy:scale-110"
-                                        />
-                                    {/if}
-                                </button>
-
-                                <button
-                                    class="flex items-center justify-center w-8 h-8 bg-black/60 hover:bg-[#FFD800] text-white hover:text-black backdrop-blur rounded-full transition-all duration-300 shadow-md group/down"
-                                    title="Download Art"
-                                    on:click|stopPropagation={() => {
-                                        const link = document.createElement("a");
-                                        link.href = getImagePath(id, 'weapons-big');
-                                        link.download = `${id}_big.png`;
-                                        document.body.appendChild(link);
-                                        link.click();
-                                        document.body.removeChild(link);
-                                    }}
-                                >
-                                    <Icon
-                                        name="import"
-                                        class="w-4 h-4 transition-transform group-hover/down:scale-110"
-                                    />
-                                </button>
-                            </div>
+                            <ImageActionButtons
+                                src={getImagePath(id, "weapons-big")}
+                                filename={`${id}_big`}
+                                className="absolute top-3 right-3 z-20"
+                            />
                         </div>
                     {/if}
                 </div>
@@ -1818,40 +1715,14 @@
         </tbody>
     </table>
 </TableModal>
-{#if selectedImageVariant}
-    <div
-        role="dialog"
-        aria-modal="true"
-        tabindex="-1"
-        class="md:ml-[var(--sb-w)] fixed inset-0 z-[100] flex items-center justify-center bg-black/90 backdrop-blur-md p-4 md:p-10 animate-fadeIn outline-none cursor-zoom-out overflow-hidden"
-        on:click={() => (selectedImageVariant = null)}
-        on:keydown={(e) =>
-            (e.key === "Enter" || e.key === "Escape" || e.key === " ") &&
-            (selectedImageVariant = null)}
-    >
-        <div
-            role="presentation"
-            class="relative max-w-full max-h-[90vh] flex items-center justify-center cursor-auto"
-            on:click|stopPropagation
-            on:keydown|stopPropagation
-        >
-            <Image
-                {id}
-                variant={selectedImageVariant}
-                interactive={true}
-                className="max-w-full max-h-[90vh] object-contain rounded-lg drop-shadow-2xl select-none"
-                alt="{weaponName} Full"
-            />
-
-            <button
-                class="absolute -top-4 -right-4 md:top-4 md:right-4 p-3 bg-black/40 hover:bg-[#FFD800] text-white hover:text-black rounded-full transition-colors backdrop-blur-sm z-10 shadow-lg"
-                on:click={() => (selectedImageVariant = null)}
-            >
-                <Icon name="close" class="w-6 h-6" />
-            </button>
-        </div>
-    </div>
-{/if}
+<ImageLightbox
+    isOpen={Boolean(selectedImageVariant)}
+    imageId={id}
+    imageVariant={selectedImageVariant || ""}
+    alt="{weaponName} Full"
+    filename={selectedImageVariant === "weapons-big" ? `${id}_big` : `${id}_icon`}
+    on:close={() => (selectedImageVariant = null)}
+/>
 
 <style>
     :global(body.dragging-rank),
