@@ -1,0 +1,277 @@
+<script lang="ts">
+  import { createEventDispatcher, onDestroy } from "svelte";
+  import { fade } from "svelte/transition";
+  import { t } from "$lib/i18n";
+  import Icon from "$lib/components/Icon.svelte";
+  import Image from "$lib/components/Image.svelte";
+  import ImageActionButtons from "$lib/components/ImageActionButtons.svelte";
+  import { getImagePath } from "$lib/utils/imageUtils";
+
+  export let isOpen: boolean = false;
+  export let src: string = "";
+  export let imageId: string | null = null;
+  export let imageVariant: string = "";
+  export let alt: string = "";
+  export let filename: string = "";
+  export let showActions: boolean = true;
+  export let roundedFull: boolean = false;
+
+  const dispatch = createEventDispatcher();
+  const MIN_SCALE = 1;
+  const MAX_SCALE = 4;
+
+  $: resolvedSrc = src || (imageId ? getImagePath(imageId, imageVariant) : "");
+  $: visible = isOpen && Boolean(resolvedSrc);
+
+  let scale = 1;
+  let panX = 0;
+  let panY = 0;
+  let isDragging = false;
+  let isPinching = false;
+  let dragStartX = 0;
+  let dragStartY = 0;
+  let panStartX = 0;
+  let panStartY = 0;
+  let pinchStartDist = 0;
+  let pinchStartScale = 1;
+  let pinchStartMidX = 0;
+  let pinchStartMidY = 0;
+  let suppressNextClick = false;
+  let suppressTimer: ReturnType<typeof setTimeout> | null = null;
+
+  const activePointers = new Map<number, { x: number; y: number }>();
+
+  let listenerAttached = false;
+  let addedOverflowHidden = false;
+
+  function resetTransform() {
+    scale = 1;
+    panX = 0;
+    panY = 0;
+    isDragging = false;
+    isPinching = false;
+    pinchStartDist = 0;
+    activePointers.clear();
+  }
+
+  function close() {
+    resetTransform();
+    dispatch("close");
+  }
+
+  function scheduleClearSuppress() {
+    if (suppressTimer) clearTimeout(suppressTimer);
+    suppressTimer = setTimeout(() => {
+      suppressNextClick = false;
+    }, 60);
+  }
+
+  function handleWindowKeydown(e: KeyboardEvent) {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      close();
+    }
+  }
+
+  function handleWheel(e: WheelEvent) {
+    const step = e.deltaY < 0 ? 0.25 : -0.25;
+    const next = Math.min(MAX_SCALE, Math.max(MIN_SCALE, +(scale + step).toFixed(2)));
+    scale = next;
+    if (scale === 1) {
+      panX = 0;
+      panY = 0;
+    }
+  }
+
+  function startPinch() {
+    const pts = Array.from(activePointers.values());
+    if (pts.length < 2) return;
+    const [p1, p2] = pts;
+    pinchStartDist = Math.hypot(p2.x - p1.x, p2.y - p1.y);
+    pinchStartScale = scale;
+    pinchStartMidX = (p1.x + p2.x) / 2;
+    pinchStartMidY = (p1.y + p2.y) / 2;
+    panStartX = panX;
+    panStartY = panY;
+    isPinching = true;
+    isDragging = false;
+    suppressNextClick = true;
+  }
+
+  function handlePointerDown(e: PointerEvent) {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+    if (activePointers.size >= 2) {
+      startPinch();
+      return;
+    }
+
+    if (scale > 1) {
+      isDragging = true;
+      dragStartX = e.clientX;
+      dragStartY = e.clientY;
+      panStartX = panX;
+      panStartY = panY;
+    }
+  }
+
+  function handlePointerMove(e: PointerEvent) {
+    if (!activePointers.has(e.pointerId)) return;
+    activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+    if (activePointers.size >= 2 && pinchStartDist > 0) {
+      const [p1, p2] = Array.from(activePointers.values());
+      const dist = Math.hypot(p2.x - p1.x, p2.y - p1.y);
+      const midX = (p1.x + p2.x) / 2;
+      const midY = (p1.y + p2.y) / 2;
+      scale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, +(pinchStartScale * (dist / pinchStartDist)).toFixed(3)));
+      if (scale <= 1) {
+        scale = 1;
+        panX = 0;
+        panY = 0;
+      } else {
+        panX = panStartX + (midX - pinchStartMidX);
+        panY = panStartY + (midY - pinchStartMidY);
+      }
+      suppressNextClick = true;
+      return;
+    }
+
+    if (isDragging && activePointers.size === 1) {
+      const dx = e.clientX - dragStartX;
+      const dy = e.clientY - dragStartY;
+      if (Math.hypot(dx, dy) > 4) {
+        suppressNextClick = true;
+      }
+      panX = panStartX + dx;
+      panY = panStartY + dy;
+    }
+  }
+
+  function handlePointerUp(e: PointerEvent) {
+    activePointers.delete(e.pointerId);
+
+    if (activePointers.size < 2) {
+      isPinching = false;
+      pinchStartDist = 0;
+    }
+
+    if (activePointers.size === 1 && scale > 1) {
+      const [remaining] = Array.from(activePointers.values());
+      isDragging = true;
+      dragStartX = remaining.x;
+      dragStartY = remaining.y;
+      panStartX = panX;
+      panStartY = panY;
+    } else if (activePointers.size === 0) {
+      isDragging = false;
+      if (suppressNextClick) {
+        scheduleClearSuppress();
+      }
+    }
+  }
+
+  function handleBackdropClick() {
+    if (suppressNextClick) {
+      suppressNextClick = false;
+      return;
+    }
+    close();
+  }
+
+  function updateSideEffects(active: boolean) {
+    if (typeof window === "undefined") return;
+    if (active && !listenerAttached) {
+      resetTransform();
+      window.addEventListener("keydown", handleWindowKeydown, true);
+      listenerAttached = true;
+      if (!document.body.classList.contains("overflow-hidden")) {
+        document.body.classList.add("overflow-hidden");
+        addedOverflowHidden = true;
+      }
+    } else if (!active && listenerAttached) {
+      window.removeEventListener("keydown", handleWindowKeydown, true);
+      listenerAttached = false;
+      if (addedOverflowHidden) {
+        document.body.classList.remove("overflow-hidden");
+        addedOverflowHidden = false;
+      }
+    }
+  }
+
+  $: updateSideEffects(visible);
+
+  onDestroy(() => {
+    if (suppressTimer) clearTimeout(suppressTimer);
+    updateSideEffects(false);
+  });
+</script>
+
+{#if visible}
+  <!-- svelte-ignore a11y_click_events_have_key_events -->
+  <!-- svelte-ignore a11y_no_static_element_interactions -->
+  <div
+    class="fixed inset-0 md:ml-[var(--sb-w)] z-[100020] bg-black/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-8 cursor-zoom-out outline-none overflow-hidden overscroll-none touch-none"
+    transition:fade={{ duration: 150 }}
+    on:click={handleBackdropClick}
+    on:wheel|preventDefault={handleWheel}
+    on:pointerdown={handlePointerDown}
+    on:pointermove={handlePointerMove}
+    on:pointerup={handlePointerUp}
+    on:pointercancel={handlePointerUp}
+    role="dialog"
+    aria-modal="true"
+    tabindex="-1"
+  >
+    <div
+      class="absolute top-[70px] md:top-4 right-4 z-20 flex items-center gap-2 cursor-default"
+      on:click|stopPropagation
+      on:pointerdown|stopPropagation
+    >
+      {#if showActions}
+        <ImageActionButtons src={resolvedSrc} {filename} variant="lightbox" />
+      {/if}
+
+      <button
+        type="button"
+        on:click|stopPropagation={close}
+        class="w-10 h-10 rounded-full bg-black/60 hover:bg-[#FFD800] text-white hover:text-black border border-white/15 flex items-center justify-center transition-all duration-200 shadow-lg backdrop-blur-sm cursor-pointer"
+        title={$t("privacy.close")}
+        aria-label={$t("privacy.close")}
+      >
+        <Icon name="close" class="w-5 h-5" />
+      </button>
+    </div>
+
+    <div
+      class="relative max-w-[92vw] max-h-[85vh] flex items-center justify-center {scale > 1 ? (isDragging ? 'cursor-grabbing' : 'cursor-grab') : 'cursor-default'} {isDragging || isPinching ? '' : 'transition-transform duration-150 ease-out'}"
+      style="transform: translate({panX}px, {panY}px) scale({scale});"
+      on:click|stopPropagation
+      on:dragstart|preventDefault
+    >
+      {#if imageId && !src}
+        <Image
+          id={imageId}
+          variant={imageVariant}
+          {alt}
+          interactive={true}
+          width="auto"
+          height="auto"
+          className="max-w-[92vw] max-h-[85vh] object-contain drop-shadow-2xl select-none {roundedFull ? 'rounded-full' : 'rounded-lg'}"
+          loading="eager"
+          priority={true}
+        />
+      {:else}
+        <img
+          src={resolvedSrc}
+          {alt}
+          referrerpolicy="no-referrer"
+          draggable="false"
+          class="max-w-full max-h-[85vh] w-auto h-auto object-contain shadow-2xl select-none {roundedFull ? 'rounded-full' : 'rounded-lg'}"
+        />
+      {/if}
+    </div>
+  </div>
+{/if}

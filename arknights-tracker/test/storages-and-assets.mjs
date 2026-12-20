@@ -108,6 +108,16 @@ export async function verifyStoragesAndAssets(vite) {
         }
     }
 
+    const { getImageCandidateUrls, resolveDownloadFilename } = await vite.ssrLoadModule("/src/lib/utils/imageActions.ts");
+    assert.deepStrictEqual(
+        getImageCandidateUrls("/images/items/test.png").slice(0, 2),
+        ["/images/items/test.png", "/images/items/test.webp"]
+    );
+    assert.deepStrictEqual(getImageCandidateUrls("https://example.com/a.jpg"), ["https://example.com/a.jpg"]);
+    assert.strictEqual(resolveDownloadFilename("/images/profileThemes/t1.webp", "t1.png"), "t1.webp");
+    assert.strictEqual(resolveDownloadFilename("/images/items/i1.png", "i1"), "i1.png");
+    assert.strictEqual(resolveDownloadFilename("data:image/png;base64,abc", "avatar"), "avatar.png");
+
     return {
         recipes: recipeCount,
         stickers: Object.values(characterStickers).flat().length

@@ -60,7 +60,7 @@
 
   async function show(e) {
     if (!browser || disabled) return; 
-    if (disableOnTouch && (window.matchMedia("(pointer: coarse)").matches || "ontouchstart" in window)) return;
+    if (disableOnTouch && (window.matchMedia("(pointer: coarse)").matches || window.matchMedia("(hover: none)").matches || "ontouchstart" in window)) return;
     open = true;
     if (e) {
       dispatch(e.type, e);
@@ -100,6 +100,7 @@
   on:mouseleave={hide}
   on:focus={show}
   on:blur={hide}
+  on:click={() => { if (disableOnTouch) hide(); }}
   class="inline-flex cursor-default bg-transparent p-0 border-0 focus:outline-none {className}"
 >
   <slot />

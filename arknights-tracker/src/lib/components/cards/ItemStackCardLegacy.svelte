@@ -93,6 +93,7 @@
 
 <Tooltip
     text={tooltipFinalText}
+    disableOnTouch={true}
 >
 
     <svelte:element

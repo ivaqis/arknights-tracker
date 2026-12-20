@@ -50,7 +50,7 @@
             {@const storageItem = itemStorage.byGameId.get(reward.id)}
             {@const iconId = storageItem?.icon?.iconId || items?.[reward.id]?.iconId || reward.id}
             {@const iconVariant = storageItem?.icon?.imageVariant || "item"}
-            <Tooltip text={$t(`itemNames.${reward.id}`)}>
+            <Tooltip text={$t(`itemNames.${reward.id}`)} disableOnTouch={true}>
                 <!-- svelte-ignore a11y-click-events-have-key-events -->
                 <!-- svelte-ignore a11y-no-static-element-interactions -->
                 <div

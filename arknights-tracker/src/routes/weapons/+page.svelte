@@ -27,7 +27,7 @@
     import GroupSelectorDropdown from "$lib/components/dataToolbarV2/groupDropdowns/GroupSelectorDropdown.svelte";
     import WeaponSortDropdown from "$lib/components/dataToolbarV2/sortDropdowns/WeaponSortDropdown.svelte";
     import Icon from "$lib/components/Icon.svelte";
-    import Modal from "$lib/components/modals/Modal.svelte";
+    import ImageLightbox from "$lib/components/ImageLightbox.svelte";
     import Image from "$lib/components/Image.svelte";
     import { weapons } from "$lib/data/weapons.js";
     import { t } from "$lib/i18n";
@@ -591,60 +591,19 @@
     </button>
 {/if}
 
-<Modal isOpen={!!zoomMapUrl} on:close={() => (zoomMapUrl = null)}>
-    {#if zoomMapUrl}
-        <div
-            class="relative max-w-[90vw] max-h-[90vh] flex items-center justify-center group pointer-events-auto"
-        >
-            <img
-                src="https://cdn.opendfieldmap.org/_dev/endfield/atlos/seo/og/r2/{zoomMapUrl}.jpg"
-                alt="Map full screen"
-                class="max-w-full max-h-[85vh] object-contain rounded-2xl shadow-2xl border border-white/10 select-none"
-                referrerpolicy="no-referrer"
-            />
+<ImageLightbox
+    isOpen={!!zoomMapUrl}
+    src={zoomMapUrl ? `https://cdn.opendfieldmap.org/_dev/endfield/atlos/seo/og/r2/${zoomMapUrl}.jpg` : ""}
+    alt="Map full screen"
+    showActions={false}
+    on:close={() => (zoomMapUrl = null)}
+/>
 
-            <button
-                type="button"
-                class="absolute -top-12 right-0 md:-right-12 flex items-center justify-center w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-all cursor-pointer"
-                on:click={() => (zoomMapUrl = null)}
-            >
-                <Icon name="close" class="w-6 h-6 text-white" />
-            </button>
-        </div>
-    {/if}
-</Modal>
-
-{#if selectedWeaponZoom}
-    <div
-        role="dialog"
-        aria-modal="true"
-        tabindex="-1"
-        class="md:ml-[var(--sb-w)] fixed inset-0 z-[100] flex items-center justify-center bg-black/90 backdrop-blur-md p-4 md:p-10 animate-fadeIn outline-none cursor-zoom-out overflow-hidden"
-        on:click={() => (selectedWeaponZoom = null)}
-        on:keydown={(e) =>
-            (e.key === "Enter" || e.key === "Escape" || e.key === " ") &&
-            (selectedWeaponZoom = null)}
-    >
-        <div
-            role="presentation"
-            class="relative max-w-full max-h-[90vh] flex items-center justify-center cursor-auto"
-            on:click|stopPropagation
-            on:keydown|stopPropagation
-        >
-            <Image
-                id={selectedWeaponZoom.id}
-                variant={selectedWeaponZoom.variant}
-                interactive={true}
-                className="max-w-full max-h-[90vh] object-contain rounded-lg drop-shadow-2xl select-none"
-                alt="{selectedWeaponZoom.id} Full"
-            />
-
-            <button
-                class="absolute -top-4 -right-4 md:top-4 md:right-4 p-3 bg-black/40 hover:bg-[#FFD800] text-white hover:text-black rounded-full transition-colors backdrop-blur-sm z-10 shadow-lg"
-                on:click={() => (selectedWeaponZoom = null)}
-            >
-                <Icon name="close" class="w-6 h-6" />
-            </button>
-        </div>
-    </div>
-{/if}
+<ImageLightbox
+    isOpen={!!selectedWeaponZoom}
+    imageId={selectedWeaponZoom?.id || null}
+    imageVariant={selectedWeaponZoom?.variant || ""}
+    alt={selectedWeaponZoom ? `${selectedWeaponZoom.id} Full` : ""}
+    filename={selectedWeaponZoom ? `${selectedWeaponZoom.id}_${selectedWeaponZoom.variant === "weapons-big" ? "big" : "icon"}` : ""}
+    on:close={() => (selectedWeaponZoom = null)}
+/>
