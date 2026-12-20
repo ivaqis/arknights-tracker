@@ -6,6 +6,9 @@
         closeItemModal,
         openItemModal,
     } from "$lib/stores/itemModal";
+    import { openBannerModal } from "$lib/stores/bannerModal";
+    import { rawEvents } from "$lib/data/timeline";
+    import type { GenericEventData } from "$lib/data/types/events/GenericEventData";
     import { splitEquipmentView } from "$lib/stores/settings";
     import {
         getEnemyUrl,
@@ -216,6 +219,35 @@
         ? currentWeaponLocale?.decoDesc || ""
         : currentItemLocale?.desc || "";
     $: itemDecoDesc = isWeapon ? "" : currentItemLocale?.decoDesc || "";
+    const protoPassByItemId = new Map<string, GenericEventData[]>();
+    for (const ev of rawEvents) {
+        if (ev.type !== "protoPass" || !("uniqueRewards" in ev) || !Array.isArray(ev.uniqueRewards)) continue;
+        const seenInEvent = new Set<string>();
+        for (const group of ev.uniqueRewards) {
+            for (const reward of group.items || []) {
+                if (!reward?.id || seenInEvent.has(reward.id)) continue;
+                seenInEvent.add(reward.id);
+                const list = protoPassByItemId.get(reward.id) || [];
+                list.push(ev);
+                protoPassByItemId.set(reward.id, list);
+            }
+        }
+    }
+
+    function getEventTitle(ev: GenericEventData): string {
+        if (ev.title) {
+            const translated = $t(ev.title);
+            if (translated !== ev.title) return translated;
+        }
+        return (ev as any).name || ev.title || ev.id;
+    }
+
+    function openProtoPassEvent(ev: GenericEventData) {
+        closeItemModal();
+        openBannerModal(ev);
+    }
+
+    $: protoPassEvents = itemId ? protoPassByItemId.get(itemId) || [] : [];
     $: obtainWays = isWeapon ? [] : currentItemLocale?.obtainWays || [];
 
     $: isProfileTheme = Boolean(itemId && itemId.startsWith("business_card_topic_"));
@@ -1111,23 +1143,85 @@
                                 (itemId
                                     ? itemObtainIcons[itemId]?.[idx]
                                     : null) || null}
-                            <div
-                                class="bg-gray-50 dark:bg-[#2c2c2c] border border-gray-200 dark:border-[#444444] rounded-xl px-4 py-3 flex items-center gap-2 text-sm text-gray-700 dark:text-gray-200"
-                            >
-                                {#if iconId}
-                                    <Image
-                                        id={iconId}
-                                        variant="item-tips"
-                                        className="w-full h-full object-contain brightness-0 dark:brightness-100 opacity-80 dark:opacity-95"
-                                        interactive={false}
-                                        width={20}
-                                        height={20}
+                            {#if iconId === "icon_tips_bp" && protoPassEvents.length === 1}
+                                {@const passEvent = protoPassEvents[0]}
+                                <button
+                                    type="button"
+                                    on:click={() => openProtoPassEvent(passEvent)}
+                                    class="w-full text-left bg-gray-50 dark:bg-[#2c2c2c] hover:bg-gray-100 dark:hover:bg-[#343434] border border-gray-200 dark:border-[#444444] hover:border-amber-400/70 dark:hover:border-[#FFD800]/60 rounded-xl px-4 py-3 flex items-center justify-between gap-2 text-sm text-gray-700 dark:text-gray-200 transition-colors cursor-pointer group"
+                                >
+                                    <div class="flex items-center gap-2 min-w-0">
+                                        <Image
+                                            id={iconId}
+                                            variant="item-tips"
+                                            className="w-full h-full object-contain brightness-0 dark:brightness-100 opacity-80 dark:opacity-95 shrink-0"
+                                            interactive={false}
+                                            width={20}
+                                            height={20}
+                                        />
+                                        <div class="flex flex-col min-w-0">
+                                            <span class="leading-relaxed">
+                                                {@html parseRichText(way)}
+                                            </span>
+                                            <span class="text-xs font-medium text-amber-600 dark:text-[#FFD800] truncate">
+                                                {getEventTitle(passEvent)}{passEvent.version ? ` (v${passEvent.version})` : ""}
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <Icon
+                                        name="sendToLink"
+                                        class="w-4 h-4 shrink-0 text-gray-400 group-hover:text-amber-600 dark:group-hover:text-[#FFD800] transition-colors"
                                     />
-                                {/if}
-                                <span class="leading-relaxed">
-                                    {@html parseRichText(way)}
-                                </span>
-                            </div>
+                                </button>
+                            {:else if iconId === "icon_tips_bp" && protoPassEvents.length > 1}
+                                <div
+                                    class="bg-gray-50 dark:bg-[#2c2c2c] border border-gray-200 dark:border-[#444444] rounded-xl px-4 py-3 flex flex-col gap-2 text-sm text-gray-700 dark:text-gray-200"
+                                >
+                                    <div class="flex items-center gap-2">
+                                        <Image
+                                            id={iconId}
+                                            variant="item-tips"
+                                            className="w-full h-full object-contain brightness-0 dark:brightness-100 opacity-80 dark:opacity-95 shrink-0"
+                                            interactive={false}
+                                            width={20}
+                                            height={20}
+                                        />
+                                        <span class="leading-relaxed">
+                                            {@html parseRichText(way)}
+                                        </span>
+                                    </div>
+                                    <div class="flex flex-wrap gap-1.5 pl-7">
+                                        {#each protoPassEvents as passEvent}
+                                            <button
+                                                type="button"
+                                                on:click={() => openProtoPassEvent(passEvent)}
+                                                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-white dark:bg-[#383838] border border-gray-200 dark:border-[#555555] hover:border-amber-400 dark:hover:border-[#FFD800] text-amber-600 dark:text-[#FFD800] transition-colors cursor-pointer"
+                                            >
+                                                <span>{getEventTitle(passEvent)}{passEvent.version ? ` (v${passEvent.version})` : ""}</span>
+                                                <Icon name="sendToLink" class="w-3 h-3 shrink-0" />
+                                            </button>
+                                        {/each}
+                                    </div>
+                                </div>
+                            {:else}
+                                <div
+                                    class="bg-gray-50 dark:bg-[#2c2c2c] border border-gray-200 dark:border-[#444444] rounded-xl px-4 py-3 flex items-center gap-2 text-sm text-gray-700 dark:text-gray-200"
+                                >
+                                    {#if iconId}
+                                        <Image
+                                            id={iconId}
+                                            variant="item-tips"
+                                            className="w-full h-full object-contain brightness-0 dark:brightness-100 opacity-80 dark:opacity-95"
+                                            interactive={false}
+                                            width={20}
+                                            height={20}
+                                        />
+                                    {/if}
+                                    <span class="leading-relaxed">
+                                        {@html parseRichText(way)}
+                                    </span>
+                                </div>
+                            {/if}
                         {/each}
                     </div>
                 </div>

@@ -46,6 +46,9 @@
 
   $: if (typeof document !== "undefined") {
     document.body.classList.toggle("overflow-hidden", isOpen);
+    if (isOpen) {
+      window.getSelection()?.removeAllRanges();
+    }
   }
 
   onDestroy(() => {

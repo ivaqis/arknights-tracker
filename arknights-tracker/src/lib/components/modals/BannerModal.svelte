@@ -18,11 +18,12 @@
     import { t } from "$lib/i18n";
     import { accountStore } from "$lib/stores/accounts.js";
     import { openItemModal } from "$lib/stores/itemModal";
+    import { activeBannerModalData, openLocalBannerId } from "$lib/stores/bannerModal";
     import { currentUiLocale } from "$lib/stores/locale";
     import { parseWithServerOffset, formatDate } from "$lib/utils/dateUtils";
     import { getWeaponBg } from "$lib/utils/colorUtils";
     import { pullData } from "$lib/stores/pulls.js";
-    import { createEventDispatcher, onMount } from "svelte";
+    import { createEventDispatcher, onDestroy, onMount } from "svelte";
 
     export const bannerId = undefined;
     /**
@@ -87,6 +88,38 @@
         }
         dispatch("close");
     }
+
+    let trackedLocalId = null;
+
+    $: isGlobalInstance = Boolean(banner && banner === $activeBannerModalData);
+
+    $: if (!isGlobalInstance) {
+        const nextId = banner?.id || null;
+        if (nextId !== trackedLocalId) {
+            if (trackedLocalId && $openLocalBannerId === trackedLocalId) {
+                openLocalBannerId.set(null);
+            }
+            trackedLocalId = nextId;
+            if (trackedLocalId) {
+                openLocalBannerId.set(trackedLocalId);
+            }
+        }
+    } else if (trackedLocalId) {
+        if ($openLocalBannerId === trackedLocalId) {
+            openLocalBannerId.set(null);
+        }
+        trackedLocalId = null;
+    }
+
+    $: if (!isGlobalInstance && banner && $activeBannerModalData) {
+        close();
+    }
+
+    onDestroy(() => {
+        if (trackedLocalId && $openLocalBannerId === trackedLocalId) {
+            openLocalBannerId.set(null);
+        }
+    });
 
     $: isEvent =
         banner?.type === "web" ||
@@ -599,23 +632,33 @@
                                 : banner.name || banner.id}
                         {/if}
                     </h3>
-                    <div
-                        class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider backdrop-blur-md border border-white/10 shadow-sm {isActive
-                            ? 'bg-green-500/20 text-green-300'
-                            : ''} {isEnded
-                            ? 'bg-gray-500/40 text-gray-300'
-                            : ''} {isUpcoming
-                            ? 'bg-blue-500/20 text-blue-300'
-                            : ''}"
-                    >
-                        <span
-                            class="w-1.5 h-1.5 rounded-full {isActive
-                                ? 'bg-green-400 animate-pulse'
-                                : isEnded
-                                  ? 'bg-gray-400'
-                                  : 'bg-blue-400'}"
-                        ></span>
-                        {#if isActive}{$t("status.active")}{:else if isEnded}{$t("status.ended")}{:else}{$t("status.upcoming")}{/if}
+                    <div class="flex items-center justify-between gap-2">
+                        <div
+                            class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider backdrop-blur-md border border-white/10 shadow-sm {isActive
+                                ? 'bg-green-500/20 text-green-300'
+                                : ''} {isEnded
+                                ? 'bg-gray-500/40 text-gray-300'
+                                : ''} {isUpcoming
+                                ? 'bg-blue-500/20 text-blue-300'
+                                : ''}"
+                        >
+                            <span
+                                class="w-1.5 h-1.5 rounded-full {isActive
+                                    ? 'bg-green-400 animate-pulse'
+                                    : isEnded
+                                      ? 'bg-gray-400'
+                                      : 'bg-blue-400'}"
+                            ></span>
+                            {#if isActive}{$t("status.active")}{:else if isEnded}{$t("status.ended")}{:else}{$t("status.upcoming")}{/if}
+                        </div>
+
+                        {#if banner.version}
+                            <div
+                                class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium backdrop-blur-md border border-white/10 shadow-sm bg-gray-500/40 text-gray-300"
+                            >
+                                {String(banner.version).startsWith("v") ? banner.version : `v${banner.version}`}
+                            </div>
+                        {/if}
                     </div>
                 </div>
             </div>
