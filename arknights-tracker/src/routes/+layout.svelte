@@ -654,14 +654,14 @@
                 isOpen={isDonateModalOpen}
                 on:close={() => (isDonateModalOpen = false)}
             />
-            <ItemModal />
-            <CommandPalette />
             {#if $activeBannerModalData}
                 <BannerModal
                     banner={$activeBannerModalData}
                     on:close={closeBannerModal}
                 />
             {/if}
+            <ItemModal />
+            <CommandPalette />
         </main>
     </div>
 {:else}
