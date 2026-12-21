@@ -675,139 +675,177 @@
     "name": "Corazza a piastre della redenzione",
     "description": "Progettato dalla Spadamanti Hongshan e assemblato dal SIA, questo equipaggiamento può migliorare le capacità combattive di chi lo usa.",
     "decoDesc": "Questo equipaggiamento richiama alla mente l'ardua strada da percorrere. \"La missione non è ancora compiuta e il viaggio deve ancora giungere al termine.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Ridistributore di Valle Jingyu"
   },
   "item_equip_t4_parts_wuling01_body_02": {
     "name": "Armatura della redenzione",
     "description": "Progettato dalla Spadamanti Hongshan e assemblato dal SIA, questo equipaggiamento può migliorare le capacità combattive di chi lo usa.",
     "decoDesc": "Questo equipaggiamento richiama alla mente l'ardua strada da percorrere. \"La missione non è ancora compiuta e il viaggio deve ancora giungere al termine.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Ridistributore di Valle Jingyu"
   },
   "item_equip_t4_parts_wuling01_edc_01": {
     "name": "Piastrina della redenzione",
     "description": "Progettato dalla Spadamanti Hongshan e assemblato dal SIA, questo equipaggiamento può migliorare le capacità combattive di chi lo usa.",
     "decoDesc": "Questo equipaggiamento richiama alla mente l'ardua strada da percorrere. \"La missione non è ancora compiuta e il viaggio deve ancora giungere al termine.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Ridistributore di Valle Jingyu"
   },
   "item_equip_t4_parts_wuling01_edc_02": {
     "name": "Piastrina della redenzione O1",
     "description": "Progettato dalla Spadamanti Hongshan e assemblato dal SIA, questo equipaggiamento può migliorare le capacità combattive di chi lo usa.",
     "decoDesc": "Questo equipaggiamento richiama alla mente l'ardua strada da percorrere. \"La missione non è ancora compiuta e il viaggio deve ancora giungere al termine.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Ridistributore di Valle Jingyu"
   },
   "item_equip_t4_parts_wuling01_edc_03": {
     "name": "Sigillo della redenzione",
     "description": "Progettato dalla Spadamanti Hongshan e assemblato dal SIA, questo equipaggiamento può migliorare le capacità combattive di chi lo usa.",
     "decoDesc": "Questo equipaggiamento richiama alla mente l'ardua strada da percorrere. \"La missione non è ancora compiuta e il viaggio deve ancora giungere al termine.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Ridistributore di Valle Jingyu"
   },
   "item_equip_t4_parts_wuling01_edc_04": {
     "name": "Sigillo della redenzione O1",
     "description": "Progettato dalla Spadamanti Hongshan e assemblato dal SIA, questo equipaggiamento può migliorare le capacità combattive di chi lo usa.",
     "decoDesc": "Questo equipaggiamento richiama alla mente l'ardua strada da percorrere. \"La missione non è ancora compiuta e il viaggio deve ancora giungere al termine.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Ridistributore di Valle Jingyu"
   },
   "item_equip_t4_parts_wuling01_hand_01": {
     "name": "Guanti della redenzione",
     "description": "Progettato dalla Spadamanti Hongshan e assemblato dal SIA, questo equipaggiamento può migliorare le capacità combattive di chi lo usa.",
     "decoDesc": "Questo equipaggiamento richiama alla mente l'ardua strada da percorrere. \"La missione non è ancora compiuta e il viaggio deve ancora giungere al termine.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Ridistributore di Valle Jingyu"
   },
   "item_equip_t4_parts_wuling01_hand_02": {
     "name": "Mani della redenzione",
     "description": "Progettato dalla Spadamanti Hongshan e assemblato dal SIA, questo equipaggiamento può migliorare le capacità combattive di chi lo usa.",
     "decoDesc": "Questo equipaggiamento richiama alla mente l'ardua strada da percorrere. \"La missione non è ancora compiuta e il viaggio deve ancora giungere al termine.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Ridistributore di Valle Jingyu"
   },
   "item_equip_t4_parts_wuling02_body_01": {
     "name": "Armatura pesante per l'esplorazione della spaccatura",
     "description": "Progettato dalla Spadamanti Hongshan e assemblato dal SIA, questo equipaggiamento può migliorare le capacità di combattimento di chi lo usa.",
     "decoDesc": "Il Dipartimento degli Spadamanti ha progettato questo speciale set di equipaggiamento per i combattenti che svolgono spesso missioni in zone ad alto rischio. \n\"Esploro la grande spaccatura, e lo faccio con un'armatura di giada\".",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Scambio talosite",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_body_02": {
     "name": "Armatura leggera per l'esplorazione della spaccatura",
     "description": "Progettato dalla Spadamanti Hongshan e assemblato dal SIA, questo equipaggiamento può migliorare le capacità di combattimento di chi lo usa.",
     "decoDesc": "Il Dipartimento degli Spadamanti ha progettato questo speciale set di equipaggiamento per i combattenti che svolgono spesso missioni in zone ad alto rischio. \n\"Osservo l'inverno e i presagi di morte sono chiari come la luce del giorno\".",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Scambio talosite",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_body_03": {
     "name": "Armatura d'acciaio da pioniere di spaccature",
     "description": "Progettato dalla Spadamanti Hongshan e assemblato dal SIA, questo equipaggiamento può migliorare le abilità di combattimento di chi lo usa.",
     "decoDesc": "Il Dipartimento degli Spadamanti ha progettato uno speciale equipaggiamento per i combattenti che si recano frequentemente in aree ad alto rischio per svolgere varie missioni. \"Ho tenuto la candela accesa per aspettare l'alba.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Scambio talosite",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_body_04": {
     "name": "Tenuta da pioniere di spaccature",
     "description": "Progettato dalla Spadamanti Hongshan e assemblato dal SIA, questo equipaggiamento può migliorare le abilità di combattimento di chi lo usa.",
     "decoDesc": "Il Dipartimento degli Spadamanti ha progettato uno speciale equipaggiamento per i combattenti che si recano frequentemente in aree ad alto rischio per svolgere varie missioni. \"Ho scritto libri e pergamene per svelare i segreti celati dal cielo.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Scambio talosite",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_body_05": {
     "name": "Corazza PES da pioniere di spaccature",
     "description": "Progettato dalla Spadamanti Hongshan e assemblato dal SIA, questo equipaggiamento può migliorare le capacità di combattimento di chi lo usa.",
     "decoDesc": "Il Dipartimento degli Spadamanti ha progettato questo speciale set di equipaggiamento per i combattenti che svolgono spesso missioni in zone ad alto rischio. \n\"Infiammo il mio corpo come una fornace per portare luce nell'oscurità.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Scambio talosite",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_body_06": {
     "name": "Armatura LEGG da pioniere di spaccature",
     "description": "Progettato dalla Spadamanti Hongshan e assemblato dal SIA, questo equipaggiamento può migliorare le capacità di combattimento di chi lo usa.",
     "decoDesc": "Il Dipartimento degli Spadamanti ha progettato questo speciale set di equipaggiamento per i combattenti che svolgono spesso missioni in zone ad alto rischio. \n\"Scalo ripidi picchi e raccolgo le nuvole e le nebbie attorno a me.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Scambio talosite",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_edc_01": {
     "name": "Lastra per armatura per l'esplorazione della spaccatura",
     "description": "Progettato dalla Spadamanti Hongshan e assemblato dal SIA, questo equipaggiamento può migliorare le capacità di combattimento di chi lo usa.",
     "decoDesc": "Il Dipartimento degli Spadamanti ha progettato questo speciale set di equipaggiamento per i combattenti che svolgono spesso missioni in zone ad alto rischio. \n\"Scalfirò la pietra e segnerò la testata del mio letto eterno\".",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Scambio talosite",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_edc_02": {
     "name": "Lama d'argento da pioniere di spaccature",
     "description": "Progettato dalla Spadamanti Hongshan e assemblato dal SIA, questo equipaggiamento può migliorare le abilità di combattimento di chi lo usa.",
     "decoDesc": "Il Dipartimento degli Spadamanti ha progettato uno speciale equipaggiamento per i combattenti che si recano frequentemente in aree ad alto rischio per svolgere varie missioni. \"Ho forgiato una lama d'argento per eliminare le ombre maligne.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Scambio talosite",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_edc_03": {
     "name": "Piccone da roccia da pioniere di spaccature",
     "description": "Progettato dalla Spadamanti Hongshan e assemblato dal SIA, questo equipaggiamento può migliorare le capacità di combattimento di chi lo usa.",
     "decoDesc": "Il Dipartimento degli Spadamanti ha progettato questo speciale set di equipaggiamento per i combattenti che svolgono spesso missioni in zone ad alto rischio. \n\"Porto con me intere montagne per resistere ai bagliori tonanti.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Scambio talosite",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_hand_01": {
     "name": "Guanti per l'esplorazione della spaccatura",
     "description": "Progettato dalla Spadamanti Hongshan e assemblato dal SIA, questo equipaggiamento può migliorare le capacità di combattimento di chi lo usa.",
     "decoDesc": "Il Dipartimento degli Spadamanti ha progettato questo speciale set di equipaggiamento per i combattenti che svolgono spesso missioni in zone ad alto rischio. \n\"Sento il rombo del tuono e tutte le mie paure svaniscono\".",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Scambio talosite",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_hand_02": {
     "name": "Mani per l'esplorazione della spaccatura",
     "description": "Progettato dalla Spadamanti Hongshan e assemblato dal SIA, questo equipaggiamento può migliorare le capacità di combattimento di chi lo usa.",
     "decoDesc": "Il Dipartimento degli Spadamanti ha progettato questo speciale set di equipaggiamento per i combattenti che svolgono spesso missioni in zone ad alto rischio. \n\"Dispiego lo stendardo di guerra, sudario funebre se dovessi cadere\".",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Scambio talosite",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_hand_03": {
     "name": "Fasce da pioniere di spaccature",
     "description": "Progettato dalla Spadamanti Hongshan e assemblato dal SIA, questo equipaggiamento può migliorare le abilità di combattimento di chi lo usa.",
     "decoDesc": "Il Dipartimento degli Spadamanti ha progettato uno speciale equipaggiamento per i combattenti che si recano frequentemente in aree ad alto rischio per svolgere varie missioni. \"Ho coperto entrambi gli occhi per tagliare tutte le vie di fuga.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Scambio talosite",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_hand_04": {
     "name": "Coprimani da pioniere di spaccature",
     "description": "Progettato dalla Spadamanti Hongshan e assemblato dal SIA, questo equipaggiamento può migliorare le abilità di combattimento di chi lo usa.",
     "decoDesc": "Il Dipartimento degli Spadamanti ha progettato uno speciale equipaggiamento per i combattenti che si recano frequentemente in aree ad alto rischio per svolgere varie missioni. \"Ho fatto rimbombare i tamburi cremisi per scuotere le montagne.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Scambio talosite",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_hand_05": {
     "name": "Fasce LEGG da pioniere di spaccature",
     "description": "Progettato dalla Spadamanti Hongshan e assemblato dal SIA, questo equipaggiamento può migliorare le capacità di combattimento di chi lo usa.",
     "decoDesc": "Il Dipartimento degli Spadamanti ha progettato questo speciale set di equipaggiamento per i combattenti che svolgono spesso missioni in zone ad alto rischio. \n\"Purifico i miei desideri più profondi per intimidire il fuoco celeste.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Scambio talosite",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_hand_06": {
     "name": "Coprimani PES da pioniere di spaccature",
     "description": "Progettato dalla Spadamanti Hongshan e assemblato dal SIA, questo equipaggiamento può migliorare le capacità di combattimento di chi lo usa.",
     "decoDesc": "Il Dipartimento degli Spadamanti ha progettato questo speciale set di equipaggiamento per i combattenti che svolgono spesso missioni in zone ad alto rischio. \n\"Nelle fiamme fumanti vedo il crollo della fama.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Scambio talosite",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_suit_atb01_body_01": {
     "name": "Armatura della frontiera",
@@ -981,13 +1019,15 @@
     "name": "Coltello Yinglung tipo 50",
     "description": "Progettato dalla Spadamanti Hongshan e assemblato dal SIA, questo equipaggiamento può migliorare le capacità combattive di chi lo usa.",
     "decoDesc": "Una versione per civili dell'equipaggiamento della squadra tattica d'élite di Yinglung. La mancanza di un componente elettrico fondamentale ha in realtà migliorato la sua compatibilità per gli utenti ordinari. \n\"Quando vedevo volti familiari che un tempo avevo addestrato rivestire ruoli fondamentali e proteggere luoghi cruciali, mi sentivo... come un perdente sconfitto che fugge da un campo di battaglia tremendo. Mi sentivo un disertore.\"",
-    "setBonus": "Effetto set da 3 pezzi: <@ba.vup>+{atk_up:0%}</> di ATT. \nQuando un operatore qualsiasi della squadra usa un'abilità di combattimento, il personaggio ottiene 1 accumulo di <@ba.key>Lama di Yinglung</>, che conferisce <@ba.vup>+{dmg_up:0%}</> di danni all'abilità combo successiva. <@ba.key>Lama di Yinglung</> può accumularsi {max_stack:0} volta/e."
+    "setBonus": "Effetto set da 3 pezzi: <@ba.vup>+{atk_up:0%}</> di ATT. \nQuando un operatore qualsiasi della squadra usa un'abilità di combattimento, il personaggio ottiene 1 accumulo di <@ba.key>Lama di Yinglung</>, che conferisce <@ba.vup>+{dmg_up:0%}</> di danni all'abilità combo successiva. <@ba.key>Lama di Yinglung</> può accumularsi {max_stack:0} volta/e.",
+    "obtainSource": "Ridistributore di Valle Jingyu"
   },
   "item_equip_t4_suit_atk02_edc_05": {
     "name": "Coltello Yinglung tipo 50 O1",
     "description": "Progettato dalla Spadamanti Hongshan e assemblato dal SIA, questo equipaggiamento può migliorare le capacità combattive di chi lo usa.",
     "decoDesc": "Una versione per civili dell'equipaggiamento della squadra tattica d'élite di Yinglung. La mancanza di un componente elettrico fondamentale ha in realtà migliorato la sua compatibilità per gli utenti ordinari. \n\"Quando vedevo volti familiari che un tempo avevo addestrato rivestire ruoli fondamentali e proteggere luoghi cruciali, mi sentivo... come un perdente sconfitto che fugge da un campo di battaglia tremendo. Mi sentivo un disertore.\"",
-    "setBonus": "Effetto set da 3 pezzi: <@ba.vup>+{atk_up:0%}</> di ATT. \nQuando un operatore qualsiasi della squadra usa un'abilità di combattimento, il personaggio ottiene 1 accumulo di <@ba.key>Lama di Yinglung</>, che conferisce <@ba.vup>+{dmg_up:0%}</> di danni all'abilità combo successiva. <@ba.key>Lama di Yinglung</> può accumularsi {max_stack:0} volta/e."
+    "setBonus": "Effetto set da 3 pezzi: <@ba.vup>+{atk_up:0%}</> di ATT. \nQuando un operatore qualsiasi della squadra usa un'abilità di combattimento, il personaggio ottiene 1 accumulo di <@ba.key>Lama di Yinglung</>, che conferisce <@ba.vup>+{dmg_up:0%}</> di danni all'abilità combo successiva. <@ba.key>Lama di Yinglung</> può accumularsi {max_stack:0} volta/e.",
+    "obtainSource": "Ridistributore di Valle Jingyu"
   },
   "item_equip_t4_suit_atk02_edc_06": {
     "name": "Segnalatore Yinglung tipo 50",
@@ -1071,7 +1111,8 @@
     "name": "Effige da Maciulla-Ossa O1",
     "description": "Progettato dalla Endfield basandosi sulle tecniche di artigianato delle terre selvagge e assemblato dal SIA, questo equipaggiamento migliora le capacità combattive di chi lo usa.",
     "decoDesc": "Un gingillo senza un vero scopo pratico. Chi l'ha progettato, tuttavia, sostiene che possa indurre euforia ed entusiasmo.",
-    "setBonus": "Effetto set da 3 pezzi: <@ba.vup>+{atk_up:0%}</> di ATT. \nQuando il personaggio usa un'abilità combo, ottiene 1 accumulo di <@ba.key>Distruzione frantumaossa</> che conferisce <@ba.vup>+{dmg_up:0%}</> di danni al successivo utilizzo di un'abilità di combattimento. <@ba.key>Distruzione frantumaossa</> può accumularsi {max_stack:0} volta/e."
+    "setBonus": "Effetto set da 3 pezzi: <@ba.vup>+{atk_up:0%}</> di ATT. \nQuando il personaggio usa un'abilità combo, ottiene 1 accumulo di <@ba.key>Distruzione frantumaossa</> che conferisce <@ba.vup>+{dmg_up:0%}</> di danni al successivo utilizzo di un'abilità di combattimento. <@ba.key>Distruzione frantumaossa</> può accumularsi {max_stack:0} volta/e.",
+    "obtainSource": "Ridistributore di Valle Jingyu"
   },
   "item_equip_t4_suit_attri01_edc_07": {
     "name": "Maschera da Maciulla-Ossa O2",
@@ -1215,7 +1256,8 @@
     "name": "Tenuta della sicurezza MI O2",
     "description": "Progettato dalla Mieszko Industries e assemblato dal SIA, questo equipaggiamento migliora le capacità combattive di chi lo usa.",
     "decoDesc": "Equipaggiamento della linea \"sicurezza MI\". \nQuando la guerra finì, la Mieszko Industries modificò le proprie linee di produzione attuando efficaci interventi per la riduzione del peso. In questo modo, si sono aggiudicati dei contratti di fornitura per le forze di sicurezza urbane.",
-    "setBonus": "Effetto set da 3 pezzi: <@ba.vup>+{crit_up:0%}</> di probabilità di critico. \nQuando il personaggio mette a segno un colpo critico, ottiene <@ba.vup>+{atk_up:0%}</> di ATT per {duration} s. Accumuli massimi: {max_stack:0}. Dopo aver raggiunto gli accumuli massimi, conferisce un ulteriore <@ba.vup>+{crit_up2:0%}</> di probabilità di critico. Questo effetto non si accumula."
+    "setBonus": "Effetto set da 3 pezzi: <@ba.vup>+{crit_up:0%}</> di probabilità di critico. \nQuando il personaggio mette a segno un colpo critico, ottiene <@ba.vup>+{atk_up:0%}</> di ATT per {duration} s. Accumuli massimi: {max_stack:0}. Dopo aver raggiunto gli accumuli massimi, conferisce un ulteriore <@ba.vup>+{crit_up2:0%}</> di probabilità di critico. Questo effetto non si accumula.",
+    "obtainSource": "Ridistributore di Valle Jingyu"
   },
   "item_equip_t4_suit_criti01_body_06": {
     "name": "Armatura della sicurezza MI O1",
@@ -1227,19 +1269,22 @@
     "name": "Bracciale della sicurezza MI",
     "description": "Progettato dalla Mieszko Industries e assemblato dal SIA, questo equipaggiamento migliora le capacità combattive di chi lo usa.",
     "decoDesc": "Equipaggiamento della linea \"sicurezza MI\". \n\"Mai confidare nei miracoli o nella pietà del nemico. Fai affidamento sulla tua lama affilata.\"",
-    "setBonus": "Effetto set da 3 pezzi: <@ba.vup>+{crit_up:0%}</> di probabilità di critico. \nQuando il personaggio mette a segno un colpo critico, ottiene <@ba.vup>+{atk_up:0%}</> di ATT per {duration} s. Accumuli massimi: {max_stack:0}. Dopo aver raggiunto gli accumuli massimi, conferisce un ulteriore <@ba.vup>+{crit_up2:0%}</> di probabilità di critico. Questo effetto non si accumula."
+    "setBonus": "Effetto set da 3 pezzi: <@ba.vup>+{crit_up:0%}</> di probabilità di critico. \nQuando il personaggio mette a segno un colpo critico, ottiene <@ba.vup>+{atk_up:0%}</> di ATT per {duration} s. Accumuli massimi: {max_stack:0}. Dopo aver raggiunto gli accumuli massimi, conferisce un ulteriore <@ba.vup>+{crit_up2:0%}</> di probabilità di critico. Questo effetto non si accumula.",
+    "obtainSource": "Ridistributore di Valle Jingyu"
   },
   "item_equip_t4_suit_criti01_edc_02": {
     "name": "Mirino della sicurezza MI",
     "description": "Progettato dalla Mieszko Industries e assemblato dal SIA, questo equipaggiamento migliora le capacità combattive di chi lo usa.",
     "decoDesc": "Equipaggiamento della linea \"sicurezza MI\". \nSpesso i prodotti della Mieszko Industries vengono contrabbandati nelle terre selvagge. Per alcuni assassini dei Fenditerra, il mirino della sicurezza MI è uno dei migliori in circolazione.",
-    "setBonus": "Effetto set da 3 pezzi: <@ba.vup>+{crit_up:0%}</> di probabilità di critico. \nQuando il personaggio mette a segno un colpo critico, ottiene <@ba.vup>+{atk_up:0%}</> di ATT per {duration} s. Accumuli massimi: {max_stack:0}. Dopo aver raggiunto gli accumuli massimi, conferisce un ulteriore <@ba.vup>+{crit_up2:0%}</> di probabilità di critico. Questo effetto non si accumula."
+    "setBonus": "Effetto set da 3 pezzi: <@ba.vup>+{crit_up:0%}</> di probabilità di critico. \nQuando il personaggio mette a segno un colpo critico, ottiene <@ba.vup>+{atk_up:0%}</> di ATT per {duration} s. Accumuli massimi: {max_stack:0}. Dopo aver raggiunto gli accumuli massimi, conferisce un ulteriore <@ba.vup>+{crit_up2:0%}</> di probabilità di critico. Questo effetto non si accumula.",
+    "obtainSource": "Ridistributore di Valle Jingyu"
   },
   "item_equip_t4_suit_criti01_edc_03": {
     "name": "Multiutensile della sicurezza MI",
     "description": "Progettato dalla Mieszko Industries e assemblato dal SIA, questo equipaggiamento migliora le capacità combattive di chi lo usa.",
     "decoDesc": "Equipaggiamento della linea \"sicurezza MI\". \n\"Grazie, agente! Giuro che è l'ultima volta questo mese che chiamerò la polizia per aver dimenticato le chiavi! Lo prometto!\"",
-    "setBonus": "Effetto set da 3 pezzi: <@ba.vup>+{crit_up:0%}</> di probabilità di critico. \nQuando il personaggio mette a segno un colpo critico, ottiene <@ba.vup>+{atk_up:0%}</> di ATT per {duration} s. Accumuli massimi: {max_stack:0}. Dopo aver raggiunto gli accumuli massimi, conferisce un ulteriore <@ba.vup>+{crit_up2:0%}</> di probabilità di critico. Questo effetto non si accumula."
+    "setBonus": "Effetto set da 3 pezzi: <@ba.vup>+{crit_up:0%}</> di probabilità di critico. \nQuando il personaggio mette a segno un colpo critico, ottiene <@ba.vup>+{atk_up:0%}</> di ATT per {duration} s. Accumuli massimi: {max_stack:0}. Dopo aver raggiunto gli accumuli massimi, conferisce un ulteriore <@ba.vup>+{crit_up2:0%}</> di probabilità di critico. Questo effetto non si accumula.",
+    "obtainSource": "Ridistributore di Valle Jingyu"
   },
   "item_equip_t4_suit_criti01_edc_04": {
     "name": "Pugnale a scatto della sicurezza MI",
@@ -1251,7 +1296,8 @@
     "name": "Pugnale a scatto della sicurezza MI O1",
     "description": "Progettato dalla Mieszko Industries e assemblato dal SIA, questo equipaggiamento migliora le capacità combattive di chi lo usa.",
     "decoDesc": "Equipaggiamento della linea \"sicurezza MI\". \nL'elsa è piena di propellente di Originium. Spingi la punta contro il bersaglio e premi il grilletto per espellere la lama. Squarcerà all'istante l'armatura e la carne dell'avversario come fossero burro.",
-    "setBonus": "Effetto set da 3 pezzi: <@ba.vup>+{crit_up:0%}</> di probabilità di critico. \nQuando il personaggio mette a segno un colpo critico, ottiene <@ba.vup>+{atk_up:0%}</> di ATT per {duration} s. Accumuli massimi: {max_stack:0}. Dopo aver raggiunto gli accumuli massimi, conferisce un ulteriore <@ba.vup>+{crit_up2:0%}</> di probabilità di critico. Questo effetto non si accumula."
+    "setBonus": "Effetto set da 3 pezzi: <@ba.vup>+{crit_up:0%}</> di probabilità di critico. \nQuando il personaggio mette a segno un colpo critico, ottiene <@ba.vup>+{atk_up:0%}</> di ATT per {duration} s. Accumuli massimi: {max_stack:0}. Dopo aver raggiunto gli accumuli massimi, conferisce un ulteriore <@ba.vup>+{crit_up2:0%}</> di probabilità di critico. Questo effetto non si accumula.",
+    "obtainSource": "Ridistributore di Valle Jingyu"
   },
   "item_equip_t4_suit_criti01_edc_06": {
     "name": "Mirino della sicurezza MI O1",
@@ -1347,7 +1393,8 @@
     "name": "Esotuta anti-calore",
     "description": "Progettato in via indipendente dalla Endfield Industries e assemblato dal SIA, questo equipaggiamento migliora le capacità combattive di chi lo usa.",
     "decoDesc": "Equipaggiamento dall'eccellente resistenza al fuoco. \nIl calore estremo resta il metodo più efficace per sterminare esseri viventi.",
-    "setBonus": "Effetto set da 3 pezzi: Intensità delle Arti <@ba.vup>+{phy_spell_up:0}</>. \nQuando il personaggio applica <#ba.burning>Combustione</>, ottiene <@ba.vup>+{fire_dmg_up:0%}</> di <@ba.fire>danni da fuoco</> per {duration} s. Quando il personaggio applica <#ba.corrupt>Corrosione</>, ottiene <@ba.vup>+{nature_dmg_up:0%}</> di <@ba.natur>danni da natura</> per {duration2} s. Gli effetti descritti non si accumulano."
+    "setBonus": "Effetto set da 3 pezzi: Intensità delle Arti <@ba.vup>+{phy_spell_up:0}</>. \nQuando il personaggio applica <#ba.burning>Combustione</>, ottiene <@ba.vup>+{fire_dmg_up:0%}</> di <@ba.fire>danni da fuoco</> per {duration} s. Quando il personaggio applica <#ba.corrupt>Corrosione</>, ottiene <@ba.vup>+{nature_dmg_up:0%}</> di <@ba.natur>danni da natura</> per {duration2} s. Gli effetti descritti non si accumulano.",
+    "obtainSource": "Ridistributore di Valle Jingyu"
   },
   "item_equip_t4_suit_fire_natr01_edc_01": {
     "name": "Batteria portatile anti-calore",
@@ -1365,7 +1412,8 @@
     "name": "Cartuccia portatile anti-calore",
     "description": "Progettato in via indipendente dalla Endfield Industries e assemblato dal SIA, questo equipaggiamento migliora le capacità combattive di chi lo usa.",
     "decoDesc": "Equipaggiamento dall'eccellente resistenza al fuoco. \n\"Qualcuno ha udito una canzone proprio presso quel vulcano.\"",
-    "setBonus": "Effetto set da 3 pezzi: Intensità delle Arti <@ba.vup>+{phy_spell_up:0}</>. \nQuando il personaggio applica <#ba.burning>Combustione</>, ottiene <@ba.vup>+{fire_dmg_up:0%}</> di <@ba.fire>danni da fuoco</> per {duration} s. Quando il personaggio applica <#ba.corrupt>Corrosione</>, ottiene <@ba.vup>+{nature_dmg_up:0%}</> di <@ba.natur>danni da natura</> per {duration2} s. Gli effetti descritti non si accumulano."
+    "setBonus": "Effetto set da 3 pezzi: Intensità delle Arti <@ba.vup>+{phy_spell_up:0}</>. \nQuando il personaggio applica <#ba.burning>Combustione</>, ottiene <@ba.vup>+{fire_dmg_up:0%}</> di <@ba.fire>danni da fuoco</> per {duration} s. Quando il personaggio applica <#ba.corrupt>Corrosione</>, ottiene <@ba.vup>+{nature_dmg_up:0%}</> di <@ba.natur>danni da natura</> per {duration2} s. Gli effetti descritti non si accumulano.",
+    "obtainSource": "Ridistributore di Valle Jingyu"
   },
   "item_equip_t4_suit_fire_natr01_edc_04": {
     "name": "Placca anti-calore",
@@ -1377,7 +1425,8 @@
     "name": "Guanti anti-calore",
     "description": "Progettato in via indipendente dalla Endfield Industries e assemblato dal SIA, questo equipaggiamento migliora le capacità combattive di chi lo usa.",
     "decoDesc": "Equipaggiamento dall'eccellente resistenza al fuoco. \nI DPI anti-calore sono stati sviluppati congiuntamente dall'USLT e dalla Endfield Industries per esplorare gli ambienti con temperature elevate.",
-    "setBonus": "Effetto set da 3 pezzi: Intensità delle Arti <@ba.vup>+{phy_spell_up:0}</>. \nQuando il personaggio applica <#ba.burning>Combustione</>, ottiene <@ba.vup>+{fire_dmg_up:0%}</> di <@ba.fire>danni da fuoco</> per {duration} s. Quando il personaggio applica <#ba.corrupt>Corrosione</>, ottiene <@ba.vup>+{nature_dmg_up:0%}</> di <@ba.natur>danni da natura</> per {duration2} s. Gli effetti descritti non si accumulano."
+    "setBonus": "Effetto set da 3 pezzi: Intensità delle Arti <@ba.vup>+{phy_spell_up:0}</>. \nQuando il personaggio applica <#ba.burning>Combustione</>, ottiene <@ba.vup>+{fire_dmg_up:0%}</> di <@ba.fire>danni da fuoco</> per {duration} s. Quando il personaggio applica <#ba.corrupt>Corrosione</>, ottiene <@ba.vup>+{nature_dmg_up:0%}</> di <@ba.natur>danni da natura</> per {duration2} s. Gli effetti descritti non si accumulano.",
+    "obtainSource": "Ridistributore di Valle Jingyu"
   },
   "item_equip_t4_suit_fire_natr01_hand_02": {
     "name": "Coprimani anti-calore",
@@ -1425,7 +1474,8 @@
     "name": "Connettore LYNX O2",
     "description": "Progettato dalla Rhodes Island e assemblato dal SIA, questo equipaggiamento migliora le capacità combattive di chi lo usa.",
     "decoDesc": "L'equipaggiamento preferito dai medici. \nUn componente connettivo sviluppato dalla Rhodes Island per la calibrazione dei dati. Si può collegare a vari sistemi di supporto vitale per eseguire numerose operazioni mediche d'emergenza.",
-    "setBonus": "Effetto set da 3 pezzi: <@ba.vup>+{heal_up:0%}</> di efficacia della Cura PS. \nQuando il personaggio fornisce Cura PS a un bersaglio alleato, quest'ultimo ottiene anche un <@ba.vup>{1-dmg_taken_down:0%}</> di riduzione dei danni contro ogni tipo di danno per {duration} s. Se con la Cura i PS superano i PS massimi, il bersaglio ottiene invece un <@ba.vup>{1-dmg_taken_down2:0%}</> di riduzione dei danni contro tutti i tipi di danni. Gli effetti descritti non si accumulano."
+    "setBonus": "Effetto set da 3 pezzi: <@ba.vup>+{heal_up:0%}</> di efficacia della Cura PS. \nQuando il personaggio fornisce Cura PS a un bersaglio alleato, quest'ultimo ottiene anche un <@ba.vup>{1-dmg_taken_down:0%}</> di riduzione dei danni contro ogni tipo di danno per {duration} s. Se con la Cura i PS superano i PS massimi, il bersaglio ottiene invece un <@ba.vup>{1-dmg_taken_down2:0%}</> di riduzione dei danni contro tutti i tipi di danni. Gli effetti descritti non si accumulano.",
+    "obtainSource": "Ridistributore di Valle Jingyu"
   },
   "item_equip_t4_suit_heal01_edc_03": {
     "name": "Lastra LYNX",
@@ -1443,7 +1493,8 @@
     "name": "Connettore LYNX O1",
     "description": "Progettato dalla Rhodes Island e assemblato dal SIA, questo equipaggiamento migliora le capacità combattive di chi lo usa.",
     "decoDesc": "L'equipaggiamento preferito dai medici. \nUn componente connettivo sviluppato dalla Rhodes Island per la calibrazione dei dati. Si può collegare a vari sistemi di supporto vitale per eseguire numerose operazioni mediche d'emergenza.",
-    "setBonus": "Effetto set da 3 pezzi: <@ba.vup>+{heal_up:0%}</> di efficacia della Cura PS. \nQuando il personaggio fornisce Cura PS a un bersaglio alleato, quest'ultimo ottiene anche un <@ba.vup>{1-dmg_taken_down:0%}</> di riduzione dei danni contro ogni tipo di danno per {duration} s. Se con la Cura i PS superano i PS massimi, il bersaglio ottiene invece un <@ba.vup>{1-dmg_taken_down2:0%}</> di riduzione dei danni contro tutti i tipi di danni. Gli effetti descritti non si accumulano."
+    "setBonus": "Effetto set da 3 pezzi: <@ba.vup>+{heal_up:0%}</> di efficacia della Cura PS. \nQuando il personaggio fornisce Cura PS a un bersaglio alleato, quest'ultimo ottiene anche un <@ba.vup>{1-dmg_taken_down:0%}</> di riduzione dei danni contro ogni tipo di danno per {duration} s. Se con la Cura i PS superano i PS massimi, il bersaglio ottiene invece un <@ba.vup>{1-dmg_taken_down2:0%}</> di riduzione dei danni contro tutti i tipi di danni. Gli effetti descritti non si accumulano.",
+    "obtainSource": "Ridistributore di Valle Jingyu"
   },
   "item_equip_t4_suit_heal01_hand_01": {
     "name": "Guanti LYNX",
@@ -1467,7 +1518,8 @@
     "name": "Armatura leggera da spadamante",
     "description": "Progettato dalla Spadamanti Hongshan e assemblato dal SIA, questo equipaggiamento può migliorare le capacità combattive di chi lo usa.",
     "decoDesc": "Uno dei prodotti messi in commercio dal Dipartimento degli Spadamanti ai suoi albori.\nSulla prima pagina dei progetti di quest'arma si leggono le seguenti parole: \"La spadamanzia è per i guerrieri solitari\".",
-    "setBonus": "Effetto set da 3 pezzi: <@ba.vup>+{poise_up:0%}</> di bonus all'efficacia del Vacillamento. \nQuando il personaggio applica uno <#ba.physicalstatus>stato fisico</> esegue anche 1 colpo che infligge danni fisici pari a un {atk_scale:0%} dell'ATT e <@ba.poise>{poise}</> di Vacillamento. Tempo di recupero dell'effetto: {duration} s."
+    "setBonus": "Effetto set da 3 pezzi: <@ba.vup>+{poise_up:0%}</> di bonus all'efficacia del Vacillamento. \nQuando il personaggio applica uno <#ba.physicalstatus>stato fisico</> esegue anche 1 colpo che infligge danni fisici pari a un {atk_scale:0%} dell'ATT e <@ba.poise>{poise}</> di Vacillamento. Tempo di recupero dell'effetto: {duration} s.",
+    "obtainSource": "Ridistributore di Valle Jingyu"
   },
   "item_equip_t4_suit_phy01_body_02": {
     "name": "Armatura pesante da spadamante",
@@ -1491,13 +1543,15 @@
     "name": "Segnalatore NAV da spadamante",
     "description": "Progettato dalla Spadamanti Hongshan e assemblato dal SIA, questo equipaggiamento può migliorare le capacità combattive di chi lo usa.",
     "decoDesc": "Uno dei prodotti messi in commercio dal Dipartimento degli Spadamanti ai suoi albori. \nMolti ambienti contaminati sono estremamente pericolosi. Basta un passo falso per imboccare una strada sbagliata senza via d'uscita... proprio come è successo a Wuling tanti anni fa.",
-    "setBonus": "Effetto set da 3 pezzi: <@ba.vup>+{poise_up:0%}</> di bonus all'efficacia del Vacillamento. \nQuando il personaggio applica uno <#ba.physicalstatus>stato fisico</> esegue anche 1 colpo che infligge danni fisici pari a un {atk_scale:0%} dell'ATT e <@ba.poise>{poise}</> di Vacillamento. Tempo di recupero dell'effetto: {duration} s."
+    "setBonus": "Effetto set da 3 pezzi: <@ba.vup>+{poise_up:0%}</> di bonus all'efficacia del Vacillamento. \nQuando il personaggio applica uno <#ba.physicalstatus>stato fisico</> esegue anche 1 colpo che infligge danni fisici pari a un {atk_scale:0%} dell'ATT e <@ba.poise>{poise}</> di Vacillamento. Tempo di recupero dell'effetto: {duration} s.",
+    "obtainSource": "Ridistributore di Valle Jingyu"
   },
   "item_equip_t4_suit_phy01_edc_02": {
     "name": "Microfiltro da spadamante",
     "description": "Progettato dalla Spadamanti Hongshan e assemblato dal SIA, questo equipaggiamento può migliorare le capacità combattive di chi lo usa.",
     "decoDesc": "Uno dei prodotti messi in commercio dal Dipartimento degli Spadamanti ai suoi albori. \n\"Anche una singola esalazione in un ambiente contaminato può ucciderti. Indossa correttamente i dispositivi di protezione!\"",
-    "setBonus": "Effetto set da 3 pezzi: <@ba.vup>+{poise_up:0%}</> di bonus all'efficacia del Vacillamento. \nQuando il personaggio applica uno <#ba.physicalstatus>stato fisico</> esegue anche 1 colpo che infligge danni fisici pari a un {atk_scale:0%} dell'ATT e <@ba.poise>{poise}</> di Vacillamento. Tempo di recupero dell'effetto: {duration} s."
+    "setBonus": "Effetto set da 3 pezzi: <@ba.vup>+{poise_up:0%}</> di bonus all'efficacia del Vacillamento. \nQuando il personaggio applica uno <#ba.physicalstatus>stato fisico</> esegue anche 1 colpo che infligge danni fisici pari a un {atk_scale:0%} dell'ATT e <@ba.poise>{poise}</> di Vacillamento. Tempo di recupero dell'effetto: {duration} s.",
+    "obtainSource": "Ridistributore di Valle Jingyu"
   },
   "item_equip_t4_suit_phy01_edc_03": {
     "name": "Pietra focaia da spadamante",
@@ -1551,13 +1605,15 @@
     "name": "Stabilizzatore Æthertech O1",
     "description": "Progettato dalla Portable Æthertech Labs e assemblato dal SIA, questo equipaggiamento migliora le capacità combattive di chi lo usa.",
     "decoDesc": "Uno sperimentale equipaggiamento protettivo leggero. \n\"Tieni sempre addosso lo stabilizzatore, grazie. Così facendo, eviterai di catapultarti in cielo come una mongolfiera impazzita durante la fluttuazione dei parametri.\"",
-    "setBonus": "Effetto set da 3 pezzi: <@ba.vup>+{atk_up:0%}</> di ATT.\nQuando il personaggio applica <#ba.noguard>Vulnerabilità</>, ottiene <@ba.vup>+{phy_dmg_up:0%}</> di <@ba.pd>danni fisici inflitti</> per {duration} s. Accumuli massimi: {max_stack:0}. Se il bersaglio ha {stack_cond:0} accumuli di <#ba.noguard>Vulnerabilità</>, il personaggio ottiene un ulteriore <@ba.vup>+{phy_dmg_up2:0%}</> di <@ba.pd>danni fisici inflitti</> per {duration2} s. Questo effetto non si accumula."
+    "setBonus": "Effetto set da 3 pezzi: <@ba.vup>+{atk_up:0%}</> di ATT.\nQuando il personaggio applica <#ba.noguard>Vulnerabilità</>, ottiene <@ba.vup>+{phy_dmg_up:0%}</> di <@ba.pd>danni fisici inflitti</> per {duration} s. Accumuli massimi: {max_stack:0}. Se il bersaglio ha {stack_cond:0} accumuli di <#ba.noguard>Vulnerabilità</>, il personaggio ottiene un ulteriore <@ba.vup>+{phy_dmg_up2:0%}</> di <@ba.pd>danni fisici inflitti</> per {duration2} s. Questo effetto non si accumula.",
+    "obtainSource": "Ridistributore di Valle Jingyu"
   },
   "item_equip_t4_suit_poise01_edc_04": {
     "name": "Orologio Æthertech",
     "description": "Progettato dalla Portable Æthertech Labs e assemblato dal SIA, questo equipaggiamento migliora le capacità combattive di chi lo usa.",
     "decoDesc": "Uno sperimentale equipaggiamento protettivo leggero. \n\"Alcuni utenti sostengono che i nostri prodotti provochino effetti emomutageni. Sono accuse assolutamente prive di fondamento.\"",
-    "setBonus": "Effetto set da 3 pezzi: <@ba.vup>+{atk_up:0%}</> di ATT.\nQuando il personaggio applica <#ba.noguard>Vulnerabilità</>, ottiene <@ba.vup>+{phy_dmg_up:0%}</> di <@ba.pd>danni fisici inflitti</> per {duration} s. Accumuli massimi: {max_stack:0}. Se il bersaglio ha {stack_cond:0} accumuli di <#ba.noguard>Vulnerabilità</>, il personaggio ottiene un ulteriore <@ba.vup>+{phy_dmg_up2:0%}</> di <@ba.pd>danni fisici inflitti</> per {duration2} s. Questo effetto non si accumula."
+    "setBonus": "Effetto set da 3 pezzi: <@ba.vup>+{atk_up:0%}</> di ATT.\nQuando il personaggio applica <#ba.noguard>Vulnerabilità</>, ottiene <@ba.vup>+{phy_dmg_up:0%}</> di <@ba.pd>danni fisici inflitti</> per {duration} s. Accumuli massimi: {max_stack:0}. Se il bersaglio ha {stack_cond:0} accumuli di <#ba.noguard>Vulnerabilità</>, il personaggio ottiene un ulteriore <@ba.vup>+{phy_dmg_up2:0%}</> di <@ba.pd>danni fisici inflitti</> per {duration2} s. Questo effetto non si accumula.",
+    "obtainSource": "Ridistributore di Valle Jingyu"
   },
   "item_equip_t4_suit_poise01_hand_01": {
     "name": "Guanti Æthertech",
@@ -1569,7 +1625,8 @@
     "name": "Guanti leggeri Æthertech",
     "description": "Progettato dalla Portable Æthertech Labs e assemblato dal SIA, questo equipaggiamento migliora le capacità combattive di chi lo usa.",
     "decoDesc": "Uno sperimentale equipaggiamento protettivo leggero. \n\"Indossare sempre imbottiture extra durante l'utilizzo dei nostri prodotti. In caso di allucinazioni auditive o visive, TOGLIERSI IMMEDIATAMENTE di dosso i prodotti e mangiare qualcosa.\"",
-    "setBonus": "Effetto set da 3 pezzi: <@ba.vup>+{atk_up:0%}</> di ATT.\nQuando il personaggio applica <#ba.noguard>Vulnerabilità</>, ottiene <@ba.vup>+{phy_dmg_up:0%}</> di <@ba.pd>danni fisici inflitti</> per {duration} s. Accumuli massimi: {max_stack:0}. Se il bersaglio ha {stack_cond:0} accumuli di <#ba.noguard>Vulnerabilità</>, il personaggio ottiene un ulteriore <@ba.vup>+{phy_dmg_up2:0%}</> di <@ba.pd>danni fisici inflitti</> per {duration2} s. Questo effetto non si accumula."
+    "setBonus": "Effetto set da 3 pezzi: <@ba.vup>+{atk_up:0%}</> di ATT.\nQuando il personaggio applica <#ba.noguard>Vulnerabilità</>, ottiene <@ba.vup>+{phy_dmg_up:0%}</> di <@ba.pd>danni fisici inflitti</> per {duration} s. Accumuli massimi: {max_stack:0}. Se il bersaglio ha {stack_cond:0} accumuli di <#ba.noguard>Vulnerabilità</>, il personaggio ottiene un ulteriore <@ba.vup>+{phy_dmg_up2:0%}</> di <@ba.pd>danni fisici inflitti</> per {duration2} s. Questo effetto non si accumula.",
+    "obtainSource": "Ridistributore di Valle Jingyu"
   },
   "item_equip_t4_suit_pulse_cryst01_body_01": {
     "name": "Tuta perturbante a impulsi",
@@ -1587,7 +1644,8 @@
     "name": "Sonda a impulsi",
     "description": "Progettato in via indipendente dalla Endfield Industries e assemblato dal SIA, questo equipaggiamento migliora le capacità combattive di chi lo usa.",
     "decoDesc": "Equipaggiamento dal design innovativo. \nPuò trovare tracce di chi ha smarrito la via anche nelle nebbie più fitte e gelide.",
-    "setBonus": "Effetto set da 3 pezzi: Intensità delle Arti <@ba.vup>+{phy_spell_up:0}</>. \nQuando il personaggio applica <#ba.conduct>Elettrificazione</>, ottiene <@ba.vup>+{pulse_dmg_up:0%}</> di <@ba.pulse>danni da elettricità</> per {duration} s. Quando il personaggio applica <#ba.frozen>Solidificazione</>, ottiene <@ba.vup>+{cryst_dmg_up:0%}</> di <@ba.cryst>danni da ghiaccio</> per {duration2} s. Gli effetti descritti non si accumulano."
+    "setBonus": "Effetto set da 3 pezzi: Intensità delle Arti <@ba.vup>+{phy_spell_up:0}</>. \nQuando il personaggio applica <#ba.conduct>Elettrificazione</>, ottiene <@ba.vup>+{pulse_dmg_up:0%}</> di <@ba.pulse>danni da elettricità</> per {duration} s. Quando il personaggio applica <#ba.frozen>Solidificazione</>, ottiene <@ba.vup>+{cryst_dmg_up:0%}</> di <@ba.cryst>danni da ghiaccio</> per {duration2} s. Gli effetti descritti non si accumulano.",
+    "obtainSource": "Ridistributore di Valle Jingyu"
   },
   "item_equip_t4_suit_pulse_cryst01_edc_02": {
     "name": "Calibratore a impulsi",
@@ -1599,7 +1657,8 @@
     "name": "Nucleo di invasione a impulsi",
     "description": "Progettato in via indipendente dalla Endfield Industries e assemblato dal SIA, questo equipaggiamento migliora le capacità combattive di chi lo usa.",
     "decoDesc": "Equipaggiamento dal design innovativo. \nGrazie al supporto della Cabala della Tranquillità, è stato creato un nucleo di invasione a impulsi in grado di violare la maggior parte dei firewall dei terminali.",
-    "setBonus": "Effetto set da 3 pezzi: Intensità delle Arti <@ba.vup>+{phy_spell_up:0}</>. \nQuando il personaggio applica <#ba.conduct>Elettrificazione</>, ottiene <@ba.vup>+{pulse_dmg_up:0%}</> di <@ba.pulse>danni da elettricità</> per {duration} s. Quando il personaggio applica <#ba.frozen>Solidificazione</>, ottiene <@ba.vup>+{cryst_dmg_up:0%}</> di <@ba.cryst>danni da ghiaccio</> per {duration2} s. Gli effetti descritti non si accumulano."
+    "setBonus": "Effetto set da 3 pezzi: Intensità delle Arti <@ba.vup>+{phy_spell_up:0}</>. \nQuando il personaggio applica <#ba.conduct>Elettrificazione</>, ottiene <@ba.vup>+{pulse_dmg_up:0%}</> di <@ba.pulse>danni da elettricità</> per {duration} s. Quando il personaggio applica <#ba.frozen>Solidificazione</>, ottiene <@ba.vup>+{cryst_dmg_up:0%}</> di <@ba.cryst>danni da ghiaccio</> per {duration2} s. Gli effetti descritti non si accumulano.",
+    "obtainSource": "Ridistributore di Valle Jingyu"
   },
   "item_equip_t4_suit_pulse_cryst01_edc_04": {
     "name": "Lastra corazzata a impulsi",

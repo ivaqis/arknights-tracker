@@ -322,7 +322,13 @@
     "uniqueRewards": "Унікальні нагороди",
     "protoPassFree": "Базове постачання",
     "protoPassOriginium": "Постачання ориджинію",
-    "protoPassPay": "Налаштований протокол"
+    "protoPassPay": "Налаштований протокол",
+    "blueprintObtain": "Отримання шаблону спорядження",
+    "blueprintUnlockDefault": "Шаблон спорядження розблоковано за замовчуванням",
+    "blueprintUnlockLevel": "Відкривається на рівні дозволів {level}",
+    "blueprintUnlockDomainShop": "Покупка в магазині «{name}» (рівень {level})",
+    "blueprintUnlockShop": "Покупка в магазині «{name}» ({area})",
+    "blueprintUnlockShopNoArea": "Покупка в магазині «{name}»"
   },
   "status": {
     "won": "Виграно 50:50",

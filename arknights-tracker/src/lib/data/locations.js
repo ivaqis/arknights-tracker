@@ -3,7 +3,7 @@
 export const locations = {
   "world_energy_point01_7": {
     "id": "world_energy_point01_7",
-    "url": "https://oem.re/?x=0WwOSAV",
+    "url": "https://oem.re/0WwOSAV",
     "region": "theBase",
     "costStamina": 80,
     "enemyIds": [
@@ -25,7 +25,7 @@ export const locations = {
   },
   "world_energy_point02_7": {
     "id": "world_energy_point02_7",
-    "url": "https://oem.re/?x=0g7ZqBS",
+    "url": "https://oem.re/0g7ZqBS",
     "region": "theBase",
     "costStamina": 80,
     "enemyIds": [
@@ -51,7 +51,7 @@ export const locations = {
   },
   "world_energy_point03_7": {
     "id": "world_energy_point03_7",
-    "url": "https://oem.re/?x=0A9tw1J",
+    "url": "https://oem.re/0A9tw1J",
     "region": "theBase",
     "costStamina": 80,
     "enemyIds": [
@@ -77,7 +77,7 @@ export const locations = {
   },
   "world_energy_point04_7": {
     "id": "world_energy_point04_7",
-    "url": "https://oem.re/?x=0ydAtdz",
+    "url": "https://oem.re/0ydAtdz",
     "region": "theBase",
     "costStamina": 80,
     "enemyIds": [
@@ -125,7 +125,7 @@ export const locations = {
   },
   "world_energy_point06_7": {
     "id": "world_energy_point06_7",
-    "url": "https://oem.re/?x=075pl3M",
+    "url": "https://oem.re/075pl3M",
     "region": "wuling",
     "costStamina": 80,
     "enemyIds": [
@@ -149,7 +149,7 @@ export const locations = {
   },
   "world_energy_point07_7": {
     "id": "world_energy_point07_7",
-    "url": "https://oem.re/?x=06afupq",
+    "url": "https://oem.re/06afupq",
     "region": "wuling",
     "costStamina": 80,
     "enemyIds": [
@@ -173,7 +173,7 @@ export const locations = {
   },
   "world_energy_point08_7": {
     "id": "world_energy_point08_7",
-    "url": "https://oem.re/?x=0vhwryk",
+    "url": "https://oem.re/0vhwryk",
     "region": "wuling",
     "costStamina": 80,
     "enemyIds": [
@@ -197,7 +197,7 @@ export const locations = {
   },
   "world_energy_point09_7": {
     "id": "world_energy_point09_7",
-    "url": "https://oem.re/?x=0w92kR2",
+    "url": "https://oem.re/0w92kR2",
     "region": "wuling",
     "costStamina": 80,
     "enemyIds": [

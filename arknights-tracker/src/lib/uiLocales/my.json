@@ -322,7 +322,13 @@
     "uniqueRewards": "ထူးခြားသော ဆုလာဘ်များ",
     "protoPassFree": "အခြေခံထောက်ပံ့မှု",
     "protoPassOriginium": "Originium ထောက်ပံ့မှု",
-    "protoPassPay": "စိတ်ကြိုက်ပရိုတိုကော"
+    "protoPassPay": "စိတ်ကြိုက်ပရိုတိုကော",
+    "blueprintObtain": "ပစ္စည်းပုံစံရယူနည်း",
+    "blueprintUnlockDefault": "ပစ္စည်းပုံစံကို မူလအတိုင်း ဖွင့်ထားပြီးဖြစ်သည်",
+    "blueprintUnlockLevel": "အခွင့်အာဏာအဆင့် {level} တွင် ဖွင့်နိုင်သည်",
+    "blueprintUnlockDomainShop": "「{name}」ဆိုင်တွင် ဝယ်ယူရန် (အဆင့် {level})",
+    "blueprintUnlockShop": "「{name}」({area}) တွင် ဝယ်ယူရန်",
+    "blueprintUnlockShopNoArea": "「{name}」တွင် ဝယ်ယူရန်"
   },
   "status": {
     "won": "Menang 50:50",

@@ -322,7 +322,13 @@
     "uniqueRewards": "مكافآت فريدة",
     "protoPassFree": "إمداد أساسي",
     "protoPassOriginium": "إمداد أوريجينيوم",
-    "protoPassPay": "بروتوكول مخصص"
+    "protoPassPay": "بروتوكول مخصص",
+    "blueprintObtain": "الحصول على قالب العتاد",
+    "blueprintUnlockDefault": "قالب العتاد مفتوح افتراضيًا",
+    "blueprintUnlockLevel": "يُفتح عند مستوى الصلاحية {level}",
+    "blueprintUnlockDomainShop": "الشراء من «{name}» (المستوى {level})",
+    "blueprintUnlockShop": "الشراء من «{name}» ({area})",
+    "blueprintUnlockShopNoArea": "الشراء من «{name}»"
   },
   "status": {
     "won": "ربح 50:50",

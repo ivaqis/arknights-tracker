@@ -675,139 +675,177 @@
     "name": "Giáp Nặng Giải Nguy",
     "description": "Do các Cục Kiếm Sĩ Hongshan thiết kế và được lắp ráp tại Khu Phức Hợp. Trang bị này cải thiện khả năng chiến đấu của người sử dụng.",
     "decoDesc": "Mảnh trang bị này là minh chứng cho chặng đường gian nan phía trước. \"Nhiệm vụ vẫn chưa hoàn thành nên hành trình vẫn chưa kết thúc.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Chuyên Gia Điều Phối Cảnh Ngọc Cốc"
   },
   "item_equip_t4_parts_wuling01_body_02": {
     "name": "Giáp Giải Nguy",
     "description": "Do các Cục Kiếm Sĩ Hongshan thiết kế và được lắp ráp tại Khu Phức Hợp. Trang bị này cải thiện khả năng chiến đấu của người sử dụng.",
     "decoDesc": "Mảnh trang bị này là minh chứng cho chặng đường gian nan phía trước. \"Nhiệm vụ vẫn chưa hoàn thành nên hành trình vẫn chưa kết thúc.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Chuyên Gia Điều Phối Cảnh Ngọc Cốc"
   },
   "item_equip_t4_parts_wuling01_edc_01": {
     "name": "Thẻ Giải Nguy",
     "description": "Do các Cục Kiếm Sĩ Hongshan thiết kế và được lắp ráp tại Khu Phức Hợp. Trang bị này cải thiện khả năng chiến đấu của người sử dụng.",
     "decoDesc": "Mảnh trang bị này là minh chứng cho chặng đường gian nan phía trước. \"Nhiệm vụ vẫn chưa hoàn thành nên hành trình vẫn chưa kết thúc.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Chuyên Gia Điều Phối Cảnh Ngọc Cốc"
   },
   "item_equip_t4_parts_wuling01_edc_02": {
     "name": "Thẻ Giải Nguy T1",
     "description": "Do các Cục Kiếm Sĩ Hongshan thiết kế và được lắp ráp tại Khu Phức Hợp. Trang bị này cải thiện khả năng chiến đấu của người sử dụng.",
     "decoDesc": "Mảnh trang bị này là minh chứng cho chặng đường gian nan phía trước. \"Nhiệm vụ vẫn chưa hoàn thành nên hành trình vẫn chưa kết thúc.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Chuyên Gia Điều Phối Cảnh Ngọc Cốc"
   },
   "item_equip_t4_parts_wuling01_edc_03": {
     "name": "Ấn Giải Nguy",
     "description": "Do các Cục Kiếm Sĩ Hongshan thiết kế và được lắp ráp tại Khu Phức Hợp. Trang bị này cải thiện khả năng chiến đấu của người sử dụng.",
     "decoDesc": "Mảnh trang bị này là minh chứng cho chặng đường gian nan phía trước. \"Nhiệm vụ vẫn chưa hoàn thành nên hành trình vẫn chưa kết thúc.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Chuyên Gia Điều Phối Cảnh Ngọc Cốc"
   },
   "item_equip_t4_parts_wuling01_edc_04": {
     "name": "Ấn Giải Nguy T1",
     "description": "Do các Cục Kiếm Sĩ Hongshan thiết kế và được lắp ráp tại Khu Phức Hợp. Trang bị này cải thiện khả năng chiến đấu của người sử dụng.",
     "decoDesc": "Mảnh trang bị này là minh chứng cho chặng đường gian nan phía trước. \"Nhiệm vụ vẫn chưa hoàn thành nên hành trình vẫn chưa kết thúc.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Chuyên Gia Điều Phối Cảnh Ngọc Cốc"
   },
   "item_equip_t4_parts_wuling01_hand_01": {
     "name": "Găng Tay Giải Nguy",
     "description": "Do các Cục Kiếm Sĩ Hongshan thiết kế và được lắp ráp tại Khu Phức Hợp. Trang bị này cải thiện khả năng chiến đấu của người sử dụng.",
     "decoDesc": "Mảnh trang bị này là minh chứng cho chặng đường gian nan phía trước. \"Nhiệm vụ vẫn chưa hoàn thành nên hành trình vẫn chưa kết thúc.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Chuyên Gia Điều Phối Cảnh Ngọc Cốc"
   },
   "item_equip_t4_parts_wuling01_hand_02": {
     "name": "Găng Tay Giải Nguy",
     "description": "Do các Cục Kiếm Sĩ Hongshan thiết kế và được lắp ráp tại Khu Phức Hợp. Trang bị này cải thiện khả năng chiến đấu của người sử dụng.",
     "decoDesc": "Mảnh trang bị này là minh chứng cho chặng đường gian nan phía trước. \"Nhiệm vụ vẫn chưa hoàn thành nên hành trình vẫn chưa kết thúc.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Chuyên Gia Điều Phối Cảnh Ngọc Cốc"
   },
   "item_equip_t4_parts_wuling02_body_01": {
     "name": "Trọng Giáp Lữ Hành Khe Nứt",
     "description": "Do các Cục Kiếm Sĩ Hongshan thiết kế và được lắp ráp tại Khu Phức Hợp. Trang bị này cải thiện khả năng chiến đấu của người sử dụng.",
     "decoDesc": "Cục Kiếm Sĩ Hongshan đã thiết kế bộ trang bị đặc biệt này dành cho những chiến sĩ thường xuyên thực hiện nhiệm vụ tại các khu vực có mức đe dọa cao. \n\"Ta vượt đại khe sâu, thân khoác giáp ngọc kiên cường.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Trao Đổi Talosite",
+    "obtainArea": "Võ Lăng"
   },
   "item_equip_t4_parts_wuling02_body_02": {
     "name": "Khinh Giáp Lữ Hành Khe Nứt",
     "description": "Do các Cục Kiếm Sĩ Hongshan thiết kế và được lắp ráp tại Khu Phức Hợp. Trang bị này cải thiện khả năng chiến đấu của người sử dụng.",
     "decoDesc": "Cục Kiếm Sĩ Hongshan đã thiết kế bộ trang bị đặc biệt này dành cho những chiến sĩ thường xuyên thực hiện nhiệm vụ tại các khu vực có mức đe dọa cao. \n\"Ta nhìn vào đông giá, điềm tử rõ tựa ban ngày.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Trao Đổi Talosite",
+    "obtainArea": "Võ Lăng"
   },
   "item_equip_t4_parts_wuling02_body_03": {
     "name": "Giáp Thép Lữ Hành Khe Nứt",
     "description": "Do các Cục Kiếm Sĩ Hongshan thiết kế và được lắp ráp tại Khu Phức Hợp. Trang bị này cải thiện khả năng chiến đấu của người sử dụng.",
     "decoDesc": "Cục Kiếm Sĩ Hongshan đã thiết kế bộ trang bị đặc biệt này dành cho những chiến sĩ thường xuyên lui tới các khu vực nguy hiểm cao để thực hiện nhiều loại nhiệm vụ khác nhau. \"Ta nâng ngọn nến cháy, để sẵn sàng đón bình minh.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Trao Đổi Talosite",
+    "obtainArea": "Võ Lăng"
   },
   "item_equip_t4_parts_wuling02_body_04": {
     "name": "Đồ Bảo Hộ Lữ Hành Khe Nứt",
     "description": "Do các Cục Kiếm Sĩ Hongshan thiết kế và được lắp ráp tại Khu Phức Hợp. Trang bị này cải thiện khả năng chiến đấu của người sử dụng.",
     "decoDesc": "Cục Kiếm Sĩ Hongshan đã thiết kế bộ trang bị đặc biệt này dành cho những chiến sĩ thường xuyên lui tới các khu vực nguy hiểm cao để thực hiện nhiều loại nhiệm vụ khác nhau. \"Ta viết sách cùng cuộn văn, để hé lộ những bí mật trời cao đã định.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Trao Đổi Talosite",
+    "obtainArea": "Võ Lăng"
   },
   "item_equip_t4_parts_wuling02_body_05": {
     "name": "Giáp Tấm Hạng Nặng Lữ Hành Khe Nứt",
     "description": "Do Cục Kiếm Sĩ Hongshan thiết kế và được lắp ráp tại Khu Phức Hợp. Trang bị này cải thiện khả năng chiến đấu của người sử dụng.",
     "decoDesc": "Cục Kiếm Sĩ Hongshan đã thiết kế bộ trang bị đặc biệt này dành cho những chiến sĩ thường xuyên thực hiện nhiệm vụ tại các khu vực có mức đe dọa cao. \n\"Ta thiêu thân như lò lửa, để soi sáng màn đêm u tối.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Trao Đổi Talosite",
+    "obtainArea": "Võ Lăng"
   },
   "item_equip_t4_parts_wuling02_body_06": {
     "name": "Giáp Tinh Gọn Lữ Hành Khe Nứt",
     "description": "Do Cục Kiếm Sĩ Hongshan thiết kế và được lắp ráp tại Khu Phức Hợp. Trang bị này cải thiện khả năng chiến đấu của người sử dụng.",
     "decoDesc": "Cục Kiếm Sĩ Hongshan đã thiết kế bộ trang bị đặc biệt này dành cho những chiến sĩ thường xuyên thực hiện nhiệm vụ tại các khu vực có mức đe dọa cao. \n\"Ta leo lên những đỉnh núi hiểm trở, thu gom mây trôi và sương mù.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Trao Đổi Talosite",
+    "obtainArea": "Võ Lăng"
   },
   "item_equip_t4_parts_wuling02_edc_01": {
     "name": "Giáp Phiến Lữ Hành Khe Nứt",
     "description": "Do các Cục Kiếm Sĩ Hongshan thiết kế và được lắp ráp tại Khu Phức Hợp. Trang bị này cải thiện khả năng chiến đấu của người sử dụng.",
     "decoDesc": "Cục Kiếm Sĩ Hongshan đã thiết kế bộ trang bị đặc biệt này dành cho những chiến sĩ thường xuyên thực hiện nhiệm vụ tại các khu vực có mức đe dọa cao. \n\"Ta sẽ khắc lên đá, đánh dấu đầu giường nơi ta an nghỉ ngàn thu.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Trao Đổi Talosite",
+    "obtainArea": "Võ Lăng"
   },
   "item_equip_t4_parts_wuling02_edc_02": {
     "name": "Lưỡi Kiếm Bạc Lữ Hành Khe Nứt",
     "description": "Do các Cục Kiếm Sĩ Hongshan thiết kế và được lắp ráp tại Khu Phức Hợp. Trang bị này cải thiện khả năng chiến đấu của người sử dụng.",
     "decoDesc": "Cục Kiếm Sĩ Hongshan đã thiết kế bộ trang bị đặc biệt này dành cho những chiến sĩ thường xuyên lui tới các khu vực nguy hiểm cao để thực hiện nhiều loại nhiệm vụ khác nhau. \"Ta rèn lưỡi bạc, để thanh tẩy những bóng tà ác.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Trao Đổi Talosite",
+    "obtainArea": "Võ Lăng"
   },
   "item_equip_t4_parts_wuling02_edc_03": {
     "name": "Dụng Cụ Phá Đá Lữ Hành Khe Nứt",
     "description": "Do Cục Kiếm Sĩ Hongshan thiết kế và được lắp ráp tại Khu Phức Hợp. Trang bị này cải thiện khả năng chiến đấu của người sử dụng.",
     "decoDesc": "Cục Kiếm Sĩ Hongshan đã thiết kế bộ trang bị đặc biệt này dành cho những chiến sĩ thường xuyên thực hiện nhiệm vụ tại các khu vực có mức đe dọa cao. \n\"Ta mang cả núi non trên lưng, để gánh chịu những tia sét chói lòa.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Trao Đổi Talosite",
+    "obtainArea": "Võ Lăng"
   },
   "item_equip_t4_parts_wuling02_hand_01": {
     "name": "Găng Tay Lữ Hành Khe Nứt",
     "description": "Do các Cục Kiếm Sĩ Hongshan thiết kế và được lắp ráp tại Khu Phức Hợp. Trang bị này cải thiện khả năng chiến đấu của người sử dụng.",
     "decoDesc": "Cục Kiếm Sĩ Hongshan đã thiết kế bộ trang bị đặc biệt này dành cho những chiến sĩ thường xuyên thực hiện nhiệm vụ tại các khu vực có mức đe dọa cao. \n\"Ta nghe sấm vang trời, mọi khiếp sợ phút chốc tiêu tan.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Trao Đổi Talosite",
+    "obtainArea": "Võ Lăng"
   },
   "item_equip_t4_parts_wuling02_hand_02": {
     "name": "Tay Giáp Lữ Hành Khe Nứt",
     "description": "Do các Cục Kiếm Sĩ Hongshan thiết kế và được lắp ráp tại Khu Phức Hợp. Trang bị này cải thiện khả năng chiến đấu của người sử dụng.",
     "decoDesc": "Cục Kiếm Sĩ Hongshan đã thiết kế bộ trang bị đặc biệt này dành cho những chiến sĩ thường xuyên thực hiện nhiệm vụ tại các khu vực có mức đe dọa cao. \n\"Ta giương cao chiến kỳ, ngã xuống thì hóa thành khăn liệm.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Trao Đổi Talosite",
+    "obtainArea": "Võ Lăng"
   },
   "item_equip_t4_parts_wuling02_hand_03": {
     "name": "Băng Quấn Lữ Hành Khe Nứt",
     "description": "Do các Cục Kiếm Sĩ Hongshan thiết kế và được lắp ráp tại Khu Phức Hợp. Trang bị này cải thiện khả năng chiến đấu của người sử dụng.",
     "decoDesc": "Cục Kiếm Sĩ Hongshan đã thiết kế bộ trang bị đặc biệt này dành cho những chiến sĩ thường xuyên lui tới các khu vực nguy hiểm cao để thực hiện nhiều loại nhiệm vụ khác nhau. \"Ta che kín đôi mắt, để cắt đứt mọi đường thoát lui.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Trao Đổi Talosite",
+    "obtainArea": "Võ Lăng"
   },
   "item_equip_t4_parts_wuling02_hand_04": {
     "name": "Giáp Tay Lữ Hành Khe Nứt",
     "description": "Do các Cục Kiếm Sĩ Hongshan thiết kế và được lắp ráp tại Khu Phức Hợp. Trang bị này cải thiện khả năng chiến đấu của người sử dụng.",
     "decoDesc": "Cục Kiếm Sĩ Hongshan đã thiết kế bộ trang bị đặc biệt này dành cho những chiến sĩ thường xuyên lui tới các khu vực nguy hiểm cao để thực hiện nhiều loại nhiệm vụ khác nhau. \"Ta gióng hồi trống đỏ, để khiến núi non rung chuyển.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Trao Đổi Talosite",
+    "obtainArea": "Võ Lăng"
   },
   "item_equip_t4_parts_wuling02_hand_05": {
     "name": "Băng Quấn Hạng Nhẹ Lữ Hành Khe Nứt",
     "description": "Do Cục Kiếm Sĩ Hongshan thiết kế và được lắp ráp tại Khu Phức Hợp. Trang bị này cải thiện khả năng chiến đấu của người sử dụng.",
     "decoDesc": "Cục Kiếm Sĩ Hongshan đã thiết kế bộ trang bị đặc biệt này dành cho những chiến sĩ thường xuyên thực hiện nhiệm vụ tại các khu vực có mức đe dọa cao. \n\"Ta thanh lọc ham muốn trong tim, để uy hiếp ngọn lửa ngập trời.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Trao Đổi Talosite",
+    "obtainArea": "Võ Lăng"
   },
   "item_equip_t4_parts_wuling02_hand_06": {
     "name": "Giáp Tay Hạng Nặng Lữ Hành Khe Nứt",
     "description": "Do Cục Kiếm Sĩ Hongshan thiết kế và được lắp ráp tại Khu Phức Hợp. Trang bị này cải thiện khả năng chiến đấu của người sử dụng.",
     "decoDesc": "Cục Kiếm Sĩ Hongshan đã thiết kế bộ trang bị đặc biệt này dành cho những chiến sĩ thường xuyên thực hiện nhiệm vụ tại các khu vực có mức đe dọa cao. \n\"Ta ngắm khói lửa bốc lên, chứng kiến danh vọng sụp đổ.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Trao Đổi Talosite",
+    "obtainArea": "Võ Lăng"
   },
   "item_equip_t4_suit_atb01_body_01": {
     "name": "Giáp Tiền Tuyến",
@@ -981,13 +1019,15 @@
     "name": "Dao Găm Yinglung Loại 50",
     "description": "Do các Cục Kiếm Sĩ Hongshan thiết kế và được lắp ráp tại Khu Phức Hợp. Trang bị này cải thiện khả năng chiến đấu của người sử dụng.",
     "decoDesc": "Phiên bản dân dụng của trang bị Đội Đặc Nhiệm Yinglung. Dù bị khuyết một bộ phận năng lượng quan trọng lại giúp cải thiện khả năng tương thích với người dùng phổ thông. \n\"Khi chứng kiến những khuôn mặt quen thuộc từng cùng tôi luyện tập, giờ đang gánh vác trọng trách và bảo vệ các vị trí then chốt, tôi… như một kẻ thua trận chạy trốn khỏi chiến trường ác liệt. Tôi cảm thấy mình như một kẻ đào ngũ.\"",
-    "setBonus": "Hiệu ứng bộ 3 món: Đòn Tấn Công Của Người trang bị <@ba.vup>+{atk_up:0%}</>. \nKhi bất kỳ cán viên nào trong đội sử dụng KN chiến đấu, người trang bị sẽ nhận được 1 lần <@ba.key>Lưỡi Kiếm Của Yinglung</> tăng ST <@ba.vup>+{dmg_up:0%}</> cho KN liên hoàn tiếp theo của người mặc. <@ba.key>Lưỡi Kiếm Của Yinglung</> có thể cộng dồn {max_stack:0} lần."
+    "setBonus": "Hiệu ứng bộ 3 món: Đòn Tấn Công Của Người trang bị <@ba.vup>+{atk_up:0%}</>. \nKhi bất kỳ cán viên nào trong đội sử dụng KN chiến đấu, người trang bị sẽ nhận được 1 lần <@ba.key>Lưỡi Kiếm Của Yinglung</> tăng ST <@ba.vup>+{dmg_up:0%}</> cho KN liên hoàn tiếp theo của người mặc. <@ba.key>Lưỡi Kiếm Của Yinglung</> có thể cộng dồn {max_stack:0} lần.",
+    "obtainSource": "Chuyên Gia Điều Phối Cảnh Ngọc Cốc"
   },
   "item_equip_t4_suit_atk02_edc_05": {
     "name": "Dao Găm Yinglung Loại 50 T1",
     "description": "Do các Cục Kiếm Sĩ Hongshan thiết kế và được lắp ráp tại Khu Phức Hợp. Trang bị này cải thiện khả năng chiến đấu của người sử dụng.",
     "decoDesc": "Phiên bản dân dụng của trang bị Đội Đặc Nhiệm Yinglung. Dù bị khuyết một bộ phận năng lượng quan trọng lại giúp cải thiện khả năng tương thích với người dùng phổ thông. \n\"Khi chứng kiến những khuôn mặt quen thuộc từng cùng tôi luyện tập, giờ đang gánh vác trọng trách và bảo vệ các vị trí then chốt, tôi… như một kẻ thua trận chạy trốn khỏi chiến trường ác liệt. Tôi cảm thấy mình như một kẻ đào ngũ.\"",
-    "setBonus": "Hiệu ứng bộ 3 món: Đòn Tấn Công Của Người trang bị <@ba.vup>+{atk_up:0%}</>. \nKhi bất kỳ cán viên nào trong đội sử dụng KN chiến đấu, người trang bị sẽ nhận được 1 lần <@ba.key>Lưỡi Kiếm Của Yinglung</> tăng ST <@ba.vup>+{dmg_up:0%}</> cho KN liên hoàn tiếp theo của người mặc. <@ba.key>Lưỡi Kiếm Của Yinglung</> có thể cộng dồn {max_stack:0} lần."
+    "setBonus": "Hiệu ứng bộ 3 món: Đòn Tấn Công Của Người trang bị <@ba.vup>+{atk_up:0%}</>. \nKhi bất kỳ cán viên nào trong đội sử dụng KN chiến đấu, người trang bị sẽ nhận được 1 lần <@ba.key>Lưỡi Kiếm Của Yinglung</> tăng ST <@ba.vup>+{dmg_up:0%}</> cho KN liên hoàn tiếp theo của người mặc. <@ba.key>Lưỡi Kiếm Của Yinglung</> có thể cộng dồn {max_stack:0} lần.",
+    "obtainSource": "Chuyên Gia Điều Phối Cảnh Ngọc Cốc"
   },
   "item_equip_t4_suit_atk02_edc_06": {
     "name": "Đèn Tín Hiệu Yinglung Loại 50",
@@ -1071,7 +1111,8 @@
     "name": "Tượng Bonekrusha T1",
     "description": "Do Endfield thiết kế sau khi tham khảo các kỹ thuật thủ công vùng hoang địa, và lắp ráp tại Khu Phức Hợp. Trang bị này cải thiện khả năng chiến đấu của người sử dụng.",
     "decoDesc": "Một món đồ trang sức gần như không có mục đích thực tế nào. Tuy nhiên, nhà thiết kế khẳng định nó có thể tạo ra sự phấn khích và hưng phấn.",
-    "setBonus": "Hiệu ứng bộ 3 món: <@ba.vup>+{atk_up:0%}</> Tấn Công cho Người Trang Bị. \nKhi người trang bị thi triển KN liên hoàn sẽ nhận được 1 tầng <@ba.key>Đập Vỡ Xương</> giúp <@ba.vup>+{dmg_up:0%}</> lượng ST Gây Ra từ KN chiến đấu tiếp theo. Kỹ năng <@ba.key>Đập Vỡ Xương</> có thể cộng dồn {max_stack:0} tầng."
+    "setBonus": "Hiệu ứng bộ 3 món: <@ba.vup>+{atk_up:0%}</> Tấn Công cho Người Trang Bị. \nKhi người trang bị thi triển KN liên hoàn sẽ nhận được 1 tầng <@ba.key>Đập Vỡ Xương</> giúp <@ba.vup>+{dmg_up:0%}</> lượng ST Gây Ra từ KN chiến đấu tiếp theo. Kỹ năng <@ba.key>Đập Vỡ Xương</> có thể cộng dồn {max_stack:0} tầng.",
+    "obtainSource": "Chuyên Gia Điều Phối Cảnh Ngọc Cốc"
   },
   "item_equip_t4_suit_attri01_edc_07": {
     "name": "Mặt Nạ Bonekrusha T2",
@@ -1215,7 +1256,8 @@
     "name": "Đồ Bảo Hộ An Ninh MI T2",
     "description": "Do Tập Đoàn Mieszko thiết kế và lắp ráp tại Khu Phức Hợp. Trang bị này cải thiện khả năng chiến đấu cho người sử dụng.",
     "decoDesc": "Trang bị của dòng An Ninh MI. \nKhi chiến tranh kết thúc, Tập Đoàn Mieszko đã điều chỉnh dây chuyền sản xuất và áp dụng các biện pháp giảm trọng lượng hiệu quả, từ đó giành được các hợp đồng cung cấp thiết bị cho lực lượng an ninh đô thị.",
-    "setBonus": "Hiệu ứng bộ 3 món: <@ba.vup>+{crit_up:0%}</> Tỷ Lệ Bạo Kích cho Người Trang Bị. \nSau khi người trang bị tung đòn bạo kích, chỉ số Tấn Công sẽ được <@ba.vup>+{atk_up:0%}</> trong {duration} giây. Hiệu ứng này có thế cộng dồn {max_stack:0} tầng. Khi đạt số tầng tối đa, Tỷ Lệ Bạo Kích sẽ được <@ba.vup>+{crit_up2:0%}</>. Hiệu ứng này không thể cộng dồn."
+    "setBonus": "Hiệu ứng bộ 3 món: <@ba.vup>+{crit_up:0%}</> Tỷ Lệ Bạo Kích cho Người Trang Bị. \nSau khi người trang bị tung đòn bạo kích, chỉ số Tấn Công sẽ được <@ba.vup>+{atk_up:0%}</> trong {duration} giây. Hiệu ứng này có thế cộng dồn {max_stack:0} tầng. Khi đạt số tầng tối đa, Tỷ Lệ Bạo Kích sẽ được <@ba.vup>+{crit_up2:0%}</>. Hiệu ứng này không thể cộng dồn.",
+    "obtainSource": "Chuyên Gia Điều Phối Cảnh Ngọc Cốc"
   },
   "item_equip_t4_suit_criti01_body_06": {
     "name": "Giáp An Ninh MI T1",
@@ -1227,19 +1269,22 @@
     "name": "Băng Tay An Ninh MI",
     "description": "Do Tập Đoàn Mieszko thiết kế và lắp ráp tại Khu Phức Hợp. Trang bị này cải thiện khả năng chiến đấu cho người sử dụng.",
     "decoDesc": "Trang bị thuộc dòng An Ninh MI. \n\"Đừng tin vào phép màu hay sự khoan dung của kẻ thù. Hãy tin vào lưỡi kiếm sắc bén của bạn.\"",
-    "setBonus": "Hiệu ứng bộ 3 món: <@ba.vup>+{crit_up:0%}</> Tỷ Lệ Bạo Kích cho Người Trang Bị. \nSau khi người trang bị tung đòn bạo kích, chỉ số Tấn Công sẽ được <@ba.vup>+{atk_up:0%}</> trong {duration} giây. Hiệu ứng này có thế cộng dồn {max_stack:0} tầng. Khi đạt số tầng tối đa, Tỷ Lệ Bạo Kích sẽ được <@ba.vup>+{crit_up2:0%}</>. Hiệu ứng này không thể cộng dồn."
+    "setBonus": "Hiệu ứng bộ 3 món: <@ba.vup>+{crit_up:0%}</> Tỷ Lệ Bạo Kích cho Người Trang Bị. \nSau khi người trang bị tung đòn bạo kích, chỉ số Tấn Công sẽ được <@ba.vup>+{atk_up:0%}</> trong {duration} giây. Hiệu ứng này có thế cộng dồn {max_stack:0} tầng. Khi đạt số tầng tối đa, Tỷ Lệ Bạo Kích sẽ được <@ba.vup>+{crit_up2:0%}</>. Hiệu ứng này không thể cộng dồn.",
+    "obtainSource": "Chuyên Gia Điều Phối Cảnh Ngọc Cốc"
   },
   "item_equip_t4_suit_criti01_edc_02": {
     "name": "Kính Ngắm An Ninh MI",
     "description": "Do Tập Đoàn Mieszko thiết kế và lắp ráp tại Khu Phức Hợp. Trang bị này cải thiện khả năng chiến đấu cho người sử dụng.",
     "decoDesc": "Trang bị của dòng An Ninh MI. \nNgười ta thường buôn lậu sản phẩm của Tập Đoàn Mieszko vào vùng hoang địa. Một số sát thủ Landbreaker coi Kính Ngắm An Ninh MI là một phụ kiện hàng đầu.",
-    "setBonus": "Hiệu ứng bộ 3 món: <@ba.vup>+{crit_up:0%}</> Tỷ Lệ Bạo Kích cho Người Trang Bị. \nSau khi người trang bị tung đòn bạo kích, chỉ số Tấn Công sẽ được <@ba.vup>+{atk_up:0%}</> trong {duration} giây. Hiệu ứng này có thế cộng dồn {max_stack:0} tầng. Khi đạt số tầng tối đa, Tỷ Lệ Bạo Kích sẽ được <@ba.vup>+{crit_up2:0%}</>. Hiệu ứng này không thể cộng dồn."
+    "setBonus": "Hiệu ứng bộ 3 món: <@ba.vup>+{crit_up:0%}</> Tỷ Lệ Bạo Kích cho Người Trang Bị. \nSau khi người trang bị tung đòn bạo kích, chỉ số Tấn Công sẽ được <@ba.vup>+{atk_up:0%}</> trong {duration} giây. Hiệu ứng này có thế cộng dồn {max_stack:0} tầng. Khi đạt số tầng tối đa, Tỷ Lệ Bạo Kích sẽ được <@ba.vup>+{crit_up2:0%}</>. Hiệu ứng này không thể cộng dồn.",
+    "obtainSource": "Chuyên Gia Điều Phối Cảnh Ngọc Cốc"
   },
   "item_equip_t4_suit_criti01_edc_03": {
     "name": "Bộ Công Cụ An Ninh MI",
     "description": "Do Tập Đoàn Mieszko thiết kế và lắp ráp tại Khu Phức Hợp. Trang bị này cải thiện khả năng chiến đấu cho người sử dụng.",
     "decoDesc": "Trang bị của dòng An Ninh MI. \n\"Cảm ơn, thưa sĩ quan! Tôi thề đây sẽ là lần cuối cùng tôi gọi cảnh sát trong tháng này vì quên chìa khóa! TÔI HỨA!\"",
-    "setBonus": "Hiệu ứng bộ 3 món: <@ba.vup>+{crit_up:0%}</> Tỷ Lệ Bạo Kích cho Người Trang Bị. \nSau khi người trang bị tung đòn bạo kích, chỉ số Tấn Công sẽ được <@ba.vup>+{atk_up:0%}</> trong {duration} giây. Hiệu ứng này có thế cộng dồn {max_stack:0} tầng. Khi đạt số tầng tối đa, Tỷ Lệ Bạo Kích sẽ được <@ba.vup>+{crit_up2:0%}</>. Hiệu ứng này không thể cộng dồn."
+    "setBonus": "Hiệu ứng bộ 3 món: <@ba.vup>+{crit_up:0%}</> Tỷ Lệ Bạo Kích cho Người Trang Bị. \nSau khi người trang bị tung đòn bạo kích, chỉ số Tấn Công sẽ được <@ba.vup>+{atk_up:0%}</> trong {duration} giây. Hiệu ứng này có thế cộng dồn {max_stack:0} tầng. Khi đạt số tầng tối đa, Tỷ Lệ Bạo Kích sẽ được <@ba.vup>+{crit_up2:0%}</>. Hiệu ứng này không thể cộng dồn.",
+    "obtainSource": "Chuyên Gia Điều Phối Cảnh Ngọc Cốc"
   },
   "item_equip_t4_suit_criti01_edc_04": {
     "name": "Dao Đẩy An Ninh MI",
@@ -1251,7 +1296,8 @@
     "name": "Dao Đẩy An Ninh MI T1",
     "description": "Do Tập Đoàn Mieszko thiết kế và lắp ráp tại Khu Phức Hợp. Trang bị này cải thiện khả năng chiến đấu cho người sử dụng.",
     "decoDesc": "Trang bị của dòng An Ninh MI. \nChuôi kiếm được nạp đầy thuốc phóng Originium. Ấn mũi kiếm vào mục tiêu và bóp cò để bắn. Lưỡi kiếm sẽ ngay lập tức xé toạc lớp giáp và da thịt như bánh xốp.",
-    "setBonus": "Hiệu ứng bộ 3 món: <@ba.vup>+{crit_up:0%}</> Tỷ Lệ Bạo Kích cho Người Trang Bị. \nSau khi người trang bị tung đòn bạo kích, chỉ số Tấn Công sẽ được <@ba.vup>+{atk_up:0%}</> trong {duration} giây. Hiệu ứng này có thế cộng dồn {max_stack:0} tầng. Khi đạt số tầng tối đa, Tỷ Lệ Bạo Kích sẽ được <@ba.vup>+{crit_up2:0%}</>. Hiệu ứng này không thể cộng dồn."
+    "setBonus": "Hiệu ứng bộ 3 món: <@ba.vup>+{crit_up:0%}</> Tỷ Lệ Bạo Kích cho Người Trang Bị. \nSau khi người trang bị tung đòn bạo kích, chỉ số Tấn Công sẽ được <@ba.vup>+{atk_up:0%}</> trong {duration} giây. Hiệu ứng này có thế cộng dồn {max_stack:0} tầng. Khi đạt số tầng tối đa, Tỷ Lệ Bạo Kích sẽ được <@ba.vup>+{crit_up2:0%}</>. Hiệu ứng này không thể cộng dồn.",
+    "obtainSource": "Chuyên Gia Điều Phối Cảnh Ngọc Cốc"
   },
   "item_equip_t4_suit_criti01_edc_06": {
     "name": "Kính Ngắm An Ninh MI T1",
@@ -1347,7 +1393,8 @@
     "name": "Giáp Khung Ngoài Kháng Lửa",
     "description": "Do Tập Đoàn Endfield thiết kế riêng và lắp ráp tại Khu Phức Hợp. Trang bị này cải thiện khả năng chiến đấu cho người trang bị.",
     "decoDesc": "Trang bị có khả năng kháng lửa ưu việt. \nNhiệt độ cực cao vẫn là phương pháp hiệu quả nhất để tiêu diệt sinh vật sống.",
-    "setBonus": "Hiệu ứng bộ 3 món: <@ba.vup>+{phy_spell_up:0}</> Công Phép cho Người Trang Bị. \nSau khi người trang bị gây <#ba.burning>Thiêu Đốt</>, <@ba.fire>ST Nhiệt</><@ba.vup> sẽ được +{fire_dmg_up:0%}</> trong {duration} giây. Sau khi người trang bị gây <#ba.corrupt>Ăn Mòn</>, <@ba.natur>ST Tự Nhiên</><@ba.vup> sẽ được +{nature_dmg_up:0%}</> trong {duration2} giây. Các hiệu ứng nêu trên không thể cộng dồn."
+    "setBonus": "Hiệu ứng bộ 3 món: <@ba.vup>+{phy_spell_up:0}</> Công Phép cho Người Trang Bị. \nSau khi người trang bị gây <#ba.burning>Thiêu Đốt</>, <@ba.fire>ST Nhiệt</><@ba.vup> sẽ được +{fire_dmg_up:0%}</> trong {duration} giây. Sau khi người trang bị gây <#ba.corrupt>Ăn Mòn</>, <@ba.natur>ST Tự Nhiên</><@ba.vup> sẽ được +{nature_dmg_up:0%}</> trong {duration2} giây. Các hiệu ứng nêu trên không thể cộng dồn.",
+    "obtainSource": "Chuyên Gia Điều Phối Cảnh Ngọc Cốc"
   },
   "item_equip_t4_suit_fire_natr01_edc_01": {
     "name": "Pin Dự Phòng Kháng Lửa",
@@ -1365,7 +1412,8 @@
     "name": "Hộp Năng Lượng Kháng Lửa",
     "description": "Do Tập Đoàn Endfield thiết kế riêng và lắp ráp tại Khu Phức Hợp. Trang bị này cải thiện khả năng chiến đấu cho người trang bị.",
     "decoDesc": "Trang bị có khả năng chống cháy tuyệt vời. \n\"Có người đã nghe thấy một bài hát ở chính ngọn núi lửa đó.\"",
-    "setBonus": "Hiệu ứng bộ 3 món: <@ba.vup>+{phy_spell_up:0}</> Công Phép cho Người Trang Bị. \nSau khi người trang bị gây <#ba.burning>Thiêu Đốt</>, <@ba.fire>ST Nhiệt</><@ba.vup> sẽ được +{fire_dmg_up:0%}</> trong {duration} giây. Sau khi người trang bị gây <#ba.corrupt>Ăn Mòn</>, <@ba.natur>ST Tự Nhiên</><@ba.vup> sẽ được +{nature_dmg_up:0%}</> trong {duration2} giây. Các hiệu ứng nêu trên không thể cộng dồn."
+    "setBonus": "Hiệu ứng bộ 3 món: <@ba.vup>+{phy_spell_up:0}</> Công Phép cho Người Trang Bị. \nSau khi người trang bị gây <#ba.burning>Thiêu Đốt</>, <@ba.fire>ST Nhiệt</><@ba.vup> sẽ được +{fire_dmg_up:0%}</> trong {duration} giây. Sau khi người trang bị gây <#ba.corrupt>Ăn Mòn</>, <@ba.natur>ST Tự Nhiên</><@ba.vup> sẽ được +{nature_dmg_up:0%}</> trong {duration2} giây. Các hiệu ứng nêu trên không thể cộng dồn.",
+    "obtainSource": "Chuyên Gia Điều Phối Cảnh Ngọc Cốc"
   },
   "item_equip_t4_suit_fire_natr01_edc_04": {
     "name": "Phiến Cách Nhiệt Kháng Lửa",
@@ -1377,7 +1425,8 @@
     "name": "Găng Tay Kháng Lửa",
     "description": "Do Tập Đoàn Endfield thiết kế riêng và lắp ráp tại Khu Phức Hợp. Trang bị này cải thiện khả năng chiến đấu cho người trang bị.",
     "decoDesc": "Trang bị có khả năng kháng lửa ưu việt. \nĐại Công Đoàn và Tập Đoàn Endfield đã hợp tác phát triển dòng sản phẩm PPE Kháng Lửa để khám phá môi trường có nhiệt độ cao.",
-    "setBonus": "Hiệu ứng bộ 3 món: <@ba.vup>+{phy_spell_up:0}</> Công Phép cho Người Trang Bị. \nSau khi người trang bị gây <#ba.burning>Thiêu Đốt</>, <@ba.fire>ST Nhiệt</><@ba.vup> sẽ được +{fire_dmg_up:0%}</> trong {duration} giây. Sau khi người trang bị gây <#ba.corrupt>Ăn Mòn</>, <@ba.natur>ST Tự Nhiên</><@ba.vup> sẽ được +{nature_dmg_up:0%}</> trong {duration2} giây. Các hiệu ứng nêu trên không thể cộng dồn."
+    "setBonus": "Hiệu ứng bộ 3 món: <@ba.vup>+{phy_spell_up:0}</> Công Phép cho Người Trang Bị. \nSau khi người trang bị gây <#ba.burning>Thiêu Đốt</>, <@ba.fire>ST Nhiệt</><@ba.vup> sẽ được +{fire_dmg_up:0%}</> trong {duration} giây. Sau khi người trang bị gây <#ba.corrupt>Ăn Mòn</>, <@ba.natur>ST Tự Nhiên</><@ba.vup> sẽ được +{nature_dmg_up:0%}</> trong {duration2} giây. Các hiệu ứng nêu trên không thể cộng dồn.",
+    "obtainSource": "Chuyên Gia Điều Phối Cảnh Ngọc Cốc"
   },
   "item_equip_t4_suit_fire_natr01_hand_02": {
     "name": "Giáp Tay Kháng Lửa",
@@ -1425,7 +1474,8 @@
     "name": "Đầu Nối LYNX T2",
     "description": "Do Rhodes Island thiết kế và được lắp ráp tại Khu Phức Hợp. Trang bị này cải thiện khả năng chiến đấu của người sử dụng.",
     "decoDesc": "Trang bị được các nhân viên y tế ưa chuộng. \nMột linh kiện kết nối do Rhodes Island phát triển để hiệu chuẩn dữ liệu. Cho phép kết nối với nhiều hệ thống hỗ trợ sức khỏe khác nhau để thực hiện nhiều dạng chăm sóc sức khỏe khẩn cấp.",
-    "setBonus": "Hiệu ứng bộ 3 món: <@ba.vup>+{heal_up:0%}</> Hiệu Quả Điều Trị HP cho Người Trang Bị. \nSau khi người trang bị hồi HP cho mục tiêu đồng minh, chỉ số Giảm ST của mục tiêu được tăng <@ba.vup>{1-dmg_taken_down:0%}</> đối với mọi loại ST trong {duration} giây. Nếu lượng hồi phục vượt quá HP Tối Đa của mục tiêu, chỉ số Giảm ST của mục tiêu sẽ được tăng <@ba.vup>{1-dmg_taken_down2:0%}</> đối với mọi loại ST. Các hiệu ứng nêu trên không thể cộng dồn."
+    "setBonus": "Hiệu ứng bộ 3 món: <@ba.vup>+{heal_up:0%}</> Hiệu Quả Điều Trị HP cho Người Trang Bị. \nSau khi người trang bị hồi HP cho mục tiêu đồng minh, chỉ số Giảm ST của mục tiêu được tăng <@ba.vup>{1-dmg_taken_down:0%}</> đối với mọi loại ST trong {duration} giây. Nếu lượng hồi phục vượt quá HP Tối Đa của mục tiêu, chỉ số Giảm ST của mục tiêu sẽ được tăng <@ba.vup>{1-dmg_taken_down2:0%}</> đối với mọi loại ST. Các hiệu ứng nêu trên không thể cộng dồn.",
+    "obtainSource": "Chuyên Gia Điều Phối Cảnh Ngọc Cốc"
   },
   "item_equip_t4_suit_heal01_edc_03": {
     "name": "Tấm Ván LYNX",
@@ -1443,7 +1493,8 @@
     "name": "Đầu Nối LYNX T1",
     "description": "Do Rhodes Island thiết kế và được lắp ráp tại Khu Phức Hợp. Trang bị này cải thiện khả năng chiến đấu của người sử dụng.",
     "decoDesc": "Trang bị được các nhân viên y tế ưa chuộng. \nMột linh kiện kết nối do Rhodes Island phát triển để hiệu chuẩn dữ liệu. Nó có thể được kết nối với nhiều hệ thống hỗ trợ sức khỏe khác nhau để thực hiện nhiều dạng chăm sóc sức khỏe khẩn cấp.",
-    "setBonus": "Hiệu ứng bộ 3 món: <@ba.vup>+{heal_up:0%}</> Hiệu Quả Điều Trị HP cho Người Trang Bị. \nSau khi người trang bị hồi HP cho mục tiêu đồng minh, chỉ số Giảm ST của mục tiêu được tăng <@ba.vup>{1-dmg_taken_down:0%}</> đối với mọi loại ST trong {duration} giây. Nếu lượng hồi phục vượt quá HP Tối Đa của mục tiêu, chỉ số Giảm ST của mục tiêu sẽ được tăng <@ba.vup>{1-dmg_taken_down2:0%}</> đối với mọi loại ST. Các hiệu ứng nêu trên không thể cộng dồn."
+    "setBonus": "Hiệu ứng bộ 3 món: <@ba.vup>+{heal_up:0%}</> Hiệu Quả Điều Trị HP cho Người Trang Bị. \nSau khi người trang bị hồi HP cho mục tiêu đồng minh, chỉ số Giảm ST của mục tiêu được tăng <@ba.vup>{1-dmg_taken_down:0%}</> đối với mọi loại ST trong {duration} giây. Nếu lượng hồi phục vượt quá HP Tối Đa của mục tiêu, chỉ số Giảm ST của mục tiêu sẽ được tăng <@ba.vup>{1-dmg_taken_down2:0%}</> đối với mọi loại ST. Các hiệu ứng nêu trên không thể cộng dồn.",
+    "obtainSource": "Chuyên Gia Điều Phối Cảnh Ngọc Cốc"
   },
   "item_equip_t4_suit_heal01_hand_01": {
     "name": "Găng Tay LYNX",
@@ -1467,7 +1518,8 @@
     "name": "Giáp Kiếm Sĩ Nhẹ",
     "description": "Do các Cục Kiếm Sĩ Hongshan thiết kế và được lắp ráp tại Khu Phức Hợp. Trang bị này cải thiện khả năng chiến đấu của người sử dụng.",
     "decoDesc": "Một trong những sản phẩm được Cục Kiếm Sĩ Hongshan tiếp thị vào những ngày đầu.\nTrang đầu tiên của bản thiết kế vũ khí này được trang trí bằng dòng chữ: \"Kiếm thuật dành cho chiến binh đơn độc.\"",
-    "setBonus": "Hiệu ứng bộ 3 món: <@ba.vup>+{poise_up:0%}</> Thưởng Hiệu Quả Suy Sụp cho Người Trang Bị.\nSau khi người trang bị gây <#ba.physicalstatus>Trạng Thái Vật Lý</>, đồng thời sẽ thực hiện 1 đòn có lực Tấn Công bằng {atk_scale:0%} ST Vật Lý và [<@ba.poise>{poise}</> Suy Sụp]. Thời gian hồi để kích hoạt lại hiệu ứng: {duration} giây."
+    "setBonus": "Hiệu ứng bộ 3 món: <@ba.vup>+{poise_up:0%}</> Thưởng Hiệu Quả Suy Sụp cho Người Trang Bị.\nSau khi người trang bị gây <#ba.physicalstatus>Trạng Thái Vật Lý</>, đồng thời sẽ thực hiện 1 đòn có lực Tấn Công bằng {atk_scale:0%} ST Vật Lý và [<@ba.poise>{poise}</> Suy Sụp]. Thời gian hồi để kích hoạt lại hiệu ứng: {duration} giây.",
+    "obtainSource": "Chuyên Gia Điều Phối Cảnh Ngọc Cốc"
   },
   "item_equip_t4_suit_phy01_body_02": {
     "name": "Giáp Kiếm Sĩ Hạng Nặng",
@@ -1491,13 +1543,15 @@
     "name": "Đèn Tín Hiệu NAV Kiếm Sĩ",
     "description": "Do các Cục Kiếm Sĩ Hongshan thiết kế và được lắp ráp tại Khu Phức Hợp. Trang bị này cải thiện khả năng chiến đấu của người sử dụng.",
     "decoDesc": "Một trong những sản phẩm do Cục Kiếm Sĩ Hongshan quảng cáo từ thời đầu. \nHầu hết các môi trường bị Nhiễm Khuẩn đều vô cùng nguy hiểm. Chỉ cần sai một ly có thể đi cả dặm, giống như những gì đã xảy ra với Võ Lăng nhiều năm trước.",
-    "setBonus": "Hiệu ứng bộ 3 món: <@ba.vup>+{poise_up:0%}</> Thưởng Hiệu Quả Suy Sụp cho Người Trang Bị.\nSau khi người trang bị gây <#ba.physicalstatus>Trạng Thái Vật Lý</>, đồng thời sẽ thực hiện 1 đòn có lực Tấn Công bằng {atk_scale:0%} ST Vật Lý và [<@ba.poise>{poise}</> Suy Sụp]. Thời gian hồi để kích hoạt lại hiệu ứng: {duration} giây."
+    "setBonus": "Hiệu ứng bộ 3 món: <@ba.vup>+{poise_up:0%}</> Thưởng Hiệu Quả Suy Sụp cho Người Trang Bị.\nSau khi người trang bị gây <#ba.physicalstatus>Trạng Thái Vật Lý</>, đồng thời sẽ thực hiện 1 đòn có lực Tấn Công bằng {atk_scale:0%} ST Vật Lý và [<@ba.poise>{poise}</> Suy Sụp]. Thời gian hồi để kích hoạt lại hiệu ứng: {duration} giây.",
+    "obtainSource": "Chuyên Gia Điều Phối Cảnh Ngọc Cốc"
   },
   "item_equip_t4_suit_phy01_edc_02": {
     "name": "Vi Lọc Kiếm Sĩ",
     "description": "Do các Cục Kiếm Sĩ Hongshan thiết kế và được lắp ráp tại Khu Phức Hợp. Trang bị này cải thiện khả năng chiến đấu của người sử dụng.",
     "decoDesc": "Một trong những sản phẩm do Cục Kiếm Sĩ Hongshan quảng cáo từ thời đầu. \n\"Chỉ cần một làn khói nhỏ trong môi trường bị Nhiễm Khuẩn cũng có thể giết chết bạn, vì vậy hãy đeo mặt nạ phòng độc đúng cách!\"",
-    "setBonus": "Hiệu ứng bộ 3 món: <@ba.vup>+{poise_up:0%}</> Thưởng Hiệu Quả Suy Sụp cho Người Trang Bị.\nSau khi người trang bị gây <#ba.physicalstatus>Trạng Thái Vật Lý</>, đồng thời sẽ thực hiện 1 đòn có lực Tấn Công bằng {atk_scale:0%} ST Vật Lý và [<@ba.poise>{poise}</> Suy Sụp]. Thời gian hồi để kích hoạt lại hiệu ứng: {duration} giây."
+    "setBonus": "Hiệu ứng bộ 3 món: <@ba.vup>+{poise_up:0%}</> Thưởng Hiệu Quả Suy Sụp cho Người Trang Bị.\nSau khi người trang bị gây <#ba.physicalstatus>Trạng Thái Vật Lý</>, đồng thời sẽ thực hiện 1 đòn có lực Tấn Công bằng {atk_scale:0%} ST Vật Lý và [<@ba.poise>{poise}</> Suy Sụp]. Thời gian hồi để kích hoạt lại hiệu ứng: {duration} giây.",
+    "obtainSource": "Chuyên Gia Điều Phối Cảnh Ngọc Cốc"
   },
   "item_equip_t4_suit_phy01_edc_03": {
     "name": "Hỏa Thạch Kiếm Sĩ",
@@ -1551,13 +1605,15 @@
     "name": "Bộ Ổn Định Æthertech T1",
     "description": "Do Phòng Thí Nghiệm Æthertech Di Động thiết kế và lắp ráp tại Khu Phức Hợp. Trang bị này cải thiện khả năng chiến đấu của người sử dụng.",
     "decoDesc": "Trang bị bảo vệ thử nghiệm hạng nhẹ. \n\"Hãy luôn giữ bộ ổn định hoạt động, cảm ơn. Việc này sẽ ngăn bạn bay vọt lên trời như một quả bóng bay bị tuột dây khi thông số dao động.\"",
-    "setBonus": "Hiệu ứng bộ 3 món: <@ba.vup>+{atk_up:0%}</> Tấn Công cho Người Trang Bị. \nSau khi người trang bị gây <#ba.noguard>Trừ Giáp</>, <@ba.pd>ST Vật Lý Gây Ra</> sẽ được <@ba.vup>+{phy_dmg_up:0%}</> trong {duration} giây. Hiệu ứng này có thể cộng dồn {max_stack:0} tầng. Nếu mục tiêu có {stack_cond:0} tầng <#ba.noguard>Trừ Giáp</>, <@ba.pd>ST Vật Lý Gây Ra</> của người trang bị sẽ được <@ba.vup>+{phy_dmg_up2:0%}</> trong {duration2} giây. Hiệu ứng này không thể cộng dồn."
+    "setBonus": "Hiệu ứng bộ 3 món: <@ba.vup>+{atk_up:0%}</> Tấn Công cho Người Trang Bị. \nSau khi người trang bị gây <#ba.noguard>Trừ Giáp</>, <@ba.pd>ST Vật Lý Gây Ra</> sẽ được <@ba.vup>+{phy_dmg_up:0%}</> trong {duration} giây. Hiệu ứng này có thể cộng dồn {max_stack:0} tầng. Nếu mục tiêu có {stack_cond:0} tầng <#ba.noguard>Trừ Giáp</>, <@ba.pd>ST Vật Lý Gây Ra</> của người trang bị sẽ được <@ba.vup>+{phy_dmg_up2:0%}</> trong {duration2} giây. Hiệu ứng này không thể cộng dồn.",
+    "obtainSource": "Chuyên Gia Điều Phối Cảnh Ngọc Cốc"
   },
   "item_equip_t4_suit_poise01_edc_04": {
     "name": "Đồng Hồ Æthertech",
     "description": "Do Phòng Thí Nghiệm Æthertech Di Động thiết kế và lắp ráp tại Khu Phức Hợp. Trang bị này cải thiện khả năng chiến đấu của người sử dụng.",
     "decoDesc": "Thiết bị bảo hộ thử nghiệm hạng nhẹ. \n\"Một số người dùng nghi ngờ sản phẩm của chúng tôi gây ra tác dụng đột biến gen. Những cáo buộc này hoàn toàn vô căn cứ.\"",
-    "setBonus": "Hiệu ứng bộ 3 món: <@ba.vup>+{atk_up:0%}</> Tấn Công cho Người Trang Bị. \nSau khi người trang bị gây <#ba.noguard>Trừ Giáp</>, <@ba.pd>ST Vật Lý Gây Ra</> sẽ được <@ba.vup>+{phy_dmg_up:0%}</> trong {duration} giây. Hiệu ứng này có thể cộng dồn {max_stack:0} tầng. Nếu mục tiêu có {stack_cond:0} tầng <#ba.noguard>Trừ Giáp</>, <@ba.pd>ST Vật Lý Gây Ra</> của người trang bị sẽ được <@ba.vup>+{phy_dmg_up2:0%}</> trong {duration2} giây. Hiệu ứng này không thể cộng dồn."
+    "setBonus": "Hiệu ứng bộ 3 món: <@ba.vup>+{atk_up:0%}</> Tấn Công cho Người Trang Bị. \nSau khi người trang bị gây <#ba.noguard>Trừ Giáp</>, <@ba.pd>ST Vật Lý Gây Ra</> sẽ được <@ba.vup>+{phy_dmg_up:0%}</> trong {duration} giây. Hiệu ứng này có thể cộng dồn {max_stack:0} tầng. Nếu mục tiêu có {stack_cond:0} tầng <#ba.noguard>Trừ Giáp</>, <@ba.pd>ST Vật Lý Gây Ra</> của người trang bị sẽ được <@ba.vup>+{phy_dmg_up2:0%}</> trong {duration2} giây. Hiệu ứng này không thể cộng dồn.",
+    "obtainSource": "Chuyên Gia Điều Phối Cảnh Ngọc Cốc"
   },
   "item_equip_t4_suit_poise01_hand_01": {
     "name": "Găng Tay Æthertech",
@@ -1569,7 +1625,8 @@
     "name": "Găng Tay Nhẹ Æthertech",
     "description": "Do Phòng Thí Nghiệm Æthertech Di Động thiết kế và lắp ráp tại Khu Phức Hợp. Trang bị này cải thiện khả năng chiến đấu của người sử dụng.",
     "decoDesc": "Trang bị bảo vệ thử nghiệm hạng nhẹ. \n\"Luôn mang thêm lớp đệm bảo hộ khi sử dụng sản phẩm của chúng tôi. Nếu bạn gặp phải ảo giác về thính giác hoặc thị giác, hãy NGAY LẬP TỨC tháo sản phẩm ra và ăn chút gì đó.\"",
-    "setBonus": "Hiệu ứng bộ 3 món: <@ba.vup>+{atk_up:0%}</> Tấn Công cho Người Trang Bị. \nSau khi người trang bị gây <#ba.noguard>Trừ Giáp</>, <@ba.pd>ST Vật Lý Gây Ra</> sẽ được <@ba.vup>+{phy_dmg_up:0%}</> trong {duration} giây. Hiệu ứng này có thể cộng dồn {max_stack:0} tầng. Nếu mục tiêu có {stack_cond:0} tầng <#ba.noguard>Trừ Giáp</>, <@ba.pd>ST Vật Lý Gây Ra</> của người trang bị sẽ được <@ba.vup>+{phy_dmg_up2:0%}</> trong {duration2} giây. Hiệu ứng này không thể cộng dồn."
+    "setBonus": "Hiệu ứng bộ 3 món: <@ba.vup>+{atk_up:0%}</> Tấn Công cho Người Trang Bị. \nSau khi người trang bị gây <#ba.noguard>Trừ Giáp</>, <@ba.pd>ST Vật Lý Gây Ra</> sẽ được <@ba.vup>+{phy_dmg_up:0%}</> trong {duration} giây. Hiệu ứng này có thể cộng dồn {max_stack:0} tầng. Nếu mục tiêu có {stack_cond:0} tầng <#ba.noguard>Trừ Giáp</>, <@ba.pd>ST Vật Lý Gây Ra</> của người trang bị sẽ được <@ba.vup>+{phy_dmg_up2:0%}</> trong {duration2} giây. Hiệu ứng này không thể cộng dồn.",
+    "obtainSource": "Chuyên Gia Điều Phối Cảnh Ngọc Cốc"
   },
   "item_equip_t4_suit_pulse_cryst01_body_01": {
     "name": "Giáp Gây Nhiễu Sóng Xung",
@@ -1587,7 +1644,8 @@
     "name": "Kim Dò Sóng Xung",
     "description": "Do Tập Đoàn Endfield thiết kế riêng và lắp ráp tại Khu Phức Hợp. Trang bị này cải thiện khả năng chiến đấu cho người trang bị.",
     "decoDesc": "Trang bị có thiết kế mới lạ. \nCó thể tìm thấy dấu vết của những người đã mất tích trong màn sương lạnh lẽo và tăm tối.",
-    "setBonus": "Hiệu ứng bộ 3 món: <@ba.vup>+{phy_spell_up:0}</> Công Phép cho Người Trang Bị. \nSau khi người trang bị gây <#ba.conduct>Điện Hóa</>, <@ba.pulse>ST Điện</> sẽ được<@ba.vup> +{pulse_dmg_up:0%}</> trong {duration} giây. Sau khi người trang bị gây <#ba.frozen>Đông Cứng</>, <@ba.cryst>ST Băng</><@ba.vup> sẽ được +{cryst_dmg_up:0%}</> trong {duration2} giây. Các hiệu ứng nêu trên không thể cộng dồn."
+    "setBonus": "Hiệu ứng bộ 3 món: <@ba.vup>+{phy_spell_up:0}</> Công Phép cho Người Trang Bị. \nSau khi người trang bị gây <#ba.conduct>Điện Hóa</>, <@ba.pulse>ST Điện</> sẽ được<@ba.vup> +{pulse_dmg_up:0%}</> trong {duration} giây. Sau khi người trang bị gây <#ba.frozen>Đông Cứng</>, <@ba.cryst>ST Băng</><@ba.vup> sẽ được +{cryst_dmg_up:0%}</> trong {duration2} giây. Các hiệu ứng nêu trên không thể cộng dồn.",
+    "obtainSource": "Chuyên Gia Điều Phối Cảnh Ngọc Cốc"
   },
   "item_equip_t4_suit_pulse_cryst01_edc_02": {
     "name": "Máy Hiệu Chuẩn Sóng Xung",
@@ -1599,7 +1657,8 @@
     "name": "Lõi Sóng Xung Xâm Nhập",
     "description": "Do Tập Đoàn Endfield thiết kế riêng và lắp ráp tại Khu Phức Hợp. Trang bị này cải thiện khả năng chiến đấu cho người trang bị.",
     "decoDesc": "Trang bị có thiết kế mới lạ. \nSự hỗ trợ từ Tu Hội Tĩnh Lặng đã giúp Lõi Sóng Xung Xâm Nhập có khả năng vượt qua hầu hết mọi tường lửa của thiết bị đầu cuối.",
-    "setBonus": "Hiệu ứng bộ 3 món: <@ba.vup>+{phy_spell_up:0}</> Công Phép cho Người Trang Bị. \nSau khi người trang bị gây <#ba.conduct>Điện Hóa</>, <@ba.pulse>ST Điện</> sẽ được<@ba.vup> +{pulse_dmg_up:0%}</> trong {duration} giây. Sau khi người trang bị gây <#ba.frozen>Đông Cứng</>, <@ba.cryst>ST Băng</><@ba.vup> sẽ được +{cryst_dmg_up:0%}</> trong {duration2} giây. Các hiệu ứng nêu trên không thể cộng dồn."
+    "setBonus": "Hiệu ứng bộ 3 món: <@ba.vup>+{phy_spell_up:0}</> Công Phép cho Người Trang Bị. \nSau khi người trang bị gây <#ba.conduct>Điện Hóa</>, <@ba.pulse>ST Điện</> sẽ được<@ba.vup> +{pulse_dmg_up:0%}</> trong {duration} giây. Sau khi người trang bị gây <#ba.frozen>Đông Cứng</>, <@ba.cryst>ST Băng</><@ba.vup> sẽ được +{cryst_dmg_up:0%}</> trong {duration2} giây. Các hiệu ứng nêu trên không thể cộng dồn.",
+    "obtainSource": "Chuyên Gia Điều Phối Cảnh Ngọc Cốc"
   },
   "item_equip_t4_suit_pulse_cryst01_edc_04": {
     "name": "Giáp Phiến Sóng Xung",

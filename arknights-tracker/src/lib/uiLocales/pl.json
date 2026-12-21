@@ -322,7 +322,13 @@
     "uniqueRewards": "Unikalne nagrody",
     "protoPassFree": "Podstawowe zaopatrzenie",
     "protoPassOriginium": "Zaopatrzenie Originium",
-    "protoPassPay": "Dostosowany protokół"
+    "protoPassPay": "Dostosowany protokół",
+    "blueprintObtain": "Zdobywanie szablonu wyposażenia",
+    "blueprintUnlockDefault": "Szablon wyposażenia odblokowany domyślnie",
+    "blueprintUnlockLevel": "Odblokowuje się na poziomie uprawnień {level}",
+    "blueprintUnlockDomainShop": "Zakup w sklepie «{name}» (poziom {level})",
+    "blueprintUnlockShop": "Zakup w sklepie «{name}» ({area})",
+    "blueprintUnlockShopNoArea": "Zakup w sklepie «{name}»"
   },
   "status": {
     "won": "Wygrana 50:50",

@@ -675,139 +675,177 @@
     "name": "Placas do Redentor",
     "description": "Projetado pela Hongshan Swordmancers e montado pelo CAI, esse equipamento pode aprimorar os recursos de combate do portador.",
     "decoDesc": "Esse equipamento é sinônimo do difícil caminho que temos pela frente. \"A missão ainda não terminou e, portanto, a jornada ainda não está concluída.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Redistribuidor do Vale de Jingyu"
   },
   "item_equip_t4_parts_wuling01_body_02": {
     "name": "Armadura do Redentor",
     "description": "Projetado pela Hongshan Swordmancers e montado pelo CAI, esse equipamento pode aprimorar os recursos de combate do portador.",
     "decoDesc": "Esse equipamento é sinônimo do difícil caminho que temos pela frente. \"A missão ainda não terminou e, portanto, a jornada ainda não está concluída.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Redistribuidor do Vale de Jingyu"
   },
   "item_equip_t4_parts_wuling01_edc_01": {
     "name": "Tag do Redentor",
     "description": "Projetado pela Hongshan Swordmancers e montado pelo CAI, esse equipamento pode aprimorar os recursos de combate do portador.",
     "decoDesc": "Esse equipamento é sinônimo do difícil caminho que temos pela frente. \"A missão ainda não terminou e, portanto, a jornada ainda não está concluída.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Redistribuidor do Vale de Jingyu"
   },
   "item_equip_t4_parts_wuling01_edc_02": {
     "name": "Tag do Redentor T1",
     "description": "Projetado pela Hongshan Swordmancers e montado pelo CAI, esse equipamento pode aprimorar os recursos de combate do portador.",
     "decoDesc": "Esse equipamento é sinônimo do difícil caminho que temos pela frente. \"A missão ainda não terminou e, portanto, a jornada ainda não está concluída.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Redistribuidor do Vale de Jingyu"
   },
   "item_equip_t4_parts_wuling01_edc_03": {
     "name": "Selo do Redentor",
     "description": "Projetado pela Hongshan Swordmancers e montado pelo CAI, esse equipamento pode aprimorar os recursos de combate do portador.",
     "decoDesc": "Esse equipamento é sinônimo do difícil caminho que temos pela frente. \"A missão ainda não terminou e, portanto, a jornada ainda não está concluída.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Redistribuidor do Vale de Jingyu"
   },
   "item_equip_t4_parts_wuling01_edc_04": {
     "name": "Selo do Redentor T1",
     "description": "Projetado pela Hongshan Swordmancers e montado pelo CAI, esse equipamento pode aprimorar os recursos de combate do portador.",
     "decoDesc": "Esse equipamento é sinônimo do difícil caminho que temos pela frente. \"A missão ainda não terminou e, portanto, a jornada ainda não está concluída.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Redistribuidor do Vale de Jingyu"
   },
   "item_equip_t4_parts_wuling01_hand_01": {
     "name": "Luvas do Redentor",
     "description": "Projetado pela Hongshan Swordmancers e montado pelo CAI, esse equipamento pode aprimorar os recursos de combate do portador.",
     "decoDesc": "Esse equipamento é sinônimo do difícil caminho que temos pela frente. \"A missão ainda não terminou e, portanto, a jornada ainda não está concluída.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Redistribuidor do Vale de Jingyu"
   },
   "item_equip_t4_parts_wuling01_hand_02": {
     "name": "Mãos do Redentor",
     "description": "Projetado pela Hongshan Swordmancers e montado pelo CAI, esse equipamento pode aprimorar os recursos de combate do portador.",
     "decoDesc": "Esse equipamento é sinônimo do difícil caminho que temos pela frente. \"A missão ainda não terminou e, portanto, a jornada ainda não está concluída.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Redistribuidor do Vale de Jingyu"
   },
   "item_equip_t4_parts_wuling02_body_01": {
     "name": "Armadura Pesada Pesquisador de Fendas​",
     "description": "Projetado pela Hongshan Swordmancers e montado pelo CAI. Este equipamento pode melhorar as capacidades de combate do usuário.",
     "decoDesc": "O Bureau dos Espadeiros projetou este conjunto especial de equipamentos para combatentes que realizam missões frequentes em áreas de alto risco. \n\"Eu atravesso a grande fenda, e faço isso com um traje de jade.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Troca de Talosita",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_body_02": {
     "name": "Armadura Leve Pesquisador de Fendas​",
     "description": "Projetado pela Hongshan Swordmancers e montado pelo CAI. Este equipamento pode melhorar as capacidades de combate do usuário.",
     "decoDesc": "O Bureau dos Espadeiros projetou este conjunto especial de equipamentos para combatentes que realizam missões frequentes em áreas de alto risco. \n\"Eu olho para o inverno, e os presságios da morte são claros como o dia.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Troca de Talosita",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_body_03": {
     "name": "Armadura de Aço Pesquisador de Fendas",
     "description": "Equipamento projetado pela Hongshan Swordmancers e montado pelo CAI. Esse equipamento pode melhorar as capacidades de combate do usuário.",
     "decoDesc": "O Bureau dos Espadeiros desenvolveu este conjunto especial de equipamentos para combatentes que frequentam áreas de alto risco para realizar diversas missões. \"Segurei a vela acesa para deixar tudo pronto para o amanhecer.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Troca de Talosita",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_body_04": {
     "name": "Macacão Pesquisador de Fendas",
     "description": "Equipamento projetado pela Hongshan Swordmancers e montado pelo CAI. Esse equipamento pode melhorar as capacidades de combate do usuário.",
     "decoDesc": "O Bureau dos Espadeiros desenvolveu este conjunto especial de equipamentos para combatentes que frequentam áreas de alto risco para realizar diversas missões. \"Eu escrevi os livros e pergaminhos para revelar os segredos criados pelo paraíso.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Troca de Talosita",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_body_05": {
     "name": "Placa PSD Pesquisador de Fendas",
     "description": "Equipamento projetado pela Hongshan Swordmancers e montado pelo CAI. Esse equipamento pode melhorar as capacidades de combate do usuário.",
     "decoDesc": "O Bureau dos Espadeiros projetou este conjunto especial de equipamentos para combatentes que realizam missões frequentes em áreas de alto risco. \n\"Queimo meu corpo como um forno para levar luz à escuridão.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Troca de Talosita",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_body_06": {
     "name": "Armadura LV Pesquisador de Fendas",
     "description": "Equipamento projetado pela Hongshan Swordmancers e montado pelo CAI. Esse equipamento pode melhorar as capacidades de combate do usuário.",
     "decoDesc": "O Bureau dos Espadeiros projetou este conjunto especial de equipamentos para combatentes que realizam missões frequentes em áreas de alto risco. \n\"Escalo picos íngremes e recolho as nuvens e névoas que fluem.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Troca de Talosita",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_edc_01": {
     "name": "Placa de Armadura Pesquisador de Fendas​",
     "description": "Projetado pela Hongshan Swordmancers e montado pelo CAI. Este equipamento pode melhorar as capacidades de combate do usuário.",
     "decoDesc": "O Bureau dos Espadeiros projetou este conjunto especial de equipamentos para combatentes que realizam missões frequentes em áreas de alto risco. \n\"Eu talharei a pedra e marcarei a cabeceira do meu leito eterno.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Troca de Talosita",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_edc_02": {
     "name": "Lâmina de Prata Pesquisador de Fendas",
     "description": "Equipamento projetado pela Hongshan Swordmancers e montado pelo CAI. Esse equipamento pode melhorar as capacidades de combate do usuário.",
     "decoDesc": "O Bureau dos Espadeiros desenvolveu este conjunto especial de equipamentos para combatentes que frequentam áreas de alto risco para realizar diversas missões. \"Forjei uma lâmina de prata para expurgar as sombras malignas.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Troca de Talosita",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_edc_03": {
     "name": "Picareta Pesquisador de Fendas",
     "description": "Equipamento projetado pela Hongshan Swordmancers e montado pelo CAI. Esse equipamento pode melhorar as capacidades de combate do usuário.",
     "decoDesc": "O Bureau dos Espadeiros projetou este conjunto especial de equipamentos para combatentes que realizam missões frequentes em áreas de alto risco. \n\"Eu carrego montanhas inteiras para suportar os golpes de trovões brilhantes.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Troca de Talosita",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_hand_01": {
     "name": "Luvas Pesquisador de Fendas​",
     "description": "Projetado pela Hongshan Swordmancers e montado pelo CAI. Este equipamento pode melhorar as capacidades de combate do usuário.",
     "decoDesc": "O Bureau dos Espadeiros projetou este conjunto especial de equipamentos para combatentes que realizam missões frequentes em áreas de alto risco. \n\"Eu ouço o trovão, e qualquer medo que eu tenho desaparece.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Troca de Talosita",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_hand_02": {
     "name": "Mãos Pesquisador de Fendas​",
     "description": "Projetado pela Hongshan Swordmancers e montado pelo CAI. Este equipamento pode melhorar as capacidades de combate do usuário.",
     "decoDesc": "O Bureau dos Espadeiros projetou este conjunto especial de equipamentos para combatentes que realizam missões frequentes em áreas de alto risco. \n\"Desfraldarei o estandarte de guerra, uma mortalha fúnebre se eu fosse morto.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Troca de Talosita",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_hand_03": {
     "name": "Bandagens Pesquisador de Fendas",
     "description": "Equipamento projetado pela Hongshan Swordmancers e montado pelo CAI. Esse equipamento pode melhorar as capacidades de combate do usuário.",
     "decoDesc": "O Bureau dos Espadeiros desenvolveu este conjunto especial de equipamentos para combatentes que frequentam áreas de alto risco para realizar diversas missões. \"Cobri os dois olhos para bloquear todos os caminhos de fuga.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Troca de Talosita",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_hand_04": {
     "name": "Manoplas Pesquisador de Fendas",
     "description": "Equipamento projetado pela Hongshan Swordmancers e montado pelo CAI. Esse equipamento pode melhorar as capacidades de combate do usuário.",
     "decoDesc": "O Bureau dos Espadeiros desenvolveu este conjunto especial de equipamentos para combatentes que frequentam áreas de alto risco para realizar diversas missões. \"Eu retumbei os tambores carmesins para fazer as montanhas estremecerem.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Troca de Talosita",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_hand_05": {
     "name": "Bandagens LV Pesquisador de Fendas",
     "description": "Equipamento projetado pela Hongshan Swordmancers e montado pelo CAI. Esse equipamento pode melhorar as capacidades de combate do usuário.",
     "decoDesc": "O Bureau dos Espadeiros projetou este conjunto especial de equipamentos para combatentes que realizam missões frequentes em áreas de alto risco. \n\"Purifico os desejos do meu coração, para intimidar o fogo celestial.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Troca de Talosita",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_hand_06": {
     "name": "Manoplas PSD Pesquisador de Fendas",
     "description": "Equipamento projetado pela Hongshan Swordmancers e montado pelo CAI. Esse equipamento pode melhorar as capacidades de combate do usuário.",
     "decoDesc": "O Bureau dos Espadeiros projetou este conjunto especial de equipamentos para combatentes que realizam missões frequentes em áreas de alto risco. \n\"Observo as chamas fumegantes para testemunhar o colapso da fama.\"",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Troca de Talosita",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_suit_atb01_body_01": {
     "name": "Armadura Frontiers",
@@ -981,13 +1019,15 @@
     "name": "Faca de Yinglung Tipo 50",
     "description": "Projetado pela Hongshan Swordmancers e montado pelo CAI, esse equipamento pode aprimorar os recursos de combate do portador.",
     "decoDesc": "Uma versão civil do equipamento da Força-Tarefa Especial de Yinglung. A ausência de um componente de energia crucial melhorou sua compatibilidade com usuários comuns. \n\"Quando vi rostos conhecidos, com quem treinei, desempenhando papéis cruciais e protegendo locais importantes, senti-me... como um perdedor derrotado fugindo de um campo de batalha terrível. Senti-me como um desertor.\"",
-    "setBonus": "Efeito do conjunto de 3 peças: ATQ do usuário <@ba.vup>+ {atk_up:0%}</>. \nQuando qualquer operador da equipe lança uma habilidade de batalha, o usuário ganha 1 acúmulo de <@ba.key>Lâmina de Yinglung</> que concede DNO <@ba.vup>+ {dmg_up:0%}</> ao próximo combo de habilidades do usuário. A <@ba.key>Lâmina de Yinglung</> pode se acumular {max_stack:0} vez(es)."
+    "setBonus": "Efeito do conjunto de 3 peças: ATQ do usuário <@ba.vup>+ {atk_up:0%}</>. \nQuando qualquer operador da equipe lança uma habilidade de batalha, o usuário ganha 1 acúmulo de <@ba.key>Lâmina de Yinglung</> que concede DNO <@ba.vup>+ {dmg_up:0%}</> ao próximo combo de habilidades do usuário. A <@ba.key>Lâmina de Yinglung</> pode se acumular {max_stack:0} vez(es).",
+    "obtainSource": "Redistribuidor do Vale de Jingyu"
   },
   "item_equip_t4_suit_atk02_edc_05": {
     "name": "Faca de Yinglung Tipo 50 T1",
     "description": "Projetado pela Hongshan Swordmancers e montado pelo CAI, esse equipamento pode aprimorar os recursos de combate do portador.",
     "decoDesc": "Uma versão civil do equipamento da Força-Tarefa Especial de Yinglung. A ausência de um componente de energia crucial melhorou sua compatibilidade com usuários comuns. \n\"Quando vi rostos conhecidos, com quem treinei, desempenhando papéis cruciais e protegendo locais importantes, senti-me... como um perdedor derrotado fugindo de um campo de batalha terrível. Senti-me como um desertor.\"",
-    "setBonus": "Efeito do conjunto de 3 peças: ATQ do usuário <@ba.vup>+ {atk_up:0%}</>. \nQuando qualquer operador da equipe lança uma habilidade de batalha, o usuário ganha 1 acúmulo de <@ba.key>Lâmina de Yinglung</> que concede DNO <@ba.vup>+ {dmg_up:0%}</> ao próximo combo de habilidades do usuário. A <@ba.key>Lâmina de Yinglung</> pode se acumular {max_stack:0} vez(es)."
+    "setBonus": "Efeito do conjunto de 3 peças: ATQ do usuário <@ba.vup>+ {atk_up:0%}</>. \nQuando qualquer operador da equipe lança uma habilidade de batalha, o usuário ganha 1 acúmulo de <@ba.key>Lâmina de Yinglung</> que concede DNO <@ba.vup>+ {dmg_up:0%}</> ao próximo combo de habilidades do usuário. A <@ba.key>Lâmina de Yinglung</> pode se acumular {max_stack:0} vez(es).",
+    "obtainSource": "Redistribuidor do Vale de Jingyu"
   },
   "item_equip_t4_suit_atk02_edc_06": {
     "name": "Sinalizador de Yinglung Tipo 50",
@@ -1071,7 +1111,8 @@
     "name": "Boneco dos Quebra-Ossos T1",
     "description": "Projetado pela Endfield com base em técnicas artesanais das terras selvagens e montado pelo CAI, esse equipamento aprimora as habilidades de combate do portador.",
     "decoDesc": "Uma bugiganga sem nenhuma utilidade prática. O designer, no entanto, afirma que ele pode induzir excitação e euforia.",
-    "setBonus": "Efeito do conjunto de 3 peças: ATQ do Usuário <@ba.vup>+ {atk_up:0%}</>. \nQuando o usuário conjura um combo de habilidades, ele ganha 1 acúmulo de <@ba.key>Golpe Quebrador de Ossos</> que concede o DNO Causado pela próxima habilidade de batalha <@ba.vup>+ {dmg_up:0%}</>. O <@ba.key>Golpe Quebrador de Ossos</> pode se acumular {max_stack:0} vezes."
+    "setBonus": "Efeito do conjunto de 3 peças: ATQ do Usuário <@ba.vup>+ {atk_up:0%}</>. \nQuando o usuário conjura um combo de habilidades, ele ganha 1 acúmulo de <@ba.key>Golpe Quebrador de Ossos</> que concede o DNO Causado pela próxima habilidade de batalha <@ba.vup>+ {dmg_up:0%}</>. O <@ba.key>Golpe Quebrador de Ossos</> pode se acumular {max_stack:0} vezes.",
+    "obtainSource": "Redistribuidor do Vale de Jingyu"
   },
   "item_equip_t4_suit_attri01_edc_07": {
     "name": "Máscara dos Quebra-Ossos T2",
@@ -1215,7 +1256,8 @@
     "name": "Macacão MI Security T2",
     "description": "Projetado pela Mieszko Industries e montado pelo CAI, esse equipamento aprimora os recursos de combate do portador.",
     "decoDesc": "Equipamentos da série MI Security. \nCom o fim da guerra, a Mieszko Industries ajustou suas linhas de produção e implementou medidas eficazes de redução de peso. Assim, adquiriu contratos de fornecimento de equipamentos para as forças de segurança urbanas.",
-    "setBonus": "Efeito do conjunto de 3 peças: Taxa de Críticos do Usuário <@ba.vup>+ {crit_up:0%}</>. \nApós o usuário realizar um acerto crítico, ele ganha ATQ <@ba.vup>+ {atk_up:0%}</> por {duration} s. Esse efeito pode atingir {max_stack:0} acúmulos. No número máximo de acúmulos, concede Taxa de Críticos adicional <@ba.vup>+ {crit_up2:0%}</>. Esse efeito não pode se acumular."
+    "setBonus": "Efeito do conjunto de 3 peças: Taxa de Críticos do Usuário <@ba.vup>+ {crit_up:0%}</>. \nApós o usuário realizar um acerto crítico, ele ganha ATQ <@ba.vup>+ {atk_up:0%}</> por {duration} s. Esse efeito pode atingir {max_stack:0} acúmulos. No número máximo de acúmulos, concede Taxa de Críticos adicional <@ba.vup>+ {crit_up2:0%}</>. Esse efeito não pode se acumular.",
+    "obtainSource": "Redistribuidor do Vale de Jingyu"
   },
   "item_equip_t4_suit_criti01_body_06": {
     "name": "Armadura MI Security T1",
@@ -1227,19 +1269,22 @@
     "name": "Pulseira MI Security",
     "description": "Projetado pela Mieszko Industries e montado pelo CAI, esse equipamento aprimora os recursos de combate do portador.",
     "decoDesc": "Equipamentos da série MI Security. \n\"Não confie em milagres nem na misericórdia do inimigo. Confie, em vez disso, na sua lâmina afiada como uma navalha.\"",
-    "setBonus": "Efeito do conjunto de 3 peças: Taxa de Críticos do Usuário <@ba.vup>+ {crit_up:0%}</>. \nApós o usuário realizar um acerto crítico, ele ganha ATQ <@ba.vup>+ {atk_up:0%}</> por {duration} s. Esse efeito pode atingir {max_stack:0} acúmulos. No número máximo de acúmulos, concede Taxa de Críticos adicional <@ba.vup>+ {crit_up2:0%}</>. Esse efeito não pode se acumular."
+    "setBonus": "Efeito do conjunto de 3 peças: Taxa de Críticos do Usuário <@ba.vup>+ {crit_up:0%}</>. \nApós o usuário realizar um acerto crítico, ele ganha ATQ <@ba.vup>+ {atk_up:0%}</> por {duration} s. Esse efeito pode atingir {max_stack:0} acúmulos. No número máximo de acúmulos, concede Taxa de Críticos adicional <@ba.vup>+ {crit_up2:0%}</>. Esse efeito não pode se acumular.",
+    "obtainSource": "Redistribuidor do Vale de Jingyu"
   },
   "item_equip_t4_suit_criti01_edc_02": {
     "name": "Luneta MI Security",
     "description": "Projetado pela Mieszko Industries e montado pelo CAI, esse equipamento aprimora os recursos de combate do portador.",
     "decoDesc": "Equipamento da série MI Security. \nAs pessoas costumam contrabandear produtos da Mieszko Industries para as terras selvagens. Alguns assassinos Invasores de Terras tratam a Luneta MI Security como um acessório de primeira linha.",
-    "setBonus": "Efeito do conjunto de 3 peças: Taxa de Críticos do Usuário <@ba.vup>+ {crit_up:0%}</>. \nApós o usuário realizar um acerto crítico, ele ganha ATQ <@ba.vup>+ {atk_up:0%}</> por {duration} s. Esse efeito pode atingir {max_stack:0} acúmulos. No número máximo de acúmulos, concede Taxa de Críticos adicional <@ba.vup>+ {crit_up2:0%}</>. Esse efeito não pode se acumular."
+    "setBonus": "Efeito do conjunto de 3 peças: Taxa de Críticos do Usuário <@ba.vup>+ {crit_up:0%}</>. \nApós o usuário realizar um acerto crítico, ele ganha ATQ <@ba.vup>+ {atk_up:0%}</> por {duration} s. Esse efeito pode atingir {max_stack:0} acúmulos. No número máximo de acúmulos, concede Taxa de Críticos adicional <@ba.vup>+ {crit_up2:0%}</>. Esse efeito não pode se acumular.",
+    "obtainSource": "Redistribuidor do Vale de Jingyu"
   },
   "item_equip_t4_suit_criti01_edc_03": {
     "name": "Kit de Ferramentas MI Security",
     "description": "Projetado pela Mieszko Industries e montado pelo CAI, esse equipamento aprimora os recursos de combate do portador.",
     "decoDesc": "Equipamento da série MI Security. \n\"Valeu, policial! Juro que esta será a última vez que vou chamar a polícia neste mês por esquecer minhas chaves! PROMETO!\"",
-    "setBonus": "Efeito do conjunto de 3 peças: Taxa de Críticos do Usuário <@ba.vup>+ {crit_up:0%}</>. \nApós o usuário realizar um acerto crítico, ele ganha ATQ <@ba.vup>+ {atk_up:0%}</> por {duration} s. Esse efeito pode atingir {max_stack:0} acúmulos. No número máximo de acúmulos, concede Taxa de Críticos adicional <@ba.vup>+ {crit_up2:0%}</>. Esse efeito não pode se acumular."
+    "setBonus": "Efeito do conjunto de 3 peças: Taxa de Críticos do Usuário <@ba.vup>+ {crit_up:0%}</>. \nApós o usuário realizar um acerto crítico, ele ganha ATQ <@ba.vup>+ {atk_up:0%}</> por {duration} s. Esse efeito pode atingir {max_stack:0} acúmulos. No número máximo de acúmulos, concede Taxa de Críticos adicional <@ba.vup>+ {crit_up2:0%}</>. Esse efeito não pode se acumular.",
+    "obtainSource": "Redistribuidor do Vale de Jingyu"
   },
   "item_equip_t4_suit_criti01_edc_04": {
     "name": "Punhal MI Security",
@@ -1251,7 +1296,8 @@
     "name": "Punhal MI Security T1",
     "description": "Projetado pela Mieszko Industries e montado pelo CAI, esse equipamento aprimora os recursos de combate do portador.",
     "decoDesc": "Equipamento da série MI Security. \nO punho é preenchido com um propelente de Originium. Pressione a ponta contra o alvo e aperte o gatilho para disparar a lâmina. Ela rasgará armaduras e carne instantaneamente como um pão de ló.",
-    "setBonus": "Efeito do conjunto de 3 peças: Taxa de Críticos do Usuário <@ba.vup>+ {crit_up:0%}</>. \nApós o usuário realizar um acerto crítico, ele ganha ATQ <@ba.vup>+ {atk_up:0%}</> por {duration} s. Esse efeito pode atingir {max_stack:0} acúmulos. No número máximo de acúmulos, concede Taxa de Críticos adicional <@ba.vup>+ {crit_up2:0%}</>. Esse efeito não pode se acumular."
+    "setBonus": "Efeito do conjunto de 3 peças: Taxa de Críticos do Usuário <@ba.vup>+ {crit_up:0%}</>. \nApós o usuário realizar um acerto crítico, ele ganha ATQ <@ba.vup>+ {atk_up:0%}</> por {duration} s. Esse efeito pode atingir {max_stack:0} acúmulos. No número máximo de acúmulos, concede Taxa de Críticos adicional <@ba.vup>+ {crit_up2:0%}</>. Esse efeito não pode se acumular.",
+    "obtainSource": "Redistribuidor do Vale de Jingyu"
   },
   "item_equip_t4_suit_criti01_edc_06": {
     "name": "Luneta MI Security T1",
@@ -1347,7 +1393,8 @@
     "name": "Exoequipamento Hot Work",
     "description": "Projetado de forma independente pela Endfield Industries e montado pelo CAI. Esse equipamento aprimora os recursos de combate do portador.",
     "decoDesc": "Equipamento com excelente classificação de resistência ao fogo. \nO calor extremo ainda é o meio mais eficaz para exterminar seres vivos.",
-    "setBonus": "Efeito do conjunto de 3 peças: Intensidade das Artes do Usuário <@ba.vup>+ {phy_spell_up:0}</>. \nApós o usuário aplicar <#ba.burning>Combustão</>, ele ganha <@ba.fire>DNO Térmico</> +<@ba.vup>{fire_dmg_up:0%}</> por {duration} s. Após o usuário aplicar <#ba.corrupt>Corrosão</>, ele ganha <@ba.natur>DNO Natureza</> + <@ba.vup>{nature_dmg_up:0%}</> por {duration2} s. Os efeitos acima não podem se acumular."
+    "setBonus": "Efeito do conjunto de 3 peças: Intensidade das Artes do Usuário <@ba.vup>+ {phy_spell_up:0}</>. \nApós o usuário aplicar <#ba.burning>Combustão</>, ele ganha <@ba.fire>DNO Térmico</> +<@ba.vup>{fire_dmg_up:0%}</> por {duration} s. Após o usuário aplicar <#ba.corrupt>Corrosão</>, ele ganha <@ba.natur>DNO Natureza</> + <@ba.vup>{nature_dmg_up:0%}</> por {duration2} s. Os efeitos acima não podem se acumular.",
+    "obtainSource": "Redistribuidor do Vale de Jingyu"
   },
   "item_equip_t4_suit_fire_natr01_edc_01": {
     "name": "Banco de Energia Hot Work",
@@ -1365,7 +1412,8 @@
     "name": "Cartucho de Energia Hot Work",
     "description": "Projetado de forma independente pela Endfield Industries e montado pelo CAI. Esse equipamento aprimora os recursos de combate do portador.",
     "decoDesc": "Equipamento que apresenta excelente classificação de resistência ao fogo. \n\"Alguém ouviu uma música naquele mesmo vulcão.\"",
-    "setBonus": "Efeito do conjunto de 3 peças: Intensidade das Artes do Usuário <@ba.vup>+ {phy_spell_up:0}</>. \nApós o usuário aplicar <#ba.burning>Combustão</>, ele ganha <@ba.fire>DNO Térmico</> +<@ba.vup>{fire_dmg_up:0%}</> por {duration} s. Após o usuário aplicar <#ba.corrupt>Corrosão</>, ele ganha <@ba.natur>DNO Natureza</> + <@ba.vup>{nature_dmg_up:0%}</> por {duration2} s. Os efeitos acima não podem se acumular."
+    "setBonus": "Efeito do conjunto de 3 peças: Intensidade das Artes do Usuário <@ba.vup>+ {phy_spell_up:0}</>. \nApós o usuário aplicar <#ba.burning>Combustão</>, ele ganha <@ba.fire>DNO Térmico</> +<@ba.vup>{fire_dmg_up:0%}</> por {duration} s. Após o usuário aplicar <#ba.corrupt>Corrosão</>, ele ganha <@ba.natur>DNO Natureza</> + <@ba.vup>{nature_dmg_up:0%}</> por {duration2} s. Os efeitos acima não podem se acumular.",
+    "obtainSource": "Redistribuidor do Vale de Jingyu"
   },
   "item_equip_t4_suit_fire_natr01_edc_04": {
     "name": "Placa de Isolamento Hot Work",
@@ -1377,7 +1425,8 @@
     "name": "Luvas Hot Work",
     "description": "Projetado de forma independente pela Endfield Industries e montado pelo CAI. Esse equipamento aprimora os recursos de combate do portador.",
     "decoDesc": "Equipamento com excelente classificação de resistência ao fogo. \nO STUT e a Endfield Industries desenvolveram em conjunto os EPIs Hot Work para explorar ambientes de alta temperatura.",
-    "setBonus": "Efeito do conjunto de 3 peças: Intensidade das Artes do Usuário <@ba.vup>+ {phy_spell_up:0}</>. \nApós o usuário aplicar <#ba.burning>Combustão</>, ele ganha <@ba.fire>DNO Térmico</> +<@ba.vup>{fire_dmg_up:0%}</> por {duration} s. Após o usuário aplicar <#ba.corrupt>Corrosão</>, ele ganha <@ba.natur>DNO Natureza</> + <@ba.vup>{nature_dmg_up:0%}</> por {duration2} s. Os efeitos acima não podem se acumular."
+    "setBonus": "Efeito do conjunto de 3 peças: Intensidade das Artes do Usuário <@ba.vup>+ {phy_spell_up:0}</>. \nApós o usuário aplicar <#ba.burning>Combustão</>, ele ganha <@ba.fire>DNO Térmico</> +<@ba.vup>{fire_dmg_up:0%}</> por {duration} s. Após o usuário aplicar <#ba.corrupt>Corrosão</>, ele ganha <@ba.natur>DNO Natureza</> + <@ba.vup>{nature_dmg_up:0%}</> por {duration2} s. Os efeitos acima não podem se acumular.",
+    "obtainSource": "Redistribuidor do Vale de Jingyu"
   },
   "item_equip_t4_suit_fire_natr01_hand_02": {
     "name": "Manoplas Hot Work",
@@ -1425,7 +1474,8 @@
     "name": "Conector LYNX T2",
     "description": "Projetado pela Rhodes Island e montado pelo CAI. Esse equipamento aprimora os recursos de combate do portador.",
     "decoDesc": "O equipamento preferido dos médicos. \nUm componente conector desenvolvido pela Rhodes Island para calibração de dados. Pode ser conectado a diferentes sistemas de suporte à saúde para realizar diversas formas de atendimento médico de emergência.",
-    "setBonus": "Efeito do conjunto de 3 peças: Eficiência do Tratamento de PV do usuário <@ba.vup>+ {heal_up:0%}</>. \nApós o usuário fornecer tratamento de PV a um alvo aliado, esse alvo também ganha <@ba.vup>{1-dmg_taken_down:0%}</> de Redução DNO contra todos os tipos de DNO por {duration} s. Se o tratamento em questão exceder o PV Máximo do alvo, o alvo ganhará <@ba.vup>{1-dmg_taken_down2:0%}</> de redução DNO contra todos os tipos de DNO. Os efeitos acima não podem se acumular."
+    "setBonus": "Efeito do conjunto de 3 peças: Eficiência do Tratamento de PV do usuário <@ba.vup>+ {heal_up:0%}</>. \nApós o usuário fornecer tratamento de PV a um alvo aliado, esse alvo também ganha <@ba.vup>{1-dmg_taken_down:0%}</> de Redução DNO contra todos os tipos de DNO por {duration} s. Se o tratamento em questão exceder o PV Máximo do alvo, o alvo ganhará <@ba.vup>{1-dmg_taken_down2:0%}</> de redução DNO contra todos os tipos de DNO. Os efeitos acima não podem se acumular.",
+    "obtainSource": "Redistribuidor do Vale de Jingyu"
   },
   "item_equip_t4_suit_heal01_edc_03": {
     "name": "Placa LYNX",
@@ -1443,7 +1493,8 @@
     "name": "Conector LYNX T1",
     "description": "Projetado pela Rhodes Island e montado pelo CAI. Esse equipamento aprimora os recursos de combate do portador.",
     "decoDesc": "O equipamento preferido dos médicos. \nUm componente conector desenvolvido pela Rhodes Island para calibração de dados. Pode ser conectado a diferentes sistemas de suporte à saúde para realizar diversas formas de atendimento médico de emergência.",
-    "setBonus": "Efeito do conjunto de 3 peças: Eficiência do Tratamento de PV do usuário <@ba.vup>+ {heal_up:0%}</>. \nApós o usuário fornecer tratamento de PV a um alvo aliado, esse alvo também ganha <@ba.vup>{1-dmg_taken_down:0%}</> de Redução DNO contra todos os tipos de DNO por {duration} s. Se o tratamento em questão exceder o PV Máximo do alvo, o alvo ganhará <@ba.vup>{1-dmg_taken_down2:0%}</> de redução DNO contra todos os tipos de DNO. Os efeitos acima não podem se acumular."
+    "setBonus": "Efeito do conjunto de 3 peças: Eficiência do Tratamento de PV do usuário <@ba.vup>+ {heal_up:0%}</>. \nApós o usuário fornecer tratamento de PV a um alvo aliado, esse alvo também ganha <@ba.vup>{1-dmg_taken_down:0%}</> de Redução DNO contra todos os tipos de DNO por {duration} s. Se o tratamento em questão exceder o PV Máximo do alvo, o alvo ganhará <@ba.vup>{1-dmg_taken_down2:0%}</> de redução DNO contra todos os tipos de DNO. Os efeitos acima não podem se acumular.",
+    "obtainSource": "Redistribuidor do Vale de Jingyu"
   },
   "item_equip_t4_suit_heal01_hand_01": {
     "name": "Luvas LYNX",
@@ -1467,7 +1518,8 @@
     "name": "Armadura Leve do Espadeiro",
     "description": "Projetado pela Hongshan Swordmancers e montado pelo CAI, esse equipamento pode aprimorar os recursos de combate do portador.",
     "decoDesc": "Um dos produtos comercializados pelo Bureau dos Espadeiros em seus primórdios.\nA primeira página dos projeto desta arma traz a seguinte inscrição: \"Esgrima para o guerreiro solitário.\"",
-    "setBonus": "Efeito do conjunto de 3 peças: Bônus de Eficiência de Desorientação <@ba.vup>+ {poise_up:0%}</>. \nApós o usuário aplicar um <#ba.physicalstatus>Status Físico</>, o usuário também realiza 1 acerto que causa {atk_scale:0%} ATQ de DNO Físico [<@ba.poise>{poise}</> Desorientação]. Tempo de recarga do gatilho do efeito: {duration} s."
+    "setBonus": "Efeito do conjunto de 3 peças: Bônus de Eficiência de Desorientação <@ba.vup>+ {poise_up:0%}</>. \nApós o usuário aplicar um <#ba.physicalstatus>Status Físico</>, o usuário também realiza 1 acerto que causa {atk_scale:0%} ATQ de DNO Físico [<@ba.poise>{poise}</> Desorientação]. Tempo de recarga do gatilho do efeito: {duration} s.",
+    "obtainSource": "Redistribuidor do Vale de Jingyu"
   },
   "item_equip_t4_suit_phy01_body_02": {
     "name": "Armadura Pesada do Espadeiro",
@@ -1491,13 +1543,15 @@
     "name": "Sinalizador NAV do Espadeiro",
     "description": "Projetado pela Hongshan Swordmancers e montado pelo CAI, esse equipamento pode aprimorar os recursos de combate do portador.",
     "decoDesc": "Um dos produtos comercializados pelo Bureau dos Espadeiros em seus primórdios. \nA maioria dos ambientes contaminados pela Praga são extremamente perigosos. Um único passo em falso pode levar a um caminho errado sem volta — exatamente como aconteceu com Wuling há tantos anos.",
-    "setBonus": "Efeito do conjunto de 3 peças: Bônus de Eficiência de Desorientação <@ba.vup>+ {poise_up:0%}</>. \nApós o usuário aplicar um <#ba.physicalstatus>Status Físico</>, o usuário também realiza 1 acerto que causa {atk_scale:0%} ATQ de DNO Físico [<@ba.poise>{poise}</> Desorientação]. Tempo de recarga do gatilho do efeito: {duration} s."
+    "setBonus": "Efeito do conjunto de 3 peças: Bônus de Eficiência de Desorientação <@ba.vup>+ {poise_up:0%}</>. \nApós o usuário aplicar um <#ba.physicalstatus>Status Físico</>, o usuário também realiza 1 acerto que causa {atk_scale:0%} ATQ de DNO Físico [<@ba.poise>{poise}</> Desorientação]. Tempo de recarga do gatilho do efeito: {duration} s.",
+    "obtainSource": "Redistribuidor do Vale de Jingyu"
   },
   "item_equip_t4_suit_phy01_edc_02": {
     "name": "Microfiltro do Espadeiro",
     "description": "Projetado pela Hongshan Swordmancers e montado pelo CAI, esse equipamento pode aprimorar os recursos de combate do portador.",
     "decoDesc": "Um dos produtos comercializados pelo Bureau dos Espadeiros em seus primórdios. \n\"Até mesmo uma única baforada de fumaça em um ambiente contaminado pela Praga pode ser fatal, então use seus respiradores corretamente!\"",
-    "setBonus": "Efeito do conjunto de 3 peças: Bônus de Eficiência de Desorientação <@ba.vup>+ {poise_up:0%}</>. \nApós o usuário aplicar um <#ba.physicalstatus>Status Físico</>, o usuário também realiza 1 acerto que causa {atk_scale:0%} ATQ de DNO Físico [<@ba.poise>{poise}</> Desorientação]. Tempo de recarga do gatilho do efeito: {duration} s."
+    "setBonus": "Efeito do conjunto de 3 peças: Bônus de Eficiência de Desorientação <@ba.vup>+ {poise_up:0%}</>. \nApós o usuário aplicar um <#ba.physicalstatus>Status Físico</>, o usuário também realiza 1 acerto que causa {atk_scale:0%} ATQ de DNO Físico [<@ba.poise>{poise}</> Desorientação]. Tempo de recarga do gatilho do efeito: {duration} s.",
+    "obtainSource": "Redistribuidor do Vale de Jingyu"
   },
   "item_equip_t4_suit_phy01_edc_03": {
     "name": "Pederneira do Espadeiro",
@@ -1551,13 +1605,15 @@
     "name": "Estabilizador Æthertech T1",
     "description": "Projetado pela Portable Æthertech Labs e montado pelo CAI, esse equipamento aprimora os recursos de combate do portador.",
     "decoDesc": "Equipamento de proteção experimental leve. \n\"Mantenha o estabilizador ligado o tempo todo, obrigado. Isso evitará que você suba aos céus como um balão desgovernado durante flutuações de parâmetros.\"",
-    "setBonus": "Efeito do conjunto de 3 peças: ATQ do Usuário <@ba.vup>+ {atk_up:0%}</>.\nApós o usuário aplicar <#ba.noguard>Vulnerabilidade</>, ele ganha <@ba.pd>DNO Físico Causado</> <@ba.vup>+ {phy_dmg_up:0%}</> por {duration} s. Esse efeito pode atingir {max_stack:0} acúmulos. Se o alvo tiver {stack_cond:0} acúmulos de <#ba.noguard>Vulnerabilidade</>, o usuário ganhará um <@ba.pd>DNO Físico Causado</> adicional <@ba.vup>+ {phy_dmg_up2:0%}</> por {duration2} s. Esse efeito não pode se acumular."
+    "setBonus": "Efeito do conjunto de 3 peças: ATQ do Usuário <@ba.vup>+ {atk_up:0%}</>.\nApós o usuário aplicar <#ba.noguard>Vulnerabilidade</>, ele ganha <@ba.pd>DNO Físico Causado</> <@ba.vup>+ {phy_dmg_up:0%}</> por {duration} s. Esse efeito pode atingir {max_stack:0} acúmulos. Se o alvo tiver {stack_cond:0} acúmulos de <#ba.noguard>Vulnerabilidade</>, o usuário ganhará um <@ba.pd>DNO Físico Causado</> adicional <@ba.vup>+ {phy_dmg_up2:0%}</> por {duration2} s. Esse efeito não pode se acumular.",
+    "obtainSource": "Redistribuidor do Vale de Jingyu"
   },
   "item_equip_t4_suit_poise01_edc_04": {
     "name": "Relógio Æthertech",
     "description": "Projetado pela Portable Æthertech Labs e montado pelo CAI, esse equipamento aprimora os recursos de combate do portador.",
     "decoDesc": "Equipamento de proteção experimental leve. \n\"Alguns usuários suspeitam que nossos produtos exercem efeitos hemomutagênicos. Essas alegações não passam de acusações infundadas.\"",
-    "setBonus": "Efeito do conjunto de 3 peças: ATQ do Usuário <@ba.vup>+ {atk_up:0%}</>.\nApós o usuário aplicar <#ba.noguard>Vulnerabilidade</>, ele ganha <@ba.pd>DNO Físico Causado</> <@ba.vup>+ {phy_dmg_up:0%}</> por {duration} s. Esse efeito pode atingir {max_stack:0} acúmulos. Se o alvo tiver {stack_cond:0} acúmulos de <#ba.noguard>Vulnerabilidade</>, o usuário ganhará um <@ba.pd>DNO Físico Causado</> adicional <@ba.vup>+ {phy_dmg_up2:0%}</> por {duration2} s. Esse efeito não pode se acumular."
+    "setBonus": "Efeito do conjunto de 3 peças: ATQ do Usuário <@ba.vup>+ {atk_up:0%}</>.\nApós o usuário aplicar <#ba.noguard>Vulnerabilidade</>, ele ganha <@ba.pd>DNO Físico Causado</> <@ba.vup>+ {phy_dmg_up:0%}</> por {duration} s. Esse efeito pode atingir {max_stack:0} acúmulos. Se o alvo tiver {stack_cond:0} acúmulos de <#ba.noguard>Vulnerabilidade</>, o usuário ganhará um <@ba.pd>DNO Físico Causado</> adicional <@ba.vup>+ {phy_dmg_up2:0%}</> por {duration2} s. Esse efeito não pode se acumular.",
+    "obtainSource": "Redistribuidor do Vale de Jingyu"
   },
   "item_equip_t4_suit_poise01_hand_01": {
     "name": "Luvas Æthertech",
@@ -1569,7 +1625,8 @@
     "name": "Luvas Leves Æthertech",
     "description": "Projetado pela Portable Æthertech Labs e montado pelo CAI, esse equipamento aprimora os recursos de combate do portador.",
     "decoDesc": "Equipamento de proteção experimental leve. \n\"Sempre use proteção extra ao utilizar nossos produtos. Se você tiver alguma alucinação auditiva ou visual, REMOVA nossos produtos IMEDIATAMENTE e coma alguma coisa.\"",
-    "setBonus": "Efeito do conjunto de 3 peças: ATQ do Usuário <@ba.vup>+ {atk_up:0%}</>.\nApós o usuário aplicar <#ba.noguard>Vulnerabilidade</>, ele ganha <@ba.pd>DNO Físico Causado</> <@ba.vup>+ {phy_dmg_up:0%}</> por {duration} s. Esse efeito pode atingir {max_stack:0} acúmulos. Se o alvo tiver {stack_cond:0} acúmulos de <#ba.noguard>Vulnerabilidade</>, o usuário ganhará um <@ba.pd>DNO Físico Causado</> adicional <@ba.vup>+ {phy_dmg_up2:0%}</> por {duration2} s. Esse efeito não pode se acumular."
+    "setBonus": "Efeito do conjunto de 3 peças: ATQ do Usuário <@ba.vup>+ {atk_up:0%}</>.\nApós o usuário aplicar <#ba.noguard>Vulnerabilidade</>, ele ganha <@ba.pd>DNO Físico Causado</> <@ba.vup>+ {phy_dmg_up:0%}</> por {duration} s. Esse efeito pode atingir {max_stack:0} acúmulos. Se o alvo tiver {stack_cond:0} acúmulos de <#ba.noguard>Vulnerabilidade</>, o usuário ganhará um <@ba.pd>DNO Físico Causado</> adicional <@ba.vup>+ {phy_dmg_up2:0%}</> por {duration2} s. Esse efeito não pode se acumular.",
+    "obtainSource": "Redistribuidor do Vale de Jingyu"
   },
   "item_equip_t4_suit_pulse_cryst01_body_01": {
     "name": "Traje Disruptor Pulser Labs",
@@ -1587,7 +1644,8 @@
     "name": "Sonda Pulser Labs",
     "description": "Projetado de forma independente pela Endfield Industries e montado pelo CAI. Esse equipamento aprimora os recursos de combate do portador.",
     "decoDesc": "Equipamento com designs inovadores. \nEle consegue encontrar vestígios de pessoas perdidas nas névoas escuras e gélidas.",
-    "setBonus": "Efeito do conjunto de 3 peças: Intensidade das Artes do Usuário <@ba.vup>+ {phy_spell_up:0}</>. \nApós o usuário aplicar <#ba.conduct>Eletrificação</>, ele ganha <@ba.pulse>DNO Elétrico</><@ba.vup> + {pulse_dmg_up:0%}</> por {duration} s. Após o usuário aplicar <#ba.frozen>Solidificação</>, ele ganha <@ba.cryst>DNO Crio</><@ba.vup> +{cryst_dmg_up:0%}</> por {duration2} s. Os efeitos acima não podem se acumular."
+    "setBonus": "Efeito do conjunto de 3 peças: Intensidade das Artes do Usuário <@ba.vup>+ {phy_spell_up:0}</>. \nApós o usuário aplicar <#ba.conduct>Eletrificação</>, ele ganha <@ba.pulse>DNO Elétrico</><@ba.vup> + {pulse_dmg_up:0%}</> por {duration} s. Após o usuário aplicar <#ba.frozen>Solidificação</>, ele ganha <@ba.cryst>DNO Crio</><@ba.vup> +{cryst_dmg_up:0%}</> por {duration2} s. Os efeitos acima não podem se acumular.",
+    "obtainSource": "Redistribuidor do Vale de Jingyu"
   },
   "item_equip_t4_suit_pulse_cryst01_edc_02": {
     "name": "Calibrador Pulser Labs",
@@ -1599,7 +1657,8 @@
     "name": "Núcleo de Invasão Pulser Labs",
     "description": "Projetado de forma independente pela Endfield Industries e montado pelo CAI. Esse equipamento aprimora os recursos de combate do portador.",
     "decoDesc": "Equipamentos com designs inovadores. \nA ajuda da Cabala da Tranquilidade concedeu ao Núcleo de Invasão Pulser Labs a capacidade de romper a maioria dos firewalls de terminais.",
-    "setBonus": "Efeito do conjunto de 3 peças: Intensidade das Artes do Usuário <@ba.vup>+ {phy_spell_up:0}</>. \nApós o usuário aplicar <#ba.conduct>Eletrificação</>, ele ganha <@ba.pulse>DNO Elétrico</><@ba.vup> + {pulse_dmg_up:0%}</> por {duration} s. Após o usuário aplicar <#ba.frozen>Solidificação</>, ele ganha <@ba.cryst>DNO Crio</><@ba.vup> +{cryst_dmg_up:0%}</> por {duration2} s. Os efeitos acima não podem se acumular."
+    "setBonus": "Efeito do conjunto de 3 peças: Intensidade das Artes do Usuário <@ba.vup>+ {phy_spell_up:0}</>. \nApós o usuário aplicar <#ba.conduct>Eletrificação</>, ele ganha <@ba.pulse>DNO Elétrico</><@ba.vup> + {pulse_dmg_up:0%}</> por {duration} s. Após o usuário aplicar <#ba.frozen>Solidificação</>, ele ganha <@ba.cryst>DNO Crio</><@ba.vup> +{cryst_dmg_up:0%}</> por {duration2} s. Os efeitos acima não podem se acumular.",
+    "obtainSource": "Redistribuidor do Vale de Jingyu"
   },
   "item_equip_t4_suit_pulse_cryst01_edc_04": {
     "name": "Placa de Armadura Pulser Labs",

@@ -47,7 +47,10 @@ export const equipment = {
           "amount": 2
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "default"
+    }
   },
   "item_equip_t0_parts_tundra01_body_02": {
     "level": 10,
@@ -97,7 +100,10 @@ export const equipment = {
           "amount": 2
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "default"
+    }
   },
   "item_equip_t0_parts_tundra01_hand_01": {
     "level": 10,
@@ -147,7 +153,10 @@ export const equipment = {
           "amount": 2
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "default"
+    }
   },
   "item_equip_t0_parts_tundra01_hand_02": {
     "level": 10,
@@ -197,7 +206,10 @@ export const equipment = {
           "amount": 2
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "default"
+    }
   },
   "item_equip_t1_parts_tundra01_body_01": {
     "level": 20,
@@ -247,7 +259,11 @@ export const equipment = {
           "amount": 5
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 6
+    }
   },
   "item_equip_t1_parts_tundra01_body_02": {
     "level": 20,
@@ -297,7 +313,11 @@ export const equipment = {
           "amount": 5
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 5
+    }
   },
   "item_equip_t1_parts_tundra01_body_03": {
     "level": 28,
@@ -347,7 +367,11 @@ export const equipment = {
           "amount": 20
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 12
+    }
   },
   "item_equip_t1_parts_tundra01_body_04": {
     "level": 28,
@@ -397,7 +421,11 @@ export const equipment = {
           "amount": 20
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 13
+    }
   },
   "item_equip_t1_parts_tundra01_body_05": {
     "level": 28,
@@ -447,7 +475,11 @@ export const equipment = {
           "amount": 20
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 13
+    }
   },
   "item_equip_t1_parts_tundra01_body_06": {
     "level": 28,
@@ -497,7 +529,11 @@ export const equipment = {
           "amount": 20
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 13
+    }
   },
   "item_equip_t1_parts_tundra01_edc_01": {
     "level": 20,
@@ -535,7 +571,11 @@ export const equipment = {
           "amount": 5
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 9
+    }
   },
   "item_equip_t1_parts_tundra01_edc_02": {
     "level": 20,
@@ -573,7 +613,11 @@ export const equipment = {
           "amount": 5
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 9
+    }
   },
   "item_equip_t1_parts_tundra01_hand_01": {
     "level": 20,
@@ -623,7 +667,11 @@ export const equipment = {
           "amount": 5
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 8
+    }
   },
   "item_equip_t1_parts_tundra01_hand_02": {
     "level": 28,
@@ -673,7 +721,11 @@ export const equipment = {
           "amount": 20
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 15
+    }
   },
   "item_equip_t1_parts_tundra01_hand_03": {
     "level": 20,
@@ -723,7 +775,11 @@ export const equipment = {
           "amount": 5
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 7
+    }
   },
   "item_equip_t1_parts_tundra01_hand_04": {
     "level": 28,
@@ -773,7 +829,11 @@ export const equipment = {
           "amount": 20
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 15
+    }
   },
   "item_equip_t1_suit_stragi01_body_01": {
     "level": 28,
@@ -827,7 +887,11 @@ export const equipment = {
           "amount": 20
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 12
+    }
   },
   "item_equip_t1_suit_stragi01_edc_01": {
     "level": 28,
@@ -875,7 +939,11 @@ export const equipment = {
           "amount": 20
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 10
+    }
   },
   "item_equip_t1_suit_stragi01_edc_02": {
     "level": 28,
@@ -923,7 +991,11 @@ export const equipment = {
           "amount": 20
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 10
+    }
   },
   "item_equip_t1_suit_stragi01_hand_01": {
     "level": 28,
@@ -977,7 +1049,11 @@ export const equipment = {
           "amount": 20
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 14
+    }
   },
   "item_equip_t1_suit_wisdwill01_body_01": {
     "level": 28,
@@ -1031,7 +1107,11 @@ export const equipment = {
           "amount": 20
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 12
+    }
   },
   "item_equip_t1_suit_wisdwill01_edc_01": {
     "level": 28,
@@ -1079,7 +1159,11 @@ export const equipment = {
           "amount": 20
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 11
+    }
   },
   "item_equip_t1_suit_wisdwill01_edc_02": {
     "level": 28,
@@ -1127,7 +1211,11 @@ export const equipment = {
           "amount": 20
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 11
+    }
   },
   "item_equip_t1_suit_wisdwill01_hand_01": {
     "level": 28,
@@ -1181,7 +1269,11 @@ export const equipment = {
           "amount": 20
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 14
+    }
   },
   "item_equip_t2_parts_tundra01_edc_01": {
     "level": 36,
@@ -1225,7 +1317,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 24
+    }
   },
   "item_equip_t2_parts_tundra01_edc_02": {
     "level": 36,
@@ -1269,7 +1365,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 24
+    }
   },
   "item_equip_t2_parts_tundra01_edc_03": {
     "level": 36,
@@ -1313,7 +1413,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 25
+    }
   },
   "item_equip_t2_parts_tundra01_edc_04": {
     "level": 36,
@@ -1357,7 +1461,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 25
+    }
   },
   "item_equip_t2_parts_tundra01_hand_01": {
     "level": 36,
@@ -1407,7 +1515,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 20
+    }
   },
   "item_equip_t2_parts_tundra01_hand_02": {
     "level": 36,
@@ -1457,7 +1569,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 20
+    }
   },
   "item_equip_t2_suit_agi01_body_01": {
     "level": 36,
@@ -1511,7 +1627,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 16
+    }
   },
   "item_equip_t2_suit_agi01_edc_01": {
     "level": 36,
@@ -1559,7 +1679,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 21
+    }
   },
   "item_equip_t2_suit_agi01_edc_02": {
     "level": 36,
@@ -1607,7 +1731,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 21
+    }
   },
   "item_equip_t2_suit_agi01_hand_01": {
     "level": 36,
@@ -1661,7 +1789,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 18
+    }
   },
   "item_equip_t2_suit_str01_body_01": {
     "level": 36,
@@ -1715,7 +1847,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 16
+    }
   },
   "item_equip_t2_suit_str01_edc_01": {
     "level": 36,
@@ -1763,7 +1899,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 21
+    }
   },
   "item_equip_t2_suit_str01_edc_02": {
     "level": 36,
@@ -1811,7 +1951,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 21
+    }
   },
   "item_equip_t2_suit_str01_hand_01": {
     "level": 36,
@@ -1865,7 +2009,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 18
+    }
   },
   "item_equip_t2_suit_will01_body_01": {
     "level": 36,
@@ -1919,7 +2067,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 17
+    }
   },
   "item_equip_t2_suit_will01_edc_01": {
     "level": 36,
@@ -1967,7 +2119,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 23
+    }
   },
   "item_equip_t2_suit_will01_edc_02": {
     "level": 36,
@@ -2015,7 +2171,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 23
+    }
   },
   "item_equip_t2_suit_will01_hand_01": {
     "level": 36,
@@ -2069,7 +2229,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 19
+    }
   },
   "item_equip_t2_suit_wisd01_body_01": {
     "level": 36,
@@ -2123,7 +2287,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 17
+    }
   },
   "item_equip_t2_suit_wisd01_edc_01": {
     "level": 36,
@@ -2171,7 +2339,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 22
+    }
   },
   "item_equip_t2_suit_wisd01_edc_02": {
     "level": 36,
@@ -2219,7 +2391,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 22
+    }
   },
   "item_equip_t2_suit_wisd01_edc_03": {
     "level": 36,
@@ -2267,7 +2443,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 22
+    }
   },
   "item_equip_t2_suit_wisd01_hand_01": {
     "level": 36,
@@ -2321,7 +2501,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 19
+    }
   },
   "item_equip_t3_parts_tundra01_body_01": {
     "level": 50,
@@ -2371,7 +2555,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 31
+    }
   },
   "item_equip_t3_parts_tundra01_body_02": {
     "level": 50,
@@ -2421,7 +2609,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 31
+    }
   },
   "item_equip_t3_parts_tundra01_edc_01": {
     "level": 50,
@@ -2465,7 +2657,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 39
+    }
   },
   "item_equip_t3_parts_tundra01_edc_02": {
     "level": 50,
@@ -2509,7 +2705,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 39
+    }
   },
   "item_equip_t3_parts_tundra01_edc_03": {
     "level": 50,
@@ -2553,7 +2753,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 39
+    }
   },
   "item_equip_t3_parts_tundra01_edc_04": {
     "level": 50,
@@ -2597,7 +2801,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 39
+    }
   },
   "item_equip_t3_parts_tundra01_hand_01": {
     "level": 50,
@@ -2647,7 +2855,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 33
+    }
   },
   "item_equip_t3_parts_tundra01_hand_02": {
     "level": 50,
@@ -2697,7 +2909,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 33
+    }
   },
   "item_equip_t3_suit_agi01_body_01": {
     "level": 50,
@@ -2751,7 +2967,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 29
+    }
   },
   "item_equip_t3_suit_agi01_edc_01": {
     "level": 50,
@@ -2805,7 +3025,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 37
+    }
   },
   "item_equip_t3_suit_agi01_edc_02": {
     "level": 50,
@@ -2859,7 +3083,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 37
+    }
   },
   "item_equip_t3_suit_agi01_edc_03": {
     "level": 50,
@@ -2913,7 +3141,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 37
+    }
   },
   "item_equip_t3_suit_agi01_hand_01": {
     "level": 50,
@@ -2967,7 +3199,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 32
+    }
   },
   "item_equip_t3_suit_atk01_body_01": {
     "level": 50,
@@ -3021,7 +3257,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 28
+    }
   },
   "item_equip_t3_suit_atk01_body_02": {
     "level": 50,
@@ -3075,7 +3315,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 28
+    }
   },
   "item_equip_t3_suit_atk01_body_03": {
     "level": 50,
@@ -3129,7 +3373,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 28
+    }
   },
   "item_equip_t3_suit_atk01_body_04": {
     "level": 50,
@@ -3183,7 +3431,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 28
+    }
   },
   "item_equip_t3_suit_atk01_edc_01": {
     "level": 50,
@@ -3237,7 +3489,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 34
+    }
   },
   "item_equip_t3_suit_atk01_edc_02": {
     "level": 50,
@@ -3291,7 +3547,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 34
+    }
   },
   "item_equip_t3_suit_atk01_edc_03": {
     "level": 50,
@@ -3345,7 +3605,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 34
+    }
   },
   "item_equip_t3_suit_atk01_edc_04": {
     "level": 50,
@@ -3399,7 +3663,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 34
+    }
   },
   "item_equip_t3_suit_atk01_edc_05": {
     "level": 50,
@@ -3453,7 +3721,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 35
+    }
   },
   "item_equip_t3_suit_atk01_edc_06": {
     "level": 50,
@@ -3507,7 +3779,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 35
+    }
   },
   "item_equip_t3_suit_atk01_hand_01": {
     "level": 50,
@@ -3561,7 +3837,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 31
+    }
   },
   "item_equip_t3_suit_str01_body_01": {
     "level": 50,
@@ -3615,7 +3895,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 29
+    }
   },
   "item_equip_t3_suit_str01_edc_01": {
     "level": 50,
@@ -3669,7 +3953,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 35
+    }
   },
   "item_equip_t3_suit_str01_edc_02": {
     "level": 50,
@@ -3723,7 +4011,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 35
+    }
   },
   "item_equip_t3_suit_str01_hand_01": {
     "level": 50,
@@ -3777,7 +4069,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 32
+    }
   },
   "item_equip_t3_suit_str01_hand_02": {
     "level": 50,
@@ -3831,7 +4127,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 32
+    }
   },
   "item_equip_t3_suit_usp01_body_01": {
     "level": 50,
@@ -3884,7 +4184,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 29
+    }
   },
   "item_equip_t3_suit_usp01_body_02": {
     "level": 50,
@@ -3937,7 +4241,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 29
+    }
   },
   "item_equip_t3_suit_usp01_edc_01": {
     "level": 50,
@@ -3990,7 +4298,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 36
+    }
   },
   "item_equip_t3_suit_usp01_edc_02": {
     "level": 50,
@@ -4043,7 +4355,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 36
+    }
   },
   "item_equip_t3_suit_usp01_edc_03": {
     "level": 50,
@@ -4096,7 +4412,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 36
+    }
   },
   "item_equip_t3_suit_usp01_hand_01": {
     "level": 50,
@@ -4149,7 +4469,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 32
+    }
   },
   "item_equip_t3_suit_will01_body_01": {
     "level": 50,
@@ -4203,7 +4527,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 30
+    }
   },
   "item_equip_t3_suit_will01_edc_01": {
     "level": 50,
@@ -4257,7 +4585,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 38
+    }
   },
   "item_equip_t3_suit_will01_edc_02": {
     "level": 50,
@@ -4311,7 +4643,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 38
+    }
   },
   "item_equip_t3_suit_will01_hand_01": {
     "level": 50,
@@ -4365,7 +4701,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 33
+    }
   },
   "item_equip_t3_suit_wisd01_body_01": {
     "level": 50,
@@ -4419,7 +4759,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 30
+    }
   },
   "item_equip_t3_suit_wisd01_body_02": {
     "level": 50,
@@ -4473,7 +4817,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 30
+    }
   },
   "item_equip_t3_suit_wisd01_edc_01": {
     "level": 50,
@@ -4527,7 +4875,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 38
+    }
   },
   "item_equip_t3_suit_wisd01_edc_02": {
     "level": 50,
@@ -4575,7 +4927,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 38
+    }
   },
   "item_equip_t3_suit_wisd01_hand_01": {
     "level": 50,
@@ -4629,7 +4985,11 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "level",
+      "level": 33
+    }
   },
   "item_equip_t4_parts_wuling00_body_01": {
     "level": 60,
@@ -4731,7 +5091,10 @@ export const equipment = {
           "amount": 2
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "default"
+    }
   },
   "item_equip_t4_parts_wuling00_body_02": {
     "level": 60,
@@ -4833,7 +5196,10 @@ export const equipment = {
           "amount": 2
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "default"
+    }
   },
   "item_equip_t4_parts_wuling00_body_03": {
     "level": 60,
@@ -4935,7 +5301,10 @@ export const equipment = {
           "amount": 2
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "default"
+    }
   },
   "item_equip_t4_parts_wuling00_body_04": {
     "level": 60,
@@ -5037,7 +5406,10 @@ export const equipment = {
           "amount": 2
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "default"
+    }
   },
   "item_equip_t4_parts_wuling00_body_05": {
     "level": 60,
@@ -5139,7 +5511,10 @@ export const equipment = {
           "amount": 2
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "default"
+    }
   },
   "item_equip_t4_parts_wuling00_body_06": {
     "level": 60,
@@ -5241,7 +5616,10 @@ export const equipment = {
           "amount": 2
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "default"
+    }
   },
   "item_equip_t4_parts_wuling00_body_07": {
     "level": 60,
@@ -5343,7 +5721,10 @@ export const equipment = {
           "amount": 2
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "default"
+    }
   },
   "item_equip_t4_parts_wuling00_edc_01": {
     "level": 60,
@@ -5445,7 +5826,10 @@ export const equipment = {
           "amount": 2
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "default"
+    }
   },
   "item_equip_t4_parts_wuling00_edc_02": {
     "level": 60,
@@ -5547,7 +5931,10 @@ export const equipment = {
           "amount": 2
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "default"
+    }
   },
   "item_equip_t4_parts_wuling00_edc_03": {
     "level": 60,
@@ -5649,7 +6036,10 @@ export const equipment = {
           "amount": 2
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "default"
+    }
   },
   "item_equip_t4_parts_wuling00_edc_04": {
     "level": 60,
@@ -5751,7 +6141,10 @@ export const equipment = {
           "amount": 2
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "default"
+    }
   },
   "item_equip_t4_parts_wuling00_edc_05": {
     "level": 60,
@@ -5853,7 +6246,10 @@ export const equipment = {
           "amount": 2
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "default"
+    }
   },
   "item_equip_t4_parts_wuling00_edc_06": {
     "level": 60,
@@ -5955,7 +6351,10 @@ export const equipment = {
           "amount": 2
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "default"
+    }
   },
   "item_equip_t4_parts_wuling00_edc_07": {
     "level": 60,
@@ -6057,7 +6456,10 @@ export const equipment = {
           "amount": 2
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "default"
+    }
   },
   "item_equip_t4_parts_wuling00_hand_01": {
     "level": 60,
@@ -6159,7 +6561,10 @@ export const equipment = {
           "amount": 2
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "default"
+    }
   },
   "item_equip_t4_parts_wuling00_hand_02": {
     "level": 60,
@@ -6261,7 +6666,10 @@ export const equipment = {
           "amount": 2
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "default"
+    }
   },
   "item_equip_t4_parts_wuling00_hand_03": {
     "level": 60,
@@ -6363,7 +6771,10 @@ export const equipment = {
           "amount": 2
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "default"
+    }
   },
   "item_equip_t4_parts_wuling00_hand_04": {
     "level": 60,
@@ -6465,7 +6876,10 @@ export const equipment = {
           "amount": 2
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "default"
+    }
   },
   "item_equip_t4_parts_wuling00_hand_05": {
     "level": 60,
@@ -6567,7 +6981,10 @@ export const equipment = {
           "amount": 2
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "default"
+    }
   },
   "item_equip_t4_parts_wuling00_hand_06": {
     "level": 60,
@@ -6669,7 +7086,10 @@ export const equipment = {
           "amount": 2
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "default"
+    }
   },
   "item_equip_t4_parts_wuling00_hand_07": {
     "level": 60,
@@ -6771,7 +7191,10 @@ export const equipment = {
           "amount": 2
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "default"
+    }
   },
   "item_equip_t4_parts_wuling01_body_01": {
     "level": 70,
@@ -6847,7 +7270,15 @@ export const equipment = {
           "amount": 5
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "domainShop",
+      "channelId": "domainshop_channel_map02_1",
+      "level": 3,
+      "price": 80000,
+      "currency": "item_domain_jinlong_coupon"
+    },
+    "url": "https://oem.re/0MqZTFI"
   },
   "item_equip_t4_parts_wuling01_body_02": {
     "level": 70,
@@ -6923,7 +7354,15 @@ export const equipment = {
           "amount": 5
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "domainShop",
+      "channelId": "domainshop_channel_map02_1",
+      "level": 3,
+      "price": 80000,
+      "currency": "item_domain_jinlong_coupon"
+    },
+    "url": "https://oem.re/0MqZTFI"
   },
   "item_equip_t4_parts_wuling01_edc_01": {
     "level": 70,
@@ -7011,7 +7450,15 @@ export const equipment = {
           "amount": 5
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "domainShop",
+      "channelId": "domainshop_channel_map02_1",
+      "level": 1,
+      "price": 5000,
+      "currency": "item_domain_jinlong_coupon"
+    },
+    "url": "https://oem.re/0MqZTFI"
   },
   "item_equip_t4_parts_wuling01_edc_02": {
     "level": 70,
@@ -7099,7 +7546,15 @@ export const equipment = {
           "amount": 5
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "domainShop",
+      "channelId": "domainshop_channel_map02_1",
+      "level": 1,
+      "price": 5000,
+      "currency": "item_domain_jinlong_coupon"
+    },
+    "url": "https://oem.re/0MqZTFI"
   },
   "item_equip_t4_parts_wuling01_edc_03": {
     "level": 70,
@@ -7187,7 +7642,15 @@ export const equipment = {
           "amount": 5
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "domainShop",
+      "channelId": "domainshop_channel_map02_1",
+      "level": 1,
+      "price": 5000,
+      "currency": "item_domain_jinlong_coupon"
+    },
+    "url": "https://oem.re/0MqZTFI"
   },
   "item_equip_t4_parts_wuling01_edc_04": {
     "level": 70,
@@ -7275,7 +7738,15 @@ export const equipment = {
           "amount": 5
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "domainShop",
+      "channelId": "domainshop_channel_map02_1",
+      "level": 1,
+      "price": 5000,
+      "currency": "item_domain_jinlong_coupon"
+    },
+    "url": "https://oem.re/0MqZTFI"
   },
   "item_equip_t4_parts_wuling01_hand_01": {
     "level": 70,
@@ -7351,7 +7822,15 @@ export const equipment = {
           "amount": 5
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "domainShop",
+      "channelId": "domainshop_channel_map02_1",
+      "level": 3,
+      "price": 80000,
+      "currency": "item_domain_jinlong_coupon"
+    },
+    "url": "https://oem.re/0MqZTFI"
   },
   "item_equip_t4_parts_wuling01_hand_02": {
     "level": 70,
@@ -7427,7 +7906,15 @@ export const equipment = {
           "amount": 5
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "domainShop",
+      "channelId": "domainshop_channel_map02_1",
+      "level": 3,
+      "price": 80000,
+      "currency": "item_domain_jinlong_coupon"
+    },
+    "url": "https://oem.re/0MqZTFI"
   },
   "item_equip_t4_parts_wuling02_body_01": {
     "level": 70,
@@ -7479,7 +7966,13 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "shop",
+      "shopId": "shop_trstar_1",
+      "price": 1,
+      "currency": "item_collection_trstar"
+    }
   },
   "item_equip_t4_parts_wuling02_body_02": {
     "level": 70,
@@ -7531,7 +8024,13 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "shop",
+      "shopId": "shop_trstar_1",
+      "price": 1,
+      "currency": "item_collection_trstar"
+    }
   },
   "item_equip_t4_parts_wuling02_body_03": {
     "level": 70,
@@ -7583,7 +8082,13 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "shop",
+      "shopId": "shop_trstar_1",
+      "price": 1,
+      "currency": "item_collection_trstar"
+    }
   },
   "item_equip_t4_parts_wuling02_body_04": {
     "level": 70,
@@ -7635,7 +8140,13 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "shop",
+      "shopId": "shop_trstar_1",
+      "price": 1,
+      "currency": "item_collection_trstar"
+    }
   },
   "item_equip_t4_parts_wuling02_body_05": {
     "level": 70,
@@ -7687,7 +8198,13 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "shop",
+      "shopId": "shop_trstar_1",
+      "price": 1,
+      "currency": "item_collection_trstar"
+    }
   },
   "item_equip_t4_parts_wuling02_body_06": {
     "level": 70,
@@ -7739,7 +8256,13 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "shop",
+      "shopId": "shop_trstar_1",
+      "price": 1,
+      "currency": "item_collection_trstar"
+    }
   },
   "item_equip_t4_parts_wuling02_edc_01": {
     "level": 70,
@@ -7791,7 +8314,13 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "shop",
+      "shopId": "shop_trstar_1",
+      "price": 1,
+      "currency": "item_collection_trstar"
+    }
   },
   "item_equip_t4_parts_wuling02_edc_02": {
     "level": 70,
@@ -7843,7 +8372,13 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "shop",
+      "shopId": "shop_trstar_1",
+      "price": 1,
+      "currency": "item_collection_trstar"
+    }
   },
   "item_equip_t4_parts_wuling02_edc_03": {
     "level": 70,
@@ -7895,7 +8430,13 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "shop",
+      "shopId": "shop_trstar_1",
+      "price": 1,
+      "currency": "item_collection_trstar"
+    }
   },
   "item_equip_t4_parts_wuling02_hand_01": {
     "level": 70,
@@ -7947,7 +8488,13 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "shop",
+      "shopId": "shop_trstar_1",
+      "price": 1,
+      "currency": "item_collection_trstar"
+    }
   },
   "item_equip_t4_parts_wuling02_hand_02": {
     "level": 70,
@@ -7999,7 +8546,13 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "shop",
+      "shopId": "shop_trstar_1",
+      "price": 1,
+      "currency": "item_collection_trstar"
+    }
   },
   "item_equip_t4_parts_wuling02_hand_03": {
     "level": 70,
@@ -8051,7 +8604,13 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "shop",
+      "shopId": "shop_trstar_1",
+      "price": 1,
+      "currency": "item_collection_trstar"
+    }
   },
   "item_equip_t4_parts_wuling02_hand_04": {
     "level": 70,
@@ -8103,7 +8662,13 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "shop",
+      "shopId": "shop_trstar_1",
+      "price": 1,
+      "currency": "item_collection_trstar"
+    }
   },
   "item_equip_t4_parts_wuling02_hand_05": {
     "level": 70,
@@ -8155,7 +8720,13 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "shop",
+      "shopId": "shop_trstar_1",
+      "price": 1,
+      "currency": "item_collection_trstar"
+    }
   },
   "item_equip_t4_parts_wuling02_hand_06": {
     "level": 70,
@@ -8207,7 +8778,13 @@ export const equipment = {
           "amount": 50
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "shop",
+      "shopId": "shop_trstar_1",
+      "price": 1,
+      "currency": "item_collection_trstar"
+    }
   },
   "item_equip_t4_suit_atb01_body_01": {
     "level": 70,
@@ -8310,6 +8887,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0ubaIIO"
   },
   "item_equip_t4_suit_atb01_body_02": {
@@ -8413,6 +8993,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0ubaIIO"
   },
   "item_equip_t4_suit_atb01_body_03": {
@@ -8516,6 +9099,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0ubaIIO"
   },
   "item_equip_t4_suit_atb01_body_04": {
@@ -8619,6 +9205,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0adp8l6"
   },
   "item_equip_t4_suit_atb01_body_05": {
@@ -8710,6 +9299,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/1aPV20g"
   },
   "item_equip_t4_suit_atb01_body_06": {
@@ -8777,6 +9369,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0NCzqQH"
   },
   "item_equip_t4_suit_atb01_body_07": {
@@ -8844,6 +9439,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/028mG6k"
   },
   "item_equip_t4_suit_atb01_edc_01": {
@@ -8947,6 +9545,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0ubaIIO"
   },
   "item_equip_t4_suit_atb01_edc_02": {
@@ -9050,6 +9651,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0adp8l6"
   },
   "item_equip_t4_suit_atb01_edc_03": {
@@ -9131,6 +9735,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0JjtRDB"
   },
   "item_equip_t4_suit_atb01_edc_04": {
@@ -9234,6 +9841,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0adp8l6"
   },
   "item_equip_t4_suit_atb01_edc_05": {
@@ -9315,6 +9925,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0JjtRDB"
   },
   "item_equip_t4_suit_atb01_edc_06": {
@@ -9394,6 +10007,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0PPNGEr"
   },
   "item_equip_t4_suit_atb01_edc_07": {
@@ -9461,6 +10077,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0NCzqQH"
   },
   "item_equip_t4_suit_atb01_edc_08": {
@@ -9528,6 +10147,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/028mG6k"
   },
   "item_equip_t4_suit_atb01_hand_01": {
@@ -9631,6 +10253,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0ubaIIO"
   },
   "item_equip_t4_suit_atb01_hand_02": {
@@ -9722,6 +10347,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0hN2HgW"
   },
   "item_equip_t4_suit_atb01_hand_03": {
@@ -9801,6 +10429,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0PPNGEr"
   },
   "item_equip_t4_suit_atb01_hand_04": {
@@ -9868,7 +10499,10 @@ export const equipment = {
         }
       ]
     ],
-    "url": "https://oem.re/028mG6k"
+    "obtain": {
+      "type": "map"
+    },
+    "url": "https://oem.re/0NCzqQH"
   },
   "item_equip_t4_suit_atb01_hand_05": {
     "level": 70,
@@ -9935,6 +10569,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/028mG6k"
   },
   "item_equip_t4_suit_atk02_body_01": {
@@ -10038,6 +10675,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0JuaamP"
   },
   "item_equip_t4_suit_atk02_body_02": {
@@ -10129,6 +10769,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0hN2HgW"
   },
   "item_equip_t4_suit_atk02_body_03": {
@@ -10220,6 +10863,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0hN2HgW"
   },
   "item_equip_t4_suit_atk02_body_04": {
@@ -10323,6 +10969,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0JuaamP"
   },
   "item_equip_t4_suit_atk02_body_05": {
@@ -10390,6 +11039,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/17LK3My"
   },
   "item_equip_t4_suit_atk02_edc_01": {
@@ -10493,6 +11145,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0JuaamP"
   },
   "item_equip_t4_suit_atk02_edc_02": {
@@ -10584,6 +11239,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0hN2HgW"
   },
   "item_equip_t4_suit_atk02_edc_03": {
@@ -10675,6 +11333,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0hN2HgW"
   },
   "item_equip_t4_suit_atk02_edc_04": {
@@ -10777,7 +11438,15 @@ export const equipment = {
           "amount": 5
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "domainShop",
+      "channelId": "domainshop_channel_map02_1",
+      "level": 2,
+      "price": 5000,
+      "currency": "item_domain_jinlong_coupon"
+    },
+    "url": "https://oem.re/0MqZTFI"
   },
   "item_equip_t4_suit_atk02_edc_05": {
     "level": 70,
@@ -10879,7 +11548,15 @@ export const equipment = {
           "amount": 5
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "domainShop",
+      "channelId": "domainshop_channel_map02_1",
+      "level": 2,
+      "price": 5000,
+      "currency": "item_domain_jinlong_coupon"
+    },
+    "url": "https://oem.re/0MqZTFI"
   },
   "item_equip_t4_suit_atk02_edc_06": {
     "level": 70,
@@ -10946,6 +11623,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/17LK3My"
   },
   "item_equip_t4_suit_atk02_hand_01": {
@@ -11049,6 +11729,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0JuaamP"
   },
   "item_equip_t4_suit_atk02_hand_02": {
@@ -11152,6 +11835,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0JuaamP"
   },
   "item_equip_t4_suit_atk02_hand_03": {
@@ -11219,6 +11905,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/17LK3My"
   },
   "item_equip_t4_suit_attri01_body_01": {
@@ -11322,6 +12011,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0KEz0NC"
   },
   "item_equip_t4_suit_attri01_body_02": {
@@ -11425,6 +12117,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0KEz0NC"
   },
   "item_equip_t4_suit_attri01_body_03": {
@@ -11528,6 +12223,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0KEz0NC"
   },
   "item_equip_t4_suit_attri01_body_04": {
@@ -11631,6 +12329,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0mCv8JR"
   },
   "item_equip_t4_suit_attri01_body_05": {
@@ -11722,6 +12423,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/1aPV20g"
   },
   "item_equip_t4_suit_attri01_edc_02": {
@@ -11801,6 +12505,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/047kLHQ"
   },
   "item_equip_t4_suit_attri01_edc_03": {
@@ -11904,6 +12611,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0KEz0NC"
   },
   "item_equip_t4_suit_attri01_edc_04": {
@@ -12007,6 +12717,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0KEz0NC"
   },
   "item_equip_t4_suit_attri01_edc_05": {
@@ -12110,6 +12823,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0mCv8JR"
   },
   "item_equip_t4_suit_attri01_edc_06": {
@@ -12212,7 +12928,15 @@ export const equipment = {
           "amount": 5
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "domainShop",
+      "channelId": "domainshop_channel_map02_1",
+      "level": 1,
+      "price": 5000,
+      "currency": "item_domain_jinlong_coupon"
+    },
+    "url": "https://oem.re/0MqZTFI"
   },
   "item_equip_t4_suit_attri01_edc_07": {
     "level": 70,
@@ -12303,6 +13027,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/1aPV20g"
   },
   "item_equip_t4_suit_attri01_hand_01": {
@@ -12394,6 +13121,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/1aPV20g"
   },
   "item_equip_t4_suit_attri01_hand_02": {
@@ -12485,6 +13215,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/1aPV20g"
   },
   "item_equip_t4_suit_attri01_hand_03": {
@@ -12564,6 +13297,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/047kLHQ"
   },
   "item_equip_t4_suit_burst01_body_01": {
@@ -12668,6 +13404,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/1b0BkJu"
   },
   "item_equip_t4_suit_burst01_body_02": {
@@ -12736,6 +13475,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0skdX7F"
   },
   "item_equip_t4_suit_burst01_body_03": {
@@ -12804,6 +13546,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0skdX7F"
   },
   "item_equip_t4_suit_burst01_edc_01": {
@@ -12908,6 +13653,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/1b0BkJu"
   },
   "item_equip_t4_suit_burst01_edc_02": {
@@ -13012,6 +13760,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/1b0BkJu"
   },
   "item_equip_t4_suit_burst01_edc_03": {
@@ -13080,6 +13831,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0skdX7F"
   },
   "item_equip_t4_suit_burst01_hand_01": {
@@ -13184,6 +13938,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/1b0BkJu"
   },
   "item_equip_t4_suit_burst01_hand_02": {
@@ -13252,6 +14009,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0skdX7F"
   },
   "item_equip_t4_suit_combo_cd01_body_01": {
@@ -13332,6 +14092,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/04lAVU4"
   },
   "item_equip_t4_suit_combo_cd01_body_02": {
@@ -13412,6 +14175,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0PPNGEr"
   },
   "item_equip_t4_suit_combo_cd01_edc_01": {
@@ -13492,6 +14258,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/04lAVU4"
   },
   "item_equip_t4_suit_combo_cd01_edc_02": {
@@ -13572,6 +14341,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/04lAVU4"
   },
   "item_equip_t4_suit_combo_cd01_edc_03": {
@@ -13652,6 +14424,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0ojmwhM"
   },
   "item_equip_t4_suit_combo_cd01_edc_04": {
@@ -13732,6 +14507,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0AvUSn4"
   },
   "item_equip_t4_suit_combo_cd01_hand_01": {
@@ -13812,6 +14590,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/04lAVU4"
   },
   "item_equip_t4_suit_combo_cd01_hand_02": {
@@ -13892,6 +14673,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0PPNGEr"
   },
   "item_equip_t4_suit_criti01_body_01": {
@@ -13997,6 +14781,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0O8Wj6w"
   },
   "item_equip_t4_suit_criti01_body_02": {
@@ -14102,6 +14889,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0O8Wj6w"
   },
   "item_equip_t4_suit_criti01_body_03": {
@@ -14207,6 +14997,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0O8Wj6w"
   },
   "item_equip_t4_suit_criti01_body_04": {
@@ -14311,7 +15104,15 @@ export const equipment = {
           "amount": 5
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "domainShop",
+      "channelId": "domainshop_channel_map02_1",
+      "level": 2,
+      "price": 5000,
+      "currency": "item_domain_jinlong_coupon"
+    },
+    "url": "https://oem.re/0MqZTFI"
   },
   "item_equip_t4_suit_criti01_body_06": {
     "level": 70,
@@ -14404,6 +15205,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0JjtRDB"
   },
   "item_equip_t4_suit_criti01_edc_01": {
@@ -14508,7 +15312,15 @@ export const equipment = {
           "amount": 5
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "domainShop",
+      "channelId": "domainshop_channel_map02_1",
+      "level": 2,
+      "price": 5000,
+      "currency": "item_domain_jinlong_coupon"
+    },
+    "url": "https://oem.re/0MqZTFI"
   },
   "item_equip_t4_suit_criti01_edc_02": {
     "level": 70,
@@ -14612,7 +15424,15 @@ export const equipment = {
           "amount": 5
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "domainShop",
+      "channelId": "domainshop_channel_map02_1",
+      "level": 2,
+      "price": 5000,
+      "currency": "item_domain_jinlong_coupon"
+    },
+    "url": "https://oem.re/0MqZTFI"
   },
   "item_equip_t4_suit_criti01_edc_03": {
     "level": 70,
@@ -14716,7 +15536,15 @@ export const equipment = {
           "amount": 5
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "domainShop",
+      "channelId": "domainshop_channel_map02_1",
+      "level": 2,
+      "price": 5000,
+      "currency": "item_domain_jinlong_coupon"
+    },
+    "url": "https://oem.re/0MqZTFI"
   },
   "item_equip_t4_suit_criti01_edc_04": {
     "level": 70,
@@ -14821,6 +15649,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0adp8l6"
   },
   "item_equip_t4_suit_criti01_edc_05": {
@@ -14925,7 +15756,15 @@ export const equipment = {
           "amount": 5
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "domainShop",
+      "channelId": "domainshop_channel_map02_1",
+      "level": 2,
+      "price": 5000,
+      "currency": "item_domain_jinlong_coupon"
+    },
+    "url": "https://oem.re/0MqZTFI"
   },
   "item_equip_t4_suit_criti01_edc_06": {
     "level": 70,
@@ -15018,6 +15857,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0JjtRDB"
   },
   "item_equip_t4_suit_criti01_hand_01": {
@@ -15123,6 +15965,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0O8Wj6w"
   },
   "item_equip_t4_suit_criti01_hand_02": {
@@ -15228,6 +16073,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0adp8l6"
   },
   "item_equip_t4_suit_criti01_hand_03": {
@@ -15333,6 +16181,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0O8Wj6w"
   },
   "item_equip_t4_suit_criti01_hand_04": {
@@ -15426,6 +16277,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0JjtRDB"
   },
   "item_equip_t4_suit_crush_fracture_body_01": {
@@ -15506,6 +16360,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/05bID7X"
   },
   "item_equip_t4_suit_crush_fracture_body_02": {
@@ -15586,6 +16443,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0AvUSn4"
   },
   "item_equip_t4_suit_crush_fracture_edc_01": {
@@ -15666,6 +16526,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/05bID7X"
   },
   "item_equip_t4_suit_crush_fracture_edc_02": {
@@ -15746,6 +16609,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0AvUSn4"
   },
   "item_equip_t4_suit_crush_fracture_hand_01": {
@@ -15826,6 +16692,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/05bID7X"
   },
   "item_equip_t4_suit_crush_fracture_hand_02": {
@@ -15906,6 +16775,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0AvUSn4"
   },
   "item_equip_t4_suit_expend_spell01_body_02": {
@@ -15986,6 +16858,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0ojmwhM"
   },
   "item_equip_t4_suit_expend_spell01_edc_02": {
@@ -16066,6 +16941,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0ojmwhM"
   },
   "item_equip_t4_suit_expend_spell01_hand_02": {
@@ -16146,6 +17024,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0ojmwhM"
   },
   "item_equip_t4_suit_fire_natr01_body_01": {
@@ -16251,6 +17132,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0VHBT5t"
   },
   "item_equip_t4_suit_fire_natr01_body_02": {
@@ -16343,7 +17227,15 @@ export const equipment = {
           "amount": 5
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "domainShop",
+      "channelId": "domainshop_channel_map02_1",
+      "level": 3,
+      "price": 80000,
+      "currency": "item_domain_jinlong_coupon"
+    },
+    "url": "https://oem.re/0MqZTFI"
   },
   "item_equip_t4_suit_fire_natr01_edc_01": {
     "level": 70,
@@ -16448,6 +17340,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0VHBT5t"
   },
   "item_equip_t4_suit_fire_natr01_edc_02": {
@@ -16543,6 +17438,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0VHBT5t"
   },
   "item_equip_t4_suit_fire_natr01_edc_03": {
@@ -16647,7 +17545,15 @@ export const equipment = {
           "amount": 5
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "domainShop",
+      "channelId": "domainshop_channel_map02_1",
+      "level": 1,
+      "price": 5000,
+      "currency": "item_domain_jinlong_coupon"
+    },
+    "url": "https://oem.re/0MqZTFI"
   },
   "item_equip_t4_suit_fire_natr01_edc_04": {
     "level": 70,
@@ -16716,6 +17622,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0P5HOCM"
   },
   "item_equip_t4_suit_fire_natr01_hand_01": {
@@ -16808,7 +17717,15 @@ export const equipment = {
           "amount": 5
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "domainShop",
+      "channelId": "domainshop_channel_map02_1",
+      "level": 3,
+      "price": 80000,
+      "currency": "item_domain_jinlong_coupon"
+    },
+    "url": "https://oem.re/0MqZTFI"
   },
   "item_equip_t4_suit_fire_natr01_hand_02": {
     "level": 70,
@@ -16913,6 +17830,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0VHBT5t"
   },
   "item_equip_t4_suit_fire_natr01_hand_03": {
@@ -17018,6 +17938,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0VHBT5t"
   },
   "item_equip_t4_suit_fire_natr01_hand_04": {
@@ -17087,6 +18010,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0P5HOCM"
   },
   "item_equip_t4_suit_heal01_body_01": {
@@ -17191,6 +18117,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/02EJym9"
   },
   "item_equip_t4_suit_heal01_body_02": {
@@ -17295,6 +18224,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/02EJym9"
   },
   "item_equip_t4_suit_heal01_body_03": {
@@ -17363,6 +18295,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0P5HOCM"
   },
   "item_equip_t4_suit_heal01_edc_01": {
@@ -17467,6 +18402,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/02EJym9"
   },
   "item_equip_t4_suit_heal01_edc_02": {
@@ -17548,7 +18486,15 @@ export const equipment = {
           "amount": 5
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "domainShop",
+      "channelId": "domainshop_channel_map02_1",
+      "level": 3,
+      "price": 80000,
+      "currency": "item_domain_jinlong_coupon"
+    },
+    "url": "https://oem.re/0MqZTFI"
   },
   "item_equip_t4_suit_heal01_edc_03": {
     "level": 70,
@@ -17652,6 +18598,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/02EJym9"
   },
   "item_equip_t4_suit_heal01_edc_04": {
@@ -17746,6 +18695,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0kSjuAp"
   },
   "item_equip_t4_suit_heal01_edc_05": {
@@ -17849,7 +18801,15 @@ export const equipment = {
           "amount": 5
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "domainShop",
+      "channelId": "domainshop_channel_map02_1",
+      "level": 1,
+      "price": 5000,
+      "currency": "item_domain_jinlong_coupon"
+    },
+    "url": "https://oem.re/0MqZTFI"
   },
   "item_equip_t4_suit_heal01_hand_01": {
     "level": 70,
@@ -17953,6 +18913,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/02EJym9"
   },
   "item_equip_t4_suit_heal01_hand_02": {
@@ -18057,6 +19020,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0aUrI8p"
   },
   "item_equip_t4_suit_heal01_hand_03": {
@@ -18125,6 +19091,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0P5HOCM"
   },
   "item_equip_t4_suit_phy01_body_01": {
@@ -18216,7 +19185,15 @@ export const equipment = {
           "amount": 5
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "domainShop",
+      "channelId": "domainshop_channel_map02_1",
+      "level": 3,
+      "price": 80000,
+      "currency": "item_domain_jinlong_coupon"
+    },
+    "url": "https://oem.re/0MqZTFI"
   },
   "item_equip_t4_suit_phy01_body_02": {
     "level": 70,
@@ -18320,6 +19297,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0aUrI8p"
   },
   "item_equip_t4_suit_phy01_body_03": {
@@ -18400,6 +19380,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/047kLHQ"
   },
   "item_equip_t4_suit_phy01_body_04": {
@@ -18480,6 +19463,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/05bID7X"
   },
   "item_equip_t4_suit_phy01_edc_01": {
@@ -18561,7 +19547,15 @@ export const equipment = {
           "amount": 5
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "domainShop",
+      "channelId": "domainshop_channel_map02_1",
+      "level": 3,
+      "price": 80000,
+      "currency": "item_domain_jinlong_coupon"
+    },
+    "url": "https://oem.re/0MqZTFI"
   },
   "item_equip_t4_suit_phy01_edc_02": {
     "level": 70,
@@ -18652,7 +19646,15 @@ export const equipment = {
           "amount": 5
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "domainShop",
+      "channelId": "domainshop_channel_map02_1",
+      "level": 3,
+      "price": 80000,
+      "currency": "item_domain_jinlong_coupon"
+    },
+    "url": "https://oem.re/0MqZTFI"
   },
   "item_equip_t4_suit_phy01_edc_03": {
     "level": 70,
@@ -18756,6 +19758,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0aUrI8p"
   },
   "item_equip_t4_suit_phy01_edc_04": {
@@ -18836,6 +19841,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/047kLHQ"
   },
   "item_equip_t4_suit_phy01_hand_01": {
@@ -18940,6 +19948,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0aUrI8p"
   },
   "item_equip_t4_suit_phy01_hand_02": {
@@ -19044,6 +20055,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0aUrI8p"
   },
   "item_equip_t4_suit_phy01_hand_03": {
@@ -19124,6 +20138,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/047kLHQ"
   },
   "item_equip_t4_suit_poise01_body_01": {
@@ -19231,6 +20248,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0kSjuAp"
   },
   "item_equip_t4_suit_poise01_edc_01": {
@@ -19338,6 +20358,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0kSjuAp"
   },
   "item_equip_t4_suit_poise01_edc_02": {
@@ -19445,6 +20468,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0kSjuAp"
   },
   "item_equip_t4_suit_poise01_edc_03": {
@@ -19539,7 +20565,15 @@ export const equipment = {
           "amount": 5
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "domainShop",
+      "channelId": "domainshop_channel_map02_1",
+      "level": 3,
+      "price": 80000,
+      "currency": "item_domain_jinlong_coupon"
+    },
+    "url": "https://oem.re/0MqZTFI"
   },
   "item_equip_t4_suit_poise01_edc_04": {
     "level": 70,
@@ -19633,7 +20667,15 @@ export const equipment = {
           "amount": 5
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "domainShop",
+      "channelId": "domainshop_channel_map02_1",
+      "level": 3,
+      "price": 80000,
+      "currency": "item_domain_jinlong_coupon"
+    },
+    "url": "https://oem.re/0MqZTFI"
   },
   "item_equip_t4_suit_poise01_hand_01": {
     "level": 70,
@@ -19740,6 +20782,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0kSjuAp"
   },
   "item_equip_t4_suit_poise01_hand_02": {
@@ -19834,7 +20879,15 @@ export const equipment = {
           "amount": 5
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "domainShop",
+      "channelId": "domainshop_channel_map02_1",
+      "level": 3,
+      "price": 80000,
+      "currency": "item_domain_jinlong_coupon"
+    },
+    "url": "https://oem.re/0MqZTFI"
   },
   "item_equip_t4_suit_pulse_cryst01_body_01": {
     "level": 70,
@@ -19939,6 +20992,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0mCv8JR"
   },
   "item_equip_t4_suit_pulse_cryst01_body_02": {
@@ -20008,6 +21064,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/17LK3My"
   },
   "item_equip_t4_suit_pulse_cryst01_edc_01": {
@@ -20100,7 +21159,15 @@ export const equipment = {
           "amount": 5
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "domainShop",
+      "channelId": "domainshop_channel_map02_1",
+      "level": 3,
+      "price": 80000,
+      "currency": "item_domain_jinlong_coupon"
+    },
+    "url": "https://oem.re/0MqZTFI"
   },
   "item_equip_t4_suit_pulse_cryst01_edc_02": {
     "level": 70,
@@ -20195,6 +21262,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0mCv8JR"
   },
   "item_equip_t4_suit_pulse_cryst01_edc_03": {
@@ -20277,7 +21347,15 @@ export const equipment = {
           "amount": 5
         }
       ]
-    ]
+    ],
+    "obtain": {
+      "type": "domainShop",
+      "channelId": "domainshop_channel_map02_1",
+      "level": 3,
+      "price": 80000,
+      "currency": "item_domain_jinlong_coupon"
+    },
+    "url": "https://oem.re/0MqZTFI"
   },
   "item_equip_t4_suit_pulse_cryst01_edc_04": {
     "level": 70,
@@ -20346,6 +21424,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0CWQXMV"
   },
   "item_equip_t4_suit_pulse_cryst01_hand_01": {
@@ -20451,6 +21532,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0mCv8JR"
   },
   "item_equip_t4_suit_pulse_cryst01_hand_02": {
@@ -20520,6 +21604,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/17LK3My"
   },
   "item_equip_t4_suit_spellburst_body_01": {
@@ -20588,6 +21675,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0TQF7uk"
   },
   "item_equip_t4_suit_spellburst_edc_01": {
@@ -20656,6 +21746,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0TQF7uk"
   },
   "item_equip_t4_suit_spellburst_hand_01": {
@@ -20724,6 +21817,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0TQF7uk"
   },
   "item_equip_t4_suit_usp02_body_01": {
@@ -20827,6 +21923,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0WoEsSM"
   },
   "item_equip_t4_suit_usp02_body_03": {
@@ -20884,6 +21983,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0nzgEg7"
   },
   "item_equip_t4_suit_usp02_body_04": {
@@ -20951,6 +22053,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0nzgEg7"
   },
   "item_equip_t4_suit_usp02_body_05": {
@@ -21018,6 +22123,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0CWQXMV"
   },
   "item_equip_t4_suit_usp02_body_06": {
@@ -21085,6 +22193,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0CWQXMV"
   },
   "item_equip_t4_suit_usp02_edc_01": {
@@ -21188,6 +22299,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0WoEsSM"
   },
   "item_equip_t4_suit_usp02_edc_02": {
@@ -21291,6 +22405,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0WoEsSM"
   },
   "item_equip_t4_suit_usp02_edc_03": {
@@ -21394,6 +22511,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/1b0BkJu"
   },
   "item_equip_t4_suit_usp02_edc_04": {
@@ -21451,6 +22571,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0nzgEg7"
   },
   "item_equip_t4_suit_usp02_edc_05": {
@@ -21518,6 +22641,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0TQF7uk"
   },
   "item_equip_t4_suit_usp02_edc_06": {
@@ -21585,6 +22711,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0TQF7uk"
   },
   "item_equip_t4_suit_usp02_edc_07": {
@@ -21652,6 +22781,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0CWQXMV"
   },
   "item_equip_t4_suit_usp02_hand_01": {
@@ -21755,6 +22887,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0WoEsSM"
   },
   "item_equip_t4_suit_usp02_hand_02": {
@@ -21858,6 +22993,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0WoEsSM"
   },
   "item_equip_t4_suit_usp02_hand_03": {
@@ -21925,6 +23063,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0nzgEg7"
   },
   "item_equip_t4_suit_usp02_hand_04": {
@@ -21992,6 +23133,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0nzgEg7"
   },
   "item_equip_t4_suit_usp02_hand_05": {
@@ -22059,6 +23203,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0CWQXMV"
   },
   "item_equip_t4_suit_usp02_hand_06": {
@@ -22126,6 +23273,9 @@ export const equipment = {
         }
       ]
     ],
+    "obtain": {
+      "type": "map"
+    },
     "url": "https://oem.re/0NCzqQH"
   }
 };
