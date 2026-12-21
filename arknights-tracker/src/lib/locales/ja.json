@@ -379,7 +379,7 @@
     "blueprintLocation": "装備設計図の場所",
     "blueprintObtain": "装備設計図の入手方法",
     "blueprintUnlockDefault": "装備設計図は初期解放済み",
-    "blueprintUnlockLevel": "権限レベル{level}で解放",
+    "blueprintUnlockLevel": "行動レベル{level}で解放",
     "blueprintUnlockDomainShop": "「{name}」で購入（Lv.{level}）",
     "blueprintUnlockShop": "「{name}」（{area}）で購入",
     "blueprintUnlockShopNoArea": "「{name}」で購入",
