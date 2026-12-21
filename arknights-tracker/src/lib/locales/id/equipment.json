@@ -675,139 +675,177 @@
     "name": "Pelat Redeemer",
     "description": "Dirancang oleh Hongshan Swordmancers dan dirakit oleh AIC. Peralatan ini bisa meningkatkan kemampuan tempur pemakainya.",
     "decoDesc": "Kepingan gear ini adalah simbol untuk menghadapi tantangan di depan. “Tugas ini belum berakhir, dan perjalanannya pun belum tuntas.”",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Redistributor Lembah Jingyu"
   },
   "item_equip_t4_parts_wuling01_body_02": {
     "name": "Armor Redeemer",
     "description": "Dirancang oleh Hongshan Swordmancers dan dirakit oleh AIC. Peralatan ini bisa meningkatkan kemampuan tempur pemakainya.",
     "decoDesc": "Kepingan gear ini adalah simbol untuk menghadapi tantangan di depan. “Tugas ini belum berakhir, dan perjalanannya pun belum tuntas.”",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Redistributor Lembah Jingyu"
   },
   "item_equip_t4_parts_wuling01_edc_01": {
     "name": "Tag Nama Redeemer",
     "description": "Dirancang oleh Hongshan Swordmancers dan dirakit oleh AIC. Peralatan ini bisa meningkatkan kemampuan tempur pemakainya.",
     "decoDesc": "Kepingan gear ini adalah simbol untuk menghadapi tantangan di depan. “Tugas ini belum berakhir, dan perjalanannya pun belum tuntas.”",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Redistributor Lembah Jingyu"
   },
   "item_equip_t4_parts_wuling01_edc_02": {
     "name": "Tag Nama Redeemer T1",
     "description": "Dirancang oleh Hongshan Swordmancers dan dirakit oleh AIC. Peralatan ini bisa meningkatkan kemampuan tempur pemakainya.",
     "decoDesc": "Kepingan gear ini adalah simbol untuk menghadapi tantangan di depan. “Tugas ini belum berakhir, dan perjalanannya pun belum tuntas.”",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Redistributor Lembah Jingyu"
   },
   "item_equip_t4_parts_wuling01_edc_03": {
     "name": "Segel Redeemer",
     "description": "Dirancang oleh Hongshan Swordmancers dan dirakit oleh AIC. Peralatan ini bisa meningkatkan kemampuan tempur pemakainya.",
     "decoDesc": "Kepingan gear ini adalah simbol untuk menghadapi tantangan di depan. “Tugas ini belum berakhir, dan perjalanannya pun belum tuntas.”",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Redistributor Lembah Jingyu"
   },
   "item_equip_t4_parts_wuling01_edc_04": {
     "name": "Segel Redeemer T1",
     "description": "Dirancang oleh Hongshan Swordmancers dan dirakit oleh AIC. Peralatan ini bisa meningkatkan kemampuan tempur pemakainya.",
     "decoDesc": "Kepingan gear ini adalah simbol untuk menghadapi tantangan di depan. “Tugas ini belum berakhir, dan perjalanannya pun belum tuntas.”",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Redistributor Lembah Jingyu"
   },
   "item_equip_t4_parts_wuling01_hand_01": {
     "name": "Sarung Tangan Redeemer",
     "description": "Dirancang oleh Hongshan Swordmancers dan dirakit oleh AIC. Peralatan ini bisa meningkatkan kemampuan tempur pemakainya.",
     "decoDesc": "Kepingan gear ini adalah simbol untuk menghadapi tantangan di depan. “Tugas ini belum berakhir, dan perjalanannya pun belum tuntas.”",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Redistributor Lembah Jingyu"
   },
   "item_equip_t4_parts_wuling01_hand_02": {
     "name": "Pelindung Tangan Redeemer",
     "description": "Dirancang oleh Hongshan Swordmancers dan dirakit oleh AIC. Peralatan ini bisa meningkatkan kemampuan tempur pemakainya.",
     "decoDesc": "Kepingan gear ini adalah simbol untuk menghadapi tantangan di depan. “Tugas ini belum berakhir, dan perjalanannya pun belum tuntas.”",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Redistributor Lembah Jingyu"
   },
   "item_equip_t4_parts_wuling02_body_01": {
     "name": "Armor Berat Penjelajah Celah",
     "description": "Dirancang oleh Hongshan Swordmancers dan dirakit oleh AIC. Peralatan ini bisa meningkatkan kemampuan tempur pemakainya.",
     "decoDesc": "Biro Swordmancers merancang set peralatan khusus ini untuk para petarung yang sering menjalankan misi di area yang sangat berbahaya. \n“Untuk menyusuri celah besar, aku mengenakan setelan berbahan giok.”",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Bursa Talosite",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_body_02": {
     "name": "Armor Ringan Penjelajah Celah",
     "description": "Dirancang oleh Hongshan Swordmancers dan dirakit oleh AIC. Peralatan ini bisa meningkatkan kemampuan tempur pemakainya.",
     "decoDesc": "Biro Swordmancers merancang set peralatan khusus ini untuk para petarung yang sering menjalankan misi di area yang sangat berbahaya. \n“Saat kutatap musim dingin, pertanda kematian pun tampak sangat jelas.”",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Bursa Talosite",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_body_03": {
     "name": "Armor Baja Penjelajah Celah",
     "description": "Dirancang oleh Hongshan Swordmancers dan dirakit oleh AIC. Peralatan ini bisa meningkatkan kemampuan tempur pemakainya.",
     "decoDesc": "Biro Swordmancer merancang set peralatan khusus ini untuk para petarung yang sering mendatangi area yang sangat berbahaya untuk menjalankan berbagai misi. “Kugenggam lilin yang menyala untuk bersiap menyambut fajar.”",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Bursa Talosite",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_body_04": {
     "name": "Seragam Terusan Penjelajah Celah",
     "description": "Dirancang oleh Hongshan Swordmancers dan dirakit oleh AIC. Peralatan ini bisa meningkatkan kemampuan tempur pemakainya.",
     "decoDesc": "Biro Swordmancer merancang set peralatan khusus ini untuk para petarung yang sering mendatangi area yang sangat berbahaya untuk menjalankan berbagai misi. “Kutulis buku dan gulungan untuk mengungkap rahasia surga.”",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Bursa Talosite",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_body_05": {
     "name": "Pelat BRT Penjelajah Celah",
     "description": "Dirancang oleh Hongshan Swordmancers dan dirakit oleh AIC. Peralatan ini bisa meningkatkan kemampuan tempur pemakainya.",
     "decoDesc": "Biro Swordmancer merancang set peralatan khusus ini untuk para petarung yang sering menjalankan misi di area yang sangat berbahaya. \n“Kubakar tubuhku layaknya tungku, demi menerangi kegelapan.”",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Bursa Talosite",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_body_06": {
     "name": "Armor RGN Penjelajah Celah",
     "description": "Dirancang oleh Hongshan Swordmancers dan dirakit oleh AIC. Peralatan ini bisa meningkatkan kemampuan tempur pemakainya.",
     "decoDesc": "Biro Swordmancer merancang set peralatan khusus ini untuk para petarung yang sering menjalankan misi di area yang sangat berbahaya. \n“Kudaki puncak-puncak terjal, dan kukumpulkan kabut serta awan yang berarak.”",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Bursa Talosite",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_edc_01": {
     "name": "Lempeng Armor Penjelajah Celah",
     "description": "Dirancang oleh Hongshan Swordmancers dan dirakit oleh AIC. Peralatan ini bisa meningkatkan kemampuan tempur pemakainya.",
     "decoDesc": "Biro Swordmancers merancang set peralatan khusus ini untuk para petarung yang sering menjalankan misi di area yang sangat berbahaya. \n“Akan kupahat batu ini dan kuukir nisanku.”",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Bursa Talosite",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_edc_02": {
     "name": "Pisau Perak Penjelajah Celah",
     "description": "Dirancang oleh Hongshan Swordmancers dan dirakit oleh AIC. Peralatan ini bisa meningkatkan kemampuan tempur pemakainya.",
     "decoDesc": "Biro Swordmancer merancang set peralatan khusus ini untuk para petarung yang sering mendatangi area yang sangat berbahaya untuk menjalankan berbagai misi. “Kutempa pisau perak untuk membasmi bayangan-bayangan jahat.”",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Bursa Talosite",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_edc_03": {
     "name": "Beliung Batu Penjelajah Celah",
     "description": "Dirancang oleh Hongshan Swordmancers dan dirakit oleh AIC. Peralatan ini bisa meningkatkan kemampuan tempur pemakainya.",
     "decoDesc": "Biro Swordmancer merancang set peralatan khusus ini untuk para petarung yang sering menjalankan misi di area yang sangat berbahaya. \n“Kupanggul seluruh gunung, demi menahan sambaran petir yang dahsyat.”",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Bursa Talosite",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_hand_01": {
     "name": "Sarung Tangan Penjelajah Celah",
     "description": "Dirancang oleh Hongshan Swordmancers dan dirakit oleh AIC. Peralatan ini bisa meningkatkan kemampuan tempur pemakainya.",
     "decoDesc": "Biro Swordmancers merancang set peralatan khusus ini untuk para petarung yang sering menjalankan misi di area yang sangat berbahaya. \n“Saat kudengar guntur menggelegar, segala rasa takutku pun sirna seketika.”",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Bursa Talosite",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_hand_02": {
     "name": "Pelindung Tangan Penjelajah Celah",
     "description": "Dirancang oleh Hongshan Swordmancers dan dirakit oleh AIC. Peralatan ini bisa meningkatkan kemampuan tempur pemakainya.",
     "decoDesc": "Biro Swordmancers merancang set peralatan khusus ini untuk para petarung yang sering menjalankan misi di area yang sangat berbahaya. \n“Kubuka panji perang, yang akan menjadi kafanku andaikan aku gugur.”",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Bursa Talosite",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_hand_03": {
     "name": "Bebat Tangan Penjelajah Celah",
     "description": "Dirancang oleh Hongshan Swordmancers dan dirakit oleh AIC. Peralatan ini bisa meningkatkan kemampuan tempur pemakainya.",
     "decoDesc": "Biro Swordmancer merancang set peralatan khusus ini untuk para petarung yang sering mendatangi area yang sangat berbahaya untuk menjalankan berbagai misi. “Kututup kedua mataku untuk memutus seluruh jalan melarikan diri.”",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Bursa Talosite",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_hand_04": {
     "name": "Gauntlet Penjelajah Celah",
     "description": "Dirancang oleh Hongshan Swordmancers dan dirakit oleh AIC. Peralatan ini bisa meningkatkan kemampuan tempur pemakainya.",
     "decoDesc": "Biro Swordmancer merancang set peralatan khusus ini untuk para petarung yang sering mendatangi area yang sangat berbahaya untuk menjalankan berbagai misi. “Kugemakan genderang merah hingga gunung-gunung bergetar.”",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Bursa Talosite",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_hand_05": {
     "name": "Bebat Tangan RGN Penjelajah Celah",
     "description": "Dirancang oleh Hongshan Swordmancers dan dirakit oleh AIC. Peralatan ini bisa meningkatkan kemampuan tempur pemakainya.",
     "decoDesc": "Biro Swordmancer merancang set peralatan khusus ini untuk para petarung yang sering menjalankan misi di area yang sangat berbahaya. \n“Kubersihkan hasrat hatiku, demi menundukkan api surgawi.”",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Bursa Talosite",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_hand_06": {
     "name": "Gauntlet BRT Penjelajah Celah",
     "description": "Dirancang oleh Hongshan Swordmancers dan dirakit oleh AIC. Peralatan ini bisa meningkatkan kemampuan tempur pemakainya.",
     "decoDesc": "Biro Swordmancer merancang set peralatan khusus ini untuk para petarung yang sering menjalankan misi di area yang sangat berbahaya. \n“Kupandangi kobaran api berasap, demi menyaksikan kehancuran dari ketenaran.”",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Bursa Talosite",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_suit_atb01_body_01": {
     "name": "Armor Tambang",
@@ -981,13 +1019,15 @@
     "name": "Pisau Type 50 Yinglung",
     "description": "Dirancang oleh Hongshan Swordmancers dan dirakit oleh AIC. Peralatan ini bisa meningkatkan kemampuan tempur pemakainya.",
     "decoDesc": "Peralatan Satuan Tugas Khusus Yinglung untuk masyarakat umum. Kurangnya komponen daya yang penting justru meningkatkan kompatibilitasnya dengan pengguna umum. \n“Melihat wajah-wajah familier yang pernah berlatih bersamaku kini menjalankan peran penting dan menjaga lokasi-lokasi penting, aku merasa ... merasa seperti pecundang yang kabur dari medan pertarungan. Seperti seorang desertir.”",
-    "setBonus": "Efek set 3 bagian: ATK si pemakai <@ba.vup>+{atk_up:0%}</>. \nSaat operator mana pun dalam tim menggunakan skill tarung, si pemakai akan mendapatkan 1 tumpuk <@ba.key>Yinglung’s Edge</> yang akan memberikan DMG <@ba.vup>+{dmg_up:0%}</> untuk skill kombo berikutnya. <@ba.key>Yinglung’s Edge</> bisa ditumpuk {max_stack:0} kali."
+    "setBonus": "Efek set 3 bagian: ATK si pemakai <@ba.vup>+{atk_up:0%}</>. \nSaat operator mana pun dalam tim menggunakan skill tarung, si pemakai akan mendapatkan 1 tumpuk <@ba.key>Yinglung’s Edge</> yang akan memberikan DMG <@ba.vup>+{dmg_up:0%}</> untuk skill kombo berikutnya. <@ba.key>Yinglung’s Edge</> bisa ditumpuk {max_stack:0} kali.",
+    "obtainSource": "Redistributor Lembah Jingyu"
   },
   "item_equip_t4_suit_atk02_edc_05": {
     "name": "Pisau Type 50 Yinglung T1",
     "description": "Dirancang oleh Hongshan Swordmancers dan dirakit oleh AIC. Peralatan ini bisa meningkatkan kemampuan tempur pemakainya.",
     "decoDesc": "Peralatan Satuan Tugas Khusus Yinglung untuk masyarakat umum. Kurangnya komponen daya yang penting justru meningkatkan kompatibilitasnya dengan pengguna umum. \n“Melihat wajah-wajah familier yang pernah berlatih bersamaku kini menjalankan peran penting dan menjaga lokasi-lokasi penting, aku merasa ... merasa seperti pecundang yang kabur dari medan pertarungan. Seperti seorang desertir.”",
-    "setBonus": "Efek set 3 bagian: ATK si pemakai <@ba.vup>+{atk_up:0%}</>. \nSaat operator mana pun dalam tim menggunakan skill tarung, si pemakai akan mendapatkan 1 tumpuk <@ba.key>Yinglung’s Edge</> yang akan memberikan DMG <@ba.vup>+{dmg_up:0%}</> untuk skill kombo berikutnya. <@ba.key>Yinglung’s Edge</> bisa ditumpuk {max_stack:0} kali."
+    "setBonus": "Efek set 3 bagian: ATK si pemakai <@ba.vup>+{atk_up:0%}</>. \nSaat operator mana pun dalam tim menggunakan skill tarung, si pemakai akan mendapatkan 1 tumpuk <@ba.key>Yinglung’s Edge</> yang akan memberikan DMG <@ba.vup>+{dmg_up:0%}</> untuk skill kombo berikutnya. <@ba.key>Yinglung’s Edge</> bisa ditumpuk {max_stack:0} kali.",
+    "obtainSource": "Redistributor Lembah Jingyu"
   },
   "item_equip_t4_suit_atk02_edc_06": {
     "name": "Suar Pandu Type 50 Yinglung",
@@ -1071,7 +1111,8 @@
     "name": "Figurin Bonekrusha T1",
     "description": "Dirancang oleh Endfield berdasarkan teknik kerajinan tangan alam liar dan dirakit oleh AIC. Peralatan ini bisa meningkatkan kemampuan tempur pemakainya.",
     "decoDesc": "Aksesori yang tidak punya kegunaan praktis. Walau begitu, perancangnya menyatakan bahwa benda ini bisa membangkitkan semangat dan euforia.",
-    "setBonus": "Efek set 3 bagian: ATK si pemakai <@ba.vup>+{atk_up:0%}</>. \nSaat menggunakan skill kombo, si pemakai akan mendapatkan 1 tumpuk <@ba.key>Bonekrushing Smash</> yang akan memberikan DMG Dealt <@ba.vup>+{dmg_up:0%}</> untuk skill tarung yang digunakan berikutnya. <@ba.key>Bonekrushing Smash</> bisa ditumpuk {max_stack:0} kali."
+    "setBonus": "Efek set 3 bagian: ATK si pemakai <@ba.vup>+{atk_up:0%}</>. \nSaat menggunakan skill kombo, si pemakai akan mendapatkan 1 tumpuk <@ba.key>Bonekrushing Smash</> yang akan memberikan DMG Dealt <@ba.vup>+{dmg_up:0%}</> untuk skill tarung yang digunakan berikutnya. <@ba.key>Bonekrushing Smash</> bisa ditumpuk {max_stack:0} kali.",
+    "obtainSource": "Redistributor Lembah Jingyu"
   },
   "item_equip_t4_suit_attri01_edc_07": {
     "name": "Topeng Bonekrusha T2",
@@ -1215,7 +1256,8 @@
     "name": "Seragam Terusan MI Security T2",
     "description": "Dirancang oleh Mieszko Industries dan dirakit oleh AIC. Peralatan ini bisa meningkatkan kemampuan tempur pemakainya.",
     "decoDesc": "Peralatan dari seri MI Security. \nSetelah perang berakhir, Mieszko Industries menyesuaikan jalur produksi mereka dan menambahkan berbagai tindakan pengurangan bobot yang efektif. Dengan begitu, mereka memperoleh kontrak pasokan peralatan untuk pasukan keamanan perkotaan.",
-    "setBonus": "Efek set 3 bagian: Critical Rate si pemakai <@ba.vup>+{crit_up:0%}</>. \nSetelah berhasil mendaratkan critical hit, si pemakai akan mendapatkan ATK <@ba.vup>+{atk_up:0%}</> selama {duration} dtk. Efek ini bisa mencapai {max_stack:0} tumpuk. Saat tumpukan mencapai maks, dia akan mendapatkan tambahan Critical Rate sebesar <@ba.vup>+{crit_up2:0%}</>. Efek ini tidak bisa ditumpuk."
+    "setBonus": "Efek set 3 bagian: Critical Rate si pemakai <@ba.vup>+{crit_up:0%}</>. \nSetelah berhasil mendaratkan critical hit, si pemakai akan mendapatkan ATK <@ba.vup>+{atk_up:0%}</> selama {duration} dtk. Efek ini bisa mencapai {max_stack:0} tumpuk. Saat tumpukan mencapai maks, dia akan mendapatkan tambahan Critical Rate sebesar <@ba.vup>+{crit_up2:0%}</>. Efek ini tidak bisa ditumpuk.",
+    "obtainSource": "Redistributor Lembah Jingyu"
   },
   "item_equip_t4_suit_criti01_body_06": {
     "name": "Armor MI Security T1",
@@ -1227,19 +1269,22 @@
     "name": "Pita Lengan MI Security",
     "description": "Dirancang oleh Mieszko Industries dan dirakit oleh AIC. Peralatan ini bisa meningkatkan kemampuan tempur pemakainya.",
     "decoDesc": "Peralatan dari seri MI Security. \n“Jangan percayai keajaiban atau belas kasihan musuh. Percayailah pedangmu yang tajam.”",
-    "setBonus": "Efek set 3 bagian: Critical Rate si pemakai <@ba.vup>+{crit_up:0%}</>. \nSetelah berhasil mendaratkan critical hit, si pemakai akan mendapatkan ATK <@ba.vup>+{atk_up:0%}</> selama {duration} dtk. Efek ini bisa mencapai {max_stack:0} tumpuk. Saat tumpukan mencapai maks, dia akan mendapatkan tambahan Critical Rate sebesar <@ba.vup>+{crit_up2:0%}</>. Efek ini tidak bisa ditumpuk."
+    "setBonus": "Efek set 3 bagian: Critical Rate si pemakai <@ba.vup>+{crit_up:0%}</>. \nSetelah berhasil mendaratkan critical hit, si pemakai akan mendapatkan ATK <@ba.vup>+{atk_up:0%}</> selama {duration} dtk. Efek ini bisa mencapai {max_stack:0} tumpuk. Saat tumpukan mencapai maks, dia akan mendapatkan tambahan Critical Rate sebesar <@ba.vup>+{crit_up2:0%}</>. Efek ini tidak bisa ditumpuk.",
+    "obtainSource": "Redistributor Lembah Jingyu"
   },
   "item_equip_t4_suit_criti01_edc_02": {
     "name": "Teropong MI Security",
     "description": "Dirancang oleh Mieszko Industries dan dirakit oleh AIC. Peralatan ini bisa meningkatkan kemampuan tempur pemakainya.",
     "decoDesc": "Peralatan dari seri MI Security. \nOrang-orang sering menyelundupkan produk Mieszko Industries ke alam liar. Sejumlah pembunuh Landbreaker menggunakan Teropong MI Security sebagai aksesori tingkat atas.",
-    "setBonus": "Efek set 3 bagian: Critical Rate si pemakai <@ba.vup>+{crit_up:0%}</>. \nSetelah berhasil mendaratkan critical hit, si pemakai akan mendapatkan ATK <@ba.vup>+{atk_up:0%}</> selama {duration} dtk. Efek ini bisa mencapai {max_stack:0} tumpuk. Saat tumpukan mencapai maks, dia akan mendapatkan tambahan Critical Rate sebesar <@ba.vup>+{crit_up2:0%}</>. Efek ini tidak bisa ditumpuk."
+    "setBonus": "Efek set 3 bagian: Critical Rate si pemakai <@ba.vup>+{crit_up:0%}</>. \nSetelah berhasil mendaratkan critical hit, si pemakai akan mendapatkan ATK <@ba.vup>+{atk_up:0%}</> selama {duration} dtk. Efek ini bisa mencapai {max_stack:0} tumpuk. Saat tumpukan mencapai maks, dia akan mendapatkan tambahan Critical Rate sebesar <@ba.vup>+{crit_up2:0%}</>. Efek ini tidak bisa ditumpuk.",
+    "obtainSource": "Redistributor Lembah Jingyu"
   },
   "item_equip_t4_suit_criti01_edc_03": {
     "name": "Set Alat MI Security",
     "description": "Dirancang oleh Mieszko Industries dan dirakit oleh AIC. Peralatan ini bisa meningkatkan kemampuan tempur pemakainya.",
     "decoDesc": "Peralatan dari seri MI Security. \n“Terima kasih, Pak! Sumpah, ini terakhir kalinya aku menelepon polisi bulan ini karena lupa bawa kunci! AKU JANJI!”",
-    "setBonus": "Efek set 3 bagian: Critical Rate si pemakai <@ba.vup>+{crit_up:0%}</>. \nSetelah berhasil mendaratkan critical hit, si pemakai akan mendapatkan ATK <@ba.vup>+{atk_up:0%}</> selama {duration} dtk. Efek ini bisa mencapai {max_stack:0} tumpuk. Saat tumpukan mencapai maks, dia akan mendapatkan tambahan Critical Rate sebesar <@ba.vup>+{crit_up2:0%}</>. Efek ini tidak bisa ditumpuk."
+    "setBonus": "Efek set 3 bagian: Critical Rate si pemakai <@ba.vup>+{crit_up:0%}</>. \nSetelah berhasil mendaratkan critical hit, si pemakai akan mendapatkan ATK <@ba.vup>+{atk_up:0%}</> selama {duration} dtk. Efek ini bisa mencapai {max_stack:0} tumpuk. Saat tumpukan mencapai maks, dia akan mendapatkan tambahan Critical Rate sebesar <@ba.vup>+{crit_up2:0%}</>. Efek ini tidak bisa ditumpuk.",
+    "obtainSource": "Redistributor Lembah Jingyu"
   },
   "item_equip_t4_suit_criti01_edc_04": {
     "name": "Pisau Tinju MI Security",
@@ -1251,7 +1296,8 @@
     "name": "Pisau Tinju MI Security T1",
     "description": "Dirancang oleh Mieszko Industries dan dirakit oleh AIC. Peralatan ini bisa meningkatkan kemampuan tempur pemakainya.",
     "decoDesc": "Peralatan dari seri MI Security. \nGagangnya berisi propelan Originium. Tekan ujungnya ke arah target dan tarik pelatuk untuk menembakkan bilahnya. Pisau ini akan langsung menembus armor dan daging seperti kue bolu.",
-    "setBonus": "Efek set 3 bagian: Critical Rate si pemakai <@ba.vup>+{crit_up:0%}</>. \nSetelah berhasil mendaratkan critical hit, si pemakai akan mendapatkan ATK <@ba.vup>+{atk_up:0%}</> selama {duration} dtk. Efek ini bisa mencapai {max_stack:0} tumpuk. Saat tumpukan mencapai maks, dia akan mendapatkan tambahan Critical Rate sebesar <@ba.vup>+{crit_up2:0%}</>. Efek ini tidak bisa ditumpuk."
+    "setBonus": "Efek set 3 bagian: Critical Rate si pemakai <@ba.vup>+{crit_up:0%}</>. \nSetelah berhasil mendaratkan critical hit, si pemakai akan mendapatkan ATK <@ba.vup>+{atk_up:0%}</> selama {duration} dtk. Efek ini bisa mencapai {max_stack:0} tumpuk. Saat tumpukan mencapai maks, dia akan mendapatkan tambahan Critical Rate sebesar <@ba.vup>+{crit_up2:0%}</>. Efek ini tidak bisa ditumpuk.",
+    "obtainSource": "Redistributor Lembah Jingyu"
   },
   "item_equip_t4_suit_criti01_edc_06": {
     "name": "Teropong MI Security T1",
@@ -1347,7 +1393,8 @@
     "name": "Eksorig Kerja Panas",
     "description": "Dirancang secara independen oleh Endfield Industries dan dirakit oleh AIC. Peralatan ini bisa meningkatkan kemampuan tempur pemakainya.",
     "decoDesc": "Peralatan dengan tingkat ketahanan api yang sangat baik. \nPanas ekstrem tetap menjadi cara paling efektif untuk membasmi makhluk hidup.",
-    "setBonus": "Efek set 3 bagian: Intensitas Arts si pemakai <@ba.vup>+{phy_spell_up:0}</>. \nSetelah mengakibatkan <#ba.burning>Combustion</>, si pemakai akan mendapatkan <@ba.fire>Heat DMG</> +<@ba.vup>{fire_dmg_up:0%}</> selama {duration} dtk. Setelah mengakibatkan <#ba.corrupt>Corrosion</>, si pemakai akan mendapatkan <@ba.natur>Nature DMG</> +<@ba.vup>{nature_dmg_up:0%}</> selama {duration2} dtk. Efek ini tidak bisa ditumpuk."
+    "setBonus": "Efek set 3 bagian: Intensitas Arts si pemakai <@ba.vup>+{phy_spell_up:0}</>. \nSetelah mengakibatkan <#ba.burning>Combustion</>, si pemakai akan mendapatkan <@ba.fire>Heat DMG</> +<@ba.vup>{fire_dmg_up:0%}</> selama {duration} dtk. Setelah mengakibatkan <#ba.corrupt>Corrosion</>, si pemakai akan mendapatkan <@ba.natur>Nature DMG</> +<@ba.vup>{nature_dmg_up:0%}</> selama {duration2} dtk. Efek ini tidak bisa ditumpuk.",
+    "obtainSource": "Redistributor Lembah Jingyu"
   },
   "item_equip_t4_suit_fire_natr01_edc_01": {
     "name": "Bank Daya Kerja Panas",
@@ -1365,7 +1412,8 @@
     "name": "Katrij Daya Kerja Panas",
     "description": "Dirancang secara independen oleh Endfield Industries dan dirakit oleh AIC. Peralatan ini bisa meningkatkan kemampuan tempur pemakainya.",
     "decoDesc": "Peralatan dengan rating ketahanan api yang sangat baik. \n“Ada yang mendengar lagu di gunung berapi itu.”",
-    "setBonus": "Efek set 3 bagian: Intensitas Arts si pemakai <@ba.vup>+{phy_spell_up:0}</>. \nSetelah mengakibatkan <#ba.burning>Combustion</>, si pemakai akan mendapatkan <@ba.fire>Heat DMG</> +<@ba.vup>{fire_dmg_up:0%}</> selama {duration} dtk. Setelah mengakibatkan <#ba.corrupt>Corrosion</>, si pemakai akan mendapatkan <@ba.natur>Nature DMG</> +<@ba.vup>{nature_dmg_up:0%}</> selama {duration2} dtk. Efek ini tidak bisa ditumpuk."
+    "setBonus": "Efek set 3 bagian: Intensitas Arts si pemakai <@ba.vup>+{phy_spell_up:0}</>. \nSetelah mengakibatkan <#ba.burning>Combustion</>, si pemakai akan mendapatkan <@ba.fire>Heat DMG</> +<@ba.vup>{fire_dmg_up:0%}</> selama {duration} dtk. Setelah mengakibatkan <#ba.corrupt>Corrosion</>, si pemakai akan mendapatkan <@ba.natur>Nature DMG</> +<@ba.vup>{nature_dmg_up:0%}</> selama {duration2} dtk. Efek ini tidak bisa ditumpuk.",
+    "obtainSource": "Redistributor Lembah Jingyu"
   },
   "item_equip_t4_suit_fire_natr01_edc_04": {
     "name": "Lempeng Insulasi Kerja Panas",
@@ -1377,7 +1425,8 @@
     "name": "Sarung Tangan Kerja Panas",
     "description": "Dirancang secara independen oleh Endfield Industries dan dirakit oleh AIC. Peralatan ini bisa meningkatkan kemampuan tempur pemakainya.",
     "decoDesc": "Peralatan dengan tingkat ketahanan api yang sangat baik. \nUWST dan Endfield Industries bekerja sama mengembangkan APD untuk Kerja Panas guna menjelajahi lingkungan bersuhu tinggi.",
-    "setBonus": "Efek set 3 bagian: Intensitas Arts si pemakai <@ba.vup>+{phy_spell_up:0}</>. \nSetelah mengakibatkan <#ba.burning>Combustion</>, si pemakai akan mendapatkan <@ba.fire>Heat DMG</> +<@ba.vup>{fire_dmg_up:0%}</> selama {duration} dtk. Setelah mengakibatkan <#ba.corrupt>Corrosion</>, si pemakai akan mendapatkan <@ba.natur>Nature DMG</> +<@ba.vup>{nature_dmg_up:0%}</> selama {duration2} dtk. Efek ini tidak bisa ditumpuk."
+    "setBonus": "Efek set 3 bagian: Intensitas Arts si pemakai <@ba.vup>+{phy_spell_up:0}</>. \nSetelah mengakibatkan <#ba.burning>Combustion</>, si pemakai akan mendapatkan <@ba.fire>Heat DMG</> +<@ba.vup>{fire_dmg_up:0%}</> selama {duration} dtk. Setelah mengakibatkan <#ba.corrupt>Corrosion</>, si pemakai akan mendapatkan <@ba.natur>Nature DMG</> +<@ba.vup>{nature_dmg_up:0%}</> selama {duration2} dtk. Efek ini tidak bisa ditumpuk.",
+    "obtainSource": "Redistributor Lembah Jingyu"
   },
   "item_equip_t4_suit_fire_natr01_hand_02": {
     "name": "Gauntlet Kerja Panas",
@@ -1425,7 +1474,8 @@
     "name": "Konektor LYNX T2",
     "description": "Dirancang oleh Rhodes Island dan dirakit oleh AIC. Peralatan ini bisa meningkatkan kemampuan tempur pemakainya.",
     "decoDesc": "Peralatan andalan tim medis. \nKomponen konektor yang dikembangkan oleh Rhodes Island untuk kalibrasi data. Komponen ini bisa dihubungkan ke berbagai sistem pendukung kesehatan untuk menyelesaikan berbagai perawatan medis darurat.",
-    "setBonus": "Efek set 3 bagian: Efisiensi HP Treatment si pemakai <@ba.vup>+{heal_up:0%}</>. \nSetelah si pemakai memberikan HP treatment kepada satu rekan tertarget, si target juga akan mendapatkan Pengurangan DMG sebesar <@ba.vup>{1-dmg_taken_down:0%}</>- untuk semua tipe DMG selama {duration} dtk. Jika treatment melampaui HP Maks target, si target akan mendapatkan Pengurangan DMG sebesar <@ba.vup>{1-dmg_taken_down2:0%}</>- untuk semua tipe DMG. Efek ini tidak bisa ditumpuk."
+    "setBonus": "Efek set 3 bagian: Efisiensi HP Treatment si pemakai <@ba.vup>+{heal_up:0%}</>. \nSetelah si pemakai memberikan HP treatment kepada satu rekan tertarget, si target juga akan mendapatkan Pengurangan DMG sebesar <@ba.vup>{1-dmg_taken_down:0%}</>- untuk semua tipe DMG selama {duration} dtk. Jika treatment melampaui HP Maks target, si target akan mendapatkan Pengurangan DMG sebesar <@ba.vup>{1-dmg_taken_down2:0%}</>- untuk semua tipe DMG. Efek ini tidak bisa ditumpuk.",
+    "obtainSource": "Redistributor Lembah Jingyu"
   },
   "item_equip_t4_suit_heal01_edc_03": {
     "name": "Lempeng LYNX",
@@ -1443,7 +1493,8 @@
     "name": "Konektor LYNX T1",
     "description": "Dirancang oleh Rhodes Island dan dirakit oleh AIC. Peralatan ini bisa meningkatkan kemampuan tempur pemakainya.",
     "decoDesc": "Peralatan andalan tim medis. \nKomponen konektor yang dikembangkan oleh Rhodes Island untuk kalibrasi data. Komponen ini bisa dihubungkan ke berbagai sistem pendukung kesehatan untuk menyelesaikan berbagai perawatan medis darurat.",
-    "setBonus": "Efek set 3 bagian: Efisiensi HP Treatment si pemakai <@ba.vup>+{heal_up:0%}</>. \nSetelah si pemakai memberikan HP treatment kepada satu rekan tertarget, si target juga akan mendapatkan Pengurangan DMG sebesar <@ba.vup>{1-dmg_taken_down:0%}</>- untuk semua tipe DMG selama {duration} dtk. Jika treatment melampaui HP Maks target, si target akan mendapatkan Pengurangan DMG sebesar <@ba.vup>{1-dmg_taken_down2:0%}</>- untuk semua tipe DMG. Efek ini tidak bisa ditumpuk."
+    "setBonus": "Efek set 3 bagian: Efisiensi HP Treatment si pemakai <@ba.vup>+{heal_up:0%}</>. \nSetelah si pemakai memberikan HP treatment kepada satu rekan tertarget, si target juga akan mendapatkan Pengurangan DMG sebesar <@ba.vup>{1-dmg_taken_down:0%}</>- untuk semua tipe DMG selama {duration} dtk. Jika treatment melampaui HP Maks target, si target akan mendapatkan Pengurangan DMG sebesar <@ba.vup>{1-dmg_taken_down2:0%}</>- untuk semua tipe DMG. Efek ini tidak bisa ditumpuk.",
+    "obtainSource": "Redistributor Lembah Jingyu"
   },
   "item_equip_t4_suit_heal01_hand_01": {
     "name": "Sarung Tangan LYNX",
@@ -1467,7 +1518,8 @@
     "name": "Armor Ringan Swordmancer",
     "description": "Dirancang oleh Hongshan Swordmancers dan dirakit oleh AIC. Peralatan ini bisa meningkatkan kemampuan tempur pemakainya.",
     "decoDesc": "Salah satu produk awal yang dipasarkan oleh Biro Swordmancer.\nHalaman pertama dari cetak biru senjata ini dihiasi dengan kata-kata berikut: “Ilmu pedang untuk prajurit penyendiri.”",
-    "setBonus": "Efek set 3 bagian: Bonus Efisiensi Stagger si pemakai <@ba.vup>+{poise_up:0%}</>.\nSetelah mengakibatkan <#ba.physicalstatus>Status Fisik</>, si pemakai juga akan melancarkan 1 hantaman yang akan menimbulkan Physical DMG sebesar {atk_scale:0%} ATK dan [<@ba.poise>{poise}</> Stagger]. Cooldown aktivasi efek: {duration} dtk."
+    "setBonus": "Efek set 3 bagian: Bonus Efisiensi Stagger si pemakai <@ba.vup>+{poise_up:0%}</>.\nSetelah mengakibatkan <#ba.physicalstatus>Status Fisik</>, si pemakai juga akan melancarkan 1 hantaman yang akan menimbulkan Physical DMG sebesar {atk_scale:0%} ATK dan [<@ba.poise>{poise}</> Stagger]. Cooldown aktivasi efek: {duration} dtk.",
+    "obtainSource": "Redistributor Lembah Jingyu"
   },
   "item_equip_t4_suit_phy01_body_02": {
     "name": "Armor Berat Swordmancer",
@@ -1491,13 +1543,15 @@
     "name": "Suar Pandu NAV Swordmancer",
     "description": "Dirancang oleh Hongshan Swordmancers dan dirakit oleh AIC. Peralatan ini bisa meningkatkan kemampuan tempur pemakainya.",
     "decoDesc": "Salah satu produk awal yang dipasarkan oleh Biro Swordmancer. \nLingkungan yang tercemar Hawar sangatlah berbahaya. Salah selangkah saja, bisa-bisa tersesat ke jalan tanpa ujung—seperti yang melanda Wuling bertahun-tahun yang lalu.",
-    "setBonus": "Efek set 3 bagian: Bonus Efisiensi Stagger si pemakai <@ba.vup>+{poise_up:0%}</>.\nSetelah mengakibatkan <#ba.physicalstatus>Status Fisik</>, si pemakai juga akan melancarkan 1 hantaman yang akan menimbulkan Physical DMG sebesar {atk_scale:0%} ATK dan [<@ba.poise>{poise}</> Stagger]. Cooldown aktivasi efek: {duration} dtk."
+    "setBonus": "Efek set 3 bagian: Bonus Efisiensi Stagger si pemakai <@ba.vup>+{poise_up:0%}</>.\nSetelah mengakibatkan <#ba.physicalstatus>Status Fisik</>, si pemakai juga akan melancarkan 1 hantaman yang akan menimbulkan Physical DMG sebesar {atk_scale:0%} ATK dan [<@ba.poise>{poise}</> Stagger]. Cooldown aktivasi efek: {duration} dtk.",
+    "obtainSource": "Redistributor Lembah Jingyu"
   },
   "item_equip_t4_suit_phy01_edc_02": {
     "name": "Filter Mikro Swordmancer",
     "description": "Dirancang oleh Hongshan Swordmancers dan dirakit oleh AIC. Peralatan ini bisa meningkatkan kemampuan tempur pemakainya.",
     "decoDesc": "Salah satu produk awal Biro Swordmancer. \n“Di lingkungan yang tercemar Hawar, sedikit asap saja bisa membunuhmu, jadi pakailah respiratormu dengan benar!”",
-    "setBonus": "Efek set 3 bagian: Bonus Efisiensi Stagger si pemakai <@ba.vup>+{poise_up:0%}</>.\nSetelah mengakibatkan <#ba.physicalstatus>Status Fisik</>, si pemakai juga akan melancarkan 1 hantaman yang akan menimbulkan Physical DMG sebesar {atk_scale:0%} ATK dan [<@ba.poise>{poise}</> Stagger]. Cooldown aktivasi efek: {duration} dtk."
+    "setBonus": "Efek set 3 bagian: Bonus Efisiensi Stagger si pemakai <@ba.vup>+{poise_up:0%}</>.\nSetelah mengakibatkan <#ba.physicalstatus>Status Fisik</>, si pemakai juga akan melancarkan 1 hantaman yang akan menimbulkan Physical DMG sebesar {atk_scale:0%} ATK dan [<@ba.poise>{poise}</> Stagger]. Cooldown aktivasi efek: {duration} dtk.",
+    "obtainSource": "Redistributor Lembah Jingyu"
   },
   "item_equip_t4_suit_phy01_edc_03": {
     "name": "Batu Api Swordmancer",
@@ -1551,13 +1605,15 @@
     "name": "Stabilisator Æthertech T1",
     "description": "Dirancang oleh Lab Æthertech Portabel dan dirakit oleh AIC. Peralatan ini bisa meningkatkan kemampuan tempur pemakainya.",
     "decoDesc": "APD eksperimental ringan. \n“Selalu nyalakan stabilisator, terima kasih. Dengan begini, kamu tidak akan melayang ke langit seperti balon lepas selama fluktuasi parameter.”",
-    "setBonus": "Efek set 3 bagian: ATK si pemakai <@ba.vup>+{atk_up:0%}</>.\nSetelah mengakibatkan <#ba.noguard>Vulnerability</>, si pemakai akan mendapatkan <@ba.pd>Physical DMG Dealt</> <@ba.vup>+{phy_dmg_up:0%}</> selama {duration} dtk. Efek ini bisa mencapai {max_stack:0} tumpuk. Jika target terkena {stack_cond:0} tumpuk <#ba.noguard>Vulnerability</>, si pemakai akan mendapatkan tambahan <@ba.pd>Physical DMG Dealt</> sebesar <@ba.vup>+{phy_dmg_up2:0%}</> selama {duration2} dtk. Efek ini tidak bisa ditumpuk."
+    "setBonus": "Efek set 3 bagian: ATK si pemakai <@ba.vup>+{atk_up:0%}</>.\nSetelah mengakibatkan <#ba.noguard>Vulnerability</>, si pemakai akan mendapatkan <@ba.pd>Physical DMG Dealt</> <@ba.vup>+{phy_dmg_up:0%}</> selama {duration} dtk. Efek ini bisa mencapai {max_stack:0} tumpuk. Jika target terkena {stack_cond:0} tumpuk <#ba.noguard>Vulnerability</>, si pemakai akan mendapatkan tambahan <@ba.pd>Physical DMG Dealt</> sebesar <@ba.vup>+{phy_dmg_up2:0%}</> selama {duration2} dtk. Efek ini tidak bisa ditumpuk.",
+    "obtainSource": "Redistributor Lembah Jingyu"
   },
   "item_equip_t4_suit_poise01_edc_04": {
     "name": "Jam Tangan Æthertech",
     "description": "Dirancang oleh Lab Æthertech Portabel dan dirakit oleh AIC. Peralatan ini bisa meningkatkan kemampuan tempur pemakainya.",
     "decoDesc": "Peralatan pelindung eksperimental yang ringan. \n“Beberapa pengguna curiga produk kami punya efek hemomutagenik. Tuduhan ini sama sekali tak berdasar.”",
-    "setBonus": "Efek set 3 bagian: ATK si pemakai <@ba.vup>+{atk_up:0%}</>.\nSetelah mengakibatkan <#ba.noguard>Vulnerability</>, si pemakai akan mendapatkan <@ba.pd>Physical DMG Dealt</> <@ba.vup>+{phy_dmg_up:0%}</> selama {duration} dtk. Efek ini bisa mencapai {max_stack:0} tumpuk. Jika target terkena {stack_cond:0} tumpuk <#ba.noguard>Vulnerability</>, si pemakai akan mendapatkan tambahan <@ba.pd>Physical DMG Dealt</> sebesar <@ba.vup>+{phy_dmg_up2:0%}</> selama {duration2} dtk. Efek ini tidak bisa ditumpuk."
+    "setBonus": "Efek set 3 bagian: ATK si pemakai <@ba.vup>+{atk_up:0%}</>.\nSetelah mengakibatkan <#ba.noguard>Vulnerability</>, si pemakai akan mendapatkan <@ba.pd>Physical DMG Dealt</> <@ba.vup>+{phy_dmg_up:0%}</> selama {duration} dtk. Efek ini bisa mencapai {max_stack:0} tumpuk. Jika target terkena {stack_cond:0} tumpuk <#ba.noguard>Vulnerability</>, si pemakai akan mendapatkan tambahan <@ba.pd>Physical DMG Dealt</> sebesar <@ba.vup>+{phy_dmg_up2:0%}</> selama {duration2} dtk. Efek ini tidak bisa ditumpuk.",
+    "obtainSource": "Redistributor Lembah Jingyu"
   },
   "item_equip_t4_suit_poise01_hand_01": {
     "name": "Sarung Tangan Æthertech",
@@ -1569,7 +1625,8 @@
     "name": "Sarung Tangan Ringan Æthertech",
     "description": "Dirancang oleh Lab Æthertech Portabel dan dirakit oleh AIC. Peralatan ini bisa meningkatkan kemampuan tempur pemakainya.",
     "decoDesc": "APD eksperimental ringan. \n“Kenakan bantalan ekstra saat menggunakan produk kami. Jika mengalami halusinasi pendengaran atau penglihatan, SEGERA LEPAS produk kami dan konsumsilah makanan.”",
-    "setBonus": "Efek set 3 bagian: ATK si pemakai <@ba.vup>+{atk_up:0%}</>.\nSetelah mengakibatkan <#ba.noguard>Vulnerability</>, si pemakai akan mendapatkan <@ba.pd>Physical DMG Dealt</> <@ba.vup>+{phy_dmg_up:0%}</> selama {duration} dtk. Efek ini bisa mencapai {max_stack:0} tumpuk. Jika target terkena {stack_cond:0} tumpuk <#ba.noguard>Vulnerability</>, si pemakai akan mendapatkan tambahan <@ba.pd>Physical DMG Dealt</> sebesar <@ba.vup>+{phy_dmg_up2:0%}</> selama {duration2} dtk. Efek ini tidak bisa ditumpuk."
+    "setBonus": "Efek set 3 bagian: ATK si pemakai <@ba.vup>+{atk_up:0%}</>.\nSetelah mengakibatkan <#ba.noguard>Vulnerability</>, si pemakai akan mendapatkan <@ba.pd>Physical DMG Dealt</> <@ba.vup>+{phy_dmg_up:0%}</> selama {duration} dtk. Efek ini bisa mencapai {max_stack:0} tumpuk. Jika target terkena {stack_cond:0} tumpuk <#ba.noguard>Vulnerability</>, si pemakai akan mendapatkan tambahan <@ba.pd>Physical DMG Dealt</> sebesar <@ba.vup>+{phy_dmg_up2:0%}</> selama {duration2} dtk. Efek ini tidak bisa ditumpuk.",
+    "obtainSource": "Redistributor Lembah Jingyu"
   },
   "item_equip_t4_suit_pulse_cryst01_body_01": {
     "name": "Setelan Disruptor Pulser Labs",
@@ -1587,7 +1644,8 @@
     "name": "Sensor Sidik Pulser Labs",
     "description": "Dirancang secara independen oleh Endfield Industries dan dirakit oleh AIC. Peralatan ini bisa meningkatkan kemampuan tempur pemakainya.",
     "decoDesc": "Peralatan dengan desain baru. \nBisa menemukan jejak orang yang hilang di dalam kabut gelap dan dingin.",
-    "setBonus": "Efek set 3 bagian: Intensitas Arts si pemakai <@ba.vup>+{phy_spell_up:0}</>. \nSetelah mengakibatkan <#ba.conduct>Electrification</>, si pemakai akan mendapatkan <@ba.pulse>Electric DMG</><@ba.vup> +{pulse_dmg_up:0%}</> selama {duration} dtk. Setelah mengakibatkan <#ba.frozen>Solidification</>, si pemakai akan mendapatkan <@ba.cryst>Cryo DMG</><@ba.vup> +{cryst_dmg_up:0%}</> selama {duration2} dtk. Efek ini tidak bisa ditumpuk."
+    "setBonus": "Efek set 3 bagian: Intensitas Arts si pemakai <@ba.vup>+{phy_spell_up:0}</>. \nSetelah mengakibatkan <#ba.conduct>Electrification</>, si pemakai akan mendapatkan <@ba.pulse>Electric DMG</><@ba.vup> +{pulse_dmg_up:0%}</> selama {duration} dtk. Setelah mengakibatkan <#ba.frozen>Solidification</>, si pemakai akan mendapatkan <@ba.cryst>Cryo DMG</><@ba.vup> +{cryst_dmg_up:0%}</> selama {duration2} dtk. Efek ini tidak bisa ditumpuk.",
+    "obtainSource": "Redistributor Lembah Jingyu"
   },
   "item_equip_t4_suit_pulse_cryst01_edc_02": {
     "name": "Kalibrator Pulser Labs",
@@ -1599,7 +1657,8 @@
     "name": "Inti Invasi Pulser Labs",
     "description": "Dirancang secara independen oleh Endfield Industries dan dirakit oleh AIC. Peralatan ini bisa meningkatkan kemampuan tempur pemakainya.",
     "decoDesc": "Peralatan dengan desain inovatif. \nBantuan dari Cabal of Tranquility membuat Inti Invasi Pulser Labs ini mampu menembus sebagian besar firewall terminal.",
-    "setBonus": "Efek set 3 bagian: Intensitas Arts si pemakai <@ba.vup>+{phy_spell_up:0}</>. \nSetelah mengakibatkan <#ba.conduct>Electrification</>, si pemakai akan mendapatkan <@ba.pulse>Electric DMG</><@ba.vup> +{pulse_dmg_up:0%}</> selama {duration} dtk. Setelah mengakibatkan <#ba.frozen>Solidification</>, si pemakai akan mendapatkan <@ba.cryst>Cryo DMG</><@ba.vup> +{cryst_dmg_up:0%}</> selama {duration2} dtk. Efek ini tidak bisa ditumpuk."
+    "setBonus": "Efek set 3 bagian: Intensitas Arts si pemakai <@ba.vup>+{phy_spell_up:0}</>. \nSetelah mengakibatkan <#ba.conduct>Electrification</>, si pemakai akan mendapatkan <@ba.pulse>Electric DMG</><@ba.vup> +{pulse_dmg_up:0%}</> selama {duration} dtk. Setelah mengakibatkan <#ba.frozen>Solidification</>, si pemakai akan mendapatkan <@ba.cryst>Cryo DMG</><@ba.vup> +{cryst_dmg_up:0%}</> selama {duration2} dtk. Efek ini tidak bisa ditumpuk.",
+    "obtainSource": "Redistributor Lembah Jingyu"
   },
   "item_equip_t4_suit_pulse_cryst01_edc_04": {
     "name": "Lempeng Armor Pulser Labs",

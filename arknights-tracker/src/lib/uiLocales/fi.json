@@ -322,7 +322,13 @@
     "uniqueRewards": "Ainutlaatuiset palkinnot",
     "protoPassFree": "Perustoimitus",
     "protoPassOriginium": "Originium-toimitus",
-    "protoPassPay": "Mukautettu protokolla"
+    "protoPassPay": "Mukautettu protokolla",
+    "blueprintObtain": "Varustemallin hankinta",
+    "blueprintUnlockDefault": "Varustemalli on avattu oletuksena",
+    "blueprintUnlockLevel": "Avautuu valtuustasolla {level}",
+    "blueprintUnlockDomainShop": "Osta kaupasta «{name}» (taso {level})",
+    "blueprintUnlockShop": "Osta kaupasta «{name}» ({area})",
+    "blueprintUnlockShopNoArea": "Osta kaupasta «{name}»"
   },
   "status": {
     "won": "Voitettu 50:50",

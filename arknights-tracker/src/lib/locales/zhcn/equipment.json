@@ -675,139 +675,177 @@
     "name": "纾难重甲",
     "description": "本装备由宏山选剑局设计，使用集成工业系统制造，能够提高使用者的作战能力。",
     "decoDesc": "象征着艰辛前路的装备。“事未竟，路犹长。”",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "景玉谷调度员"
   },
   "item_equip_t4_parts_wuling01_body_02": {
     "name": "纾难护甲",
     "description": "本装备由宏山选剑局设计，使用集成工业系统制造，能够提高使用者的作战能力。",
     "decoDesc": "象征着艰辛前路的装备。“事未竟，路犹长。”",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "景玉谷调度员"
   },
   "item_equip_t4_parts_wuling01_edc_01": {
     "name": "纾难识别牌",
     "description": "本装备由宏山选剑局设计，使用集成工业系统制造，能够提高使用者的作战能力。",
     "decoDesc": "象征着艰辛前路的装备。“事未竟，路犹长。”",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "景玉谷调度员"
   },
   "item_equip_t4_parts_wuling01_edc_02": {
     "name": "纾难识别牌·壹型",
     "description": "本装备由宏山选剑局设计，使用集成工业系统制造，能够提高使用者的作战能力。",
     "decoDesc": "象征着艰辛前路的装备。“事未竟，路犹长。”",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "景玉谷调度员"
   },
   "item_equip_t4_parts_wuling01_edc_03": {
     "name": "纾难印章",
     "description": "本装备由宏山选剑局设计，使用集成工业系统制造，能够提高使用者的作战能力。",
     "decoDesc": "象征着艰辛前路的装备。“事未竟，路犹长。”",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "景玉谷调度员"
   },
   "item_equip_t4_parts_wuling01_edc_04": {
     "name": "纾难印章·壹型",
     "description": "本装备由宏山选剑局设计，使用集成工业系统制造，能够提高使用者的作战能力。",
     "decoDesc": "象征着艰辛前路的装备。“事未竟，路犹长。”",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "景玉谷调度员"
   },
   "item_equip_t4_parts_wuling01_hand_01": {
     "name": "纾难护手",
     "description": "本装备由宏山选剑局设计，使用集成工业系统制造，能够提高使用者的作战能力。",
     "decoDesc": "象征着艰辛前路的装备。“事未竟，路犹长。”",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "景玉谷调度员"
   },
   "item_equip_t4_parts_wuling01_hand_02": {
     "name": "纾难手套",
     "description": "本装备由宏山选剑局设计，使用集成工业系统制造，能够提高使用者的作战能力。",
     "decoDesc": "象征着艰辛前路的装备。“事未竟，路犹长。”",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "景玉谷调度员"
   },
   "item_equip_t4_parts_wuling02_body_01": {
     "name": "涉渊重甲",
     "description": "本装备由宏山选剑局设计，使用集成工业系统制造，能够提高使用者的作战能力。",
     "decoDesc": "选剑局为频繁往返危险区域的作战人员所设计的特殊装备组。\n“吾执玉壤，以涉大渊。”",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "塔晶集换",
+    "obtainArea": "武陵地区"
   },
   "item_equip_t4_parts_wuling02_body_02": {
     "name": "涉渊轻甲",
     "description": "本装备由宏山选剑局设计，使用集成工业系统制造，能够提高使用者的作战能力。",
     "decoDesc": "选剑局为频繁往返危险区域的作战人员所设计的特殊装备组。\n“吾观冬景，以明生死。”",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "塔晶集换",
+    "obtainArea": "武陵地区"
   },
   "item_equip_t4_parts_wuling02_body_03": {
     "name": "涉渊钢甲",
     "description": "本装备由宏山选剑局设计，使用集成工业系统制造，能够提高使用者的作战能力。",
     "decoDesc": "选剑局为频繁往返危险区域的作战人员所设计的特殊装备组。 “吾持烛火，以待天明。”",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "塔晶集换",
+    "obtainArea": "武陵地区"
   },
   "item_equip_t4_parts_wuling02_body_04": {
     "name": "涉渊防护服",
     "description": "本装备由宏山选剑局设计，使用集成工业系统制造，能够提高使用者的作战能力。",
     "decoDesc": "选剑局为频繁往返危险区域的作战人员所设计的特殊装备组。 “吾著书简，以穷天理。”",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "塔晶集换",
+    "obtainArea": "武陵地区"
   },
   "item_equip_t4_parts_wuling02_body_05": {
     "name": "涉渊重钢甲",
     "description": "本装备由宏山选剑局设计，使用集成工业系统制造，能够提高使用者的作战能力。",
     "decoDesc": "选剑局为频繁往返危险区域的作战人员所设计的特殊装备组。\n“吾燃残躯，以照长夜。”",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "塔晶集换",
+    "obtainArea": "武陵地区"
   },
   "item_equip_t4_parts_wuling02_body_06": {
     "name": "涉渊轻护甲",
     "description": "本装备由宏山选剑局设计，使用集成工业系统制造，能够提高使用者的作战能力。",
     "decoDesc": "选剑局为频繁往返危险区域的作战人员所设计的特殊装备组。\n“吾攀绝峰，以聚云流。”",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "塔晶集换",
+    "obtainArea": "武陵地区"
   },
   "item_equip_t4_parts_wuling02_edc_01": {
     "name": "涉渊护甲板",
     "description": "本装备由宏山选剑局设计，使用集成工业系统制造，能够提高使用者的作战能力。",
     "decoDesc": "选剑局为频繁往返危险区域的作战人员所设计的特殊装备组。\n“吾琢金石，以为墓碣。”",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "塔晶集换",
+    "obtainArea": "武陵地区"
   },
   "item_equip_t4_parts_wuling02_edc_02": {
     "name": "涉渊白刃",
     "description": "本装备由宏山选剑局设计，使用集成工业系统制造，能够提高使用者的作战能力。",
     "decoDesc": "选剑局为频繁往返危险区域的作战人员所设计的特殊装备组。 “吾铸白刃，以驱恶影。”",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "塔晶集换",
+    "obtainArea": "武陵地区"
   },
   "item_equip_t4_parts_wuling02_edc_03": {
     "name": "涉渊破岩锥",
     "description": "本装备由宏山选剑局设计，使用集成工业系统制造，能够提高使用者的作战能力。",
     "decoDesc": "选剑局为频繁往返危险区域的作战人员所设计的特殊装备组。\n“吾负群峦，以承明霆。”",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "塔晶集换",
+    "obtainArea": "武陵地区"
   },
   "item_equip_t4_parts_wuling02_hand_01": {
     "name": "涉渊护手",
     "description": "本装备由宏山选剑局设计，使用集成工业系统制造，能够提高使用者的作战能力。",
     "decoDesc": "选剑局为频繁往返危险区域的作战人员所设计的特殊装备组。\n“吾鸣蛰雷，以壮肝胆。”",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "塔晶集换",
+    "obtainArea": "武陵地区"
   },
   "item_equip_t4_parts_wuling02_hand_02": {
     "name": "涉渊手套",
     "description": "本装备由宏山选剑局设计，使用集成工业系统制造，能够提高使用者的作战能力。",
     "decoDesc": "选剑局为频繁往返危险区域的作战人员所设计的特殊装备组。\n“吾展旗旌，以备裹骸。”",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "塔晶集换",
+    "obtainArea": "武陵地区"
   },
   "item_equip_t4_parts_wuling02_hand_03": {
     "name": "涉渊裹手",
     "description": "本装备由宏山选剑局设计，使用集成工业系统制造，能够提高使用者的作战能力。",
     "decoDesc": "选剑局为频繁往返危险区域的作战人员所设计的特殊装备组。 “吾掩双目，以绝归路。”",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "塔晶集换",
+    "obtainArea": "武陵地区"
   },
   "item_equip_t4_parts_wuling02_hand_04": {
     "name": "涉渊手甲",
     "description": "本装备由宏山选剑局设计，使用集成工业系统制造，能够提高使用者的作战能力。",
     "decoDesc": "选剑局为频繁往返危险区域的作战人员所设计的特殊装备组。 “吾鸣赤鼓，以震山岳。”",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "塔晶集换",
+    "obtainArea": "武陵地区"
   },
   "item_equip_t4_parts_wuling02_hand_05": {
     "name": "涉渊轻裹手",
     "description": "本装备由宏山选剑局设计，使用集成工业系统制造，能够提高使用者的作战能力。",
     "decoDesc": "选剑局为频繁往返危险区域的作战人员所设计的特殊装备组。\n“吾虚心窍，以慑天光。”",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "塔晶集换",
+    "obtainArea": "武陵地区"
   },
   "item_equip_t4_parts_wuling02_hand_06": {
     "name": "涉渊重手甲",
     "description": "本装备由宏山选剑局设计，使用集成工业系统制造，能够提高使用者的作战能力。",
     "decoDesc": "选剑局为频繁往返危险区域的作战人员所设计的特殊装备组。\n“吾观烟火，以窥兴衰。”",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "塔晶集换",
+    "obtainArea": "武陵地区"
   },
   "item_equip_t4_suit_atb01_body_01": {
     "name": "拓荒护甲",
@@ -981,13 +1019,15 @@
     "name": "50式应龙短刃",
     "description": "本装备由宏山选剑局设计，使用集成工业系统制造，能够提高使用者的作战能力。",
     "decoDesc": "应龙特勤队所配装备的民用版，缺少了关键力量，但具备了普适性。\n“曾和我一起训练的熟面孔，我看着他们担起重责，镇守重地，这让我觉得……我像个从惨烈战场上逃走的战败者，一个逃兵。”",
-    "setBonus": "3件套组效果：装备者攻击力<@ba.vup>+{atk_up:0%}</>。\n当小队内任意干员施放战技时，装备者获得一层<@ba.key>应龙之锐</>，使得该干员下一次连携技伤害<@ba.vup>+{dmg_up:0%}</>，<@ba.key>应龙之锐</>最多叠加{max_stack:0}层。"
+    "setBonus": "3件套组效果：装备者攻击力<@ba.vup>+{atk_up:0%}</>。\n当小队内任意干员施放战技时，装备者获得一层<@ba.key>应龙之锐</>，使得该干员下一次连携技伤害<@ba.vup>+{dmg_up:0%}</>，<@ba.key>应龙之锐</>最多叠加{max_stack:0}层。",
+    "obtainSource": "景玉谷调度员"
   },
   "item_equip_t4_suit_atk02_edc_05": {
     "name": "50式应龙短刃·壹型",
     "description": "本装备由宏山选剑局设计，使用集成工业系统制造，能够提高使用者的作战能力。",
     "decoDesc": "应龙特勤队所配装备的民用版，缺少了关键力量，但具备了普适性。\n“曾和我一起训练的熟面孔，我看着他们担起重责，镇守重地，这让我觉得……我像个从惨烈战场上逃走的战败者，一个逃兵。”",
-    "setBonus": "3件套组效果：装备者攻击力<@ba.vup>+{atk_up:0%}</>。\n当小队内任意干员施放战技时，装备者获得一层<@ba.key>应龙之锐</>，使得该干员下一次连携技伤害<@ba.vup>+{dmg_up:0%}</>，<@ba.key>应龙之锐</>最多叠加{max_stack:0}层。"
+    "setBonus": "3件套组效果：装备者攻击力<@ba.vup>+{atk_up:0%}</>。\n当小队内任意干员施放战技时，装备者获得一层<@ba.key>应龙之锐</>，使得该干员下一次连携技伤害<@ba.vup>+{dmg_up:0%}</>，<@ba.key>应龙之锐</>最多叠加{max_stack:0}层。",
+    "obtainSource": "景玉谷调度员"
   },
   "item_equip_t4_suit_atk02_edc_06": {
     "name": "50式应龙信标",
@@ -1071,7 +1111,8 @@
     "name": "碾骨小雕像·壹型",
     "description": "本装备由终末地工业参考荒野手工艺品设计，使用集成工业系统制造，能够提高使用者的作战能力。",
     "decoDesc": "并无什么实际意义的小工艺品，但设计者宣称它能有效调动人的亢奋情绪。",
-    "setBonus": "3件套组效果：装备者攻击力<@ba.vup>+{atk_up:0%}</>。\n当装备者施放连携技时，获得一层<@ba.key>碾骨重压</>，下一次的战技伤害<@ba.vup>+{dmg_up:0%}</>，<@ba.key>碾骨重压</>最多可叠加{max_stack:0}层。"
+    "setBonus": "3件套组效果：装备者攻击力<@ba.vup>+{atk_up:0%}</>。\n当装备者施放连携技时，获得一层<@ba.key>碾骨重压</>，下一次的战技伤害<@ba.vup>+{dmg_up:0%}</>，<@ba.key>碾骨重压</>最多可叠加{max_stack:0}层。",
+    "obtainSource": "景玉谷调度员"
   },
   "item_equip_t4_suit_attri01_edc_07": {
     "name": "碾骨面具·贰型",
@@ -1215,7 +1256,8 @@
     "name": "M.I.警用罩衣·贰型",
     "description": "本装备由梅什科工业设计，使用集成工业系统制造，能够提高使用者的作战能力。",
     "decoDesc": "M.I.警用系列装备。\n在战争结束后，梅什科工业调整了生产线，以优秀的轻量化工艺获得了城市警用装备的供应资格。",
-    "setBonus": "3件套组效果：装备者暴击率<@ba.vup>+{crit_up:0%}</>。\n当装备者触发暴击后，{duration}秒内<@ba.vup>+{atk_up:0%}</>攻击力，该效果最多叠加{max_stack:0}层。层数叠满后，额外<@ba.vup>+{crit_up2:0%}</>暴击率，该效果无法叠加。"
+    "setBonus": "3件套组效果：装备者暴击率<@ba.vup>+{crit_up:0%}</>。\n当装备者触发暴击后，{duration}秒内<@ba.vup>+{atk_up:0%}</>攻击力，该效果最多叠加{max_stack:0}层。层数叠满后，额外<@ba.vup>+{crit_up2:0%}</>暴击率，该效果无法叠加。",
+    "obtainSource": "景玉谷调度员"
   },
   "item_equip_t4_suit_criti01_body_06": {
     "name": "M.I.警用护甲·壹型",
@@ -1227,19 +1269,22 @@
     "name": "M.I.警用臂环",
     "description": "本装备由梅什科工业设计，使用集成工业系统制造，能够提高使用者的作战能力。",
     "decoDesc": "M.I.警用系列装备。\n“不要寄望于敌人的怜悯，不要寄望于奇迹的降临，你只能相信你的利刃。”",
-    "setBonus": "3件套组效果：装备者暴击率<@ba.vup>+{crit_up:0%}</>。\n当装备者触发暴击后，{duration}秒内<@ba.vup>+{atk_up:0%}</>攻击力，该效果最多叠加{max_stack:0}层。层数叠满后，额外<@ba.vup>+{crit_up2:0%}</>暴击率，该效果无法叠加。"
+    "setBonus": "3件套组效果：装备者暴击率<@ba.vup>+{crit_up:0%}</>。\n当装备者触发暴击后，{duration}秒内<@ba.vup>+{atk_up:0%}</>攻击力，该效果最多叠加{max_stack:0}层。层数叠满后，额外<@ba.vup>+{crit_up2:0%}</>暴击率，该效果无法叠加。",
+    "obtainSource": "景玉谷调度员"
   },
   "item_equip_t4_suit_criti01_edc_02": {
     "name": "M.I.警用瞄具",
     "description": "本装备由梅什科工业设计，使用集成工业系统制造，能够提高使用者的作战能力。",
     "decoDesc": "M.I.警用系列装备。\n梅什科工业的部分产品会被走私到荒野上。在一些裂地者暗杀者手中，M.I.警用瞄具是上等品。",
-    "setBonus": "3件套组效果：装备者暴击率<@ba.vup>+{crit_up:0%}</>。\n当装备者触发暴击后，{duration}秒内<@ba.vup>+{atk_up:0%}</>攻击力，该效果最多叠加{max_stack:0}层。层数叠满后，额外<@ba.vup>+{crit_up2:0%}</>暴击率，该效果无法叠加。"
+    "setBonus": "3件套组效果：装备者暴击率<@ba.vup>+{crit_up:0%}</>。\n当装备者触发暴击后，{duration}秒内<@ba.vup>+{atk_up:0%}</>攻击力，该效果最多叠加{max_stack:0}层。层数叠满后，额外<@ba.vup>+{crit_up2:0%}</>暴击率，该效果无法叠加。",
+    "obtainSource": "景玉谷调度员"
   },
   "item_equip_t4_suit_criti01_edc_03": {
     "name": "M.I.警用工具组",
     "description": "本装备由梅什科工业设计，使用集成工业系统制造，能够提高使用者的作战能力。",
     "decoDesc": "M.I.警用系列装备。\n“感谢警员先生，我保证这是我这个月最后一次因为没带钥匙而报警了，我保证！”",
-    "setBonus": "3件套组效果：装备者暴击率<@ba.vup>+{crit_up:0%}</>。\n当装备者触发暴击后，{duration}秒内<@ba.vup>+{atk_up:0%}</>攻击力，该效果最多叠加{max_stack:0}层。层数叠满后，额外<@ba.vup>+{crit_up2:0%}</>暴击率，该效果无法叠加。"
+    "setBonus": "3件套组效果：装备者暴击率<@ba.vup>+{crit_up:0%}</>。\n当装备者触发暴击后，{duration}秒内<@ba.vup>+{atk_up:0%}</>攻击力，该效果最多叠加{max_stack:0}层。层数叠满后，额外<@ba.vup>+{crit_up2:0%}</>暴击率，该效果无法叠加。",
+    "obtainSource": "景玉谷调度员"
   },
   "item_equip_t4_suit_criti01_edc_04": {
     "name": "M.I.警用刺刃",
@@ -1251,7 +1296,8 @@
     "name": "M.I.警用刺刃·壹型",
     "description": "本装备由梅什科工业设计，使用集成工业系统制造，能够提高使用者的作战能力。",
     "decoDesc": "M.I.警用系列装备。\n握柄中填装了源石火药。抵住目标，扣下扳机，短刃会瞬间撕开敌人的装甲和血肉，就像切蛋糕一般顺滑。",
-    "setBonus": "3件套组效果：装备者暴击率<@ba.vup>+{crit_up:0%}</>。\n当装备者触发暴击后，{duration}秒内<@ba.vup>+{atk_up:0%}</>攻击力，该效果最多叠加{max_stack:0}层。层数叠满后，额外<@ba.vup>+{crit_up2:0%}</>暴击率，该效果无法叠加。"
+    "setBonus": "3件套组效果：装备者暴击率<@ba.vup>+{crit_up:0%}</>。\n当装备者触发暴击后，{duration}秒内<@ba.vup>+{atk_up:0%}</>攻击力，该效果最多叠加{max_stack:0}层。层数叠满后，额外<@ba.vup>+{crit_up2:0%}</>暴击率，该效果无法叠加。",
+    "obtainSource": "景玉谷调度员"
   },
   "item_equip_t4_suit_criti01_edc_06": {
     "name": "M.I.警用瞄具·壹型",
@@ -1347,7 +1393,8 @@
     "name": "动火用辅助骨骼",
     "description": "本装备由终末地工业自研，使用集成工业系统制造，能够提高使用者的作战能力。",
     "decoDesc": "耐火性极强的装备。\n高温仍是消灭生物最高效的手段。",
-    "setBonus": "3件套组效果：装备者源石技艺强度<@ba.vup>+{phy_spell_up:0}</>。\n当装备者施加<#ba.burning>燃烧</>后，<@ba.fire>灼热伤害</>+<@ba.vup>{fire_dmg_up:0%}</>，持续{duration}秒，该效果无法叠加；当装备者施加<#ba.corrupt>腐蚀</>后，<@ba.natur>自然伤害</>+<@ba.vup>{nature_dmg_up:0%}</>，持续{duration2}秒，该效果无法叠加。"
+    "setBonus": "3件套组效果：装备者源石技艺强度<@ba.vup>+{phy_spell_up:0}</>。\n当装备者施加<#ba.burning>燃烧</>后，<@ba.fire>灼热伤害</>+<@ba.vup>{fire_dmg_up:0%}</>，持续{duration}秒，该效果无法叠加；当装备者施加<#ba.corrupt>腐蚀</>后，<@ba.natur>自然伤害</>+<@ba.vup>{nature_dmg_up:0%}</>，持续{duration2}秒，该效果无法叠加。",
+    "obtainSource": "景玉谷调度员"
   },
   "item_equip_t4_suit_fire_natr01_edc_01": {
     "name": "动火用储能匣",
@@ -1365,7 +1412,8 @@
     "name": "动火用电力匣",
     "description": "本装备由终末地工业自研，使用集成工业系统制造，能够提高使用者的作战能力。",
     "decoDesc": "耐火性极强的装备。\n“在那座火山中，有人听到了歌声。”",
-    "setBonus": "3件套组效果：装备者源石技艺强度<@ba.vup>+{phy_spell_up:0}</>。\n当装备者施加<#ba.burning>燃烧</>后，<@ba.fire>灼热伤害</>+<@ba.vup>{fire_dmg_up:0%}</>，持续{duration}秒，该效果无法叠加；当装备者施加<#ba.corrupt>腐蚀</>后，<@ba.natur>自然伤害</>+<@ba.vup>{nature_dmg_up:0%}</>，持续{duration2}秒，该效果无法叠加。"
+    "setBonus": "3件套组效果：装备者源石技艺强度<@ba.vup>+{phy_spell_up:0}</>。\n当装备者施加<#ba.burning>燃烧</>后，<@ba.fire>灼热伤害</>+<@ba.vup>{fire_dmg_up:0%}</>，持续{duration}秒，该效果无法叠加；当装备者施加<#ba.corrupt>腐蚀</>后，<@ba.natur>自然伤害</>+<@ba.vup>{nature_dmg_up:0%}</>，持续{duration2}秒，该效果无法叠加。",
+    "obtainSource": "景玉谷调度员"
   },
   "item_equip_t4_suit_fire_natr01_edc_04": {
     "name": "动火用隔温板",
@@ -1377,7 +1425,8 @@
     "name": "动火用手套",
     "description": "本装备由终末地工业自研，使用集成工业系统制造，能够提高使用者的作战能力。",
     "decoDesc": "耐火性极强的装备。\n为了深入高温环境进行探索，联盟工团与终末地工业合力研发了动火用系列装备。",
-    "setBonus": "3件套组效果：装备者源石技艺强度<@ba.vup>+{phy_spell_up:0}</>。\n当装备者施加<#ba.burning>燃烧</>后，<@ba.fire>灼热伤害</>+<@ba.vup>{fire_dmg_up:0%}</>，持续{duration}秒，该效果无法叠加；当装备者施加<#ba.corrupt>腐蚀</>后，<@ba.natur>自然伤害</>+<@ba.vup>{nature_dmg_up:0%}</>，持续{duration2}秒，该效果无法叠加。"
+    "setBonus": "3件套组效果：装备者源石技艺强度<@ba.vup>+{phy_spell_up:0}</>。\n当装备者施加<#ba.burning>燃烧</>后，<@ba.fire>灼热伤害</>+<@ba.vup>{fire_dmg_up:0%}</>，持续{duration}秒，该效果无法叠加；当装备者施加<#ba.corrupt>腐蚀</>后，<@ba.natur>自然伤害</>+<@ba.vup>{nature_dmg_up:0%}</>，持续{duration2}秒，该效果无法叠加。",
+    "obtainSource": "景玉谷调度员"
   },
   "item_equip_t4_suit_fire_natr01_hand_02": {
     "name": "动火用手甲",
@@ -1425,7 +1474,8 @@
     "name": "生物辅助接驳器·贰型",
     "description": "本装备由罗德岛设计，使用集成工业系统制造，能够提高使用者的作战能力。",
     "decoDesc": "医疗者们爱用的装备。\n罗德岛开发了能够校准数据的接驳单元，以便在紧急状况下接入不同的维生系统，完成急救作业。",
-    "setBonus": "3件套组效果：装备者治疗效率<@ba.vup>+{heal_up:0%}</>。\n当装备者治疗我方目标后，使该目标在{duration}秒内受到的所有类型伤害<@ba.vup>-{1-dmg_taken_down:0%}</>；如果该目标受到的治疗量溢出，则受到的所有类型伤害<@ba.vup>-{1-dmg_taken_down2:0%}</>。上述效果无法叠加。"
+    "setBonus": "3件套组效果：装备者治疗效率<@ba.vup>+{heal_up:0%}</>。\n当装备者治疗我方目标后，使该目标在{duration}秒内受到的所有类型伤害<@ba.vup>-{1-dmg_taken_down:0%}</>；如果该目标受到的治疗量溢出，则受到的所有类型伤害<@ba.vup>-{1-dmg_taken_down2:0%}</>。上述效果无法叠加。",
+    "obtainSource": "景玉谷调度员"
   },
   "item_equip_t4_suit_heal01_edc_03": {
     "name": "生物辅助护板",
@@ -1443,7 +1493,8 @@
     "name": "生物辅助接驳器·壹型",
     "description": "本装备由罗德岛设计，使用集成工业系统制造，能够提高使用者的作战能力。",
     "decoDesc": "医疗者们爱用的装备。\n罗德岛开发了能够校准数据的接驳单元，以便在紧急状况下接入不同的维生系统，完成急救作业。",
-    "setBonus": "3件套组效果：装备者治疗效率<@ba.vup>+{heal_up:0%}</>。\n当装备者治疗我方目标后，使该目标在{duration}秒内受到的所有类型伤害<@ba.vup>-{1-dmg_taken_down:0%}</>；如果该目标受到的治疗量溢出，则受到的所有类型伤害<@ba.vup>-{1-dmg_taken_down2:0%}</>。上述效果无法叠加。"
+    "setBonus": "3件套组效果：装备者治疗效率<@ba.vup>+{heal_up:0%}</>。\n当装备者治疗我方目标后，使该目标在{duration}秒内受到的所有类型伤害<@ba.vup>-{1-dmg_taken_down:0%}</>；如果该目标受到的治疗量溢出，则受到的所有类型伤害<@ba.vup>-{1-dmg_taken_down2:0%}</>。上述效果无法叠加。",
+    "obtainSource": "景玉谷调度员"
   },
   "item_equip_t4_suit_heal01_hand_01": {
     "name": "生物辅助臂甲",
@@ -1467,7 +1518,8 @@
     "name": "点剑轻装甲",
     "description": "本装备由宏山选剑局设计，使用集成工业系统制造，能够提高使用者的作战能力。",
     "decoDesc": "选剑局早期向市场推广的产品之一。\n其兵装图纸文件首页写着这样四个字：孤骑点剑。",
-    "setBonus": "3件套组效果：装备者失衡效率加成<@ba.vup>+{poise_up:0%}</>。\n当装备者造成<#ba.physicalstatus>物理异常</>后，额外造成一次{atk_scale:0%}攻击力的物理伤害[<@ba.poise>{poise}</>点失衡值]。该效果每{duration}秒最多触发一次。"
+    "setBonus": "3件套组效果：装备者失衡效率加成<@ba.vup>+{poise_up:0%}</>。\n当装备者造成<#ba.physicalstatus>物理异常</>后，额外造成一次{atk_scale:0%}攻击力的物理伤害[<@ba.poise>{poise}</>点失衡值]。该效果每{duration}秒最多触发一次。",
+    "obtainSource": "景玉谷调度员"
   },
   "item_equip_t4_suit_phy01_body_02": {
     "name": "点剑重装甲",
@@ -1491,13 +1543,15 @@
     "name": "点剑定位信标",
     "description": "本装备由宏山选剑局设计，使用集成工业系统制造，能够提高使用者的作战能力。",
     "decoDesc": "选剑局早期向市场推广的产品之一。\n绝大部分侵蚀环境极度危险，行差踏错之下，迷途者再难回归——如同昔年武陵的事故。",
-    "setBonus": "3件套组效果：装备者失衡效率加成<@ba.vup>+{poise_up:0%}</>。\n当装备者造成<#ba.physicalstatus>物理异常</>后，额外造成一次{atk_scale:0%}攻击力的物理伤害[<@ba.poise>{poise}</>点失衡值]。该效果每{duration}秒最多触发一次。"
+    "setBonus": "3件套组效果：装备者失衡效率加成<@ba.vup>+{poise_up:0%}</>。\n当装备者造成<#ba.physicalstatus>物理异常</>后，额外造成一次{atk_scale:0%}攻击力的物理伤害[<@ba.poise>{poise}</>点失衡值]。该效果每{duration}秒最多触发一次。",
+    "obtainSource": "景玉谷调度员"
   },
   "item_equip_t4_suit_phy01_edc_02": {
     "name": "点剑微型滤芯",
     "description": "本装备由宏山选剑局设计，使用集成工业系统制造，能够提高使用者的作战能力。",
     "decoDesc": "选剑局早期向市场推广的产品之一。\n“侵蚀环境里，一道烟雾都可能是致命的，戴好呼吸防护器！”",
-    "setBonus": "3件套组效果：装备者失衡效率加成<@ba.vup>+{poise_up:0%}</>。\n当装备者造成<#ba.physicalstatus>物理异常</>后，额外造成一次{atk_scale:0%}攻击力的物理伤害[<@ba.poise>{poise}</>点失衡值]。该效果每{duration}秒最多触发一次。"
+    "setBonus": "3件套组效果：装备者失衡效率加成<@ba.vup>+{poise_up:0%}</>。\n当装备者造成<#ba.physicalstatus>物理异常</>后，额外造成一次{atk_scale:0%}攻击力的物理伤害[<@ba.poise>{poise}</>点失衡值]。该效果每{duration}秒最多触发一次。",
+    "obtainSource": "景玉谷调度员"
   },
   "item_equip_t4_suit_phy01_edc_03": {
     "name": "点剑火石",
@@ -1551,13 +1605,15 @@
     "name": "轻超域稳定盘·壹型",
     "description": "本装备由轻超域技术实验室设计，使用集成工业系统制造，能够提高使用者的作战能力。",
     "decoDesc": "轻巧的实验型防护装备。\n“为了避免参数混乱导致您像气球一样飘向高空，请随身携带配套稳定盘，谢谢。”",
-    "setBonus": "3件套组效果：装备者攻击力<@ba.vup>+{atk_up:0%}</>。\n装备者施加<#ba.noguard>破防</>后，<@ba.pd>物理伤害</><@ba.vup>+{phy_dmg_up:0%}</>，持续{duration}秒，最多可叠加{max_stack:0}层。若使目标达到{stack_cond:0}层<#ba.noguard>破防</>，<@ba.pd>物理伤害</>额外<@ba.vup>+{phy_dmg_up2:0%}</>，持续{duration2}秒，该效果无法叠加。"
+    "setBonus": "3件套组效果：装备者攻击力<@ba.vup>+{atk_up:0%}</>。\n装备者施加<#ba.noguard>破防</>后，<@ba.pd>物理伤害</><@ba.vup>+{phy_dmg_up:0%}</>，持续{duration}秒，最多可叠加{max_stack:0}层。若使目标达到{stack_cond:0}层<#ba.noguard>破防</>，<@ba.pd>物理伤害</>额外<@ba.vup>+{phy_dmg_up2:0%}</>，持续{duration2}秒，该效果无法叠加。",
+    "obtainSource": "景玉谷调度员"
   },
   "item_equip_t4_suit_poise01_edc_04": {
     "name": "轻超域腕表",
     "description": "本装备由轻超域技术实验室设计，使用集成工业系统制造，能够提高使用者的作战能力。",
     "decoDesc": "轻巧的实验型防护装备。\n“部分消费者质疑本实验室产品会导致使用者的血液在一定程度上发生异变，这完全是无稽之谈。”",
-    "setBonus": "3件套组效果：装备者攻击力<@ba.vup>+{atk_up:0%}</>。\n装备者施加<#ba.noguard>破防</>后，<@ba.pd>物理伤害</><@ba.vup>+{phy_dmg_up:0%}</>，持续{duration}秒，最多可叠加{max_stack:0}层。若使目标达到{stack_cond:0}层<#ba.noguard>破防</>，<@ba.pd>物理伤害</>额外<@ba.vup>+{phy_dmg_up2:0%}</>，持续{duration2}秒，该效果无法叠加。"
+    "setBonus": "3件套组效果：装备者攻击力<@ba.vup>+{atk_up:0%}</>。\n装备者施加<#ba.noguard>破防</>后，<@ba.pd>物理伤害</><@ba.vup>+{phy_dmg_up:0%}</>，持续{duration}秒，最多可叠加{max_stack:0}层。若使目标达到{stack_cond:0}层<#ba.noguard>破防</>，<@ba.pd>物理伤害</>额外<@ba.vup>+{phy_dmg_up2:0%}</>，持续{duration2}秒，该效果无法叠加。",
+    "obtainSource": "景玉谷调度员"
   },
   "item_equip_t4_suit_poise01_hand_01": {
     "name": "轻超域护手",
@@ -1569,7 +1625,8 @@
     "name": "轻超域轻护手",
     "description": "本装备由轻超域技术实验室设计，使用集成工业系统制造，能够提高使用者的作战能力。",
     "decoDesc": "轻巧的实验型防护装备。\n“请在佩戴本实验室产品时额外装配内衬装备，若您出现幻听、幻视等症状，请卸下本实验室产品并及时进食。”",
-    "setBonus": "3件套组效果：装备者攻击力<@ba.vup>+{atk_up:0%}</>。\n装备者施加<#ba.noguard>破防</>后，<@ba.pd>物理伤害</><@ba.vup>+{phy_dmg_up:0%}</>，持续{duration}秒，最多可叠加{max_stack:0}层。若使目标达到{stack_cond:0}层<#ba.noguard>破防</>，<@ba.pd>物理伤害</>额外<@ba.vup>+{phy_dmg_up2:0%}</>，持续{duration2}秒，该效果无法叠加。"
+    "setBonus": "3件套组效果：装备者攻击力<@ba.vup>+{atk_up:0%}</>。\n装备者施加<#ba.noguard>破防</>后，<@ba.pd>物理伤害</><@ba.vup>+{phy_dmg_up:0%}</>，持续{duration}秒，最多可叠加{max_stack:0}层。若使目标达到{stack_cond:0}层<#ba.noguard>破防</>，<@ba.pd>物理伤害</>额外<@ba.vup>+{phy_dmg_up2:0%}</>，持续{duration2}秒，该效果无法叠加。",
+    "obtainSource": "景玉谷调度员"
   },
   "item_equip_t4_suit_pulse_cryst01_body_01": {
     "name": "脉冲式干扰服",
@@ -1587,7 +1644,8 @@
     "name": "脉冲式探针",
     "description": "本装备由终末地工业自研，使用集成工业系统制造，能够提高使用者的作战能力。",
     "decoDesc": "设计新颖的装备。\n它能在黑暗的冻雾中找到些许失落的痕迹。",
-    "setBonus": "3件套组效果：装备者源石技艺强度<@ba.vup>+{phy_spell_up:0}</>。\n当装备者施加<#ba.conduct>导电</>后，<@ba.pulse>电磁伤害</><@ba.vup>+{pulse_dmg_up:0%}</>，持续{duration}秒，该效果无法叠加；当装备者施加<#ba.frozen>冻结</>后，<@ba.cryst>寒冷伤害</><@ba.vup>+{cryst_dmg_up:0%}</>，持续{duration2}秒，该效果无法叠加。"
+    "setBonus": "3件套组效果：装备者源石技艺强度<@ba.vup>+{phy_spell_up:0}</>。\n当装备者施加<#ba.conduct>导电</>后，<@ba.pulse>电磁伤害</><@ba.vup>+{pulse_dmg_up:0%}</>，持续{duration}秒，该效果无法叠加；当装备者施加<#ba.frozen>冻结</>后，<@ba.cryst>寒冷伤害</><@ba.vup>+{cryst_dmg_up:0%}</>，持续{duration2}秒，该效果无法叠加。",
+    "obtainSource": "景玉谷调度员"
   },
   "item_equip_t4_suit_pulse_cryst01_edc_02": {
     "name": "脉冲式校准器",
@@ -1599,7 +1657,8 @@
     "name": "脉冲式侵入核",
     "description": "本装备由终末地工业自研，使用集成工业系统制造，能够提高使用者的作战能力。",
     "decoDesc": "设计新颖的装备。\n在寂语修会的支持下，脉冲式侵入核能破解绝大部分终端的防火墙。",
-    "setBonus": "3件套组效果：装备者源石技艺强度<@ba.vup>+{phy_spell_up:0}</>。\n当装备者施加<#ba.conduct>导电</>后，<@ba.pulse>电磁伤害</><@ba.vup>+{pulse_dmg_up:0%}</>，持续{duration}秒，该效果无法叠加；当装备者施加<#ba.frozen>冻结</>后，<@ba.cryst>寒冷伤害</><@ba.vup>+{cryst_dmg_up:0%}</>，持续{duration2}秒，该效果无法叠加。"
+    "setBonus": "3件套组效果：装备者源石技艺强度<@ba.vup>+{phy_spell_up:0}</>。\n当装备者施加<#ba.conduct>导电</>后，<@ba.pulse>电磁伤害</><@ba.vup>+{pulse_dmg_up:0%}</>，持续{duration}秒，该效果无法叠加；当装备者施加<#ba.frozen>冻结</>后，<@ba.cryst>寒冷伤害</><@ba.vup>+{cryst_dmg_up:0%}</>，持续{duration2}秒，该效果无法叠加。",
+    "obtainSource": "景玉谷调度员"
   },
   "item_equip_t4_suit_pulse_cryst01_edc_04": {
     "name": "脉冲式护甲板",

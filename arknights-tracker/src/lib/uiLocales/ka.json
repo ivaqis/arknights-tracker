@@ -322,7 +322,13 @@
     "uniqueRewards": "უნიკალური ჯილდოები",
     "protoPassFree": "საბაზისო მომარაგება",
     "protoPassOriginium": "ორიჯინიუმის მომარაგება",
-    "protoPassPay": "მორგებული პროტოკოლი"
+    "protoPassPay": "მორგებული პროტოკოლი",
+    "blueprintObtain": "აღჭურვილობის შაბლონის მიღება",
+    "blueprintUnlockDefault": "აღჭურვილობის შაბლონი ნაგულისხმევად გახსნილია",
+    "blueprintUnlockLevel": "იხსნება უფლებამოსილების {level} დონეზე",
+    "blueprintUnlockDomainShop": "შეძენა მაღაზიაში «{name}» (დონე {level})",
+    "blueprintUnlockShop": "შეძენა მაღაზიაში «{name}» ({area})",
+    "blueprintUnlockShopNoArea": "შეძენა მაღაზიაში «{name}»"
   },
   "status": {
     "won": "მოიგო 50:50",

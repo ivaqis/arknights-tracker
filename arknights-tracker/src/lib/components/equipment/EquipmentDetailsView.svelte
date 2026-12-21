@@ -904,20 +904,62 @@
                 </div>
             </div>
 
-            {#if equipData.url}
+            {#if equipData.url || equipData.obtain}
                 <div
                     class="bg-white dark:bg-[#2b2b2b] p-6 rounded-3xl border border-gray-200 dark:border-[#444] flex flex-col gap-4 transition-colors shadow-sm"
                 >
                     <h2
                         class="text-2xl font-bold text-[#21272C] dark:text-[#FDFDFD] font-sdk border-b border-gray-100 dark:border-[#444] pb-3"
                     >
-                        {$t("systemNames.blueprintLocation")}
+                        {equipData.url && (!equipData.obtain || equipData.obtain.type === "map")
+                            ? $t("systemNames.blueprintLocation")
+                            : $t("systemNames.blueprintObtain")}
                     </h2>
-                    <MapPreview
-                        url={equipData.url}
-                        title={$t("systemNames.gearTemplate")}
-                        onZoom={onZoomImage}
-                    />
+                    {#if equipData.obtain && equipData.obtain.type !== "map"}
+                        <div class="flex flex-col gap-3">
+                            <p class="text-base text-[#21272C] dark:text-[#E5E5E5] leading-relaxed">
+                                {#if equipData.obtain.type === "default"}
+                                    {$t("systemNames.blueprintUnlockDefault")}
+                                {:else if equipData.obtain.type === "level"}
+                                    {$t("systemNames.blueprintUnlockLevel", { level: equipData.obtain.level })}
+                                {:else if equipData.obtain.type === "domainShop"}
+                                    {$t("systemNames.blueprintUnlockDomainShop", {
+                                        name: equipLocale.obtainSource ?? equipData.obtain.channelId ?? "",
+                                        level: equipData.obtain.level
+                                    })}
+                                {:else if equipData.obtain.type === "shop"}
+                                    {#if equipLocale.obtainArea}
+                                        {$t("systemNames.blueprintUnlockShop", {
+                                            name: equipLocale.obtainSource ?? equipData.obtain.shopId ?? "",
+                                            area: equipLocale.obtainArea
+                                        })}
+                                    {:else}
+                                        {$t("systemNames.blueprintUnlockShopNoArea", {
+                                            name: equipLocale.obtainSource ?? equipData.obtain.shopId ?? ""
+                                        })}
+                                    {/if}
+                                {/if}
+                            </p>
+                            {#if equipData.obtain.currency && equipData.obtain.price > 0}
+                                <div class="flex flex-wrap gap-3">
+                                    <ItemCard
+                                        item={{ id: equipData.obtain.currency, name: equipData.obtain.currency }}
+                                        amount={equipData.obtain.price}
+                                        linkToRecipe={true}
+                                    />
+                                </div>
+                            {/if}
+                        </div>
+                    {/if}
+                    {#if equipData.url}
+                        <MapPreview
+                            url={equipData.url}
+                            title={equipData.obtain?.type === "domainShop" && equipLocale.obtainSource
+                                ? equipLocale.obtainSource
+                                : $t("systemNames.gearTemplate")}
+                            onZoom={onZoomImage}
+                        />
+                    {/if}
                 </div>
             {/if}
 

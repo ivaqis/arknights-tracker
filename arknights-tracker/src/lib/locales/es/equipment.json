@@ -675,139 +675,177 @@
     "name": "Placas de redentor",
     "description": "Diseñado por los Espadachines de Hongshan y ensamblado por el CAI. Este equipo mejora las capacidades de combate del portador.",
     "decoDesc": "Este equipo es sinónimo del difícil camino que está por venir. “La misión aún no ha terminado, por lo que el viaje aún no está completo.”",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Redistribuidor del Valle de Jingyu"
   },
   "item_equip_t4_parts_wuling01_body_02": {
     "name": "Armadura de Redentor",
     "description": "Diseñado por los Espadachines de Hongshan y ensamblado por el CAI. Este equipo mejora las capacidades de combate del portador.",
     "decoDesc": "Este equipo es sinónimo del difícil camino que está por venir. “La misión aún no ha terminado, por lo que el viaje aún no está completo.”",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Redistribuidor del Valle de Jingyu"
   },
   "item_equip_t4_parts_wuling01_edc_01": {
     "name": "Etiqueta de Redentor",
     "description": "Diseñado por los Espadachines de Hongshan y ensamblado por el CAI. Este equipo mejora las capacidades de combate del portador.",
     "decoDesc": "Este equipo es sinónimo del difícil camino que está por venir. “La misión aún no ha terminado, por lo que el viaje aún no está completo.”",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Redistribuidor del Valle de Jingyu"
   },
   "item_equip_t4_parts_wuling01_edc_02": {
     "name": "Etiqueta de Redentor T1",
     "description": "Diseñado por los Espadachines de Hongshan y ensamblado por el CAI. Este equipo mejora las capacidades de combate del portador.",
     "decoDesc": "Este equipo es sinónimo del difícil camino que está por venir. “La misión aún no ha terminado, por lo que el viaje aún no está completo.”",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Redistribuidor del Valle de Jingyu"
   },
   "item_equip_t4_parts_wuling01_edc_03": {
     "name": "Sello Redentor",
     "description": "Diseñado por los Espadachines de Hongshan y ensamblado por el CAI. Este equipo mejora las capacidades de combate del portador.",
     "decoDesc": "Este equipo es sinónimo del difícil camino que está por venir. “La misión aún no ha terminado, por lo que el viaje aún no está completo.”",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Redistribuidor del Valle de Jingyu"
   },
   "item_equip_t4_parts_wuling01_edc_04": {
     "name": "Sello Redentor T1",
     "description": "Diseñado por los Espadachines de Hongshan y ensamblado por el CAI. Este equipo mejora las capacidades de combate del portador.",
     "decoDesc": "Este equipo es sinónimo del difícil camino que está por venir. “La misión aún no ha terminado, por lo que el viaje aún no está completo.”",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Redistribuidor del Valle de Jingyu"
   },
   "item_equip_t4_parts_wuling01_hand_01": {
     "name": "Guantes de Redentor",
     "description": "Diseñado por los Espadachines de Hongshan y ensamblado por el CAI. Este equipo mejora las capacidades de combate del portador.",
     "decoDesc": "Este equipo es sinónimo del difícil camino que está por venir. “La misión aún no ha terminado, por lo que el viaje aún no está completo.”",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Redistribuidor del Valle de Jingyu"
   },
   "item_equip_t4_parts_wuling01_hand_02": {
     "name": "Manos de Redentor",
     "description": "Diseñado por los Espadachines de Hongshan y ensamblado por el CAI. Este equipo mejora las capacidades de combate del portador.",
     "decoDesc": "Este equipo es sinónimo del difícil camino que está por venir. “La misión aún no ha terminado, por lo que el viaje aún no está completo.”",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Redistribuidor del Valle de Jingyu"
   },
   "item_equip_t4_parts_wuling02_body_01": {
     "name": "Armadura pesada de Trotagrietas",
     "description": "Diseñado por los Espadachines de Hongshan y ensamblado por el CAI. Este equipo mejora las capacidades de combate del portador.",
     "decoDesc": "La Agencia de Espadachines diseñó este equipo especial para los combatientes que suelen realizar misiones en zonas de alto riesgo. \n“Recorro la Gran grieta, ataviado con un traje de jade”.",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Intercambio de Talosita",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_body_02": {
     "name": "Armadura ligera de Trotagrietas",
     "description": "Diseñado por los Espadachines de Hongshan y ensamblado por el CAI. Este equipo mejora las capacidades de combate del portador.",
     "decoDesc": "La Agencia de Espadachines diseñó este equipo especial para los combatientes que suelen realizar misiones en zonas de alto riesgo. \n“Contemplo el invierno, y los augurios de muerte son claros como el día”.",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Intercambio de Talosita",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_body_03": {
     "name": "Armadura de acero del Trotagrietas",
     "description": "Diseñado por los Espadachines de Hongshan y ensamblado por el CAI. Este equipo puede mejorar las capacidades de combate del portador.",
     "decoDesc": "La Agencia de Espadachines diseñó este conjunto especial de equipo para combatientes que frecuentan zonas de alto riesgo para cumplir diversas misiones. “Sostuve la vela encendida, a la espera del amanecer.”",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Intercambio de Talosita",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_body_04": {
     "name": "Overol del Trotagrietas",
     "description": "Diseñado por los Espadachines de Hongshan y ensamblado por el CAI. Este equipo puede mejorar las capacidades de combate del portador.",
     "decoDesc": "La Agencia de Espadachines diseñó este conjunto especial de equipo para combatientes que frecuentan zonas de alto riesgo para cumplir diversas misiones. “Escribí los libros y los pergaminos, para revelar los secretos que el cielo ha creado.”",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Intercambio de Talosita",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_body_05": {
     "name": "Placa PES de Trotagrietas",
     "description": "Diseñado por los Espadachines de Hongshan y ensamblado por el CAI. Este equipo mejora las capacidades de combate del portador.",
     "decoDesc": "La Agencia de Espadachines diseñó este equipo especial para los combatientes que suelen realizar misiones en zonas de alto riesgo. \n“Quemo mi cuerpo como un horno, para iluminar la oscuridad”.",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Intercambio de Talosita",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_body_06": {
     "name": "Armadura LITE de Trotagrietas",
     "description": "Diseñado por los Espadachines de Hongshan y ensamblado por el CAI. Este equipo mejora las capacidades de combate del portador.",
     "decoDesc": "La Agencia de Espadachines diseñó este equipo especial para los combatientes que suelen realizar misiones en zonas de alto riesgo. \n“Escalo cumbres escarpadas y reúno las nubes y las brumas que fluyen”.",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Intercambio de Talosita",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_edc_01": {
     "name": "Losa de armadura de Trotagrietas",
     "description": "Diseñado por los Espadachines de Hongshan y ensamblado por el CAI. Este equipo mejora las capacidades de combate del portador.",
     "decoDesc": "La Agencia de Espadachines diseñó este equipo especial para los combatientes que suelen realizar misiones en zonas de alto riesgo. \n“Tallaré la piedra y marcaré la cabecera de mi lecho eterno”.",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Intercambio de Talosita",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_edc_02": {
     "name": "Hoja de plata del Trotagrietas",
     "description": "Diseñado por los Espadachines de Hongshan y ensamblado por el CAI. Este equipo puede mejorar las capacidades de combate del portador.",
     "decoDesc": "La Agencia de Espadachines diseñó este conjunto especial de equipo para combatientes que frecuentan zonas de alto riesgo para cumplir diversas misiones. “Forjé una hoja de plata, para purgar las sombras maliciosas.”",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Intercambio de Talosita",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_edc_03": {
     "name": "Pico de roca de Trotagrietas",
     "description": "Diseñado por los Espadachines de Hongshan y ensamblado por el CAI. Este equipo mejora las capacidades de combate del portador.",
     "decoDesc": "La Agencia de Espadachines diseñó este equipo especial para los combatientes que suelen realizar misiones en zonas de alto riesgo. \n“Cargo montañas enteras para soportar los golpes del relámpago brillante”.",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Intercambio de Talosita",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_hand_01": {
     "name": "Guantes de Trotagrietas",
     "description": "Diseñado por los Espadachines de Hongshan y ensamblado por el CAI. Este equipo mejora las capacidades de combate del portador.",
     "decoDesc": "La Agencia de Espadachines diseñó este equipo especial para los combatientes que suelen realizar misiones en zonas de alto riesgo. \n“Oigo el trueno, y todo miedo desaparece de mi interior”.",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Intercambio de Talosita",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_hand_02": {
     "name": "Manos de Trotagrietas",
     "description": "Diseñado por los Espadachines de Hongshan y ensamblado por el CAI. Este equipo mejora las capacidades de combate del portador.",
     "decoDesc": "La Agencia de Espadachines diseñó este equipo especial para los combatientes que suelen realizar misiones en zonas de alto riesgo. \n“Despliego el estandarte de guerra, será mi sudario si caigo”.",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Intercambio de Talosita",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_hand_03": {
     "name": "Vendas del Trotagrietas",
     "description": "Diseñado por los Espadachines de Hongshan y ensamblado por el CAI. Este equipo puede mejorar las capacidades de combate del portador.",
     "decoDesc": "La Agencia de Espadachines diseñó este conjunto especial de equipo para combatientes que frecuentan zonas de alto riesgo para cumplir diversas misiones. “Me cubrí ambos ojos, para cortar toda vía de escape.”",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Intercambio de Talosita",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_hand_04": {
     "name": "Guanteletes del Trotagrietas",
     "description": "Diseñado por los Espadachines de Hongshan y ensamblado por el CAI. Este equipo puede mejorar las capacidades de combate del portador.",
     "decoDesc": "La Agencia de Espadachines diseñó este conjunto especial de equipo para combatientes que frecuentan zonas de alto riesgo para cumplir diversas misiones. “Hice retumbar los tambores carmesí, para hacer temblar las montañas.”",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Intercambio de Talosita",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_hand_05": {
     "name": "Vendas LIGERAS de Trotagrietas",
     "description": "Diseñado por los Espadachines de Hongshan y ensamblado por el CAI. Este equipo mejora las capacidades de combate del portador.",
     "decoDesc": "La Agencia de Espadachines diseñó este equipo especial para los combatientes que suelen realizar misiones en zonas de alto riesgo. \n“Purifico los deseos de mi corazón para intimidar el fuego celestial”.",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Intercambio de Talosita",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_hand_06": {
     "name": "Guanteletes PES de Trotagrietas",
     "description": "Diseñado por los Espadachines de Hongshan y ensamblado por el CAI. Este equipo mejora las capacidades de combate del portador.",
     "decoDesc": "La Agencia de Espadachines diseñó este equipo especial para los combatientes que suelen realizar misiones en zonas de alto riesgo. \n“Contemplo las llamas humeantes para presenciar la caída desde la gloria”.",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Intercambio de Talosita",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_suit_atb01_body_01": {
     "name": "Armadura Fronteras",
@@ -981,13 +1019,15 @@
     "name": "Cuchillo Yinglung tipo 50",
     "description": "Diseñado por los Espadachines de Hongshan y ensamblado por el CAI. Este equipo mejora las capacidades de combate del portador.",
     "decoDesc": "Una versión civil del equipamiento del Equipo de Fuerzas Especiales de Yinglung. La ausencia de un componente de potencia crucial en realidad mejoró su compatibilidad con el público general. \n“Cuando vi rostros conocidos con quienes entrené, cumpliendo roles cruciales y protegiendo lugares clave, me sentí... como un derrotado que huye de un campo de batalla horrible. Me sentí como un desertor”.",
-    "setBonus": "Efecto de conjunto de 3 piezas: ATQ del portador <@ba.vup>+{atk_up:0%}</>. \nCuando cualquier operador del equipo lanza una habilidad de batalla, el portador obtiene 1 acumulación de <@ba.key>El borde de Yinglung</> que otorga DAÑ <@ba.vup>+{dmg_up:0%}</> a su siguiente habilidad de combo. <@ba.key>El borde de Yinglung</> puede acumularse {max_stack:0} veces."
+    "setBonus": "Efecto de conjunto de 3 piezas: ATQ del portador <@ba.vup>+{atk_up:0%}</>. \nCuando cualquier operador del equipo lanza una habilidad de batalla, el portador obtiene 1 acumulación de <@ba.key>El borde de Yinglung</> que otorga DAÑ <@ba.vup>+{dmg_up:0%}</> a su siguiente habilidad de combo. <@ba.key>El borde de Yinglung</> puede acumularse {max_stack:0} veces.",
+    "obtainSource": "Redistribuidor del Valle de Jingyu"
   },
   "item_equip_t4_suit_atk02_edc_05": {
     "name": "Cuchillo Yinglung tipo 50 T1",
     "description": "Diseñado por los Espadachines de Hongshan y ensamblado por el CAI. Este equipo mejora las capacidades de combate del portador.",
     "decoDesc": "Una versión civil del equipamiento del Equipo de Fuerzas Especiales de Yinglung. La ausencia de un componente de potencia crucial en realidad mejoró su compatibilidad con el público general. \n“Cuando vi rostros conocidos con quienes entrené, cumpliendo roles cruciales y protegiendo lugares clave, me sentí... como un derrotado que huye de un campo de batalla horrible. Me sentí como un desertor”.",
-    "setBonus": "Efecto de conjunto de 3 piezas: ATQ del portador <@ba.vup>+{atk_up:0%}</>. \nCuando cualquier operador del equipo lanza una habilidad de batalla, el portador obtiene 1 acumulación de <@ba.key>El borde de Yinglung</> que otorga DAÑ <@ba.vup>+{dmg_up:0%}</> a su siguiente habilidad de combo. <@ba.key>El borde de Yinglung</> puede acumularse {max_stack:0} veces."
+    "setBonus": "Efecto de conjunto de 3 piezas: ATQ del portador <@ba.vup>+{atk_up:0%}</>. \nCuando cualquier operador del equipo lanza una habilidad de batalla, el portador obtiene 1 acumulación de <@ba.key>El borde de Yinglung</> que otorga DAÑ <@ba.vup>+{dmg_up:0%}</> a su siguiente habilidad de combo. <@ba.key>El borde de Yinglung</> puede acumularse {max_stack:0} veces.",
+    "obtainSource": "Redistribuidor del Valle de Jingyu"
   },
   "item_equip_t4_suit_atk02_edc_06": {
     "name": "Baliza Yinglung tipo 50",
@@ -1071,7 +1111,8 @@
     "name": "Figurilla Rompehuesos T1",
     "description": "Diseñado por Endfield tras estudiar técnicas artesanales de la tierra salvaje y ensamblado por el CAI. Este equipo mejora las capacidades de combate del portador.",
     "decoDesc": "Una baratija con escaso propósito práctico. El diseñador, no obstante, afirma que puede inducir emoción y euforia.",
-    "setBonus": "Efecto de conjunto de 3 piezas: ATQ del portador <@ba.vup>+{atk_up:0%}</>. \nCuando el portador lanza una habilidad de combo, el portador obtiene 1 acumulación de <@ba.key>Golpe rompehuesos</> que otorga DAÑ infligido de la siguiente habilidad de batalla del portador <@ba.vup>+{dmg_up:0%}</>. <@ba.key>Golpe rompehuesos</> se puede acumular {max_stack:0} veces."
+    "setBonus": "Efecto de conjunto de 3 piezas: ATQ del portador <@ba.vup>+{atk_up:0%}</>. \nCuando el portador lanza una habilidad de combo, el portador obtiene 1 acumulación de <@ba.key>Golpe rompehuesos</> que otorga DAÑ infligido de la siguiente habilidad de batalla del portador <@ba.vup>+{dmg_up:0%}</>. <@ba.key>Golpe rompehuesos</> se puede acumular {max_stack:0} veces.",
+    "obtainSource": "Redistribuidor del Valle de Jingyu"
   },
   "item_equip_t4_suit_attri01_edc_07": {
     "name": "Máscara Rompehuesos T2",
@@ -1215,7 +1256,8 @@
     "name": "Overol de seguridad MI T2",
     "description": "Diseñado por Mieszko Industries y ensamblado por el CAI. Este equipo mejora las capacidades de combate del portador.",
     "decoDesc": "Equipo de la serie Seguridad MI. \nAl terminar la guerra, Mieszko Industries ajustó sus líneas de producción y añadió medidas eficaces de reducción de peso. Así obtuvieron contratos de suministro de equipo para fuerzas de seguridad urbana.",
-    "setBonus": "Efecto de conjunto de 3 piezas: Probabilidad de crítico del portador <@ba.vup>+{crit_up:0%}</>. \nDespués de que el portador acierte un golpe crítico, el portador obtiene ATQ <@ba.vup>+{atk_up:0%}</> durante {duration} s. Este efecto puede alcanzar {max_stack:0} acumulación(es). Con las acumulaciones al Máx., otorga Índice crítico adicional <@ba.vup>+{crit_up2:0%}</>. Este efecto no se puede acumular."
+    "setBonus": "Efecto de conjunto de 3 piezas: Probabilidad de crítico del portador <@ba.vup>+{crit_up:0%}</>. \nDespués de que el portador acierte un golpe crítico, el portador obtiene ATQ <@ba.vup>+{atk_up:0%}</> durante {duration} s. Este efecto puede alcanzar {max_stack:0} acumulación(es). Con las acumulaciones al Máx., otorga Índice crítico adicional <@ba.vup>+{crit_up2:0%}</>. Este efecto no se puede acumular.",
+    "obtainSource": "Redistribuidor del Valle de Jingyu"
   },
   "item_equip_t4_suit_criti01_body_06": {
     "name": "Armadura de seguridad MI T1",
@@ -1227,19 +1269,22 @@
     "name": "Brazalete de Seguridad MI",
     "description": "Diseñado por Mieszko Industries y ensamblado por el CAI. Este equipo mejora las capacidades de combate del portador.",
     "decoDesc": "Equipo de la serie de Seguridad MI. \n“No confíes en milagros ni en la misericordia del enemigo. Confía, en cambio, en tu afilada espada.”",
-    "setBonus": "Efecto de conjunto de 3 piezas: Probabilidad de crítico del portador <@ba.vup>+{crit_up:0%}</>. \nDespués de que el portador acierte un golpe crítico, el portador obtiene ATQ <@ba.vup>+{atk_up:0%}</> durante {duration} s. Este efecto puede alcanzar {max_stack:0} acumulación(es). Con las acumulaciones al Máx., otorga Índice crítico adicional <@ba.vup>+{crit_up2:0%}</>. Este efecto no se puede acumular."
+    "setBonus": "Efecto de conjunto de 3 piezas: Probabilidad de crítico del portador <@ba.vup>+{crit_up:0%}</>. \nDespués de que el portador acierte un golpe crítico, el portador obtiene ATQ <@ba.vup>+{atk_up:0%}</> durante {duration} s. Este efecto puede alcanzar {max_stack:0} acumulación(es). Con las acumulaciones al Máx., otorga Índice crítico adicional <@ba.vup>+{crit_up2:0%}</>. Este efecto no se puede acumular.",
+    "obtainSource": "Redistribuidor del Valle de Jingyu"
   },
   "item_equip_t4_suit_criti01_edc_02": {
     "name": "Mira de seguridad MI",
     "description": "Diseñado por Mieszko Industries y ensamblado por el CAI. Este equipo mejora las capacidades de combate del portador.",
     "decoDesc": "Equipo de la serie Seguridad MI. \nCon frecuencia se contrabandean productos de Mieszko Industries hacia las tierras salvajes. Algunos asesinos Rompesuelos consideran a la Mira de Seguridad MI un accesorio de primer nivel.",
-    "setBonus": "Efecto de conjunto de 3 piezas: Probabilidad de crítico del portador <@ba.vup>+{crit_up:0%}</>. \nDespués de que el portador acierte un golpe crítico, el portador obtiene ATQ <@ba.vup>+{atk_up:0%}</> durante {duration} s. Este efecto puede alcanzar {max_stack:0} acumulación(es). Con las acumulaciones al Máx., otorga Índice crítico adicional <@ba.vup>+{crit_up2:0%}</>. Este efecto no se puede acumular."
+    "setBonus": "Efecto de conjunto de 3 piezas: Probabilidad de crítico del portador <@ba.vup>+{crit_up:0%}</>. \nDespués de que el portador acierte un golpe crítico, el portador obtiene ATQ <@ba.vup>+{atk_up:0%}</> durante {duration} s. Este efecto puede alcanzar {max_stack:0} acumulación(es). Con las acumulaciones al Máx., otorga Índice crítico adicional <@ba.vup>+{crit_up2:0%}</>. Este efecto no se puede acumular.",
+    "obtainSource": "Redistribuidor del Valle de Jingyu"
   },
   "item_equip_t4_suit_criti01_edc_03": {
     "name": "Kit de herramientas de seguridad MI",
     "description": "Diseñado por Mieszko Industries y ensamblado por el CAI. Este equipo mejora las capacidades de combate del portador.",
     "decoDesc": "Equipo de la serie Seguridad MI. \n“¡Gracias, oficial! ¡Juro que esta será la última vez que llamo a la policía este mes por olvidar mis llaves! “¡LO PROMETO!”",
-    "setBonus": "Efecto de conjunto de 3 piezas: Probabilidad de crítico del portador <@ba.vup>+{crit_up:0%}</>. \nDespués de que el portador acierte un golpe crítico, el portador obtiene ATQ <@ba.vup>+{atk_up:0%}</> durante {duration} s. Este efecto puede alcanzar {max_stack:0} acumulación(es). Con las acumulaciones al Máx., otorga Índice crítico adicional <@ba.vup>+{crit_up2:0%}</>. Este efecto no se puede acumular."
+    "setBonus": "Efecto de conjunto de 3 piezas: Probabilidad de crítico del portador <@ba.vup>+{crit_up:0%}</>. \nDespués de que el portador acierte un golpe crítico, el portador obtiene ATQ <@ba.vup>+{atk_up:0%}</> durante {duration} s. Este efecto puede alcanzar {max_stack:0} acumulación(es). Con las acumulaciones al Máx., otorga Índice crítico adicional <@ba.vup>+{crit_up2:0%}</>. Este efecto no se puede acumular.",
+    "obtainSource": "Redistribuidor del Valle de Jingyu"
   },
   "item_equip_t4_suit_criti01_edc_04": {
     "name": "Navaja de puño de seguridad MI",
@@ -1251,7 +1296,8 @@
     "name": "Navaja de puño de seguridad MI T1",
     "description": "Diseñado por Mieszko Industries y ensamblado por el CAI. Este equipo mejora las capacidades de combate del portador.",
     "decoDesc": "Equipo de la serie Seguridad MI. \nLa empuñadura está llena con un propulsor de originio. Presiona la punta contra el objetivo y aprieta el gatillo para disparar la hoja. Atraviesa al instante armadura y carne como si fuera un panecillo.",
-    "setBonus": "Efecto de conjunto de 3 piezas: Probabilidad de crítico del portador <@ba.vup>+{crit_up:0%}</>. \nDespués de que el portador acierte un golpe crítico, el portador obtiene ATQ <@ba.vup>+{atk_up:0%}</> durante {duration} s. Este efecto puede alcanzar {max_stack:0} acumulación(es). Con las acumulaciones al Máx., otorga Índice crítico adicional <@ba.vup>+{crit_up2:0%}</>. Este efecto no se puede acumular."
+    "setBonus": "Efecto de conjunto de 3 piezas: Probabilidad de crítico del portador <@ba.vup>+{crit_up:0%}</>. \nDespués de que el portador acierte un golpe crítico, el portador obtiene ATQ <@ba.vup>+{atk_up:0%}</> durante {duration} s. Este efecto puede alcanzar {max_stack:0} acumulación(es). Con las acumulaciones al Máx., otorga Índice crítico adicional <@ba.vup>+{crit_up2:0%}</>. Este efecto no se puede acumular.",
+    "obtainSource": "Redistribuidor del Valle de Jingyu"
   },
   "item_equip_t4_suit_criti01_edc_06": {
     "name": "Mira de seguridad MI T1",
@@ -1347,7 +1393,8 @@
     "name": "Exotraje resistente al calor",
     "description": "Diseñado de forma independiente por Endfield Industries y ensamblado por el CAI. Este equipo mejora las capacidades de combate del portador.",
     "decoDesc": "Equipo con una excelente clasificación de resistencia al fuego. \nEl calor extremo sigue siendo el medio más efectivo para exterminar seres vivos.",
-    "setBonus": "Efecto de conjunto de 3 piezas: Intensidad de Artes del portador <@ba.vup>+{phy_spell_up:0}</>. \nDespués de que el portador aplique <#ba.burning>Combustión</>, el portador obtiene <@ba.fire>DAÑ por calor</> +<@ba.vup>{fire_dmg_up:0%}</> por {duration} s. Después de que el portador aplique <#ba.corrupt>Corrosión</>, el portador obtiene <@ba.natur>DAÑ por naturaleza</> +<@ba.vup>{nature_dmg_up:0%}</> durante {duration2} s. Los efectos antes mencionados no se pueden acumular."
+    "setBonus": "Efecto de conjunto de 3 piezas: Intensidad de Artes del portador <@ba.vup>+{phy_spell_up:0}</>. \nDespués de que el portador aplique <#ba.burning>Combustión</>, el portador obtiene <@ba.fire>DAÑ por calor</> +<@ba.vup>{fire_dmg_up:0%}</> por {duration} s. Después de que el portador aplique <#ba.corrupt>Corrosión</>, el portador obtiene <@ba.natur>DAÑ por naturaleza</> +<@ba.vup>{nature_dmg_up:0%}</> durante {duration2} s. Los efectos antes mencionados no se pueden acumular.",
+    "obtainSource": "Redistribuidor del Valle de Jingyu"
   },
   "item_equip_t4_suit_fire_natr01_edc_01": {
     "name": "Banco de energía resistente al calor",
@@ -1365,7 +1412,8 @@
     "name": "Cartucho de energía resistente al calor",
     "description": "Diseñado de forma independiente por Endfield Industries y ensamblado por el CAI. Este equipo mejora las capacidades de combate del portador.",
     "decoDesc": "Equipo que presenta una calificación de resistencia al fuego excelente. \n“Alguien escuchó un canto en ese mismo volcán”.",
-    "setBonus": "Efecto de conjunto de 3 piezas: Intensidad de Artes del portador <@ba.vup>+{phy_spell_up:0}</>. \nDespués de que el portador aplique <#ba.burning>Combustión</>, el portador obtiene <@ba.fire>DAÑ por calor</> +<@ba.vup>{fire_dmg_up:0%}</> por {duration} s. Después de que el portador aplique <#ba.corrupt>Corrosión</>, el portador obtiene <@ba.natur>DAÑ por naturaleza</> +<@ba.vup>{nature_dmg_up:0%}</> durante {duration2} s. Los efectos antes mencionados no se pueden acumular."
+    "setBonus": "Efecto de conjunto de 3 piezas: Intensidad de Artes del portador <@ba.vup>+{phy_spell_up:0}</>. \nDespués de que el portador aplique <#ba.burning>Combustión</>, el portador obtiene <@ba.fire>DAÑ por calor</> +<@ba.vup>{fire_dmg_up:0%}</> por {duration} s. Después de que el portador aplique <#ba.corrupt>Corrosión</>, el portador obtiene <@ba.natur>DAÑ por naturaleza</> +<@ba.vup>{nature_dmg_up:0%}</> durante {duration2} s. Los efectos antes mencionados no se pueden acumular.",
+    "obtainSource": "Redistribuidor del Valle de Jingyu"
   },
   "item_equip_t4_suit_fire_natr01_edc_04": {
     "name": "Losa aislante para trabajos en caliente",
@@ -1377,7 +1425,8 @@
     "name": "Guantes resistentes al calor",
     "description": "Diseñado de forma independiente por Endfield Industries y ensamblado por el CAI. Este equipo mejora las capacidades de combate del portador.",
     "decoDesc": "Equipo con una excelente clasificación de resistencia al fuego. \nLos S.T.U.T. y Endfield Industries desarrollaron en conjunto este EPP resistente al calor para explorar entornos de alta temperatura.",
-    "setBonus": "Efecto de conjunto de 3 piezas: Intensidad de Artes del portador <@ba.vup>+{phy_spell_up:0}</>. \nDespués de que el portador aplique <#ba.burning>Combustión</>, el portador obtiene <@ba.fire>DAÑ por calor</> +<@ba.vup>{fire_dmg_up:0%}</> por {duration} s. Después de que el portador aplique <#ba.corrupt>Corrosión</>, el portador obtiene <@ba.natur>DAÑ por naturaleza</> +<@ba.vup>{nature_dmg_up:0%}</> durante {duration2} s. Los efectos antes mencionados no se pueden acumular."
+    "setBonus": "Efecto de conjunto de 3 piezas: Intensidad de Artes del portador <@ba.vup>+{phy_spell_up:0}</>. \nDespués de que el portador aplique <#ba.burning>Combustión</>, el portador obtiene <@ba.fire>DAÑ por calor</> +<@ba.vup>{fire_dmg_up:0%}</> por {duration} s. Después de que el portador aplique <#ba.corrupt>Corrosión</>, el portador obtiene <@ba.natur>DAÑ por naturaleza</> +<@ba.vup>{nature_dmg_up:0%}</> durante {duration2} s. Los efectos antes mencionados no se pueden acumular.",
+    "obtainSource": "Redistribuidor del Valle de Jingyu"
   },
   "item_equip_t4_suit_fire_natr01_hand_02": {
     "name": "Guanteletes resistentes al calor",
@@ -1425,7 +1474,8 @@
     "name": "Conector LYNX T2",
     "description": "Diseñado por Rhodes Island y ensamblado por el CAI. Este equipo mejora las capacidades de combate del portador.",
     "decoDesc": "El equipo preferido de los médicos. \nUn componente conector desarrollado por Rhodes Island para calibración de datos. Puede conectarse a distintos sistemas de soporte de salud para realizar diversas formas de atención médica de emergencia.",
-    "setBonus": "Efecto de conjunto de 3 piezas: Eficiencia del tratamiento de PV del portador <@ba.vup>+{heal_up:0%}</>. \nDespués de que el portador aplique tratamiento de PV a un objetivo aliado, ese objetivo también obtiene <@ba.vup>{1-dmg_taken_down:0%}</> de reducción de DAÑ contra todo tipo de DAÑ por {duration}s. Si dicho tratamiento excede los PV Máx. del objetivo, el objetivo obtiene <@ba.vup>{1-dmg_taken_down2:0%}</> de reducción de DAÑ contra todo tipo de DAÑ. Los efectos antes mencionados no se pueden acumular."
+    "setBonus": "Efecto de conjunto de 3 piezas: Eficiencia del tratamiento de PV del portador <@ba.vup>+{heal_up:0%}</>. \nDespués de que el portador aplique tratamiento de PV a un objetivo aliado, ese objetivo también obtiene <@ba.vup>{1-dmg_taken_down:0%}</> de reducción de DAÑ contra todo tipo de DAÑ por {duration}s. Si dicho tratamiento excede los PV Máx. del objetivo, el objetivo obtiene <@ba.vup>{1-dmg_taken_down2:0%}</> de reducción de DAÑ contra todo tipo de DAÑ. Los efectos antes mencionados no se pueden acumular.",
+    "obtainSource": "Redistribuidor del Valle de Jingyu"
   },
   "item_equip_t4_suit_heal01_edc_03": {
     "name": "Loseta LYNX",
@@ -1443,7 +1493,8 @@
     "name": "Conector LYNX T1",
     "description": "Diseñado por Rhodes Island y ensamblado por el CAI. Este equipo mejora las capacidades de combate del portador.",
     "decoDesc": "El equipo preferido de los médicos. \nUn componente conector desarrollado por Rhodes Island para la calibración de datos. Puede conectarse a distintos sistemas de soporte de salud para realizar diversas formas de atención médica de emergencia.",
-    "setBonus": "Efecto de conjunto de 3 piezas: Eficiencia del tratamiento de PV del portador <@ba.vup>+{heal_up:0%}</>. \nDespués de que el portador aplique tratamiento de PV a un objetivo aliado, ese objetivo también obtiene <@ba.vup>{1-dmg_taken_down:0%}</> de reducción de DAÑ contra todo tipo de DAÑ por {duration}s. Si dicho tratamiento excede los PV Máx. del objetivo, el objetivo obtiene <@ba.vup>{1-dmg_taken_down2:0%}</> de reducción de DAÑ contra todo tipo de DAÑ. Los efectos antes mencionados no se pueden acumular."
+    "setBonus": "Efecto de conjunto de 3 piezas: Eficiencia del tratamiento de PV del portador <@ba.vup>+{heal_up:0%}</>. \nDespués de que el portador aplique tratamiento de PV a un objetivo aliado, ese objetivo también obtiene <@ba.vup>{1-dmg_taken_down:0%}</> de reducción de DAÑ contra todo tipo de DAÑ por {duration}s. Si dicho tratamiento excede los PV Máx. del objetivo, el objetivo obtiene <@ba.vup>{1-dmg_taken_down2:0%}</> de reducción de DAÑ contra todo tipo de DAÑ. Los efectos antes mencionados no se pueden acumular.",
+    "obtainSource": "Redistribuidor del Valle de Jingyu"
   },
   "item_equip_t4_suit_heal01_hand_01": {
     "name": "Guantes LYNX",
@@ -1467,7 +1518,8 @@
     "name": "Armadura ligera de espadachín",
     "description": "Diseñado por los Espadachines de Hongshan y ensamblado por el CAI. Este equipo mejora las capacidades de combate del portador.",
     "decoDesc": "Uno de los productos comercializados por la Agencia de Espadachines en sus inicios.\nLa primera página de los planos de esta arma está adornada con estas palabras: “Esgrima para el guerrero solitario”.",
-    "setBonus": "Efecto de conjunto de 3 piezas: Bonificación de eficiencia de Tambaleo del portador <@ba.vup>+{poise_up:0%}</>.\nDespués de que el portador aplique un <#ba.physicalstatus>Estado físico</>, el portador también realiza 1 golpe que inflige {atk_scale:0%} de ATQ de DAÑ físico y [<@ba.poise>{poise}</> de Tambaleo]. Tiempo de reutilización de activación del efecto: {duration} s."
+    "setBonus": "Efecto de conjunto de 3 piezas: Bonificación de eficiencia de Tambaleo del portador <@ba.vup>+{poise_up:0%}</>.\nDespués de que el portador aplique un <#ba.physicalstatus>Estado físico</>, el portador también realiza 1 golpe que inflige {atk_scale:0%} de ATQ de DAÑ físico y [<@ba.poise>{poise}</> de Tambaleo]. Tiempo de reutilización de activación del efecto: {duration} s.",
+    "obtainSource": "Redistribuidor del Valle de Jingyu"
   },
   "item_equip_t4_suit_phy01_body_02": {
     "name": "Armadura pesada de espadachín",
@@ -1491,13 +1543,15 @@
     "name": "Baliza NAV de espadachín",
     "description": "Diseñado por los Espadachines de Hongshan y ensamblado por el CAI. Este equipo mejora las capacidades de combate del portador.",
     "decoDesc": "Uno de los productos comercializados por la Agencia de Espadachines en sus primeros días. \nLa mayoría de los entornos contaminados son extremadamente peligrosos. Un solo paso en falso podría llevar a un camino erróneo sin retorno... tal como le pasó a Wuling hace tantos años.",
-    "setBonus": "Efecto de conjunto de 3 piezas: Bonificación de eficiencia de Tambaleo del portador <@ba.vup>+{poise_up:0%}</>.\nDespués de que el portador aplique un <#ba.physicalstatus>Estado físico</>, el portador también realiza 1 golpe que inflige {atk_scale:0%} de ATQ de DAÑ físico y [<@ba.poise>{poise}</> de Tambaleo]. Tiempo de reutilización de activación del efecto: {duration} s."
+    "setBonus": "Efecto de conjunto de 3 piezas: Bonificación de eficiencia de Tambaleo del portador <@ba.vup>+{poise_up:0%}</>.\nDespués de que el portador aplique un <#ba.physicalstatus>Estado físico</>, el portador también realiza 1 golpe que inflige {atk_scale:0%} de ATQ de DAÑ físico y [<@ba.poise>{poise}</> de Tambaleo]. Tiempo de reutilización de activación del efecto: {duration} s.",
+    "obtainSource": "Redistribuidor del Valle de Jingyu"
   },
   "item_equip_t4_suit_phy01_edc_02": {
     "name": "Microfiltro de espadachín",
     "description": "Diseñado por los Espadachines de Hongshan y ensamblado por el CAI. Este equipo mejora las capacidades de combate del portador.",
     "decoDesc": "Uno de los productos comercializados por la Agencia de Espadachines en sus primeros días. \n“Hasta una sola bocanada de humo en un entorno contaminado puede matarte, ¡así que usa bien tu respirador!”",
-    "setBonus": "Efecto de conjunto de 3 piezas: Bonificación de eficiencia de Tambaleo del portador <@ba.vup>+{poise_up:0%}</>.\nDespués de que el portador aplique un <#ba.physicalstatus>Estado físico</>, el portador también realiza 1 golpe que inflige {atk_scale:0%} de ATQ de DAÑ físico y [<@ba.poise>{poise}</> de Tambaleo]. Tiempo de reutilización de activación del efecto: {duration} s."
+    "setBonus": "Efecto de conjunto de 3 piezas: Bonificación de eficiencia de Tambaleo del portador <@ba.vup>+{poise_up:0%}</>.\nDespués de que el portador aplique un <#ba.physicalstatus>Estado físico</>, el portador también realiza 1 golpe que inflige {atk_scale:0%} de ATQ de DAÑ físico y [<@ba.poise>{poise}</> de Tambaleo]. Tiempo de reutilización de activación del efecto: {duration} s.",
+    "obtainSource": "Redistribuidor del Valle de Jingyu"
   },
   "item_equip_t4_suit_phy01_edc_03": {
     "name": "Pedernal de espadachín",
@@ -1551,13 +1605,15 @@
     "name": "Estabilizador de etertecnología T1",
     "description": "Diseñado por los Laboratorios de Etertecnología Portátiles y ensamblado por el CAI. Este equipo mejora las capacidades de combate del portador.",
     "decoDesc": "Equipo protector experimental y ligero. \n“Mantén el estabilizador puesto en todo momento, gracias. Esto evitará que salgas volando como un globo sin amarre durante fluctuaciones de parámetros.”",
-    "setBonus": "Efecto de conjunto de 3 piezas: ATQ del portador <@ba.vup>+{atk_up:0%}</>.\nDespués de que el portador aplique <#ba.noguard>Vulnerabilidad</>, obtiene <@ba.pd>DAÑ físico infligido</> <@ba.vup>+{phy_dmg_up:0%}</> durante {duration} s. Este efecto puede alcanzar {max_stack:0} acumulaciónes. Si el objetivo tiene {stack_cond:0} acumulaciones de <#ba.noguard>Vulnerabilidad</>, el portador obtiene <@ba.pd>DAÑ físico infligido</> adicional <@ba.vup>+{phy_dmg_up2:0%}</> durante {duration2} s. Este efecto no se puede acumular."
+    "setBonus": "Efecto de conjunto de 3 piezas: ATQ del portador <@ba.vup>+{atk_up:0%}</>.\nDespués de que el portador aplique <#ba.noguard>Vulnerabilidad</>, obtiene <@ba.pd>DAÑ físico infligido</> <@ba.vup>+{phy_dmg_up:0%}</> durante {duration} s. Este efecto puede alcanzar {max_stack:0} acumulaciónes. Si el objetivo tiene {stack_cond:0} acumulaciones de <#ba.noguard>Vulnerabilidad</>, el portador obtiene <@ba.pd>DAÑ físico infligido</> adicional <@ba.vup>+{phy_dmg_up2:0%}</> durante {duration2} s. Este efecto no se puede acumular.",
+    "obtainSource": "Redistribuidor del Valle de Jingyu"
   },
   "item_equip_t4_suit_poise01_edc_04": {
     "name": "Reloj de etertecnología",
     "description": "Diseñado por los Laboratorios de Etertecnología Portátiles y ensamblado por el CAI. Este equipo mejora las capacidades de combate del portador.",
     "decoDesc": "Equipo protector experimental y ligero. \n“Algunos usuarios sospechan que nuestros productos ejercen efectos hemo-mutagénicos. Estas afirmaciones no son más que acusaciones infundadas.”",
-    "setBonus": "Efecto de conjunto de 3 piezas: ATQ del portador <@ba.vup>+{atk_up:0%}</>.\nDespués de que el portador aplique <#ba.noguard>Vulnerabilidad</>, obtiene <@ba.pd>DAÑ físico infligido</> <@ba.vup>+{phy_dmg_up:0%}</> durante {duration} s. Este efecto puede alcanzar {max_stack:0} acumulaciónes. Si el objetivo tiene {stack_cond:0} acumulaciones de <#ba.noguard>Vulnerabilidad</>, el portador obtiene <@ba.pd>DAÑ físico infligido</> adicional <@ba.vup>+{phy_dmg_up2:0%}</> durante {duration2} s. Este efecto no se puede acumular."
+    "setBonus": "Efecto de conjunto de 3 piezas: ATQ del portador <@ba.vup>+{atk_up:0%}</>.\nDespués de que el portador aplique <#ba.noguard>Vulnerabilidad</>, obtiene <@ba.pd>DAÑ físico infligido</> <@ba.vup>+{phy_dmg_up:0%}</> durante {duration} s. Este efecto puede alcanzar {max_stack:0} acumulaciónes. Si el objetivo tiene {stack_cond:0} acumulaciones de <#ba.noguard>Vulnerabilidad</>, el portador obtiene <@ba.pd>DAÑ físico infligido</> adicional <@ba.vup>+{phy_dmg_up2:0%}</> durante {duration2} s. Este efecto no se puede acumular.",
+    "obtainSource": "Redistribuidor del Valle de Jingyu"
   },
   "item_equip_t4_suit_poise01_hand_01": {
     "name": "Guantes de etertecnología",
@@ -1569,7 +1625,8 @@
     "name": "Guantes livianos de etertecnología",
     "description": "Diseñado por los Laboratorios de Etertecnología Portátiles y ensamblado por el CAI. Este equipo mejora las capacidades de combate del portador.",
     "decoDesc": "Equipo protector experimental y ligero. \n“Siempre usa acolchado extra al usar nuestros productos. Si presentas alucinaciones auditivas o visuales, por favor QUÍTATE nuestros productos DE INMEDIATO y come algo.”",
-    "setBonus": "Efecto de conjunto de 3 piezas: ATQ del portador <@ba.vup>+{atk_up:0%}</>.\nDespués de que el portador aplique <#ba.noguard>Vulnerabilidad</>, obtiene <@ba.pd>DAÑ físico infligido</> <@ba.vup>+{phy_dmg_up:0%}</> durante {duration} s. Este efecto puede alcanzar {max_stack:0} acumulaciónes. Si el objetivo tiene {stack_cond:0} acumulaciones de <#ba.noguard>Vulnerabilidad</>, el portador obtiene <@ba.pd>DAÑ físico infligido</> adicional <@ba.vup>+{phy_dmg_up2:0%}</> durante {duration2} s. Este efecto no se puede acumular."
+    "setBonus": "Efecto de conjunto de 3 piezas: ATQ del portador <@ba.vup>+{atk_up:0%}</>.\nDespués de que el portador aplique <#ba.noguard>Vulnerabilidad</>, obtiene <@ba.pd>DAÑ físico infligido</> <@ba.vup>+{phy_dmg_up:0%}</> durante {duration} s. Este efecto puede alcanzar {max_stack:0} acumulaciónes. Si el objetivo tiene {stack_cond:0} acumulaciones de <#ba.noguard>Vulnerabilidad</>, el portador obtiene <@ba.pd>DAÑ físico infligido</> adicional <@ba.vup>+{phy_dmg_up2:0%}</> durante {duration2} s. Este efecto no se puede acumular.",
+    "obtainSource": "Redistribuidor del Valle de Jingyu"
   },
   "item_equip_t4_suit_pulse_cryst01_body_01": {
     "name": "Traje disruptor de Laboratorios Pulso",
@@ -1587,7 +1644,8 @@
     "name": "Sonda de Laboratorios Pulso",
     "description": "Diseñado de forma independiente por Endfield Industries y ensamblado por el CAI. Este equipo mejora las capacidades de combate del portador.",
     "decoDesc": "Equipo con diseños novedosos. \nPuede encontrar rastros de personas perdidas en las nieblas frígidas y oscuras.",
-    "setBonus": "Efecto de conjunto de 3 piezas: Intensidad de Artes del portador <@ba.vup>+{phy_spell_up:0}</>. \nDespués de que el portador aplique <#ba.conduct>Electrificación</>, el portador obtiene <@ba.pulse>DAÑ eléctrico</><@ba.vup> +{pulse_dmg_up:0%}</> durante {duration} s. Después de que el portador aplique <#ba.frozen>Solidificación</>, el portador obtiene <@ba.cryst>DAÑ criogénico</><@ba.vup> +{cryst_dmg_up:0%}</> durante {duration2} s. Los efectos antes mencionados no se pueden acumular."
+    "setBonus": "Efecto de conjunto de 3 piezas: Intensidad de Artes del portador <@ba.vup>+{phy_spell_up:0}</>. \nDespués de que el portador aplique <#ba.conduct>Electrificación</>, el portador obtiene <@ba.pulse>DAÑ eléctrico</><@ba.vup> +{pulse_dmg_up:0%}</> durante {duration} s. Después de que el portador aplique <#ba.frozen>Solidificación</>, el portador obtiene <@ba.cryst>DAÑ criogénico</><@ba.vup> +{cryst_dmg_up:0%}</> durante {duration2} s. Los efectos antes mencionados no se pueden acumular.",
+    "obtainSource": "Redistribuidor del Valle de Jingyu"
   },
   "item_equip_t4_suit_pulse_cryst01_edc_02": {
     "name": "Calibrador de Laboratorios Pulso",
@@ -1599,7 +1657,8 @@
     "name": "Núcleo de invasión de Laboratorios Pulso",
     "description": "Diseñado de forma independiente por Endfield Industries y ensamblado por el CAI. Este equipo mejora las capacidades de combate del portador.",
     "decoDesc": "Equipo con diseños novedosos. \nLa ayuda de la Cábala de la Tranquilidad le otorgó al Núcleo de invasión de Laboratorios Pulso la capacidad de vulnerar la mayoría de los firewalls de terminales.",
-    "setBonus": "Efecto de conjunto de 3 piezas: Intensidad de Artes del portador <@ba.vup>+{phy_spell_up:0}</>. \nDespués de que el portador aplique <#ba.conduct>Electrificación</>, el portador obtiene <@ba.pulse>DAÑ eléctrico</><@ba.vup> +{pulse_dmg_up:0%}</> durante {duration} s. Después de que el portador aplique <#ba.frozen>Solidificación</>, el portador obtiene <@ba.cryst>DAÑ criogénico</><@ba.vup> +{cryst_dmg_up:0%}</> durante {duration2} s. Los efectos antes mencionados no se pueden acumular."
+    "setBonus": "Efecto de conjunto de 3 piezas: Intensidad de Artes del portador <@ba.vup>+{phy_spell_up:0}</>. \nDespués de que el portador aplique <#ba.conduct>Electrificación</>, el portador obtiene <@ba.pulse>DAÑ eléctrico</><@ba.vup> +{pulse_dmg_up:0%}</> durante {duration} s. Después de que el portador aplique <#ba.frozen>Solidificación</>, el portador obtiene <@ba.cryst>DAÑ criogénico</><@ba.vup> +{cryst_dmg_up:0%}</> durante {duration2} s. Los efectos antes mencionados no se pueden acumular.",
+    "obtainSource": "Redistribuidor del Valle de Jingyu"
   },
   "item_equip_t4_suit_pulse_cryst01_edc_04": {
     "name": "Losa de armadura de Laboratorios Pulso",

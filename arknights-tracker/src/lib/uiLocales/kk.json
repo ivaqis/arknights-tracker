@@ -322,7 +322,13 @@
     "uniqueRewards": "Бірегей сыйлықтар",
     "protoPassFree": "Негізгі жеткізілім",
     "protoPassOriginium": "Ориджиний жеткізілімі",
-    "protoPassPay": "Бапталған хаттама"
+    "protoPassPay": "Бапталған хаттама",
+    "blueprintObtain": "Жабдық үлгісін алу",
+    "blueprintUnlockDefault": "Жабдық үлгісі әдепкі бойынша ашық",
+    "blueprintUnlockLevel": "Рұқсат деңгейі {level} болғанда ашылады",
+    "blueprintUnlockDomainShop": "«{name}» дүкенінен сатып алу ({level}-деңгей)",
+    "blueprintUnlockShop": "«{name}» дүкенінен сатып алу ({area})",
+    "blueprintUnlockShopNoArea": "«{name}» дүкенінен сатып алу"
   },
   "status": {
     "won": "50:50 ұтып алды",

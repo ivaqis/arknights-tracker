@@ -675,139 +675,177 @@
     "name": "Erlöser-Brustplatte",
     "description": "Dieses Ausrüstungsteil wurde von den Hongshan-Schwertkämpfern entworfen und mit der AIK-Fabrik zusammengesetzt. Es kann die Kampffertigkeiten seines Trägers verbessern.",
     "decoDesc": "Die Worte auf diesem Ausrüstungsteil sollen dem Träger Mut für die beschwerliche Reise schenken. „Der Auftrag ist noch nicht abgeschlossen, also ist die Reise noch nicht vorbei.“",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Jingyu-Tal-Neuverteiler"
   },
   "item_equip_t4_parts_wuling01_body_02": {
     "name": "Erlöser-Rüstung",
     "description": "Dieses Ausrüstungsteil wurde von den Hongshan-Schwertkämpfern entworfen und mit der AIK-Fabrik zusammengesetzt. Es kann die Kampffertigkeiten seines Trägers verbessern.",
     "decoDesc": "Die Worte auf diesem Ausrüstungsteil sollen dem Träger Mut für die beschwerliche Reise schenken. „Der Auftrag ist noch nicht abgeschlossen, also ist die Reise noch nicht vorbei.“",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Jingyu-Tal-Neuverteiler"
   },
   "item_equip_t4_parts_wuling01_edc_01": {
     "name": "Erlöser-Abzeichen",
     "description": "Dieses Ausrüstungsteil wurde von den Hongshan-Schwertkämpfern entworfen und mit der AIK-Fabrik zusammengesetzt. Es kann die Kampffertigkeiten seines Trägers verbessern.",
     "decoDesc": "Die Worte auf diesem Ausrüstungsteil sollen dem Träger Mut für die beschwerliche Reise schenken. „Der Auftrag ist noch nicht abgeschlossen, also ist die Reise noch nicht vorbei.“",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Jingyu-Tal-Neuverteiler"
   },
   "item_equip_t4_parts_wuling01_edc_02": {
     "name": "Erlöser-Abzeichen S1",
     "description": "Dieses Ausrüstungsteil wurde von den Hongshan-Schwertkämpfern entworfen und mit der AIK-Fabrik zusammengesetzt. Es kann die Kampffertigkeiten seines Trägers verbessern.",
     "decoDesc": "Die Worte auf diesem Ausrüstungsteil sollen dem Träger Mut für die beschwerliche Reise schenken. „Der Auftrag ist noch nicht abgeschlossen, also ist die Reise noch nicht vorbei.“",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Jingyu-Tal-Neuverteiler"
   },
   "item_equip_t4_parts_wuling01_edc_03": {
     "name": "Erlöser-Siegel",
     "description": "Dieses Ausrüstungsteil wurde von den Hongshan-Schwertkämpfern entworfen und mit der AIK-Fabrik zusammengesetzt. Es kann die Kampffertigkeiten seines Trägers verbessern.",
     "decoDesc": "Die Worte auf diesem Ausrüstungsteil sollen dem Träger Mut für die beschwerliche Reise schenken. „Der Auftrag ist noch nicht abgeschlossen, also ist die Reise noch nicht vorbei.“",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Jingyu-Tal-Neuverteiler"
   },
   "item_equip_t4_parts_wuling01_edc_04": {
     "name": "Erlöser-Siegel S1",
     "description": "Dieses Ausrüstungsteil wurde von den Hongshan-Schwertkämpfern entworfen und mit der AIK-Fabrik zusammengesetzt. Es kann die Kampffertigkeiten seines Trägers verbessern.",
     "decoDesc": "Die Worte auf diesem Ausrüstungsteil sollen dem Träger Mut für die beschwerliche Reise schenken. „Der Auftrag ist noch nicht abgeschlossen, also ist die Reise noch nicht vorbei.“",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Jingyu-Tal-Neuverteiler"
   },
   "item_equip_t4_parts_wuling01_hand_01": {
     "name": "Erlöser-Handschuhe",
     "description": "Dieses Ausrüstungsteil wurde von den Hongshan-Schwertkämpfern entworfen und mit der AIK-Fabrik zusammengesetzt. Es kann die Kampffertigkeiten seines Trägers verbessern.",
     "decoDesc": "Die Worte auf diesem Ausrüstungsteil sollen dem Träger Mut für die beschwerliche Reise schenken. „Der Auftrag ist noch nicht abgeschlossen, also ist die Reise noch nicht vorbei.“",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Jingyu-Tal-Neuverteiler"
   },
   "item_equip_t4_parts_wuling01_hand_02": {
     "name": "Erlöser-Hände",
     "description": "Dieses Ausrüstungsteil wurde von den Hongshan-Schwertkämpfern entworfen und mit der AIK-Fabrik zusammengesetzt. Es kann die Kampffertigkeiten seines Trägers verbessern.",
     "decoDesc": "Die Worte auf diesem Ausrüstungsteil sollen dem Träger Mut für die beschwerliche Reise schenken. „Der Auftrag ist noch nicht abgeschlossen, also ist die Reise noch nicht vorbei.“",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Jingyu-Tal-Neuverteiler"
   },
   "item_equip_t4_parts_wuling02_body_01": {
     "name": "Schwere Rissforscher-Rüstung",
     "description": "Dieses Ausrüstungsteil wurde von den Hongshan-Schwertkämpfern entworfen und mit der AIK-Fabrik zusammengesetzt. Es kann die Kampffertigkeiten seines Trägers verbessern.",
     "decoDesc": "Die Schwertkämpfer-Behörde hat diese Ausrüstung speziell für Kampftrupps entworfen, die häufig Missionen in gefährlichen Umgebungen ausführen. \n„Ich erkunde den großen Riss mit einer schützenden Rüstung aus Jade.“",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Talosit-Börse",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_body_02": {
     "name": "Leichte Rissforscher-Rüstung",
     "description": "Dieses Ausrüstungsteil wurde von den Hongshan-Schwertkämpfern entworfen und mit der AIK-Fabrik zusammengesetzt. Es kann die Kampffertigkeiten seines Trägers verbessern.",
     "decoDesc": "Die Schwertkämpfer-Behörde hat diese Ausrüstung speziell für Kampftrupps entworfen, die häufig Missionen in gefährlichen Umgebungen ausführen. \n„Der Blick in den Winter hebt die Anzeichen des Lebens und des Todes glasklar hervor.“",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Talosit-Börse",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_body_03": {
     "name": "Rissforscher-Stahlrüstung",
     "description": "Dieses Ausrüstungsteil wurde von den Hongshan-Schwertkämpfern entworfen und von der AIK-Fabrik zusammengesetzt. Es kann die Kampffertigkeiten seines Trägers verbessern.",
     "decoDesc": "Die Schwertkämpfer-Behörde hat diese Ausrüstung speziell für Kampftrupps entworfen, die häufig Missionen in gefährlichen Umgebungen ausführen. „Flackerndes Kerzenlicht trug ich der Morgendämmerung entgegen.“",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Talosit-Börse",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_body_04": {
     "name": "Rissforscher-Anzug",
     "description": "Dieses Ausrüstungsteil wurde von den Hongshan-Schwertkämpfern entworfen und von der AIK-Fabrik zusammengesetzt. Es kann die Kampffertigkeiten seines Trägers verbessern.",
     "decoDesc": "Die Schwertkämpfer-Behörde hat diese Ausrüstung speziell für Kampftrupps entworfen, die häufig Missionen in gefährlichen Umgebungen ausführen. „Ich schrieb in Buch und Rolle, was des Himmels Mächte hegen.“",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Talosit-Börse",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_body_05": {
     "name": "Schwere Rissforscher-Plattenrüstung",
     "description": "Dieses Ausrüstungsteil wurde von den Hongshan-Schwertkämpfern entworfen und von der AIK-Fabrik zusammengesetzt. Es kann die Kampffertigkeiten seines Trägers verbessern.",
     "decoDesc": "Die Schwertkämpfer-Behörde hat diese Ausrüstung speziell für Kampftrupps entworfen, die häufig Missionen in gefährlichen Umgebungen ausführen. \n„Ich schüre meinen Körper an wie einen Hochofen, auf dass er Licht spende in der Dunkelheit.“",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Talosit-Börse",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_body_06": {
     "name": "Rissforscher-Rüstung LITE",
     "description": "Dieses Ausrüstungsteil wurde von den Hongshan-Schwertkämpfern entworfen und von der AIK-Fabrik zusammengesetzt. Es kann die Kampffertigkeiten seines Trägers verbessern.",
     "decoDesc": "Die Schwertkämpfer-Behörde hat diese Ausrüstung speziell für Kampftrupps entworfen, die häufig Missionen in gefährlichen Umgebungen ausführen. \n„Ich erklimme die höchsten Gipfel und sammle die schwebenden Wolken und den Nebel ein.“",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Talosit-Börse",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_edc_01": {
     "name": "Rissforscher-Rüstungsteil",
     "description": "Dieses Ausrüstungsteil wurde von den Hongshan-Schwertkämpfern entworfen und mit der AIK-Fabrik zusammengesetzt. Es kann die Kampffertigkeiten seines Trägers verbessern.",
     "decoDesc": "Die Schwertkämpfer-Behörde hat diese Ausrüstung speziell für Kampftrupps entworfen, die häufig Missionen in gefährlichen Umgebungen ausführen. \n„Ich werde den Stein behauen und den Ort meiner ewigen Ruhestätte markieren.“",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Talosit-Börse",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_edc_02": {
     "name": "Rissforscher-Silberklinge",
     "description": "Dieses Ausrüstungsteil wurde von den Hongshan-Schwertkämpfern entworfen und von der AIK-Fabrik zusammengesetzt. Es kann die Kampffertigkeiten seines Trägers verbessern.",
     "decoDesc": "Die Schwertkämpfer-Behörde hat diese Ausrüstung speziell für Kampftrupps entworfen, die häufig Missionen in gefährlichen Umgebungen ausführen. „Eine silbergeschmiedete Klinge hob ich den bösen Schatten entgegen.“",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Talosit-Börse",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_edc_03": {
     "name": "Rissforscher-Felsenhacke",
     "description": "Dieses Ausrüstungsteil wurde von den Hongshan-Schwertkämpfern entworfen und von der AIK-Fabrik zusammengesetzt. Es kann die Kampffertigkeiten seines Trägers verbessern.",
     "decoDesc": "Die Schwertkämpfer-Behörde hat diese Ausrüstung speziell für Kampftrupps entworfen, die häufig Missionen in gefährlichen Umgebungen ausführen. \n„Ich trage ganze Berge, um die Einschläge des hellen Blitzes zu ertragen.“",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Talosit-Börse",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_hand_01": {
     "name": "Rissforscher-Handschuhe",
     "description": "Dieses Ausrüstungsteil wurde von den Hongshan-Schwertkämpfern entworfen und mit der AIK-Fabrik zusammengesetzt. Es kann die Kampffertigkeiten seines Trägers verbessern.",
     "decoDesc": "Die Schwertkämpfer-Behörde hat diese Ausrüstung speziell für Kampftrupps entworfen, die häufig Missionen in gefährlichen Umgebungen ausführen. \n„Das Grollen des Donners vertreibt alle Furcht, die ich empfinde.“",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Talosit-Börse",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_hand_02": {
     "name": "Rissforscher-Handschutz",
     "description": "Dieses Ausrüstungsteil wurde von den Hongshan-Schwertkämpfern entworfen und mit der AIK-Fabrik zusammengesetzt. Es kann die Kampffertigkeiten seines Trägers verbessern.",
     "decoDesc": "Die Schwertkämpfer-Behörde hat diese Ausrüstung speziell für Kampftrupps entworfen, die häufig Missionen in gefährlichen Umgebungen ausführen. \n„So entrolle ich das Kriegsbanner, das zu meinem Leichentuch werden soll, wenn ich falle.“",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Talosit-Börse",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_hand_03": {
     "name": "Rissforscher-Wickel",
     "description": "Dieses Ausrüstungsteil wurde von den Hongshan-Schwertkämpfern entworfen und von der AIK-Fabrik zusammengesetzt. Es kann die Kampffertigkeiten seines Trägers verbessern.",
     "decoDesc": "Die Schwertkämpfer-Behörde hat diese Ausrüstung speziell für Kampftrupps entworfen, die häufig Missionen in gefährlichen Umgebungen ausführen. „Ich bedeckte beide Augen, entsagte allen Fluchtwegen.“",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Talosit-Börse",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_hand_04": {
     "name": "Rissforscher-Fingerhandschuhe",
     "description": "Dieses Ausrüstungsteil wurde von den Hongshan-Schwertkämpfern entworfen und von der AIK-Fabrik zusammengesetzt. Es kann die Kampffertigkeiten seines Trägers verbessern.",
     "decoDesc": "Die Schwertkämpfer-Behörde hat diese Ausrüstung speziell für Kampftrupps entworfen, die häufig Missionen in gefährlichen Umgebungen ausführen. „Ich schlug die roten Trommeln, dass selbst die Berge bebten.“",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Talosit-Börse",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_hand_05": {
     "name": "Rissforscher-Wickel LITE",
     "description": "Dieses Ausrüstungsteil wurde von den Hongshan-Schwertkämpfern entworfen und von der AIK-Fabrik zusammengesetzt. Es kann die Kampffertigkeiten seines Trägers verbessern.",
     "decoDesc": "Die Schwertkämpfer-Behörde hat diese Ausrüstung speziell für Kampftrupps entworfen, die häufig Missionen in gefährlichen Umgebungen ausführen. \n„Ich reinige die Begierde in meinem Herzen, um das himmlische Feuer einzuschüchtern.“",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Talosit-Börse",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_parts_wuling02_hand_06": {
     "name": "Schwere Rissforscher-Fingerhandschuhe",
     "description": "Dieses Ausrüstungsteil wurde von den Hongshan-Schwertkämpfern entworfen und von der AIK-Fabrik zusammengesetzt. Es kann die Kampffertigkeiten seines Trägers verbessern.",
     "decoDesc": "Die Schwertkämpfer-Behörde hat diese Ausrüstung speziell für Kampftrupps entworfen, die häufig Missionen in gefährlichen Umgebungen ausführen. \n„Ich sehe den rauchenden Flammen zu, um den Fall vom Ruhm zu bezeugen.“",
-    "setBonus": ""
+    "setBonus": "",
+    "obtainSource": "Talosit-Börse",
+    "obtainArea": "Wuling"
   },
   "item_equip_t4_suit_atb01_body_01": {
     "name": "Grenzgebiet-Rüstung",
@@ -981,13 +1019,15 @@
     "name": "Yinglung-Typ-50-Messer",
     "description": "Dieses Ausrüstungsteil wurde von den Hongshan-Schwertkämpfern entworfen und mit der AIK-Fabrik zusammengesetzt. Es kann die Kampffertigkeiten seines Trägers verbessern.",
     "decoDesc": "Eine für Zivilisten abgeänderte Version der Ausrüstung der Yinglung-Sondereinheit. Das Entfernen einer zentralen Energie-Komponente hat es sogar einfacher gemacht, die Ausrüstung zu verwenden. \n„Als ich bemerkte, wie bekannte Gesichter, mit denen ich einst trainiert hatte, wichtige Rollen eingenommen hatten und Schlüsselpositionen verteidigten, fühlte ich mich … wie ein besiegter Versager, der von einem schrecklichen Schlachtfeld flieht. Ich fühlte mich wie ein Deserteur.“",
-    "setBonus": "3-Stück-Setbonus: ANG des Trägers <@ba.vup>+{atk_up:0%}</>. \nWenn ein Operator im Team eine Kampffertigkeit wirkt, erhält der Träger 1 Kumulierung <@ba.key>Yinglungs Klinge</>, die für die nächste Kombofertigkeit des Trägers SDN <@ba.vup>+{dmg_up:0%}</> gewährt. <@ba.key>Yinglungs Klinge</> kann {max_stack:0}-mal kumuliert werden."
+    "setBonus": "3-Stück-Setbonus: ANG des Trägers <@ba.vup>+{atk_up:0%}</>. \nWenn ein Operator im Team eine Kampffertigkeit wirkt, erhält der Träger 1 Kumulierung <@ba.key>Yinglungs Klinge</>, die für die nächste Kombofertigkeit des Trägers SDN <@ba.vup>+{dmg_up:0%}</> gewährt. <@ba.key>Yinglungs Klinge</> kann {max_stack:0}-mal kumuliert werden.",
+    "obtainSource": "Jingyu-Tal-Neuverteiler"
   },
   "item_equip_t4_suit_atk02_edc_05": {
     "name": "Yinglung-Typ-50-Messer S1",
     "description": "Dieses Ausrüstungsteil wurde von den Hongshan-Schwertkämpfern entworfen und mit der AIK-Fabrik zusammengesetzt. Es kann die Kampffertigkeiten seines Trägers verbessern.",
     "decoDesc": "Eine für Zivilisten abgeänderte Version der Ausrüstung der Yinglung-Sondereinheit. Das Entfernen einer zentralen Energie-Komponente hat es sogar einfacher gemacht, die Ausrüstung zu verwenden. \n„Als ich bemerkte, wie bekannte Gesichter, mit denen ich einst trainiert hatte, wichtige Rollen eingenommen hatten und Schlüsselpositionen verteidigten, fühlte ich mich … wie ein besiegter Versager, der von einem schrecklichen Schlachtfeld flieht. Ich fühlte mich wie ein Deserteur.“",
-    "setBonus": "3-Stück-Setbonus: ANG des Trägers <@ba.vup>+{atk_up:0%}</>. \nWenn ein Operator im Team eine Kampffertigkeit wirkt, erhält der Träger 1 Kumulierung <@ba.key>Yinglungs Klinge</>, die für die nächste Kombofertigkeit des Trägers SDN <@ba.vup>+{dmg_up:0%}</> gewährt. <@ba.key>Yinglungs Klinge</> kann {max_stack:0}-mal kumuliert werden."
+    "setBonus": "3-Stück-Setbonus: ANG des Trägers <@ba.vup>+{atk_up:0%}</>. \nWenn ein Operator im Team eine Kampffertigkeit wirkt, erhält der Träger 1 Kumulierung <@ba.key>Yinglungs Klinge</>, die für die nächste Kombofertigkeit des Trägers SDN <@ba.vup>+{dmg_up:0%}</> gewährt. <@ba.key>Yinglungs Klinge</> kann {max_stack:0}-mal kumuliert werden.",
+    "obtainSource": "Jingyu-Tal-Neuverteiler"
   },
   "item_equip_t4_suit_atk02_edc_06": {
     "name": "Yinglung-Typ-50-Tracker",
@@ -1071,7 +1111,8 @@
     "name": "Knochenbrecha-Figur S1",
     "description": "Dieses Ausrüstungsteil wurde von Endfield auf Grundlage von Handfertigungstechniken aus der Wildnis entworfen und mit der AIK-Fabrik zusammengesetzt. Es verbessert die Kampffertigkeiten seines Trägers.",
     "decoDesc": "Ein Schmuckgegenstand ohne praktischen Nutzen. Der Künstler behauptet jedoch, dass er den Träger mit Vorfreude und Euphorie erfüllen kann.",
-    "setBonus": "3-Stück-Setbonus: ANG des Trägers <@ba.vup>+{atk_up:0%}</>. \nWenn der Träger eine Kombofertigkeit wirkt, erhält er 1 Kumulierung <@ba.key>Knochenbrecher-Hieb</>, die für den nächsten verursachten Kampffertigkeits-SDN des Trägers <@ba.vup>+ {dmg_up:0%}</> gewährt. <@ba.key>Knochenbrecher-Hieb</> kann {max_stack:0}-mal kumuliert werden."
+    "setBonus": "3-Stück-Setbonus: ANG des Trägers <@ba.vup>+{atk_up:0%}</>. \nWenn der Träger eine Kombofertigkeit wirkt, erhält er 1 Kumulierung <@ba.key>Knochenbrecher-Hieb</>, die für den nächsten verursachten Kampffertigkeits-SDN des Trägers <@ba.vup>+ {dmg_up:0%}</> gewährt. <@ba.key>Knochenbrecher-Hieb</> kann {max_stack:0}-mal kumuliert werden.",
+    "obtainSource": "Jingyu-Tal-Neuverteiler"
   },
   "item_equip_t4_suit_attri01_edc_07": {
     "name": "Knochenbrecha-Maske S2",
@@ -1215,7 +1256,8 @@
     "name": "MI-Sicherheitsanzug S2",
     "description": "Dieses Ausrüstungsteil wurde von Mieszko Industries entworfen und mit der AIK-Fabrik zusammengesetzt. Es kann die Kampffertigkeiten seines Trägers verbessern.",
     "decoDesc": "Ausrüstung aus der Reihe „MI-Sicherheit“. \nNach dem Ende des Krieges stellte Mieszko Industries seine Produktionslinien um und schaffte es, das Gewicht deutlich zu reduzieren. Dadurch entstand eine Produktreihe, die vor allem von städtischen Sicherheitstruppen geschätzt wird.",
-    "setBonus": "3-Stück-Setbonus: Kritische Rate des Trägers <@ba.vup>+{crit_up:0%}</>. \nNachdem der Träger einen kritischen Treffer erzielt hat, erhält er {duration} Sek. lang <@ba.vup>+{atk_up:0%}</> ANG. Dieser Effekt kann {max_stack:0}-mal kumuliert werden. Bei maximaler Kumulierung erhöht sich die Kritische Rate um weitere <@ba.vup>+{crit_up2:0%}</>. Dieser Effekt kann nicht kumuliert werden."
+    "setBonus": "3-Stück-Setbonus: Kritische Rate des Trägers <@ba.vup>+{crit_up:0%}</>. \nNachdem der Träger einen kritischen Treffer erzielt hat, erhält er {duration} Sek. lang <@ba.vup>+{atk_up:0%}</> ANG. Dieser Effekt kann {max_stack:0}-mal kumuliert werden. Bei maximaler Kumulierung erhöht sich die Kritische Rate um weitere <@ba.vup>+{crit_up2:0%}</>. Dieser Effekt kann nicht kumuliert werden.",
+    "obtainSource": "Jingyu-Tal-Neuverteiler"
   },
   "item_equip_t4_suit_criti01_body_06": {
     "name": "MI-Sicherheitsrüstung S1",
@@ -1227,19 +1269,22 @@
     "name": "MI-Sicherheitsarmband",
     "description": "Dieses Ausrüstungsteil wurde von Mieszko Industries entworfen und mit der AIK-Fabrik zusammengesetzt. Es kann die Kampffertigkeiten seines Trägers verbessern.",
     "decoDesc": "Ausrüstung aus der Reihe „MI-Sicherheit“. \n„Hoffe nicht auf Wunder oder die Gnade des Feindes. Vertraue lieber auf deine rasiermesserscharfe Klinge.“",
-    "setBonus": "3-Stück-Setbonus: Kritische Rate des Trägers <@ba.vup>+{crit_up:0%}</>. \nNachdem der Träger einen kritischen Treffer erzielt hat, erhält er {duration} Sek. lang <@ba.vup>+{atk_up:0%}</> ANG. Dieser Effekt kann {max_stack:0}-mal kumuliert werden. Bei maximaler Kumulierung erhöht sich die Kritische Rate um weitere <@ba.vup>+{crit_up2:0%}</>. Dieser Effekt kann nicht kumuliert werden."
+    "setBonus": "3-Stück-Setbonus: Kritische Rate des Trägers <@ba.vup>+{crit_up:0%}</>. \nNachdem der Träger einen kritischen Treffer erzielt hat, erhält er {duration} Sek. lang <@ba.vup>+{atk_up:0%}</> ANG. Dieser Effekt kann {max_stack:0}-mal kumuliert werden. Bei maximaler Kumulierung erhöht sich die Kritische Rate um weitere <@ba.vup>+{crit_up2:0%}</>. Dieser Effekt kann nicht kumuliert werden.",
+    "obtainSource": "Jingyu-Tal-Neuverteiler"
   },
   "item_equip_t4_suit_criti01_edc_02": {
     "name": "MI-Sicherheitszielfernrohr",
     "description": "Dieses Ausrüstungsteil wurde von Mieszko Industries entworfen und mit der AIK-Fabrik zusammengesetzt. Es kann die Kampffertigkeiten seines Trägers verbessern.",
     "decoDesc": "Ausrüstung aus der Reihe „MI-Sicherheit“. \nProdukte von Mieszko Industries werden oft in die Wildnis geschmuggelt. Manche Landbrecher-Assassinen sehen das MI-Sicherheitszielfernrohr als eines der besten Zubehörteile an.",
-    "setBonus": "3-Stück-Setbonus: Kritische Rate des Trägers <@ba.vup>+{crit_up:0%}</>. \nNachdem der Träger einen kritischen Treffer erzielt hat, erhält er {duration} Sek. lang <@ba.vup>+{atk_up:0%}</> ANG. Dieser Effekt kann {max_stack:0}-mal kumuliert werden. Bei maximaler Kumulierung erhöht sich die Kritische Rate um weitere <@ba.vup>+{crit_up2:0%}</>. Dieser Effekt kann nicht kumuliert werden."
+    "setBonus": "3-Stück-Setbonus: Kritische Rate des Trägers <@ba.vup>+{crit_up:0%}</>. \nNachdem der Träger einen kritischen Treffer erzielt hat, erhält er {duration} Sek. lang <@ba.vup>+{atk_up:0%}</> ANG. Dieser Effekt kann {max_stack:0}-mal kumuliert werden. Bei maximaler Kumulierung erhöht sich die Kritische Rate um weitere <@ba.vup>+{crit_up2:0%}</>. Dieser Effekt kann nicht kumuliert werden.",
+    "obtainSource": "Jingyu-Tal-Neuverteiler"
   },
   "item_equip_t4_suit_criti01_edc_03": {
     "name": "MI-Sicherheitswerkzeugset",
     "description": "Dieses Ausrüstungsteil wurde von Mieszko Industries entworfen und mit der AIK-Fabrik zusammengesetzt. Es kann die Kampffertigkeiten seines Trägers verbessern.",
     "decoDesc": "Ausrüstung aus der Reihe „MI-Sicherheit“. \n„Vielen Dank! Ich werde die Polizei diesen Monat nicht noch einmal rufen, weil ich meine Schlüssel vergessen habe! VERSPROCHEN!“",
-    "setBonus": "3-Stück-Setbonus: Kritische Rate des Trägers <@ba.vup>+{crit_up:0%}</>. \nNachdem der Träger einen kritischen Treffer erzielt hat, erhält er {duration} Sek. lang <@ba.vup>+{atk_up:0%}</> ANG. Dieser Effekt kann {max_stack:0}-mal kumuliert werden. Bei maximaler Kumulierung erhöht sich die Kritische Rate um weitere <@ba.vup>+{crit_up2:0%}</>. Dieser Effekt kann nicht kumuliert werden."
+    "setBonus": "3-Stück-Setbonus: Kritische Rate des Trägers <@ba.vup>+{crit_up:0%}</>. \nNachdem der Träger einen kritischen Treffer erzielt hat, erhält er {duration} Sek. lang <@ba.vup>+{atk_up:0%}</> ANG. Dieser Effekt kann {max_stack:0}-mal kumuliert werden. Bei maximaler Kumulierung erhöht sich die Kritische Rate um weitere <@ba.vup>+{crit_up2:0%}</>. Dieser Effekt kann nicht kumuliert werden.",
+    "obtainSource": "Jingyu-Tal-Neuverteiler"
   },
   "item_equip_t4_suit_criti01_edc_04": {
     "name": "MI-Sicherheitsfaustmesser",
@@ -1251,7 +1296,8 @@
     "name": "MI-Sicherheitsfaustmesser S1",
     "description": "Dieses Ausrüstungsteil wurde von Mieszko Industries entworfen und mit der AIK-Fabrik zusammengesetzt. Es kann die Kampffertigkeiten seines Trägers verbessern.",
     "decoDesc": "Ausrüstung aus der Reihe „MI-Sicherheit“. \nIm Griff befindet sich eine Originium-Treibladung. Stich damit nach einem Gegner und drücke den Abzug, um die Klinge hervorschnellen zu lassen. Es scheidet durch die Rüstung und das Fleisch des Gegners wie ein Messer durch Butter.",
-    "setBonus": "3-Stück-Setbonus: Kritische Rate des Trägers <@ba.vup>+{crit_up:0%}</>. \nNachdem der Träger einen kritischen Treffer erzielt hat, erhält er {duration} Sek. lang <@ba.vup>+{atk_up:0%}</> ANG. Dieser Effekt kann {max_stack:0}-mal kumuliert werden. Bei maximaler Kumulierung erhöht sich die Kritische Rate um weitere <@ba.vup>+{crit_up2:0%}</>. Dieser Effekt kann nicht kumuliert werden."
+    "setBonus": "3-Stück-Setbonus: Kritische Rate des Trägers <@ba.vup>+{crit_up:0%}</>. \nNachdem der Träger einen kritischen Treffer erzielt hat, erhält er {duration} Sek. lang <@ba.vup>+{atk_up:0%}</> ANG. Dieser Effekt kann {max_stack:0}-mal kumuliert werden. Bei maximaler Kumulierung erhöht sich die Kritische Rate um weitere <@ba.vup>+{crit_up2:0%}</>. Dieser Effekt kann nicht kumuliert werden.",
+    "obtainSource": "Jingyu-Tal-Neuverteiler"
   },
   "item_equip_t4_suit_criti01_edc_06": {
     "name": "MI-Sicherheitszielfernrohr S1",
@@ -1347,7 +1393,8 @@
     "name": "Hitze-Exo-Gestell",
     "description": "Dieses Ausrüstungsteil wurde von Endfield Industries eigenständig entworfen und mit dem AIK zusammengesetzt. Es kann die Kampffertigkeiten seines Trägers verbessern.",
     "decoDesc": "Ausrüstung mit einer herausragenden Feuerresistenz. \nExtreme Hitze ist nach wie vor die effektivste Methode zur Auslöschung von Lebewesen.",
-    "setBonus": "3-Stück-Setbonus: Technik-Intensität des Trägers <@ba.vup>+{phy_spell_up:0}</>. \nNachdem der Träger ein Ziel mit <#ba.burning>Verbrannt</> belegt hat, erhält er <@ba.fire>Hitze-SDN</> <@ba.vup>+{fire_dmg_up:0%}</> für {duration} Sek. Nachdem der Träger ein Ziel mit <#ba.corrupt>Korrosion</> belegt hat, erhält er <@ba.natur>Natur-SDN</> <@ba.vup>+{nature_dmg_up:0%}</> für {duration2} Sek. Dieser Effekt kann nicht kumuliert werden."
+    "setBonus": "3-Stück-Setbonus: Technik-Intensität des Trägers <@ba.vup>+{phy_spell_up:0}</>. \nNachdem der Träger ein Ziel mit <#ba.burning>Verbrannt</> belegt hat, erhält er <@ba.fire>Hitze-SDN</> <@ba.vup>+{fire_dmg_up:0%}</> für {duration} Sek. Nachdem der Träger ein Ziel mit <#ba.corrupt>Korrosion</> belegt hat, erhält er <@ba.natur>Natur-SDN</> <@ba.vup>+{nature_dmg_up:0%}</> für {duration2} Sek. Dieser Effekt kann nicht kumuliert werden.",
+    "obtainSource": "Jingyu-Tal-Neuverteiler"
   },
   "item_equip_t4_suit_fire_natr01_edc_01": {
     "name": "Hitze-Powerbank",
@@ -1365,7 +1412,8 @@
     "name": "Hitze-Power-Kassette",
     "description": "Dieses Ausrüstungsteil wurde von Endfield Industries eigenständig entworfen und mit dem AIK zusammengesetzt. Es kann die Kampffertigkeiten seines Trägers verbessern.",
     "decoDesc": "Ausrüstung mit einem herausragenden Feuerwiderstand. \n„Einige haben genau an diesem Vulkan Gesang gehört.“",
-    "setBonus": "3-Stück-Setbonus: Technik-Intensität des Trägers <@ba.vup>+{phy_spell_up:0}</>. \nNachdem der Träger ein Ziel mit <#ba.burning>Verbrannt</> belegt hat, erhält er <@ba.fire>Hitze-SDN</> <@ba.vup>+{fire_dmg_up:0%}</> für {duration} Sek. Nachdem der Träger ein Ziel mit <#ba.corrupt>Korrosion</> belegt hat, erhält er <@ba.natur>Natur-SDN</> <@ba.vup>+{nature_dmg_up:0%}</> für {duration2} Sek. Dieser Effekt kann nicht kumuliert werden."
+    "setBonus": "3-Stück-Setbonus: Technik-Intensität des Trägers <@ba.vup>+{phy_spell_up:0}</>. \nNachdem der Träger ein Ziel mit <#ba.burning>Verbrannt</> belegt hat, erhält er <@ba.fire>Hitze-SDN</> <@ba.vup>+{fire_dmg_up:0%}</> für {duration} Sek. Nachdem der Träger ein Ziel mit <#ba.corrupt>Korrosion</> belegt hat, erhält er <@ba.natur>Natur-SDN</> <@ba.vup>+{nature_dmg_up:0%}</> für {duration2} Sek. Dieser Effekt kann nicht kumuliert werden.",
+    "obtainSource": "Jingyu-Tal-Neuverteiler"
   },
   "item_equip_t4_suit_fire_natr01_edc_04": {
     "name": "Hitze-Isolierteil",
@@ -1377,7 +1425,8 @@
     "name": "Hitze-Arbeitshandschuhe",
     "description": "Dieses Ausrüstungsteil wurde von Endfield Industries eigenständig entworfen und mit dem AIK zusammengesetzt. Es kann die Kampffertigkeiten seines Trägers verbessern.",
     "decoDesc": "Ausrüstung mit einer herausragenden Feuerresistenz. \nDer GBT und Endfield Industries haben die PSA der Hitze-Reihe gemeinsam entwickelt, um die Erforschung von Gebieten mit hohen Temperaturen zu ermöglichen.",
-    "setBonus": "3-Stück-Setbonus: Technik-Intensität des Trägers <@ba.vup>+{phy_spell_up:0}</>. \nNachdem der Träger ein Ziel mit <#ba.burning>Verbrannt</> belegt hat, erhält er <@ba.fire>Hitze-SDN</> <@ba.vup>+{fire_dmg_up:0%}</> für {duration} Sek. Nachdem der Träger ein Ziel mit <#ba.corrupt>Korrosion</> belegt hat, erhält er <@ba.natur>Natur-SDN</> <@ba.vup>+{nature_dmg_up:0%}</> für {duration2} Sek. Dieser Effekt kann nicht kumuliert werden."
+    "setBonus": "3-Stück-Setbonus: Technik-Intensität des Trägers <@ba.vup>+{phy_spell_up:0}</>. \nNachdem der Träger ein Ziel mit <#ba.burning>Verbrannt</> belegt hat, erhält er <@ba.fire>Hitze-SDN</> <@ba.vup>+{fire_dmg_up:0%}</> für {duration} Sek. Nachdem der Träger ein Ziel mit <#ba.corrupt>Korrosion</> belegt hat, erhält er <@ba.natur>Natur-SDN</> <@ba.vup>+{nature_dmg_up:0%}</> für {duration2} Sek. Dieser Effekt kann nicht kumuliert werden.",
+    "obtainSource": "Jingyu-Tal-Neuverteiler"
   },
   "item_equip_t4_suit_fire_natr01_hand_02": {
     "name": "Hitze-Kampfhandschuhe",
@@ -1425,7 +1474,8 @@
     "name": "LUCHS-Anschluss S2",
     "description": "Dieses Ausrüstungsteil wurde von Rhodes Island entworfen und mit der AIK-Fabrik zusammengesetzt. Es kann die Kampffertigkeiten seines Trägers verbessern.",
     "decoDesc": "Die vom Sanitätspersonal bevorzugte Ausrüstung. \nEine von Rhodes Island zur Datenkalibrierung entwickelte Anschluss-Komponente. Sie kann mit verschiedenen medizinischen Geräten verbunden werden und ermöglicht so verschiedene Arten von Notfall-Eingriffen.",
-    "setBonus": "3-Stück-Setbonus: LP-Behandlungseffizienz des Trägers <@ba.vup>+{heal_up:0%}</>. \nNachdem der Träger LP bei einem verbündeten Ziel wiederhergestellt hat, erhält das Ziel zusätzlich {duration} Sek. lang <@ba.vup>{1-dmg_taken_down:0%}</> SDN-Reduzierung für alle Arten von SDN. Übersteigt der Behandlungseffekt die max. LP des Ziels, erhält dieses stattdessen <@ba.vup>{1-dmg_taken_down2:0%}</> SDN-Reduzierung für alle Arten von SDN. Diese Effekt können nicht kumuliert werden."
+    "setBonus": "3-Stück-Setbonus: LP-Behandlungseffizienz des Trägers <@ba.vup>+{heal_up:0%}</>. \nNachdem der Träger LP bei einem verbündeten Ziel wiederhergestellt hat, erhält das Ziel zusätzlich {duration} Sek. lang <@ba.vup>{1-dmg_taken_down:0%}</> SDN-Reduzierung für alle Arten von SDN. Übersteigt der Behandlungseffekt die max. LP des Ziels, erhält dieses stattdessen <@ba.vup>{1-dmg_taken_down2:0%}</> SDN-Reduzierung für alle Arten von SDN. Diese Effekt können nicht kumuliert werden.",
+    "obtainSource": "Jingyu-Tal-Neuverteiler"
   },
   "item_equip_t4_suit_heal01_edc_03": {
     "name": "LUCHS-Platte",
@@ -1443,7 +1493,8 @@
     "name": "LUCHS-Anschluss S1",
     "description": "Dieses Ausrüstungsteil wurde von Rhodes Island entworfen und mit der AIK-Fabrik zusammengesetzt. Es kann die Kampffertigkeiten seines Trägers verbessern.",
     "decoDesc": "Die vom Sanitätspersonal bevorzugte Ausrüstung. \nEine von Rhodes Island zur Datenkalibrierung entwickelte Anschluss-Komponente. Sie kann mit verschiedenen medizinischen Geräten verbunden werden und ermöglicht so verschiedene Arten von Notfall-Eingriffen.",
-    "setBonus": "3-Stück-Setbonus: LP-Behandlungseffizienz des Trägers <@ba.vup>+{heal_up:0%}</>. \nNachdem der Träger LP bei einem verbündeten Ziel wiederhergestellt hat, erhält das Ziel zusätzlich {duration} Sek. lang <@ba.vup>{1-dmg_taken_down:0%}</> SDN-Reduzierung für alle Arten von SDN. Übersteigt der Behandlungseffekt die max. LP des Ziels, erhält dieses stattdessen <@ba.vup>{1-dmg_taken_down2:0%}</> SDN-Reduzierung für alle Arten von SDN. Diese Effekt können nicht kumuliert werden."
+    "setBonus": "3-Stück-Setbonus: LP-Behandlungseffizienz des Trägers <@ba.vup>+{heal_up:0%}</>. \nNachdem der Träger LP bei einem verbündeten Ziel wiederhergestellt hat, erhält das Ziel zusätzlich {duration} Sek. lang <@ba.vup>{1-dmg_taken_down:0%}</> SDN-Reduzierung für alle Arten von SDN. Übersteigt der Behandlungseffekt die max. LP des Ziels, erhält dieses stattdessen <@ba.vup>{1-dmg_taken_down2:0%}</> SDN-Reduzierung für alle Arten von SDN. Diese Effekt können nicht kumuliert werden.",
+    "obtainSource": "Jingyu-Tal-Neuverteiler"
   },
   "item_equip_t4_suit_heal01_hand_01": {
     "name": "LUCHS-Handschuhe",
@@ -1467,7 +1518,8 @@
     "name": "Leichte Schwertkämpfer-Rüstung",
     "description": "Dieses Ausrüstungsteil wurde von den Hongshan-Schwertkämpfern entworfen und mit der AIK-Fabrik zusammengesetzt. Es kann die Kampffertigkeiten seines Trägers verbessern.",
     "decoDesc": "Eins der Produkte, die zu Anfangszeiten von der Schwertkämpfer-Behörde vermarktet wurden. \nAuf der ersten Seite dieser Waffenbaupläne findet sich die folgende Gravur: „Schwertkampf für den einsamen Krieger“.",
-    "setBonus": "3-Stück-Setbonus: Taumeln-Effizienzbonus des Trägers <@ba.vup>+{poise_up:0%}</>. \nNachdem der Träger einem Ziel einen <#ba.physicalstatus>Physischen Zustand</> zugefügt hat, verursacht er zusätzlich 1-mal Physischen SDN in Höhe von {atk_scale:0%} ANG und [<@ba.poise>{poise}</> Taumeln]. Effektauslösungs-Abklingzeit: {duration} Sek."
+    "setBonus": "3-Stück-Setbonus: Taumeln-Effizienzbonus des Trägers <@ba.vup>+{poise_up:0%}</>. \nNachdem der Träger einem Ziel einen <#ba.physicalstatus>Physischen Zustand</> zugefügt hat, verursacht er zusätzlich 1-mal Physischen SDN in Höhe von {atk_scale:0%} ANG und [<@ba.poise>{poise}</> Taumeln]. Effektauslösungs-Abklingzeit: {duration} Sek.",
+    "obtainSource": "Jingyu-Tal-Neuverteiler"
   },
   "item_equip_t4_suit_phy01_body_02": {
     "name": "Schwere Schwertkämpfer-Rüstung",
@@ -1491,13 +1543,15 @@
     "name": "Schwertkämpfer-Leuchtsignal",
     "description": "Dieses Ausrüstungsteil wurde von den Hongshan-Schwertkämpfern entworfen und mit der AIK-Fabrik zusammengesetzt. Es kann die Kampffertigkeiten seines Trägers verbessern.",
     "decoDesc": "Eins der Produkte, die zu Anfangszeiten von der Schwertkämpfer-Behörde vermarktet wurden. \nDie am meisten von der Verderbnis betroffenen Umgebungen sind extrem gefährlich. Ein einziger Fehltritt führt womöglich zu einem Irrweg, von dem es kein Zurück gibt. So wie das vor all den Jahren mit Wuling geschehen ist.",
-    "setBonus": "3-Stück-Setbonus: Taumeln-Effizienzbonus des Trägers <@ba.vup>+{poise_up:0%}</>. \nNachdem der Träger einem Ziel einen <#ba.physicalstatus>Physischen Zustand</> zugefügt hat, verursacht er zusätzlich 1-mal Physischen SDN in Höhe von {atk_scale:0%} ANG und [<@ba.poise>{poise}</> Taumeln]. Effektauslösungs-Abklingzeit: {duration} Sek."
+    "setBonus": "3-Stück-Setbonus: Taumeln-Effizienzbonus des Trägers <@ba.vup>+{poise_up:0%}</>. \nNachdem der Träger einem Ziel einen <#ba.physicalstatus>Physischen Zustand</> zugefügt hat, verursacht er zusätzlich 1-mal Physischen SDN in Höhe von {atk_scale:0%} ANG und [<@ba.poise>{poise}</> Taumeln]. Effektauslösungs-Abklingzeit: {duration} Sek.",
+    "obtainSource": "Jingyu-Tal-Neuverteiler"
   },
   "item_equip_t4_suit_phy01_edc_02": {
     "name": "Schwertkämpfer-Mikrofilter",
     "description": "Dieses Ausrüstungsteil wurde von den Hongshan-Schwertkämpfern entworfen und mit der AIK-Fabrik zusammengesetzt. Es kann die Kampffertigkeiten seines Trägers verbessern.",
     "decoDesc": "Eins der Produkte, die zu Anfangszeiten von der Schwertkämpfer-Behörde vermarktet wurden. \n„In einer von Verderbnis befallenen Umgebung kann ein einziger Atemzug deinen Tod bedeuten. Trage deine Atemschutzmasken ordnungsgemäß.“",
-    "setBonus": "3-Stück-Setbonus: Taumeln-Effizienzbonus des Trägers <@ba.vup>+{poise_up:0%}</>. \nNachdem der Träger einem Ziel einen <#ba.physicalstatus>Physischen Zustand</> zugefügt hat, verursacht er zusätzlich 1-mal Physischen SDN in Höhe von {atk_scale:0%} ANG und [<@ba.poise>{poise}</> Taumeln]. Effektauslösungs-Abklingzeit: {duration} Sek."
+    "setBonus": "3-Stück-Setbonus: Taumeln-Effizienzbonus des Trägers <@ba.vup>+{poise_up:0%}</>. \nNachdem der Träger einem Ziel einen <#ba.physicalstatus>Physischen Zustand</> zugefügt hat, verursacht er zusätzlich 1-mal Physischen SDN in Höhe von {atk_scale:0%} ANG und [<@ba.poise>{poise}</> Taumeln]. Effektauslösungs-Abklingzeit: {duration} Sek.",
+    "obtainSource": "Jingyu-Tal-Neuverteiler"
   },
   "item_equip_t4_suit_phy01_edc_03": {
     "name": "Schwertkämpfer-Feuerstein",
@@ -1551,13 +1605,15 @@
     "name": "Æthertech-Stabilisator S1",
     "description": "Dieses Ausrüstungsteil wurde vom Mobilen Æthertech-Labor entworfen und mit der AIK-Fabrik zusammengesetzt. Es kann die Kampffertigkeiten seines Trägers verbessern.",
     "decoDesc": "Ein Prototyp für leichte Schutzausrüstung. \n„Lege diesen Stabilisator niemals ab, vielen Dank. Dadurch wird verhindert, dass du wie ein Luftballon davonschwebst, wenn es zu Werteschwankungen kommt.“",
-    "setBonus": "3-Stück-Setbonus: ANG des Trägers <@ba.vup>+{atk_up:0%}</>.\nNachdem der Träger ein Ziel mit <#ba.noguard>Anfälligkeit</> belegt hat, erhält er für {duration} Sek. <@ba.pd>Verursachter Physischer SDN</> <@ba.vup>+{phy_dmg_up:0%}</>. Dieser Effekt kann {max_stack:0}-mal kumuliert werden. Wenn ein Ziel bereits {stack_cond:0} Kumulierung(en) von <#ba.noguard>Anfälligkeit</> aufweist, erhält der Träger zusätzlich für {duration2} Sek. <@ba.pd>Verursachter Physischer SDN</> <@ba.vup>+{phy_dmg_up2:0%}</>. Dieser Effekt kann nicht kumuliert werden."
+    "setBonus": "3-Stück-Setbonus: ANG des Trägers <@ba.vup>+{atk_up:0%}</>.\nNachdem der Träger ein Ziel mit <#ba.noguard>Anfälligkeit</> belegt hat, erhält er für {duration} Sek. <@ba.pd>Verursachter Physischer SDN</> <@ba.vup>+{phy_dmg_up:0%}</>. Dieser Effekt kann {max_stack:0}-mal kumuliert werden. Wenn ein Ziel bereits {stack_cond:0} Kumulierung(en) von <#ba.noguard>Anfälligkeit</> aufweist, erhält der Träger zusätzlich für {duration2} Sek. <@ba.pd>Verursachter Physischer SDN</> <@ba.vup>+{phy_dmg_up2:0%}</>. Dieser Effekt kann nicht kumuliert werden.",
+    "obtainSource": "Jingyu-Tal-Neuverteiler"
   },
   "item_equip_t4_suit_poise01_edc_04": {
     "name": "Æthertech-Armbanduhr",
     "description": "Dieses Ausrüstungsteil wurde vom Mobilen Æthertech-Labor entworfen und mit der AIK-Fabrik zusammengesetzt. Es kann die Kampffertigkeiten seines Trägers verbessern.",
     "decoDesc": "Ein Prototyp für leichte Schutzausrüstung. \n„Manche Nutzer schreiben unseren Produkten hämo-mutagene Effekte zu. Diese Behauptungen sind völlig aus der Luft gegriffen.“",
-    "setBonus": "3-Stück-Setbonus: ANG des Trägers <@ba.vup>+{atk_up:0%}</>.\nNachdem der Träger ein Ziel mit <#ba.noguard>Anfälligkeit</> belegt hat, erhält er für {duration} Sek. <@ba.pd>Verursachter Physischer SDN</> <@ba.vup>+{phy_dmg_up:0%}</>. Dieser Effekt kann {max_stack:0}-mal kumuliert werden. Wenn ein Ziel bereits {stack_cond:0} Kumulierung(en) von <#ba.noguard>Anfälligkeit</> aufweist, erhält der Träger zusätzlich für {duration2} Sek. <@ba.pd>Verursachter Physischer SDN</> <@ba.vup>+{phy_dmg_up2:0%}</>. Dieser Effekt kann nicht kumuliert werden."
+    "setBonus": "3-Stück-Setbonus: ANG des Trägers <@ba.vup>+{atk_up:0%}</>.\nNachdem der Träger ein Ziel mit <#ba.noguard>Anfälligkeit</> belegt hat, erhält er für {duration} Sek. <@ba.pd>Verursachter Physischer SDN</> <@ba.vup>+{phy_dmg_up:0%}</>. Dieser Effekt kann {max_stack:0}-mal kumuliert werden. Wenn ein Ziel bereits {stack_cond:0} Kumulierung(en) von <#ba.noguard>Anfälligkeit</> aufweist, erhält der Träger zusätzlich für {duration2} Sek. <@ba.pd>Verursachter Physischer SDN</> <@ba.vup>+{phy_dmg_up2:0%}</>. Dieser Effekt kann nicht kumuliert werden.",
+    "obtainSource": "Jingyu-Tal-Neuverteiler"
   },
   "item_equip_t4_suit_poise01_hand_01": {
     "name": "Æthertech-Handschuhe",
@@ -1569,7 +1625,8 @@
     "name": "Leichte Æthertech-Handschuhe",
     "description": "Dieses Ausrüstungsteil wurde vom Mobilen Æthertech-Labor entworfen und mit der AIK-Fabrik zusammengesetzt. Es kann die Kampffertigkeiten seines Trägers verbessern.",
     "decoDesc": "Ein Prototyp für leichte Schutzausrüstung. \n„Tragen Sie stets eine zusätzliche Polsterung, wenn Sie unsere Produkte verwenden. Sollten Sie akustische oder visuelle Halluzinationen wahrnehmen, LEGEN Sie unsere Produkte SOFORT AB und nehmen Sie Nahrung zu sich.“",
-    "setBonus": "3-Stück-Setbonus: ANG des Trägers <@ba.vup>+{atk_up:0%}</>.\nNachdem der Träger ein Ziel mit <#ba.noguard>Anfälligkeit</> belegt hat, erhält er für {duration} Sek. <@ba.pd>Verursachter Physischer SDN</> <@ba.vup>+{phy_dmg_up:0%}</>. Dieser Effekt kann {max_stack:0}-mal kumuliert werden. Wenn ein Ziel bereits {stack_cond:0} Kumulierung(en) von <#ba.noguard>Anfälligkeit</> aufweist, erhält der Träger zusätzlich für {duration2} Sek. <@ba.pd>Verursachter Physischer SDN</> <@ba.vup>+{phy_dmg_up2:0%}</>. Dieser Effekt kann nicht kumuliert werden."
+    "setBonus": "3-Stück-Setbonus: ANG des Trägers <@ba.vup>+{atk_up:0%}</>.\nNachdem der Träger ein Ziel mit <#ba.noguard>Anfälligkeit</> belegt hat, erhält er für {duration} Sek. <@ba.pd>Verursachter Physischer SDN</> <@ba.vup>+{phy_dmg_up:0%}</>. Dieser Effekt kann {max_stack:0}-mal kumuliert werden. Wenn ein Ziel bereits {stack_cond:0} Kumulierung(en) von <#ba.noguard>Anfälligkeit</> aufweist, erhält der Träger zusätzlich für {duration2} Sek. <@ba.pd>Verursachter Physischer SDN</> <@ba.vup>+{phy_dmg_up2:0%}</>. Dieser Effekt kann nicht kumuliert werden.",
+    "obtainSource": "Jingyu-Tal-Neuverteiler"
   },
   "item_equip_t4_suit_pulse_cryst01_body_01": {
     "name": "Pulser-Labs-Störungsanzug",
@@ -1587,7 +1644,8 @@
     "name": "Pulser-Labs-Sonde",
     "description": "Dieses Ausrüstungsteil wurde von Endfield Industries eigenständig entworfen und mit dem AIK zusammengesetzt. Es kann die Kampffertigkeiten seines Trägers verbessern.",
     "decoDesc": "Ausrüstung mit einem neuartigen Design. \nSie kann im dunklen kalten Nebel Spuren des Verlorenen finden.",
-    "setBonus": "3-Stück-Setbonus: Technik-Intensität des Trägers <@ba.vup>+{phy_spell_up:0}</>. \nNachdem der Träger ein Ziel mit <#ba.conduct>Elektrifizierung</> belegt hat, erhält er <@ba.pulse>Elektrischer SDN</><@ba.vup> +{pulse_dmg_up:0%}</> für {duration} Sek. Nachdem der Träger ein Ziel mit <#ba.frozen>Erstarrung</> belegt hat, erhält er <@ba.vup>+{cryst_dmg_up:0%}</> <@ba.cryst>Kryo-SDN</> für {duration2} Sek. Dieser Effekt kann nicht kumuliert werden."
+    "setBonus": "3-Stück-Setbonus: Technik-Intensität des Trägers <@ba.vup>+{phy_spell_up:0}</>. \nNachdem der Träger ein Ziel mit <#ba.conduct>Elektrifizierung</> belegt hat, erhält er <@ba.pulse>Elektrischer SDN</><@ba.vup> +{pulse_dmg_up:0%}</> für {duration} Sek. Nachdem der Träger ein Ziel mit <#ba.frozen>Erstarrung</> belegt hat, erhält er <@ba.vup>+{cryst_dmg_up:0%}</> <@ba.cryst>Kryo-SDN</> für {duration2} Sek. Dieser Effekt kann nicht kumuliert werden.",
+    "obtainSource": "Jingyu-Tal-Neuverteiler"
   },
   "item_equip_t4_suit_pulse_cryst01_edc_02": {
     "name": "Pulser-Labs-Kalibrator",
@@ -1599,7 +1657,8 @@
     "name": "Pulser-Labs-Invasionskern",
     "description": "Dieses Ausrüstungsteil wurde von Endfield Industries eigenständig entworfen und mit dem AIK zusammengesetzt. Es kann die Kampffertigkeiten seines Trägers verbessern.",
     "decoDesc": "Ausrüstung mit einem neuartigen Design. \nAufgrund der Unterstützung des Ordens der Stille kann der Pulser-Labs-Invasionskern selbst die besten Firewalls durchdringen.",
-    "setBonus": "3-Stück-Setbonus: Technik-Intensität des Trägers <@ba.vup>+{phy_spell_up:0}</>. \nNachdem der Träger ein Ziel mit <#ba.conduct>Elektrifizierung</> belegt hat, erhält er <@ba.pulse>Elektrischer SDN</><@ba.vup> +{pulse_dmg_up:0%}</> für {duration} Sek. Nachdem der Träger ein Ziel mit <#ba.frozen>Erstarrung</> belegt hat, erhält er <@ba.vup>+{cryst_dmg_up:0%}</> <@ba.cryst>Kryo-SDN</> für {duration2} Sek. Dieser Effekt kann nicht kumuliert werden."
+    "setBonus": "3-Stück-Setbonus: Technik-Intensität des Trägers <@ba.vup>+{phy_spell_up:0}</>. \nNachdem der Träger ein Ziel mit <#ba.conduct>Elektrifizierung</> belegt hat, erhält er <@ba.pulse>Elektrischer SDN</><@ba.vup> +{pulse_dmg_up:0%}</> für {duration} Sek. Nachdem der Träger ein Ziel mit <#ba.frozen>Erstarrung</> belegt hat, erhält er <@ba.vup>+{cryst_dmg_up:0%}</> <@ba.cryst>Kryo-SDN</> für {duration2} Sek. Dieser Effekt kann nicht kumuliert werden.",
+    "obtainSource": "Jingyu-Tal-Neuverteiler"
   },
   "item_equip_t4_suit_pulse_cryst01_edc_04": {
     "name": "Pulser-Labs-Rüstungsteil",
