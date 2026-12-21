@@ -379,7 +379,7 @@
     "blueprintLocation": "Ausrüstungsvorlagen-Standort",
     "blueprintObtain": "Ausrüstungsvorlage erhalten",
     "blueprintUnlockDefault": "Ausrüstungsvorlage standardmäßig freigeschaltet",
-    "blueprintUnlockLevel": "Wird auf Autoritätsstufe {level} freigeschaltet",
+    "blueprintUnlockLevel": "Wird auf Autoritätslevel {level} freigeschaltet",
     "blueprintUnlockDomainShop": "Kauf im Laden „{name}“ (Stufe {level})",
     "blueprintUnlockShop": "Kauf im Laden „{name}“ ({area})",
     "blueprintUnlockShopNoArea": "Kauf im Laden „{name}“",

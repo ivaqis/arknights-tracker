@@ -382,7 +382,7 @@
     "blueprintLocation": "Vị trí bản thiết kế trang bị",
     "blueprintObtain": "Cách nhận Mẫu Trang Bị",
     "blueprintUnlockDefault": "Mẫu Trang Bị được mở khóa mặc định",
-    "blueprintUnlockLevel": "Mở khóa ở Cấp Quyền Hạn {level}",
+    "blueprintUnlockLevel": "Mở khóa ở Cấp Đặc Quyền {level}",
     "blueprintUnlockDomainShop": "Mua tại {name} (Cấp {level})",
     "blueprintUnlockShop": "Mua tại {name} ({area})",
     "blueprintUnlockShopNoArea": "Mua tại {name}",

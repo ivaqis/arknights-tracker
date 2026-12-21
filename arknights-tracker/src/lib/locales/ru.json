@@ -396,7 +396,7 @@
     "blueprintLocation": "Локация шаблона снаряжения",
     "blueprintObtain": "Получение шаблона снаряжения",
     "blueprintUnlockDefault": "Шаблон снаряжения разблокирован по умолчанию",
-    "blueprintUnlockLevel": "Открывается на уровне разрешений {level}",
+    "blueprintUnlockLevel": "Открывается на уровне влияния {level}",
     "blueprintUnlockDomainShop": "Покупка в магазине «{name}» (уровень {level})",
     "blueprintUnlockShop": "Покупка в магазине «{name}» ({area})",
     "blueprintUnlockShopNoArea": "Покупка в магазине «{name}»",

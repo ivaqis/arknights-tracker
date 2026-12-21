@@ -325,7 +325,7 @@
     "protoPassPay": "Налаштований протокол",
     "blueprintObtain": "Отримання шаблону спорядження",
     "blueprintUnlockDefault": "Шаблон спорядження розблоковано за замовчуванням",
-    "blueprintUnlockLevel": "Відкривається на рівні дозволів {level}",
+    "blueprintUnlockLevel": "Відкривається на рівні впливу {level}",
     "blueprintUnlockDomainShop": "Покупка в магазині «{name}» (рівень {level})",
     "blueprintUnlockShop": "Покупка в магазині «{name}» ({area})",
     "blueprintUnlockShopNoArea": "Покупка в магазині «{name}»"
