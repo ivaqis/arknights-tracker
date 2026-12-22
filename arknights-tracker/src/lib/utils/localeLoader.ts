@@ -13,6 +13,11 @@ const charLocaleModules = import.meta.glob<Record<string, any>>("/src/lib/locale
 const localeCache: Record<string, Record<string, any>> = {};
 const charLocaleCache: Record<string, any> = {};
 
+export function getCachedLocaleNamespace(namespace: string, locale?: string | null): Record<string, any> | null {
+    const lang = normalizeLang(locale);
+    return localeCache[`${lang}/${namespace}`] ?? null;
+}
+
 export async function loadLocaleNamespace(namespace: string, locale?: string | null): Promise<Record<string, any>> {
     const lang = normalizeLang(locale);
     const cacheKey = `${lang}/${namespace}`;

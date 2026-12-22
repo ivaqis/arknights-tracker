@@ -256,7 +256,7 @@ export function getImagePath(idOrName: string | number | null | undefined, varia
         case 'item':
         case 'item-icon':
         case 'currency':
-            return `/images/items/${withExt(ITEM_ALIAS_MAP[name] || name)}`;
+            return `/images/items/${withExt(ITEM_ALIAS_MAP[name] || name, 'webp')}`;
 
         case 'building-icon':
             return `/images/buildings/icons/${withExt(name)}`;

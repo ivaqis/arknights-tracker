@@ -441,6 +441,19 @@
 
     let groupDisplayLimit = 2;
     let flatDisplayLimit = 40;
+    let initialLimitsRender = true;
+
+    export const snapshot = {
+        capture: () => ({ groupDisplayLimit, flatDisplayLimit }),
+        restore: (value: { groupDisplayLimit?: number; flatDisplayLimit?: number }) => {
+            if (typeof value?.groupDisplayLimit === "number" && value.groupDisplayLimit > groupDisplayLimit) {
+                groupDisplayLimit = value.groupDisplayLimit;
+            }
+            if (typeof value?.flatDisplayLimit === "number" && value.flatDisplayLimit > flatDisplayLimit) {
+                flatDisplayLimit = value.flatDisplayLimit;
+            }
+        }
+    };
 
     let displayedGroups: NamedGroupEntry<IItem, string | Rarity>[] = [];
     let displayedItems: IItem[] = [];
@@ -457,8 +470,12 @@
             $itemGroupMode
         ];
 
-        groupDisplayLimit = 2;
-        flatDisplayLimit = 40;
+        if (initialLimitsRender) {
+            initialLimitsRender = false;
+        } else {
+            groupDisplayLimit = 2;
+            flatDisplayLimit = 40;
+        }
         setTimeout(checkScroll, 50);
     }
 

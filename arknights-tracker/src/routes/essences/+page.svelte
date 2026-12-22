@@ -378,14 +378,31 @@
     }
 
     let displayLimit = 40;
-    $: if (
-        $essenceWeaponSearch !== undefined ||
-        isFilterActive !== undefined ||
-        $essenceWeaponSortParams ||
-        sortDirection ||
-        $essenceWeaponOwnedOnly
-    )
-        displayLimit = 40;
+    let initialDisplayRender = true;
+
+    export const snapshot = {
+        capture: () => displayLimit,
+        restore: (value) => {
+            if (typeof value === "number" && value > displayLimit) {
+                displayLimit = value;
+            }
+        },
+    };
+
+    $: {
+        void [
+            $essenceWeaponSearch,
+            isFilterActive,
+            $essenceWeaponSortParams,
+            sortDirection,
+            $essenceWeaponOwnedOnly,
+        ];
+        if (initialDisplayRender) {
+            initialDisplayRender = false;
+        } else {
+            displayLimit = 40;
+        }
+    }
     $: displayedWeapons = filteredWeapons.slice(0, displayLimit);
 
     function infiniteScroll(node) {
