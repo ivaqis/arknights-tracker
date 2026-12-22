@@ -107,8 +107,9 @@
     import { openItemModal } from "$lib/stores/itemModal";
     import { currentLocale, normalizeLocale } from "$lib/stores/locale";
     import { groupPreservingOrderAndName, isListItemsEqual } from "$lib/utils/collectionUtils";
-    import { loadLocaleNamespace } from "$lib/utils/localeLoader";
+    import { getCachedLocaleNamespace, loadLocaleNamespace } from "$lib/utils/localeLoader";
     import { onMount, tick } from "svelte";
+    import type { Snapshot } from "./$types";
 
     const defaultSortParams: AllItemsSortParams = getDefaultAllItemsSortParams();
 
@@ -120,14 +121,20 @@
         }
     }
 
-    let itemsLocaleData: Record<string, { name?: string; type?: string }> = {};
+    let itemsLocaleData: Record<string, { name?: string; type?: string }> =
+        getCachedLocaleNamespace("items", $currentLocale) ?? {};
 
     $: if ($currentLocale) {
-        loadLocaleNamespace("items", $currentLocale).then(async data => {
-            itemsLocaleData = data;
-            await tick();
-            checkScroll();
-        });
+        const cached = getCachedLocaleNamespace("items", $currentLocale);
+        if (cached) {
+            itemsLocaleData = cached;
+        } else {
+            loadLocaleNamespace("items", $currentLocale).then(async data => {
+                itemsLocaleData = data;
+                await tick();
+                checkScroll();
+            });
+        }
     }
 
     onMount(() => {
@@ -396,17 +403,33 @@
         }
     }
 
-    let displayLimit = 3;
     let flatDisplayLimit = 48;
     let initialRender = true;
 
+    export const snapshot: Snapshot<{ limit: number; scrollY: number }> = {
+        capture: () => ({
+            limit: flatDisplayLimit,
+            scrollY: typeof window !== "undefined" ? window.scrollY : 0
+        }),
+        restore: async (value) => {
+            if (typeof value?.limit === "number" && value.limit > flatDisplayLimit) {
+                flatDisplayLimit = value.limit;
+            }
+            if (typeof value?.scrollY === "number" && value.scrollY > 0 && typeof window !== "undefined") {
+                await tick();
+                requestAnimationFrame(() => {
+                    window.scrollTo(0, value.scrollY);
+                });
+            }
+        }
+    };
+
     $: {
-        void [$allItemsSearch, isFilterActive, $allItemsSortParams, sortDirection, $allItemsGroupMode, $allItemsGroupOption, $allItemsGroupSort, groupedItems.length];
+        void [$allItemsSearch, isFilterActive, $allItemsSortParams, sortDirection, $allItemsGroupMode, $allItemsGroupOption, $allItemsGroupSort];
 
         if (initialRender) {
             initialRender = false;
         } else {
-            displayLimit = 3;
             flatDisplayLimit = 48;
         }
         if (typeof window !== "undefined") {
@@ -414,19 +437,26 @@
         }
     }
 
-    $: displayedGroups = groupedItems.slice(0, displayLimit);
+    $: displayedGroups = (() => {
+        const result: typeof groupedItems = [];
+        let remaining = flatDisplayLimit;
+        for (const group of groupedItems) {
+            if (remaining <= 0) break;
+            if (group.list.length <= remaining) {
+                result.push(group);
+                remaining -= group.list.length;
+            } else {
+                result.push({ ...group, list: group.list.slice(0, remaining) });
+                remaining = 0;
+            }
+        }
+        return result;
+    })();
     $: displayedFlat = filteredItems.slice(0, flatDisplayLimit);
 
     function loadMore() {
-        let changed = false;
-        if ($allItemsGroupMode && displayLimit < groupedItems.length) {
-            displayLimit += 3;
-            changed = true;
-        } else if (!$allItemsGroupMode && flatDisplayLimit < filteredItems.length) {
+        if (flatDisplayLimit < filteredItems.length) {
             flatDisplayLimit += 48;
-            changed = true;
-        }
-        if (changed) {
             setTimeout(checkScroll, 50);
         }
     }
@@ -521,10 +551,7 @@
 
                 {#each displayedGroups as group (group.key)}
 
-                    <div
-                        class="flex flex-col gap-1 animate-fadeIn pb-5"
-                        style="content-visibility: auto; contain-intrinsic-size: auto 260px;"
-                    >
+                    <div class="flex flex-col gap-1 animate-fadeIn pb-5">
 
                         <div class="flex items-center gap-2 mb-2">
 

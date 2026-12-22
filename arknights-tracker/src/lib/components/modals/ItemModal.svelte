@@ -1225,7 +1225,7 @@
                                         </div>
                                     </div>
                                     <Icon
-                                        name="sendToLink"
+                                        name="chevronRight"
                                         class="w-4 h-4 shrink-0 text-gray-400 group-hover:text-amber-600 dark:group-hover:text-[#FFD800] transition-colors"
                                     />
                                 </button>
@@ -1256,7 +1256,7 @@
                                                 class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-white dark:bg-[#383838] border border-gray-200 dark:border-[#555555] hover:border-amber-400 dark:hover:border-[#FFD800] text-amber-600 dark:text-[#FFD800] transition-colors cursor-pointer"
                                             >
                                                 <span>{getEventTitle(linkedEvent)}{linkedEvent.version ? ` (v${linkedEvent.version})` : ""}</span>
-                                                <Icon name="sendToLink" class="w-3 h-3 shrink-0" />
+                                                <Icon name="chevronRight" class="w-3 h-3 shrink-0" />
                                             </button>
                                         {/each}
                                     </div>
@@ -1284,6 +1284,7 @@
                                             </span>
                                             <span class="text-xs font-medium text-amber-600 dark:text-[#FFD800] truncate">
                                                 {$t(`domainShops.${shopLink.channelId}`)}
+                                                <span class="text-gray-400 dark:text-gray-400 font-normal"> · Opendfieldmap</span>
                                             </span>
                                         </div>
                                     </div>
@@ -1307,6 +1308,7 @@
                                         />
                                         <span class="leading-relaxed">
                                             {@html parseRichText(way)}
+                                            <span class="text-xs text-gray-400 dark:text-gray-400 ml-1">(Open Endfield Map)</span>
                                         </span>
                                     </div>
                                     <div class="flex flex-wrap gap-1.5 pl-7">
@@ -1315,6 +1317,7 @@
                                                 href={shopLink.url}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
+                                                title="Open Endfield Map"
                                                 class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-white dark:bg-[#383838] border border-gray-200 dark:border-[#555555] hover:border-amber-400 dark:hover:border-[#FFD800] text-amber-600 dark:text-[#FFD800] transition-colors"
                                             >
                                                 <span>{$t(`domainShops.${shopLink.channelId}`)}</span>

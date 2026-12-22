@@ -1,10 +1,3 @@
-// src/lib/firebase.js
-
-import { initializeApp, getApps, getApp } from "firebase/app";
-import { getAuth, GoogleAuthProvider } from "firebase/auth";
-import { getFirestore } from "firebase/firestore";
-import { getAnalytics } from "firebase/analytics";
-
 const firebaseConfig = {
   apiKey: "AIzaSyBAb_-9hmyvEo8RWoGO1GfRkHeXXBNJROc",
   authDomain: "goyfield-73.firebaseapp.com",
@@ -15,9 +8,73 @@ const firebaseConfig = {
   measurementId: "G-5VDE9YMJX5"
 };
 
-const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
+let appPromise = null;
+let authPromise = null;
+let dbPromise = null;
+let analyticsPromise = null;
 
-export const auth = getAuth(app);
-export const db = getFirestore(app);
-export const provider = new GoogleAuthProvider();
-export const analytics = typeof window !== "undefined" ? getAnalytics(app) : null;
+async function getFirebaseApp() {
+  if (!appPromise) {
+    appPromise = import("firebase/app").then(({ initializeApp, getApps, getApp }) =>
+      !getApps().length ? initializeApp(firebaseConfig) : getApp()
+    );
+  }
+  return appPromise;
+}
+
+export async function getFirebaseAuth() {
+  if (!authPromise) {
+    authPromise = Promise.all([getFirebaseApp(), import("firebase/auth")]).then(([app, authMod]) => ({
+      auth: authMod.getAuth(app),
+      provider: new authMod.GoogleAuthProvider(),
+      signInWithPopup: authMod.signInWithPopup,
+      signOut: authMod.signOut,
+      onAuthStateChanged: authMod.onAuthStateChanged
+    }));
+  }
+  return authPromise;
+}
+
+export async function getFirebaseDb() {
+  if (!dbPromise) {
+    dbPromise = Promise.all([getFirebaseApp(), import("firebase/firestore")]).then(([app, fsMod]) => ({
+      db: fsMod.getFirestore(app),
+      doc: fsMod.doc,
+      getDoc: fsMod.getDoc,
+      setDoc: fsMod.setDoc,
+      serverTimestamp: fsMod.serverTimestamp
+    }));
+  }
+  return dbPromise;
+}
+
+function hasAnalyticsConsent() {
+  if (typeof window === "undefined") return false;
+  try {
+    return localStorage.getItem("cookie_consent") === "accepted";
+  } catch {
+    return false;
+  }
+}
+
+export async function initAnalytics() {
+  if (!hasAnalyticsConsent()) return null;
+  try {
+    if (!analyticsPromise) {
+      analyticsPromise = Promise.all([getFirebaseApp(), import("firebase/analytics")]).then(([app, mod]) => ({
+        analytics: mod.getAnalytics(app),
+        logEvent: mod.logEvent
+      }));
+    }
+    return await analyticsPromise;
+  } catch {
+    return null;
+  }
+}
+
+export async function logAnalyticsEvent(eventName, params) {
+  const ctx = await initAnalytics();
+  if (ctx?.analytics) {
+    ctx.logEvent(ctx.analytics, eventName, params);
+  }
+}

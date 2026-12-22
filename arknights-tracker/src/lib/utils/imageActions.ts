@@ -22,24 +22,29 @@ export function getImageCandidateUrls(url: string): string[] {
   return list;
 }
 
-export function resolveDownloadFilename(url: string, filename?: string): string {
+export function resolveDownloadFilename(url: string, filename?: string, forceExt?: string): string {
   const isInline = url.startsWith("data:") || url.startsWith("blob:");
   const cleanUrl = isInline ? "" : url.split(/[?#]/)[0];
   const urlExtMatch = cleanUrl.match(EXT_REGEX);
-  const urlExt = urlExtMatch ? `.${urlExtMatch[1].toLowerCase()}` : "";
+  const targetExt = forceExt || (urlExtMatch ? `.${urlExtMatch[1].toLowerCase()}` : "");
 
   if (filename && filename.trim()) {
     const trimmed = filename.trim();
     const fileExtMatch = trimmed.match(EXT_REGEX);
-    if (urlExt) {
+    if (targetExt) {
       const base = fileExtMatch ? trimmed.slice(0, -fileExtMatch[0].length) : trimmed;
-      return `${base}${urlExt}`;
+      return `${base}${targetExt}`;
     }
     return fileExtMatch ? trimmed : `${trimmed}.png`;
   }
 
   if (cleanUrl) {
     const segment = cleanUrl.split("/").pop() || "image";
+    if (targetExt) {
+      const segExtMatch = segment.match(EXT_REGEX);
+      const base = segExtMatch ? segment.slice(0, -segExtMatch[0].length) : segment;
+      return `${base}${targetExt}`;
+    }
     return EXT_REGEX.test(segment) ? segment : `${segment}.png`;
   }
 
@@ -106,10 +111,20 @@ export async function downloadImage(url: string, filename?: string): Promise<boo
   try {
     const fetched = await fetchImageBlob(url);
     if (fetched) {
-      const objectUrl = URL.createObjectURL(fetched.blob);
+      let downloadBlob = fetched.blob;
+      let forceExt: string | undefined;
+      if (fetched.blob.type !== "image/svg+xml") {
+        try {
+          downloadBlob = await blobToPng(fetched.blob);
+          forceExt = ".png";
+        } catch {
+          downloadBlob = fetched.blob;
+        }
+      }
+      const objectUrl = URL.createObjectURL(downloadBlob);
       const link = document.createElement("a");
       link.href = objectUrl;
-      link.download = resolveDownloadFilename(fetched.resolvedUrl, filename);
+      link.download = resolveDownloadFilename(fetched.resolvedUrl, filename, forceExt);
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);

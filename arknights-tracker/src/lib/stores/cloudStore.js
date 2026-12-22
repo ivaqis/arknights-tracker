@@ -1,9 +1,6 @@
 import { writable, get } from "svelte/store";
 import LZString from "lz-string";
-import { auth, db, provider, analytics } from "$lib/firebase";
-import { signInWithPopup, signOut, onAuthStateChanged } from "firebase/auth";
-import { doc, getDoc, setDoc, serverTimestamp } from "firebase/firestore";
-import { logEvent } from "firebase/analytics";
+import { getFirebaseAuth, getFirebaseDb, logAnalyticsEvent } from "$lib/firebase";
 import { accountStore } from "$lib/stores/accounts";
 import { t } from "$lib/i18n";
 import { addNotification } from "$lib/stores/notifications";
@@ -17,6 +14,46 @@ export const cloudDataBuffer = writable(null);
 export const justSynced = writable(false);
 
 let hasShownFirebaseError = false;
+let authListenerPromise = null;
+
+async function hasExistingFirebaseSession() {
+    if (typeof window === "undefined") return false;
+    try {
+        if (localStorage.getItem("ark_firebase_logged_in") === "1" || localStorage.getItem("ark_last_sync")) {
+            return true;
+        }
+        if (typeof indexedDB !== "undefined" && typeof indexedDB.databases === "function") {
+            const dbs = await indexedDB.databases();
+            return dbs.some((d) => d.name === "firebaseLocalStorageDb");
+        }
+    } catch {
+    }
+    return false;
+}
+
+function attachAuthListener() {
+    if (!authListenerPromise) {
+        authListenerPromise = getFirebaseAuth()
+            .then(({ auth, onAuthStateChanged }) => {
+                onAuthStateChanged(auth, (u) => {
+                    user.set(u);
+                    if (typeof window !== "undefined") {
+                        if (u) {
+                            localStorage.setItem("ark_firebase_logged_in", "1");
+                        } else {
+                            localStorage.removeItem("ark_firebase_logged_in");
+                        }
+                    }
+                    if (u) checkSync(u);
+                });
+            })
+            .catch((e) => {
+                authListenerPromise = null;
+                console.error(e);
+            });
+    }
+    return authListenerPromise;
+}
 
 function uint8ArrayToBase64(bytes) {
     let binary = '';
@@ -141,22 +178,34 @@ function countAllLocalPulls() {
 }
 
 export function initAuth() {
-    onAuthStateChanged(auth, (u) => {
-        user.set(u);
-        if (u) checkSync(u);
+    if (typeof window === "undefined" || authListenerPromise) return;
+    hasExistingFirebaseSession().then((hasSession) => {
+        if (hasSession) {
+            attachAuthListener();
+        }
     });
 }
 
 export async function login() {
-    try { await signInWithPopup(auth, provider); } catch (e) { console.error(e); }
+    try {
+        await attachAuthListener();
+        const { auth, provider, signInWithPopup } = await getFirebaseAuth();
+        await signInWithPopup(auth, provider);
+    } catch (e) { console.error(e); }
 }
 
 export async function logout() {
-    await signOut(auth);
+    try {
+        const { auth, signOut } = await getFirebaseAuth();
+        await signOut(auth);
+    } catch (e) { console.error(e); }
     user.set(null);
     syncStatus.set("idle");
     cloudDataBuffer.set(null);
-    if (typeof window !== 'undefined') localStorage.removeItem("ark_last_sync");
+    if (typeof window !== 'undefined') {
+        localStorage.removeItem("ark_last_sync");
+        localStorage.removeItem("ark_firebase_logged_in");
+    }
 }
 
 export async function checkSync(currentUser, freshSnapshot = null) {
@@ -196,6 +245,7 @@ export async function checkSync(currentUser, freshSnapshot = null) {
             }
         });
 
+        const { db, doc, getDoc } = await getFirebaseDb();
         const userRef = doc(db, "users", currentUser.uid);
         const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error("Timeout")), 5000));
         const docSnap = await Promise.race([getDoc(userRef), timeoutPromise]);
@@ -393,6 +443,7 @@ export async function uploadLocalData(freshSnapshot = null) {
             throw new Error("[Firebase] Data too large even after compression.");
         }
 
+        const { db, doc, setDoc, serverTimestamp } = await getFirebaseDb();
         const userRef = doc(db, "users", currentUser.uid);
 
         await setDoc(userRef, {
@@ -407,7 +458,7 @@ export async function uploadLocalData(freshSnapshot = null) {
         justSynced.set(true);
         syncStatus.set("synced");
         hasShownFirebaseError = false;
-        if (analytics) logEvent(analytics, 'sync_upload', { total: totalPulls });
+        logAnalyticsEvent('sync_upload', { total: totalPulls });
 
     } catch (e) {
         console.error("[Firebase] Upload error", e);

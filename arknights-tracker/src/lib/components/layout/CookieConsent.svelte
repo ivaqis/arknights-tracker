@@ -2,6 +2,7 @@
   import { onMount } from "svelte";
   import { fade, fly } from "svelte/transition";
   import { t } from "$lib/i18n";
+  import { initAnalytics } from "$lib/firebase";
 
   import Button from "$lib/components/Button.svelte";
 
@@ -13,14 +14,19 @@
       setTimeout(() => {
         showBanner = true;
       }, 1000);
+    } else if (consent === "accepted") {
+      if (typeof window !== "undefined" && "requestIdleCallback" in window) {
+        window.requestIdleCallback(() => initAnalytics());
+      } else {
+        setTimeout(() => initAnalytics(), 2000);
+      }
     }
   });
 
   function accept() {
     localStorage.setItem("cookie_consent", "accepted");
     showBanner = false;
-    // ТУТ можно инициализировать Google Analytics, если она есть
-    // initAnalytics(); 
+    initAnalytics();
   }
 
   function decline() {

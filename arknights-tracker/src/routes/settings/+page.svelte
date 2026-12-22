@@ -7,7 +7,7 @@
     import ConfirmationModal from "$lib/components/modals/ConfirmationModal.svelte";
     import Select from "$lib/components/Select.svelte";
     import Tooltip from "$lib/components/Tooltip.svelte";
-    import { analytics } from "$lib/firebase";
+    import { logAnalyticsEvent } from "$lib/firebase";
     import { t } from "$lib/i18n";
     import { accountStore } from "$lib/stores/accounts";
     import { checkSync, initAuth, login, logout, syncStatus, uploadLocalData, user } from "$lib/stores/cloudStore";
@@ -18,7 +18,6 @@
     import { pullData } from "$lib/stores/pulls";
     import { disableDarkening, preferredSkillMode, splitEquipmentView } from "$lib/stores/settings";
     import { weaponEssences } from "$lib/stores/weaponEssences";
-    import { logEvent } from "firebase/analytics";
     import { onDestroy, onMount } from "svelte";
     import { get } from "svelte/store";
     import { fade } from "svelte/transition";
@@ -47,9 +46,7 @@
     }
 
     function trackClick() {
-        if (analytics) {
-            logEvent(analytics, "button_click");
-        }
+        logAnalyticsEvent("button_click");
     }
 
     function toggleDarkening() {
