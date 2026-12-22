@@ -10845,25 +10845,6 @@
       "Imbalan: Event"
     ]
   },
-  "item_ticketgacha_joint_single_lt_1_2_2": {
-    "name": "Surat Izin HH Momen Gemilang",
-    "type": "Barang Berharga OBW",
-    "desc": "Sertifikat Endfield Industries berbatas waktu. Gunakan item ini untuk melakukan 1 headhunt di Headhunt Spesial [Festival Kegemilangan]. Sertifikat ini akan kedaluwarsa saat Headhunt Spesial [Festival Kegemilangan] berakhir.",
-    "decoDesc": "Surat izin SDM spesial untuk melakukan headhunt demi mendapatkan operator yang memenuhi berbagai persyaratan unik. Karena permintaan ini bersifat darurat, izin ini akan kedaluwarsa setelah batas waktu tertentu.",
-    "obtainWays": [
-      "Pusat Akuisisi: Bundel",
-      "Pusat Akuisisi: Bursa Kuota AIC"
-    ]
-  },
-  "item_ticketgacha_joint_ten_lt_1_2_2": {
-    "name": "Surat Izin 10× Momen Gemilang",
-    "type": "Barang Berharga OBW",
-    "desc": "Sertifikat Endfield Industries berbatas waktu. Gunakan item ini untuk melakukan 10× headhunt di Headhunt Spesial [Festival Kegemilangan]. Sertifikat ini akan kedaluwarsa saat Headhunt Spesial [Festival Kegemilangan] berakhir.",
-    "decoDesc": "Surat izin SDM spesial untuk melakukan headhunt demi mendapatkan operator yang memenuhi berbagai persyaratan unik. Karena permintaan ini bersifat darurat, izin ini akan kedaluwarsa setelah batas waktu tertentu. CATATAN: Operator SDM menghabiskan waktu berminggu-minggu demi menyiapkan surat izin ini. Gunakan dengan bijak.",
-    "obtainWays": [
-      "Pusat Akuisisi: Bundel"
-    ]
-  },
   "item_ticketgacha_special_single": {
     "name": "Surat Izin HH Khusus",
     "type": "Barang Berharga",
@@ -10884,138 +10865,6 @@
       "Imbalan: Event"
     ]
   },
-  "item_ticketgacha_special_single_lt_1_0_1": {
-    "name": "Surat Izin HH Jejak si Pengembara Api",
-    "type": "Barang Berharga OBW",
-    "desc": "Sertifikat Endfield Industries berbatas waktu. Gunakan item ini untuk melakukan 1 headhunt di Headhunt Khusus [Goresan Tempa]. Sertifikat ini akan kedaluwarsa saat Headhunt Khusus [Goresan Tempa] berakhir.",
-    "decoDesc": "Surat izin SDM spesial untuk melakukan headhunt demi mendapatkan operator yang memenuhi berbagai persyaratan unik. Karena permintaan ini bersifat darurat, izin ini akan kedaluwarsa setelah batas waktu tertentu.",
-    "obtainWays": [
-      "Pusat Akuisisi: Bundel",
-      "Pusat Akuisisi: Perdagangan AIC"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_0_2": {
-    "name": "Surat Izin HH Keindahan Spektrum",
-    "type": "Barang Berharga OBW",
-    "desc": "Sertifikat Endfield Industries berbatas waktu. Gunakan item ini untuk melakukan 1 headhunt di Headhunt Khusus [Rona Semangat]. Sertifikat ini akan kedaluwarsa saat Headhunt Khusus [Rona Semangat] berakhir.",
-    "decoDesc": "Surat izin SDM spesial untuk melakukan headhunt demi mendapatkan operator yang memenuhi berbagai persyaratan unik. Karena permintaan ini bersifat darurat, izin ini akan kedaluwarsa setelah batas waktu tertentu.",
-    "obtainWays": [
-      "Pusat Akuisisi: Bundel",
-      "Pusat Akuisisi: Perdagangan AIC"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_0_3": {
-    "name": "Surat Izin HH Kurir Kilat",
-    "type": "Barang Berharga OBW",
-    "desc": "Sertifikat Endfield Industries berbatas waktu. Gunakan item ini untuk melakukan 1 headhunt di Headhunt Khusus [Kurir Melayang]. Sertifikat ini akan kedaluwarsa saat Headhunt Khusus [Kurir Melayang] berakhir.",
-    "decoDesc": "Surat izin SDM spesial untuk melakukan headhunt demi mendapatkan operator yang memenuhi berbagai persyaratan unik. Karena permintaan ini bersifat darurat, izin ini akan kedaluwarsa setelah batas waktu tertentu.",
-    "obtainWays": [
-      "Pusat Akuisisi: Bundel",
-      "Pusat Akuisisi: Perdagangan AIC"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_1_1": {
-    "name": "Surat Izin HH Qingbo Mengalir Tenang",
-    "type": "Barang Berharga OBW",
-    "desc": "Sertifikat Endfield Industries berbatas waktu. Gunakan item ini untuk melakukan 1 headhunt di Headhunt Khusus [Putri Sungai]. Sertifikat ini akan kedaluwarsa saat Headhunt Khusus [Putri Sungai] berakhir.",
-    "decoDesc": "Surat izin SDM spesial untuk melakukan headhunt demi mendapatkan operator yang memenuhi berbagai persyaratan unik. Karena permintaan ini bersifat darurat, izin ini akan kedaluwarsa setelah batas waktu tertentu.",
-    "obtainWays": [
-      "Pusat Akuisisi: Bundel",
-      "Pusat Akuisisi: Perdagangan AIC"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_1_2": {
-    "name": "Surat Izin HH Mutiara Kawanan",
-    "type": "Barang Berharga OBW",
-    "desc": "Sertifikat Endfield Industries berbatas waktu. Gunakan item ini untuk melakukan 1 headhunt di Headhunt Khusus [Mutiara Serigala]. Sertifikat ini akan kedaluwarsa saat Headhunt Khusus [Mutiara Serigala] berakhir.",
-    "decoDesc": "Surat izin SDM spesial untuk melakukan headhunt demi mendapatkan operator yang memenuhi berbagai persyaratan unik. Karena permintaan ini bersifat darurat, izin ini akan kedaluwarsa setelah batas waktu tertentu.",
-    "obtainWays": [
-      "Pusat Akuisisi: Bundel",
-      "Pusat Akuisisi: Perdagangan AIC"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_2_1": {
-    "name": "Surat Izin HH Kilatan Kemakmuran",
-    "type": "Barang Berharga OBW",
-    "desc": "Sertifikat Endfield Industries berbatas waktu. Gunakan item ini untuk melakukan 1 headhunt di Headhunt Khusus [Guntur Pembaharu]. Sertifikat ini akan kedaluwarsa saat Headhunt Khusus [Guntur Pembaharu] berakhir.",
-    "decoDesc": "Surat izin SDM spesial untuk melakukan headhunt demi mendapatkan operator yang memenuhi berbagai persyaratan unik. Karena permintaan ini bersifat darurat, izin ini akan kedaluwarsa setelah batas waktu tertentu.",
-    "obtainWays": [
-      "Pusat Akuisisi: Bundel",
-      "Pusat Akuisisi: Bursa Kuota AIC"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_3_1": {
-    "name": "Surat Izin HH Menyatu dengan Tinjunya",
-    "type": "Barang Berharga OBW",
-    "desc": "Sertifikat Endfield Industries berbatas waktu. Gunakan item ini untuk melakukan 1 headhunt di Headhunt Khusus [Tinju Tanpa Sesal]. Sertifikat ini akan kedaluwarsa saat Headhunt Khusus [Tinju Tanpa Sesal] berakhir.",
-    "decoDesc": "Surat izin SDM spesial untuk melakukan headhunt demi mendapatkan operator yang memenuhi berbagai persyaratan unik. Karena permintaan ini bersifat darurat, izin ini akan kedaluwarsa setelah batas waktu tertentu.",
-    "obtainWays": [
-      "Pusat Akuisisi: Bundel"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_3_2": {
-    "name": "Surat Izin HH Nokturno sang Penjaga Perdamaian",
-    "type": "Barang Berharga OBW",
-    "desc": "Sertifikat Endfield Industries berbatas waktu. Gunakan item ini untuk melakukan 1 headhunt di Headhunt Khusus [Pembasuh Dosa]. Sertifikat ini akan kedaluwarsa saat Headhunt Khusus [Pembasuh Dosa] berakhir.",
-    "decoDesc": "Surat izin SDM spesial untuk melakukan headhunt demi mendapatkan operator yang memenuhi berbagai persyaratan unik. Karena permintaan ini bersifat darurat, izin ini akan kedaluwarsa setelah batas waktu tertentu.",
-    "obtainWays": [
-      "Pusat Akuisisi: Bundel"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_4_1": {
-    "name": "Surat Izin HH Tataplah Celah di Utara",
-    "type": "Barang Berharga OBW",
-    "desc": "Sertifikat Endfield Industries berbatas waktu. Gunakan item ini untuk melakukan 1 headhunt di Headhunt Khusus [Penjaga Celah Merindukan Utara]. Sertifikat ini akan kedaluwarsa saat Headhunt Khusus [Penjaga Celah Merindukan Utara] berakhir.",
-    "decoDesc": "Surat izin SDM spesial untuk melakukan headhunt demi mendapatkan operator yang memenuhi berbagai persyaratan unik. Karena permintaan ini bersifat darurat, izin ini akan kedaluwarsa setelah batas waktu tertentu.",
-    "obtainWays": [
-      "Pusat Akuisisi: Bundel"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_4_2": {
-    "name": "Surat Izin HH Bintang Fajar Gemerlap",
-    "type": "Barang Berharga OBW",
-    "desc": "Sertifikat Endfield Industries berbatas waktu. Gunakan ini untuk melakukan 1 headhunt dalam Headhunt Khusus [Selamat Pagi dari Bintang Fajarmu]. Sertifikat ini akan kedaluwarsa saat Headhunt Khusus [Selamat Pagi dari Bintang Fajarmu] berakhir.",
-    "decoDesc": "Surat izin SDM spesial untuk melakukan headhunt demi mendapatkan operator yang memenuhi berbagai persyaratan unik. Karena permintaan ini bersifat darurat, izin ini akan kedaluwarsa setelah batas waktu tertentu.",
-    "obtainWays": [
-      "Pusat Akuisisi: Bundel"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_5_1": {
-    "name": "Surat Izin HH Mata Panah Besi Bersirip",
-    "type": "Barang Berharga OBW",
-    "desc": "Sertifikat Endfield Industries berbatas waktu. Gunakan item ini untuk melakukan 1 headhunt di Headhunt Khusus [Perburuan Musim Dingin]. Sertifikat ini akan kedaluwarsa saat Headhunt Khusus [Perburuan Musim Dingin] berakhir.",
-    "decoDesc": "Surat izin SDM spesial untuk melakukan headhunt demi mendapatkan operator yang memenuhi berbagai persyaratan unik. Karena permintaan ini bersifat darurat, izin ini akan kedaluwarsa setelah batas waktu tertentu.",
-    "obtainWays": [
-      "Pusat Akuisisi: Bundel"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_6_1": {
-    "name": "Surat Izin HH Pemulihan Roh",
-    "type": "Barang Berharga OBW",
-    "desc": "Sertifikat Endfield Industries berbatas waktu. Gunakan item ini untuk melakukan 1 headhunt di Headhunt Khusus [Rejuvenasi]. Sertifikat ini akan kedaluwarsa saat Headhunt Khusus [Rejuvenasi] berakhir.",
-    "decoDesc": "Surat izin SDM spesial untuk melakukan headhunt demi mendapatkan operator yang memenuhi berbagai persyaratan unik. Karena permintaan ini bersifat darurat, izin ini akan kedaluwarsa setelah batas waktu tertentu.",
-    "obtainWays": [
-      "Pusat Akuisisi: Bundel"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_6_2": {
-    "name": "Surat Izin HH Bintang-Bintang Menyertaiku",
-    "type": "Barang Berharga OBW",
-    "desc": "Sertifikat Endfield Industries berbatas waktu. Gunakan item ini untuk melakukan 1 headhunt di Headhunt Khusus [Hangatnya Perapian Mengundang Laut Gemintang]. Sertifikat ini akan kedaluwarsa saat Headhunt Khusus [Hangatnya Perapian Mengundang Laut Gemintang] berakhir.",
-    "decoDesc": "Surat izin SDM spesial untuk melakukan headhunt demi mendapatkan operator yang memenuhi berbagai persyaratan unik. Karena permintaan ini bersifat darurat, izin ini akan kedaluwarsa setelah batas waktu tertentu.",
-    "obtainWays": [
-      "Pusat Akuisisi: Bundel"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_7_1": {
-    "name": "Surat Izin HH Wilderpaw Pengembara",
-    "type": "Barang Berharga OBW",
-    "desc": "Sertifikat Endfield Industries berbatas waktu. Gunakan item ini untuk melakukan 1 headhunt di Headhunt Khusus [Paron, Ransel, dan Madu]. Sertifikat ini akan kedaluwarsa saat Headhunt Khusus [Paron, Ransel, dan Madu] berakhir.",
-    "decoDesc": "Surat izin SDM spesial untuk melakukan headhunt demi mendapatkan operator yang memenuhi berbagai persyaratan unik. Karena permintaan ini bersifat darurat, izin ini akan kedaluwarsa setelah batas waktu tertentu.",
-    "obtainWays": [
-      "Pusat Akuisisi: Bundel"
-    ]
-  },
   "item_ticketgacha_special_ten": {
     "name": "Surat Izin HH-10× Khusus",
     "type": "Barang Berharga",
@@ -11023,96 +10872,6 @@
     "decoDesc": "Begitu kisah tentang tindakan heroik Endministrator menyebar ke suatu tempat, para Endfielder di Divisi SDM pun langsung kebanjiran pekerjaan. Setelah kerja lembur yang sibuk itu selesai, wajah-wajah baru akan muncul dalam daftar operator Endfield.",
     "obtainWays": [
       "Eksplorasi dan Pengumpulan"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_0_1": {
-    "name": "Surat Izin 10× Jejak si Pengembara Api",
-    "type": "Barang Berharga OBW",
-    "desc": "Sertifikat Endfield Industries berbatas waktu. Gunakan item ini untuk melakukan 10× headhunt di Headhunt Khusus [Goresan Tempa]. Sertifikat ini akan kedaluwarsa saat Headhunt Khusus [Goresan Tempa] berakhir.",
-    "decoDesc": "Surat izin SDM spesial untuk melakukan headhunt demi mendapatkan operator yang memenuhi berbagai persyaratan unik. Karena permintaan ini bersifat darurat, izin ini akan kedaluwarsa setelah batas waktu tertentu. CATATAN: Operator SDM menghabiskan waktu berminggu-minggu demi menyiapkan surat izin ini. Gunakan dengan bijak.",
-    "obtainWays": [
-      "Pusat Akuisisi: Bundel"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_0_2": {
-    "name": "Surat Izin 10× Keindahan Spektrum",
-    "type": "Barang Berharga OBW",
-    "desc": "Sertifikat Endfield Industries berbatas waktu. Gunakan item ini untuk melakukan 10× headhunt di Headhunt Khusus [Rona Semangat]. Sertifikat ini akan kedaluwarsa saat Headhunt Khusus [Rona Semangat] berakhir.",
-    "decoDesc": "Surat izin SDM spesial untuk melakukan headhunt demi mendapatkan operator yang memenuhi berbagai persyaratan unik. Karena permintaan ini bersifat darurat, izin ini akan kedaluwarsa setelah batas waktu tertentu. CATATAN: Operator SDM menghabiskan waktu berminggu-minggu demi menyiapkan surat izin ini. Gunakan dengan bijak.",
-    "obtainWays": [
-      "Pusat Akuisisi: Bundel"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_0_3": {
-    "name": "Surat Izin 10× Kurir Kilat",
-    "type": "Barang Berharga OBW",
-    "desc": "Sertifikat Endfield Industries berbatas waktu. Gunakan item ini untuk melakukan 10× headhunt di Headhunt Khusus [Kurir Melayang]. Sertifikat ini akan kedaluwarsa saat Headhunt Khusus [Kurir Melayang] berakhir.",
-    "decoDesc": "Surat izin SDM spesial untuk melakukan headhunt demi mendapatkan operator yang memenuhi berbagai persyaratan unik. Karena permintaan ini bersifat darurat, izin ini akan kedaluwarsa setelah batas waktu tertentu. CATATAN: Operator SDM menghabiskan waktu berminggu-minggu demi menyiapkan surat izin ini. Gunakan dengan bijak.",
-    "obtainWays": [
-      "Pusat Akuisisi: Bundel"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_1_1": {
-    "name": "Surat Izin 10× Qingbo Mengalir Tenang",
-    "type": "Barang Berharga OBW",
-    "desc": "Sertifikat Endfield Industries berbatas waktu. Gunakan item ini untuk melakukan 10× headhunt di Headhunt Khusus [Putri Sungai]. Sertifikat ini akan kedaluwarsa saat Headhunt Khusus [Putri Sungai] berakhir.",
-    "decoDesc": "Surat izin SDM spesial untuk melakukan headhunt demi mendapatkan operator yang memenuhi berbagai persyaratan unik. Karena permintaan ini bersifat darurat, izin ini akan kedaluwarsa setelah batas waktu tertentu. CATATAN: Operator SDM menghabiskan waktu berminggu-minggu demi menyiapkan surat izin ini. Gunakan dengan bijak.",
-    "obtainWays": [
-      "Pusat Akuisisi: Bundel"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_1_2": {
-    "name": "Surat Izin 10× Mutiara Kawanan",
-    "type": "Barang Berharga OBW",
-    "desc": "Sertifikat Endfield Industries berbatas waktu. Gunakan item ini untuk melakukan 10× headhunt di Headhunt Khusus [Mutiara Serigala]. Sertifikat ini akan kedaluwarsa saat Headhunt Khusus [Mutiara Serigala] berakhir.",
-    "decoDesc": "Surat izin SDM spesial untuk melakukan headhunt demi mendapatkan operator yang memenuhi berbagai persyaratan unik. Karena permintaan ini bersifat darurat, izin ini akan kedaluwarsa setelah batas waktu tertentu. CATATAN: Operator SDM menghabiskan waktu berminggu-minggu demi menyiapkan surat izin ini. Gunakan dengan bijak.",
-    "obtainWays": [
-      "Pusat Akuisisi: Bundel"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_2_1": {
-    "name": "Surat Izin 10× Kilatan Kemakmuran",
-    "type": "Barang Berharga OBW",
-    "desc": "Sertifikat Endfield Industries berbatas waktu. Gunakan item ini untuk melakukan 10 headhunt di Headhunt Khusus [Guntur Pembaharu]. Sertifikat ini akan kedaluwarsa saat Headhunt Khusus [Guntur Pembaharu] berakhir.",
-    "decoDesc": "Surat izin SDM spesial untuk melakukan headhunt demi mendapatkan operator yang memenuhi berbagai persyaratan unik. Karena permintaan ini bersifat darurat, izin ini akan kedaluwarsa setelah batas waktu tertentu. CATATAN: Operator SDM menghabiskan waktu berminggu-minggu demi menyiapkan surat izin ini. Gunakan dengan bijak.",
-    "obtainWays": [
-      "Pusat Akuisisi: Bundel"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_3_1": {
-    "name": "Surat Izin 10× Menyatu dengan Tinjunya",
-    "type": "Barang Berharga OBW",
-    "desc": "Sertifikat Endfield Industries berbatas waktu. Gunakan item ini untuk melakukan 10× headhunt di Headhunt Khusus [Tinju Tanpa Sesal]. Sertifikat ini akan kedaluwarsa saat Headhunt Khusus [Tinju Tanpa Sesal] berakhir.",
-    "decoDesc": "Surat izin SDM spesial untuk melakukan headhunt demi mendapatkan operator yang memenuhi berbagai persyaratan unik. Karena permintaan ini bersifat darurat, izin ini akan kedaluwarsa setelah batas waktu tertentu. CATATAN: Operator SDM menghabiskan waktu berminggu-minggu demi menyiapkan surat izin ini. Gunakan dengan bijak.",
-    "obtainWays": [
-      "Pusat Akuisisi: Bundel"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_3_2": {
-    "name": "Surat Izin 10× Nokturno sang Penjaga Perdamaian",
-    "type": "Barang Berharga OBW",
-    "desc": "Sertifikat Endfield Industries berbatas waktu. Gunakan item ini untuk melakukan 10× headhunt di Headhunt Khusus [Pembasuh Dosa]. Sertifikat ini akan kedaluwarsa saat Headhunt Khusus [Pembasuh Dosa] berakhir.",
-    "decoDesc": "Surat izin SDM spesial untuk melakukan headhunt demi mendapatkan operator yang memenuhi berbagai persyaratan unik. Karena permintaan ini bersifat darurat, izin ini akan kedaluwarsa setelah batas waktu tertentu. CATATAN: Operator SDM menghabiskan waktu berminggu-minggu demi menyiapkan surat izin ini. Gunakan dengan bijak.",
-    "obtainWays": [
-      "Pusat Akuisisi: Bundel"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_4_1": {
-    "name": "Surat Izin 10× Tataplah Celah di Utara",
-    "type": "Barang Berharga OBW",
-    "desc": "Sertifikat Endfield Industries berbatas waktu. Gunakan item ini untuk melakukan 10× headhunt di Headhunt Khusus [Penjaga Celah Merindukan Utara]. Sertifikat ini akan kedaluwarsa saat Headhunt Khusus [Penjaga Celah Merindukan Utara] berakhir.",
-    "decoDesc": "Surat izin SDM spesial untuk melakukan headhunt demi mendapatkan operator yang memenuhi berbagai persyaratan unik. Karena permintaan ini bersifat darurat, izin ini akan kedaluwarsa setelah batas waktu tertentu. CATATAN: Operator SDM menghabiskan waktu berminggu-minggu demi menyiapkan surat izin ini. Gunakan dengan bijak.",
-    "obtainWays": [
-      "Pusat Akuisisi: Bundel"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_4_2": {
-    "name": "Surat Izin 10× Bintang Fajar Gemerlap",
-    "type": "Barang Berharga OBW",
-    "desc": "Sertifikat Endfield Industries berbatas waktu. Gunakan item ini untuk melakukan 10× headhunt di Headhunt Khusus [Selamat Pagi dari Bintang Fajarmu]. Sertifikat ini akan kedaluwarsa saat Headhunt Khusus [Selamat Pagi dari Bintang Fajarmu] berakhir.",
-    "decoDesc": "Surat izin SDM spesial untuk melakukan headhunt demi mendapatkan operator yang memenuhi berbagai persyaratan unik. Karena permintaan ini bersifat darurat, izin ini akan kedaluwarsa setelah batas waktu tertentu. CATATAN: Operator SDM menghabiskan waktu berminggu-minggu demi menyiapkan surat izin ini. Gunakan dengan bijak.",
-    "obtainWays": [
-      "Pusat Akuisisi: Bundel"
     ]
   },
   "item_ticketgacha_standard_single": {
@@ -11131,15 +10890,6 @@
     "decoDesc": "Sertifikat bursa senjata dari Endfield. Siapa saja, bahkan non-Endfielder sekalipun, bisa menggunakan sertifikat ini dan meminta bantuan dari Gudang Senjata Endfield.",
     "obtainWays": [
       "Imbalan: Event"
-    ]
-  },
-  "item_ticketgacha_weaponbox_lt_1_2_2": {
-    "name": "Sertif Edisi Sambaran Api di Tengah Angin",
-    "type": "Barang Berharga OBW",
-    "desc": "Sertifikat Endfield Industries berbatas waktu. Gunakan item ini untuk melakukan 1 putaran upaya [Edisi Api Pelebur] atau [Edisi Pengembara Gesit]. Sertifikat ini akan kedaluwarsa saat [Edisi Api Pelebur] dan [Edisi Pengembara Gesit] berakhir.",
-    "decoDesc": "Sertifikat bursa senjata dari Endfield. Siapa saja, bahkan non-Endfielder sekalipun, bisa menggunakan sertifikat ini dan meminta bantuan dari Gudang Senjata Endfield.",
-    "obtainWays": [
-      "Pusat Akuisisi: Bundel"
     ]
   },
   "item_ticketweaponbox_ten_1_lt": {

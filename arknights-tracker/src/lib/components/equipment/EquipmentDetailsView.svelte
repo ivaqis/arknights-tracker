@@ -917,7 +917,7 @@
                     </h2>
                     {#if equipData.obtain && equipData.obtain.type !== "map"}
                         <div class="flex flex-col gap-3">
-                            <p class="text-base text-[#21272C] dark:text-[#E5E5E5] leading-relaxed">
+                            <p class="text-[#21272C] dark:text-[#E5E5E5] leading-relaxed">
                                 {#if equipData.obtain.type === "default"}
                                     {$t("systemNames.blueprintUnlockDefault")}
                                 {:else if equipData.obtain.type === "level"}

@@ -10845,25 +10845,6 @@
       "Ricompensa: eventi"
     ]
   },
-  "item_ticketgacha_joint_single_lt_1_2_2": {
-    "name": "Permesso CT: Momento scintillante",
-    "type": "Risorsa chiave a tempo limitato",
-    "desc": "Un certificato a tempo limitato della Endfield Industries. Usalo per effettuare 1 caccia ai talenti nella caccia ai talenti speciale Festival della lucentezza. Il certificato scadrà al termine di Festival della lucentezza.",
-    "decoDesc": "Uno speciale permesso CT per reclutare operatori che soddisfano requisiti specifici. Data l'urgenza della richiesta, questo permesso ha validità limitata.",
-    "obtainWays": [
-      "Centro di acquisizione: pacchetti",
-      "Centro di acquisizione: Scambio cedole SIA"
-    ]
-  },
-  "item_ticketgacha_joint_ten_lt_1_2_2": {
-    "name": "Permesso CT-10: Momento scintillante",
-    "type": "Risorsa chiave a tempo limitato",
-    "desc": "Un certificato a tempo limitato della Endfield Industries. Usalo per effettuare 10 cacce ai talenti nella caccia ai talenti speciale Festival della lucentezza. Il certificato scadrà al termine di Festival della lucentezza.",
-    "decoDesc": "Uno speciale permesso CT per reclutare operatori che soddisfano requisiti specifici. Data l'urgenza della richiesta, questo permesso ha validità limitata. NOTA: le risorse umane hanno passato settimane a preparare questo permesso. Utilizzalo con criterio.",
-    "obtainWays": [
-      "Centro di acquisizione: pacchetti"
-    ]
-  },
   "item_ticketgacha_special_single": {
     "name": "Permesso CT certificata",
     "type": "Risorsa chiave",
@@ -10884,138 +10865,6 @@
       "Ricompensa: eventi"
     ]
   },
-  "item_ticketgacha_special_single_lt_1_0_1": {
-    "name": "Permesso CT: Scia incandescente",
-    "type": "Risorsa chiave a tempo limitato",
-    "desc": "Un certificato a tempo limitato della Endfield Industries. Usalo per effettuare 1 caccia ai talenti nella caccia ai talenti certificata Cicatrici della fucina. Il certificato scadrà al termine di Cicatrici della fucina.",
-    "decoDesc": "Uno speciale permesso CT per reclutare operatori che soddisfano requisiti specifici. Data l'urgenza della richiesta, questo permesso ha validità limitata.",
-    "obtainWays": [
-      "Centro di acquisizione: pacchetti",
-      "Centro di acquisizione: commercio SIA"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_0_2": {
-    "name": "Permesso CT: Splendore spettrale",
-    "type": "Risorsa chiave a tempo limitato",
-    "desc": "Un certificato a tempo limitato della Endfield Industries. Usalo per effettuare 1 caccia ai talenti nella caccia ai talenti certificata Le sfumature della passione. Il certificato scadrà al termine di Le sfumature della passione.",
-    "decoDesc": "Uno speciale permesso CT per reclutare operatori che soddisfano requisiti specifici. Data l'urgenza della richiesta, questo permesso ha validità limitata.",
-    "obtainWays": [
-      "Centro di acquisizione: pacchetti",
-      "Centro di acquisizione: commercio SIA"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_0_3": {
-    "name": "Permesso CT: Consegna espressa",
-    "type": "Risorsa chiave a tempo limitato",
-    "desc": "Un certificato a tempo limitato della Endfield Industries. Usalo per effettuare 1 caccia ai talenti nella caccia ai talenti certificata Messaggera eterea. Il certificato scadrà al termine di Messaggera eterea.",
-    "decoDesc": "Uno speciale permesso CT per reclutare operatori che soddisfano requisiti specifici. Data l'urgenza della richiesta, questo permesso ha validità limitata.",
-    "obtainWays": [
-      "Centro di acquisizione: pacchetti",
-      "Centro di acquisizione: commercio SIA"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_1_1": {
-    "name": "Permesso CT: Il dolce fluire di Qingbo",
-    "type": "Risorsa chiave a tempo limitato",
-    "desc": "Un certificato a tempo limitato della Endfield Industries. Usalo per effettuare 1 caccia ai talenti nella caccia ai talenti certificata Figlia del fiume. Il certificato scadrà al termine di Figlia del fiume.",
-    "decoDesc": "Uno speciale permesso CT per reclutare operatori che soddisfano requisiti specifici. Data l'urgenza della richiesta, questo permesso ha validità limitata.",
-    "obtainWays": [
-      "Centro di acquisizione: pacchetti",
-      "Centro di acquisizione: commercio SIA"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_1_2": {
-    "name": "Permesso CT: Perla del Branco",
-    "type": "Risorsa chiave a tempo limitato",
-    "desc": "Un certificato a tempo limitato della Endfield Industries. Usalo per effettuare 1 caccia ai talenti nella caccia ai talenti certificata Perla lupina. Il certificato scadrà al termine di Perla lupina.",
-    "decoDesc": "Uno speciale permesso CT per reclutare operatori che soddisfano requisiti specifici. Data l'urgenza della richiesta, questo permesso ha validità limitata.",
-    "obtainWays": [
-      "Centro di acquisizione: pacchetti",
-      "Centro di acquisizione: commercio SIA"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_2_1": {
-    "name": "Permesso CT: Lampo di verde",
-    "type": "Risorsa chiave a tempo limitato",
-    "desc": "Un certificato a tempo limitato della Endfield Industries. Usalo per effettuare 1 caccia ai talenti nella caccia ai talenti certificata Tuono del rinnovamento. Il certificato scadrà al termine di Tuono del rinnovamento.",
-    "decoDesc": "Uno speciale permesso CT per reclutare operatori che soddisfano requisiti specifici. Data l'urgenza della richiesta, questo permesso ha validità limitata.",
-    "obtainWays": [
-      "Centro di acquisizione: pacchetti",
-      "Centro di acquisizione: Scambio cedole SIA"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_3_1": {
-    "name": "Permesso CT: A suon di pugni",
-    "type": "Risorsa chiave a tempo limitato",
-    "desc": "Un certificato a tempo limitato della Endfield Industries. Usalo per effettuare 1 caccia ai talenti nella caccia ai talenti certificata Pugni senza rimorsi. Il certificato scadrà al termine di Pugni senza rimorsi.",
-    "decoDesc": "Uno speciale permesso CT per reclutare operatori che soddisfano requisiti specifici. Data l'urgenza della richiesta, questo permesso ha validità limitata.",
-    "obtainWays": [
-      "Centro di acquisizione: pacchetti"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_3_2": {
-    "name": "Permesso CT: Notturno della diplomazia",
-    "type": "Risorsa chiave a tempo limitato",
-    "desc": "Un certificato a tempo limitato della Endfield Industries. Usalo per effettuare 1 caccia ai talenti nella caccia ai talenti certificata Cancellare il peccato. Il certificato scadrà al termine di Cancellare il peccato.",
-    "decoDesc": "Uno speciale permesso CT per reclutare operatori che soddisfano requisiti specifici. Data l'urgenza della richiesta, questo permesso ha validità limitata.",
-    "obtainWays": [
-      "Centro di acquisizione: pacchetti"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_4_1": {
-    "name": "Permesso CT Guarda a nord verso la spaccatura",
-    "type": "Risorsa chiave a tempo limitato",
-    "desc": "Un certificato a tempo limitato della Endfield Industries. Usalo per effettuare 1 caccia ai talenti nella caccia ai talenti certificata [Sguardo nostalgico al Nord dall'abisso]. Il certificato scadrà al termine della caccia ai talenti certificata [Sguardo nostalgico al Nord dall'abisso].",
-    "decoDesc": "Uno speciale permesso CT per reclutare operatori che soddisfano requisiti specifici. Data l'urgenza della richiesta, questo permesso ha validità limitata.",
-    "obtainWays": [
-      "Centro di acquisizione: pacchetti"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_4_2": {
-    "name": "Permesso CT: Stella del mattino abbagliante",
-    "type": "Risorsa chiave a tempo limitato",
-    "desc": "Un certificato a tempo limitato della Endfield Industries. Usalo per effettuare 1 caccia ai talenti nella caccia ai talenti certificata [Buongiorno dalla tua stella del mattino]. Il certificato scadrà al termine della caccia ai talenti certificata [Buongiorno dalla tua stella del mattino].",
-    "decoDesc": "Uno speciale permesso CT per reclutare operatori che soddisfano requisiti specifici. Data l'urgenza della richiesta, questo permesso ha validità limitata.",
-    "obtainWays": [
-      "Centro di acquisizione: pacchetti"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_5_1": {
-    "name": "Permesso CT Freccia di ferro ordinaria",
-    "type": "Risorsa chiave a tempo limitato",
-    "desc": "Un certificato a tempo limitato della Endfield Industries. Usalo per effettuare 1 caccia ai talenti nella caccia ai talenti certificata [Caccia invernale]. Il certificato scadrà al termine di [Caccia invernale].",
-    "decoDesc": "Uno speciale permesso CT per reclutare operatori che soddisfano requisiti specifici. Data l'urgenza della richiesta, questo permesso ha validità limitata.",
-    "obtainWays": [
-      "Centro di acquisizione: pacchetti"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_6_1": {
-    "name": "Permesso CT: Rinascita dello spirito",
-    "type": "Risorsa chiave a tempo limitato",
-    "desc": "Un certificato a tempo limitato della Endfield Industries. Usalo per effettuare 1 caccia ai talenti nella caccia ai talenti certificata [Rinnovamento]. Il certificato scadrà al termine di [Rinnovamento].",
-    "decoDesc": "Uno speciale permesso CT per effettuare la caccia ai talenti per reclutare operatori che soddisfano requisiti specifici. Data l'urgenza della richiesta, questo permesso ha validità limitata.",
-    "obtainWays": [
-      "Centro di acquisizione: pacchetti"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_6_2": {
-    "name": "Permesso CT Le stelle sono con me",
-    "type": "Risorsa chiave a tempo limitato",
-    "desc": "Un certificato a tempo limitato della Endfield Industries. Usalo per effettuare 1 caccia ai talenti nella caccia ai talenti certificata [Il focolare richiama il fiume di stelle]. Il certificato scadrà al termine di [Il focolare richiama il fiume di stelle].",
-    "decoDesc": "Uno speciale permesso CT per effettuare la caccia ai talenti per reclutare operatori che soddisfano requisiti specifici. Data l'urgenza della richiesta, questo permesso ha validità limitata.",
-    "obtainWays": [
-      "Centro di acquisizione: pacchetti"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_7_1": {
-    "name": "Permesso CT: Bradazampa girovaga",
-    "type": "Risorsa chiave a tempo limitato",
-    "desc": "Un certificato a tempo limitato della Endfield Industries. Usalo per effettuare 1 caccia ai talenti nella caccia ai talenti certificata [Incudine, zaino e pure un vasetto di miele]. Il certificato scadrà al termine di [Incudine, zaino e pure un vasetto di miele].",
-    "decoDesc": "Uno speciale permesso delle risorse umane per reclutare operatori che soddisfano requisiti specifici. Data l'urgenza della richiesta, questo permesso ha validità limitata.",
-    "obtainWays": [
-      "Centro di acquisizione: pacchetti"
-    ]
-  },
   "item_ticketgacha_special_ten": {
     "name": "Permesso CT-10 certificata",
     "type": "Risorsa chiave",
@@ -11023,96 +10872,6 @@
     "decoDesc": "Quando in un posto cominciano a circolare racconti sulle eroiche gesta dell'Endministrator si sparge in un posto, gli Endfielder delle risorse umane vengono presto travolti da una valanga di lavoro. Una volta che la tempesta si placa, appaiono subito nuove facce tra gli operatori della Endfield.",
     "obtainWays": [
       "Esplorazione e raccolta"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_0_1": {
-    "name": "Permesso CT-10: Scia incandescente",
-    "type": "Risorsa chiave a tempo limitato",
-    "desc": "Un certificato a tempo limitato della Endfield Industries. Usalo per effettuare 10 cacce ai talenti nella caccia ai talenti certificata Cicatrici della fucina. Il certificato scadrà al termine di Cicatrici della fucina.",
-    "decoDesc": "Uno speciale permesso CT per reclutare operatori che soddisfano requisiti specifici. Data l'urgenza della richiesta, questo permesso ha validità limitata. NOTA: le risorse umane hanno passato settimane a preparare questo permesso. Utilizzalo con criterio.",
-    "obtainWays": [
-      "Centro di acquisizione: pacchetti"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_0_2": {
-    "name": "Permesso CT-10: Splendore spettrale",
-    "type": "Risorsa chiave a tempo limitato",
-    "desc": "Un certificato a tempo limitato della Endfield Industries. Usalo per effettuare 10 cacce ai talenti nella caccia ai talenti certificata Le sfumature della passione. Il certificato scadrà al termine di Le sfumature della passione.",
-    "decoDesc": "Uno speciale permesso CT per reclutare operatori che soddisfano requisiti specifici. Data l'urgenza della richiesta, questo permesso ha validità limitata. NOTA: le risorse umane hanno passato settimane a preparare questo permesso. Utilizzalo con criterio.",
-    "obtainWays": [
-      "Centro di acquisizione: pacchetti"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_0_3": {
-    "name": "Permesso CT-10: Consegna espressa",
-    "type": "Risorsa chiave a tempo limitato",
-    "desc": "Un certificato a tempo limitato della Endfield Industries. Usalo per effettuare 10 cacce ai talenti nella caccia ai talenti certificata Messaggera eterea. Il certificato scadrà al termine di Messaggera eterea.",
-    "decoDesc": "Uno speciale permesso CT per reclutare operatori che soddisfano requisiti specifici. Data l'urgenza della richiesta, questo permesso ha validità limitata. NOTA: le risorse umane hanno passato settimane a preparare questo permesso. Utilizzalo con criterio.",
-    "obtainWays": [
-      "Centro di acquisizione: pacchetti"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_1_1": {
-    "name": "Permesso CT-10: Il dolce fluire di Qingbo",
-    "type": "Risorsa chiave a tempo limitato",
-    "desc": "Un certificato a tempo limitato della Endfield Industries. Usalo per effettuare 10 cacce ai talenti nella caccia ai talenti certificata Figlia del fiume. Il certificato scadrà al termine di Figlia del fiume.",
-    "decoDesc": "Uno speciale permesso CT per reclutare operatori che soddisfano requisiti specifici. Data l'urgenza della richiesta, questo permesso ha validità limitata. NOTA: le risorse umane hanno passato settimane a preparare questo permesso. Utilizzalo con criterio.",
-    "obtainWays": [
-      "Centro di acquisizione: pacchetti"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_1_2": {
-    "name": "Permesso CT-10: Perla del branco",
-    "type": "Risorsa chiave a tempo limitato",
-    "desc": "Un certificato a tempo limitato della Endfield Industries. Usalo per effettuare 10 cacce ai talenti nella caccia ai talenti certificata Perla lupina. Il certificato scadrà al termine di Perla lupina.",
-    "decoDesc": "Uno speciale permesso CT per reclutare operatori che soddisfano requisiti specifici. Data l'urgenza della richiesta, questo permesso ha validità limitata. NOTA: le risorse umane hanno passato settimane a preparare questo permesso. Utilizzalo con criterio.",
-    "obtainWays": [
-      "Centro di acquisizione: pacchetti"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_2_1": {
-    "name": "Permesso CT-10: Lampo di verde",
-    "type": "Risorsa chiave a tempo limitato",
-    "desc": "Un certificato a tempo limitato della Endfield Industries. Usalo per effettuare 10 cacce ai talenti nella caccia ai talenti certificata Tuono del rinnovamento. Il certificato scadrà al termine di Tuono del rinnovamento.",
-    "decoDesc": "Uno speciale permesso CT per reclutare operatori che soddisfano requisiti specifici. Data l'urgenza della richiesta, questo permesso ha validità limitata. NOTA: le risorse umane hanno passato settimane a preparare questo permesso. Utilizzalo con criterio.",
-    "obtainWays": [
-      "Centro di acquisizione: pacchetti"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_3_1": {
-    "name": "Permesso CT-10: A suon di pugni",
-    "type": "Risorsa chiave a tempo limitato",
-    "desc": "Un certificato a tempo limitato della Endfield Industries. Usalo per effettuare 10 cacce ai talenti nella caccia ai talenti certificata Pugni senza rimorsi. Il certificato scadrà al termine di Pugni senza rimorsi.",
-    "decoDesc": "Uno speciale permesso CT per reclutare operatori che soddisfano requisiti specifici. Data l'urgenza della richiesta, questo permesso ha validità limitata. NOTA: le risorse umane hanno passato settimane a preparare questo permesso. Utilizzalo con criterio.",
-    "obtainWays": [
-      "Centro di acquisizione: pacchetti"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_3_2": {
-    "name": "Permesso CT-10: Notturno della diplomazia",
-    "type": "Risorsa chiave a tempo limitato",
-    "desc": "Un certificato a tempo limitato della Endfield Industries. Usalo per effettuare 10 cacce ai talenti nella caccia ai talenti certificata Cancellare il peccato. Il certificato scadrà al termine di Cancellare il peccato.",
-    "decoDesc": "Uno speciale permesso CT per reclutare operatori che soddisfano requisiti specifici. Data l'urgenza della richiesta, questo permesso ha validità limitata. NOTA: le risorse umane hanno passato settimane a preparare questo permesso. Utilizzalo con criterio.",
-    "obtainWays": [
-      "Centro di acquisizione: pacchetti"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_4_1": {
-    "name": "Permesso da 10 utilizzi Guarda a nord verso la spaccatura",
-    "type": "Risorsa chiave a tempo limitato",
-    "desc": "Un certificato a tempo limitato della Endfield Industries. Usalo per effettuare 10 cacce ai talenti nella caccia ai talenti certificata [Sguardo nostalgico al Nord dall'abisso]. Il certificato scadrà al termine della caccia ai talenti certificata [Sguardo nostalgico al Nord dall'abisso].",
-    "decoDesc": "Uno speciale permesso CT per reclutare operatori che soddisfano requisiti specifici. Data l'urgenza della richiesta, questo permesso ha validità limitata. NOTA: le risorse umane hanno passato settimane a preparare questo permesso. Usalo con criterio.",
-    "obtainWays": [
-      "Centro di acquisizione: pacchetti"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_4_2": {
-    "name": "Permesso da 10 utilizzi Stella del mattino abbagliante",
-    "type": "Risorsa chiave a tempo limitato",
-    "desc": "Un certificato a tempo limitato della Endfield Industries. Usalo per effettuare 10 caccie ai talenti nella caccia ai talenti certificata [Buongiorno dalla tua stella del mattino]. Il certificato scadrà al termine della caccia ai talenti certificata [Buongiorno dalla tua stella del mattino].",
-    "decoDesc": "Uno speciale permesso CT per reclutare operatori che soddisfano requisiti specifici. Data l'urgenza della richiesta, questo permesso ha validità limitata. NOTA: le risorse umane hanno passato settimane a preparare questo permesso. Usalo con criterio.",
-    "obtainWays": [
-      "Centro di acquisizione: pacchetti"
     ]
   },
   "item_ticketgacha_standard_single": {
@@ -11131,15 +10890,6 @@
     "decoDesc": "Un certificato per scambio di armi della Endfield. Chiunque, Endfielder e non, può usare questo certificato e richiedere supporto all'arsenale della Endfield.",
     "obtainWays": [
       "Ricompensa: eventi"
-    ]
-  },
-  "item_ticketgacha_weaponbox_lt_1_2_2": {
-    "name": "Certificato di distribuzione: Fiamma nei venti",
-    "type": "Risorsa chiave a tempo limitato",
-    "desc": "Un certificato a tempo limitato della Endfield Industries. Usalo per effettuare 1 distribuzione alla Distribuzione Fiamma della fonderia o alla Distribuzione Viandante celere. Il certificato scadrà al termine della Distribuzione Fiamma della fonderia o della Distribuzione Viandante celere.",
-    "decoDesc": "Un certificato per scambio di armi della Endfield. Chiunque, Endfielder e non, può usare questo certificato e richiedere supporto all'arsenale della Endfield.",
-    "obtainWays": [
-      "Centro di acquisizione: pacchetti"
     ]
   },
   "item_ticketweaponbox_ten_1_lt": {
