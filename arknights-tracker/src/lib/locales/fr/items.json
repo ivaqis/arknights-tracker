@@ -10845,25 +10845,6 @@
       "Récompense : événements"
     ]
   },
-  "item_ticketgacha_joint_single_lt_1_2_2": {
-    "name": "Permis REC Moment chatoyant",
-    "type": "Objet de valeur à durée limitée",
-    "desc": "Un certificat à durée limitée des Industries Endfield. Utilisez-le pour lancer 1 recrutement dans le recrutement spécial [Festival de Radiance]. Le certificat expirera à la fin du recrutement spécial [Festival de Radiance].",
-    "decoDesc": "Un permis spécial émis par les RH d'Endfield afin de recruter des opérateurs possédant des compétences uniques. Vu l'urgence de la situation, ce permis expirera inévitablement après un certain temps.",
-    "obtainWays": [
-      "Centre d'acquisition : lots",
-      "Centre d'acquisition : échange de quota du GIA"
-    ]
-  },
-  "item_ticketgacha_joint_ten_lt_1_2_2": {
-    "name": "Permis Moment chatoyant ×10",
-    "type": "Objet de valeur à durée limitée",
-    "desc": "Un certificat à durée limitée des Industries Endfield. Utilisez-le pour lancer 10 recrutements dans le recrutement spécial [Festival de Radiance]. Le certificat expirera à la fin du recrutement spécial [Festival de Radiance].",
-    "decoDesc": "Un permis spécial émis par les RH d'Endfield afin de recruter des opérateurs possédant des compétences uniques. Vu l'urgence de la situation, ce permis expirera inévitablement après un certain temps. ATTENTION : les opérateurs des RH ont passé des semaines à préparer ce permis. Utilisez-le avec sagesse.",
-    "obtainWays": [
-      "Centre d'acquisition : lots"
-    ]
-  },
   "item_ticketgacha_special_single": {
     "name": "Permis REC certifié",
     "type": "Objet de valeur",
@@ -10884,138 +10865,6 @@
       "Récompense : événements"
     ]
   },
-  "item_ticketgacha_special_single_lt_1_0_1": {
-    "name": "Permis REC Piste des marchefeux",
-    "type": "Objet de valeur à durée limitée",
-    "desc": "Un certificat à durée limitée des Industries Endfield. Utilisez-le pour lancer 1 recrutement dans le Recrutement certifié : [Cicatrices de la forge]. Le certificat expirera à la fin du Recrutement certifié : [Cicatrices de la forge].",
-    "decoDesc": "Un permis spécial émis par les RH d'Endfield afin de recruter des opérateurs possédant des compétences uniques. Vu l'urgence de la situation, ce permis expirera inévitablement après un certain temps.",
-    "obtainWays": [
-      "Centre d'acquisition : lots",
-      "Centre d'acquisition : échange de quota du GIA"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_0_2": {
-    "name": "Permis REC Splendeur spectrale",
-    "type": "Objet de valeur à durée limitée",
-    "desc": "Un certificat à durée limitée des Industries Endfield. Utilisez-le pour lancer 1 recrutement dans le Recrutement certifié : [Couleurs de la passion]. Le certificat expirera à la fin du Recrutement certifié : [Couleurs de la passion].",
-    "decoDesc": "Un permis spécial émis par les RH d'Endfield afin de recruter des opérateurs possédant des compétences uniques. Vu l'urgence de la situation, ce permis expirera inévitablement après un certain temps.",
-    "obtainWays": [
-      "Centre d'acquisition : lots",
-      "Centre d'acquisition : échange de quota du GIA"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_0_3": {
-    "name": "Permis REC Messager rapide",
-    "type": "Objet de valeur à durée limitée",
-    "desc": "Un certificat à durée limitée des Industries Endfield. Utilisez-le pour lancer 1 recrutement dans le Recrutement certifié : [La messagère flottante]. Le certificat expirera à la fin du Recrutement certifié : [La messagère flottante].",
-    "decoDesc": "Un permis spécial émis par les RH d'Endfield afin de recruter des opérateurs possédant des compétences uniques. Vu l'urgence de la situation, ce permis expirera inévitablement après un certain temps.",
-    "obtainWays": [
-      "Centre d'acquisition : lots",
-      "Centre d'acquisition : échange de quota du GIA"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_1_1": {
-    "name": "Permis REC Qingbo se la coule douce",
-    "type": "Objet de valeur à durée limitée",
-    "desc": "Un certificat à durée limitée des Industries Endfield. Utilisez-le pour lancer 1 recrutement dans le Recrutement certifié : [Fille de la rivière]. Le certificat expirera à la fin du Recrutement certifié : [Fille de la rivière].",
-    "decoDesc": "Un permis spécial émis par les RH d'Endfield afin de recruter des opérateurs possédant des compétences uniques. Vu l'urgence de la situation, ce permis expirera inévitablement après un certain temps.",
-    "obtainWays": [
-      "Centre d'acquisition : lots",
-      "Centre d'acquisition : échange de quota du GIA"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_1_2": {
-    "name": "Permis REC Joyau de la Meute",
-    "type": "Objet de valeur à durée limitée",
-    "desc": "Un certificat à durée limitée des Industries Endfield. Utilisez-le pour lancer 1 recrutement dans le Recrutement certifié : [Joyau du loup]. Le certificat expirera à la fin du Recrutement certifié : [Joyau du loup].",
-    "decoDesc": "Un permis spécial émis par les RH d'Endfield afin de recruter des opérateurs possédant des compétences uniques. Vu l'urgence de la situation, ce permis expirera inévitablement après un certain temps.",
-    "obtainWays": [
-      "Centre d'acquisition : lots",
-      "Centre d'acquisition : échange de quota du GIA"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_2_1": {
-    "name": "Permis REC Raid verdoyant",
-    "type": "Objet de valeur à durée limitée",
-    "desc": "Un certificat à durée limitée des Industries Endfield. Utilisez-le pour lancer 1 recrutement dans le Recrutement certifié : [Foudre du renouveau]. Le certificat expirera à la fin du Recrutement certifié : [Foudre du renouveau].",
-    "decoDesc": "Un permis spécial émis par les RH d'Endfield afin de recruter des opérateurs possédant des compétences uniques. Vu l'urgence de la situation, ce permis expirera inévitablement après un certain temps.",
-    "obtainWays": [
-      "Centre d'acquisition : lots",
-      "Centre d'acquisition : échange de quota du GIA"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_3_1": {
-    "name": "Permis REC Communion des poings",
-    "type": "Objet de valeur à durée limitée",
-    "desc": "Un certificat à durée limitée des Industries Endfield. Utilisez-le pour lancer 1 recrutement dans le Recrutement certifié : [Poings sans regrets]. Le certificat expirera à la fin du Recrutement certifié : [Poings sans regrets].",
-    "decoDesc": "Un permis spécial émis par les RH d'Endfield afin de recruter des opérateurs possédant des compétences uniques. Vu l'urgence de la situation, ce permis expirera inévitablement après un certain temps.",
-    "obtainWays": [
-      "Centre d'acquisition : lots"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_3_2": {
-    "name": "Permis REC Nocturne du pacificateur",
-    "type": "Objet de valeur à durée limitée",
-    "desc": "Un certificat à durée limitée des Industries Endfield. Utilisez-le pour lancer 1 recrutement dans le Recrutement certifié : [Effaceur de péché]. Le certificat expirera à la fin du Recrutement certifié : [Effaceur de péché].",
-    "decoDesc": "Un permis spécial émis par les RH d'Endfield afin de recruter des opérateurs possédant des compétences uniques. Vu l'urgence de la situation, ce permis expirera inévitablement après un certain temps.",
-    "obtainWays": [
-      "Centre d'acquisition : lots"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_4_1": {
-    "name": "Permis REC Regard tourné vers le nord et vers la faille",
-    "type": "Objet de valeur à durée limitée",
-    "desc": "Un certificat à durée limitée des Industries Endfield. Utilisez-le pour lancer 1 recrutement dans le Recrutement certifié : [Face à la faille, regardant vers le nord]. Le certificat expirera à la fin du Recrutement certifié : [Face à la faille, regardant vers le nord].",
-    "decoDesc": "Un permis spécial émis par les RH d'Endfield afin de recruter des opérateurs possédant des compétences uniques. Vu l'urgence de la situation, ce permis expirera inévitablement après un certain temps.",
-    "obtainWays": [
-      "Centre d'acquisition : lots"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_4_2": {
-    "name": "Permis REC Étoile du matin étincelante",
-    "type": "Objet de valeur à durée limitée",
-    "desc": "Un certificat à durée limitée des Industries Endfield. Utilisez-le pour lancer 1 recrutement dans le Recrutement certifié : [Bonjour de votre étoile de l'aube]. Le certificat expirera à la fin du Recrutement certifié : [Bonjour de votre étoile de l'aube].",
-    "decoDesc": "Un permis spécial émis par les RH d'Endfield afin de recruter des opérateurs possédant des compétences uniques. Vu l'urgence de la situation, ce permis expirera inévitablement après un certain temps.",
-    "obtainWays": [
-      "Centre d'acquisition : lots"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_5_1": {
-    "name": "Permis REC Pointe de fer empennée",
-    "type": "Objet de valeur à durée limitée",
-    "desc": "Un certificat à durée limitée des Industries Endfield. Utilisez-le pour lancer 1 recrutement dans le Recrutement certifié : [Chasse hivernale]. Le certificat expirera à la fin du Recrutement certifié : [Chasse hivernale].",
-    "decoDesc": "Un permis spécial émis par les RH d'Endfield afin de recruter des opérateurs possédant des compétences uniques. Vu l'urgence de la situation, ce permis expirera inévitablement après un certain temps.",
-    "obtainWays": [
-      "Centre d'acquisition : lots"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_6_1": {
-    "name": "Permis REC Restauration de l'esprit",
-    "type": "Objet de valeur à durée limitée",
-    "desc": "Un certificat à durée limitée des Industries Endfield. Utilisez-le pour lancer 1 recrutement dans le recrutement certifié : [Renouvellement]. Le certificat expirera à la fin du recrutement certifié : [Renouvellement].",
-    "decoDesc": "Un permis spécial émis par les RH d'Endfield afin de recruter des opérateurs possédant des compétences uniques. Vu l'urgence de la situation, ce permis expirera inévitablement après un certain temps.",
-    "obtainWays": [
-      "Centre d'acquisition : lots"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_6_2": {
-    "name": "Permis REC Les étoiles sont avec moi",
-    "type": "Objet de valeur à durée limitée",
-    "desc": "Un certificat à durée limitée des Industries Endfield. Utilisez-le pour lancer 1 recrutement dans le Recrutement certifié : [L'appel de l'âtre au flux étoilé]. Le certificat expirera à la fin du Recrutement certifié : [L'appel de l'âtre au flux étoilé].",
-    "decoDesc": "Un permis spécial émis par les RH d'Endfield afin de recruter des opérateurs possédant des compétences uniques. Vu l'urgence de la situation, ce permis expirera inévitablement après un certain temps.",
-    "obtainWays": [
-      "Centre d'acquisition : lots"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_7_1": {
-    "name": "Permis REC Sylvepatte errante",
-    "type": "Objet de valeur à durée limitée",
-    "desc": "Un certificat à durée limitée des Industries Endfield. Utilisez-le pour lancer 1 recrutement dans le recrutement certifié : [Enclume, sac à dos, plus un pot de miel]. Le certificat expirera à la fin du recrutement certifié : [Enclume, sac à dos, plus un pot de miel].",
-    "decoDesc": "Un permis spécial émis par les RH d'Endfield afin de recruter des opérateurs possédant des compétences uniques. Vu l'urgence de la situation, ce permis expirera inévitablement après un certain temps.",
-    "obtainWays": [
-      "Centre d'acquisition : lots"
-    ]
-  },
   "item_ticketgacha_special_ten": {
     "name": "Permis REC ×10 certifié",
     "type": "Objet de valeur",
@@ -11023,96 +10872,6 @@
     "decoDesc": "Quand les récits des exploits héroïques de l'Endministrator atteignent un endroit, les Endfielders de la Division des RH sont vite submergés de travail. À l'issue de ces heures supplémentaires, de nouveaux visages apparaissent dans la liste des opérateurs d'Endfield.",
     "obtainWays": [
       "Exploration et collecte"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_0_1": {
-    "name": "Permis REC Piste des marchefeux ×10",
-    "type": "Objet de valeur à durée limitée",
-    "desc": "Un certificat à durée limitée des Industries Endfield. Utilisez-le pour lancer 10 recrutements dans le Recrutement certifié : [Cicatrices de la forge]. Le certificat expirera à la fin du Recrutement certifié : [Cicatrices de la forge].",
-    "decoDesc": "Un permis spécial émis par les RH d'Endfield afin de recruter des opérateurs possédant des compétences uniques. Vu l'urgence de la situation, ce permis expirera inévitablement après un certain temps. ATTENTION : les opérateurs des RH ont passé des semaines à préparer ce permis. Utilisez-le avec sagesse.",
-    "obtainWays": [
-      "Centre d'acquisition : lots"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_0_2": {
-    "name": "Permis Splendeur spectrale ×10",
-    "type": "Objet de valeur à durée limitée",
-    "desc": "Un certificat à durée limitée des Industries Endfield. Utilisez-le pour lancer 10 recrutements dans le Recrutement certifié : [Couleurs de la passion]. Le certificat expirera à la fin du Recrutement certifié : [Couleurs de la passion].",
-    "decoDesc": "Un permis spécial émis par les RH d'Endfield afin de recruter des opérateurs possédant des compétences uniques. Vu l'urgence de la situation, ce permis expirera inévitablement après un certain temps. ATTENTION : les opérateurs des RH ont passé des semaines à préparer ce permis. Utilisez-le avec sagesse.",
-    "obtainWays": [
-      "Centre d'acquisition : lots"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_0_3": {
-    "name": "Permis Messager rapide ×10",
-    "type": "Objet de valeur à durée limitée",
-    "desc": "Un certificat à durée limitée des Industries Endfield. Utilisez-le pour lancer 10 recrutements dans le Recrutement certifié : [La messagère flottante]. Le certificat expirera à la fin du Recrutement certifié : [La messagère flottante].",
-    "decoDesc": "Un permis spécial émis par les RH d'Endfield afin de recruter des opérateurs possédant des compétences uniques. Vu l'urgence de la situation, ce permis expirera inévitablement après un certain temps. ATTENTION : les opérateurs des RH ont passé des semaines à préparer ce permis. Utilisez-le avec sagesse.",
-    "obtainWays": [
-      "Centre d'acquisition : lots"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_1_1": {
-    "name": "Permis ×10 Qingbo se la coule douce",
-    "type": "Objet de valeur à durée limitée",
-    "desc": "Un certificat à durée limitée des Industries Endfield. Utilisez-le pour lancer 10 recrutements dans le Recrutement certifié : [Fille de la rivière]. Le certificat expirera à la fin du Recrutement certifié : [Fille de la rivière].",
-    "decoDesc": "Un permis spécial émis par les RH d'Endfield afin de recruter des opérateurs possédant des compétences uniques. Vu l'urgence de la situation, ce permis expirera inévitablement après un certain temps. ATTENTION : les opérateurs des RH ont passé des semaines à préparer ce permis. Utilisez-le avec sagesse.",
-    "obtainWays": [
-      "Centre d'acquisition : lots"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_1_2": {
-    "name": "Permis Joyau de la Meute ×10",
-    "type": "Objet de valeur à durée limitée",
-    "desc": "Un certificat à durée limitée des Industries Endfield. Utilisez-le pour lancer 10 recrutements dans le Recrutement certifié : [Joyau du loup]. Le certificat expirera à la fin du Recrutement certifié : [Joyau du loup].",
-    "decoDesc": "Un permis spécial émis par les RH d'Endfield afin de recruter des opérateurs possédant des compétences uniques. Vu l'urgence de la situation, ce permis expirera inévitablement après un certain temps. ATTENTION : les opérateurs des RH ont passé des semaines à préparer ce permis. Utilisez-le avec sagesse.",
-    "obtainWays": [
-      "Centre d'acquisition : lots"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_2_1": {
-    "name": "Permis Raid verdoyant ×10",
-    "type": "Objet de valeur à durée limitée",
-    "desc": "Un certificat à durée limitée des Industries Endfield. Utilisez-le pour lancer 10 recrutements dans le Recrutement certifié : [Foudre du renouveau]. Le certificat expirera à la fin du Recrutement certifié : [Foudre du renouveau].",
-    "decoDesc": "Un permis spécial émis par les RH d'Endfield afin de recruter des opérateurs possédant des compétences uniques. Vu l'urgence de la situation, ce permis expirera inévitablement après un certain temps. ATTENTION : les opérateurs des RH ont passé des semaines à préparer ce permis. Utilisez-le avec sagesse.",
-    "obtainWays": [
-      "Centre d'acquisition : lots"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_3_1": {
-    "name": "Permis Communion des poings ×10",
-    "type": "Objet de valeur à durée limitée",
-    "desc": "Un certificat à durée limitée des Industries Endfield. Utilisez-le pour lancer 10 recrutements dans le Recrutement certifié : [Poings sans regrets]. Le certificat expirera à la fin du Recrutement certifié : [Poings sans regrets].",
-    "decoDesc": "Un permis spécial émis par les RH d'Endfield afin de recruter des opérateurs possédant des compétences uniques. Vu l'urgence de la situation, ce permis expirera inévitablement après un certain temps. ATTENTION : les opérateurs des RH ont passé des semaines à préparer ce permis. Utilisez-le judicieusement.",
-    "obtainWays": [
-      "Centre d'acquisition : lots"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_3_2": {
-    "name": "Permis Nocturne du pacificateur ×10",
-    "type": "Objet de valeur à durée limitée",
-    "desc": "Un certificat à durée limitée des Industries Endfield. Utilisez-le pour lancer 10 recrutements dans le Recrutement certifié : [Effaceur de péché]. Le certificat expirera à la fin du Recrutement certifié : [Effaceur de péché].",
-    "decoDesc": "Un permis spécial émis par les RH d'Endfield afin de recruter des opérateurs possédant des compétences uniques. Vu l'urgence de la situation, ce permis expirera inévitablement après un certain temps. ATTENTION : les opérateurs des RH ont passé des semaines à préparer ce permis. Utilisez-le judicieusement.",
-    "obtainWays": [
-      "Centre d'acquisition : lots"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_4_1": {
-    "name": "Permis ×10 Regard tourné vers le nord et vers la faille",
-    "type": "Objet de valeur à durée limitée",
-    "desc": "Un certificat à durée limitée des Industries Endfield. Utilisez-le pour lancer 10 recrutements dans le Recrutement certifié : [Face à la faille, regardant vers le nord]. Le certificat expirera à la fin du Recrutement certifié : [Face à la faille, regardant vers le nord].",
-    "decoDesc": "Un permis spécial émis par les RH d'Endfield afin de recruter des opérateurs possédant des compétences uniques. Vu l'urgence de la situation, ce permis expirera inévitablement après un certain temps. ATTENTION : les opérateurs des RH ont passé des semaines à préparer ce permis. Utilisez-le avec sagesse.",
-    "obtainWays": [
-      "Centre d'acquisition : lots"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_4_2": {
-    "name": "Permis ×10 Étoile du matin étincelante",
-    "type": "Objet de valeur à durée limitée",
-    "desc": "Un certificat à durée limitée des Industries Endfield. Utilisez-le pour lancer 10 recrutements dans le Recrutement certifié : [Bonjour de votre étoile de l'aube]. Le certificat expirera à la fin du Recrutement certifié : [Bonjour de votre étoile de l'aube].",
-    "decoDesc": "Un permis spécial émis par les RH d'Endfield afin de recruter des opérateurs possédant des compétences uniques. Vu l'urgence de la situation, ce permis expirera inévitablement après un certain temps. ATTENTION : les opérateurs des RH ont passé des semaines à préparer ce permis. Utilisez-le avec sagesse.",
-    "obtainWays": [
-      "Centre d'acquisition : lots"
     ]
   },
   "item_ticketgacha_standard_single": {
@@ -11131,15 +10890,6 @@
     "decoDesc": "Un certificat d'échange d'armes émis par Endfield. Toute personne, même non-Endfielder, peut utiliser ce certificat et demander un soutien auprès de l'arsenal d'Endfield.",
     "obtainWays": [
       "Récompense : événements"
-    ]
-  },
-  "item_ticketgacha_weaponbox_lt_1_2_2": {
-    "name": "Certif tirage Flammes dans le vent",
-    "type": "Objet de valeur à durée limitée",
-    "desc": "Un certificat des Industries Endfield à durée limitée. Utilisez-le pour tirer au sort une fois au [tirage du feu des forges] ou au [tirage du marcheur alerte]. Ce certificat expire à la fin du [tirage du feu des forges] et du [tirage du marcheur alerte].",
-    "decoDesc": "Un certificat d'échange d'armes émis par Endfield. Toute personne, même non-Endfielder, peut utiliser ce certificat et demander un soutien auprès de l'arsenal d'Endfield.",
-    "obtainWays": [
-      "Centre d'acquisition : lots"
     ]
   },
   "item_ticketweaponbox_ten_1_lt": {

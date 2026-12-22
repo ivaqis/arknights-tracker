@@ -10845,25 +10845,6 @@
       "Phần Thưởng: Sự Kiện"
     ]
   },
-  "item_ticketgacha_joint_single_lt_1_2_2": {
-    "name": "Vé Chiêu Mộ Khoảnh Khắc Lung Linh",
-    "type": "Vật phẩm giá trị có thời hạn",
-    "desc": "Chứng nhận có thời hạn của Tập Đoàn Endfield. Dùng để thực hiện 1 lần chiêu mộ trong Chiêu Mộ Nhân Tài [Lễ Hội Rực Rỡ]. Chứng nhận này sẽ hết hạn khi kết thúc sự kiện Chiêu Mộ Nhân Tài [Lễ Hội Rực Rỡ].",
-    "decoDesc": "Giấy phép nhân sự đặc biệt dành cho các cán viên chiêu mộ đáp ứng nhiều yêu cầu riêng biệt. Do tính cấp bách của yêu cầu này, giấy phép này chắc chắn sẽ hết hạn sau một thời hạn nhất định.",
-    "obtainWays": [
-      "Trung Tâm Mua Sắm: Gói",
-      "Trung Tâm Mua Sắm: Đổi Giới Hạn Khu Phức Hợp"
-    ]
-  },
-  "item_ticketgacha_joint_ten_lt_1_2_2": {
-    "name": "Vé Khoảnh Khắc Lung Linh ×10",
-    "type": "Vật phẩm giá trị có thời hạn",
-    "desc": "Chứng nhận có thời hạn của Tập Đoàn Endfield. Dùng để thực hiện 10 lần chiêu mộ trong Chiêu Mộ Nhân Tài [Lễ Hội Rực Rỡ]. Chứng nhận này sẽ hết hạn khi kết thúc sự kiện Chiêu Mộ Nhân Tài [Lễ Hội Rực Rỡ].",
-    "decoDesc": "Giấy phép nhân sự đặc biệt dành cho các cán viên chiêu mộ đáp ứng nhiều yêu cầu riêng biệt. Do tính cấp bách của yêu cầu này, giấy phép này chắc chắn sẽ hết hạn sau một thời hạn nhất định. LƯU Ý: Các cán viên nhân sự đã dành nhiều tuần để chuẩn bị giấy phép này. Hãy sử dụng nó một cách khôn ngoan.",
-    "obtainWays": [
-      "Trung Tâm Mua Sắm: Gói"
-    ]
-  },
   "item_ticketgacha_special_single": {
     "name": "Vé Chiêu Mộ Đặc Quyền",
     "type": "Giá Trị",
@@ -10884,138 +10865,6 @@
       "Phần Thưởng: Sự Kiện"
     ]
   },
-  "item_ticketgacha_special_single_lt_1_0_1": {
-    "name": "Vé Chiêu Mộ Dấu Chân Lửa",
-    "type": "Vật phẩm giá trị có thời hạn",
-    "desc": "Một chứng nhận Tập Đoàn Endfield có thời hạn. Dùng để thực hiện chiêu mộ ×1 trong Chiêu Mộ Đặc Quyền [Vết Sẹo Rực Lửa]. Chứng nhận này sẽ hết hạn khi kết thúc sự kiện Chiêu Mộ Đặc Quyền [Vết Sẹo Rực Lửa].",
-    "decoDesc": "Giấy phép nhân sự đặc biệt dành cho các cán viên chiêu mộ đáp ứng nhiều yêu cầu riêng biệt. Do tính cấp bách của yêu cầu này, giấy phép này chắc chắn sẽ hết hạn sau một thời hạn nhất định.",
-    "obtainWays": [
-      "Trung Tâm Mua Sắm: Gói",
-      "Trung Tâm Mua Sắm: Giao Dịch Khu Phức Hợp"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_0_2": {
-    "name": "Vé Chiêu Mộ Huyền Quang",
-    "type": "Vật phẩm giá trị có thời hạn",
-    "desc": "Một chứng nhận Tập Đoàn Endfield có thời hạn. Dùng để thực hiện chiêu mộ ×1 trong Chiêu Mộ Đặc Quyền [Sắc Màu Đam Mê]. Chứng nhận này sẽ hết hạn khi kết thúc sự kiện Chiêu Mộ Đặc Quyền [Sắc Màu Đam Mê].",
-    "decoDesc": "Giấy phép nhân sự đặc biệt dành cho các cán viên chiêu mộ đáp ứng nhiều yêu cầu riêng biệt. Do tính cấp bách của yêu cầu này, giấy phép này chắc chắn sẽ hết hạn sau một thời hạn nhất định.",
-    "obtainWays": [
-      "Trung Tâm Mua Sắm: Gói",
-      "Trung Tâm Mua Sắm: Giao Dịch Khu Phức Hợp"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_0_3": {
-    "name": "Vé Chiêu Mộ Liên Lạc Viên Hỏa Tốc",
-    "type": "Vật phẩm giá trị có thời hạn",
-    "desc": "Một chứng nhận Tập Đoàn Endfield có thời hạn. Dùng nó để chiêu mộ 1 lần trong [Liên Lạc Viên Bay Bổng] của Chiêu Mộ Đặc Quyền. Chứng nhận này sẽ hết hạn khi kết thúc [Liên Lạc Viên Bay Bổng] của Chiêu Mộ Đặc Quyền.",
-    "decoDesc": "Giấy phép nhân sự đặc biệt dành cho các cán viên chiêu mộ đáp ứng nhiều yêu cầu riêng biệt. Do tính cấp bách của yêu cầu này, giấy phép này chắc chắn sẽ hết hạn sau một thời hạn nhất định.",
-    "obtainWays": [
-      "Trung Tâm Mua Sắm: Gói",
-      "Trung Tâm Mua Sắm: Giao Dịch Khu Phức Hợp"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_1_1": {
-    "name": "Vé Chiêu Mộ Thanh Ba Nước Chảy Mây Trôi",
-    "type": "Vật phẩm giá trị có thời hạn",
-    "desc": "Chứng Nhận có thời hạn của Tập Đoàn Endfield. Sử dụng để thực hiện 1 lần chiêu mộ trong Chiêu Mộ Đặc Quyền [Con Gái Của Dòng Sông]. Chứng Nhận này sẽ hết hạn khi Chiêu Mộ Đặc Quyền [Con Gái Của Dòng Sông] kết thúc.",
-    "decoDesc": "Giấy phép nhân sự đặc biệt dành cho các cán viên chiêu mộ đáp ứng nhiều yêu cầu riêng biệt. Do tính cấp bách của yêu cầu này, giấy phép này chắc chắn sẽ hết hạn sau một thời hạn nhất định.",
-    "obtainWays": [
-      "Trung Tâm Mua Sắm: Gói",
-      "Trung Tâm Mua Sắm: Giao Dịch Khu Phức Hợp"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_1_2": {
-    "name": "Vé Chiêu Mộ Viên Ngọc Tộc Sói",
-    "type": "Vật phẩm giá trị có thời hạn",
-    "desc": "Chứng Nhận có thời hạn của Tập Đoàn Endfield. Sử dụng để thực hiện 1 lần chiêu mộ trong Chiêu Mộ Đặc Quyền [Ngọc Trai Sói]. Chứng Nhận này sẽ hết hạn khi Chiêu Mộ Đặc Quyền [Ngọc Trai Sói] kết thúc.",
-    "decoDesc": "Giấy phép nhân sự đặc biệt dành cho các cán viên chiêu mộ đáp ứng nhiều yêu cầu riêng biệt. Do tính cấp bách của yêu cầu này, giấy phép này chắc chắn sẽ hết hạn sau một thời hạn nhất định.",
-    "obtainWays": [
-      "Trung Tâm Mua Sắm: Gói",
-      "Trung Tâm Mua Sắm: Giao Dịch Khu Phức Hợp"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_2_1": {
-    "name": "Vé Chiêu Mộ Cỏ Cây Oanh Toạc",
-    "type": "Vật phẩm giá trị có thời hạn",
-    "desc": "Chứng nhận có thời hạn của Tập Đoàn Endfield. Dùng để thực hiện 1 lần chiêu mộ trong Chiêu Mộ Đặc Quyền [Tiếng Sấm Phục Sinh]. Chứng nhận này sẽ hết hạn khi kết thúc sự kiện Chiêu Mộ Đặc Quyền [Tiếng Sấm Phục Sinh].",
-    "decoDesc": "Giấy phép nhân sự đặc biệt dành cho các cán viên chiêu mộ đáp ứng nhiều yêu cầu riêng biệt. Do tính cấp bách của yêu cầu này, giấy phép này chắc chắn sẽ hết hạn sau một thời hạn nhất định.",
-    "obtainWays": [
-      "Trung Tâm Mua Sắm: Gói",
-      "Trung Tâm Mua Sắm: Đổi Giới Hạn Khu Phức Hợp"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_3_1": {
-    "name": "Vé Chiêu Mộ Quyền Ý Hợp Nhất",
-    "type": "Vật phẩm giá trị có thời hạn",
-    "desc": "Chứng Nhận có thời hạn của Tập Đoàn Endfield. Sử dụng để thực hiện 1 lần chiêu mộ trong Chiêu Mộ Đặc Quyền [Cú Đấm Bất Hận]. Chứng Nhận này sẽ hết hạn khi Chiêu Mộ Đặc Quyền [Cú Đấm Bất Hận] kết thúc.",
-    "decoDesc": "Giấy phép nhân sự đặc biệt dành cho các cán viên chiêu mộ đáp ứng nhiều yêu cầu riêng biệt. Do tính cấp bách của yêu cầu này, giấy phép này chắc chắn sẽ hết hạn sau một thời hạn nhất định.",
-    "obtainWays": [
-      "Trung Tâm Mua Sắm: Gói"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_3_2": {
-    "name": "Vé Chiêu Mộ Dạ Khúc Bảo Vệ Hòa Bình",
-    "type": "Vật phẩm giá trị có thời hạn",
-    "desc": "Chứng Nhận có thời hạn của Tập Đoàn Endfield. Sử dụng để thực hiện 1 lần chiêu mộ trong Chiêu Mộ Đặc Quyền [Đấng Xá Tội]. Chứng Nhận này sẽ hết hạn khi Chiêu Mộ Đặc Quyền [Đấng Xá Tội] kết thúc.",
-    "decoDesc": "Giấy phép nhân sự đặc biệt dành cho các cán viên chiêu mộ đáp ứng nhiều yêu cầu riêng biệt. Do tính cấp bách của yêu cầu này, giấy phép này chắc chắn sẽ hết hạn sau một thời hạn nhất định.",
-    "obtainWays": [
-      "Trung Tâm Mua Sắm: Gói"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_4_1": {
-    "name": "Vé Chiêu Mộ Dõi Về Khe Nứt Phương Bắc",
-    "type": "Vật phẩm giá trị có thời hạn",
-    "desc": "Chứng Nhận có thời hạn của Tập Đoàn Endfield. Sử dụng để thực hiện 1 lần chiêu mộ trong Chiêu Mộ Đặc Quyền [Đứng Canh Khe Nứt Bứt Rứt Nhớ Quê]. Chứng Nhận này sẽ hết hạn khi Chiêu Mộ Đặc Quyền [Đứng Canh Khe Nứt Bứt Rứt Nhớ Quê] kết thúc.",
-    "decoDesc": "Giấy phép nhân sự đặc biệt dành cho các cán viên chiêu mộ đáp ứng nhiều yêu cầu riêng biệt. Do tính cấp bách của yêu cầu này, giấy phép này chắc chắn sẽ hết hạn sau một thời hạn nhất định.",
-    "obtainWays": [
-      "Trung Tâm Mua Sắm: Gói"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_4_2": {
-    "name": "Vé Chiêu Mộ Ánh Sao Mai Lộng Lẫy",
-    "type": "Vật phẩm giá trị có thời hạn",
-    "desc": "Chứng Nhận có thời hạn của Tập Đoàn Endfield. Sử dụng để thực hiện 1 lần chiêu mộ trong Chiêu Mộ Đặc Quyền [Lời Chào Từ Sao Mai]. Chứng Nhận này sẽ hết hạn khi Chiêu Mộ Đặc Quyền [Lời Chào Từ Sao Mai] kết thúc.",
-    "decoDesc": "Giấy phép nhân sự đặc biệt dành cho các cán viên chiêu mộ đáp ứng nhiều yêu cầu riêng biệt. Do tính cấp bách của yêu cầu này, giấy phép này chắc chắn sẽ hết hạn sau một thời hạn nhất định.",
-    "obtainWays": [
-      "Trung Tâm Mua Sắm: Gói"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_5_1": {
-    "name": "Vé Chiêu Mộ Thiết Vũ Tiễn",
-    "type": "Vật phẩm giá trị có thời hạn",
-    "desc": "Chứng Nhận có thời hạn của Tập Đoàn Endfield. Sử dụng để thực hiện 1 lần chiêu mộ trong Chiêu Mộ Đặc Quyền [Cuộc Săn Mùa Đông]. Chứng Nhận này sẽ hết hạn khi Chiêu Mộ Đặc Quyền [Cuộc Săn Mùa Đông] kết thúc.",
-    "decoDesc": "Giấy phép HR đặc biệt dành cho các cán viên chiêu mộ đáp ứng nhiều yêu cầu riêng biệt. Do tính cấp bách của yêu cầu này, giấy phép này chắc chắn sẽ hết hạn sau một thời hạn nhất định.",
-    "obtainWays": [
-      "Trung Tâm Mua Sắm: Gói"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_6_1": {
-    "name": "Vé Chiêu Mộ Linh Hồn Tái Sinh",
-    "type": "Vật phẩm giá trị có thời hạn",
-    "desc": "Một chứng nhận Tập Đoàn Endfield có thời hạn. Dùng nó để chiêu mộ 1 lần trong Chiêu Mộ Đặc Quyền [Tân Sinh]. Chứng nhận này sẽ hết hạn khi kết thúc Chiêu Mộ Đặc Quyền [Tân Sinh].",
-    "decoDesc": "Giấy phép nhân sự đặc biệt dành cho các cán viên chiêu mộ đáp ứng nhiều yêu cầu riêng biệt. Do tính cấp bách của yêu cầu này, giấy phép này chắc chắn sẽ hết hạn sau một thời hạn nhất định.",
-    "obtainWays": [
-      "Trung Tâm Mua Sắm: Gói"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_6_2": {
-    "name": "Vé Chiêu Mộ Có Sao Trời Bên Tôi",
-    "type": "Vật phẩm giá trị có thời hạn",
-    "desc": "Một chứng nhận Tập Đoàn Endfield có thời hạn. Dùng nó để chiêu mộ 1 lần trong Chiêu Mộ Đặc Quyền [Bếp Lửa Nhân Gian Gọi Tinh Hà]. Chứng nhận này sẽ hết hạn khi Chiêu Mộ Đặc Quyền [Bếp Lửa Nhân Gian Gọi Tinh Hà] kết thúc.",
-    "decoDesc": "Giấy phép nhân sự đặc biệt dành cho các cán viên chiêu mộ đáp ứng nhiều yêu cầu riêng biệt. Do tính cấp bách của yêu cầu này, giấy phép này chắc chắn sẽ hết hạn sau một thời hạn nhất định.",
-    "obtainWays": [
-      "Trung Tâm Mua Sắm: Gói"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_7_1": {
-    "name": "Vé Chiêu Mộ Thám Hiểm Hoang Dã",
-    "type": "Vật phẩm giá trị có thời hạn",
-    "desc": "Một chứng nhận Tập Đoàn Endfield có thời hạn. Dùng nó để chiêu mộ 1 lần trong [Đe Rèn, Ba Lô Và Hũ Mật Ong] của Chiêu Mộ Đặc Quyền. Chứng nhận này sẽ hết hạn khi kết thúc [Đe Rèn, Ba Lô Và Hũ Mật Ong] của Chiêu Mộ Đặc Quyền.",
-    "decoDesc": "Giấy phép HR đặc biệt dành cho các cán viên chiêu mộ đáp ứng nhiều yêu cầu riêng biệt. Do tính cấp bách của yêu cầu này, giấy phép này chắc chắn sẽ hết hạn sau một thời hạn nhất định.",
-    "obtainWays": [
-      "Trung Tâm Mua Sắm: Gói"
-    ]
-  },
   "item_ticketgacha_special_ten": {
     "name": "Vé Chiêu Mộ Đặc Quyền ×10",
     "type": "Giá Trị",
@@ -11023,96 +10872,6 @@
     "decoDesc": "Khi những câu chuyện về chiến công anh hùng của Endministrator lan truyền khắp nơi, các nhân viên Endfield ở Bộ Phận HR rất nhanh đã bị quá tải công việc. Khi hiệp phụ bận rộn kết thúc, những gương mặt mới sẽ xuất hiện trong danh sách cán viên Endfield.",
     "obtainWays": [
       "Thám Hiểm Và Thu Thập"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_0_1": {
-    "name": "Vé Dấu Chân Lửa ×10",
-    "type": "Vật phẩm giá trị có thời hạn",
-    "desc": "Một chứng nhận Tập Đoàn Endfield có thời hạn. Dùng để thực hiện chiêu mộ ×10 trong Chiêu Mộ Đặc Quyền [Vết Sẹo Rực Lửa]. Chứng nhận này sẽ hết hạn khi kết thúc sự kiện Chiêu Mộ Đặc Quyền [Vết Sẹo Rực Lửa].",
-    "decoDesc": "Giấy phép nhân sự đặc biệt dành cho các cán viên chiêu mộ đáp ứng nhiều yêu cầu riêng biệt. Do tính cấp bách của yêu cầu này, giấy phép này chắc chắn sẽ hết hạn sau một thời hạn nhất định. LƯU Ý: Các cán viên nhân sự đã dành nhiều tuần để chuẩn bị giấy phép này. Hãy sử dụng nó một cách khôn ngoan.",
-    "obtainWays": [
-      "Trung Tâm Mua Sắm: Gói"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_0_2": {
-    "name": "Vé Huyền Quang ×10",
-    "type": "Vật phẩm giá trị có thời hạn",
-    "desc": "Một chứng nhận Tập Đoàn Endfield có thời hạn. Dùng để thực hiện chiêu mộ ×10 trong Chiêu Mộ Đặc Quyền [Sắc Màu Đam Mê]. Chứng nhận này sẽ hết hạn khi kết thúc sự kiện Chiêu Mộ Đặc Quyền [Sắc Màu Đam Mê].",
-    "decoDesc": "Giấy phép nhân sự đặc biệt dành cho các cán viên chiêu mộ đáp ứng nhiều yêu cầu riêng biệt. Do tính cấp bách của yêu cầu này, giấy phép này chắc chắn sẽ hết hạn sau một thời hạn nhất định. LƯU Ý: Các cán viên nhân sự đã dành nhiều tuần để chuẩn bị giấy phép này. Hãy sử dụng nó một cách khôn ngoan.",
-    "obtainWays": [
-      "Trung Tâm Mua Sắm: Gói"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_0_3": {
-    "name": "Vé Liên Lạc Viên Hỏa Tốc ×10",
-    "type": "Vật phẩm giá trị có thời hạn",
-    "desc": "Một chứng nhận Tập Đoàn Endfield có thời hạn. Dùng nó để chiêu mộ ×10 trong [Liên Lạc Viên Bay Bổng] của Chiêu Mộ Đặc Quyền. Chứng nhận này sẽ hết hạn khi kết thúc [Liên Lạc Viên Bay Bổng] của Chiêu Mộ Đặc Quyền.",
-    "decoDesc": "Giấy phép nhân sự đặc biệt dành cho các cán viên chiêu mộ đáp ứng nhiều yêu cầu riêng biệt. Do tính cấp bách của yêu cầu này, giấy phép này chắc chắn sẽ hết hạn sau một thời hạn nhất định. LƯU Ý: Các cán viên nhân sự đã dành nhiều tuần để chuẩn bị giấy phép này. Hãy sử dụng nó một cách khôn ngoan.",
-    "obtainWays": [
-      "Trung Tâm Mua Sắm: Gói"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_1_1": {
-    "name": "Vé Thanh Ba Nước Chảy Mây Trôi ×10",
-    "type": "Vật phẩm giá trị có thời hạn",
-    "desc": "Chứng Nhận có thời hạn của Tập Đoàn Endfield. Sử dụng để thực hiện 10 lượt chiêu mộ trong Chiêu Mộ Đặc Quyền [Con Gái Của Dòng Sông]. Chứng Nhận này sẽ hết hạn khi Chiêu Mộ Đặc Quyền [Con Gái Của Dòng Sông] kết thúc.",
-    "decoDesc": "Giấy phép nhân sự đặc biệt dành cho các cán viên chiêu mộ đáp ứng nhiều yêu cầu riêng biệt. Do tính cấp bách của yêu cầu này, giấy phép này chắc chắn sẽ hết hạn sau một thời hạn nhất định. LƯU Ý: Các cán viên nhân sự đã dành nhiều tuần để chuẩn bị giấy phép này. Hãy sử dụng nó một cách khôn ngoan.",
-    "obtainWays": [
-      "Trung Tâm Mua Sắm: Gói"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_1_2": {
-    "name": "Vé Viên Ngọc Tộc Sói ×10",
-    "type": "Vật phẩm giá trị có thời hạn",
-    "desc": "Chứng Nhận có thời hạn của Tập Đoàn Endfield. Sử dụng để thực hiện 10 lượt chiêu mộ trong Chiêu Mộ Đặc Quyền [Ngọc Trai Sói]. Chứng Nhận này sẽ hết hạn khi Chiêu Mộ Đặc Quyền [Ngọc Trai Sói] kết thúc.",
-    "decoDesc": "Giấy phép nhân sự đặc biệt dành cho các cán viên chiêu mộ đáp ứng nhiều yêu cầu riêng biệt. Do tính cấp bách của yêu cầu này, giấy phép này chắc chắn sẽ hết hạn sau một thời hạn nhất định. LƯU Ý: Các cán viên nhân sự đã dành nhiều tuần để chuẩn bị giấy phép này. Hãy sử dụng nó một cách khôn ngoan.",
-    "obtainWays": [
-      "Trung Tâm Mua Sắm: Gói"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_2_1": {
-    "name": "Vé Cỏ Cây Oanh Toạc ×10",
-    "type": "Vật phẩm giá trị có thời hạn",
-    "desc": "Chứng nhận có thời hạn của Tập Đoàn Endfield. Dùng để thực hiện 10 lần chiêu mộ trong Chiêu Mộ Đặc Quyền [Tiếng Sấm Phục Sinh]. Chứng nhận này sẽ hết hạn khi kết thúc sự kiện Chiêu Mộ Đặc Quyền [Tiếng Sấm Phục Sinh].",
-    "decoDesc": "Giấy phép nhân sự đặc biệt dành cho các cán viên chiêu mộ đáp ứng nhiều yêu cầu riêng biệt. Do tính cấp bách của yêu cầu này, giấy phép này chắc chắn sẽ hết hạn sau một thời hạn nhất định. LƯU Ý: Các cán viên nhân sự đã dành nhiều tuần để chuẩn bị giấy phép này. Hãy sử dụng nó một cách khôn ngoan.",
-    "obtainWays": [
-      "Trung Tâm Mua Sắm: Gói"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_3_1": {
-    "name": "Vé ×10 Quyền Ý Hợp Nhất",
-    "type": "Vật phẩm giá trị có thời hạn",
-    "desc": "Chứng Nhận có thời hạn của Tập Đoàn Endfield. Sử dụng để thực hiện 10× lần chiêu mộ trong Chiêu Mộ Đặc Quyền [Cú Đấm Bất Hận]. Chứng Nhận này sẽ hết hạn khi Chiêu Mộ Đặc Quyền [Cú Đấm Bất Hận] kết thúc.",
-    "decoDesc": "Giấy phép nhân sự đặc biệt dành cho các cán viên chiêu mộ đáp ứng nhiều yêu cầu riêng biệt. Do tính cấp bách của yêu cầu này, giấy phép này chắc chắn sẽ hết hạn sau một thời hạn nhất định. LƯU Ý: Các cán viên nhân sự đã dành nhiều tuần để chuẩn bị giấy phép này. Hãy sử dụng nó một cách khôn ngoan.",
-    "obtainWays": [
-      "Trung Tâm Mua Sắm: Gói"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_3_2": {
-    "name": "Vé ×10 Dạ Khúc Bảo Vệ Hòa Bình",
-    "type": "Vật phẩm giá trị có thời hạn",
-    "desc": "Chứng Nhận có thời hạn của Tập Đoàn Endfield. Sử dụng để thực hiện 10× lần chiêu mộ trong Chiêu Mộ Đặc Quyền [Đấng Xá Tội]. Chứng Nhận này sẽ hết hạn khi Chiêu Mộ Đặc Quyền [Đấng Xá Tội] kết thúc.",
-    "decoDesc": "Giấy phép nhân sự đặc biệt dành cho các cán viên chiêu mộ đáp ứng nhiều yêu cầu riêng biệt. Do tính cấp bách của yêu cầu này, giấy phép này chắc chắn sẽ hết hạn sau một thời hạn nhất định. LƯU Ý: Các cán viên nhân sự đã dành nhiều tuần để chuẩn bị giấy phép này. Hãy sử dụng nó một cách khôn ngoan.",
-    "obtainWays": [
-      "Trung Tâm Mua Sắm: Gói"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_4_1": {
-    "name": "Vé Dõi Về Khe Nứt Phương Bắc ×10",
-    "type": "Vật phẩm giá trị có thời hạn",
-    "desc": "Chứng Nhận có thời hạn của Tập Đoàn Endfield. Sử dụng để thực hiện 10× lần chiêu mộ trong Chiêu Mộ Đặc Quyền [Đứng Canh Khe Nứt Bứt Rứt Nhớ Quê]. Chứng Nhận này sẽ hết hạn khi Chiêu Mộ Đặc Quyền [Đứng Canh Khe Nứt Bứt Rứt Nhớ Quê] kết thúc.",
-    "decoDesc": "Giấy phép nhân sự đặc biệt dành cho các cán viên chiêu mộ đáp ứng nhiều yêu cầu riêng biệt. Do tính cấp bách của yêu cầu này, giấy phép này chắc chắn sẽ hết hạn sau một thời hạn nhất định. LƯU Ý: Các cán viên nhân sự đã dành nhiều tuần để chuẩn bị giấy phép này. Hãy sử dụng nó một cách khôn ngoan.",
-    "obtainWays": [
-      "Trung Tâm Mua Sắm: Gói"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_4_2": {
-    "name": "Vé Ánh Sao Mai Lộng Lẫy ×10",
-    "type": "Vật phẩm giá trị có thời hạn",
-    "desc": "Chứng Nhận có thời hạn của Tập Đoàn Endfield. Sử dụng để thực hiện 10× lần chiêu mộ trong Chiêu Mộ Đặc Quyền [Lời Chào Từ Sao Mai]. Chứng Nhận này sẽ hết hạn khi Chiêu Mộ Đặc Quyền [Lời Chào Từ Sao Mai] kết thúc.",
-    "decoDesc": "Giấy phép nhân sự đặc biệt dành cho các cán viên chiêu mộ đáp ứng nhiều yêu cầu riêng biệt. Do tính cấp bách của yêu cầu này, giấy phép này chắc chắn sẽ hết hạn sau một thời hạn nhất định. LƯU Ý: Các cán viên nhân sự đã dành nhiều tuần để chuẩn bị giấy phép này. Hãy sử dụng nó một cách khôn ngoan.",
-    "obtainWays": [
-      "Trung Tâm Mua Sắm: Gói"
     ]
   },
   "item_ticketgacha_standard_single": {
@@ -11131,15 +10890,6 @@
     "decoDesc": "Chứng nhận đổi vũ khí từ Endfield. Bất kỳ ai, kể cả không phải cư dân Endfield, đều có thể sử dụng chứng nhận này để nhận hỗ trợ từ Kho Vũ Khí Endfield.",
     "obtainWays": [
       "Phần Thưởng: Sự Kiện"
-    ]
-  },
-  "item_ticketgacha_weaponbox_lt_1_2_2": {
-    "name": "Chứng Nhận Gói Rút Lửa trong Gió",
-    "type": "Vật phẩm giá trị có thời hạn",
-    "desc": "Chứng nhận có thời hạn của Tập Đoàn Endfield. Dùng để thực hiện x1 vòng rút tại [Gói Rút Luyện Hỏa] hoặc [Gói Rút Hành Tốc]. Chứng nhận này hết hạn khi kết thúc sự kiện [Gói Rút Luyện Hỏa] và [Gói Rút Hành Tốc].",
-    "decoDesc": "Chứng nhận đổi vũ khí từ Endfield. Bất kỳ ai, kể cả không phải nhân viên Endfield, đều có thể sử dụng chứng nhận này để nhận hỗ trợ từ Kho Vũ Khí Endfield.",
-    "obtainWays": [
-      "Trung Tâm Mua Sắm: Gói"
     ]
   },
   "item_ticketweaponbox_ten_1_lt": {

@@ -10845,25 +10845,6 @@
       "Belohnung: Events"
     ]
   },
-  "item_ticketgacha_joint_single_lt_1_2_2": {
-    "name": "„Moment des Glänzens“-RK-Genehmigung",
-    "type": "Wertgegenstand (zeitlich begrenzt)",
-    "desc": "Ein befristetes Zertifikat von Endfield Industries. Damit kannst du 1 Rekrutierung in „[Feier der Exzellenz] Spezielle Rekrutierung“ durchführen. Dieses Zertifikat verfällt, wenn „[Feier der Exzellenz] Spezielle Rekrutierung“ endet.",
-    "decoDesc": "Eine besondere Genehmigung der Personalabteilung zur Rekrutierung von Operatoren bei besonderen Anforderungen. Da es sich um eine dringende Anfrage handelt, verfällt die Genehmigung nach einer gewissen Zeit.",
-    "obtainWays": [
-      "Ankaufszentrum: Pakete",
-      "Ankaufszentrum: AIK-Quotenaustausch"
-    ]
-  },
-  "item_ticketgacha_joint_ten_lt_1_2_2": {
-    "name": "„Moment des Glänzens“-10er-Genehmigung",
-    "type": "Wertgegenstand (zeitlich begrenzt)",
-    "desc": "Ein befristetes Zertifikat von Endfield Industries. Damit kannst du 10er-Rekrutierungen in „[Feier der Exzellenz] Spezielle Rekrutierung“ durchführen. Dieses Zertifikat verfällt, wenn „[Feier der Exzellenz] Spezielle Rekrutierung“ endet.",
-    "decoDesc": "Eine besondere Genehmigung der Personalabteilung zur Rekrutierung von Operatoren bei besonderen Anforderungen. Da es sich um eine dringende Anfrage handelt, verfällt die Genehmigung nach einer gewissen Zeit. HINWEIS: Es hat die Operatoren der Personalabteilung mehrere Wochen gekostet, diese Genehmigung vorzubereiten. Nutze sie mit Bedacht.",
-    "obtainWays": [
-      "Ankaufszentrum: Pakete"
-    ]
-  },
   "item_ticketgacha_special_single": {
     "name": "RK-Genehmigung: Priorisiert",
     "type": "Wertgegenstand",
@@ -10884,138 +10865,6 @@
       "Belohnung: Events"
     ]
   },
-  "item_ticketgacha_special_single_lt_1_0_1": {
-    "name": "Feuerläuferpfad-RK-Genehmigung",
-    "type": "Wertgegenstand (zeitlich begrenzt)",
-    "desc": "Ein befristetes Zertifikat von Endfield Industries. Damit kannst du 1 Rekrutierung in „[Narben der Schmiede] Rekrutierung: Priorisiert“ durchführen. Dieses Zertifikat verfällt, wenn „[Narben der Schmiede] Rekrutierung: Priorisiert“ endet.",
-    "decoDesc": "Eine besondere Genehmigung der Personalabteilung zur Rekrutierung von Operatoren bei besonderen Anforderungen. Da es sich um eine dringende Anfrage handelt, verfällt die Genehmigung nach einer gewissen Zeit.",
-    "obtainWays": [
-      "Ankaufszentrum: Pakete",
-      "Ankaufszentrum: AIK-Handel"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_0_2": {
-    "name": "„Geisterhafter Glanz“-RK-Genehmigung",
-    "type": "Wertgegenstand (zeitlich begrenzt)",
-    "desc": "Ein befristetes Zertifikat von Endfield Industries. Damit kannst du 1 Rekrutierung in „[Farben der Leidenschaft] Rekrutierung: Priorisiert“ durchführen. Dieses Zertifikat verfällt, wenn „[Farben der Leidenschaft] Rekrutierung: Priorisiert“ endet.",
-    "decoDesc": "Eine besondere Genehmigung der Personalabteilung zur Rekrutierung von Operatoren bei besonderen Anforderungen. Da es sich um eine dringende Anfrage handelt, verfällt die Genehmigung nach einer gewissen Zeit.",
-    "obtainWays": [
-      "Ankaufszentrum: Pakete",
-      "Ankaufszentrum: AIK-Handel"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_0_3": {
-    "name": "Boten-Express-RK-Genehmigung",
-    "type": "Wertgegenstand (zeitlich begrenzt)",
-    "desc": "Ein befristetes Zertifikat von Endfield Industries. Damit kannst du 1 Rekrutierung in „[Die schwebende Botin] Rekrutierung: Priorisiert“ durchführen. Dieses Zertifikat verfällt, wenn „[Die schwebende Botin] Rekrutierung: Priorisiert“ endet.",
-    "decoDesc": "Eine besondere Genehmigung der Personalabteilung zur Rekrutierung von Operatoren bei besonderen Anforderungen. Da es sich um eine dringende Anfrage handelt, verfällt die Genehmigung nach einer gewissen Zeit.",
-    "obtainWays": [
-      "Ankaufszentrum: Pakete",
-      "Ankaufszentrum: AIK-Handel"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_1_1": {
-    "name": "„Stete Strömung des Qingbo“-RK-Genehmigung",
-    "type": "Wertgegenstand (zeitlich begrenzt)",
-    "desc": "Ein befristetes Zertifikat von Endfield Industries. Damit kannst du 1 Rekrutierung in „[Tochter des Flusses] Rekrutierung: Priorisiert“ durchführen. Dieses Zertifikat verfällt, wenn „[Tochter des Flusses] Rekrutierung: Priorisiert“ endet.",
-    "decoDesc": "Eine besondere Genehmigung der Personalabteilung zur Rekrutierung von Operatoren bei besonderen Anforderungen. Da es sich um eine dringende Anfrage handelt, verfällt die Genehmigung nach einer gewissen Zeit.",
-    "obtainWays": [
-      "Ankaufszentrum: Pakete",
-      "Ankaufszentrum: AIK-Handel"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_1_2": {
-    "name": "„Perle des Rudels“-RK-Genehmigung",
-    "type": "Wertgegenstand (zeitlich begrenzt)",
-    "desc": "Ein befristetes Zertifikat von Endfield Industries. Damit kannst du 1 Rekrutierung in „[Wolfsperle] Rekrutierung: Priorisiert“ durchführen. Dieses Zertifikat verfällt, wenn „[Wolfsperle] Rekrutierung: Priorisiert“ endet.",
-    "decoDesc": "Eine besondere Genehmigung der Personalabteilung zur Rekrutierung von Operatoren bei besonderen Anforderungen. Da es sich um eine dringende Anfrage handelt, verfällt die Genehmigung nach einer gewissen Zeit.",
-    "obtainWays": [
-      "Ankaufszentrum: Pakete",
-      "Ankaufszentrum: AIK-Handel"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_2_1": {
-    "name": "„Moment des Aufblühens“-RK-Genehmigung",
-    "type": "Wertgegenstand (zeitlich begrenzt)",
-    "desc": "Ein befristetes Zertifikat von Endfield Industries. Damit kannst du 1 Rekrutierung in „[Donner der Erneuerung] Rekrutierung: Priorisiert“ durchführen. Dieses Zertifikat verfällt, wenn „[Donner der Erneuerung] Rekrutierung: Priorisiert“ endet.",
-    "decoDesc": "Eine besondere Genehmigung der Personalabteilung zur Rekrutierung von Operatoren bei besonderen Anforderungen. Da es sich um eine dringende Anfrage handelt, verfällt die Genehmigung nach einer gewissen Zeit.",
-    "obtainWays": [
-      "Ankaufszentrum: Pakete",
-      "Ankaufszentrum: AIK-Quotenaustausch"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_3_1": {
-    "name": "„Eins mit ihren Fäusten“-RK-Genehmigung",
-    "type": "Wertgegenstand (zeitlich begrenzt)",
-    "desc": "Ein befristetes Zertifikat von Endfield Industries. Damit kannst du 1 Rekrutierung in „[Fäuste ohne Reue] Rekrutierung: Priorisiert“ durchführen. Dieses Zertifikat verfällt, wenn „[Fäuste ohne Reue] Rekrutierung: Priorisiert“ endet.",
-    "decoDesc": "Eine besondere Genehmigung der Personalabteilung zur Rekrutierung von Operatoren bei besonderen Anforderungen. Da es sich um eine dringende Anfrage handelt, verfällt die Genehmigung nach einer gewissen Zeit.",
-    "obtainWays": [
-      "Ankaufszentrum: Pakete"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_3_2": {
-    "name": "„Nächtlicher Friedenswächter“-RK-Genehmigung",
-    "type": "Wertgegenstand (zeitlich begrenzt)",
-    "desc": "Ein befristetes Zertifikat von Endfield Industries. Damit kannst du 1 Rekrutierung in „[Sündentilger] Rekrutierung: Priorisiert“ durchführen. Dieses Zertifikat verfällt, wenn „[Sündentilger] Rekrutierung: Priorisiert“ endet.",
-    "decoDesc": "Eine besondere Genehmigung der Personalabteilung zur Rekrutierung von Operatoren bei besonderen Anforderungen. Da es sich um eine dringende Anfrage handelt, verfällt die Genehmigung nach einer gewissen Zeit.",
-    "obtainWays": [
-      "Ankaufszentrum: Pakete"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_4_1": {
-    "name": "„Blicke nach Norden zum Riss“-RK-Genehmigung",
-    "type": "Wertgegenstand (zeitlich begrenzt)",
-    "desc": "Ein befristetes Zertifikat von Endfield Industries. Damit kannst du 1 Rekrutierung in „[Sehnsucht der Riss-Wächterin nach dem Norden] Rekrutierung: Priorisiert“ durchführen. Dieses Zertifikat verfällt, wenn „[Sehnsucht der Riss-Wächterin nach dem Norden] Rekrutierung: Priorisiert“ endet.",
-    "decoDesc": "Eine besondere Genehmigung der Personalabteilung zur Rekrutierung von Operatoren bei besonderen Anforderungen. Da es sich um eine dringende Anfrage handelt, verfällt die Genehmigung nach einer gewissen Zeit.",
-    "obtainWays": [
-      "Ankaufszentrum: Pakete"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_4_2": {
-    "name": "„Blendender Morgenstern“-RK-Genehmigung",
-    "type": "Wertgegenstand (zeitlich begrenzt)",
-    "desc": "Ein befristetes Zertifikat von Endfield Industries. Damit kannst du 1 Rekrutierung in „[Dein Morgenstern begrüßt den Tag] Rekrutierung: Priorisiert“ durchführen. Dieses Zertifikat verfällt, wenn „[Dein Morgenstern begrüßt den Tag] Rekrutierung: Priorisiert“ endet.",
-    "decoDesc": "Eine besondere Genehmigung der Personalabteilung zur Rekrutierung von Operatoren bei besonderen Anforderungen. Da es sich um eine dringende Anfrage handelt, verfällt die Genehmigung nach einer gewissen Zeit.",
-    "obtainWays": [
-      "Ankaufszentrum: Pakete"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_5_1": {
-    "name": "„Befiederte Eisenspitze“-RK-Genehmigung",
-    "type": "Wertgegenstand (zeitlich begrenzt)",
-    "desc": "Ein befristetes Zertifikat von Endfield Industries. Damit kannst du 1 Rekrutierung in „[Winterjagd] Rekrutierung: Priorisiert“ durchführen. Dieses Zertifikat verfällt, wenn „[Winterjagd] Rekrutierung: Priorisiert“ endet.",
-    "decoDesc": "Eine besondere Genehmigung der Personalabteilung zur Rekrutierung von Operatoren bei besonderen Anforderungen. Da es sich um eine dringende Anfrage handelt, verfällt die Genehmigung nach einer gewissen Zeit.",
-    "obtainWays": [
-      "Ankaufszentrum: Pakete"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_6_1": {
-    "name": "„Wiederherstellung des Geistes“-RK-Genehmigung",
-    "type": "Wertgegenstand (zeitlich begrenzt)",
-    "desc": "Ein befristetes Zertifikat von Endfield Industries. Damit kannst du 1 Rekrutierung in „[Erneuerung] Rekrutierung: Priorisiert“ durchführen. Dieses Zertifikat verfällt, wenn „[Erneuerung] Rekrutierung: Priorisiert“ endet.",
-    "decoDesc": "Eine besondere Genehmigung der Personalabteilung zur Rekrutierung von Operatoren bei besonderen Anforderungen. Da es sich um eine dringende Anfrage handelt, verfällt die Genehmigung nach einer gewissen Zeit.",
-    "obtainWays": [
-      "Ankaufszentrum: Pakete"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_6_2": {
-    "name": "Die Sterne sind mit mir – RK-Genehmigung",
-    "type": "Wertgegenstand (zeitlich begrenzt)",
-    "desc": "Ein befristetes Zertifikat von Endfield Industries. Damit kannst du 1 Rekrutierung in „[Das warme Herdfeuer ruft den Silberfluss] Rekrutierung: Priorisiert“ durchführen. Dieses Zertifikat verfällt, wenn „[Das warme Herdfeuer ruft den Silberfluss] Rekrutierung: Priorisiert“ endet.",
-    "decoDesc": "Eine besondere Genehmigung der Personalabteilung zur Rekrutierung von Operatoren bei besonderen Anforderungen. Da es sich um eine dringende Anfrage handelt, verfällt die Genehmigung nach einer gewissen Zeit.",
-    "obtainWays": [
-      "Ankaufszentrum: Pakete"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_7_1": {
-    "name": "„Wandernde Wildpfote“-RK-Genehmigung",
-    "type": "Wertgegenstand (zeitlich begrenzt)",
-    "desc": "Ein befristetes Zertifikat von Endfield Industries. Damit kannst du 1 Rekrutierung in „[Amboss, Rucksack und ’nen Topf voll Honig] Rekrutierung: Priorisiert“ durchführen. Dieses Zertifikat verfällt, wenn „[Amboss, Rucksack und ’nen Topf voll Honig] Rekrutierung: Priorisiert“ endet.",
-    "decoDesc": "Eine besondere Genehmigung der Personalabteilung zur Rekrutierung von Operatoren bei besonderen Anforderungen. Da es sich um eine dringende Anfrage handelt, verfällt die Genehmigung nach einer gewissen Zeit.",
-    "obtainWays": [
-      "Ankaufszentrum: Pakete"
-    ]
-  },
   "item_ticketgacha_special_ten": {
     "name": "10er-RK-Genehmigung: Priorisiert",
     "type": "Wertgegenstand",
@@ -11023,96 +10872,6 @@
     "decoDesc": "Wenn die Geschichten von den Heldentaten des Endministrators einen neuen Ort erreichen, werden die Endfielder aus der Personalabteilung geradezu mit Arbeit überschüttet. Viele Überstunden später finden sich neue Gesichter unter den Operatoren von Endfield.",
     "obtainWays": [
       "Erkunden und Sammeln"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_0_1": {
-    "name": "10er-Feuerläuferpfad-RK-Genehmigung",
-    "type": "Wertgegenstand (zeitlich begrenzt)",
-    "desc": "Ein befristetes Zertifikat von Endfield Industries. Damit kannst du 10 Rekrutierungen in „[Narben der Schmiede] Rekrutierung: Priorisiert“ durchführen. Dieses Zertifikat verfällt, wenn „[Narben der Schmiede] Rekrutierung: Priorisiert“ endet.",
-    "decoDesc": "Eine besondere Genehmigung der Personalabteilung zur Rekrutierung von Operatoren bei besonderen Anforderungen. Da es sich um eine dringende Anfrage handelt, verfällt die Genehmigung nach einer gewissen Zeit. HINWEIS: Es hat die Operatoren der Personalabteilung mehrere Wochen gekostet, diese Genehmigung vorzubereiten. Nutze sie mit Bedacht.",
-    "obtainWays": [
-      "Ankaufszentrum: Pakete"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_0_2": {
-    "name": "10er-Geisterhafter-Glanz-Genehmigung",
-    "type": "Wertgegenstand (zeitlich begrenzt)",
-    "desc": "Ein befristetes Zertifikat von Endfield Industries. Damit kannst du 10 Rekrutierungen in „[Farben der Leidenschaft] Rekrutierung: Priorisiert“ durchführen. Dieses Zertifikat verfällt, wenn „[Farben der Leidenschaft] Rekrutierung: Priorisiert“ verfällt.",
-    "decoDesc": "Eine besondere Genehmigung der Personalabteilung zur Rekrutierung von Operatoren bei besonderen Anforderungen. Da es sich um eine dringende Anfrage handelt, verfällt die Genehmigung nach einer gewissen Zeit. HINWEIS: Es hat die Operatoren der Personalabteilung mehrere Wochen gekostet, diese Genehmigung vorzubereiten. Nutze sie mit Bedacht.",
-    "obtainWays": [
-      "Ankaufszentrum: Pakete"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_0_3": {
-    "name": "10er-Boten-Express-RK-Genehmigung",
-    "type": "Wertgegenstand (zeitlich begrenzt)",
-    "desc": "Ein befristetes Zertifikat von Endfield Industries. Damit kannst du 10 Rekrutierungen in „[Die schwebende Botin] Rekrutierung: Priorisiert“ durchführen. Dieses Zertifikat verfällt, wenn „[Die schwebende Botin] Rekrutierung: Priorisiert“ verfällt.",
-    "decoDesc": "Eine besondere Genehmigung der Personalabteilung zur Rekrutierung von Operatoren bei besonderen Anforderungen. Da es sich um eine dringende Anfrage handelt, verfällt die Genehmigung nach einer gewissen Zeit. HINWEIS: Es hat die Operatoren der Personalabteilung mehrere Wochen gekostet, diese Genehmigung vorzubereiten. Nutze sie mit Bedacht.",
-    "obtainWays": [
-      "Ankaufszentrum: Pakete"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_1_1": {
-    "name": "„Stete Strömung des Qingbo“-10er-Genehmigung",
-    "type": "Wertgegenstand (zeitlich begrenzt)",
-    "desc": "Ein befristetes Zertifikat von Endfield Industries. Damit kannst du 10 Rekrutierungen in „[Tochter des Flusses] Rekrutierung: Priorisiert“ durchführen. Dieses Zertifikat verfällt, wenn „[Tochter des Flusses] Rekrutierung: Priorisiert“ endet.",
-    "decoDesc": "Eine besondere Genehmigung der Personalabteilung zur Rekrutierung von Operatoren bei besonderen Anforderungen. Da es sich um eine dringende Anfrage handelt, verfällt die Genehmigung nach einer gewissen Zeit. HINWEIS: Es hat die Operatoren der Personalabteilung mehrere Wochen gekostet, diese Genehmigung vorzubereiten. Nutze sie mit Bedacht.",
-    "obtainWays": [
-      "Ankaufszentrum: Pakete"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_1_2": {
-    "name": "„Perle des Rudels“-10er-Genehmigung",
-    "type": "Wertgegenstand (zeitlich begrenzt)",
-    "desc": "Ein befristetes Zertifikat von Endfield Industries. Damit kannst du 10 Rekrutierungen in „[Wolfsperle] Rekrutierung: Priorisiert“ durchführen. Dieses Zertifikat verfällt, wenn „[Wolfsperle] Rekrutierung: Priorisiert“ endet.",
-    "decoDesc": "Eine besondere Genehmigung der Personalabteilung zur Rekrutierung von Operatoren bei besonderen Anforderungen. Da es sich um eine dringende Anfrage handelt, verfällt die Genehmigung nach einer gewissen Zeit. HINWEIS: Es hat die Operatoren der Personalabteilung mehrere Wochen gekostet, diese Genehmigung vorzubereiten. Nutze sie mit Bedacht.",
-    "obtainWays": [
-      "Ankaufszentrum: Pakete"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_2_1": {
-    "name": "„Moment des Aufblühens“-10er-Genehmigung",
-    "type": "Wertgegenstand (zeitlich begrenzt)",
-    "desc": "Ein befristetes Zertifikat von Endfield Industries. Damit kannst du 10 Rekrutierungen in „[Donner der Erneuerung] Rekrutierung: Priorisiert“ durchführen. Dieses Zertifikat verfällt, wenn „[Donner der Erneuerung] Rekrutierung: Priorisiert“ endet.",
-    "decoDesc": "Eine besondere Genehmigung der Personalabteilung zur Rekrutierung von Operatoren bei besonderen Anforderungen. Da es sich um eine dringende Anfrage handelt, verfällt die Genehmigung nach einer gewissen Zeit. HINWEIS: Es hat die Operatoren der Personalabteilung mehrere Wochen gekostet, diese Genehmigung vorzubereiten. Nutze sie mit Bedacht.",
-    "obtainWays": [
-      "Ankaufszentrum: Pakete"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_3_1": {
-    "name": "„Eins mit ihren Fäusten“-10er-Genehmigung",
-    "type": "Wertgegenstand (zeitlich begrenzt)",
-    "desc": "Ein befristetes Zertifikat von Endfield Industries. Damit kannst du eine 10er-Rekrutierung in „[Fäuste ohne Reue] Rekrutierung: Priorisiert“ durchführen. Dieses Zertifikat verfällt, wenn „[Fäuste ohne Reue] Rekrutierung: Priorisiert“ endet.",
-    "decoDesc": "Eine besondere Genehmigung der Personalabteilung zur Rekrutierung von Operatoren bei besonderen Anforderungen. Da es sich um eine dringende Anfrage handelt, verfällt die Genehmigung nach einer gewissen Zeit. HINWEIS: Es hat die Operatoren der Personalabteilung mehrere Wochen gekostet, diese Genehmigung vorzubereiten. Nutze sie mit Bedacht.",
-    "obtainWays": [
-      "Ankaufszentrum: Pakete"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_3_2": {
-    "name": "„Nächtlicher Friedenswächter“-10er-Genehmigung",
-    "type": "Wertgegenstand (zeitlich begrenzt)",
-    "desc": "Ein befristetes Zertifikat von Endfield Industries. Damit kannst du eine 10er-Rekrutierung in „[Sündentilger] Rekrutierung: Priorisiert“ durchführen. Dieses Zertifikat verfällt, wenn „[Sündentilger] Rekrutierung: Priorisiert“ endet.",
-    "decoDesc": "Eine besondere Genehmigung der Personalabteilung zur Rekrutierung von Operatoren bei besonderen Anforderungen. Da es sich um eine dringende Anfrage handelt, verfällt die Genehmigung nach einer gewissen Zeit. HINWEIS: Es hat die Operatoren der Personalabteilung mehrere Wochen gekostet, diese Genehmigung vorzubereiten. Nutze sie mit Bedacht.",
-    "obtainWays": [
-      "Ankaufszentrum: Pakete"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_4_1": {
-    "name": "„Blicke nach Norden zum Riss“-10er-Genehmigung",
-    "type": "Wertgegenstand (zeitlich begrenzt)",
-    "desc": "Ein befristetes Zertifikat von Endfield Industries. Damit kannst du eine 10er-Rekrutierung in „[Sehnsucht der Riss-Wächterin nach dem Norden] Rekrutierung: Priorisiert“ durchführen. Dieses Zertifikat verfällt, wenn „[Sehnsucht der Riss-Wächterin nach dem Norden] Rekrutierung: Priorisiert“ endet.",
-    "decoDesc": "Eine besondere Genehmigung der Personalabteilung zur Rekrutierung von Operatoren bei besonderen Anforderungen. Da es sich um eine dringende Anfrage handelt, verfällt die Genehmigung nach einer gewissen Zeit. HINWEIS: Es hat die Operatoren der Personalabteilung mehrere Wochen gekostet, diese Genehmigung vorzubereiten. Nutze sie mit Bedacht.",
-    "obtainWays": [
-      "Ankaufszentrum: Pakete"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_4_2": {
-    "name": "„Blendender Morgenstern“-10er-Genehmigung",
-    "type": "Wertgegenstand (zeitlich begrenzt)",
-    "desc": "Ein befristetes Zertifikat von Endfield Industries. Damit kannst du eine 10er-Rekrutierung in „[Dein Morgenstern begrüßt den Tag] Rekrutierung: Priorisiert“ durchführen. Dieses Zertifikat verfällt, wenn „[Dein Morgenstern begrüßt den Tag] Rekrutierung: Priorisiert“ endet.",
-    "decoDesc": "Eine besondere Genehmigung der Personalabteilung zur Rekrutierung von Operatoren bei besonderen Anforderungen. Da es sich um eine dringende Anfrage handelt, verfällt die Genehmigung nach einer gewissen Zeit. HINWEIS: Es hat die Operatoren der Personalabteilung mehrere Wochen gekostet, diese Genehmigung vorzubereiten. Nutze sie mit Bedacht.",
-    "obtainWays": [
-      "Ankaufszentrum: Pakete"
     ]
   },
   "item_ticketgacha_standard_single": {
@@ -11131,15 +10890,6 @@
     "decoDesc": "Ein Waffentauschzertifikat von Endfield. Alle – auch die, die nicht für Endfield arbeiten – können dieses Zertifikat verwenden, um Unterstützung aus dem Arsenal von Endfield anzufordern.",
     "obtainWays": [
       "Belohnung: Events"
-    ]
-  },
-  "item_ticketgacha_weaponbox_lt_1_2_2": {
-    "name": "„Flamme im Wind“-Ausgabe-Zerti",
-    "type": "Wertgegenstand (zeitlich begrenzt)",
-    "desc": "Ein befristetes Zertifikat von Endfield Industries. Verwende es, um 1 Ausgabe aus der [Hüttenfeuer-Ausgabe] oder der [Schnellschreiter-Ausgabe] durchzuführen. Dieses Zertifikat läuft ab, wenn die [Hüttenfeuer-Ausgabe] und die [Schnellschreiter-Ausgabe] enden.",
-    "decoDesc": "Ein Waffentauschzertifikat von Endfield. Alle – auch die, die nicht für Endfield arbeiten – können dieses Zertifikat verwenden, um Unterstützung aus dem Arsenal von Endfield anzufordern.",
-    "obtainWays": [
-      "Ankaufszentrum: Pakete"
     ]
   },
   "item_ticketweaponbox_ten_1_lt": {

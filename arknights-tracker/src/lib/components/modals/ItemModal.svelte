@@ -42,7 +42,11 @@
     import RecipeFormula from "$lib/components/recipes/formulas/RecipeFormula.svelte";
     import ItemStackCard from "$lib/components/cards/ItemStackCard.svelte";
     import ResourcePointCard from "$lib/components/cards/ResourcePointCard.svelte";
-    import { itemObtainIcons } from "$lib/data/items/itemObtainIcons";
+    import {
+        itemObtainIcons,
+        domainShopChannels,
+        itemDomainShops,
+    } from "$lib/data/items/itemObtainIcons";
     import { chests } from "$lib/data/items/chests";
     import { CardSize } from "$lib/components/cards/CardSize";
     import { changelogData } from "$lib/data/versions.js";
@@ -220,17 +224,51 @@
         : currentItemLocale?.desc || "";
     $: itemDecoDesc = isWeapon ? "" : currentItemLocale?.decoDesc || "";
     const protoPassByItemId = new Map<string, GenericEventData[]>();
-    for (const ev of rawEvents) {
-        if (ev.type !== "protoPass" || !("uniqueRewards" in ev) || !Array.isArray(ev.uniqueRewards)) continue;
-        const seenInEvent = new Set<string>();
-        for (const group of ev.uniqueRewards) {
-            for (const reward of group.items || []) {
-                if (!reward?.id || seenInEvent.has(reward.id)) continue;
-                seenInEvent.add(reward.id);
-                const list = protoPassByItemId.get(reward.id) || [];
-                list.push(ev);
-                protoPassByItemId.set(reward.id, list);
+    const activityEventsByItemId = new Map<string, GenericEventData[]>();
+
+    function collectRewardIds(entries: readonly any[] | undefined, target: Set<string>) {
+        if (!Array.isArray(entries)) return;
+        for (const entry of entries) {
+            if (!entry) continue;
+            if (typeof entry.id === "string" && entry.id) {
+                target.add(entry.id);
             }
+            if (Array.isArray(entry.items)) {
+                for (const item of entry.items) {
+                    if (item?.id) target.add(item.id);
+                }
+            }
+            if (Array.isArray(entry.rewards)) {
+                for (const item of entry.rewards) {
+                    if (item?.id) target.add(item.id);
+                }
+            }
+        }
+    }
+
+    for (const ev of rawEvents) {
+        const seenInEvent = new Set<string>();
+        if (ev.type === "protoPass") {
+            if ("uniqueRewards" in ev) {
+                collectRewardIds(ev.uniqueRewards, seenInEvent);
+            }
+            for (const id of seenInEvent) {
+                const list = protoPassByItemId.get(id) || [];
+                list.push(ev);
+                protoPassByItemId.set(id, list);
+            }
+            continue;
+        }
+        if ("uniqueRewards" in ev) {
+            collectRewardIds(ev.uniqueRewards, seenInEvent);
+        }
+        if ("rewards" in ev) {
+            collectRewardIds(ev.rewards, seenInEvent);
+        }
+        for (const id of seenInEvent) {
+            const list = activityEventsByItemId.get(id) || [];
+            list.push(ev);
+            activityEventsByItemId.set(id, list);
         }
     }
 
@@ -248,6 +286,15 @@
     }
 
     $: protoPassEvents = itemId ? protoPassByItemId.get(itemId) || [] : [];
+    $: activityEvents = itemId ? activityEventsByItemId.get(itemId) || [] : [];
+    $: itemDomainShopLinks = itemId
+        ? (itemDomainShops[itemId] || [])
+              .map((channelId) => ({
+                  channelId,
+                  url: domainShopChannels[channelId],
+              }))
+              .filter((entry) => Boolean(entry.url))
+        : [];
     $: obtainWays = isWeapon ? [] : currentItemLocale?.obtainWays || [];
 
     $: isProfileTheme = Boolean(itemId && itemId.startsWith("business_card_topic_"));
@@ -1143,12 +1190,84 @@
                                 (itemId
                                     ? itemObtainIcons[itemId]?.[idx]
                                     : null) || null}
-                            {#if iconId === "icon_tips_bp" && protoPassEvents.length === 1}
-                                {@const passEvent = protoPassEvents[0]}
+                            {@const linkedEvents =
+                                iconId === "icon_tips_bp"
+                                    ? protoPassEvents
+                                    : iconId === "icon_tips_activity" &&
+                                        activityEvents.length <= 5
+                                      ? activityEvents
+                                      : []}
+                            {#if linkedEvents.length === 1}
+                                {@const linkedEvent = linkedEvents[0]}
                                 <button
                                     type="button"
-                                    on:click={() => openProtoPassEvent(passEvent)}
+                                    on:click={() => openProtoPassEvent(linkedEvent)}
                                     class="w-full text-left bg-gray-50 dark:bg-[#2c2c2c] hover:bg-gray-100 dark:hover:bg-[#343434] border border-gray-200 dark:border-[#444444] hover:border-amber-400/70 dark:hover:border-[#FFD800]/60 rounded-xl px-4 py-3 flex items-center justify-between gap-2 text-sm text-gray-700 dark:text-gray-200 transition-colors cursor-pointer group"
+                                >
+                                    <div class="flex items-center gap-2 min-w-0">
+                                        {#if iconId}
+                                            <Image
+                                                id={iconId}
+                                                variant="item-tips"
+                                                className="w-full h-full object-contain brightness-0 dark:brightness-100 opacity-80 dark:opacity-95 shrink-0"
+                                                interactive={false}
+                                                width={20}
+                                                height={20}
+                                            />
+                                        {/if}
+                                        <div class="flex flex-col min-w-0">
+                                            <span class="leading-relaxed">
+                                                {@html parseRichText(way)}
+                                            </span>
+                                            <span class="text-xs font-medium text-amber-600 dark:text-[#FFD800] truncate">
+                                                {getEventTitle(linkedEvent)}{linkedEvent.version ? ` (v${linkedEvent.version})` : ""}
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <Icon
+                                        name="sendToLink"
+                                        class="w-4 h-4 shrink-0 text-gray-400 group-hover:text-amber-600 dark:group-hover:text-[#FFD800] transition-colors"
+                                    />
+                                </button>
+                            {:else if linkedEvents.length > 1}
+                                <div
+                                    class="bg-gray-50 dark:bg-[#2c2c2c] border border-gray-200 dark:border-[#444444] rounded-xl px-4 py-3 flex flex-col gap-2 text-sm text-gray-700 dark:text-gray-200"
+                                >
+                                    <div class="flex items-center gap-2">
+                                        {#if iconId}
+                                            <Image
+                                                id={iconId}
+                                                variant="item-tips"
+                                                className="w-full h-full object-contain brightness-0 dark:brightness-100 opacity-80 dark:opacity-95 shrink-0"
+                                                interactive={false}
+                                                width={20}
+                                                height={20}
+                                            />
+                                        {/if}
+                                        <span class="leading-relaxed">
+                                            {@html parseRichText(way)}
+                                        </span>
+                                    </div>
+                                    <div class="flex flex-wrap gap-1.5 pl-7">
+                                        {#each linkedEvents as linkedEvent}
+                                            <button
+                                                type="button"
+                                                on:click={() => openProtoPassEvent(linkedEvent)}
+                                                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-white dark:bg-[#383838] border border-gray-200 dark:border-[#555555] hover:border-amber-400 dark:hover:border-[#FFD800] text-amber-600 dark:text-[#FFD800] transition-colors cursor-pointer"
+                                            >
+                                                <span>{getEventTitle(linkedEvent)}{linkedEvent.version ? ` (v${linkedEvent.version})` : ""}</span>
+                                                <Icon name="sendToLink" class="w-3 h-3 shrink-0" />
+                                            </button>
+                                        {/each}
+                                    </div>
+                                </div>
+                            {:else if iconId === "icon_tips_domain_shop" && itemDomainShopLinks.length === 1}
+                                {@const shopLink = itemDomainShopLinks[0]}
+                                <a
+                                    href={shopLink.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="w-full text-left bg-gray-50 dark:bg-[#2c2c2c] hover:bg-gray-100 dark:hover:bg-[#343434] border border-gray-200 dark:border-[#444444] hover:border-amber-400/70 dark:hover:border-[#FFD800]/60 rounded-xl px-4 py-3 flex items-center justify-between gap-2 text-sm text-gray-700 dark:text-gray-200 transition-colors group"
                                 >
                                     <div class="flex items-center gap-2 min-w-0">
                                         <Image
@@ -1164,7 +1283,7 @@
                                                 {@html parseRichText(way)}
                                             </span>
                                             <span class="text-xs font-medium text-amber-600 dark:text-[#FFD800] truncate">
-                                                {getEventTitle(passEvent)}{passEvent.version ? ` (v${passEvent.version})` : ""}
+                                                {$t(`domainShops.${shopLink.channelId}`)}
                                             </span>
                                         </div>
                                     </div>
@@ -1172,8 +1291,8 @@
                                         name="sendToLink"
                                         class="w-4 h-4 shrink-0 text-gray-400 group-hover:text-amber-600 dark:group-hover:text-[#FFD800] transition-colors"
                                     />
-                                </button>
-                            {:else if iconId === "icon_tips_bp" && protoPassEvents.length > 1}
+                                </a>
+                            {:else if iconId === "icon_tips_domain_shop" && itemDomainShopLinks.length > 1}
                                 <div
                                     class="bg-gray-50 dark:bg-[#2c2c2c] border border-gray-200 dark:border-[#444444] rounded-xl px-4 py-3 flex flex-col gap-2 text-sm text-gray-700 dark:text-gray-200"
                                 >
@@ -1191,15 +1310,16 @@
                                         </span>
                                     </div>
                                     <div class="flex flex-wrap gap-1.5 pl-7">
-                                        {#each protoPassEvents as passEvent}
-                                            <button
-                                                type="button"
-                                                on:click={() => openProtoPassEvent(passEvent)}
-                                                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-white dark:bg-[#383838] border border-gray-200 dark:border-[#555555] hover:border-amber-400 dark:hover:border-[#FFD800] text-amber-600 dark:text-[#FFD800] transition-colors cursor-pointer"
+                                        {#each itemDomainShopLinks as shopLink}
+                                            <a
+                                                href={shopLink.url}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-white dark:bg-[#383838] border border-gray-200 dark:border-[#555555] hover:border-amber-400 dark:hover:border-[#FFD800] text-amber-600 dark:text-[#FFD800] transition-colors"
                                             >
-                                                <span>{getEventTitle(passEvent)}{passEvent.version ? ` (v${passEvent.version})` : ""}</span>
+                                                <span>{$t(`domainShops.${shopLink.channelId}`)}</span>
                                                 <Icon name="sendToLink" class="w-3 h-3 shrink-0" />
-                                            </button>
+                                            </a>
                                         {/each}
                                     </div>
                                 </div>

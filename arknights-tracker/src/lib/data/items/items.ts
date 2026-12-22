@@ -13759,29 +13759,6 @@ export const items: Readonly<Record<string, ItemData>> = {
             "item_obtain_activity"
         ]
     },
-    "item_ticketgacha_joint_single_lt_1_2_2": {
-        "id": "item_ticketgacha_joint_single_lt_1_2_2",
-        "iconId": "item_ticketgacha_joint_single_lt_1_2_2",
-        "rarity": 6,
-        "groupId": "usable",
-        "type": 82,
-        "material": null,
-        "obtainWayIds": [
-            "item_obtain_payshop_pack",
-            "item_obtain_shop_greenticket_ticketgacha_joint_single_lt_1_2_2"
-        ]
-    },
-    "item_ticketgacha_joint_ten_lt_1_2_2": {
-        "id": "item_ticketgacha_joint_ten_lt_1_2_2",
-        "iconId": "item_ticketgacha_joint_ten_lt_1_2_2",
-        "rarity": 6,
-        "groupId": "usable",
-        "type": 82,
-        "material": null,
-        "obtainWayIds": [
-            "item_obtain_payshop_pack"
-        ]
-    },
     "item_ticketgacha_special_single": {
         "id": "item_ticketgacha_special_single",
         "iconId": "item_ticketgacha_special_single",
@@ -13806,144 +13783,6 @@ export const items: Readonly<Record<string, ItemData>> = {
             "item_obtain_activity"
         ]
     },
-    "item_ticketgacha_special_single_lt_1_0_1": {
-        "id": "item_ticketgacha_special_single_lt_1_0_1",
-        "iconId": "item_ticketgacha_special_single_lt_1_0_1",
-        "rarity": 6,
-        "groupId": "usable",
-        "type": 82,
-        "material": null,
-        "obtainWayIds": [
-            "item_obtain_payshop_pack",
-            "item_obtain_shop_greenticket"
-        ]
-    },
-    "item_ticketgacha_special_single_lt_1_0_2": {
-        "id": "item_ticketgacha_special_single_lt_1_0_2",
-        "iconId": "item_ticketgacha_special_single_lt_1_0_2",
-        "rarity": 6,
-        "groupId": "usable",
-        "type": 82,
-        "material": null,
-        "obtainWayIds": [
-            "item_obtain_payshop_pack",
-            "item_obtain_shop_greenticket"
-        ]
-    },
-    "item_ticketgacha_special_single_lt_1_0_3": {
-        "id": "item_ticketgacha_special_single_lt_1_0_3",
-        "iconId": "item_ticketgacha_special_single_lt_1_0_3",
-        "rarity": 6,
-        "groupId": "usable",
-        "type": 82,
-        "material": null,
-        "obtainWayIds": [
-            "item_obtain_payshop_pack",
-            "item_obtain_shop_greenticket"
-        ]
-    },
-    "item_ticketgacha_special_single_lt_1_1_1": {
-        "id": "item_ticketgacha_special_single_lt_1_1_1",
-        "iconId": "item_ticketgacha_special_single_lt_1_1_1",
-        "rarity": 6,
-        "groupId": "usable",
-        "type": 82,
-        "material": null,
-        "obtainWayIds": [
-            "item_obtain_payshop_pack",
-            "item_obtain_shop_greenticket"
-        ]
-    },
-    "item_ticketgacha_special_single_lt_1_1_2": {
-        "id": "item_ticketgacha_special_single_lt_1_1_2",
-        "iconId": "item_ticketgacha_special_single_lt_1_1_2",
-        "rarity": 6,
-        "groupId": "usable",
-        "type": 82,
-        "material": null,
-        "obtainWayIds": [
-            "item_obtain_payshop_pack",
-            "item_obtain_shop_greenticket"
-        ]
-    },
-    "item_ticketgacha_special_single_lt_1_2_1": {
-        "id": "item_ticketgacha_special_single_lt_1_2_1",
-        "iconId": "item_ticketgacha_special_single_lt_1_2_1",
-        "rarity": 6,
-        "groupId": "usable",
-        "type": 82,
-        "material": null,
-        "obtainWayIds": [
-            "item_obtain_payshop_pack",
-            "item_obtain_shop_greenticket_ticketgacha_special_single_lt_1_2_1"
-        ]
-    },
-    "item_ticketgacha_special_single_lt_1_3_1": {
-        "id": "item_ticketgacha_special_single_lt_1_3_1",
-        "iconId": "item_ticketgacha_special_single_lt_1_3_1",
-        "rarity": 6,
-        "groupId": "usable",
-        "type": 82,
-        "material": null,
-        "obtainWayIds": [
-            "item_obtain_payshop_pack"
-        ]
-    },
-    "item_ticketgacha_special_single_lt_1_3_2": {
-        "id": "item_ticketgacha_special_single_lt_1_3_2",
-        "iconId": "item_ticketgacha_special_single_lt_1_3_2",
-        "rarity": 6,
-        "groupId": "usable",
-        "type": 82,
-        "material": null,
-        "obtainWayIds": [
-            "item_obtain_payshop_pack"
-        ]
-    },
-    "item_ticketgacha_special_single_lt_1_4_1": {
-        "id": "item_ticketgacha_special_single_lt_1_4_1",
-        "iconId": "item_ticketgacha_special_single_lt_1_4_1",
-        "rarity": 6,
-        "groupId": "usable",
-        "type": 82,
-        "material": null,
-        "obtainWayIds": [
-            "item_obtain_payshop_pack"
-        ]
-    },
-    "item_ticketgacha_special_single_lt_1_4_2": {
-        "id": "item_ticketgacha_special_single_lt_1_4_2",
-        "iconId": "item_ticketgacha_special_single_lt_1_4_2",
-        "rarity": 6,
-        "groupId": "usable",
-        "type": 82,
-        "material": null,
-        "obtainWayIds": [
-            "item_obtain_payshop_pack"
-        ]
-    },
-    "item_ticketgacha_special_single_lt_1_5_1": {
-        "id": "item_ticketgacha_special_single_lt_1_5_1",
-        "iconId": "item_ticketgacha_special_single_lt_1_5_1",
-        "rarity": 6,
-        "groupId": "usable",
-        "type": 82,
-        "material": null,
-        "obtainWayIds": [
-            "item_obtain_payshop_pack"
-        ]
-    },
-    "item_ticketgacha_special_single_lt_1_6_1": {
-        "id": "item_ticketgacha_special_single_lt_1_6_1",
-        "iconId": "item_ticketgacha_special_single_lt_1_6_1",
-        "rarity": 6,
-        "groupId": "usable",
-        "type": 82,
-        "material": null,
-        "obtainWayIds": [
-            "item_obtain_payshop_pack"
-        ]
-    },
     "item_ticketgacha_special_ten": {
         "id": "item_ticketgacha_special_ten",
         "iconId": "item_ticketgacha_special_ten",
@@ -13953,116 +13792,6 @@ export const items: Readonly<Record<string, ItemData>> = {
         "material": null,
         "obtainWayIds": [
             "item_obtain_explore"
-        ]
-    },
-    "item_ticketgacha_special_ten_lt_1_0_1": {
-        "id": "item_ticketgacha_special_ten_lt_1_0_1",
-        "iconId": "item_ticketgacha_special_ten_lt_1_0_1",
-        "rarity": 6,
-        "groupId": "usable",
-        "type": 82,
-        "material": null,
-        "obtainWayIds": [
-            "item_obtain_payshop_pack"
-        ]
-    },
-    "item_ticketgacha_special_ten_lt_1_0_2": {
-        "id": "item_ticketgacha_special_ten_lt_1_0_2",
-        "iconId": "item_ticketgacha_special_ten_lt_1_0_2",
-        "rarity": 6,
-        "groupId": "usable",
-        "type": 82,
-        "material": null,
-        "obtainWayIds": [
-            "item_obtain_payshop_pack"
-        ]
-    },
-    "item_ticketgacha_special_ten_lt_1_0_3": {
-        "id": "item_ticketgacha_special_ten_lt_1_0_3",
-        "iconId": "item_ticketgacha_special_ten_lt_1_0_3",
-        "rarity": 6,
-        "groupId": "usable",
-        "type": 82,
-        "material": null,
-        "obtainWayIds": [
-            "item_obtain_payshop_pack"
-        ]
-    },
-    "item_ticketgacha_special_ten_lt_1_1_1": {
-        "id": "item_ticketgacha_special_ten_lt_1_1_1",
-        "iconId": "item_ticketgacha_special_ten_lt_1_1_1",
-        "rarity": 6,
-        "groupId": "usable",
-        "type": 82,
-        "material": null,
-        "obtainWayIds": [
-            "item_obtain_payshop_pack"
-        ]
-    },
-    "item_ticketgacha_special_ten_lt_1_1_2": {
-        "id": "item_ticketgacha_special_ten_lt_1_1_2",
-        "iconId": "item_ticketgacha_special_ten_lt_1_1_2",
-        "rarity": 6,
-        "groupId": "usable",
-        "type": 82,
-        "material": null,
-        "obtainWayIds": [
-            "item_obtain_payshop_pack"
-        ]
-    },
-    "item_ticketgacha_special_ten_lt_1_2_1": {
-        "id": "item_ticketgacha_special_ten_lt_1_2_1",
-        "iconId": "item_ticketgacha_special_ten_lt_1_2_1",
-        "rarity": 6,
-        "groupId": "usable",
-        "type": 82,
-        "material": null,
-        "obtainWayIds": [
-            "item_obtain_payshop_pack"
-        ]
-    },
-    "item_ticketgacha_special_ten_lt_1_3_1": {
-        "id": "item_ticketgacha_special_ten_lt_1_3_1",
-        "iconId": "item_ticketgacha_special_ten_lt_1_3_1",
-        "rarity": 6,
-        "groupId": "usable",
-        "type": 82,
-        "material": null,
-        "obtainWayIds": [
-            "item_obtain_payshop_pack"
-        ]
-    },
-    "item_ticketgacha_special_ten_lt_1_3_2": {
-        "id": "item_ticketgacha_special_ten_lt_1_3_2",
-        "iconId": "item_ticketgacha_special_ten_lt_1_3_2",
-        "rarity": 6,
-        "groupId": "usable",
-        "type": 82,
-        "material": null,
-        "obtainWayIds": [
-            "item_obtain_payshop_pack"
-        ]
-    },
-    "item_ticketgacha_special_ten_lt_1_4_1": {
-        "id": "item_ticketgacha_special_ten_lt_1_4_1",
-        "iconId": "item_ticketgacha_special_ten_lt_1_4_1",
-        "rarity": 6,
-        "groupId": "usable",
-        "type": 82,
-        "material": null,
-        "obtainWayIds": [
-            "item_obtain_payshop_pack"
-        ]
-    },
-    "item_ticketgacha_special_ten_lt_1_4_2": {
-        "id": "item_ticketgacha_special_ten_lt_1_4_2",
-        "iconId": "item_ticketgacha_special_ten_lt_1_4_2",
-        "rarity": 6,
-        "groupId": "usable",
-        "type": 82,
-        "material": null,
-        "obtainWayIds": [
-            "item_obtain_payshop_pack"
         ]
     },
     "item_ticketgacha_standard_single": {
@@ -14085,17 +13814,6 @@ export const items: Readonly<Record<string, ItemData>> = {
         "material": null,
         "obtainWayIds": [
             "item_obtain_activity"
-        ]
-    },
-    "item_ticketgacha_weaponbox_lt_1_2_2": {
-        "id": "item_ticketgacha_weaponbox_lt_1_2_2",
-        "iconId": "item_ticketgacha_weaponbox_1_2_2",
-        "rarity": 6,
-        "groupId": "usable",
-        "type": 94,
-        "material": null,
-        "obtainWayIds": [
-            "item_obtain_payshop_pack"
         ]
     },
     "item_ticketweaponbox_ten_1_lt": {
@@ -18223,17 +17941,6 @@ export const items: Readonly<Record<string, ItemData>> = {
             "item_obtain_shop_star"
         ]
     },
-    "item_ticketgacha_special_single_lt_1_6_2": {
-        "id": "item_ticketgacha_special_single_lt_1_6_2",
-        "iconId": "item_ticketgacha_special_single_lt_1_6_2",
-        "rarity": 6,
-        "groupId": "usable",
-        "type": 82,
-        "material": null,
-        "obtainWayIds": [
-            "item_obtain_payshop_pack"
-        ]
-    },
     "item_user_avatar_chr_0037_minghe": {
         "id": "item_user_avatar_chr_0037_minghe",
         "iconId": "item_chr_0037_minghe",
@@ -18954,17 +18661,6 @@ export const items: Readonly<Record<string, ItemData>> = {
         "groupId": "usable",
         "type": 69,
         "material": null
-    },
-    "item_ticketgacha_special_single_lt_1_7_1": {
-        "id": "item_ticketgacha_special_single_lt_1_7_1",
-        "iconId": "item_ticketgacha_special_single_lt_1_7_1",
-        "rarity": 6,
-        "groupId": "usable",
-        "type": 82,
-        "material": null,
-        "obtainWayIds": [
-            "item_obtain_payshop_pack"
-        ]
     },
     "item_user_avatar_bp_1_7": {
         "id": "item_user_avatar_bp_1_7",

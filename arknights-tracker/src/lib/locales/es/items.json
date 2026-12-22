@@ -10851,25 +10851,6 @@
       "Recompensa: Eventos"
     ]
   },
-  "item_ticketgacha_joint_single_lt_1_2_2": {
-    "name": "Permiso de C.R. de Momento resplandeciente",
-    "type": "Objeto de valor de tiempo limitado",
-    "desc": "Un certificado de Endfield Industries por tiempo limitado. Úsalo para realizar 1 Caza de reclutas en la Caza de reclutas especial de [Festival del resplandor]. Este certificado caducará cuando finalice la Caza de reclutas especial de [Festival del resplandor].",
-    "decoDesc": "Un permiso especial de RR. HH. para la caza de reclutas de operadores que cumplan con varios requisitos únicos. Dada la emergencia de esta solicitud, este permiso inevitablemente expirará después de un cierto límite de tiempo.",
-    "obtainWays": [
-      "Centro de adquisición: Paquetes",
-      "Centro de adquisición: Intercambio de cuotas del CAI"
-    ]
-  },
-  "item_ticketgacha_joint_ten_lt_1_2_2": {
-    "name": "Permiso x10 de Momento resplandeciente",
-    "type": "Objeto de valor de tiempo limitado",
-    "desc": "Un certificado de Endfield Industries por tiempo limitado. Úsalo para realizar Caza de reclutas ×10 en la Caza de reclutas especial de [Festival del resplandor]. Este certificado caducará cuando finalice la Caza de reclutas especial de [Festival del resplandor].",
-    "decoDesc": "Un permiso especial de RR. HH. para la caza de reclutas de operadores que cumplan con varios requisitos únicos. Dada la emergencia de esta solicitud, este permiso inevitablemente expirará después de un cierto límite de tiempo. NOTA: Los operadores de RR. HH. han pasado semanas enteras preparando este permiso. Úsalo sabiamente.",
-    "obtainWays": [
-      "Centro de adquisición: Paquetes"
-    ]
-  },
   "item_ticketgacha_special_single": {
     "name": "Permiso de C.R. certificada",
     "type": "Objeto de valor",
@@ -10890,138 +10871,6 @@
       "Recompensa: Eventos"
     ]
   },
-  "item_ticketgacha_special_single_lt_1_0_1": {
-    "name": "Permiso de C.R. de Sendero del Caminante de fuego",
-    "type": "Objeto de valor de tiempo limitado",
-    "desc": "Un certificado de Endfield Industries de tiempo limitado. Usa esto para realizar 1 Caza de reclutas en la Caza de reclutas certificada [Cicatrices de la forja]. Este certificado expirará cuando la Caza de reclutas certificada [Cicatrices de la forja] termine.",
-    "decoDesc": "Un permiso especial de Recursos Humanos para la caza de reclutas de operadores que cumplan con varios requisitos únicos. Dada la emergencia de esta solicitud, este permiso inevitablemente expirará después de un cierto límite de tiempo.",
-    "obtainWays": [
-      "Centro de adquisición: Paquetes",
-      "Centro de adquisición: Intercambio del CAI"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_0_2": {
-    "name": "Permiso de C.R. de Esplendor espectral",
-    "type": "Objeto de valor de tiempo limitado",
-    "desc": "Un certificado de Endfield Industries de tiempo limitado. Usa esto para realizar 1 caza de reclutas en la Caza de reclutas certificada [Matices de pasión]. Este certificado expirará cuando la Caza de reclutas certificada [Matices de pasión] termine.",
-    "decoDesc": "Un permiso especial de Recursos Humanos para la caza de reclutas de operadores que cumplan con varios requisitos únicos. Dada la emergencia de esta solicitud, este permiso inevitablemente expirará después de un cierto límite de tiempo.",
-    "obtainWays": [
-      "Centro de adquisición: Paquetes",
-      "Centro de adquisición: Intercambio del CAI"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_0_3": {
-    "name": "Permiso de C.R. de Exprés de mensajera",
-    "type": "Objeto de valor de tiempo limitado",
-    "desc": "Un certificado de Endfield Industries de tiempo limitado. Usa esto para realizar 1 caza de reclutas en la Caza de reclutas certificada [La mensajera flotante]. Este certificado expirará cuando la Caza de reclutas certificada [La mensajera flotante] termine.",
-    "decoDesc": "Un permiso especial de Recursos Humanos para la caza de reclutas de operadores que cumplan con varios requisitos únicos. Dada la emergencia de esta solicitud, este permiso inevitablemente expirará después de un cierto límite de tiempo.",
-    "obtainWays": [
-      "Centro de adquisición: Paquetes",
-      "Centro de adquisición: Intercambio del CAI"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_1_1": {
-    "name": "Permiso de C.R. de Qingbo fluye suavemente",
-    "type": "Objeto de valor de tiempo limitado",
-    "desc": "Un certificado de Endfield Industries de tiempo limitado. Usa esto para realizar 1 caza de reclutas en la Caza de reclutas certificada [Hija del Río]. Este certificado expirará cuando la Caza de reclutas certificada [Hija del Río] termine.",
-    "decoDesc": "Un permiso especial de RR. HH. para la caza de reclutas de operadores que cumplan con varios requisitos únicos. Dada la emergencia de esta solicitud, este permiso inevitablemente expirará después de un cierto límite de tiempo.",
-    "obtainWays": [
-      "Centro de adquisición: Paquetes",
-      "Centro de adquisición: Intercambio del CAI"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_1_2": {
-    "name": "Permiso de C.R. de Perla de La manada",
-    "type": "Objeto de valor de tiempo limitado",
-    "desc": "Un certificado de Endfield Industries de tiempo limitado. Usa esto para realizar 1 caza de reclutas en la Caza de reclutas certificada [Perla del lobo]. Este certificado expirará cuando la Caza de reclutas certificada [Perla del lobo] termine.",
-    "decoDesc": "Un permiso especial de RR. HH. para la caza de reclutas de operadores que cumplan con varios requisitos únicos. Dada la emergencia de esta solicitud, este permiso inevitablemente expirará después de un cierto límite de tiempo.",
-    "obtainWays": [
-      "Centro de adquisición: Paquetes",
-      "Centro de adquisición: Intercambio del CAI"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_2_1": {
-    "name": "Permiso de C.R. de Relámpago de verdor",
-    "type": "Objeto de valor de tiempo limitado",
-    "desc": "Un certificado de Endfield Industries por tiempo limitado. Úsalo para realizar 1 caza de reclutas en la Caza de reclutas certificada [Trueno de la renovación]. Este certificado vencerá cuando termine la Caza de reclutas certificada [Trueno de la renovación].",
-    "decoDesc": "Un permiso especial de RR. HH. para la caza de reclutas de operadores que cumplan con varios requisitos únicos. Dada la emergencia de esta solicitud, este permiso inevitablemente expirará después de un cierto límite de tiempo.",
-    "obtainWays": [
-      "Centro de adquisición: Paquetes",
-      "Centro de adquisición: Intercambio de cuotas del CAI"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_3_1": {
-    "name": "Permiso de C.R. de Una con sus puños",
-    "type": "Objeto de valor de tiempo limitado",
-    "desc": "Un certificado de Endfield Industries por tiempo limitado. Usa esto para realizar 1 Caza de reclutas en la Caza de reclutas certificada [Puños sin arrepentimientos]. Este certificado vencerá cuando termine la Caza de reclutas certificada [Puños sin arrepentimientos].",
-    "decoDesc": "Un permiso especial de RR. HH. para la Caza de reclutas de operadores que cumplen diversos requisitos únicos. Dada la urgencia de esta solicitud, este permiso inevitablemente vencerá después de cierto límite de tiempo.",
-    "obtainWays": [
-      "Centro de adquisición: Paquetes"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_3_2": {
-    "name": "Permiso de C.R. de Nocturno del pacificador",
-    "type": "Objeto de valor de tiempo limitado",
-    "desc": "Un certificado de Endfield Industries por tiempo limitado. Usa esto para realizar 1 Caza de reclutas en la Caza de reclutas certificada [Expiador de pecados]. Este certificado vencerá cuando termine la Caza de reclutas certificada [Expiador de pecados].",
-    "decoDesc": "Un permiso especial de RR. HH. para la Caza de reclutas de operadores que cumplen diversos requisitos únicos. Dada la urgencia de esta solicitud, este permiso inevitablemente vencerá después de cierto límite de tiempo.",
-    "obtainWays": [
-      "Centro de adquisición: Paquetes"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_4_1": {
-    "name": "Permiso de C.R. de Mirada hacia el Norte en la grieta",
-    "type": "Objeto de valor de tiempo limitado",
-    "desc": "Un certificado de Endfield Industries por tiempo limitado. Utilízalo para realizar 1 caza de reclutas en la Caza de reclutas certificada [El norte añora a la vigilante de la grieta]. Este certificado vencerá cuando termine la Caza de reclutas certificada [El norte añora a la vigilante de la grieta].",
-    "decoDesc": "Un permiso especial de RR. HH. para la Caza de reclutas de operadores que cumplen diversos requisitos únicos. Dada la urgencia de esta solicitud, este permiso inevitablemente vencerá después de cierto límite de tiempo.",
-    "obtainWays": [
-      "Centro de adquisición: Paquetes"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_4_2": {
-    "name": "Permiso de C.R. de Estrella del amanecer deslumbrante",
-    "type": "Objeto de valor de tiempo limitado",
-    "desc": "Un certificado de Endfield Industries por tiempo limitado. Utilízalo para realizar 1 caza de reclutas en la Caza de reclutas certificada [Buenos días de parte de su estrella del amanecer]. Este certificado vencerá cuando termine la Caza de reclutas certificada [Buenos días de parte de su estrella del amanecer].",
-    "decoDesc": "Un permiso especial de RR. HH. para la Caza de reclutas de operadores que cumplen diversos requisitos únicos. Dada la urgencia de esta solicitud, este permiso inevitablemente vencerá después de cierto límite de tiempo.",
-    "obtainWays": [
-      "Centro de adquisición: Paquetes"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_5_1": {
-    "name": "Permiso de C.R. de Punta de hierro emplumada",
-    "type": "Objeto de valor de tiempo limitado",
-    "desc": "Un certificado de Endfield Industries por tiempo limitado. Usa esto para realizar 1 Caza de reclutas en la Caza de reclutas certificada [Cacería invernal]. Este certificado caducará cuando termine la Caza de reclutas certificada [Cacería invernal].",
-    "decoDesc": "Un permiso especial de RR. HH. para la Caza de reclutas de operadores que cumplen diversos requisitos únicos. Dada la emergencia de esta solicitud, este permiso inevitablemente expirará después de un cierto límite de tiempo.",
-    "obtainWays": [
-      "Centro de adquisición: Paquetes"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_6_1": {
-    "name": "Permiso de C.R. de Restauración del espíritu",
-    "type": "Objeto de valor de tiempo limitado",
-    "desc": "Un certificado de Endfield Industries por tiempo limitado. Úsalo para realizar 1 caza de reclutas en la Caza de reclutas certificada de [Rejuvenecimiento]. Este certificado caducará cuando termine la Caza de reclutas certificada de [Rejuvenecimiento].",
-    "decoDesc": "Un permiso especial de RR. HH. para la Caza de reclutas de operadores que cumplen diversos requisitos únicos. Dada la urgencia de esta solicitud, este permiso inevitablemente vencerá después de cierto límite de tiempo.",
-    "obtainWays": [
-      "Centro de adquisición: Paquetes"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_6_2": {
-    "name": "Permiso de C.R. de Las estrellas están conmigo",
-    "type": "Objeto de valor de tiempo limitado",
-    "desc": "Un certificado de Endfield Industries por tiempo limitado. Úsalo para realizar 1 Caza de reclutas en la Caza de reclutas certificada [El Calor Terrenal atrae al Flujo Estelar]. Este certificado caducará cuando termine la Caza de reclutas certificada [El Calor Terrenal atrae al Flujo Estelar].",
-    "decoDesc": "Un permiso especial de RR. HH. para la Caza de reclutas de operadores que cumplen diversos requisitos únicos. Dada la urgencia de esta solicitud, este permiso inevitablemente vencerá después de cierto límite de tiempo.",
-    "obtainWays": [
-      "Centro de adquisición: Paquetes"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_7_1": {
-    "name": "Permiso de C.R. de Garra Salvaje Errante",
-    "type": "Objeto de valor de tiempo limitado",
-    "desc": "Un certificado de Endfield Industries de tiempo limitado. Úsalo para realizar 1 caza de reclutas en la Caza de reclutas certificada [Un yunque, una mochila y un tarro de miel]. Este certificado caducará cuando termine la Caza de reclutas certificada [Un yunque, una mochila y un tarro de miel].",
-    "decoDesc": "Un permiso especial de RR. HH. para la Caza de reclutas de operadores que cumplen diversos requisitos únicos. Dada la urgencia de esta solicitud, este permiso inevitablemente vencerá después de cierto límite de tiempo.",
-    "obtainWays": [
-      "Centro de adquisición: Paquetes"
-    ]
-  },
   "item_ticketgacha_special_ten": {
     "name": "Permiso de C.R. certificada ×10",
     "type": "Objeto de valor",
@@ -11029,96 +10878,6 @@
     "decoDesc": "Cuando las historias de las hazañas del Endministrator se difunden por un lugar, los Endfielders en la División de RR. HH. se ven rápidamente sobrecargados de trabajo. Cuando pase el ajetreado período de trabajo extra, aparecerán nuevas caras en la lista de operadores de Endfield.",
     "obtainWays": [
       "Exploración y recolección"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_0_1": {
-    "name": "Permiso de Sendero del Caminante de Fuego x10",
-    "type": "Objeto de valor de tiempo limitado",
-    "desc": "Un certificado de Endfield Industries de tiempo limitado. Usa esto para realizar Caza de reclutas x10 en la Caza de reclutas certificada [Cicatrices de la forja]. Este certificado expirará cuando la Caza de reclutas certificada [Cicatrices de la forja] termine.",
-    "decoDesc": "Un permiso especial de Recursos Humanos para la caza de reclutas de operadores que cumplan con varios requisitos únicos. Dada la emergencia de esta solicitud, este permiso inevitablemente expirará después de un cierto límite de tiempo. NOTA: Los operadores de Recursos Humanos han pasado semanas enteras preparando este permiso. Úsalo sabiamente.",
-    "obtainWays": [
-      "Centro de adquisición: Paquetes"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_0_2": {
-    "name": "Permiso de Esplendor espectral x10",
-    "type": "Objeto de valor de tiempo limitado",
-    "desc": "Un certificado de Endfield Industries de tiempo limitado. Usa esto para realizar Caza de reclutas x10 en la Caza de reclutas certificada [Matices de pasión]. Este certificado expirará cuando la Caza de reclutas certificada [Matices de pasión] termine.",
-    "decoDesc": "Un permiso especial de Recursos Humanos para la caza de reclutas de operadores que cumplan con varios requisitos únicos. Dada la emergencia de esta solicitud, este permiso inevitablemente expirará después de un cierto límite de tiempo. NOTA: Los operadores de Recursos Humanos han pasado semanas enteras preparando este permiso. Úsalo sabiamente.",
-    "obtainWays": [
-      "Centro de adquisición: Paquetes"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_0_3": {
-    "name": "Permiso de Exprés de mensajera x10",
-    "type": "Objeto de valor de tiempo limitado",
-    "desc": "Un certificado de Endfield Industries de tiempo limitado. Usa esto para realizar Caza de reclutas x10 en la Caza de reclutas certificada [La mensajera flotante]. Este certificado expirará cuando la Caza de reclutas certificada [La mensajera flotante] termine.",
-    "decoDesc": "Un permiso especial de Recursos Humanos para la caza de reclutas de operadores que cumplan con varios requisitos únicos. Dada la emergencia de esta solicitud, este permiso inevitablemente expirará después de un cierto límite de tiempo. NOTA: Los operadores de Recursos Humanos han pasado semanas enteras preparando este permiso. Úsalo sabiamente.",
-    "obtainWays": [
-      "Centro de adquisición: Paquetes"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_1_1": {
-    "name": "Permiso x10 de Qingbo fluye suavemente",
-    "type": "Objeto de valor de tiempo limitado",
-    "desc": "Un certificado de Endfield Industries de tiempo limitado. Usa esto para realizar Caza de reclutas x10 en la Caza de reclutas certificada [Hija del río]. Este certificado expirará cuando la Caza de reclutas certificada [Hija del río] termine.",
-    "decoDesc": "Un permiso especial de RR. HH. para la caza de reclutas de operadores que cumplan con varios requisitos únicos. Dada la emergencia de esta solicitud, este permiso inevitablemente expirará después de un cierto límite de tiempo. NOTA: Los operadores de RR. HH. pasaron semanas enteras preparando este permiso. Úsalo sabiamente.",
-    "obtainWays": [
-      "Centro de adquisición: Paquetes"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_1_2": {
-    "name": "Permiso x10 de Perla de La manada",
-    "type": "Objeto de valor de tiempo limitado",
-    "desc": "Un certificado de Endfield Industries de tiempo limitado. Usa esto para realizar Caza de reclutas x10 en la Caza de reclutas certificada [Perla del lobo]. Este certificado expirará cuando la Caza de reclutas certificada [Perla del lobo] termine.",
-    "decoDesc": "Un permiso especial de RR. HH. para la caza de reclutas de operadores que cumplan con varios requisitos únicos. Dada la emergencia de esta solicitud, este permiso inevitablemente expirará después de un cierto límite de tiempo. NOTA: Los operadores de RR. HH. pasaron semanas enteras preparando este permiso. Úsalo sabiamente.",
-    "obtainWays": [
-      "Centro de adquisición: Paquetes"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_2_1": {
-    "name": "Permiso x10 de Relámpago de verdor",
-    "type": "Objeto de valor de tiempo limitado",
-    "desc": "Un certificado de Endfield Industries por tiempo limitado. Úsalo para realizar 10 caza de reclutas en la Caza de reclutas certificada [Trueno de la renovación]. Este certificado vencerá cuando termine la Caza de reclutas certificada [Trueno de la renovación].",
-    "decoDesc": "Un permiso especial de RR. HH. para la caza de reclutas de operadores que cumplan con varios requisitos únicos. Dada la emergencia de esta solicitud, este permiso inevitablemente expirará después de un cierto límite de tiempo. NOTA: Los operadores de RR. HH. han pasado semanas enteras preparando este permiso. Úsalo sabiamente.",
-    "obtainWays": [
-      "Centro de adquisición: Paquetes"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_3_1": {
-    "name": "Permiso x10 de Una con sus puños",
-    "type": "Objeto de valor de tiempo limitado",
-    "desc": "Un certificado de Endfield Industries por tiempo limitado. Usa esto para realizar una Caza de reclutas x10 en la Caza de reclutas certificada [Puños sin arrepentimientos]. Este certificado vencerá cuando termine la Caza de reclutas certificada [Puños sin arrepentimientos].",
-    "decoDesc": "Un permiso especial de RR. HH. para la Caza de reclutas de operadores que cumplen diversos requisitos únicos. Dada la urgencia de esta solicitud, este permiso inevitablemente vencerá después de cierto límite de tiempo. NOTA: Los operadores de RR. HH. han pasado semanas enteras preparando este permiso. Úsalo sabiamente.",
-    "obtainWays": [
-      "Centro de adquisición: Paquetes"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_3_2": {
-    "name": "Permiso x10 de Nocturno del pacificador",
-    "type": "Objeto de valor de tiempo limitado",
-    "desc": "Un certificado de Endfield Industries por tiempo limitado. Usa esto para realizar una Caza de reclutas x10 en la Caza de reclutas certificada [Expiador de pecados]. Este certificado vencerá cuando termine la Caza de reclutas certificada [Expiador de pecados].",
-    "decoDesc": "Un permiso especial de RR. HH. para la Caza de reclutas de operadores que cumplen diversos requisitos únicos. Dada la urgencia de esta solicitud, este permiso inevitablemente vencerá después de cierto límite de tiempo. NOTA: Los operadores de RR. HH. han pasado semanas enteras preparando este permiso. Úsalo sabiamente.",
-    "obtainWays": [
-      "Centro de adquisición: Paquetes"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_4_1": {
-    "name": "Permiso x10 de Mirada hacia el norte en la grieta",
-    "type": "Objeto de valor de tiempo limitado",
-    "desc": "Un certificado de Endfield Industries por tiempo limitado. Utilízalo para realizar caza de reclutas ×10 en la Caza de reclutas certificada [El norte añora a la vigilante de la grieta]. Este certificado vencerá cuando termine la Caza de reclutas certificada [El norte añora a la vigilante de la grieta].",
-    "decoDesc": "Un permiso especial de RR. HH. para la Caza de reclutas de operadores que cumplen diversos requisitos únicos. Dada la urgencia de esta solicitud, este permiso inevitablemente vencerá después de cierto límite de tiempo. NOTA: Los operadores de RR. HH. han pasado semanas enteras preparando este permiso. Úsalo sabiamente.",
-    "obtainWays": [
-      "Centro de adquisición: Paquetes"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_4_2": {
-    "name": "Permiso x10 de Estrella del amanecer deslumbrante",
-    "type": "Objeto de valor de tiempo limitado",
-    "desc": "Un certificado de Endfield Industries por tiempo limitado. Utilízalo para realizar ×10 caza de reclutas en la Caza de reclutas certificada [Buenos días de parte de su estrella del amanecer]. Este certificado vencerá cuando termine la Caza de reclutas certificada [Buenos días de parte de su estrella del amanecer].",
-    "decoDesc": "Un permiso especial de RR. HH. para la Caza de reclutas de operadores que cumplen diversos requisitos únicos. Dada la urgencia de esta solicitud, este permiso inevitablemente vencerá después de cierto límite de tiempo. NOTA: Los operadores de RR. HH. han pasado semanas enteras preparando este permiso. Úsalo sabiamente.",
-    "obtainWays": [
-      "Centro de adquisición: Paquetes"
     ]
   },
   "item_ticketgacha_standard_single": {
@@ -11137,15 +10896,6 @@
     "decoDesc": "Un certificado de intercambio de armas de Endfield. Cualquiera, incluso quienes no son Endfielders, puede usar este certificado y solicitar apoyo del Arsenal de Endfield.",
     "obtainWays": [
       "Recompensa: Eventos"
-    ]
-  },
-  "item_ticketgacha_weaponbox_lt_1_2_2": {
-    "name": "Cert. de solicitud de Llamarada en los vientos",
-    "type": "Objeto de valor de tiempo limitado",
-    "desc": "Un certificado de Endfield Industries por tiempo limitado. Úsalo para realizar 1 ronda de solicitud en [Solicitud del Fuego de fundición] o [Solicitud del Caminante veloz]. Este certificado vence cuando termine [Solicitud del Fuego de fundición] y [Solicitud del Caminante veloz].",
-    "decoDesc": "Un certificado de intercambio de armas de Endfield. Cualquiera, incluso quienes no son Endfielders, puede usar este certificado y solicitar apoyo del Arsenal de Endfield.",
-    "obtainWays": [
-      "Centro de adquisición: Paquetes"
     ]
   },
   "item_ticketweaponbox_ten_1_lt": {

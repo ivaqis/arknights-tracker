@@ -10845,25 +10845,6 @@
       "Reward: Events"
     ]
   },
-  "item_ticketgacha_joint_single_lt_1_2_2": {
-    "name": "Shimmering Moment HH Permit",
-    "type": "LTO Valuable",
-    "desc": "A limited-time Endfield Industries certificate. Use this to perform 1 headhunting in [Fest of Brilliance] Special Headhunting. This certificate will expire when [Fest of Brilliance] Special Headhunting ends.",
-    "decoDesc": "A special HR permit for headhunting operators who meet various unique requirements. Given the emergency of this request, this permit will inevitably expire after a certain time limit.",
-    "obtainWays": [
-      "Acquisition Center: Bundles",
-      "Acquisition Center: AIC Quota Exchange"
-    ]
-  },
-  "item_ticketgacha_joint_ten_lt_1_2_2": {
-    "name": "Shimmering Moment 10×Permit",
-    "type": "LTO Valuable",
-    "desc": "A limited-time Endfield Industries certificate. Use this to perform 10× headhunting in [Fest of Brilliance] Special Headhunting. This certificate will expire when [Fest of Brilliance] Special Headhunting ends.",
-    "decoDesc": "A special HR permit for headhunting operators who meet various unique requirements. Given the emergency of this request, this permit will inevitably expire after a certain time limit. NOTE: HR operators have spent entire weeks preparing this permit. Use it wisely.",
-    "obtainWays": [
-      "Acquisition Center: Bundles"
-    ]
-  },
   "item_ticketgacha_special_single": {
     "name": "Chartered HH Permit",
     "type": "Valuable",
@@ -10884,138 +10865,6 @@
       "Reward: Events"
     ]
   },
-  "item_ticketgacha_special_single_lt_1_0_1": {
-    "name": "Firewalker's Trail HH Permit",
-    "type": "LTO Valuable",
-    "desc": "A limited-time Endfield Industries certificate. Use this to perform 1 headhunting in [Scars of the Forge] Chartered Headhunting. This certificate will expire when [Scars of the Forge] Chartered Headhunting ends.",
-    "decoDesc": "A special HR permit for headhunting operators who meet various unique requirements. Given the emergency of this request, this permit will inevitably expire after a certain time limit.",
-    "obtainWays": [
-      "Acquisition Center: Bundles",
-      "Acquisition Center: AIC Trading"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_0_2": {
-    "name": "Spectral Splendor HH Permit",
-    "type": "LTO Valuable",
-    "desc": "A limited-time Endfield Industries certificate. Use this to perform 1 headhunting in [Hues of Passion] Chartered Headhunting. This certificate will expire when [Hues of Passion] Chartered Headhunting ends.",
-    "decoDesc": "A special HR permit for headhunting operators who meet various unique requirements. Given the emergency of this request, this permit will inevitably expire after a certain time limit.",
-    "obtainWays": [
-      "Acquisition Center: Bundles",
-      "Acquisition Center: AIC Trading"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_0_3": {
-    "name": "Messenger Express HH Permit",
-    "type": "LTO Valuable",
-    "desc": "A limited-time Endfield Industries certificate. Use this to perform 1 headhunting in [The Floaty Messenger] Chartered Headhunting. This certificate will expire when [The Floaty Messenger] Chartered Headhunting ends.",
-    "decoDesc": "A special HR permit for headhunting operators who meet various unique requirements. Given the emergency of this request, this permit will inevitably expire after a certain time limit.",
-    "obtainWays": [
-      "Acquisition Center: Bundles",
-      "Acquisition Center: AIC Trading"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_1_1": {
-    "name": "Gently Flows Qingbo HH Permit",
-    "type": "LTO Valuable",
-    "desc": "A limited-time Endfield Industries certificate. Use this to perform 1 headhunting in [River's Daughter] Chartered Headhunting. This certificate will expire when [River's Daughter] Chartered Headhunting ends.",
-    "decoDesc": "A special HR permit for headhunting operators who meet various unique requirements. Given the emergency of this request, this permit will inevitably expire after a certain time limit.",
-    "obtainWays": [
-      "Acquisition Center: Bundles",
-      "Acquisition Center: AIC Trading"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_1_2": {
-    "name": "Pearl of the Pack HH Permit",
-    "type": "LTO Valuable",
-    "desc": "A limited-time Endfield Industries certificate. Use this to perform 1 headhunting in [Wolf Pearl] Chartered Headhunting. This certificate will expire when [Wolf Pearl] Chartered Headhunting ends.",
-    "decoDesc": "A special HR permit for headhunting operators who meet various unique requirements. Given the emergency of this request, this permit will inevitably expire after a certain time limit.",
-    "obtainWays": [
-      "Acquisition Center: Bundles",
-      "Acquisition Center: AIC Trading"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_2_1": {
-    "name": "Blitz of Verdance HH Permit",
-    "type": "LTO Valuable",
-    "desc": "A limited-time Endfield Industries certificate. Use this to perform 1 headhunting in [Thunder of Renewal] Chartered Headhunting. This certificate will expire when [Thunder of Renewal] Chartered Headhunting ends.",
-    "decoDesc": "A special HR permit for headhunting operators who meet various unique requirements. Given the emergency of this request, this permit will inevitably expire after a certain time limit.",
-    "obtainWays": [
-      "Acquisition Center: Bundles",
-      "Acquisition Center: AIC Quota Exchange"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_3_1": {
-    "name": "One with Her Fists HH Permit",
-    "type": "LTO Valuable",
-    "desc": "A limited-time Endfield Industries certificate. Use this to perform 1 headhunting in [Fists of No Regrets] Chartered Headhunting. This certificate will expire when [Fists of No Regrets] Chartered Headhunting ends.",
-    "decoDesc": "A special HR permit for headhunting operators who meet various unique requirements. Given the emergency of this request, this permit will inevitably expire after a certain time limit.",
-    "obtainWays": [
-      "Acquisition Center: Bundles"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_3_2": {
-    "name": "Peacekeeper's Nocturne HH Permit",
-    "type": "LTO Valuable",
-    "desc": "A limited-time Endfield Industries certificate. Use this to perform 1 headhunting in [Expunger of Sin] Chartered Headhunting. This certificate will expire when [Expunger of Sin] Chartered Headhunting ends.",
-    "decoDesc": "A special HR permit for headhunting operators who meet various unique requirements. Given the emergency of this request, this permit will inevitably expire after a certain time limit.",
-    "obtainWays": [
-      "Acquisition Center: Bundles"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_4_1": {
-    "name": "Gaze North to the Rift HH Permit",
-    "type": "LTO Valuable",
-    "desc": "A limited-time Endfield Industries certificate. Use this to perform 1 headhunting in [North Yearns the Rift Vigile] Chartered Headhunting. This certificate will expire when [North Yearns the Rift Vigile] Chartered Headhunting ends.",
-    "decoDesc": "A special HR permit for headhunting operators who meet various unique requirements. Given the emergency of this request, this permit will inevitably expire after a certain time limit.",
-    "obtainWays": [
-      "Acquisition Center: Bundles"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_4_2": {
-    "name": "Bedazzling Dawnstar HH Permit",
-    "type": "LTO Valuable",
-    "desc": "A limited-time Endfield Industries certificate. Use this to perform 1 headhunting in [Good Morning from Your Dawnstar] Chartered Headhunting. This certificate will expire when [Good Morning from Your Dawnstar] Chartered Headhunting ends.",
-    "decoDesc": "A special HR permit for headhunting operators who meet various unique requirements. Given the emergency of this request, this permit will inevitably expire after a certain time limit.",
-    "obtainWays": [
-      "Acquisition Center: Bundles"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_5_1": {
-    "name": "Fletched Irontip HH Permit",
-    "type": "LTO Valuable",
-    "desc": "A limited-time Endfield Industries certificate. Use this to perform 1 headhunting in [Winter Hunt] Chartered Headhunting. This certificate will expire when [Winter Hunt] Chartered Headhunting ends.",
-    "decoDesc": "A special HR permit for headhunting operators who meet various unique requirements. Given the emergency of this request, this permit will inevitably expire after a certain time limit.",
-    "obtainWays": [
-      "Acquisition Center: Bundles"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_6_1": {
-    "name": "Spirit's Restoration HH Permit",
-    "type": "LTO Valuable",
-    "desc": "A limited-time Endfield Industries certificate. Use this to perform 1 headhunting in [Rejuvenation] Chartered Headhunting. This certificate will expire when [Rejuvenation] Chartered Headhunting ends.",
-    "decoDesc": "A special HR permit for headhunting operators who meet various unique requirements. Given the emergency of this request, this permit will inevitably expire after a certain time limit.",
-    "obtainWays": [
-      "Acquisition Center: Bundles"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_6_2": {
-    "name": "The Stars Are With Me HH Permit",
-    "type": "LTO Valuable",
-    "desc": "A limited-time Endfield Industries certificate. Use this to perform 1 headhunting in [The Hearth Fire Beckons the Starry Flow] Chartered Headhunting. This certificate will expire when [The Hearth Fire Beckons the Starry Flow] Chartered Headhunting ends.",
-    "decoDesc": "A special HR permit for headhunting operators who meet various unique requirements. Given the emergency of this request, this permit will inevitably expire after a certain time limit.",
-    "obtainWays": [
-      "Acquisition Center: Bundles"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_7_1": {
-    "name": "Roaming Wilderpaw HH Permit",
-    "type": "LTO Valuable",
-    "desc": "A limited-time Endfield Industries certificate. Use this to perform 1 headhunting in [Anvil, Backpack, Plus A Pot o'Honey] Chartered Headhunting. This certificate will expire when [Anvil, Backpack, Plus A Pot o'Honey] Chartered Headhunting ends.",
-    "decoDesc": "A special HR permit for headhunting operators who meet various unique requirements. Given the emergency of this request, this permit will inevitably expire after a certain time limit.",
-    "obtainWays": [
-      "Acquisition Center: Bundles"
-    ]
-  },
   "item_ticketgacha_special_ten": {
     "name": "Chartered HH-10×Permit",
     "type": "Valuable",
@@ -11023,96 +10872,6 @@
     "decoDesc": "When tales of the Endministrator's heroic deeds spread to a place, Endfielders at the HR Division would be quickly overwhelmed with work. When the hectic OT blows over, new faces will show up in the roster of Endfield operators.",
     "obtainWays": [
       "Exploring and Gathering"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_0_1": {
-    "name": "Firewalker's Trail 10×Permit",
-    "type": "LTO Valuable",
-    "desc": "A limited-time Endfield Industries certificate. Use this to perform 10×headhunting in [Scars of the Forge] Chartered Headhunting. This certificate will expire when [Scars of the Forge] Chartered Headhunting ends.",
-    "decoDesc": "A special HR permit for headhunting operators who meet various unique requirements. Given the emergency of this request, this permit will inevitably expire after a certain time limit. NOTE: HR operators have spent entire weeks preparing this permit. Use it wisely.",
-    "obtainWays": [
-      "Acquisition Center: Bundles"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_0_2": {
-    "name": "Spectral Splendor 10×Permit",
-    "type": "LTO Valuable",
-    "desc": "A limited-time Endfield Industries certificate. Use this to perform 10×headhunting in [Hues of Passion] Chartered Headhunting. This certificate will expire when [Hues of Passion] Chartered Headhunting ends.",
-    "decoDesc": "A special HR permit for headhunting operators who meet various unique requirements. Given the emergency of this request, this permit will inevitably expire after a certain time limit. NOTE: HR operators have spent entire weeks preparing this permit. Use it wisely.",
-    "obtainWays": [
-      "Acquisition Center: Bundles"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_0_3": {
-    "name": "Messenger Express 10×Permit",
-    "type": "LTO Valuable",
-    "desc": "A limited-time Endfield Industries certificate. Use this to perform 10×headhunting in [The Floaty Messenger] Chartered Headhunting. This certificate will expire when [The Floaty Messenger] Chartered Headhunting ends.",
-    "decoDesc": "A special HR permit for headhunting operators who meet various unique requirements. Given the emergency of this request, this permit will inevitably expire after a certain time limit. NOTE: HR operators have spent entire weeks preparing this permit. Use it wisely.",
-    "obtainWays": [
-      "Acquisition Center: Bundles"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_1_1": {
-    "name": "Gently Flows Qingbo 10×Permit",
-    "type": "LTO Valuable",
-    "desc": "A limited-time Endfield Industries certificate. Use this to perform 10×headhunting in [River's Daughter] Chartered Headhunting. This certificate will expire when [River's Daughter] Chartered Headhunting ends.",
-    "decoDesc": "A special HR permit for headhunting operators who meet various unique requirements. Given the emergency of this request, this permit will inevitably expire after a certain time limit. NOTE: HR operators have spent entire weeks preparing this permit. Use it wisely.",
-    "obtainWays": [
-      "Acquisition Center: Bundles"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_1_2": {
-    "name": "Pearl of the Pack 10×Permit",
-    "type": "LTO Valuable",
-    "desc": "A limited-time Endfield Industries certificate. Use this to perform 10×headhunting in [Wolf Pearl] Chartered Headhunting. This certificate will expire when [Wolf Pearl] Chartered Headhunting ends.",
-    "decoDesc": "A special HR permit for headhunting operators who meet various unique requirements. Given the emergency of this request, this permit will inevitably expire after a certain time limit. NOTE: HR operators have spent entire weeks preparing this permit. Use it wisely.",
-    "obtainWays": [
-      "Acquisition Center: Bundles"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_2_1": {
-    "name": "Blitz of Verdance 10×Permit",
-    "type": "LTO Valuable",
-    "desc": "A limited-time Endfield Industries certificate. Use this to perform 10 headhunting in [Thunder of Renewal] Chartered Headhunting. This certificate will expire when [Thunder of Renewal] Chartered Headhunting ends.",
-    "decoDesc": "A special HR permit for headhunting operators who meet various unique requirements. Given the emergency of this request, this permit will inevitably expire after a certain time limit. NOTE: HR operators have spent entire weeks preparing this permit. Use it wisely.",
-    "obtainWays": [
-      "Acquisition Center: Bundles"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_3_1": {
-    "name": "One with Her Fists 10×Permit",
-    "type": "LTO Valuable",
-    "desc": "A limited-time Endfield Industries certificate. Use this to perform 10× headhunting in [Fists of No Regrets] Chartered Headhunting. This certificate will expire when [Fists of No Regrets] Chartered Headhunting ends.",
-    "decoDesc": "A special HR permit for headhunting operators who meet various unique requirements. Given the emergency of this request, this permit will inevitably expire after a certain time limit. NOTE: HR operators have spent entire weeks preparing this permit. Use it wisely.",
-    "obtainWays": [
-      "Acquisition Center: Bundles"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_3_2": {
-    "name": "Peacekeeper's Nocturne 10×Permit",
-    "type": "LTO Valuable",
-    "desc": "A limited-time Endfield Industries certificate. Use this to perform 10× headhunting in [Expunger of Sin] Chartered Headhunting. This certificate will expire when [Expunger of Sin] Chartered Headhunting ends.",
-    "decoDesc": "A special HR permit for headhunting operators who meet various unique requirements. Given the emergency of this request, this permit will inevitably expire after a certain time limit. NOTE: HR operators have spent entire weeks preparing this permit. Use it wisely.",
-    "obtainWays": [
-      "Acquisition Center: Bundles"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_4_1": {
-    "name": "Gaze North to the Rift 10×Permit",
-    "type": "LTO Valuable",
-    "desc": "A limited-time Endfield Industries certificate. Use this to perform 10× headhunting in [North Yearns the Rift Vigile] Chartered Headhunting. This certificate will expire when [North Yearns the Rift Vigile] Chartered Headhunting ends.",
-    "decoDesc": "A special HR permit for headhunting operators who meet various unique requirements. Given the emergency of this request, this permit will inevitably expire after a certain time limit. NOTE: HR operators have spent entire weeks preparing this permit. Use it wisely.",
-    "obtainWays": [
-      "Acquisition Center: Bundles"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_4_2": {
-    "name": "Bedazzling Dawnstar 10×Permit",
-    "type": "LTO Valuable",
-    "desc": "A limited-time Endfield Industries certificate. Use this to perform 10× headhunting in [Good Morning from Your Dawnstar] Chartered Headhunting. This certificate will expire when [Good Morning from Your Dawnstar] Chartered Headhunting ends.",
-    "decoDesc": "A special HR permit for headhunting operators who meet various unique requirements. Given the emergency of this request, this permit will inevitably expire after a certain time limit. NOTE: HR operators have spent entire weeks preparing this permit. Use it wisely.",
-    "obtainWays": [
-      "Acquisition Center: Bundles"
     ]
   },
   "item_ticketgacha_standard_single": {
@@ -11131,15 +10890,6 @@
     "decoDesc": "A weapon exchange certificate from Endfield. Anyone, even non-Endfielders, can use this certificate and apply for support from the Endfield Arsenal.",
     "obtainWays": [
       "Reward: Events"
-    ]
-  },
-  "item_ticketgacha_weaponbox_lt_1_2_2": {
-    "name": "Blaze in the Winds Issue Cert",
-    "type": "LTO Valuable",
-    "desc": "A limited-time Endfield Industries certificate. Use this to perform 1 round of issue at [Smelting Fire Issue] or [Swift Walker Issue]. This certificate expires when [Smelting Fire Issue] and [Swift Walker Issue] ends.",
-    "decoDesc": "A weapon exchange certificate from Endfield. Anyone, even non-Endfielders, can use this certificate and apply for support from the Endfield Arsenal.",
-    "obtainWays": [
-      "Acquisition Center: Bundles"
     ]
   },
   "item_ticketweaponbox_ten_1_lt": {

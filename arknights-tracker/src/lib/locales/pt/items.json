@@ -10845,25 +10845,6 @@
       "Recompensa: Eventos"
     ]
   },
-  "item_ticketgacha_joint_single_lt_1_2_2": {
-    "name": "Permissão para CT Momento Brilhante",
-    "type": "Item de Valor STL",
-    "desc": "Um certificado da Endfield Industries com tempo limitado. Use-o para realizar 1 caça de talentos na Caça de Talentos Especial [Festival do Brilhantismo]. Esse certificado irá expirar quando a Caça de Talentos Especial [Festival do Brilhantismo] terminar.",
-    "decoDesc": "Uma permissão especial de RH para operadores de caça de talentos que atendem a diversos requisitos específicos. Considerando a urgência desta solicitação, essa permissão inevitavelmente expirará após um determinado prazo.",
-    "obtainWays": [
-      "Centro de Aquisições: Pacotes",
-      "Centro de Aquisições: Troca de Cotas do CAI"
-    ]
-  },
-  "item_ticketgacha_joint_ten_lt_1_2_2": {
-    "name": "Permissão 10× Momento Brilhante",
-    "type": "Item de Valor STL",
-    "desc": "Um certificado da Endfield Industries com tempo limitado. Use-o para realizar 10 × caça de talentos na Caça de Talentos Especial [Festival do Brilhantismo]. Esse certificado irá expirar quando a Caça de Talentos Especial [Festival do Brilhantismo] terminar.",
-    "decoDesc": "Uma permissão especial de RH para operadores de caça de talentos que atendem a diversos requisitos específicos. Considerando a urgência desta solicitação, essa permissão inevitavelmente expirará após um determinado prazo. OBSERVAÇÃO: Os operadores de RH passaram semanas inteiras preparando esta autorização. Use-a com sabedoria.",
-    "obtainWays": [
-      "Centro de Aquisições: Pacotes"
-    ]
-  },
   "item_ticketgacha_special_single": {
     "name": "Permissão para CT Privilegiada",
     "type": "Item de Valor",
@@ -10884,138 +10865,6 @@
       "Recompensa: Eventos"
     ]
   },
-  "item_ticketgacha_special_single_lt_1_0_1": {
-    "name": "Permissão para CT do Andarilho de Fogo",
-    "type": "Item de Valor STL",
-    "desc": "Um certificado da Endfield Industries com tempo limitado. Use-o para realizar 1 caça de talentos na Caça de Talentos Privilegiada [Cicatrizes da Forja]. Esse certificado irá expirar quando a Caça de Talentos Privilegiada [Cicatrizes da Forja] terminar.",
-    "decoDesc": "Uma permissão especial de RH para operadores de caça de talentos que atendem a diversos requisitos específicos. Considerando a urgência desta solicitação, essa permissão inevitavelmente expirará após um determinado prazo.",
-    "obtainWays": [
-      "Centro de Aquisições: Pacotes",
-      "Centro de Aquisições: Negociação do CAI"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_0_2": {
-    "name": "Permissão para CT de Esplendor Espectral",
-    "type": "Item de Valor STL",
-    "desc": "Um certificado da Endfield Industries com tempo limitado. Use-o para realizar 1 caça de talentos na Caça de Talentos Privilegiada [Tons da Paixão]. Esse certificado irá expirar quando a Caça de Talentos Privilegiada [Tons da Paixão] terminar.",
-    "decoDesc": "Uma permissão especial de RH para operadores de caça de talentos que atendem a diversos requisitos específicos. Considerando a urgência desta solicitação, essa permissão inevitavelmente expirará após um determinado prazo.",
-    "obtainWays": [
-      "Centro de Aquisições: Pacotes",
-      "Centro de Aquisições: Negociação do CAI"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_0_3": {
-    "name": "Permissão para CT de Expresso Mensageiro",
-    "type": "Item de Valor STL",
-    "desc": "Um certificado da Endfield Industries com tempo limitado. Use-o para realizar 1 caça de talentos na Caça de Talentos Privilegiada [A Mensageira Flutuante]. Esse certificado irá expirar quando a Caça de Talentos Privilegiada [A Mensageira Flutuante] terminar.",
-    "decoDesc": "Uma permissão especial de RH para operadores de caça de talentos que atendem a diversos requisitos específicos. Considerando a urgência desta solicitação, essa permissão inevitavelmente expirará após um determinado prazo.",
-    "obtainWays": [
-      "Centro de Aquisições: Pacotes",
-      "Centro de Aquisições: Negociação do CAI"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_1_1": {
-    "name": "Permissão para CT Fluxo Suave por Qingbo",
-    "type": "Item de Valor STL",
-    "desc": "Um certificado da Endfield Industries com tempo limitado. Use-o para realizar 1 caça de talentos na Caça de Talentos Privilegiada [Filha do Rio]. Esse certificado irá expirar quando a Caça de Talentos Privilegiada [Filha do Rio] terminar.",
-    "decoDesc": "Uma permissão especial de RH para operadores de caça de talentos que atendem a diversos requisitos específicos. Considerando a urgência desta solicitação, essa permissão inevitavelmente expirará após um determinado prazo.",
-    "obtainWays": [
-      "Centro de Aquisições: Pacotes",
-      "Centro de Aquisições: Negociação do CAI"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_1_2": {
-    "name": "Permissão para CT Pérola da Matilha",
-    "type": "Item de Valor STL",
-    "desc": "Um certificado da Endfield Industries com tempo limitado. Use-o para realizar 1 caça de talentos na Caça de Talentos Privilegiada [Pérola do Lobo]. Esse certificado irá expirar quando a Caça de Talentos Privilegiada [Pérola do Lobo] terminar.",
-    "decoDesc": "Uma permissão especial de RH para operadores de caça de talentos que atendem a diversos requisitos específicos. Considerando a urgência desta solicitação, essa permissão inevitavelmente expirará após um determinado prazo.",
-    "obtainWays": [
-      "Centro de Aquisições: Pacotes",
-      "Centro de Aquisições: Negociação do CAI"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_2_1": {
-    "name": "Permissão para CT Tempestade Verdejante",
-    "type": "Item de Valor STL",
-    "desc": "Um certificado da Endfield Industries com tempo limitado. Use-o para realizar 1 caça de talentos na Caça de Talentos Privilegiada [Trovão da Renovação]. Esse certificado irá expirar quando a Caça de Talentos Privilegiada [Trovão da Renovação] terminar.",
-    "decoDesc": "Uma permissão especial de RH para operadores de caça de talentos que atendem a diversos requisitos específicos. Considerando a urgência desta solicitação, essa permissão inevitavelmente expirará após um determinado prazo.",
-    "obtainWays": [
-      "Centro de Aquisições: Pacotes",
-      "Centro de Aquisições: Troca de Cotas do CAI"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_3_1": {
-    "name": "Permissão para CT de Uma Com Seus Punhos",
-    "type": "Item de Valor STL",
-    "desc": "Um certificado da Endfield Industries com tempo limitado. Use para realizar 1 caça de talentos em Caça de Talentos Privilegiada [Punhos Sem Remorsos]. Esse certificado irá expirar quando a Caça de Talentos Privilegiada [Punhos Sem Remorsos] terminar.",
-    "decoDesc": "Uma permissão especial de RH para operadores de caça de talentos que atendem a diversos requisitos específicos. Considerando a urgência dessa solicitação, essa permissão inevitavelmente expirará após um determinado prazo.",
-    "obtainWays": [
-      "Centro de Aquisições: Pacotes"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_3_2": {
-    "name": "Permissão para CT Noturno do Pacificador",
-    "type": "Item de Valor STL",
-    "desc": "Um certificado da Endfield Industries com tempo limitado. Use para realizar 1 caça de talentos em Caça de Talentos Privilegiada [Expurgador de Pecados]. Esse certificado irá expirar quando a Caça de Talentos Privilegiada [Expurgador de Pecados] terminar.",
-    "decoDesc": "Uma permissão especial de RH para operadores de caça de talentos que atendem a diversos requisitos específicos. Considerando a urgência dessa solicitação, essa permissão inevitavelmente expirará após um determinado prazo.",
-    "obtainWays": [
-      "Centro de Aquisições: Pacotes"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_4_1": {
-    "name": "Permissão para CT Olhe para a Fenda ao Norte",
-    "type": "Item de Valor STL",
-    "desc": "Um certificado da Endfield Industries com tempo limitado. Use-o para realizar 1 caça de talentos na Caça de Talentos Privilegiada [À Beira do Abismo, Eis que Vigia o Norte]. Este certificado irá expirar quando a Caça de Talentos Privilegiada [À Beira do Abismo, Eis que Vigia o Norte] terminar.",
-    "decoDesc": "Uma permissão especial de RH para operadores de caça de talentos que atendem a diversos requisitos específicos. Considerando a urgência dessa solicitação, essa permissão inevitavelmente expirará após um determinado prazo.",
-    "obtainWays": [
-      "Centro de Aquisições: Pacotes"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_4_2": {
-    "name": "Permissão para CT Estrela do Alvorecer Deslumbrante",
-    "type": "Item de Valor STL",
-    "desc": "Um certificado da Endfield Industries com tempo limitado. Use-o para realizar 1 caça de talentos na Caça de Talentos Privilegiada [Bom Dia da Sua Estrela do Alvorecer]. Esse certificado irá expirar quando a Caça de Talentos Privilegiada [Bom Dia da Sua Estrela do Alvorecer] terminar.",
-    "decoDesc": "Uma permissão especial de RH para operadores de caça de talentos que atendem a diversos requisitos específicos. Considerando a urgência dessa solicitação, essa permissão inevitavelmente expirará após um determinado prazo.",
-    "obtainWays": [
-      "Centro de Aquisições: Pacotes"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_5_1": {
-    "name": "Permissão para CT Ponta de Ferro Emplumada",
-    "type": "Item de Valor STL",
-    "desc": "Um certificado da Endfield Industries com tempo limitado. Use-o para realizar 1 caça de talentos na Caça de Talentos Privilegiada [Caçada de Inverno]. Este certificado expirará quando a Caça de Talentos Privilegiada [Caçada de Inverno] terminar.",
-    "decoDesc": "Uma permissão de RH especial para recrutar operadores que atendem a diversos requisitos específicos. Considerando a urgência dessa solicitação, essa permissão inevitavelmente expirará após um determinado prazo.",
-    "obtainWays": [
-      "Centro de Aquisições: Pacotes"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_6_1": {
-    "name": "Permissão para CT Restauração do Espírito",
-    "type": "Item de Valor STL",
-    "desc": "Um certificado da Endfield Industries com tempo limitado. Use isso para realizar 1 caça de talentos na Caça de Talentos Privilegiada [Rejuvenescimento]. Este certificado expirará quando a Caça de Talentos Privilegiada [Rejuvenescimento] terminar.",
-    "decoDesc": "Uma permissão de RH especial para a caça de talentos de operadores que atendem a diversos requisitos específicos. Considerando a urgência dessa solicitação, essa permissão inevitavelmente expirará após um determinado prazo.",
-    "obtainWays": [
-      "Centro de Aquisições: Pacotes"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_6_2": {
-    "name": "Permissão para CT As Estrelas Estão Comigo",
-    "type": "Item de Valor STL",
-    "desc": "Um certificado da Endfield Industries com tempo limitado. Use isso para realizar 1 caça de talentos na Caça de Talentos Privilegiada [O Aconchego do Lar Chama a Estrela]. Este certificado irá expirar quando a Caça de Talentos Privilegiada [O Aconchego do Lar Chama a Estrela] terminar.",
-    "decoDesc": "Uma permissão de RH especial para a caça de talentos de operadores que atendem a diversos requisitos específicos. Considerando a urgência dessa solicitação, essa permissão inevitavelmente expirará após um determinado prazo.",
-    "obtainWays": [
-      "Centro de Aquisições: Pacotes"
-    ]
-  },
-  "item_ticketgacha_special_single_lt_1_7_1": {
-    "name": "Permissão para CT Garra Selvagem Errante",
-    "type": "Item de Valor STL",
-    "desc": "Um certificado da Endfield Industries com tempo limitado. Use-o para realizar 1 caça de talentos na Caça de Talentos Privilegiada [Bigorna, Mochila e Um Pote de Mel]. Este certificado expirará quando a Caça de Talentos Privilegiada [Bigorna, Mochila e Um Pote de Mel] terminar.",
-    "decoDesc": "Uma permissão de RH especial para a caça de talentos de operadores que atendem a diversos requisitos específicos. Considerando a urgência dessa solicitação, essa permissão inevitavelmente expirará após um determinado prazo.",
-    "obtainWays": [
-      "Centro de Aquisições: Pacotes"
-    ]
-  },
   "item_ticketgacha_special_ten": {
     "name": "Permissão para CT-10× Privilegiada",
     "type": "Item de Valor",
@@ -11023,96 +10872,6 @@
     "decoDesc": "Quando as histórias dos feitos heroicos do Endministrator se espalham para algum lugar, os Endfielders da Divisão de RH da Endfield ficam rapidamente sobrecarregados de trabalho. Quando a rotina agitada de horas extras acaba, novos rostos surgem na lista de operadores da Endfield.",
     "obtainWays": [
       "Exploração e Coleta"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_0_1": {
-    "name": "Permissão 10× do Andarilho de Fogo",
-    "type": "Item de Valor STL",
-    "desc": "Um certificado da Endfield Industries com tempo limitado. Use-o para realizar 10 × caças de talentos na Caça de Talentos Privilegiada [Cicatrizes da Forja]. Esse certificado irá expirar quando a Caça de Talentos Privilegiada [Cicatrizes da Forja] terminar.",
-    "decoDesc": "Uma permissão especial de RH para operadores de caça de talentos que atendem a diversos requisitos específicos. Considerando a urgência desta solicitação, essa permissão inevitavelmente expirará após um determinado prazo. OBSERVAÇÃO: Os operadores de RH passaram semanas inteiras preparando esta autorização. Use-a com sabedoria.",
-    "obtainWays": [
-      "Centro de Aquisições: Pacotes"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_0_2": {
-    "name": "Permissão 10× de Esplendor Espectral",
-    "type": "Item de Valor STL",
-    "desc": "Um certificado da Endfield Industries com tempo limitado. Use-o para realizar 10 × caça de talentos na Caça de Talentos Privilegiada [Tons da Paixão]. Esse certificado irá expirar quando a Caça de Talentos Privilegiada [Tons da Paixão] terminar.",
-    "decoDesc": "Uma permissão especial de RH para operadores de caça de talentos que atendem a diversos requisitos específicos. Considerando a urgência desta solicitação, essa permissão inevitavelmente expirará após um determinado prazo. OBSERVAÇÃO: Os operadores de RH passaram semanas inteiras preparando esta autorização. Use-a com sabedoria.",
-    "obtainWays": [
-      "Centro de Aquisições: Pacotes"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_0_3": {
-    "name": "Permissão 10× de Expresso Mensageiro",
-    "type": "Item de Valor STL",
-    "desc": "Um certificado da Endfield Industries com tempo limitado. Use-o para realizar 10 × caças de talentos na Caça de Talentos Privilegiada [A Mensageira Flutuante]. Esse certificado irá expirar quando a Caça de Talentos Privilegiada [A Mensageira Flutuante] terminar.",
-    "decoDesc": "Uma permissão especial de RH para operadores de caça de talentos que atendem a diversos requisitos específicos. Considerando a urgência desta solicitação, essa permissão inevitavelmente expirará após um determinado prazo. OBSERVAÇÃO: Os operadores de RH passaram semanas inteiras preparando esta autorização. Use-a com sabedoria.",
-    "obtainWays": [
-      "Centro de Aquisições: Pacotes"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_1_1": {
-    "name": "Permissão 10× Fluxo Suave por Qingbo",
-    "type": "Item de Valor STL",
-    "desc": "Um certificado da Endfield Industries com tempo limitado. Use-o para realizar 10 × caças de talentos na Caça de Talentos Privilegiada [Filha do Rio]. Esse certificado irá expirar quando a Caça de Talentos Privilegiada [Filha do Rio] terminar.",
-    "decoDesc": "Uma permissão especial de RH para operadores de caça de talentos que atendem a diversos requisitos específicos. Considerando a urgência desta solicitação, essa permissão inevitavelmente expirará após um determinado prazo. OBSERVAÇÃO: Os operadores de RH passaram semanas inteiras preparando esta autorização. Use-a com sabedoria.",
-    "obtainWays": [
-      "Centro de Aquisições: Pacotes"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_1_2": {
-    "name": "Permissão 10× Pérola da Matilha",
-    "type": "Item de Valor STL",
-    "desc": "Um certificado da Endfield Industries com tempo limitado. Use-o para realizar 10 × caças de talentos na Caça de Talentos Privilegiada [Pérola do Lobo]. Esse certificado irá expirar quando a Caça de Talentos Privilegiada [Pérola do Lobo] terminar.",
-    "decoDesc": "Uma permissão especial de RH para operadores de caça de talentos que atendem a diversos requisitos específicos. Considerando a urgência desta solicitação, essa permissão inevitavelmente expirará após um determinado prazo. OBSERVAÇÃO: Os operadores de RH passaram semanas inteiras preparando esta autorização. Use-a com sabedoria.",
-    "obtainWays": [
-      "Centro de Aquisições: Pacotes"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_2_1": {
-    "name": "Permissão 10× de Tempestade Verdejante",
-    "type": "Item de Valor STL",
-    "desc": "Um certificado da Endfield Industries com tempo limitado. Use-o para realizar 10 caças de talentos na Caça de Talentos Privilegiada [Trovão da Renovação]. Esse certificado irá expirar quando a Caça de Talentos Privilegiada [Trovão da Renovação] terminar.",
-    "decoDesc": "Uma permissão especial de RH para operadores de caça de talentos que atendem a diversos requisitos específicos. Considerando a urgência desta solicitação, essa permissão inevitavelmente expirará após um determinado prazo. OBSERVAÇÃO: Os operadores de RH passaram semanas inteiras preparando esta autorização. Use-a com sabedoria.",
-    "obtainWays": [
-      "Centro de Aquisições: Pacotes"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_3_1": {
-    "name": "Permissão 10× Uma Com Seus Punhos",
-    "type": "Item de Valor STL",
-    "desc": "Um certificado da Endfield Industries com tempo limitado. Use para realizar 10 × caça de talentos na Caça de Talentos Privilegiada [Punhos Sem Remorsos]. Esse certificado irá expirar quando a Caça de Talentos Privilegiada [Punhos Sem Remorsos] terminar.",
-    "decoDesc": "Uma permissão especial de RH para operadores de caça de talentos que atendem a diversos requisitos específicos. Considerando a urgência dessa solicitação, essa permissão inevitavelmente expirará após um determinado prazo. NOTA: os operadores de RH passaram semanas inteiras preparando esta permissão. Use-a com sabedoria.",
-    "obtainWays": [
-      "Centro de Aquisições: Pacotes"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_3_2": {
-    "name": "Permissão 10× Noturno do Pacificador",
-    "type": "Item de Valor STL",
-    "desc": "Um certificado da Endfield Industries com tempo limitado. Use-o para realizar 10 × caça de talentos na Caça de Talentos Privilegiada [Expurgador de Pecados]. Esse certificado irá expirar quando a Caça de Talentos Privilegiada [Expurgador de Pecados] terminar.",
-    "decoDesc": "Uma permissão especial de RH para operadores de caça de talentos que atendem a diversos requisitos específicos. Considerando a urgência dessa solicitação, essa permissão inevitavelmente expirará após um determinado prazo. NOTA: os operadores de RH passaram semanas inteiras preparando esta permissão. Use-a com sabedoria.",
-    "obtainWays": [
-      "Centro de Aquisições: Pacotes"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_4_1": {
-    "name": "Permissão 10× Olhe para a Fenda ao Norte",
-    "type": "Item de Valor STL",
-    "desc": "Um certificado da Endfield Industries com tempo limitado. Use-o para realizar 10 × caça de talentos na Caça de Talentos Privilegiada [À Beira do Abismo, Eis que Vigia o Norte]. Este certificado irá expirar quando a Caça de Talentos Privilegiada [À Beira do Abismo, Eis que Vigia o Norte] terminar.",
-    "decoDesc": "Uma permissão especial de RH para operadores de caça de talentos que atendem a diversos requisitos específicos. Considerando a urgência dessa solicitação, essa permissão inevitavelmente expirará após um determinado prazo. NOTA: os operadores de RH passaram semanas inteiras preparando esta permissão. Use-a com sabedoria.",
-    "obtainWays": [
-      "Centro de Aquisições: Pacotes"
-    ]
-  },
-  "item_ticketgacha_special_ten_lt_1_4_2": {
-    "name": "Permissão 10× Estrela do Alvorecer Deslumbrante",
-    "type": "Item de Valor STL",
-    "desc": "Um certificado da Endfield Industries com tempo limitado. Use-o para realizar 10× caça de talentos na Caça de Talentos Privilegiada [Bom Dia da Sua Estrela do Alvorecer]. Esse certificado irá expirar quando a Caça de Talentos Privilegiada [Bom Dia da Sua Estrela do Alvorecer] terminar.",
-    "decoDesc": "Uma permissão especial de RH para operadores de caça de talentos que atendem a diversos requisitos específicos. Considerando a urgência dessa solicitação, essa permissão inevitavelmente expirará após um determinado prazo. NOTA: os operadores de RH passaram semanas inteiras preparando esta permissão. Use-a com sabedoria.",
-    "obtainWays": [
-      "Centro de Aquisições: Pacotes"
     ]
   },
   "item_ticketgacha_standard_single": {
@@ -11131,15 +10890,6 @@
     "decoDesc": "Um certificado de troca de armas da Endfield. Qualquer pessoa, até mesmo não Endfielders, pode usar esse certificado e solicitar apoio do Arsenal da Endfield.",
     "obtainWays": [
       "Recompensa: Eventos"
-    ]
-  },
-  "item_ticketgacha_weaponbox_lt_1_2_2": {
-    "name": "Certificado de Distribuição Chama aos Ventos",
-    "type": "Item de Valor STL",
-    "desc": "Um certificado da Endfield Industries por tempo limitado. Use-o para realizar 1 rodada de distribuição na [Distribuição Fogo Fundente] ou [Distribuição Caminhante Veloz]. Esse certificado expira quando a [Distribuição Fogo Fundente] e a [Distribuição Caminhante Veloz] terminam.",
-    "decoDesc": "Um certificado de troca de armas da Endfield. Qualquer pessoa, até mesmo não Endfielders, pode usar esse certificado e solicitar apoio do Arsenal da Endfield.",
-    "obtainWays": [
-      "Centro de Aquisições: Pacotes"
     ]
   },
   "item_ticketweaponbox_ten_1_lt": {
