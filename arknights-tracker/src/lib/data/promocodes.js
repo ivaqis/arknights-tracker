@@ -101,5 +101,16 @@ export const promocodes = [
         condition: null,
         endTime: "2026-12-31 10:59:00",
         url: "https://www.reddit.com/r/Endfield/comments/1xowlbb/new_redemption_code_akegachagaming/"
+    },
+    {
+        code: "ZWS4UNNDPZ2C4XNM",
+        rewards: [
+            { id: "item_gold", count: 5000 },
+            { id: "item_expcard_stage1_mid", count: 10 }
+        ],
+        startTime: "2026-12-23 11:00:00",
+        condition: null,
+        endTime: "2027-01-03 18:59:00",
+        url: ""
     }
 ];

@@ -2552,7 +2552,7 @@ export const rawEvents: GenericEventData[] = [
         endTime: "2027-01-06 17:00:00",
         endTimeAsia: "2027-01-07 04:00:00",
         icon: "ev9-v1.7.webp",
-        url: "",
+        url: "https://x.com/AKEndfield/status/2135223812010447270?s=20",
         color: "#EA4B44",
         layer: 6,
         type: "inGame",
