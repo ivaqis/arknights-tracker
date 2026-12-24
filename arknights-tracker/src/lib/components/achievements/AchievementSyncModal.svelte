@@ -2,7 +2,7 @@
     import { createEventDispatcher } from 'svelte';
     import { t } from '$lib/i18n';
     import { user } from '$lib/stores/cloudStore';
-    import { getUserProfile } from '$lib/api';
+    import { getUserProfile } from '$lib/api/profile/profileApi';
     import { syncAchievementsFromProfile, achievementStore } from '$lib/stores/achievementStore';
     import { addNotification } from '$lib/stores/notifications';
     import { getServerLabel } from '$lib/utils/profileUtils';
@@ -84,22 +84,22 @@
 </script>
 
 <Modal {isOpen} on:close={close}>
-    <div class="bg-white dark:bg-[#383838] border border-gray-200 dark:border-[#444444] rounded-2xl p-6 md:p-8 w-full max-w-lg shadow-2xl relative">
+    <div class="bg-surface border border-line rounded-2xl p-6 md:p-8 w-full max-w-lg shadow-2xl relative">
         <button
             on:click={close}
-            class="absolute top-4 right-4 text-gray-400 dark:text-gray-400 hover:text-gray-600 dark:hover:text-white transition-colors"
+            class="absolute top-4 right-4 text-muted hover:text-gray-600 dark:hover:text-white transition-colors"
         >
             <Icon name="close" class="w-6 h-6" />
         </button>
 
-        <h3 class="text-2xl font-bold dark:text-white text-gray-900 mb-6 font-sdk">
+        <h3 class="text-2xl font-bold text-primary mb-6 font-sdk">
             {$t('achievements.syncModalTitle')}
         </h3>
 
         {#if !$user}
-            <div class="bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 px-4 py-3 rounded-xl flex items-center gap-3.5">
+            <div class="bg-surface-hover/50 border border-line px-4 py-3 rounded-xl flex items-center gap-3.5">
                 <Icon name="info" class="w-5 h-5 text-[#FFE145] shrink-0" />
-                <div class="text-xs text-gray-600 dark:text-gray-300 leading-normal">
+                <div class="text-xs text-secondary leading-normal">
                     {$t('achievements.notLoggedInDesc')}
                     <a href="/profile" on:click={close} class="text-yellow-600 dark:text-[#FFE145] hover:underline block font-bold mt-0.5">
                         {$t('leaderboard.not_synced_btn')} &rarr;
@@ -111,9 +111,9 @@
                 <div class="w-7 h-7 border-2 border-[#FFE145] border-t-transparent rounded-full animate-spin"></div>
             </div>
         {:else if !profileData || accounts.length === 0}
-            <div class="bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 px-4 py-3 rounded-xl flex items-center gap-3.5">
+            <div class="bg-surface-hover/50 border border-line px-4 py-3 rounded-xl flex items-center gap-3.5">
                 <Icon name="info" class="w-5 h-5 text-[#FFE145] shrink-0" />
-                <div class="text-xs text-gray-600 dark:text-gray-300 leading-normal">
+                <div class="text-xs text-secondary leading-normal">
                     {$t('achievements.noAccountsDesc')}
                     <a href="/profile" on:click={close} class="text-yellow-600 dark:text-[#FFE145] hover:underline block font-bold mt-0.5">
                         {$t('leaderboard.not_synced_btn')} &rarr;
@@ -122,7 +122,7 @@
             </div>
         {:else}
             <div class="flex flex-col gap-3">
-                <span class="text-sm font-bold text-gray-900 dark:text-white font-sdk">
+                <span class="text-sm font-bold text-primary font-sdk">
                     {$t('achievements.selectAccount')}
                 </span>
 
@@ -136,9 +136,9 @@
                         <button
                             type="button"
                             on:click={() => (selectedGameUid = acc.game_uid)}
-                            class="group relative flex items-center justify-between m-0.5 p-3.5 bg-gray-50 dark:bg-white/5 border {isSelected
+                            class="group relative flex items-center justify-between m-0.5 p-3.5 bg-surface-hover/50 border {isSelected
                                 ? 'border-[#FFE145] ring-1 ring-[#FFE145]'
-                                : 'border-gray-200 dark:border-[#444444] hover:border-gray-300 dark:hover:border-gray-500'} hover:shadow-sm transition-all text-left rounded-xl overflow-hidden cursor-pointer"
+                                : 'border-line hover:border-gray-300 dark:hover:border-gray-500'} hover:shadow-sm transition-all text-left rounded-xl overflow-hidden cursor-pointer"
                         >
                             <div class="flex items-center gap-3 min-w-0">
                                 <div
@@ -153,15 +153,15 @@
 
                                 <div class="flex flex-col min-w-0">
                                     <div class="flex items-center gap-2">
-                                        <span class="text-sm font-bold truncate text-gray-900 dark:text-white font-sdk">
+                                        <span class="text-sm font-bold truncate text-primary font-sdk">
                                             {accName}
                                         </span>
-                                        <span class="text-xs font-medium text-gray-500 dark:text-gray-400 font-nums">
+                                        <span class="text-xs font-medium text-secondary font-nums">
                                             Lv.{accLevel}
                                         </span>
                                     </div>
-                                    <div class="flex items-center gap-2 text-xs text-gray-500 dark:text-[#B7B6B3]">
-                                        <span class="bg-gray-200 dark:bg-white/10 text-gray-600 dark:text-white text-[10px] px-2 py-0.5 rounded-full font-medium">
+                                    <div class="flex items-center gap-2 text-xs text-secondary">
+                                        <span class="bg-surface-hover text-gray-600 dark:text-white text-[10px] px-2 py-0.5 rounded-full font-medium">
                                             {accServer}
                                         </span>
                                         <span>&bull;</span>

@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
   import { createEventDispatcher } from "svelte";
   import { t } from "$lib/i18n";
   
@@ -17,10 +17,10 @@
 
 <Modal {isOpen} on:close={onClose}>
   <div
-    class="relative bg-white rounded-2xl dark:bg-[#383838] dark:border-[#444444] p-6 md:p-8 w-[calc(100vw-2rem)] md:w-full max-w-3xl shadow-2xl border border-gray-100 flex flex-col max-h-[90vh]"
+    class="relative bg-surface rounded-2xl p-6 md:p-8 w-[calc(100vw-2rem)] md:w-full max-w-3xl shadow-2xl border border-line-subtle flex flex-col max-h-[90vh]"
   >
-    <div class="flex justify-between items-center mb-6 shrink-0 border-b border-gray-100 dark:border-[#444444] pb-4">
-      <h3 class="text-2xl font-bold font-sdk dark:text-[#FDFDFD] text-[#21272C]">
+    <div class="flex justify-between items-center mb-6 shrink-0 border-b border-line-subtle pb-4">
+      <h3 class="text-2xl font-bold font-sdk text-primary">
         {$t("privacy.title")}
       </h3>
       <button 
@@ -31,32 +31,32 @@
       </button>
     </div>
 
-    <div class="overflow-y-auto custom-scrollbar pr-3 space-y-6 text-sm dark:text-[#B7B6B3] text-gray-600 leading-relaxed flex-1">
+    <div class="overflow-y-auto custom-scrollbar pr-3 space-y-6 text-sm text-secondary leading-relaxed flex-1">
       <section>
-        <h4 class="text-base font-bold text-gray-900 dark:text-[#E0E0E0] mb-2">{$t("privacy.analytics_title")}</h4>
+        <h4 class="text-base font-bold text-primary mb-2">{$t("privacy.analytics_title")}</h4>
         <p>{$t("privacy.analytics_text1")}</p>
         <p class="mt-2">{$t("privacy.analytics_text2")}</p>
       </section>
 
       <section>
-        <h4 class="text-base font-bold text-gray-900 dark:text-[#E0E0E0] mb-2">{$t("privacy.tracker_title")}</h4>
+        <h4 class="text-base font-bold text-primary mb-2">{$t("privacy.tracker_title")}</h4>
         <p>{$t("privacy.tracker_text1")}</p>
         <p class="mt-2">{$t("privacy.tracker_text2")}</p>
       </section>
 
       <section>
-        <h4 class="text-base font-bold text-gray-900 dark:text-[#E0E0E0] mb-2">{$t("privacy.global_title")}</h4>
+        <h4 class="text-base font-bold text-primary mb-2">{$t("privacy.global_title")}</h4>
         <p>{$t("privacy.global_text")}</p>
       </section>
 
       <section>
-        <h4 class="text-base font-bold text-gray-900 dark:text-[#E0E0E0] mb-2">{$t("privacy.cloud_title")}</h4>
+        <h4 class="text-base font-bold text-primary mb-2">{$t("privacy.cloud_title")}</h4>
         <p>{$t("privacy.cloud_text1")}</p>
         <p class="mt-2">{$t("privacy.cloud_text2")}</p>
       </section>
     </div>
 
-    <div class="mt-6 pt-4 flex justify-end shrink-0 border-t border-gray-100 dark:border-[#444444]">
+    <div class="mt-6 pt-4 flex justify-end shrink-0 border-t border-line-subtle">
       <div class="w-auto min-w-[120px]">
         <Button variant="round" color="gray" onClick={onClose}>
           {$t("privacy.close")}

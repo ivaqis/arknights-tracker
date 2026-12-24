@@ -1,13 +1,13 @@
-<script>
+<script lang="ts">
     import { t } from "$lib/i18n";
     import { currentLocale, currentUiLocale, normalizeLocale } from "$lib/stores/locale";
-    import { enemies, enemyVariantMap } from "$lib/data/enemies.js";
-    import { enemyVariants } from "$lib/data/enemyVariants.js";
-    import { changelogData } from "$lib/data/versions.js";
+    import { enemies, enemyVariantMap } from "$lib/data/enemies";
+    import { enemyVariants } from "$lib/data/enemyVariants";
+    import { changelogData } from "$lib/data/versions";
     import { getRarityColor } from "$lib/utils/colorUtils";
     import { copyTableToClipboard, formatNumberForSelection as formatNumForSelection } from "$lib/utils/clipboardUtils";
     import { loadLocaleItem } from "$lib/utils/localeLoader";
-    import { getImagePath } from "$lib/utils/imageUtils.js";
+    import { getImagePath } from "$lib/utils/imageUtils";
     import { replaceState } from "$app/navigation";
 
     import Icon from "$lib/components/Icon.svelte";
@@ -21,8 +21,8 @@
     import TableModal from "$lib/components/modals/TableModal.svelte";
 
     export let id = "";
-    export let initialLevel = undefined;
-    export let initialVariant = undefined;
+    export let initialLevel: number | undefined = undefined;
+    export let initialVariant: string | undefined = undefined;
     export let showBackButton = true;
 
     $: mapping = enemyVariantMap[id];
@@ -44,7 +44,7 @@
         selectedStatVariant = initialVariant || mapping?.postfix || null;
     }
 
-    function selectStatVariant(postfix) {
+    function selectStatVariant(postfix: string | null) {
         selectedStatVariant = postfix;
         if (typeof window !== "undefined") {
             const url = new URL(window.location.href);
@@ -58,7 +58,7 @@
     }
 
     $: variantsList = enemyVariants[baseId] || [];
-    $: currentVariantIndex = variantsList.findIndex(v => v.id === selectedImageId);
+    $: currentVariantIndex = variantsList.findIndex((v: any) => v.id === selectedImageId);
 
     function prevVariant() {
         if (currentVariantIndex > 0) {
@@ -72,12 +72,12 @@
         }
     }
 
-    function tOrFallback(key, fallback) {
+    function tOrFallback(key: string, fallback: string) {
         const translated = $t(key);
         return translated === key ? fallback : translated;
     }
 
-    $: formatNumberForSelection = (num) => formatNumForSelection(num, $currentUiLocale);
+    $: formatNumberForSelection = (num: number) => formatNumForSelection(num, $currentUiLocale);
 
     let showImageZoom = false;
     let showStatsTable = false;
@@ -85,7 +85,7 @@
 
     $: enemyData = enemies[baseId] || {};
     $: statVariantsList = enemyData.variants || [];
-    $: activeVariantObj = statVariantsList.find(v => v.postfix === selectedStatVariant || v.id === selectedStatVariant);
+    $: activeVariantObj = statVariantsList.find((v: any) => v.postfix === selectedStatVariant || v.id === selectedStatVariant);
     $: activeStatData = activeVariantObj || enemyData;
 
     $: resistances = [
@@ -118,10 +118,10 @@
     $: currentHp = (activeStatData.hp || enemyData.hp) ? (activeStatData.hp || enemyData.hp)[level - 1] : 0;
     $: currentAtk = (activeStatData.atk || enemyData.atk) ? (activeStatData.atk || enemyData.atk)[level - 1] : 0;
     $: currentDef = (activeStatData.def || enemyData.def) ? (activeStatData.def || enemyData.def)[level - 1] : 0;
-    let enemyLocale = {};
+    let enemyLocale: any = {};
     $: loadEnemyData(baseId, $currentLocale);
 
-    async function loadEnemyData(targetId, lang) {
+    async function loadEnemyData(targetId: string, lang: string) {
         enemyLocale = await loadLocaleItem("enemies", targetId, lang);
     }
 
@@ -131,10 +131,10 @@
     $: rarityColor = getRarityColor(enemyData.rarity || 4);
     $: addedVersion = changelogData.find((v) => v.enemies?.includes(baseId))?.version || (enemies[baseId] ? "1.0" : null);
 
-    function getResColorClass(val) {
+    function getResColorClass(val: number) {
         const percent = Math.round(val * 100);
         if (percent > 100) return "text-green-500";
-        if (percent === 100) return "text-[#21272C] dark:text-[#FDFDFD]";
+        if (percent === 100) return "text-primary";
         if (percent <= 40) return "text-[#800020] dark:text-[#ff6b8b]";
         if (percent < 70) return "text-orange-500 dark:text-orange-400";
         return "text-amber-500 dark:text-amber-300";
@@ -157,16 +157,16 @@
     let shiftPressed = false;
     let targetLevel = level;
 
-    function handleKeydown(e) {
+    function handleKeydown(e: KeyboardEvent) {
         if (e.key === "Shift") shiftPressed = true;
     }
 
-    function handleKeyup(e) {
+    function handleKeyup(e: KeyboardEvent) {
         if (e.key === "Shift") shiftPressed = false;
     }
 
-    function handleInput(e) {
-        const val = parseInt(e.target.value);
+    function handleInput(e: Event) {
+        const val = parseInt((e.target as HTMLInputElement).value);
         if (shiftPressed) {
             const diff = val - level;
             if (Math.abs(diff) >= 5) {
@@ -238,8 +238,8 @@
         
         <div class="col-span-1 {showBackButton ? 'xl:col-span-7' : 'w-full'} flex flex-col gap-6">
             
-            <div class="bg-white dark:bg-[#2b2b2b] rounded-3xl flex flex-col overflow-hidden border border-gray-200 dark:border-[#444] transition-colors {showBackButton ? 'min-w-[400px]' : ''}">
-                <div class="relative min-h-[210px] flex p-6 overflow-hidden bg-white dark:bg-[#2b2b2b]">
+            <div class="bg-surface-alt rounded-3xl flex flex-col overflow-hidden border border-line transition-colors {showBackButton ? 'min-w-[400px]' : ''}">
+                <div class="relative min-h-[210px] flex p-6 overflow-hidden bg-surface-alt">
                     <div class="pointer-events-none absolute inset-0 z-0 pointer-events-none card-gradient" style="--rarity-color: {rarityColor};"></div>
 
                     <button
@@ -286,7 +286,7 @@
                     {/if}
 
                     <div class="relative z-20 flex flex-col gap-3 h-full w-[65%]">
-                        <h1 class="font-sdk text-3xl md:text-4xl font-bold text-[#21272C] dark:text-[#FDFDFD] leading-tight drop-shadow-sm">
+                        <h1 class="font-sdk text-3xl md:text-4xl font-bold text-primary leading-tight drop-shadow-sm">
                             {enemyName}
                         </h1>
 
@@ -297,7 +297,7 @@
                                     on:click={() => selectStatVariant(null)}
                                     class="px-2.5 py-0.5 text-xs font-bold rounded-lg transition-all duration-200 cursor-pointer {selectedStatVariant === null
                                         ? 'bg-[#FACC15] text-black shadow-sm font-black'
-                                        : 'bg-black/5 hover:bg-black/10 dark:bg-white/10 dark:hover:bg-white/15 text-gray-700 dark:text-gray-300'}"
+                                        : 'bg-black/5 hover:bg-black/10 dark:bg-white/10 dark:hover:bg-white/15 text-secondary'}"
                                 >
                                     {$t("stats.default")}
                                 </button>
@@ -307,7 +307,7 @@
                                         on:click={() => selectStatVariant(v.postfix)}
                                         class="px-2.5 py-0.5 text-xs font-bold rounded-lg transition-all duration-200 cursor-pointer {selectedStatVariant === v.postfix
                                             ? 'bg-[#FACC15] text-black shadow-sm font-black'
-                                            : 'bg-black/5 hover:bg-black/10 dark:bg-white/10 dark:hover:bg-white/15 text-gray-700 dark:text-gray-300'}"
+                                            : 'bg-black/5 hover:bg-black/10 dark:bg-white/10 dark:hover:bg-white/15 text-secondary'}"
                                     >
                                         {v.postfix}
                                     </button>
@@ -321,7 +321,7 @@
                                     <div class="w-9 h-9 rounded bg-[#21272C] flex items-center justify-center shadow-sm min-w-[35px]">
                                         <Icon name={enemyData.groupId.replace('wiki_group_monster_', '')} class="w-6 h-6 text-white" />
                                     </div>
-                                    <span class="text-[15px] font-bold text-[#21272C] dark:text-[#E4E4E4]">
+                                    <span class="text-[15px] font-bold text-primary">
                                         {$t(`enemiesGroups.${enemyData.groupId}`) || enemyData.groupId}
                                     </span>
                                 </div>
@@ -339,10 +339,10 @@
                                 <div class="w-9 h-9 rounded bg-[#8F8F8F] flex items-center justify-center shadow-sm">
                                     <Icon name="hp" class="w-5 h-5 text-white" />
                                 </div>
-                                <span class="text-[15px] font-bold text-[#21272C] dark:text-[#E4E4E4]">
+                                <span class="text-[15px] font-bold text-primary">
                                     {tOrFallback("stats.hp", "HP")}
                                 </span>
-                                <span class="text-3xl font-sdk font-bold text-[#21272C] dark:text-[#E4E4E4] leading-none ml-1 drop-shadow-sm"
+                                <span class="text-3xl font-sdk font-bold text-primary leading-none ml-1 drop-shadow-sm"
                                     style="text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);">
                                     {@html formatNumberForSelection(currentHp)}
                                 </span>
@@ -352,10 +352,10 @@
                                 <div class="w-9 h-9 rounded bg-[#8F8F8F] flex items-center justify-center shadow-sm">
                                     <Icon name="atk" class="w-5 h-5 text-white" />
                                 </div>
-                                <span class="text-[15px] font-bold text-[#21272C] dark:text-[#E4E4E4]">
+                                <span class="text-[15px] font-bold text-primary">
                                     {tOrFallback("stats.atk", "ATK")}
                                 </span>
-                                <span class="text-3xl font-sdk font-bold text-[#21272C] dark:text-[#E4E4E4] leading-none ml-1 drop-shadow-sm"
+                                <span class="text-3xl font-sdk font-bold text-primary leading-none ml-1 drop-shadow-sm"
                                     style="text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);">
                                     {@html formatNumberForSelection(currentAtk)}
                                 </span>
@@ -365,10 +365,10 @@
                                 <div class="w-9 h-9 rounded bg-[#8F8F8F] flex items-center justify-center shadow-sm">
                                     <Icon name="def" class="w-5 h-5 text-white" />
                                 </div>
-                                <span class="text-[15px] font-bold text-[#21272C] dark:text-[#E4E4E4]">
+                                <span class="text-[15px] font-bold text-primary">
                                     {tOrFallback("stats.def", "DEF")}
                                 </span>
-                                <span class="text-3xl font-sdk font-bold text-[#21272C] dark:text-[#E4E4E4] leading-none ml-1 drop-shadow-sm"
+                                <span class="text-3xl font-sdk font-bold text-primary leading-none ml-1 drop-shadow-sm"
                                     style="text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);">
                                     {@html formatNumberForSelection(currentDef)}
                                 </span>
@@ -377,24 +377,24 @@
                     </div>
                 </div>
 
-                <div class="px-6 pt-5 pb-5 bg-white dark:bg-[#383838] flex flex-col md:flex-row items-start md:items-center gap-5 md:gap-4 border-t border-gray-200 dark:border-[#444] transition-colors">
+                <div class="px-6 pt-5 pb-5 bg-surface flex flex-col md:flex-row items-start md:items-center gap-5 md:gap-4 border-t border-line transition-colors">
                     <div class="flex items-center gap-1 shrink-0 w-full md:w-auto justify-between md:justify-start">
                         <div class="flex items-center gap-1.5">
                             <div class="flex flex-col gap-1 shrink-0 h-full justify-center">
                                 <button
                                     on:click={setMaxAll}
-                                    class="text-[9px] font-bold px-2.5 py-[4px] bg-gray-200 dark:bg-[#4A4A4A] hover:bg-gray-300 dark:hover:bg-[#555] rounded text-gray-700 hover:text-black dark:text-gray-200 uppercase leading-none transition-colors border border-gray-200 dark:border-transparent shadow-sm cursor-pointer"
+                                    class="text-[9px] font-bold px-2.5 py-[4px] bg-surface-hover hover:bg-surface-hover rounded text-primary hover:text-primary uppercase leading-none transition-colors border border-gray-200 dark:border-transparent shadow-sm cursor-pointer"
                                     >MAX</button
                                 >
                                 <button
                                     on:click={setMinAll}
-                                    class="text-[9px] font-bold px-2.5 py-[4px] bg-gray-200 dark:bg-[#4A4A4A] hover:bg-gray-300 dark:hover:bg-[#555] rounded text-gray-700 hover:text-black dark:text-gray-200 uppercase leading-none transition-colors border border-gray-200 dark:border-transparent shadow-sm cursor-pointer"
+                                    class="text-[9px] font-bold px-2.5 py-[4px] bg-surface-hover hover:bg-surface-hover rounded text-primary hover:text-primary uppercase leading-none transition-colors border border-gray-200 dark:border-transparent shadow-sm cursor-pointer"
                                     >MIN</button
                                 >
                             </div>
-                            <div class="bg-gray-200 dark:bg-[#4A4A4A] rounded-md px-3 py-1.5 flex items-baseline gap-1 shadow-sm shrink-0 {level === 100 ? 'w-[95px]' : 'w-[75px]'}">
-                                <span class="text-[28px] font-bold text-[#21272C] dark:text-white font-nums leading-none">{level}</span>
-                                <span class="text-[11px] font-bold text-gray-500 dark:text-gray-300 uppercase tracking-widest">LV.</span>
+                            <div class="bg-surface-hover rounded-md px-3 py-1.5 flex items-baseline gap-1 shadow-sm shrink-0 {level === 100 ? 'w-[95px]' : 'w-[75px]'}">
+                                <span class="text-[28px] font-bold text-primary font-nums leading-none">{level}</span>
+                                <span class="text-[11px] font-bold text-secondary uppercase tracking-widest">LV.</span>
                             </div>
                         </div>
                     </div>
@@ -403,13 +403,13 @@
                             <input 
                                 type="range" min="1" max={maxLevel} step="1" value={targetLevel}
                                 on:input={handleInput}
-                                class="touch-none w-full h-2 bg-gray-200 dark:bg-[#2C2C2C] rounded-lg appearance-none cursor-pointer accent-[#F9B90C] outline-none"
+                                class="touch-none w-full h-2 bg-track rounded-lg appearance-none cursor-pointer accent-[#F9B90C] outline-none"
                             />
                         </div>
 
                         <button
                             on:click={() => (showStatsTable = true)}
-                            class="shrink-0 flex items-center gap-1.5 bg-gray-200 dark:bg-[#4A4A4A] hover:bg-gray-300 dark:hover:bg-[#555] px-4 py-2 rounded-md text-[13px] text-[#21272C] dark:text-gray-200 font-medium transition-colors shadow-sm cursor-pointer"
+                            class="shrink-0 flex items-center gap-1.5 bg-surface-hover hover:bg-surface-hover px-4 py-2 rounded-md text-[13px] text-primary font-medium transition-colors shadow-sm cursor-pointer"
                         >
                             <Icon name="table" class="w-4 h-4" />
                             <span>{tOrFallback("stats.table", "Table")}</span>
@@ -418,16 +418,15 @@
                 </div>
 
 
-                <div class="px-6 pb-6 bg-white dark:bg-[#383838] flex flex-col gap-3">
+                <div class="px-6 pb-6 bg-surface flex flex-col gap-3">
                     <div>
-                        <h2 class="text-xl font-bold text-[#21272C] dark:text-[#FDFDFD] font-sdk pb-2 mb-2">
+                        <h2 class="text-xl font-bold text-primary font-sdk pb-2 mb-2">
                             {tOrFallback("stats.vulnerable", "Vulnerability")}
                             <Tooltip
-                                text={$t("stats.enemiesResHint") ||
-                                    "Displays the coefficient of damage taken by the enemy according to the formula: Damage × Resistance (%). For example: 100% — no damage reduction, 50% — damage taken by the enemy is halved."}
+                                text={$t("stats.enemiesResHint")}
                             >
                                 <span
-                                    class="text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-400 mt-0.5 inline-flex items-center"
+                                    class="text-muted hover:text-gray-600 dark:hover:text-gray-400 mt-0.5 inline-flex items-center"
                                 >
                                     <Icon name="info" class="m-0.5 w-4 h-4" />
                                 </span>
@@ -438,7 +437,7 @@
                                 {@const resPercent = Math.round(res.val * 100)}
                                 {@const resLetter = resPercent >= 100 ? 'D' : (resPercent >= 70 ? 'C' : (resPercent > 40 ? 'B' : 'A'))}
                                 <div class="flex items-center gap-3">
-                                    <Icon name={res.locKey} class="w-8 h-8 text-gray-700 dark:text-gray-300 shrink-0" />
+                                    <Icon name={res.locKey} class="w-8 h-8 text-secondary shrink-0" />
                                     <div class="flex flex-col">
                                         <span class="text-[11px] text-gray-500 dark:text-[#A0A0A0] font-bold uppercase leading-none">
                                             {$t(`resitances.${res.locKey}`) || res.key}
@@ -461,12 +460,12 @@
 
                     {#if enemyAbilities.length > 0}
                         <div>
-                            <h2 class="text-xl font-bold text-[#21272C] dark:text-[#FDFDFD] font-sdk pb-2 mt-2">
+                            <h2 class="text-xl font-bold text-primary font-sdk pb-2 mt-2">
                                 {tOrFallback("stats.abilities", "Abilities")}
                             </h2>
                             <ul class="flex flex-col gap-2">
                                 {#each enemyAbilities as ability}
-                                    <li class="text-[14px] text-gray-700 dark:text-[#E0E0E0] leading-relaxed pl-4 relative before:content-[''] before:absolute before:left-0 before:top-2 before:w-1.5 before:h-1.5 before:bg-[#F9B90C] before:rounded-full">
+                                    <li class="text-[14px] text-primary leading-relaxed pl-4 relative before:content-[''] before:absolute before:left-0 before:top-2 before:w-1.5 before:h-1.5 before:bg-[#F9B90C] before:rounded-full">
                                         {ability}
                                     </li>
                                 {/each}
@@ -476,7 +475,7 @@
 
                     {#if enemyDescription}
                     <div>
-                        <div class="text-[14px] text-gray-700 dark:text-[#A0A0A0] whitespace-pre-wrap leading-relaxed border-t border-gray-100 dark:border-[#444] pt-2">
+                        <div class="text-[14px] text-gray-700 dark:text-[#A0A0A0] whitespace-pre-wrap leading-relaxed border-t border-line-subtle pt-2">
                             {enemyDescription}
                         </div>
                     </div>
@@ -486,7 +485,7 @@
                         <div class="flex justify-end pt-1">
                             <a
                                 href="/changelog?version={addedVersion}"
-                                class="text-xs text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors"
+                                class="text-xs text-muted hover:text-gray-600 dark:hover:text-gray-300 transition-colors"
                             >
                                 {$t("systemNames.addedInVersion", { version: addedVersion })}
                             </a>
@@ -495,16 +494,16 @@
                 </div>
             </div>
 
-            <div class="bg-white dark:bg-[#2b2b2b] p-6 rounded-3xl border border-gray-200 dark:border-[#444] flex flex-col gap-6 transition-colors">
+            <div class="bg-surface-alt p-6 rounded-3xl border border-line flex flex-col gap-6 transition-colors">
                 <div>
-                    <h2 class="text-2xl font-bold text-[#21272C] dark:text-[#FDFDFD] font-sdk border-b border-gray-100 dark:border-[#444] pb-3 mb-4">
+                    <h2 class="text-2xl font-bold text-primary font-sdk border-b border-line-subtle pb-3 mb-4">
                         {tOrFallback("stats.properties", "Properties")}
                     </h2>
                     <div class="grid grid-cols-2 md:grid-cols-3 gap-y-4 gap-x-6">
                         {#each advancedStats as stat}
                             <div class="flex flex-col">
                                 <span class="text-xs text-gray-500 dark:text-[#A0A0A0] font-bold uppercase">{stat.key}</span>
-                                <span class="text-lg font-bold text-[#21272C] dark:text-[#FDFDFD] truncate">{stat.val}</span>
+                                <span class="text-lg font-bold text-primary truncate">{stat.val}</span>
                             </div>
                         {/each}
                     </div>
@@ -513,10 +512,10 @@
         </div>
 
         <div class="col-span-1 {showBackButton ? 'xl:col-span-5' : 'w-full'} flex flex-col gap-6">
-            <div class="bg-white dark:bg-[#2b2b2b] p-6 rounded-3xl border border-gray-200 dark:border-[#444] flex flex-col gap-4 transition-colors">
+            <div class="bg-surface-alt p-6 rounded-3xl border border-line flex flex-col gap-4 transition-colors">
                 
-                <div class="flex flex-col border-b border-gray-100 dark:border-[#444] pb-3 gap-4">
-                    <h2 class="text-2xl font-bold text-[#21272C] dark:text-[#FDFDFD] font-sdk">
+                <div class="flex flex-col border-b border-line-subtle pb-3 gap-4">
+                    <h2 class="text-2xl font-bold text-primary font-sdk">
                         {tOrFallback("stats.drops", "Drops")}
                     </h2>
                 </div>
@@ -524,10 +523,10 @@
                 <div class="flex flex-wrap gap-2 pt-1">
                     {#if enemyData.drop && enemyData.drop.length > 0}
                         {#each enemyData.drop as dropId}
-                            <ItemCard item={{id: dropId}} hideAmount=true customPath="itemNames" linkToRecipe={true} />
+                            <ItemCard item={{id: dropId}} hideAmount={true} customPath="itemNames" linkToRecipe={true} />
                         {/each}
                     {:else}
-                        <div class="w-full text-center text-gray-500 dark:text-[#B7B6B3] text-sm py-4 italic">
+                        <div class="w-full text-center text-secondary text-sm py-4 italic">
                             {tOrFallback("emptyState.noData", "No data")}
                         </div>
                     {/if}
@@ -547,19 +546,19 @@
 >
     <table class="w-full text-center border-collapse">
         <thead
-            class="bg-gray-50 dark:bg-[#383838] font-bold sticky top-0 shadow-sm text-sm text-gray-600 dark:text-[#E4E4E4]"
+            class="bg-surface-header font-bold sticky top-0 shadow-sm text-sm text-secondary"
         >
             <tr>
-                <th class="py-3 px-4 border-b border-gray-200 dark:border-[#444]"
+                <th class="py-3 px-4 border-b border-line"
                     >{tOrFallback("stats.level", "Уровень")}</th
                 >
-                <th class="py-3 px-4 border-b border-gray-200 dark:border-[#444]"
+                <th class="py-3 px-4 border-b border-line"
                     >{tOrFallback("stats.hp", "HP")}</th
                 >
-                <th class="py-3 px-4 border-b border-gray-200 dark:border-[#444]"
+                <th class="py-3 px-4 border-b border-line"
                     >{tOrFallback("stats.atk", "ATK")}</th
                 >
-                <th class="py-3 px-4 border-b border-gray-200 dark:border-[#444]"
+                <th class="py-3 px-4 border-b border-line"
                     >{tOrFallback("stats.def", "DEF")}</th
                 >
             </tr>
@@ -569,24 +568,24 @@
         >
             {#each Array(maxLevel) as _, i}
                 <tr
-                    class="hover:bg-gray-100 dark:hover:bg-[#3d3d3d] transition-colors border-b border-gray-100 dark:border-[#333] even:bg-gray-50/50 dark:even:bg-[#383838]/50"
+                    class="hover:bg-surface-hover transition-colors even:bg-surface-input/50"
                 >
                     <td
-                        class="py-2 px-4 text-gray-500 dark:text-gray-400"
+                        class="py-2 px-4 text-secondary"
                         >{i + 1}</td
                     >
                     <td
-                        class="py-2 px-4 font-bold text-[#21272C] dark:text-white"
+                        class="py-2 px-4 font-bold text-primary"
                     >
                         {@html formatNumberForSelection((activeStatData.hp || enemyData.hp) ? (activeStatData.hp || enemyData.hp)[i] : 0)}
                     </td>
                     <td
-                        class="py-2 px-4 font-bold text-[#21272C] dark:text-white"
+                        class="py-2 px-4 font-bold text-primary"
                     >
                         {@html formatNumberForSelection((activeStatData.atk || enemyData.atk) ? (activeStatData.atk || enemyData.atk)[i] : 0)}
                     </td>
                     <td
-                        class="py-2 px-4 font-bold text-[#21272C] dark:text-white"
+                        class="py-2 px-4 font-bold text-primary"
                     >
                         {@html formatNumberForSelection((activeStatData.def || enemyData.def) ? (activeStatData.def || enemyData.def)[i] : 0)}
                     </td>
@@ -616,7 +615,7 @@
     :global(.dark) .card-gradient {
         background: linear-gradient(
             to right,
-            #383838 20%,
+            rgb(var(--color-bg-surface-alt)) 20%,
             var(--rarity-color) 100%
         );
         opacity: 0.85;

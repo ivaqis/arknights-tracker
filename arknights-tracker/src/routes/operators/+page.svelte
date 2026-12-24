@@ -22,7 +22,7 @@
     import GroupSelectorDropdown from "$lib/components/dataToolbarV2/groupDropdowns/GroupSelectorDropdown.svelte";
     import OperatorSortDropdown from "$lib/components/dataToolbarV2/sortDropdowns/OperatorSortDropdown.svelte";
     import Icon from "$lib/components/Icon.svelte";
-    import { characters } from "$lib/data/characters.js";
+    import { characters } from "$lib/data/characters";
     import { t } from "$lib/i18n";
     import { accountStore } from "$lib/stores/accounts";
     import type {
@@ -533,7 +533,7 @@
 <div class="max-w-[100%] max-h-[100%] justify-start min-h-screen">
 
     <div class="flex items-baseline flex-wrap gap-2 md:gap-3 mb-8 font-sdk">
-        <h1 class="text-3xl md:text-5xl tracking-wide text-[#21272C] dark:text-[#FDFDFD]">
+        <h1 class="text-3xl md:text-5xl tracking-wide text-primary">
             {$t("pages.operators")}
         </h1>
         <span class="text-gray-400 text-xl md:text-3xl font-normal">
@@ -589,7 +589,7 @@
         {#if filteredOperators.length === 0}
 
             <div
-                class="text-center py-20 text-gray-400 italic flex flex-col items-center justify-center bg-gray-50 dark:bg-[#2C2C2C] rounded-2xl border border-dashed border-gray-200 dark:border-[#444]"
+                class="text-center py-20 text-gray-400 italic flex flex-col items-center justify-center bg-surface-muted rounded-2xl border border-dashed border-line"
             >
                 <Icon name="noData" class="w-10 h-10 mb-3 opacity-30" />
                 <p class="text-sm font-medium">
@@ -605,7 +605,7 @@
 
                     <div class="flex items-center gap-2 mb-2">
 
-                        <h3 class="text-xl font-bold text-[#21272C] dark:text-[#E4E4E4] font-sdk pl-0.5">
+                        <h3 class="text-xl font-bold text-primary font-sdk pl-0.5">
                             {group.title}
                         </h3>
 
@@ -613,7 +613,7 @@
 
                             <Icon
                                 name="star"
-                                class="h-5 w-5 text-[#21272C] dark:text-[#E4E4E4]"
+                                class="h-5 w-5 text-primary"
                             />
 
                         {/if}

@@ -13,17 +13,17 @@ const ENEMY_SCALAR_KEYS = [
 export async function verifyDataIntegrity(vite) {
     const { items } = await vite.ssrLoadModule("/src/lib/data/items/items.ts");
     const { itemObtainIcons } = await vite.ssrLoadModule("/src/lib/data/items/itemObtainIcons.ts");
-    const { enemies, enemyVariantMap } = await vite.ssrLoadModule("/src/lib/data/enemies.js");
-    const { tags } = await vite.ssrLoadModule("/src/lib/data/contractTags.js");
-    const { banners } = await vite.ssrLoadModule("/src/lib/data/banners.js");
-    const { characters } = await vite.ssrLoadModule("/src/lib/data/characters.js");
-    const { weapons } = await vite.ssrLoadModule("/src/lib/data/weapons.js");
-    const { weaponRotations } = await vite.ssrLoadModule("/src/lib/data/weaponRotations.js");
-    const { changelogData } = await vite.ssrLoadModule("/src/lib/data/versions.js");
+    const { enemies, enemyVariantMap } = await vite.ssrLoadModule("/src/lib/data/enemies.ts");
+    const { tags } = await vite.ssrLoadModule("/src/lib/data/contractTags.ts");
+    const { banners } = await vite.ssrLoadModule("/src/lib/data/banners.ts");
+    const { characters } = await vite.ssrLoadModule("/src/lib/data/characters.ts");
+    const { weapons } = await vite.ssrLoadModule("/src/lib/data/weapons.ts");
+    const { weaponRotations } = await vite.ssrLoadModule("/src/lib/data/weaponRotations.ts");
+    const { changelogData } = await vite.ssrLoadModule("/src/lib/data/versions.ts");
     const { chests } = await vite.ssrLoadModule("/src/lib/data/items/chests.ts");
     const { achievements } = await vite.ssrLoadModule("/src/lib/data/achievements.ts");
     const { rawEvents } = await vite.ssrLoadModule("/src/lib/data/timeline.ts");
-    const { formatContractDescription } = await vite.ssrLoadModule("/src/lib/utils/richText.js");
+    const { formatContractDescription } = await vite.ssrLoadModule("/src/lib/utils/richText.ts");
 
     const enLocale = JSON.parse(fs.readFileSync("src/lib/locales/en.json", "utf8"));
     const ruLocale = JSON.parse(fs.readFileSync("src/lib/locales/ru.json", "utf8"));

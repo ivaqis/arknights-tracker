@@ -11,10 +11,10 @@ function existsImageUrl(url) {
 }
 
 export async function verifyStoragesAndAssets(vite) {
-    const { characters } = await vite.ssrLoadModule("/src/lib/data/characters.js");
-    const { weapons } = await vite.ssrLoadModule("/src/lib/data/weapons.js");
+    const { characters } = await vite.ssrLoadModule("/src/lib/data/characters.ts");
+    const { weapons } = await vite.ssrLoadModule("/src/lib/data/weapons.ts");
     const { characterStickers } = await vite.ssrLoadModule("/src/lib/data/characterStickers.ts");
-    const { enemies } = await vite.ssrLoadModule("/src/lib/data/enemies.js");
+    const { enemies } = await vite.ssrLoadModule("/src/lib/data/enemies.ts");
     const { buildings } = await vite.ssrLoadModule("/src/lib/data/buildings/buildings.ts");
     const { rawEvents } = await vite.ssrLoadModule("/src/lib/data/timeline.ts");
     const { getImagePath } = await vite.ssrLoadModule("/src/lib/utils/imageUtils.ts");

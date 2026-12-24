@@ -1,12 +1,12 @@
-<script>
+<script lang="ts">
     import TextParamBoxTemplate from "$lib/components/dataToolbarV2/paramBoxes/TextParamBoxTemplate.svelte";
     import Image from "$lib/components/Image.svelte";
     import { t } from "$lib/i18n";
 
-    export let styleMode;
+    export let styleMode: any;
 
-    export let paramId;
-    export let getLocaleFunc = (paramId) => $t(`itemNames.${paramId}`);
+    export let paramId: string;
+    export let getLocaleFunc: (paramId: string) => string = (paramId) => $t(`itemNames.${paramId}`);
 </script>
 
 <TextParamBoxTemplate styleMode={styleMode}>

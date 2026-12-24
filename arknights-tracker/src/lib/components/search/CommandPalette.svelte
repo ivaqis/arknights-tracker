@@ -362,13 +362,13 @@
         on:click={handleBackdropClick}
     >
         <div
-            class="w-full max-w-2xl bg-white dark:bg-[#252525] border border-gray-200 dark:border-[#3F3F3F] rounded-2xl shadow-2xl flex flex-col max-h-[82vh] overflow-hidden animate-in fade-in zoom-in-95 duration-150"
+            class="w-full max-w-2xl bg-surface-alt border border-gray-200 dark:border-[#3F3F3F] rounded-2xl shadow-2xl flex flex-col max-h-[82vh] overflow-hidden animate-in fade-in zoom-in-95 duration-150"
             role="dialog"
             aria-modal="true"
             tabindex="-1"
         >
-            <div class="p-3 md:p-4 border-b border-gray-200 dark:border-[#383838] flex items-center gap-3">
-                <div class="text-gray-400 dark:text-gray-500 shrink-0">
+            <div class="p-3 md:p-4 border-b border-line flex items-center gap-3">
+                <div class="text-muted shrink-0">
                     <Icon name="search" class="w-5 h-5" />
                 </div>
                 <input
@@ -376,7 +376,7 @@
                     bind:value={searchQuery}
                     type="text"
                     placeholder={$t("achievements.searchPlaceholder")}
-                    class="w-full bg-transparent border-none outline-none text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 text-base md:text-lg font-medium"
+                    class="w-full bg-transparent border-none outline-none text-primary placeholder-gray-400 dark:placeholder-gray-500 text-base md:text-lg font-medium"
                 />
                 {#if searchQuery}
                     <button
@@ -397,13 +397,13 @@
                 on:wheel={handleCategoryWheel}
                 on:pointerdown={handleCategoryPointerDown}
                 on:scroll={handleCategoryScroll}
-                class="px-2 pt-2 md:pb-1 pb-2 border-b border-gray-100 dark:border-[#323232] bg-gray-50/50 dark:bg-[#202020]/50 overflow-x-auto scrollbar-none flex gap-1.5 shrink-0"
+                class="px-2 pt-2 md:pb-1 pb-2 border-b border-gray-100 dark:border-[#323232] bg-surface-deep/50 overflow-x-auto scrollbar-none flex gap-1.5 shrink-0"
             >
                 {#each categories as cat}
                     <button
                         type="button"
                         data-category-id={cat}
-                        class="px-2.5 py-1 text-xs font-medium rounded-lg whitespace-nowrap transition-colors flex items-center gap-1.5 {selectedCategory === cat ? 'bg-[#FFE145] text-black shadow-sm' : 'bg-gray-100 dark:bg-[#303030] text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-[#3a3a3a]'}"
+                        class="px-2.5 py-1 text-xs select-none font-medium rounded-lg whitespace-nowrap transition-colors flex items-center gap-1.5 {selectedCategory === cat ? 'bg-[#FFE145] text-black shadow-sm' : 'bg-gray-100 dark:bg-[#303030] text-secondary hover:bg-gray-200 dark:hover:bg-[#3a3a3a]'}"
                         on:click={() => setCategory(cat)}
                     >
                         <Icon name={CATEGORY_ICONS[cat]} class="w-3.5 h-3.5" />
@@ -424,14 +424,14 @@
                             <button
                                 type="button"
                                 data-index={index}
-                                class="w-full text-left p-2.5 rounded-xl flex items-center justify-between gap-3 transition-colors {selectedIndex === index ? 'bg-[#FFE145]/15 dark:bg-[#FFE145]/10 border border-[#FFE145]/60 text-gray-900 dark:text-white shadow-sm' : 'hover:bg-gray-100/70 dark:hover:bg-[#2f2f2f] text-gray-800 dark:text-gray-200 border border-transparent'}"
+                                class="w-full text-left p-2.5 rounded-xl flex items-center justify-between gap-3 transition-colors {selectedIndex === index ? 'bg-[#FFE145]/15 dark:bg-[#FFE145]/10 border border-[#FFE145]/60 text-primary shadow-sm' : 'hover:bg-gray-100/70 dark:hover:bg-[#2f2f2f] text-primary border border-transparent'}"
                                 on:click={() => selectItem(item)}
                                 on:mousedown={(e) => handleItemMouseDown(e, item)}
                                 on:auxclick={(e) => handleItemAuxClick(e, item)}
                                 on:mouseenter={() => (selectedIndex = index)}
                             >
                                 <div class="flex items-center gap-3 min-w-0 flex-1">
-                                    <div class="w-10 h-10 rounded-lg bg-gray-100 dark:bg-[#323232] border border-gray-200 dark:border-[#404040] flex items-center justify-center shrink-0 overflow-hidden">
+                                    <div class="w-10 h-10 rounded-lg bg-surface-muted border border-line flex items-center justify-center shrink-0 overflow-hidden">
                                         {#if item.iconId}
                                             <Image id={item.iconId} variant={item.imageVariant || "operator-icon"} width={40} height={40} className="w-full h-full object-cover" />
                                         {:else}
@@ -453,21 +453,21 @@
                                                 </span>
                                             {/if}
                                             {#if item.badge}
-                                                <span class="text-[10px] font-bold px-1.5 rounded bg-gray-100 dark:bg-[#343434] text-gray-500 dark:text-gray-400 border border-gray-200 dark:border-[#444] shrink-0">
+                                                <span class="text-[10px] font-bold px-1.5 rounded bg-surface-muted text-secondary border border-line shrink-0">
                                                     {item.badge}
                                                 </span>
                                             {/if}
                                         </div>
                                         {#if item.matchedSnippet}
-                                            <div class="text-xs text-gray-500 dark:text-gray-400 line-clamp-2 md:line-clamp-1 mt-0.5 break-words">
+                                            <div class="text-xs text-secondary line-clamp-2 md:line-clamp-1 mt-0.5 break-words">
                                                 {@html item.matchedSnippet}
                                             </div>
                                         {/if}
                                     </div>
                                 </div>
 
-                                <div class="shrink-0 flex items-center gap-2 text-xs text-gray-400 dark:text-gray-500">
-                                    <span class="px-1.5 md:px-2 py-0.5 rounded bg-gray-100 dark:bg-[#323232] border border-gray-200 dark:border-[#404040] text-[10px] md:text-xs">
+                                <div class="shrink-0 flex items-center gap-2 text-xs text-muted">
+                                    <span class="px-1.5 md:px-2 py-0.5 rounded bg-surface-muted border border-line text-[10px] md:text-xs">
                                         {$t(item.categoryLabelKey)}
                                     </span>
                                     {#if isLinkItem(item)}
@@ -481,7 +481,7 @@
                             <div class="pt-2 pb-1 flex justify-center">
                                 <button
                                     type="button"
-                                    class="px-4 py-2 rounded-xl text-xs font-semibold bg-gray-100 hover:bg-gray-200 dark:bg-[#323232] dark:hover:bg-[#3d3d3d] text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-[#404040] transition-colors"
+                                    class="px-4 py-2 rounded-xl text-xs font-semibold bg-surface-muted hover:bg-surface-hover text-secondary border border-line transition-colors"
                                     on:click={handleLoadMore}
                                 >
                                     {$t("loadMore")}
@@ -489,12 +489,12 @@
                             </div>
                         {/if}
                     {:else}
-                        <div class="py-12 text-center text-gray-400 dark:text-gray-500 text-sm">
+                        <div class="py-12 text-center text-muted text-sm">
                             {$t("emptyState.noData")}
                         </div>
                     {/if}
                 {:else if recentItems.length > 0}
-                    <div class="px-2 py-1.5 flex items-center justify-between text-xs text-gray-400 dark:text-gray-500">
+                    <div class="px-2 py-1.5 flex items-center justify-between text-xs text-muted">
                         <span class="font-medium">{$t("page.banner.recent")}</span>
                         <button type="button" class="hover:underline" on:click={clearRecent}>
                             {$t("settings.account.clear")}
@@ -506,14 +506,14 @@
                         <button
                             type="button"
                             data-index={index}
-                            class="w-full text-left p-2.5 rounded-xl flex items-center justify-between gap-3 transition-colors {selectedIndex === index ? 'bg-[#FFE145]/15 dark:bg-[#FFE145]/10 border border-[#FFE145]/60 text-gray-900 dark:text-white shadow-sm' : 'hover:bg-gray-100/70 dark:hover:bg-[#2f2f2f] text-gray-800 dark:text-gray-200 border border-transparent'}"
+                            class="w-full text-left p-2.5 rounded-xl flex items-center justify-between gap-3 transition-colors {selectedIndex === index ? 'bg-[#FFE145]/15 dark:bg-[#FFE145]/10 border border-[#FFE145]/60 text-primary shadow-sm' : 'hover:bg-gray-100/70 dark:hover:bg-[#2f2f2f] text-primary border border-transparent'}"
                             on:click={() => selectItem(item)}
                             on:mousedown={(e) => handleItemMouseDown(e, item)}
                             on:auxclick={(e) => handleItemAuxClick(e, item)}
                             on:mouseenter={() => (selectedIndex = index)}
                         >
                             <div class="flex items-center gap-3 min-w-0 flex-1">
-                                <div class="w-9 h-9 rounded-lg bg-gray-100 dark:bg-[#323232] border border-gray-200 dark:border-[#404040] flex items-center justify-center shrink-0 overflow-hidden">
+                                <div class="w-9 h-9 rounded-lg bg-surface-muted border border-line flex items-center justify-center shrink-0 overflow-hidden">
                                     {#if item.iconId}
                                         <Image id={item.iconId} variant={item.imageVariant || "operator-icon"} width={36} height={36} className="w-full h-full object-cover" />
                                     {:else}
@@ -534,7 +534,7 @@
                                             </span>
                                         {/if}
                                         {#if item.badge}
-                                            <span class="text-[10px] font-bold px-1.5 rounded bg-gray-100 dark:bg-[#343434] text-gray-500 dark:text-gray-400 border border-gray-200 dark:border-[#444] shrink-0">
+                                            <span class="text-[10px] font-bold px-1.5 rounded bg-surface-muted text-secondary border border-line shrink-0">
                                                 {item.badge}
                                             </span>
                                         {/if}
@@ -542,8 +542,8 @@
                                 </div>
                             </div>
 
-                            <div class="shrink-0 flex items-center gap-2 text-xs text-gray-400 dark:text-gray-500">
-                                <span class="px-1.5 md:px-2 py-0.5 rounded bg-gray-100 dark:bg-[#323232] border border-gray-200 dark:border-[#404040] text-[10px] md:text-xs">
+                            <div class="shrink-0 flex items-center gap-2 text-xs text-muted">
+                                <span class="px-1.5 md:px-2 py-0.5 rounded bg-surface-muted border border-line text-[10px] md:text-xs">
                                     {$t(item.categoryLabelKey)}
                                 </span>
                                 {#if isLinkItem(item)}
@@ -564,13 +564,13 @@
                 {/if}
             </div>
 
-            <div class="px-4 py-2 border-t border-gray-100 dark:border-[#323232] bg-gray-50 dark:bg-[#202020] text-xs text-gray-400 dark:text-gray-500 flex items-center justify-between gap-3">
+            <div class="px-4 py-2 border-t border-gray-100 dark:border-[#323232] bg-surface-deep/50 text-xs text-muted flex items-center justify-between gap-3">
                 <div class="hidden md:flex items-center gap-1">
                     <span><kbd class="px-1.5 py-0.5 rounded bg-gray-200 dark:bg-[#343434] font-mono text-[11px]">↑↓</kbd></span>
                     <span><kbd class="px-1.5 py-0.5 rounded bg-gray-200 dark:bg-[#343434] font-mono text-[11px]">↵</kbd> {$t("import.select_token")}</span>
                 </div>
                 <div class="flex items-center gap-4 ml-auto">
-                    <label class="flex items-center gap-2 cursor-pointer select-none text-xs text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200">
+                    <label class="flex items-center gap-2 cursor-pointer select-none text-xs text-secondary hover:text-gray-900 dark:hover:text-gray-200">
                         <span>{$t("advancedSearch")}</span>
                         <SwitchButton bind:isActive={isAdvancedSearch} on:change={handleAdvancedToggle} />
                     </label>

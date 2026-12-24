@@ -1,15 +1,15 @@
-<script>
+<script lang="ts">
     import { t } from "$lib/i18n";
     import { currentLocale } from "$lib/stores/locale";
-    import { equipment } from "$lib/data/items/equipment.js";
-    import { changelogData } from "$lib/data/versions.js";
+    import { equipment } from "$lib/data/items/equipment";
+    import { changelogData } from "$lib/data/versions";
     import { isDarkMode } from "$lib/stores/theme";
     import { browser } from "$app/environment";
     import { getRarityColor } from "$lib/utils/colorUtils";
     import { interpolateBlackboard } from "$lib/utils/blackboardUtils";
     import { copyTableToClipboard } from "$lib/utils/clipboardUtils";
     import { loadLocaleItem } from "$lib/utils/localeLoader";
-    import { getImagePath } from "$lib/utils/imageUtils.js";
+    import { getImagePath } from "$lib/utils/imageUtils";
 
     import Icon from "$lib/components/Icon.svelte";
     import Tooltip from "$lib/components/Tooltip.svelte";
@@ -20,17 +20,17 @@
     import ImageLightbox from "$lib/components/ImageLightbox.svelte";
     import WeaponCard from "$lib/components/cards/WeaponCard.svelte";
     import NotFound from "$lib/components/NotFound.svelte";
-    import { parseRichText, hyperlinkAction } from "$lib/utils/richText.js";
+    import { parseRichText, hyperlinkAction } from "$lib/utils/richText";
 
     import Modal from "$lib/components/modals/Modal.svelte";
     import MapPreview from "$lib/components/MapPreview.svelte";
 
     export let id = "";
     export let showBackButton = true;
-    export let onSelectEquipment = undefined;
-    export let onZoomImage = undefined;
+    export let onSelectEquipment: ((id: string) => void) | undefined = undefined;
+    export let onZoomImage: ((code: string | null) => void) | undefined = undefined;
 
-    function tOrFallback(key, fallback) {
+    function tOrFallback(key: string, fallback: string) {
         const translated = $t(key);
         if (typeof translated === "object") return fallback;
         return translated === key ? fallback : translated;
@@ -38,11 +38,11 @@
 
     $: equipData = equipment[id] || { rarity: 1, partType: 0 };
 
-    let equipLocale = {};
+    let equipLocale: any = {};
 
     $: loadEquipData(id, $currentLocale);
 
-    async function loadEquipData(targetId, lang) {
+    async function loadEquipData(targetId: string, lang: string) {
         equipLocale = await loadLocaleItem("equipment", targetId, lang);
     }
 
@@ -53,7 +53,7 @@
     $: partTypeInt = equipData.partType !== undefined ? equipData.partType : 0;
     $: partTypeStr =
         partTypeInt === 0 ? "body" : partTypeInt === 1 ? "hand" : "edc";
-    $: partTypeLabel = $t(`equipmentTypes.${partTypeStr}` || partTypeStr);
+    $: partTypeLabel = $t(`equipmentTypes.${partTypeStr}`);
     $: rarityColor = getRarityColor(rarity);
     $: currentBlackboard = equipData.blackboard || {};
     $: addedVersion = changelogData.find((v) => v.equipment?.includes(id))?.version || (equipment[id] ? "1.0" : null);
@@ -66,14 +66,14 @@
             .sort((a, b) => (a.partType ?? 0) - (b.partType ?? 0) || (a.rarity ?? 0) - (b.rarity ?? 0) || a.id.localeCompare(b.id));
     })();
 
-    function getScriptName(recipe, index) {
+    function getScriptName(recipe: any[], index: number) {
         if (!recipe) return "";
-        const componentMat = recipe.find(m => (m.id || m.name)?.startsWith("item_equip_script_"));
+        const componentMat = recipe.find((m: any) => (m.id || m.name)?.startsWith("item_equip_script_"));
         if (!componentMat) {
             return `${$t("pages.recipes")} ${index + 1}`;
         }
         const matKey = componentMat.id || componentMat.name;
-        const scriptIdMap = {
+        const scriptIdMap: Record<string, string> = {
             item_equip_script_1: "amethystTechnique",
             item_equip_script_2: "ferriumTechnique",
             item_equip_script_3: "crystonTechnique",
@@ -89,7 +89,7 @@
         return $t(`itemNames.${matKey}`);
     }
 
-    function formatCostValue(val) {
+    function formatCostValue(val: number) {
         if (val >= 1000) {
             const formatted = val / 1000;
             return Number(formatted.toFixed(1)) + "K";
@@ -97,7 +97,7 @@
         return val.toString();
     }
 
-    function formatCostRange(materials) {
+    function formatCostRange(materials: any[]) {
         if (!materials || materials.length === 0) return "0";
         const costs = materials.map(r => r[0]?.amount || 0).filter(v => v > 0);
         if (costs.length === 0) return "0";
@@ -109,14 +109,14 @@
         return `${formatCostValue(minCost)}-${formatCostValue(maxCost)}`;
     }
 
-    function getItemMinCraftCost(item) {
+    function getItemMinCraftCost(item: any) {
         if (!item || !item.materials || item.materials.length === 0) return Infinity;
-        const costs = item.materials.map(r => r[0]?.amount || 0).filter(v => v > 0);
+        const costs = item.materials.map((r: any) => r[0]?.amount || 0).filter((v: number) => v > 0);
         return costs.length > 0 ? Math.min(...costs) : Infinity;
     }
 
     $: neededMaterials = (equipData.materials && equipData.materials[0])
-        ? equipData.materials[0].map((m) => ({
+        ? equipData.materials[0].map((m: any) => ({
             id: m.id || m.name,
             name: m.name || m.id,
             amount: m.amount,
@@ -129,7 +129,7 @@
 
     async function copyStatsTable() {
         const headers = [tOrFallback("sort.stats", "Атрибут"), ...tiers.map(tier => `Tier ${tier}`)];
-        const rows = (equipData.displayAttr || []).map(attr => {
+        const rows = (equipData.displayAttr || []).map((attr: any) => {
             const isDef = attr.attrType.toLowerCase() === "def";
             const isAllDamage = attr.attrType.toLowerCase() === "alldamagetakenscalar";
             return [
@@ -153,18 +153,18 @@
         }
     }
 
-    const isPct = (vals) => (vals || []).some(v => v !== 0 && Math.abs(v) > 0 && Math.abs(v) < 1);
+    const isPct = (vals: any[]) => (vals || []).some((v: any) => v !== 0 && Math.abs(v) > 0 && Math.abs(v) < 1);
 
     $: usefulnessMap = (() => {
-        if (equipData.rarity !== 5) return {};
+        if (equipData.rarity !== 5) return {} as Record<string, number>;
         const slotItems = Object.entries(equipment)
             .filter(([_, data]) => data.rarity === 5 && data.partType === equipData.partType)
             .map(([eId, data]) => ({ id: eId, ...data }));
 
-        const usefulness = {};
+        const usefulness: Record<string, number> = {};
         for (const food of slotItems) {
             const foodAttrs = food.displayAttr || [];
-            const foodNonDefAttrs = foodAttrs.filter((a) => a.attrType.toLowerCase() !== "def");
+            const foodNonDefAttrs = foodAttrs.filter((a: any) => a.attrType.toLowerCase() !== "def");
             if (foodNonDefAttrs.length === 0) {
                 usefulness[food.id] = 0;
                 continue;
@@ -175,7 +175,7 @@
                 const attrType = matchAttr.attrType;
                 const matchIsPercent = isPct(matchAttr.values);
                 const isInverted = attrType.toLowerCase().includes("damagetakenscalar");
-                const foodValues = matchAttr.values.filter((v) => v !== undefined && v !== null);
+                const foodValues = matchAttr.values.filter((v: any) => v !== undefined && v !== null);
                 const foodBest = foodValues.length > 0
                     ? (isInverted ? Math.min(...foodValues.map(Math.abs)) : Math.max(...foodValues.map(Math.abs)))
                     : 0;
@@ -183,9 +183,9 @@
                 for (const target of slotItems) {
                     if (target.id === food.id) continue;
                     const targetAttrs = target.displayAttr || [];
-                    const targetAttr = targetAttrs.find((a) => a.attrType === attrType && isPct(a.values) === matchIsPercent);
+                    const targetAttr = targetAttrs.find((a: any) => a.attrType === attrType && isPct(a.values) === matchIsPercent);
                     if (!targetAttr) continue;
-                    const targetValues = targetAttr.values.filter((v) => v !== undefined && v !== null);
+                    const targetValues = targetAttr.values.filter((v: any) => v !== undefined && v !== null);
                     const targetBest = targetValues.length > 0
                         ? (isInverted ? Math.min(...targetValues.map(Math.abs)) : Math.max(...targetValues.map(Math.abs)))
                         : 0;
@@ -201,7 +201,7 @@
         return usefulness;
     })();
 
-    function getUsefulnessClass(val) {
+    function getUsefulnessClass(val: number) {
         if (val < 10) {
             return "text-yellow-600 bg-yellow-500/10 dark:text-yellow-200 dark:bg-yellow-400/10";
         } else if (val < 20) {
@@ -221,12 +221,12 @@
             ...data,
         }));
         const targetAttrs = equipData.displayAttr.filter(
-            (a) => a.attrType.toLowerCase() !== "def",
+            (a: any) => a.attrType.toLowerCase() !== "def",
         );
-        return targetAttrs.map((targetAttr) => {
+        return targetAttrs.map((targetAttr: any) => {
             const isInverted = targetAttr.attrType.toLowerCase().includes("damagetakenscalar");
             const targetValues = targetAttr.values.filter(
-                (v) => v !== undefined && v !== null,
+                (v: any) => v !== undefined && v !== null,
             );
             const targetBest =
                 targetValues.length > 0
@@ -235,7 +235,7 @@
                         : Math.max(...targetValues.map(Math.abs)))
                     : 0;
             const targetIsPercent = isPct(targetValues);
-            const matchesTargetAttr = (a) => {
+            const matchesTargetAttr = (a: any) => {
                 if (a.attrType !== targetAttr.attrType) return false;
                 return isPct(a.values) === targetIsPercent;
             };
@@ -249,7 +249,7 @@
                     const foodAttr = foodAttrs.find(matchesTargetAttr);
                     if (!foodAttr) return false;
                     const foodValues = foodAttr.values.filter(
-                        (v) => v !== undefined && v !== null,
+                        (v: any) => v !== undefined && v !== null,
                     );
                     const foodBest =
                         foodValues.length > 0
@@ -268,7 +268,7 @@
 
                     const foodAttr = foodAttrs.find(matchesTargetAttr);
                     const foodValues = foodAttr.values.filter(
-                        (v) => v !== undefined && v !== null,
+                        (v: any) => v !== undefined && v !== null,
                     );
                     const foodBest =
                         foodValues.length > 0
@@ -281,7 +281,7 @@
                         ? foodBest < targetBest
                         : foodBest > targetBest;
                     const foodNonDefAttrs = foodAttrs.filter(
-                        (a) => a.attrType.toLowerCase() !== "def",
+                        (a: any) => a.attrType.toLowerCase() !== "def",
                     );
                     const isFirstStat =
                         foodNonDefAttrs.length > 0 &&
@@ -368,10 +368,10 @@
     >
         <div class="col-span-1 {showBackButton ? 'xl:col-span-7' : 'w-full'} flex flex-col gap-6">
             <div
-                class="bg-white dark:bg-[#2b2b2b] rounded-3xl flex flex-col overflow-hidden border border-gray-200 dark:border-[#444] transition-colors shadow-sm"
+                class="bg-surface-alt rounded-3xl flex flex-col overflow-hidden border border-line transition-colors shadow-sm"
             >
                 <div
-                    class="relative min-h-[190px] flex p-6 overflow-hidden bg-white dark:bg-[#2b2b2b]"
+                    class="relative min-h-[190px] flex p-6 overflow-hidden bg-surface-alt"
                 >
                     <div
                         class="absolute inset-0 z-0 pointer-events-none card-gradient"
@@ -403,7 +403,7 @@
                         class="relative z-20 gap-1 flex flex-col h-full w-[65%]"
                     >
                         <h1
-                            class="font-sdk text-3xl md:text-4xl font-bold text-[#21272C] dark:text-[#FDFDFD] leading-tight drop-shadow-sm mb-3"
+                            class="font-sdk text-3xl md:text-4xl font-bold text-primary leading-tight drop-shadow-sm mb-3"
                         >
                             {equipName}
                         </h1>
@@ -424,14 +424,14 @@
 
                         <div class="mt-auto flex items-center gap-1.5">
                             <div
-                                class="bg-gray-200 dark:bg-[#4A4A4A] w-fit rounded-md px-3 py-1 flex items-baseline gap-1.5 shadow-sm shrink-0"
+                                class="bg-surface-hover w-fit rounded-md px-3 py-1 flex items-baseline gap-1.5 shadow-sm shrink-0"
                             >
                                 <span
-                                    class="text-[12px] font-bold text-gray-500 dark:text-gray-300 uppercase tracking-widest"
+                                    class="text-[12px] font-bold text-secondary uppercase tracking-widest"
                                     >LV.</span
                                 >
                                 <span
-                                    class="text-[26px] font-bold text-[#21272C] dark:text-white font-nums leading-none"
+                                    class="text-[26px] font-bold text-primary font-nums leading-none"
                                     >{level}</span
                                 >
                             </div>
@@ -441,7 +441,7 @@
                                     class="bg-white/30 dark:bg-black/20 backdrop-blur-md border border-white/40 dark:border-white/10 px-2.5 py-1.5 rounded-md shadow-sm shrink-0 flex items-center justify-center"
                                 >
                                     <span
-                                        class="text-[11px] font-bold text-[#21272C] dark:text-white/90 uppercase tracking-widest leading-none"
+                                        class="text-[14px] text-[#21272C] dark:text-white/90 leading-none"
                                     >
                                         {$t("packs.none")}
                                     </span>
@@ -467,12 +467,12 @@
                         <table class="w-full text-left border-collapse">
                             <thead>
                                 <tr
-                                    class="border-b border-gray-200 dark:border-[#444]"
+                                    class="border-b border-line"
                                 >
                                     <th
                                         class="py-3 px-2 font-bold text-gray-500 dark:text-[#888] text-sm whitespace-nowrap w-[40%]"
                                     >
-                                        {$t("sort.stats" || "Attribute")}
+                                        {$t("sort.stats")}
                                     </th>
 
                                     {#each tiers as tier}
@@ -550,7 +550,7 @@
                                 </tr>
                             </thead>
                             <tbody
-                                class="text-[14px] font-medium text-gray-800 dark:text-[#E4E4E4]"
+                                class="text-[14px] font-medium text-primary"
                             >
                                 {#if equipData.displayAttr}
                                     {#each equipData.displayAttr as attr, index}
@@ -564,17 +564,17 @@
                                             "def"}
 
                                         <tr
-                                            class="border-b border-gray-100 dark:border-[#333] last:border-0 even:bg-gray-50 dark:even:bg-[#383838]/50 transition-colors"
+                                            class="even:bg-surface-input transition-colors"
                                         >
                                             <td
                                                 class="py-2 px-2 flex items-center gap-3 whitespace-nowrap"
                                             >
                                                 <Icon
                                                     name={iconName}
-                                                    class="w-4 h-4 text-gray-700 dark:text-gray-200"
+                                                    class="w-4 h-4 text-primary"
                                                 />
                                                 <span
-                                                    class="text-[#21272C] dark:text-white"
+                                                    class="text-primary"
                                                     >{$t(`equipSkills.${attr.attrType}` || attr.attrType)}</span
                                                 >
                                             </td>
@@ -590,7 +590,7 @@
                                                         ? 1 - val
                                                         : val}
                                                 <td
-                                                    class="py-2 px-1 text-center font-nums text-[#21272C] dark:text-white"
+                                                    class="py-2 px-1 text-center font-nums text-primary"
                                                 >
                                                     {#if isDef && valIndex > 0}
                                                         -
@@ -628,7 +628,7 @@
 
                         <button
                             on:click={copyStatsTable}
-                            class="p-0.5 rounded-md bg-white dark:bg-white/10 hover:bg-gray-200 dark:hover:bg-white/20 text-gray-600 dark:text-white transition-colors flex items-center gap-2 px-3 text-sm font-bold border border-gray-200 dark:border-transparent shadow-sm dark:shadow-none cursor-pointer"
+                            class="p-0.5 rounded-md bg-white dark:bg-white/10 hover:bg-surface-hover text-gray-600 dark:text-white transition-colors flex items-center gap-2 px-3 text-sm font-bold border border-gray-200 dark:border-transparent shadow-sm dark:shadow-none cursor-pointer"
                         >
                             {#if isTableCopied}
                                 <Icon name="success" class="w-3.5 h-3.5 text-yellow-400" />
@@ -641,7 +641,7 @@
 
                     {#if equipLocale.setBonus && pack !== "none"}
                         <div
-                            class="pl-1 text-gray-700 dark:text-[#E0E0E0] whitespace-pre-wrap text-[14px] leading-relaxed"
+                            class="pl-1 text-primary whitespace-pre-wrap text-[14px] leading-relaxed"
                             use:hyperlinkAction
                         >
                             {@html parseRichText(
@@ -652,11 +652,11 @@
                             )}
                         </div>
                     {/if}
-                    <hr class="border-gray-200 dark:border-[#444] my-2" />
+                    <hr class="border-line my-2" />
 
                     {#if equipLocale.decoDesc}
                         <div
-                            class="pl-1 text-gray-700 dark:text-gray-300 whitespace-pre-wrap text-[13px] leading-relaxed"
+                            class="pl-1 text-secondary whitespace-pre-wrap text-[13px] leading-relaxed"
                         >
                             {equipLocale.description}
                         </div>
@@ -671,7 +671,7 @@
                         <div class="flex justify-end pt-1">
                             <a
                                 href="/changelog?version={addedVersion}"
-                                class="text-xs text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors"
+                                class="text-xs text-muted hover:text-gray-600 dark:hover:text-gray-300 transition-colors"
                             >
                                 {$t("systemNames.addedInVersion", { version: addedVersion })}
                             </a>
@@ -679,14 +679,14 @@
                     {/if}
                 </div>
             </div>
-            {#if artificingMatches.length > 0 && artificingMatches.some((group) => group.matches.length > 0)}
+            {#if artificingMatches.length > 0 && artificingMatches.some((group: any) => group.matches.length > 0)}
                 <div
-                    class="bg-white dark:bg-[#2b2b2b] p-6 rounded-3xl border border-gray-200 dark:border-[#444] flex flex-col gap-4 transition-colors shadow-sm"
+                    class="bg-surface-alt p-6 rounded-3xl border border-line flex flex-col gap-4 transition-colors shadow-sm"
                 >
                     <h2
-                        class="text-2xl font-bold text-[#21272C] dark:text-[#FDFDFD] font-sdk border-b border-gray-100 dark:border-[#444] pb-3"
+                        class="text-2xl font-bold text-primary font-sdk border-b border-line-subtle pb-3"
                     >
-                        {$t("stats.artificing" || "Artificing")}
+                        {$t("stats.artificing")}
                     </h2>
 
                     <div
@@ -694,9 +694,9 @@
                     >
                         {#each artificingMatches as attrGroup}
                             <div class="flex flex-col gap-3">
-                                <div class="sticky top-0 z-30 pt-2 pb-1 bg-white dark:bg-[#2b2b2b]">
+                                <div class="sticky top-0 z-30 pt-2 pb-1 bg-surface-alt">
                                     <div
-                                        class="flex items-center gap-3 px-3 py-2.5 bg-gray-200/95 dark:bg-[#383838] backdrop-blur-sm rounded-xl min-h-[48px] shadow-xs"
+                                        class="flex items-center gap-3 px-3 py-2.5 bg-surface-control backdrop-blur-sm rounded-xl min-h-[48px] shadow-xs"
                                     >
                                         <div
                                             class="w-8 h-8 bg-[#21272C] dark:bg-white/10 rounded-lg flex items-center justify-center shrink-0"
@@ -711,12 +711,12 @@
                                         </div>
 
                                         <span
-                                            class="font-medium text-[15px] text-[#21272C] dark:text-white tracking-wide leading-tight"
+                                            class="font-medium text-[15px] text-primary tracking-wide leading-tight"
                                         >
                                             {$t(`equipSkills.${attrGroup.attrType}` || attrGroup.attrType)}
                                         </span>
                                     </div>
-                                    <div class="h-3.5 bg-gradient-to-b from-white dark:from-[#2b2b2b] to-transparent pointer-events-none -mb-3.5"></div>
+                                    <div class="h-3.5 bg-gradient-to-b from-surface-alt to-transparent pointer-events-none -mb-3.5"></div>
                                 </div>
 
                                 <div class="flex flex-col gap-2">
@@ -724,10 +724,10 @@
                                         <div
                                             class="relative flex items-center gap-3 p-1.5 rounded-xl border transition-all
                                             {match.isRecommended
-                                                ? 'bg-[#22C55E]/5 border-[#22C55E]/30 hover:bg-[#22C55E]/15 hover:border-[#22C55E]/50 dark:bg-[#4ADE80]/10 dark:border-[#4ADE80]/30 dark:hover:bg-[#4ADE80]/20 dark:hover:border-[#4ADE80]/50'
+                                                ? 'bg-[#22C55E]/5 border-[#22C55E]/30 dark:bg-[#4ADE80]/10 dark:border-[#4ADE80]/30'
                                                 : match.isGoodMatch
-                                                  ? 'bg-[#F9B90C]/5 border-[#F9B90C]/30 hover:bg-[#F9B90C]/15 hover:border-[#F9B90C]/50 dark:bg-[#F9B90C]/10 dark:border-[#F9B90C]/30 dark:hover:bg-[#F9B90C]/20 dark:hover:border-[#F9B90C]/50'
-                                                  : 'bg-white border-gray-200 hover:bg-gray-50 hover:border-gray-300 dark:bg-[#333]/30 dark:border-[#444] dark:hover:bg-[#333]/60 dark:hover:border-[#666]'}"
+                                                  ? 'bg-[#F9B90C]/5 border-[#F9B90C]/30 dark:bg-[#F9B90C]/10 dark:border-[#F9B90C]/30'
+                                                  : 'bg-white border-line hover:bg-gray-50 dark:bg-[#333]/30'}"
                                         >
                                             <div class="relative w-[42px] h-[42px] shrink-0">
                                                 <WeaponCard
@@ -738,7 +738,6 @@
                                                     hidePot={true}
                                                     hideName={true}
                                                     hideRarity={true}
-                                                    disableHover={true}
                                                     onClick={onSelectEquipment ? () => onSelectEquipment(match.id) : undefined}
                                                 />
                                                 {#if match.id === id}
@@ -754,7 +753,7 @@
                                             <div class="flex flex-col flex-1 min-w-0 pr-2">
                                                 
                                                 <span
-                                                    class="text-[13px] font-medium text-gray-800 dark:text-gray-200 leading-tight block whitespace-normal break-words"
+                                                    class="text-[13px] font-medium text-primary leading-tight block whitespace-normal break-words"
                                                 >
                                                     {$t(`equipment.${match.id}` || match.name || match.id)}
                                                 </span>
@@ -765,7 +764,7 @@
                                                         <span
                                                             class="text-[11px] font-bold text-[#16A34A] dark:text-[#4ADE80] leading-none flex items-center gap-0.5"
                                                         >
-                                                            {$t("stats.recommended" || "Recommended")}
+                                                            {$t("stats.recommended")}
                                                         </span>
                                                     {/if}
 
@@ -776,13 +775,13 @@
                                                                     ? 'text-[#F9B90C]/80'
                                                                     : 'text-[#F9B90C]'} leading-none"
                                                             >
-                                                                {$t("stats.goodMatch" || "Good Match")}
+                                                                {$t("stats.goodMatch")}
                                                             </span>
                                                         {:else if !match.isRecommended}
                                                             <span
-                                                                class="text-[11px] font-medium text-gray-400 dark:text-[#888] leading-none"
+                                                                class="text-[11px] font-medium text-muted leading-none"
                                                             >
-                                                                {$t("stats.standardMatch" || "Standard Match")}
+                                                                {$t("stats.standardMatch")}
                                                             </span>
                                                         {/if}
                                                     </div>
@@ -791,7 +790,7 @@
 
                                             <div class="absolute right-1 bottom-1 flex flex-col items-end gap-1">
                                                 {#if usefulnessMap[match.id] !== undefined}
-                                                    <Tooltip text={$t("stats.usefulnessTooltip" || "Number of items of this type for which this gear is a Good Match")}>
+                                                    <Tooltip text={$t("stats.usefulnessTooltip")}>
                                                         <span class="text-[10px] font-bold px-1 py-[1.5px] rounded-md select-none leading-none {getUsefulnessClass(usefulnessMap[match.id])}">
                                                             {usefulnessMap[match.id]}
                                                         </span>
@@ -808,7 +807,7 @@
                                                                     className="max-w-full max-h-full object-contain drop-shadow-sm"
                                                                 />
                                                             </div>
-                                                            <span class="text-[11px] font-nums font-bold text-gray-600 dark:text-gray-300 leading-none mt-px pointer-events-none">
+                                                            <span class="text-[11px] font-nums font-bold text-secondary leading-none mt-px pointer-events-none">
                                                                 {formatCostRange(match.materials)}
                                                             </span>
                                                         </div>
@@ -847,7 +846,7 @@
                                         <div
                                             class="text-center py-4 text-gray-400 text-[13px] italic bg-gray-50/50 dark:bg-[#333]/20 rounded-xl border border-transparent dark:border-[#444]/50"
                                         >
-                                            {$t("page.rating.noData" || "No data")}
+                                            {$t("page.rating.noData")}
                                         </div>
                                     {/if}
                                 </div>
@@ -860,10 +859,10 @@
 
         <div class="col-span-1 {showBackButton ? 'xl:col-span-5' : 'w-full'} flex flex-col gap-6">
             <div
-                class="bg-white dark:bg-[#2b2b2b] p-6 rounded-3xl border border-gray-200 dark:border-[#444] flex flex-col gap-4 transition-colors shadow-sm"
+                class="bg-surface-alt p-6 rounded-3xl border border-line flex flex-col gap-4 transition-colors shadow-sm"
             >
-                <div class="flex items-center justify-between border-b border-gray-100 dark:border-[#444] pb-3">
-                    <h2 class="text-2xl font-bold text-[#21272C] dark:text-[#FDFDFD] font-sdk">
+                <div class="flex items-center justify-between border-b border-line-subtle pb-3">
+                    <h2 class="text-2xl font-bold text-primary font-sdk">
                         {$t("stats.materials")}
                     </h2>
                 </div>
@@ -872,9 +871,9 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             {#each equipData.materials as recipe, i}
                                 {@const techName = getScriptName(recipe, i)}
-                                <div class="border border-gray-200 dark:border-[#444] rounded-2xl p-4 flex flex-col gap-3 transition-colors bg-transparent hover:border-gray-300 dark:hover:border-[#555] shadow-sm">
+                                <div class="border border-line rounded-2xl p-4 flex flex-col gap-3 transition-colors bg-transparent shadow-sm">
                                     {#if techName}
-                                        <span class="font-bold text-sm text-gray-600 dark:text-gray-300 border-b border-gray-100 dark:border-[#383838] pb-1.5 leading-none">
+                                        <span class="font-bold text-sm text-secondary border-b border-line-subtle pb-1.5 leading-none">
                                             {techName}
                                         </span>
                                     {/if}
@@ -894,7 +893,7 @@
                                 {/each}
                             {:else}
                                 <div
-                                    class="w-full text-gray-500 dark:text-[#B7B6B3] text-sm py-4 italic"
+                                    class="w-full text-secondary text-sm py-4 italic"
                                 >
                                     {$t("systemNames.noMaterialsNeeded")}
                                 </div>
@@ -906,10 +905,10 @@
 
             {#if equipData.url || equipData.obtain}
                 <div
-                    class="bg-white dark:bg-[#2b2b2b] p-6 rounded-3xl border border-gray-200 dark:border-[#444] flex flex-col gap-4 transition-colors shadow-sm"
+                    class="bg-surface-alt p-6 rounded-3xl border border-line flex flex-col gap-4 transition-colors shadow-sm"
                 >
                     <h2
-                        class="text-2xl font-bold text-[#21272C] dark:text-[#FDFDFD] font-sdk border-b border-gray-100 dark:border-[#444] pb-3"
+                        class="text-2xl font-bold text-primary font-sdk border-b border-line-subtle pb-3"
                     >
                         {equipData.url && (!equipData.obtain || equipData.obtain.type === "map")
                             ? $t("systemNames.blueprintLocation")
@@ -965,11 +964,11 @@
 
             {#if setEquipment.length > 0}
                 <div
-                    class="bg-white dark:bg-[#2b2b2b] p-6 rounded-3xl border border-gray-200 dark:border-[#444] flex flex-col gap-4 transition-colors shadow-sm"
+                    class="bg-surface-alt p-6 rounded-3xl border border-line flex flex-col gap-4 transition-colors shadow-sm"
                 >
-                    <div class="flex items-center border-b border-gray-100 dark:border-[#444] pb-3">
+                    <div class="flex items-center border-b border-line-subtle pb-3">
                         <div class="flex items-center gap-2.5 justify-between w-full">
-                            <h2 class="text-2xl font-bold text-[#21272C] dark:text-[#FDFDFD] font-sdk">
+                            <h2 class="text-2xl font-bold text-primary font-sdk">
                                 {$t(`packs.${pack}`)}
                             </h2>
                             {#if equipData.packIcon}
@@ -1031,7 +1030,7 @@
     :global(.dark) .card-gradient {
         background: linear-gradient(
             to right,
-            #383838 20%,
+            rgb(var(--color-bg-surface-alt)) 20%,
             var(--rarity-color) 100%
         );
         opacity: 0.85;

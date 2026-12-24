@@ -1,5 +1,5 @@
-<script module>
-    import { getEnemyFilters2 } from "$lib/stores/filterStore.ts";
+<script lang="ts" module>
+    import { getEnemyFilters2 } from "$lib/stores/filterStore";
 
     let savedDisplayLimit = 4;
     let savedFlatDisplayLimit = 60;
@@ -9,28 +9,28 @@
     const enemyFilters = getEnemyFilters2();
 </script>
 
-<script>
+<script lang="ts">
     import { page } from "$app/stores";
     import { goto } from "$app/navigation";
-    import { FieldValueComparator } from "$lib/classes/comparators/FieldValueComparator.ts";
-    import { LocaleComparator } from "$lib/classes/comparators/LocaleComparator.ts";
-    import { EnemyComparatorName } from "$lib/classes/comparators/names/EnemyComparatorName.ts";
-    import { ReactiveNamedComparatorChain } from "$lib/classes/comparators/ReactiveNamedComparatorChain.ts";
-    import { ReactiveFilterChain } from "$lib/classes/filters/ReactiveFilterChain.ts";
-    import { SearchFilter } from "$lib/classes/filters/SearchFilter.ts";
+    import { FieldValueComparator } from "$lib/classes/comparators/FieldValueComparator";
+    import { LocaleComparator } from "$lib/classes/comparators/LocaleComparator";
+    import { EnemyComparatorName } from "$lib/classes/comparators/names/EnemyComparatorName";
+    import { ReactiveNamedComparatorChain } from "$lib/classes/comparators/ReactiveNamedComparatorChain";
+    import { ReactiveFilterChain } from "$lib/classes/filters/ReactiveFilterChain";
+    import { SearchFilter } from "$lib/classes/filters/SearchFilter";
     import GroupSelectorDropdown from "$lib/components/dataToolbarV2/groupDropdowns/GroupSelectorDropdown.svelte";
     import EnemySortDropdown from "$lib/components/dataToolbarV2/sortDropdowns/EnemySortDropdown.svelte";
-    import { currentLocale, normalizeLocale } from "$lib/stores/locale.ts";
-    import { groupPreservingOrderAndName, isListItemsEqual } from "$lib/utils/collectionUtils.ts";
+    import { currentLocale, normalizeLocale } from "$lib/stores/locale";
+    import { groupPreservingOrderAndName, isListItemsEqual } from "$lib/utils/collectionUtils";
     import { autoScroll } from "$lib/utils/autoScroll";
     import { onMount, onDestroy } from "svelte";
-    import { splitEquipmentView } from "$lib/stores/settings.js";
+    import { splitEquipmentView } from "$lib/stores/settings";
     import BottomSheet from "$lib/components/BottomSheet.svelte";
     import EnemyDetailsView from "$lib/components/enemies/EnemyDetailsView.svelte";
     import DataToolbar from "$lib/components/dataToolbarV2/DataToolbar.svelte";
     import EnemyFilterDropdown from "$lib/components/dataToolbarV2/filterDropdowns/EnemyFilterDropdown.svelte";
     import { t } from "$lib/i18n";
-    import { enemies, enemyVariantMap } from "$lib/data/enemies.js";
+    import { enemies, enemyVariantMap } from "$lib/data/enemies";
     import {
         enemySearch,
         enemyGroupMode,
@@ -52,7 +52,7 @@
         }
     }
 
-    function checkSortParams(current, defaultParams) {
+    function checkSortParams(current: any, defaultParams: any) {
         if (!current || !current.sortFieldParams || !current.sortFieldOrder) {
             return false;
         }
@@ -89,10 +89,10 @@
     );
 
     let sortField = savedSortField;
-    let sortDirection = savedSortDirection;
+    let sortDirection: any = savedSortDirection;
 
     $: rawQueryId = $page.url.searchParams.get("id");
-    $: mapping = enemyVariantMap[rawQueryId];
+    $: mapping = rawQueryId ? enemyVariantMap[rawQueryId] : undefined;
     $: queryId = mapping ? mapping.baseId : rawQueryId;
     $: queryVariant = $page.url.searchParams.get("variant") || mapping?.postfix;
     $: queryLevelParam = $page.url.searchParams.get("level") || $page.url.searchParams.get("lvl");
@@ -145,7 +145,7 @@
         }
     });
 
-    function selectEnemy(enemyId, forceSelect = false) {
+    function selectEnemy(enemyId: string, forceSelect = false) {
         if (!enemyId || (!forceSelect && selectedEnemyId === enemyId)) {
             selectedEnemyId = "";
             isBottomSheetOpen = false;
@@ -168,8 +168,8 @@
         }
     }
 
-    const nameFilter = new SearchFilter(enemy => $t(`enemies.${enemy.id}`));
-    const idFilter = new SearchFilter(enemy => enemy.id);
+    const nameFilter = new SearchFilter((enemy: any) => $t(`enemies.${enemy.id}`));
+    const idFilter = new SearchFilter((enemy: any) => enemy.id);
 
     const rarityFilter = enemyFilters.rarity;
     const groupIdFilter = enemyFilters.groupId;
@@ -201,11 +201,11 @@
         filterChain.endManual();
     }
 
-    const rarityComparator = new FieldValueComparator(enemy => enemy.rarity);
-    const groupIdComparator = new FieldValueComparator(enemy => enemy.groupId || "none");
-    const nameComparator = new LocaleComparator(enemy => $t(`enemies.${enemy.id}`));
+    const rarityComparator = new FieldValueComparator((enemy: any) => enemy.rarity);
+    const groupIdComparator = new FieldValueComparator((enemy: any) => enemy.groupId || "none");
+    const nameComparator = new LocaleComparator((enemy: any) => $t(`enemies.${enemy.id}`));
 
-    const comparatorChain = new ReactiveNamedComparatorChain(getComparator);
+    const comparatorChain = new ReactiveNamedComparatorChain(getComparator as any);
 
     $: {
         comparatorChain.beginManual();
@@ -220,7 +220,7 @@
 
     $: nameComparator.locale = normalizeLocale($currentLocale);
 
-    function getComparator(name) {
+    function getComparator(name: string) {
         switch (name) {
             case EnemyComparatorName.RARITY:
                 return rarityComparator;
@@ -231,13 +231,13 @@
         }
     }
 
-    let reverseMultiplier;
+    let reverseMultiplier: number;
 
     $: reverseMultiplier = sortDirection === "asc" ? -1 : 1;
 
     $: filteredEnemies = filterEnemies(allEnemies, $filterChain, $comparatorChain, reverseMultiplier);
 
-    function filterEnemies(allEnemies, filter, comparator, reverseMultiplier) {
+    function filterEnemies(allEnemies: any[], filter: any, comparator: any, reverseMultiplier: number) {
         const filtered = allEnemies.filter(enemy => `enemies.${enemy.id}` !== $t(`enemies.${enemy.id}`) && filter.satisfies(enemy));
 
         filtered.sort((a, b) => comparator.compare(a, b) * reverseMultiplier);
@@ -273,7 +273,7 @@
         "locale",
     ];
 
-    function getGroupOptionTitle(option) {
+    function getGroupOptionTitle(option: string) {
         switch (option) {
             case "groupId":
                 return $t("sort.enemyGroupTitle");
@@ -284,7 +284,7 @@
         return $t(`sort.${option}`);
     }
 
-    let groupField;
+    let groupField: string;
 
     $: if ($enemyGroupOption === "inherit_sort") {
         groupField = $enemySortParams.sortFieldOrder[0];
@@ -292,9 +292,9 @@
         groupField = $enemyGroupOption;
     }
 
-    const groupRarityComparator = new FieldValueComparator(entry => entry.key);
-    const groupGroupIdComparator = new FieldValueComparator(entry => entry.key);
-    const groupNameComparator = new LocaleComparator(entry => entry.key, normalizeLocale($currentLocale));
+    const groupRarityComparator = new FieldValueComparator((entry: any) => entry.key);
+    const groupGroupIdComparator = new FieldValueComparator((entry: any) => entry.key);
+    const groupNameComparator = new LocaleComparator((entry: any) => entry.key, normalizeLocale($currentLocale));
 
     $: {
         groupRarityComparator.setValueOrder($enemySortParams.sortFieldParams.rarity);
@@ -304,32 +304,32 @@
 
     $: groupNameComparator.locale = normalizeLocale($currentLocale);
 
-    function groupEnemies(filteredEnemies, groupField) {
+    function groupEnemies(filteredEnemies: any[], groupField: string) {
         switch (groupField) {
             case "rarity":
-                return groupPreservingOrderAndName(filteredEnemies, enemy => enemy.rarity, String);
+                return groupPreservingOrderAndName(filteredEnemies, (enemy: any) => enemy.rarity, String);
             case "groupId":
-                return groupPreservingOrderAndName(filteredEnemies, enemy => enemy.groupId || "none", key => $t(`enemiesGroups.${key}`));
+                return groupPreservingOrderAndName(filteredEnemies, (enemy: any) => enemy.groupId || "none", (key: string) => $t(`enemiesGroups.${key}`));
             case "locale":
-                return groupPreservingOrderAndName(filteredEnemies, enemy => $t(`enemies.${enemy.id}`).at(0).toUpperCase(), key => key);
+                return groupPreservingOrderAndName(filteredEnemies, (enemy: any) => ($t(`enemies.${enemy.id}`).at(0) || "").toUpperCase(), (key: string) => key);
         }
 
         throw new Error(`Unknown group field: ${groupField}`);
     }
 
-    let groupEnemiesAndSort;
+    let groupEnemiesAndSort: (filteredEnemies: any[], groupField: string) => any[];
 
-    $: groupEnemiesAndSort = (filteredEnemies, groupField) => {
+    $: groupEnemiesAndSort = (filteredEnemies: any[], groupField: string) => {
         switch (groupField) {
             case "rarity":
-                return groupPreservingOrderAndName(filteredEnemies, enemy => enemy.rarity, String)
-                    .sort((a, b) => $groupRarityComparator.compare(a, b) * reverseMultiplier);
+                return groupPreservingOrderAndName(filteredEnemies, (enemy: any) => enemy.rarity, String)
+                    .sort((a: any, b: any) => $groupRarityComparator.compare(a, b) * reverseMultiplier);
             case "groupId":
-                return groupPreservingOrderAndName(filteredEnemies, enemy => enemy.groupId || "none", key => $t(`enemiesGroups.${key}`))
-                    .sort((a, b) => $groupGroupIdComparator.compare(a, b) * reverseMultiplier);
+                return groupPreservingOrderAndName(filteredEnemies, (enemy: any) => enemy.groupId || "none", (key: string) => $t(`enemiesGroups.${key}`))
+                    .sort((a: any, b: any) => $groupGroupIdComparator.compare(a, b) * reverseMultiplier);
             case "locale":
-                return groupPreservingOrderAndName(filteredEnemies, enemy => $t(`enemies.${enemy.id}`).at(0).toUpperCase(), key => key)
-                    .sort((a, b) => $groupNameComparator.compare(a, b) * reverseMultiplier);
+                return groupPreservingOrderAndName(filteredEnemies, (enemy: any) => ($t(`enemies.${enemy.id}`).at(0) || "").toUpperCase(), (key: string) => key)
+                    .sort((a: any, b: any) => $groupNameComparator.compare(a, b) * reverseMultiplier);
         }
 
         throw new Error(`Unknown group field: ${groupField}`);
@@ -337,7 +337,7 @@
 
     $: groupedArray = $enemyGroupSort ? groupEnemiesAndSort(filteredEnemies, groupField) : groupEnemies(filteredEnemies, groupField);
 
-    function onGroupSelect(event) {
+    function onGroupSelect(event: any) {
         if (event.previousOption === event.newOption) {
             $enemyGroupMode = !$enemyGroupMode;
         } else {
@@ -408,7 +408,7 @@
     
     <div class="w-full {$splitEquipmentView ? 'xl:w-[calc(100%-min(770px,45%))] xl:mr-6' : ''}">
         <div class="flex items-baseline flex-wrap gap-2 md:gap-3 mb-8 font-sdk">
-            <h1 class="text-3xl md:text-5xl tracking-wide text-[#21272C] dark:text-[#FDFDFD]">
+            <h1 class="text-3xl md:text-5xl tracking-wide text-primary">
                 {$t("pages.enemies")}
             </h1>
             <span class="text-gray-400 text-xl md:text-3xl font-normal">
@@ -439,6 +439,7 @@
                 <EnemyFilterDropdown
                     slot="filterDropdown"
                     filters={enemyFilters}
+                    onFilterReset={resetFilters}
                 />
 
                 <GroupSelectorDropdown
@@ -468,18 +469,18 @@
                             {#if groupField === "groupId" && group.key !== "none"}
                                 <Icon
                                     name={group.key.replace("wiki_group_monster_", "")}
-                                    class="text-gray-700 dark:text-gray-300 {group.groupId === "none" ? 'w-0 h-0' : 'w-6 h-6'}"
+                                    class="text-primary {group.groupId === "none" ? 'w-0 h-0' : 'w-6 h-6'}"
                                 />
                             {/if}
 
-                            <h3 class="text-xl font-bold text-[#21272C] dark:text-[#E4E4E4] font-sdk">
+                            <h3 class="text-xl font-bold text-primary font-sdk">
                                 {group.title}
                             </h3>
 
                             {#if groupField === "rarity"}
                                 <Icon
                                     name="star"
-                                    class="h-5 w-5 text-[#21272C] dark:text-[#E4E4E4]"
+                                    class="h-5 w-5 text-primary"
                                 />
                             {/if}
 
@@ -559,7 +560,7 @@
             {/if}
 
             {#if filteredEnemies.length === 0}
-                <div class="text-center py-20 text-gray-400 italic flex flex-col items-center justify-center bg-gray-50 dark:bg-[#2C2C2C] rounded-2xl border border-dashed border-gray-200 dark:border-[#444]">
+                <div class="text-center py-20 text-gray-400 italic flex flex-col items-center justify-center bg-surface-muted rounded-2xl border border-dashed border-line">
                     <Icon name="noData" class="w-10 h-10 mb-3 opacity-30" />
                     <p class="text-sm font-medium">
                         {$t("emptyState.noData")}
@@ -583,12 +584,12 @@
                         showBackButton={false}
                     />
                 {:else}
-                    <div class="text-center py-20 px-6 text-gray-400 italic bg-white dark:bg-[#2b2b2b] rounded-3xl border border-gray-200 dark:border-[#444] shadow-sm flex flex-col items-center justify-center h-full xl:h-[calc(100vh-64px)] w-full">
+                    <div class="text-center py-20 px-6 text-gray-400 italic bg-surface rounded-3xl border border-line shadow-sm flex flex-col items-center justify-center h-full xl:h-[calc(100vh-64px)] w-full">
                         <Icon name="noData" class="w-12 h-12 mb-3 opacity-30 mx-auto" />
-                        <h3 class="text-lg font-bold text-[#21272C] dark:text-[#E4E4E4] not-italic mb-1 font-sdk">
+                        <h3 class="text-lg font-bold text-primary not-italic mb-1 font-sdk">
                             {$t("emptyState.nothingSelected")}
                         </h3>
-                        <p class="text-sm font-medium text-gray-500 dark:text-gray-400 not-italic max-w-[320px]">
+                        <p class="text-sm font-medium text-secondary not-italic max-w-[320px]">
                             {$t("emptyState.clickEnemyHint")}
                         </p>
                     </div>

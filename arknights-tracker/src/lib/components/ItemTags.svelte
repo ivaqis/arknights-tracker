@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
     import { t } from "$lib/i18n";
     import { items } from "$lib/data/items/items";
     import { itemStorage } from "$lib/dataStorages/items/itemStorage";
@@ -7,18 +7,18 @@
     import Tooltip from "$lib/components/Tooltip.svelte";
     import Image from "$lib/components/Image.svelte";
 
-    export let rewards = [];
+    export let rewards: any[] = [];
     export let className = "";
     export let size = "sm";
 
     $: isLarge = size === "md";
 
-    function getItemRarity(id) {
-        if (items && items[id]?.rarity) return items[id].rarity;
+    function getItemRarity(id: string): number {
+        if (items && (items as Record<string, any>)[id]?.rarity) return (items as Record<string, any>)[id].rarity;
         return 3;
     }
 
-    function getRarityStyle(id) {
+    function getRarityStyle(id: string): string {
         const rarity = getItemRarity(id);
         switch (rarity) {
             case 6:
@@ -30,7 +30,7 @@
             case 3:
                 return "bg-blue-50 border-blue-300 text-blue-800 hover:border-blue-500 dark:bg-blue-900/40 dark:border-blue-700 dark:text-blue-200 dark:hover:border-blue-400";
             default:
-                return "bg-gray-100 border-gray-300 text-gray-700 hover:border-gray-400 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-300 dark:hover:border-gray-400";
+                return "bg-gray-100 border-gray-300 text-secondary hover:border-gray-400 dark:bg-gray-700 dark:border-gray-600 dark:hover:border-gray-400";
         }
     }
 

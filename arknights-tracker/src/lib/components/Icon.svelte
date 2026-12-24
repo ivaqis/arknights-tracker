@@ -1,7 +1,7 @@
-<script>
-    export let name;
+<script lang="ts">
+    export let name: string;
 
-    const iconMeta = {
+    const iconMeta: Record<string, any> = {
         "siteLogo": {
             "viewBox": "0 0 126 55",
             "width": "200",
@@ -41,7 +41,7 @@
         }
     };
 
-    const aliases = {
+    const aliases: Record<string, string> = {
         "wisd": "int",
         "criticalrate": "crirate",
         "crit": "crirate",

@@ -7,8 +7,8 @@ export async function verifyPulls(vite) {
     const { PullNameCanonicalizer } = await vite.ssrLoadModule("/src/lib/classes/pulls/PullNameCanonicalizer.ts");
     const { PullMerger } = await vite.ssrLoadModule("/src/lib/classes/pulls/PullMerger.ts");
     const { PullParser } = await vite.ssrLoadModule("/src/lib/classes/pulls/PullParser.ts");
-    const { characters } = await vite.ssrLoadModule("/src/lib/data/characters.js");
-    const { weapons } = await vite.ssrLoadModule("/src/lib/data/weapons.js");
+    const { characters } = await vite.ssrLoadModule("/src/lib/data/characters.ts");
+    const { weapons } = await vite.ssrLoadModule("/src/lib/data/weapons.ts");
 
     assert.equal(PullDateHelper.isGenericBannerId("E_CharacterGachaPoolType_Special"), true);
     assert.equal(PullDateHelper.isGenericBannerId("E_CharacterGachaPoolType_Standard"), true);

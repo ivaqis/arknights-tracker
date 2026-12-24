@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
   import { createEventDispatcher } from "svelte";
   import { scale } from "svelte/transition";
   import { t } from "$lib/i18n";
@@ -25,13 +25,13 @@
 
   let showClearAllConfirm = false;
   let showClearCategoryConfirm = false;
-  let categoryToClear = null;
+  let categoryToClear: any = null;
 
   $: if (isOpen && browser) {
     calculateStorage();
   }
 
-  function formatBytes(bytes) {
+  function formatBytes(bytes: number) {
     if (!bytes || bytes === 0) return "0 B";
     const k = 1024;
     const sizes = ["B", "KB", "MB", "GB"];
@@ -39,7 +39,7 @@
     return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + " " + sizes[i];
   }
 
-  function isAchievementKey(key) {
+  function isAchievementKey(key: string) {
     return (
       key === "tracked_achievements" ||
       key.includes("achievement") ||
@@ -47,7 +47,7 @@
     );
   }
 
-  function isPullKey(key) {
+  function isPullKey(key: string) {
     return (
       key.startsWith("ark_tracker_") ||
       key.startsWith("ark_accounts") ||
@@ -64,7 +64,7 @@
     );
   }
 
-  function isPotentialKey(key) {
+  function isPotentialKey(key: string) {
     return (
       key.includes("operatorPotentials") ||
       key.includes("custom_weapon_essence") ||
@@ -72,7 +72,7 @@
     );
   }
 
-  function isAvatarKey(key) {
+  function isAvatarKey(key: string) {
     return (
       key.includes("goyfield_local_avatar") ||
       key.includes("goyfield_favorite") ||
@@ -80,7 +80,7 @@
     );
   }
 
-  function isPrefKey(key) {
+  function isPrefKey(key: string) {
     return (
       key === "theme" ||
       key.includes("sidebar") ||
@@ -140,7 +140,7 @@
     }
   }
 
-  function promptClearCategory(cat) {
+  function promptClearCategory(cat: any) {
     categoryToClear = cat;
     showClearCategoryConfirm = true;
   }
@@ -148,17 +148,18 @@
   async function confirmClearCategory() {
     if (!browser || !categoryToClear) return;
     try {
-      if (categoryToClear.id === "achievements") {
+      const cat = categoryToClear as any;
+      if (cat.id === "achievements") {
         achievementStore.set({});
       }
 
       const filterFn =
-        categoryToClear.id === "achievements" ? isAchievementKey :
-        categoryToClear.id === "pulls" ? isPullKey :
-        categoryToClear.id === "potentials" ? isPotentialKey :
-        categoryToClear.id === "avatar" ? isAvatarKey :
-        categoryToClear.id === "preferences" ? isPrefKey :
-        (key) => !isAchievementKey(key) && !isPullKey(key) && !isPotentialKey(key) && !isAvatarKey(key) && !isPrefKey(key);
+        cat.id === "achievements" ? isAchievementKey :
+        cat.id === "pulls" ? isPullKey :
+        cat.id === "potentials" ? isPotentialKey :
+        cat.id === "avatar" ? isAvatarKey :
+        cat.id === "preferences" ? isPrefKey :
+        (key: string) => !isAchievementKey(key) && !isPullKey(key) && !isPotentialKey(key) && !isAvatarKey(key) && !isPrefKey(key);
 
       for (let i = localStorage.length - 1; i >= 0; i--) {
         const key = localStorage.key(i);
@@ -168,7 +169,7 @@
       }
       addNotification(
         "success",
-        $t("settings.cache.successClearCategory").replace("{name}", categoryToClear.title)
+        $t("settings.cache.successClearCategory").replace("{name}", cat.title)
       );
       await calculateStorage();
     } catch (e) {
@@ -197,7 +198,7 @@
     dispatch("close");
   }
 
-  function formatPercent(pct) {
+  function formatPercent(pct: number) {
     if (pct <= 0) return "";
     if (pct === 100) return "100%";
     if (pct < 1) return "<1%";
@@ -273,11 +274,11 @@
 
 <Modal {isOpen} closeOnOutsideClick={true} on:close={onClose}>
   <div
-    class="relative bg-white rounded-2xl dark:bg-[#383838] dark:border-[#444444] p-6 w-full max-w-2xl shadow-2xl border border-gray-100 cursor-auto max-h-[90vh] overflow-y-auto custom-scrollbar"
+    class="relative bg-surface rounded-2xl p-6 w-full max-w-2xl shadow-2xl border border-line-subtle cursor-auto max-h-[90vh] overflow-y-auto custom-scrollbar"
     transition:scale={{ duration: 200, start: 0.95 }}
   >
     <div class="flex items-center justify-between mb-4">
-      <h3 class="text-xl font-bold font-sdk dark:text-[#FDFDFD] text-[#21272C]">
+      <h3 class="text-xl font-bold font-sdk text-primary">
         {$t("settings.cache.modalTitle")}
       </h3>
       <button
@@ -288,15 +289,15 @@
       </button>
     </div>
 
-    <div class="bg-gray-50 dark:bg-[#2C2C2C] p-4 rounded-xl mb-4 border border-gray-100 dark:border-[#444]">
+    <div class="bg-surface-muted p-4 rounded-xl mb-4 border border-line-subtle">
       <div class="flex items-center justify-between text-sm mb-2.5">
-        <span class="font-bold text-gray-700 dark:text-[#E0E0E0]">{$t("settings.cache.totalUsage")}</span>
-        <span class="font-mono font-bold text-[#21272C] dark:text-[#FDFDFD]">
+        <span class="font-bold text-primary">{$t("settings.cache.totalUsage")}</span>
+        <span class="font-mono font-bold text-primary">
           {$t("settings.cache.used")}: {formatBytes(totalCalculated)}
         </span>
       </div>
 
-      <div class="w-full bg-gray-200 dark:bg-[#444] h-2.5 rounded-full overflow-hidden flex">
+      <div class="w-full bg-surface-hover h-2.5 rounded-full overflow-hidden flex">
         {#each categories as cat (cat.id)}
           {#if cat.percent > 0}
             <div
@@ -310,7 +311,7 @@
     </div>
 
     <div class="mb-4">
-      <h4 class="text-sm font-bold text-gray-800 dark:text-[#E0E0E0] mb-3">
+      <h4 class="text-sm font-bold text-primary mb-3">
         {$t("settings.cache.categories")}
       </h4>
 
@@ -323,13 +324,13 @@
               <div class="flex items-start justify-between gap-2 mb-1.5">
                 <div class="flex items-center gap-2 min-w-0">
                   <span class="w-2.5 h-2.5 rounded-full {cat.colorDot} shrink-0 mt-0.5"></span>
-                  <span class="text-sm font-bold text-gray-900 dark:text-white leading-snug whitespace-normal break-words">
+                  <span class="text-sm font-bold text-primary leading-snug whitespace-normal break-words">
                     {cat.title}
                   </span>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
                   {#if cat.percent > 0}
-                    <span class="text-[11px] font-mono font-bold px-1.5 py-0.5 rounded bg-black/5 dark:bg-white/10 text-gray-600 dark:text-gray-300">
+                    <span class="text-[11px] font-mono font-bold px-1.5 py-0.5 rounded bg-black/5 dark:bg-white/10 text-secondary">
                       {formatPercent(cat.percent)}
                     </span>
                   {/if}
@@ -349,13 +350,13 @@
                 </div>
               </div>
 
-              <p class="text-xs text-gray-500 dark:text-gray-400 mb-3 leading-relaxed">
+              <p class="text-xs text-secondary mb-3 leading-relaxed">
                 {cat.desc}
               </p>
             </div>
 
             <div class="flex items-baseline justify-end mt-auto pt-1 border-t border-black/5 dark:border-white/5">
-              <span class="text-sm font-mono font-black text-gray-900 dark:text-white">{formatBytes(cat.size)}</span>
+              <span class="text-sm font-mono font-black text-primary">{formatBytes(cat.size)}</span>
             </div>
 
             {#if cat.percent > 0}
@@ -369,15 +370,15 @@
     </div>
 
     <div class="mb-6">
-      <h4 class="text-sm font-bold text-gray-800 dark:text-[#E0E0E0] mb-3">
+      <h4 class="text-sm font-bold text-primary mb-3">
         {$t("settings.cache.actions")}
       </h4>
 
       <div class="flex flex-col gap-2">
-        <div class="flex items-center justify-between p-3.5 bg-gray-50 dark:bg-[#2C2C2C] rounded-xl border border-gray-100 dark:border-[#444]">
+        <div class="flex items-center justify-between p-3.5 bg-surface-muted rounded-xl border border-line-subtle">
           <div class="pr-2">
-            <div class="text-sm font-bold text-[#21272C] dark:text-[#FDFDFD]">{$t("settings.cache.clearAll")}</div>
-            <div class="text-xs text-gray-500 dark:text-[#B7B6B3]">{$t("settings.cache.clearAllDesc")}</div>
+            <div class="text-sm font-bold text-primary">{$t("settings.cache.clearAll")}</div>
+            <div class="text-xs text-secondary">{$t("settings.cache.clearAllDesc")}</div>
           </div>
           <div class="w-auto shrink-0">
             <Button variant="round" color="red" onClick={() => (showClearAllConfirm = true)}>
@@ -388,7 +389,7 @@
       </div>
     </div>
 
-    <div class="flex justify-end pt-2 border-t border-gray-100 dark:border-[#444]">
+    <div class="flex justify-end pt-2 border-t border-line-subtle">
       <div class="w-auto">
         <Button variant="round" color="gray" onClick={onClose}>
           {$t("privacy.close")}

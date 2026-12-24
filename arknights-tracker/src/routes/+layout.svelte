@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
     import "../app.css";
     import { browser } from "$app/environment";
     import { navigating, page } from "$app/stores";
@@ -21,7 +21,7 @@
     import { addNotification, hasProfileBackground, isPageLoading } from "$lib/stores";
     import { initAuth, justSynced, user } from "$lib/stores/cloudStore";
     import { currentLocale } from "$lib/stores/locale";
-    import { isDarkMode } from "$lib/stores/theme";
+    import { isDarkMode, isOledMode } from "$lib/stores/theme";
     import { onMount } from "svelte";
 
     let isDonateModalOpen = false;
@@ -118,11 +118,11 @@
         }
         lastPathname = $page.url.pathname;
     }
-    $: isCurrent = (path) => $page.url.pathname.startsWith(path);
+    $: isCurrent = (path: string) => $page.url.pathname.startsWith(path);
     $: visuallyCollapsed = isCollapsed && !isMobileMenuOpen;
     $: isProfile = ($page.url.pathname.startsWith("/profile") || $page.url.pathname.startsWith("/u/")) && $hasProfileBackground;
 
-    function handleKeydown(e) {
+    function handleKeydown(e: KeyboardEvent) {
         if (e.key === "Escape") {
             isMobileMenuOpen = false;
         }
@@ -133,13 +133,14 @@
             openSearchModal();
             return;
         }
-        if (e.key === "/" && e.target && !["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) {
+        const target = e.target as HTMLElement | null;
+        if (e.key === "/" && target && !["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName)) {
             e.preventDefault();
             openSearchModal();
         }
     }
 
-    function setSidebarState(collapsed) {
+    function setSidebarState(collapsed: boolean) {
         isCollapsed = collapsed;
         if (browser) {
             localStorage.setItem("sidebarCollapsed", String(collapsed));
@@ -166,9 +167,12 @@
     $: if (browser) {
         if ($isDarkMode) {
             document.documentElement.classList.add("dark");
+            document.documentElement.classList.toggle("oled", $isOledMode);
+            document.documentElement.style.backgroundColor = $isOledMode ? "#000000" : "#2a2a2a";
             localStorage.setItem("theme", "dark");
         } else {
-            document.documentElement.classList.remove("dark");
+            document.documentElement.classList.remove("dark", "oled");
+            document.documentElement.style.backgroundColor = "#F0F2F4";
             localStorage.setItem("theme", "light");
         }
     }
@@ -230,7 +234,7 @@
         <SyncModal />
     {/if}
 
-    <div class="flex min-h-screen bg-base">
+    <div class="flex min-h-screen bg-canvas">
         {#if isMobileMenuOpen}
             <button
                 class="fixed inset-0 bg-black/60 z-[9999] md:hidden backdrop-blur-sm cursor-pointer w-full h-full border-none p-0 m-0 outline-none block"
@@ -246,7 +250,7 @@
                     isMobileMenuOpen = false;
                     toggleSearchModal();
                 }}
-                class="p-2 bg-base text-primary border border-line rounded-lg shadow-md"
+                class="p-2 bg-canvas text-primary border border-line rounded-lg shadow-md"
             >
                 <Icon name="search" class="w-6 h-6" />
             </button>
@@ -256,7 +260,7 @@
                     closeSearchModal();
                     isMobileMenuOpen = !isMobileMenuOpen;
                 }}
-                class="p-2 bg-base text-primary border border-line rounded-lg shadow-md"
+                class="p-2 bg-canvas text-primary border border-line rounded-lg shadow-md"
             >
                 <Icon name="toggleManu" class="w-6 h-6" />
             </button>
@@ -267,7 +271,7 @@
             fixed top-0 bottom-0 left-0 h-full
             {isProfile
                 ? 'bg-white/60 dark:bg-[#1e1e1e]/40 backdrop-blur-md border-r border-black/5 dark:border-white/10'
-                : 'bg-white dark:bg-[#343434] dark:border-[#3F3F3F] border-r border-gray-100'}
+                : 'bg-surface-input border-r border-line'}
             flex flex-col justify-between
             py-5
             z-[10000] shadow-2xl md:shadow-none
@@ -289,7 +293,7 @@
                 {#if !visuallyCollapsed}
                     <div class="pr-1">
                         <div
-                            class="font-black text-2xl tracking-tighter text-gray-900 dark:text-white leading-none"
+                            class="font-black text-2xl tracking-tighter text-primary leading-none"
                         >
                             <a
                                 href="/"
@@ -308,7 +312,7 @@
 
                 <button
                     on:click={toggleCollapse}
-                    class="hidden md:flex items-center justify-center w-8 h-8 rounded text-gray-400 dark:text-gray-500 group flex-shrink-0 hover:dark:text-[#FFE145] hover:text-[#FFE145] duration-200"
+                    class="hidden md:flex items-center justify-center w-8 h-8 rounded text-muted group flex-shrink-0 hover:dark:text-[#FFE145] hover:text-[#FFE145] duration-200"
                     aria-label={isCollapsed
                         ? "Expand Sidebar"
                         : "Collapse Sidebar"}
@@ -326,14 +330,14 @@
                         type="button"
                         on:click={openSearchModal}
                         title={$t("achievements.searchPlaceholder")}
-                        class="hidden md:flex items-center gap-3 rounded-lg group text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-[#3d3d3d] transition-all mb-1 {visuallyCollapsed ? 'py-3 px-0 justify-center' : 'px-3 py-2 bg-gray-100/70 dark:bg-[#2e2e2e] border border-gray-200/50 dark:border-[#383838]'}"
+                        class="hidden md:flex items-center gap-3 rounded-lg group text-secondary hover:text-gray-900 dark:hover:text-white hover:bg-surface-hover transition-all mb-1 {visuallyCollapsed ? 'py-3 px-0 justify-center' : 'px-3 py-2 bg-surface-muted border border-line'}"
                     >
                         <Icon name="search" class="w-5 h-5 shrink-0" />
                         {#if !visuallyCollapsed}
-                            <span class="flex-1 text-left text-xs font-medium text-gray-400 dark:text-gray-400">
+                            <span class="flex-1 text-left text-xs font-medium text-muted">
                                 {$t("achievements.searchPlaceholder")}
                             </span>
-                            <kbd class="hidden md:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono font-medium text-gray-400 dark:text-gray-400 bg-white/80 dark:bg-[#383838] border border-gray-200 dark:border-[#484848] rounded">
+                            <kbd class="hidden md:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono font-medium text-muted bg-white/80 dark:bg-[#383838] border border-gray-200 dark:border-[#484848] rounded">
                                 Ctrl K
                             </kbd>
                         {/if}
@@ -362,7 +366,7 @@
                     ] as item}
                         {#if item.type === "divider"}
                             <div
-                                class="h-px {isProfile ? 'bg-black/10 dark:bg-white/10' : 'bg-gray-200 dark:bg-[#444444]'} my-1 mx-2"
+                                class="h-px {isProfile ? 'bg-black/10 dark:bg-white/10' : 'bg-surface-hover'} my-1 mx-2"
                             ></div>
                         {:else}
                             <a
@@ -379,31 +383,31 @@
                                     ? 'px-0 justify-center'
                                     : 'px-3'}
 
-                                {isCurrent(item.path) &&
+                                {isCurrent(item.path || "") &&
                                 (item.path === '/'
                                     ? $page.url.pathname === '/'
                                     : true)
                                     ? (isProfile
-                                        ? 'bg-black/10 dark:bg-white/15 text-gray-900 dark:text-[#FDFDFD]'
-                                        : 'bg-gray-200 dark:bg-[#424242] text-gray-900 dark:text-[#FDFDFD]')
+                                        ? 'bg-black/10 dark:bg-white/15 text-primary'
+                                        : 'bg-surface-hover text-primary')
                                     : (isProfile
-                                        ? 'text-gray-600 dark:text-gray-300 hover:bg-black/5 dark:hover:bg-white/10'
-                                        : 'text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-[#373737]')}
+                                        ? 'text-secondary hover:bg-black/5 dark:hover:bg-white/10'
+                                        : 'text-secondary hover:bg-surface-control')}
                             "
-                                title={visuallyCollapsed ? $t(item.label) : ""}
+                                title={visuallyCollapsed ? $t(item.label || "") : ""}
                             >
                                 <div
                                     class="w-6 h-6 flex-shrink-0 flex justify-center items-center pointer-events-none {isCurrent(
-                                        item.path,
+                                        item.path || "",
                                     ) &&
                                     (item.path === '/'
                                         ? $page.url.pathname === '/'
                                         : true)
-                                        ? 'text-gray-900 dark:text-white'
-                                        : 'text-gray-500 dark:text-gray-400 group-hover:text-gray-600 dark:group-hover:text-gray-200'}"
+                                        ? 'text-primary'
+                                        : 'text-secondary group-hover:text-gray-600 dark:group-hover:text-gray-200'}"
                                 >
                                     <Icon
-                                        name={item.icon}
+                                        name={item.icon || ""}
                                         class="w-full h-full"
                                     />
                                 </div>
@@ -412,7 +416,7 @@
                                     <span
                                         class="
                                         text-lg leading-tight pr-2
-                                        {isCurrent(item.path) &&
+                                        {isCurrent(item.path || "") &&
                                         (item.path === '/'
                                             ? $page.url.pathname === '/'
                                             : true)
@@ -420,11 +424,11 @@
                                             : 'font-medium'}
                                     "
                                     >
-                                        {$t(item.label)}
+                                        {$t(item.label || "")}
                                     </span>
                                 {/if}
 
-                                {#if isCurrent(item.path) && (item.path === "/" ? $page.url.pathname === "/" : true)}
+                                {#if isCurrent(item.path || "") && (item.path === "/" ? $page.url.pathname === "/" : true)}
                                     <div
                                         class="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 bg-[#FFE145] rounded-r"
                                     ></div>
@@ -450,7 +454,7 @@
                 {:else}
                     <button
                         on:click={toggleThemeSmall}
-                        class="w-10 h-10 flex items-center justify-center rounded-lg text-gray-500 dark:text-gray-400 {isProfile ? 'hover:bg-black/5 dark:hover:bg-white/10' : 'hover:bg-gray-100 dark:hover:bg-[#444]'} hover:text-[#FFE145] dark:hover:text-[#FFE145] transition-colors"
+                        class="w-10 h-10 flex items-center justify-center rounded-lg text-secondary {isProfile ? 'hover:bg-black/5 dark:hover:bg-white/10' : 'hover:bg-surface-hover'} hover:text-[#FFE145] dark:hover:text-[#FFE145] transition-colors"
                         title={$isDarkMode
                             ? $t("sidebar.theme_light")
                             : $t("sidebar.theme_dark")}
@@ -464,7 +468,7 @@
 
                     <button
                         on:click={() => setSidebarState(false)}
-                        class="w-10 h-10 flex items-center justify-center rounded-lg text-gray-500 dark:text-gray-400 {isProfile ? 'hover:bg-black/5 dark:hover:bg-white/10' : 'hover:bg-gray-100 dark:hover:bg-[#444]'} hover:text-black dark:hover:text-white transition-colors"
+                        class="w-10 h-10 flex items-center justify-center rounded-lg text-secondary {isProfile ? 'hover:bg-black/5 dark:hover:bg-white/10' : 'hover:bg-surface-hover'} hover:text-black dark:hover:text-white transition-colors"
                         title="Change Language"
                     >
                         <Icon name="globe" style="width:22px; height:22px;" />

@@ -1,5 +1,5 @@
-<script module>
-    import { changelogData } from "$lib/data/versions.js";
+<script lang="ts" module>
+    import { changelogData } from "$lib/data/versions";
 
     const latestChangelog = [...changelogData].sort((a, b) =>
         b.version.localeCompare(a.version, undefined, { numeric: true })
@@ -7,12 +7,12 @@
     const latestCharacterIds = new Set(latestChangelog?.characters || []);
 </script>
 
-<script>
+<script lang="ts">
     import { t } from "$lib/i18n";
-    import { pullIndex, getPullCount } from "$lib/stores/pulls.js";
-    import { manualPotentials } from "$lib/stores/potentials.js";
-    import { accountStore } from "$lib/stores/accounts.js";
-    import { disableDarkening } from "$lib/stores/settings.js";
+    import { pullIndex, getPullCount } from "$lib/stores/pulls";
+    import { manualPotentials } from "$lib/stores/potentials";
+    import { accountStore } from "$lib/stores/accounts";
+    import { disableDarkening } from "$lib/stores/settings";
 
     import Icon from "$lib/components/Icon.svelte";
     import Tooltip from "$lib/components/Tooltip.svelte";
@@ -21,24 +21,24 @@
     import { getBaseSkillLocale, getBaseSkillMappedFilter } from "$lib/utils/filterUtils";
     import { getRarityColor } from "$lib/utils/colorUtils";
 
-    export let operator = {};
-    export let variant = "default"; // "small" | "default"
+    export let operator: any = {};
+    export let variant = "default";
     export let className = "";
-    export let isNew = undefined;
+    export let isNew: boolean | undefined = undefined;
     export let hideName = false;
     export let hideClass = false;
     export let hideElement = false;
-    export let materialIcon = null;
+    export let materialIcon: string | null = null;
     export let materialCount = 0;
-    export let baseSkills = null;
-    export let activeBaseSkillFilters = null;
-    export let level = undefined;
-    export let potential = undefined;
-    export let owned = undefined;
+    export let baseSkills: Record<string, any> | null = null;
+    export let activeBaseSkillFilters: Set<string> | null = null;
+    export let level: number | undefined = undefined;
+    export let potential: number | undefined = undefined;
+    export let owned: boolean | undefined = undefined;
 
     $: uniqueBaseSkills = (() => {
-        if (!baseSkills) return [];
-        const names = new Set();
+        if (!baseSkills) return [] as string[];
+        const names = new Set<string>();
         const keys = Object.keys(baseSkills).sort();
         for (const key of keys) {
             const skill = baseSkills[key];
@@ -50,10 +50,10 @@
     })();
 
     $: displayedBaseSkills = (() => {
-        if (!activeBaseSkillFilters || activeBaseSkillFilters.size === 0) return [];
+        if (!activeBaseSkillFilters || activeBaseSkillFilters.size === 0) return [] as string[];
         return uniqueBaseSkills.filter(skillName => {
             const mappedFilter = getBaseSkillMappedFilter(operator.id, skillName);
-            return activeBaseSkillFilters.has(mappedFilter);
+            return Boolean(mappedFilter && activeBaseSkillFilters!.has(mappedFilter));
         });
     })();
 
@@ -103,7 +103,7 @@
     $: nameKey =
         operator.id || operator.name?.toLowerCase().replace(/\s+/g, "");
 
-    let nameElement;
+    let nameElement: HTMLElement | undefined;
     let isTruncated = false;
     let isHovered = false;
 
@@ -165,7 +165,7 @@
             shadow-sm dark:shadow-sm
             group-hover:shadow-md dark:group-hover:shadow-md
 
-            bg-gradient-to-b from-[#4F4F4F] to-[#323232] dark:from-[#3a3a3a] dark:to-[#1a1a1a]
+            op-card-bg bg-gradient-to-b from-[#4F4F4F] to-[#323232] dark:from-[#3a3a3a] dark:to-[#1a1a1a]
             group-hover:from-[#5E5E5E] group-hover:to-[#3E3E3E]
             dark:group-hover:from-[#404040] dark:group-hover:to-[#2C2C2C]
         "
@@ -266,11 +266,10 @@
                     {/each}
                 </div>
 
-                <div
-                    class="
+        <div
+            class="
                         absolute bottom-0 left-0 w-full h-[32px] z-20 flex items-center justify-center px-2 pb-0.5 transition-colors duration-200
-                        bg-white dark:bg-[#383838]
-                        group-hover:bg-white dark:group-hover:bg-[#373737]
+                        bg-surface
                         pointer-events-none
                     "
                     role="none"
@@ -304,7 +303,7 @@
                         <Tooltip text={`P${currentPot}`} class="">
                             <PotentialIcon
                                 pot={currentPot}
-                                size={variant === "small" ? 18 : 34}
+                                size={34}
                                 className="cursor-pointer"
                             />
                         </Tooltip>
@@ -399,3 +398,12 @@
         </div>
     </a>
 {/if}
+
+<style>
+    :global(.oled) .op-card-bg {
+        background-image: linear-gradient(to bottom, #1a1a1a, #080808);
+    }
+    :global(.oled) .group:hover .op-card-bg {
+        background-image: linear-gradient(to bottom, #242424, #101010);
+    }
+</style>

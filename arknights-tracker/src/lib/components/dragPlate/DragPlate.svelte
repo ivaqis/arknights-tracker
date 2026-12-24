@@ -1,7 +1,7 @@
-<script>
+<script lang="ts">
     import DragPlateSettingsModal from "$lib/components/dragPlate/DragPlateSettingsModal.svelte";
     import Icon from "$lib/components/Icon.svelte";
-    import { ctrlForZoom } from "$lib/stores/dragPlateSettings.js";
+    import { ctrlForZoom } from "$lib/stores/dragPlateSettings";
 
     let isSettingsOpen = false;
 
@@ -44,7 +44,7 @@
         y = y * scaleChange;
     }
 
-    function onSliderInput(e) {
+    function onSliderInput(e: Event & { currentTarget: HTMLInputElement }) {
         const newScale = parseFloat(e.currentTarget.value);
         if (newScale === scale || isNaN(newScale)) return;
         const oldScale = scale;
@@ -68,7 +68,7 @@
         y = y * scaleChange;
     }
 
-    function onMouseDown(e) {
+    function onMouseDown(e: MouseEvent) {
         if (e.button === 1) {
             e.preventDefault();
         }
@@ -77,7 +77,7 @@
         startY = e.clientY - y;
     }
 
-    function onMouseMove(e) {
+    function onMouseMove(e: MouseEvent) {
         if (!isDragging) return;
         x = e.clientX - startX;
         y = e.clientY - startY;
@@ -87,7 +87,7 @@
         isDragging = false;
     }
 
-    function onWheel(e) {
+    function onWheel(e: WheelEvent & { currentTarget: HTMLElement }) {
         e.preventDefault();
         e.stopPropagation();
         e.stopImmediatePropagation();
@@ -141,20 +141,20 @@
         y = mouseY - scaleChange * (mouseY - y);
     }
 
-    function getTouchDistance(touches) {
+    function getTouchDistance(touches: TouchList) {
         const dx = touches[0].clientX - touches[1].clientX;
         const dy = touches[0].clientY - touches[1].clientY;
         return Math.sqrt(dx * dx + dy * dy);
     }
 
-    function getTouchCenter(touches) {
+    function getTouchCenter(touches: TouchList) {
         return {
             x: (touches[0].clientX + touches[1].clientX) / 2,
             y: (touches[0].clientY + touches[1].clientY) / 2
         };
     }
 
-    function onTouchStart(e) {
+    function onTouchStart(e: TouchEvent) {
         if (e.touches.length === 1) {
             isDragging = true;
             startX = e.touches[0].clientX - x;
@@ -171,7 +171,7 @@
         }
     }
 
-    function onTouchMove(e) {
+    function onTouchMove(e: TouchEvent & { currentTarget: HTMLElement }) {
         e.preventDefault();
 
         if (e.touches.length === 1 && isDragging) {
@@ -201,7 +201,7 @@
         }
     }
 
-    function onTouchEnd(e) {
+    function onTouchEnd(e: TouchEvent) {
         if (e.touches.length === 0) {
             isDragging = false;
             initialDistance = 0;
@@ -213,8 +213,8 @@
         }
     }
 
-    function preventWheel(node) {
-        function handleWheel(e) {
+    function preventWheel(node: HTMLElement) {
+        function handleWheel(e: WheelEvent) {
             e.preventDefault();
         }
 
@@ -237,7 +237,7 @@
 />
 
 <div
-    class="relative h-full w-full bg-gray-300 dark:bg-[#252525] rounded-3xl border border-gray-200 dark:border-[#444] transition-colors overflow-hidden select-none touch-none"
+    class="relative h-full w-full bg-gray-300 dark:bg-[#252525] rounded-3xl border border-line transition-colors overflow-hidden select-none touch-none"
     use:preventWheel
     onwheel={onWheel}
 >
@@ -271,10 +271,10 @@
     <div class="absolute top-1/2 right-3 -translate-y-1/2 flex flex-col gap-2 items-center">
 
         <button
-            class="flex w-8 h-8 items-center justify-center bg-white dark:bg-[#383838] rounded-xl border border-gray-200 dark:border-[#444]"
+            class="flex w-8 h-8 items-center justify-center bg-surface rounded-xl border border-line"
             onclick={zoomIn}
         >
-            <span class="font-sdk text-xl text-[#21272C] dark:text-[#FDFDFD]">
+            <span class="font-sdk text-xl text-primary">
                 +
             </span>
         </button>
@@ -289,27 +289,27 @@
                 oninput={onSliderInput}
                 onmousedown={(e) => e.stopPropagation()}
                 ontouchstart={(e) => e.stopPropagation()}
-                class="touch-none w-32 h-2 bg-gray-200 dark:bg-[#2C2C2C] rounded-lg appearance-none cursor-pointer accent-[#F9B90C] outline-none -rotate-90"
+                class="touch-none w-32 h-2 bg-track rounded-lg appearance-none cursor-pointer accent-[#F9B90C] outline-none -rotate-90"
             />
         </div>
 
         <button
-            class="flex w-8 h-8 items-center justify-center bg-white dark:bg-[#383838] rounded-xl border border-gray-200 dark:border-[#444]"
+            class="flex w-8 h-8 items-center justify-center bg-surface rounded-xl border border-line"
             onclick={zoomOut}
         >
-            <span class="font-sdk text-lg text-[#21272C] dark:text-[#FDFDFD]">
+            <span class="font-sdk text-lg text-primary">
                 −
             </span>
         </button>
 
         <button
-            class="flex w-8 h-8 items-center justify-center bg-white dark:bg-[#383838] rounded-xl border border-gray-200 dark:border-[#444]"
+            class="flex w-8 h-8 items-center justify-center bg-surface rounded-xl border border-line"
             onclick={reset}
         >
-            <span class="font-sdk text-xl text-[#21272C] dark:text-[#FDFDFD]">
+            <span class="font-sdk text-xl text-primary">
                 <Icon
                     name="refresh"
-                    class="h-5 w-5 text-[#21272C] dark:text-[#FDFDFD]"
+                    class="h-5 w-5 text-primary"
                 />
             </span>
         </button>
@@ -319,20 +319,20 @@
     <div class="absolute bottom-3 left-3 flex flex-row gap-2 ">
 
         <button
-            class="flex h-8 w-8 items-center justify-center bg-white dark:bg-[#383838] rounded-xl border border-gray-200 dark:border-[#444]"
+            class="flex h-8 w-8 items-center justify-center bg-surface rounded-xl border border-line"
             onclick={openSettings}
         >
             <Icon
                 name="settings"
-                class="h-5 w-5 text-[#21272C] dark:text-[#FDFDFD]"
+                class="h-5 w-5 text-primary"
             />
         </button>
 
         <button
-            class="flex h-8 w-16 items-center justify-center bg-white dark:bg-[#383838] rounded-xl border border-gray-200 dark:border-[#444]"
+            class="flex h-8 w-16 items-center justify-center bg-surface rounded-xl border border-line"
             onclick={resetScale}
         >
-            <span class="font-mono text-xl text-[#21272C] dark:text-[#FDFDFD]">
+            <span class="font-mono text-xl text-primary">
                 {(scale * 100).toFixed(0)}%
             </span>
         </button>

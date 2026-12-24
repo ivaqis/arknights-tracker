@@ -1,11 +1,11 @@
-<script>
+<script lang="ts">
     import { createEventDispatcher } from "svelte";
     import { scale } from "svelte/transition";
     import { t } from "$lib/i18n";
-    import { user } from "$lib/stores/cloudStore.js";
-    import { addNotification } from "$lib/stores/notifications.js";
-    import { attachMonumentVideo, attachWarEchoesVideo } from "$lib/api.js";
-    import { isValidYouTubeUrl } from "$lib/utils/youtubeUtils.js";
+    import { user } from "$lib/stores/cloudStore";
+    import { addNotification } from "$lib/stores/notifications";
+    import { attachMonumentVideo, attachWarEchoesVideo } from "$lib/api/leaderboard/videoApi";
+    import { isValidYouTubeUrl } from "$lib/utils/youtubeUtils";
     import { formatDuration } from "$lib/utils/timeUtils";
 
     import Icon from "$lib/components/Icon.svelte";
@@ -15,25 +15,25 @@
 
     export let isOpen = false;
     export let mode = "monument"; // "monument" | "echoesOfWar"
-    export let runGroups = [];
+    export let runGroups: any[] = [];
     export let defaultGroupKey = "";
     export let iconVariant = "";
-    export let initialRunId = null;
+    export let initialRunId: any = null;
 
     const dispatch = createEventDispatcher();
 
     let step = 1;
     let selectedGroupKey = "";
-    let selectedRun = null;
+    let selectedRun: any = null;
     let inputVideoUrl = "";
     let errorMessage = "";
     let isSubmitting = false;
     let copied = false;
-    let copyTimeout = null;
+    let copyTimeout: ReturnType<typeof setTimeout> | null = null;
     let wasOpen = false;
 
     $: flatRuns = runGroups.flatMap((g) =>
-        g.sections ? g.sections.flatMap((s) => s.runs || []) : g.runs || [],
+        g.sections ? g.sections.flatMap((s: any) => s.runs || []) : g.runs || [],
     );
 
     $: groupSelectOptions = runGroups.map((g) => ({
@@ -78,7 +78,7 @@
         ? `#goyfield-${selectedRun.videoCode}`
         : "";
 
-    function formatClearTimeMinSec(seconds) {
+    function formatClearTimeMinSec(seconds: number | string) {
         const sec = Number(seconds);
         if (!sec || isNaN(sec)) return $t("leaderboard.sec", { time: 0 });
         const m = Math.floor(sec / 60);
@@ -92,7 +92,7 @@
         return $t("leaderboard.sec", { time: s });
     }
 
-    function selectRun(run) {
+    function selectRun(run: any) {
         selectedRun = run;
         inputVideoUrl = run.videoUrl || "";
         errorMessage = "";
@@ -142,8 +142,8 @@
                 videoUrl: res.videoUrl,
             });
             closeModal();
-        } catch (e) {
-            const msg = e.message || "";
+        } catch (e: any) {
+            const msg = e?.message || "";
             if (msg.includes("INVALID_YOUTUBE_URL")) {
                 errorMessage = $t("contractVideo.error_invalid_url");
             } else if (msg.includes("VIDEO_NOT_FOUND")) {
@@ -168,26 +168,26 @@
         dispatch("close");
     }
 
-    function getBadgeClasses(color) {
+    function getBadgeClasses(color: string) {
         if (color === "red")
             return "bg-red-500/15 text-red-600 dark:text-red-400 border-red-500/30";
         if (color === "yellow")
             return "bg-amber-500/15 text-amber-700 dark:text-[#FFE145] border-amber-500/30";
         if (color === "blue")
             return "bg-blue-500/15 text-blue-600 dark:text-blue-400 border-blue-500/30";
-        return "bg-gray-200/80 dark:bg-white/10 text-gray-700 dark:text-gray-300 border-gray-300/60 dark:border-white/10";
+        return "bg-gray-200/80 dark:bg-white/10 text-secondary border-gray-300/60 dark:border-white/10";
     }
 </script>
 
 <Modal {isOpen} overflowVisible={true} on:close={closeModal}>
     <div
-        class="relative bg-white dark:bg-[#383838] border border-gray-200 dark:border-[#444444] rounded-2xl p-6 sm:p-8 w-full max-w-lg shadow-2xl cursor-auto max-h-[90vh] flex flex-col"
+        class="relative bg-surface border border-line rounded-2xl p-6 sm:p-8 w-full max-w-lg shadow-2xl cursor-auto max-h-[90vh] flex flex-col"
         transition:scale={{ duration: 200, start: 0.95 }}
     >
         <button
             type="button"
             on:click={closeModal}
-            class="absolute top-4 right-4 text-gray-400 dark:text-gray-400 hover:text-gray-600 dark:hover:text-white transition-colors cursor-pointer"
+            class="absolute top-4 right-4 text-muted hover:text-gray-600 dark:hover:text-white transition-colors cursor-pointer"
         >
             <Icon name="close" class="w-6 h-6" />
         </button>
@@ -198,7 +198,7 @@
                 class="w-6 h-6 text-red-500 fill-current shrink-0"
             />
             <h3
-                class="text-xl font-bold font-sdk dark:text-[#FDFDFD] text-[#21272C] select-text"
+                class="text-xl font-bold font-sdk text-primary select-text"
             >
                 {step === 1
                     ? $t("contractVideo.select_run_title")
@@ -206,7 +206,7 @@
             </h3>
             {#if !initialRunId}
                 <span
-                    class="ml-auto text-xs font-bold font-nums px-2 py-0.5 rounded-full bg-gray-100 dark:bg-white/10 text-gray-500 dark:text-gray-300 shrink-0"
+                    class="ml-auto text-xs font-bold font-nums px-2 py-0.5 rounded-full bg-surface-hover text-secondary shrink-0"
                 >
                     {step} / 2
                 </span>
@@ -236,7 +236,7 @@
                         {#each activeGroup.sections as section (section.sectionKey)}
                             <div class="flex flex-col gap-1.5">
                                 <span
-                                    class="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 font-sdk"
+                                    class="text-xs font-bold uppercase tracking-wider text-secondary font-sdk"
                                 >
                                     {section.sectionLabel}
                                 </span>
@@ -245,13 +245,13 @@
                                         <button
                                             type="button"
                                             on:click={() => selectRun(run)}
-                                            class="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl border text-left transition-all cursor-pointer bg-gray-50/80 dark:bg-[#2C2C2C] border-gray-200 dark:border-[#444444] hover:border-[#FFE145] dark:hover:border-[#FFE145] hover:bg-gray-100/80 dark:hover:bg-[#323232]"
+                                            class="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl border text-left transition-all cursor-pointer bg-gray-50/80 dark:bg-[#2C2C2C] border-line hover:border-[#FFE145] dark:hover:border-[#FFE145] hover:bg-gray-100/80 dark:hover:bg-[#323232]"
                                         >
                                             <div
                                                 class="flex items-center gap-2 min-w-0"
                                             >
                                                 <span
-                                                    class="font-bold text-sm text-gray-900 dark:text-white truncate"
+                                                    class="font-bold text-sm text-primary truncate"
                                                 >
                                                     {run.title}
                                                 </span>
@@ -294,13 +294,13 @@
                                 <button
                                     type="button"
                                     on:click={() => selectRun(run)}
-                                    class="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl border text-left transition-all cursor-pointer bg-gray-50/80 dark:bg-[#2C2C2C] border-gray-200 dark:border-[#444444] hover:border-[#FFE145] dark:hover:border-[#FFE145] hover:bg-gray-100/80 dark:hover:bg-[#323232]"
+                                    class="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl border text-left transition-all cursor-pointer bg-gray-50/80 dark:bg-[#2C2C2C] border-line hover:border-[#FFE145] dark:hover:border-[#FFE145] hover:bg-gray-100/80 dark:hover:bg-[#323232]"
                                 >
                                     <div
                                         class="flex items-center gap-2 min-w-0"
                                     >
                                         <span
-                                            class="font-bold text-sm text-gray-900 dark:text-white truncate"
+                                            class="font-bold text-sm text-primary truncate"
                                         >
                                             {run.title}
                                         </span>
@@ -340,7 +340,7 @@
             {/if}
 
             <div
-                class="flex items-center justify-end gap-3 mt-5 pt-4 border-t border-gray-200 dark:border-white/10"
+                class="flex items-center justify-end gap-3 mt-5 pt-4 border-t border-line"
             >
                 <Button
                     variant="round"
@@ -353,14 +353,14 @@
             </div>
         {:else if selectedRun}
             <div
-                class="flex-1 overflow-y-auto px-1 pb-1 flex flex-col gap-4 text-sm text-gray-600 dark:text-gray-300"
+                class="flex-1 overflow-y-auto px-1 pb-1 flex flex-col gap-4 text-sm text-secondary"
             >
                 <div
-                    class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-gray-100 dark:bg-[#2C2C2C] border border-gray-200 dark:border-[#444444]"
+                    class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-surface-muted border border-line"
                 >
                     <div class="flex items-center gap-2 min-w-0">
                         <span
-                            class="font-bold text-sm text-gray-900 dark:text-white truncate"
+                            class="font-bold text-sm text-primary truncate"
                         >
                             {selectedRun.title}
                         </span>
@@ -406,7 +406,7 @@
 
                 {#if hashtag}
                     <div
-                        class="flex items-center justify-between gap-3 bg-gray-100 dark:bg-[#2C2C2C] border border-gray-200 dark:border-[#444444] rounded-xl px-4 py-2.5"
+                        class="flex items-center justify-between gap-3 bg-surface-muted border border-line rounded-xl px-4 py-2.5"
                     >
                         <span
                             class="font-mono font-bold text-sm text-[#d9a009] dark:text-[#FFE145] select-all"
@@ -416,7 +416,7 @@
                         <button
                             type="button"
                             on:click={copyHashtag}
-                            class="p-0.5 rounded-md bg-white dark:bg-white/10 hover:bg-gray-200 dark:hover:bg-white/20 text-gray-600 dark:text-white transition-colors flex items-center gap-2 px-3 text-sm font-bold border border-gray-200 dark:border-transparent shadow-sm dark:shadow-none cursor-pointer"
+                            class="p-0.5 rounded-md bg-white dark:bg-white/10 hover:bg-surface-hover text-gray-600 dark:text-white transition-colors flex items-center gap-2 px-3 text-sm font-bold border border-gray-200 dark:border-transparent shadow-sm dark:shadow-none cursor-pointer"
                         >
                             {#if copied}
                                 <Icon
@@ -444,7 +444,7 @@
                 <div class="flex flex-col gap-1.5 mt-1">
                     <label
                         for="dungeon-yt-url-input"
-                        class="text-xs font-bold text-gray-700 dark:text-gray-300 font-sdk select-text"
+                        class="text-xs font-bold text-secondary font-sdk select-text"
                     >
                         {$t("contractVideo.url_label")}
                     </label>
@@ -453,7 +453,7 @@
                         type="text"
                         bind:value={inputVideoUrl}
                         placeholder={$t("contractVideo.url_placeholder")}
-                        class="w-full px-4 py-2.5 text-sm rounded-xl bg-gray-50 dark:bg-[#2C2C2C] border border-gray-300 dark:border-[#555] text-gray-900 dark:text-[#FDFDFD] focus:outline-none focus:ring-2 focus:ring-[#FFE145] transition-all font-sans"
+                        class="w-full px-4 py-2.5 text-sm rounded-xl bg-surface-muted border border-line text-primary focus:outline-none focus:ring-2 focus:ring-[#FFE145] transition-all font-sans"
                         on:keydown={(e) =>
                             e.key === "Enter" &&
                             !isSubmitting &&
@@ -469,7 +469,7 @@
             </div>
 
             <div
-                class="flex items-center justify-between gap-3 mt-6 pt-4 border-t border-gray-200 dark:border-white/10"
+                class="flex items-center justify-between gap-3 mt-6 pt-4 border-t border-line"
             >
                 <div>
                     {#if !initialRunId}

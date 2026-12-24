@@ -1,4 +1,4 @@
-<script context="module">
+<script lang="ts" context="module">
     const loadedCache = new Set();
     const failedCache = new Set();
 </script>
@@ -117,7 +117,7 @@
 
 {#if hasError}
     <div 
-        class="{className} flex items-center justify-center bg-gray-100 dark:bg-[#3d3d3d] text-gray-400 dark:text-[#7A7A7A]"
+        class="{className} flex items-center justify-center bg-surface-hover text-muted"
         style="{sizeStyle} {style}"
     >
         {#if !variant.includes('banner') && !variant.includes('event')}

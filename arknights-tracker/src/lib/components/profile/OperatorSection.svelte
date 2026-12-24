@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
     import { onDestroy, tick } from "svelte";
     import { scrollHorizontalPeek } from "$lib/utils/autoScroll";
     import { t } from "$lib/i18n";
@@ -20,19 +20,19 @@
         getEquipTier,
         getStatIcon,
         getTalents
-    } from "$lib/utils/profileUtils.js";
+    } from "$lib/utils/profileUtils";
     import { getGradientColorByElement } from "$lib/utils/colorUtils";
 
-    export let activeAccount = null;
+    export let activeAccount: any = null;
     export let hasBackground = false;
-    export let initialCharId = null;
+    export let initialCharId: any = null;
     export let profileName = "";
     export let hideUid = false;
     export let accountSlot = 1;
-    export let favoriteChars = [];
+    export let favoriteChars: any[] = [];
     export let canEditFavorite = false;
 
-    function isCharFavorite(char, list) {
+    function isCharFavorite(char: any, list: any[]) {
         if (!list || !list.length) return false;
         const op = getOperatorData(char);
         const sId = getSvelteCharId(char);
@@ -40,13 +40,13 @@
         return list.includes(op?.id) || list.includes(sId) || (rawId && list.includes(rawId));
     }
 
-    let selectedOperatorId = null;
+    let selectedOperatorId: any = null;
 
-    let equipmentNames = {};
+    let equipmentNames: Record<string, any> = {};
     $: if (typeof window !== 'undefined' && $currentLocale) {
         loadEquipmentNames($currentLocale);
     }
-    async function loadEquipmentNames(lang) {
+    async function loadEquipmentNames(lang: string) {
         try {
             const safeLang = (lang || "en").toLowerCase().replace("-", "");
             const mod = await import(`../../locales/${safeLang}/equipment.json`);
@@ -104,16 +104,16 @@
         selectedOperatorId = null;
     }
 
-    function getDetailedChar(charId) {
+    function getDetailedChar(charId: string) {
         if (!activeAccount?.info?.chars) return null;
-        return activeAccount.info.chars.find(c => c.charData?.id === charId || c.id === charId);
+        return activeAccount.info.chars.find((c: any) => c.charData?.id === charId || c.id === charId);
     }
 
     $: selectedChar = sortedChars.find(c => c.id === selectedOperatorId) || sortedChars[0];
     $: selectedDetailedChar = selectedChar ? getDetailedChar(selectedChar.id) : null;
 
-    let selectedCharDetails = null;
-    let currentFetchId = null;
+    let selectedCharDetails: any = null;
+    let currentFetchId: string | null = null;
     $: if (selectedChar) {
         const svelteId = getSvelteCharId(selectedChar);
         currentFetchId = svelteId;
@@ -134,9 +134,9 @@
         }
     }
 
-    let selectedCharLocale = null;
-    let currentLocaleFetchId = null;
-    let currentLocaleFetchLang = null;
+    let selectedCharLocale: any = null;
+    let currentLocaleFetchId: string | null = null;
+    let currentLocaleFetchLang: string | null = null;
     $: if (selectedChar && $currentLocale) {
         const svelteId = getSvelteCharId(selectedChar);
         const rawLang = ($currentLocale || "en").toLowerCase();
@@ -177,8 +177,8 @@
         }
     }
 
-    let selectedWeaponDetails = null;
-    let currentWeaponFetchId = null;
+    let selectedWeaponDetails: any = null;
+    let currentWeaponFetchId: string | null = null;
     $: if (selectedDetailedChar?.weapon) {
         const wpnStatic = getWeaponData(selectedDetailedChar.weapon);
         const wpnId = wpnStatic?.id;
@@ -208,18 +208,18 @@
     $: targetCharData = detailedChar?.charData || selectedChar?.charData || selectedCharDetails;
     $: elementColor = opData ? (getGradientColorByElement(opData.element) || "from-white/5 to-transparent") : "from-white/5 to-transparent";
 
-    function boundGetStaticEquipId(equipData) {
+    function boundGetStaticEquipId(equipData: any) {
         return getStaticEquipId(equipData, equipmentNames);
     }
 
     let isPhotoModalOpen = false;
-    let photoImageUrl = null;
-    let photoImageBlob = null;
+    let photoImageUrl: string | null = null;
+    let photoImageBlob: Blob | null = null;
     let photoOperatorName = "operator";
     let photoFileName = "";
     let isGeneratingPhoto = false;
 
-    function handleOpenPhotoModal(event) {
+    function handleOpenPhotoModal(event: CustomEvent) {
         const detail = event.detail;
         if (detail.error) {
             handleClosePhotoModal();
@@ -252,10 +252,10 @@
         }
     });
 
-    let scrollContainer;
-    let prevScrolledId = null;
+    let scrollContainer: HTMLElement | undefined;
+    let prevScrolledId: string | null = null;
 
-    function scrollToOperator(id) {
+    function scrollToOperator(id: string) {
         if (!scrollContainer || !id) return;
         const safeId = typeof CSS !== "undefined" && CSS.escape ? CSS.escape(id) : id;
         scrollHorizontalPeek(scrollContainer, `[data-char-id="${safeId}"]`);
@@ -268,11 +268,11 @@
 </script>
 
 <div class="w-full min-w-0">
-    <div class="{!hasBackground ? 'bg-white dark:bg-[#383838] border border-white/10' : 'bg-white/15 border dark:bg-[#383838]/5 dark:border-[#444444]/20 border-white/20'} rounded-xl p-5 flex flex-col w-full mx-auto backdrop-blur-[7px] shadow-sm min-w-0 overflow-hidden">
-        <div class="flex items-center justify-between border-b {!hasBackground ? 'border-gray-100 dark:border-[#444444]' : 'border-gray-100/15 dark:border-[#444444]/15'} pb-3 mb-3">
+    <div class="{!hasBackground ? 'bg-surface border border-white/10' : 'bg-white/15 border dark:bg-[#383838]/5 dark:border-[#444444]/20 border-white/20'} rounded-xl p-5 flex flex-col w-full mx-auto backdrop-blur-[7px] shadow-sm min-w-0 overflow-hidden">
+        <div class="flex items-center justify-between border-b {!hasBackground ? 'border-line-subtle' : 'border-line-subtle/15'} pb-3 mb-3">
             <div class="flex gap-2">
-                <Icon name="operators" class="w-6 h-6 text-[#21272C] dark:text-[#FDFDFD]" />
-                <h2 class="text-xl font-bold text-[#21272C] dark:text-[#FDFDFD] font-sdk">
+                <Icon name="operators" class="w-6 h-6 text-primary" />
+                <h2 class="text-xl font-bold text-primary font-sdk">
                     {$t("profile.operators_title")}
                 </h2>
             </div>

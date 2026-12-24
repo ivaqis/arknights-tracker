@@ -1,10 +1,12 @@
-<script>
+<script lang="ts">
     import ParamBoxTemplate from "$lib/components/dataToolbarV2/paramBoxes/ParamBoxTemplate.svelte";
     import Icon from "$lib/components/Icon.svelte";
 
-    export let styleMode = "default";
+    import type { ParamBoxStyle } from "$lib/components/dataToolbarV2/paramBoxes/ParamBoxStyle";
 
-    export let paramId;
+    export let styleMode: ParamBoxStyle = "default";
+
+    export let paramId: any;
 </script>
 
 <ParamBoxTemplate styleMode={styleMode}>

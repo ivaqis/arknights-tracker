@@ -533,7 +533,8 @@
   },
   "common": {
     "copy": "Salin",
-    "copied": "Tersalin!"
+    "copied": "Tersalin!",
+    "remove": "Remove"
   },
   "global": {
     "title": "Statistik Global",
@@ -713,7 +714,8 @@
     "donate": {
       "title": "Sokong Goyfield",
       "description": "Terima kasih kerana menggunakan Goyfield.moe! Jangan harapkan siaran daripada saya di Boosty dan Patreon, tetapi sokongan anda akan membantu membayar pelayan dan membolehkan projek itu wujud."
-    }
+    },
+    "oledTheme": "Tema OLED"
   },
   "home": {
     "promocodes": "Kod Promo",
@@ -798,7 +800,9 @@
     "addAttr1": "Tambah Atribut 1",
     "addCustomWeapon": "Tambah senjata tersuai",
     "editCustomWeapon": "Edit senjata tersuai",
-    "attrAlreadySelected": "Akan di-farm secara serentak:"
+    "attrAlreadySelected": "Akan di-farm secara serentak:",
+    "optimizerResults": "Optimization Results",
+    "suitableWeapons": "Suitable Weapons"
   },
   "packs": {
     "none": "Bukan-Set"

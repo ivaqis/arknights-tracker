@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
   import { createEventDispatcher, onDestroy } from "svelte";
   import { fade } from "svelte/transition";
 
@@ -16,11 +16,11 @@
     dispatch("close");
   }
 
-  function handleBackdropMouseDown(e) {
+  function handleBackdropMouseDown(e: MouseEvent) {
     isMouseDownOnBackdrop = e.target === e.currentTarget;
   }
 
-  function handleBackdropClick(e) {
+  function handleBackdropClick(e: MouseEvent) {
     if (!closeOnOutsideClick) return;
     if (isMouseDownOnBackdrop && e.target === e.currentTarget) {
       close();
@@ -28,15 +28,16 @@
     isMouseDownOnBackdrop = false;
   }
 
-  function handleWrapperMouseDown(e) {
+  function handleWrapperMouseDown(e: MouseEvent) {
     isMouseDownOnWrapper = e.target === e.currentTarget;
   }
 
-  function handleWrapperClick(e) {
+  function handleWrapperClick(e: MouseEvent) {
     if (!closeOnOutsideClick) return;
-    if (isMouseDownOnWrapper && e.target === e.currentTarget) {
-      const isScrollbarX = e.offsetX > e.currentTarget.clientWidth;
-      const isScrollbarY = e.offsetY > e.currentTarget.clientHeight;
+    const target = e.currentTarget as HTMLElement | null;
+    if (isMouseDownOnWrapper && e.target === e.currentTarget && target) {
+      const isScrollbarX = e.offsetX > target.clientWidth;
+      const isScrollbarY = e.offsetY > target.clientHeight;
       if (!isScrollbarX && !isScrollbarY) {
         close();
       }

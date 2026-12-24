@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
   import { notifications, removeNotification } from "$lib/stores";
   import { fly, fade } from "svelte/transition";
   import { flip } from "svelte/animate";
@@ -40,7 +40,7 @@
           {/if}
 
           <div class="flex flex-col min-w-0">
-            <span class="text-sm font-bold text-gray-800 dark:text-[#E4E4E4] leading-tight break-words">
+            <span class="text-sm font-bold text-primary leading-tight break-words">
               {notification.message}
               {#if notification.subtitle}
                 <span class="ml-1.5 px-1.5 py-0.5 text-[10px] font-mono font-bold rounded-md
@@ -78,10 +78,10 @@
         <button
           on:click={() => removeNotification(notification.id)}
           class="flex-shrink-0 text-gray-400 hover:text-gray-600 dark:hover:text-white transition-colors p-1 hover:bg-gray-100 dark:hover:bg-[#3E3E3E] rounded-md outline-none"
-          aria-label={$t("close") || "Close"}
+          aria-label={$t("privacy.close")}
         >
           <Icon name="close" class="w-3.5 h-3.5" />
-          <span class="hidden">{$t("close") || "Close"}</span>
+          <span class="hidden">{$t("privacy.close")}</span>
         </button>
       </div>
     {/each}

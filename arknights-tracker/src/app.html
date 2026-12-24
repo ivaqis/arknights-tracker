@@ -11,11 +11,16 @@
     
     <script>
         var isDark = localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches);
-        if (isDark) {
+        var isOled = isDark && localStorage.getItem('oledTheme') === 'true';
+        if (isOled) {
+            document.documentElement.classList.add('dark', 'oled');
+            document.documentElement.style.backgroundColor = '#000000';
+        } else if (isDark) {
             document.documentElement.classList.add('dark');
+            document.documentElement.classList.remove('oled');
             document.documentElement.style.backgroundColor = '#2a2a2a';
         } else {
-            document.documentElement.classList.remove('dark');
+            document.documentElement.classList.remove('dark', 'oled');
             document.documentElement.style.backgroundColor = '#F0F2F4';
         }
 
@@ -71,6 +76,10 @@
 
         html.dark #app-splash-screen {
             background-color: #2a2a2a;
+        }
+
+        html.oled #app-splash-screen {
+            background-color: #000000;
         }
 
         .splash-content {

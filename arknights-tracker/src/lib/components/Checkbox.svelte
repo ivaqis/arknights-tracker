@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
   import { createEventDispatcher } from 'svelte';
 
   export let checked = false;
@@ -15,24 +15,24 @@
 
   const dispatch = createEventDispatcher();
 
-  function handleChange(event) {
+  function handleChange(event: any) {
     checked = event.target.checked;
     dispatch('change', checked);
   }
 
-  const variants = {
+  const variants: Record<string, { unchecked: string; checked: string; checkmark: string }> = {
     accent: {
       unchecked: "border-line bg-surface",
       checked: "checked:border-accent checked:bg-accent",
       checkmark: "text-[#21272C]"
     },
     yellow: {
-      unchecked: "border-gray-300 bg-white dark:border-[#444444] dark:bg-[#343434]",
+      unchecked: "border-line bg-white dark:bg-[#343434]",
       checked: "checked:border-[#FFE145] checked:bg-[#FFE145] checked:dark:border-[#FFE145] checked:dark:bg-[#FFE145]",
       checkmark: "text-[#21272C]"
     },
     red: {
-      unchecked: "border-gray-300 bg-white dark:border-[#444444] dark:bg-[#343434]",
+      unchecked: "border-line bg-white dark:bg-[#343434]",
       checked: "checked:border-red-500 checked:bg-red-500 checked:dark:border-red-500 checked:dark:bg-red-500",
       checkmark: "text-white"
     }
@@ -58,7 +58,7 @@
   {#if $$slots.default}
     <slot />
   {:else if label}
-    <span class="text-gray-600 dark:text-[#E0E0E0] group-hover:text-black group-hover:dark:text-[#FDFDFD] transition-colors cursor-pointer font-medium text-sm {labelClass}">
+    <span class="text-primary group-hover:text-black group-hover:dark:text-[#FDFDFD] transition-colors cursor-pointer font-medium text-sm {labelClass}">
       {label}
     </span>
   {/if}

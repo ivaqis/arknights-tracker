@@ -1,12 +1,12 @@
-<script>
+<script lang="ts">
     import TextParamBoxTemplate from "$lib/components/dataToolbarV2/paramBoxes/TextParamBoxTemplate.svelte";
     import Icon from "$lib/components/Icon.svelte";
     import { t } from "$lib/i18n";
 
-    export let styleMode;
+    export let styleMode: any;
 
-    export let paramId;
-    export let getLocaleFunc = (paramId) => $t(`equipSkills.${paramId}`);
+    export let paramId: any;
+    export let getLocaleFunc: (paramId: any) => string = (paramId) => $t(`equipSkills.${paramId}`);
 
     $: statIconId = paramId.toLowerCase() === "maxhp"
         ? "hp"
@@ -15,7 +15,7 @@
     $: firstElemIconId = getFirstElemIconId(paramId);
     $: secondElemIconId = getSecondElemIconId(paramId);
 
-    function getFirstElemIconId(paramId) {
+    function getFirstElemIconId(paramId: string) {
         switch (paramId) {
             case "FireAndNaturalDamageIncrease": return "heat";
             case "CrystAndPulseDamageIncrease": return "cryo";
@@ -23,7 +23,7 @@
         }
     }
 
-    function getSecondElemIconId(paramId) {
+    function getSecondElemIconId(paramId: string) {
         switch (paramId) {
             case "FireAndNaturalDamageIncrease": return "nature";
             case "CrystAndPulseDamageIncrease": return "electric";

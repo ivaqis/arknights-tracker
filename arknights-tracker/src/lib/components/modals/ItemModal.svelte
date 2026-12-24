@@ -15,15 +15,15 @@
         getFoodUrl,
         getWeaponUrl,
     } from "$lib/utils/linkUtils";
-    import { getImagePath } from "$lib/utils/imageUtils.js";
+    import { getImagePath } from "$lib/utils/imageUtils";
     import { items } from "$lib/data/items/items";
     import { foodStorage } from "$lib/dataStorages/items/foodStorage";
     import { RichTextParamParser } from "$lib/classes/richText/expressions/RichTextParamParser";
-    import { characters } from "$lib/data/characters.js";
+    import { characters } from "$lib/data/characters";
     import { getRarityColor } from "$lib/utils/colorUtils";
     import { loadLocaleItem } from "$lib/utils/localeLoader";
     import { interpolateBlackboard } from "$lib/utils/blackboardUtils";
-    import { parseRichText, hyperlinkAction } from "$lib/utils/richText.js";
+    import { parseRichText, hyperlinkAction } from "$lib/utils/richText";
     import Image from "$lib/components/Image.svelte";
     import Icon from "$lib/components/Icon.svelte";
     import OperatorCard from "$lib/components/cards/OperatorCard.svelte";
@@ -32,8 +32,8 @@
     import Button from "$lib/components/Button.svelte";
     import ImageActionButtons from "$lib/components/ImageActionButtons.svelte";
     import ImageLightbox from "$lib/components/ImageLightbox.svelte";
-    import { weapons } from "$lib/data/weapons.js";
-    import { enemies, enemyVariantMap } from "$lib/data/enemies.js";
+    import { weapons } from "$lib/data/weapons";
+    import { enemies, enemyVariantMap } from "$lib/data/enemies";
     import { RecipeDataStorage } from "$lib/classes/storages/recipes/RecipeDataStorage";
     import { machineCraftDataStorage } from "$lib/dataStorages/crafts/machineCraftDataStorage";
     import { manualCraftDataStorage } from "$lib/dataStorages/crafts/manualCraftDataStorage";
@@ -49,7 +49,7 @@
     } from "$lib/data/items/itemObtainIcons";
     import { chests } from "$lib/data/items/chests";
     import { CardSize } from "$lib/components/cards/CardSize";
-    import { changelogData } from "$lib/data/versions.js";
+    import { changelogData } from "$lib/data/versions";
     import { itemStorage } from "$lib/dataStorages/items/itemStorage";
     import { gasEnvStorage } from "$lib/dataStorages/gasEnv/gasEnvStorage";
     import { minerStorage } from "$lib/dataStorages/buildings/minerStorage";
@@ -669,7 +669,7 @@
 
 <Modal {isOpen} on:close={closeItemModal}>
     <div
-        class="relative z-10 w-full max-w-[540px] max-h-[85vh] bg-white dark:bg-[#383838] text-[#21272C] dark:text-white rounded-3xl border border-gray-200 dark:border-[#444444] shadow-2xl flex flex-col overflow-hidden animate-fadeIn"
+        class="relative z-10 w-full max-w-[540px] max-h-[85vh] bg-surface text-primary rounded-3xl border border-line shadow-2xl flex flex-col overflow-hidden animate-fadeIn"
     >
         <div
             class="absolute top-0 left-0 right-0 h-24 sm:h-28 pointer-events-none z-0"
@@ -780,7 +780,7 @@
                 {/if}
 
                 <h2
-                    class="text-2xl font-bold font-sdk text-[#21272C] dark:text-white leading-tight break-words pr-2"
+                    class="text-2xl font-bold font-sdk text-primary leading-tight break-words pr-2"
                 >
                     <span>{itemName}</span>{#if detailsUrl}<a
                             href={detailsUrl}
@@ -793,7 +793,7 @@
 
                 {#if itemType}
                     <div
-                        class="flex items-center gap-1.5 text-sm font-medium text-gray-500 dark:text-gray-400 mt-1.5"
+                        class="flex items-center gap-1.5 text-sm font-medium text-secondary mt-1.5"
                     >
                         {#if isWeapon && weaponBase?.weapon}
                             <Icon
@@ -817,7 +817,7 @@
 
                 {#if itemDesc}
                     <div
-                        class="text-sm text-gray-700 dark:text-gray-200 leading-relaxed break-words"
+                        class="text-sm text-primary leading-relaxed break-words"
                         use:hyperlinkAction
                     >
                         {@html parseRichText(itemDesc)}
@@ -835,7 +835,7 @@
 
             {#if isFood && foodEffectDesc}
                 <div
-                    class="border-y border-gray-200 dark:border-[#444444] py-3.5 text-sm text-gray-700 dark:text-gray-200 leading-relaxed whitespace-pre-wrap break-words"
+                    class="border-y border-line py-3.5 text-sm text-primary leading-relaxed whitespace-pre-wrap break-words"
                     use:hyperlinkAction
                 >
                     {@html parseRichText(foodEffectDesc)}
@@ -844,7 +844,7 @@
 
             {#if isWeapon && !isForesightWeapon && weaponBaseAtk}
                 <div
-                    class="border-t border-gray-200 dark:border-[#444444] pt-3"
+                    class="border-t border-line pt-3"
                 >
                     <div class="flex items-center gap-2.5">
                         <div
@@ -853,12 +853,12 @@
                             <Icon name="atk" class="w-4 h-4 text-white" />
                         </div>
                         <span
-                            class="text-sm pt-0.5 font-bold text-[#21272C] dark:text-[#E4E4E4]"
+                            class="text-sm pt-0.5 font-bold text-primary"
                         >
                             {$t("stats.baseAtk")}
                         </span>
                         <span
-                            class="text-lg font-sdk font-bold text-[#21272C] dark:text-[#E4E4E4] leading-none"
+                            class="text-lg font-sdk font-bold text-primary leading-none"
                         >
                             {weaponBaseAtk.min} → {weaponBaseAtk.max}
                         </span>
@@ -868,11 +868,11 @@
 
             {#if isWeapon && weaponSkills.length > 0}
                 <div
-                    class="border-t border-gray-200 dark:border-[#444444] pt-3.5 flex flex-col gap-2.5"
+                    class="border-t border-line pt-3.5 flex flex-col gap-2.5"
                 >
                     <div class="flex items-center gap-1.5">
                         <h3
-                            class="font-bold text-[#21272C] dark:text-white font-sdk"
+                            class="font-bold text-primary font-sdk"
                         >
                             {$t("sort.stats")}
                         </h3>
@@ -893,7 +893,7 @@
                                         class="w-3 h-3 text-[#888888] shrink-0"
                                     />
                                     <span
-                                        class="font-medium text-[#21272C] dark:text-[#E4E4E4] text-sm leading-tight"
+                                        class="font-medium text-primary text-sm leading-tight"
                                     >
                                         {skill.name}
                                     </span>
@@ -916,7 +916,7 @@
                 <div class="flex flex-col gap-2.5">
                     <div class="flex items-center justify-between">
                         <h3
-                            class="font-bold text-[#21272C] dark:text-white font-sdk"
+                            class="font-bold text-primary font-sdk"
                         >
                             {chestData.type > 0 && chestData.selectedCount > 0
                                 ? $t("itemModal.chestChoices")
@@ -1015,7 +1015,7 @@
                                     {:else}
                                         <button
                                             type="button"
-                                            class="w-[72px] h-[72px] sm:w-[80px] sm:h-[80px] shrink-0 flex flex-col items-center justify-center p-1 bg-white dark:bg-[#383838] border border-gray-200 dark:border-[#444444] rounded-xl relative cursor-pointer hover:border-amber-400 dark:hover:border-amber-400 transition-colors"
+                                            class="w-[72px] h-[72px] sm:w-[80px] sm:h-[80px] shrink-0 flex flex-col items-center justify-center p-1 bg-surface border border-line rounded-xl relative cursor-pointer hover:border-amber-400 dark:hover:border-amber-400 transition-colors"
                                             on:click={() =>
                                                 navigateToItem(optItem.id)}
                                         >
@@ -1035,7 +1035,7 @@
                                                 </span>
                                             {/if}
                                             <span
-                                                class="text-[10px] font-bold text-gray-700 dark:text-gray-300 truncate w-full text-center mt-0.5"
+                                                class="text-[10px] font-bold text-secondary truncate w-full text-center mt-0.5"
                                             >
                                                 {$t(`itemNames.${optItem.id}`)}
                                             </span>
@@ -1044,7 +1044,7 @@
                                 {/if}
                             {:else}
                                 <div
-                                    class="flex items-center gap-1.5 p-1.5 rounded-lg bg-gray-50 dark:bg-[#2c2c2c]"
+                                    class="flex items-center gap-1.5 p-1.5 rounded-lg bg-surface-muted"
                                 >
                                     {#each opt as optItem, idx}
                                         {#if idx > 0}
@@ -1144,7 +1144,7 @@
                                             {:else}
                                                 <button
                                                     type="button"
-                                                    class="w-[60px] h-[60px] shrink-0 flex flex-col items-center justify-center p-1 bg-white dark:bg-[#383838] border border-gray-200 dark:border-[#444444] rounded-lg relative cursor-pointer"
+                                                    class="w-[60px] h-[60px] shrink-0 flex flex-col items-center justify-center p-1 bg-surface border border-line rounded-lg relative cursor-pointer"
                                                     on:click={() =>
                                                         navigateToItem(
                                                             optItem.id,
@@ -1179,7 +1179,7 @@
             {#if obtainWays.length > 0}
                 <div class="flex flex-col gap-2.5">
                     <h3
-                        class="font-bold text-[#21272C] dark:text-white font-sdk"
+                        class="font-bold text-primary font-sdk"
                     >
                         {$t("itemModal.sources")}
                     </h3>
@@ -1202,7 +1202,7 @@
                                 <button
                                     type="button"
                                     on:click={() => openProtoPassEvent(linkedEvent)}
-                                    class="w-full text-left bg-gray-50 dark:bg-[#2c2c2c] hover:bg-gray-100 dark:hover:bg-[#343434] border border-gray-200 dark:border-[#444444] hover:border-amber-400/70 dark:hover:border-[#FFD800]/60 rounded-xl px-4 py-3 flex items-center justify-between gap-2 text-sm text-gray-700 dark:text-gray-200 transition-colors cursor-pointer group"
+                                    class="w-full text-left bg-surface-muted hover:bg-surface-hover border border-line hover:border-amber-400/70 dark:hover:border-[#FFD800]/60 rounded-xl px-4 py-3 flex items-center justify-between gap-2 text-sm text-primary transition-colors cursor-pointer group"
                                 >
                                     <div class="flex items-center gap-2 min-w-0">
                                         {#if iconId}
@@ -1231,7 +1231,7 @@
                                 </button>
                             {:else if linkedEvents.length > 1}
                                 <div
-                                    class="bg-gray-50 dark:bg-[#2c2c2c] border border-gray-200 dark:border-[#444444] rounded-xl px-4 py-3 flex flex-col gap-2 text-sm text-gray-700 dark:text-gray-200"
+                                    class="bg-surface-muted border border-line rounded-xl px-4 py-3 flex flex-col gap-2 text-sm text-primary"
                                 >
                                     <div class="flex items-center gap-2">
                                         {#if iconId}
@@ -1253,7 +1253,7 @@
                                             <button
                                                 type="button"
                                                 on:click={() => openProtoPassEvent(linkedEvent)}
-                                                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-white dark:bg-[#383838] border border-gray-200 dark:border-[#555555] hover:border-amber-400 dark:hover:border-[#FFD800] text-amber-600 dark:text-[#FFD800] transition-colors cursor-pointer"
+                                                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-surface border border-gray-200 dark:border-[#555555] hover:border-amber-400 dark:hover:border-[#FFD800] text-amber-600 dark:text-[#FFD800] transition-colors cursor-pointer"
                                             >
                                                 <span>{getEventTitle(linkedEvent)}{linkedEvent.version ? ` (v${linkedEvent.version})` : ""}</span>
                                                 <Icon name="chevronRight" class="w-3 h-3 shrink-0" />
@@ -1267,7 +1267,7 @@
                                     href={shopLink.url}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    class="w-full text-left bg-gray-50 dark:bg-[#2c2c2c] hover:bg-gray-100 dark:hover:bg-[#343434] border border-gray-200 dark:border-[#444444] hover:border-amber-400/70 dark:hover:border-[#FFD800]/60 rounded-xl px-4 py-3 flex items-center justify-between gap-2 text-sm text-gray-700 dark:text-gray-200 transition-colors group"
+                                    class="w-full text-left bg-surface-muted hover:bg-surface-hover border border-line hover:border-amber-400/70 dark:hover:border-[#FFD800]/60 rounded-xl px-4 py-3 flex items-center justify-between gap-2 text-sm text-primary transition-colors group"
                                 >
                                     <div class="flex items-center gap-2 min-w-0">
                                         <Image
@@ -1284,7 +1284,7 @@
                                             </span>
                                             <span class="text-xs font-medium text-amber-600 dark:text-[#FFD800] truncate">
                                                 {$t(`domainShops.${shopLink.channelId}`)}
-                                                <span class="text-gray-400 dark:text-gray-400 font-normal"> · Opendfieldmap</span>
+                                                <span class="text-muted font-normal"> · Opendfieldmap</span>
                                             </span>
                                         </div>
                                     </div>
@@ -1295,7 +1295,7 @@
                                 </a>
                             {:else if iconId === "icon_tips_domain_shop" && itemDomainShopLinks.length > 1}
                                 <div
-                                    class="bg-gray-50 dark:bg-[#2c2c2c] border border-gray-200 dark:border-[#444444] rounded-xl px-4 py-3 flex flex-col gap-2 text-sm text-gray-700 dark:text-gray-200"
+                                    class="bg-surface-muted border border-line rounded-xl px-4 py-3 flex flex-col gap-2 text-sm text-primary"
                                 >
                                     <div class="flex items-center gap-2">
                                         <Image
@@ -1308,7 +1308,7 @@
                                         />
                                         <span class="leading-relaxed">
                                             {@html parseRichText(way)}
-                                            <span class="text-xs text-gray-400 dark:text-gray-400 ml-1">(Open Endfield Map)</span>
+                                            <span class="text-xs text-muted ml-1">(Open Endfield Map)</span>
                                         </span>
                                     </div>
                                     <div class="flex flex-wrap gap-1.5 pl-7">
@@ -1318,7 +1318,7 @@
                                                 target="_blank"
                                                 rel="noopener noreferrer"
                                                 title="Open Endfield Map"
-                                                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-white dark:bg-[#383838] border border-gray-200 dark:border-[#555555] hover:border-amber-400 dark:hover:border-[#FFD800] text-amber-600 dark:text-[#FFD800] transition-colors"
+                                                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-surface border border-gray-200 dark:border-[#555555] hover:border-amber-400 dark:hover:border-[#FFD800] text-amber-600 dark:text-[#FFD800] transition-colors"
                                             >
                                                 <span>{$t(`domainShops.${shopLink.channelId}`)}</span>
                                                 <Icon name="sendToLink" class="w-3 h-3 shrink-0" />
@@ -1328,7 +1328,7 @@
                                 </div>
                             {:else}
                                 <div
-                                    class="bg-gray-50 dark:bg-[#2c2c2c] border border-gray-200 dark:border-[#444444] rounded-xl px-4 py-3 flex items-center gap-2 text-sm text-gray-700 dark:text-gray-200"
+                                    class="bg-surface-muted border border-line rounded-xl px-4 py-3 flex items-center gap-2 text-sm text-primary"
                                 >
                                     {#if iconId}
                                         <Image
@@ -1354,7 +1354,7 @@
                 <div class="flex flex-col gap-2.5">
                     <div class="flex items-center justify-between">
                         <h3
-                            class="font-bold text-[#21272C] dark:text-white font-sdk"
+                            class="font-bold text-primary font-sdk"
                         >
                             {$t("pages.recipes")}
                         </h3>
@@ -1381,7 +1381,7 @@
                     <div class="flex flex-col gap-2.5">
                         {#each itemRecipes as recipe (recipe.id)}
                             <div
-                                class="bg-gray-50 dark:bg-[#2c2c2c] border border-gray-200 dark:border-[#444444] rounded-2xl p-3 flex flex-col gap-2"
+                                class="bg-surface-muted border border-line rounded-2xl p-3 flex flex-col gap-2"
                             >
                                 {#if recipe.buildingNameKey || recipe.buildingIconId}
                                     <div
@@ -1402,7 +1402,7 @@
                                         {/if}
                                         {#if recipe.buildingNameKey}
                                             <span
-                                                class="font-sdk text-gray-700 dark:text-gray-300"
+                                                class="font-sdk text-secondary"
                                             >
                                                 {$t(recipe.buildingNameKey)}
                                             </span>
@@ -1429,7 +1429,7 @@
                                                 </div>
                                                 {#if recipe.ingredients.length > 0}
                                                     <span
-                                                        class="font-sdk text-base text-gray-500 dark:text-gray-400 select-none"
+                                                        class="font-sdk text-base text-secondary select-none"
                                                     >
                                                         +
                                                     </span>
@@ -1443,7 +1443,7 @@
                                                     )}
                                                 {#if idx > 0}
                                                     <span
-                                                        class="font-sdk text-base text-gray-500 dark:text-gray-400 select-none"
+                                                        class="font-sdk text-base text-secondary select-none"
                                                     >
                                                         +
                                                     </span>
@@ -1468,7 +1468,7 @@
                                                 {:else}
                                                     <button
                                                         type="button"
-                                                        class="w-[60px] h-[60px] shrink-0 flex flex-col items-center justify-center p-1 bg-white dark:bg-[#383838] border border-gray-200 dark:border-[#444444] rounded-[6px] relative cursor-pointer"
+                                                        class="w-[60px] h-[60px] shrink-0 flex flex-col items-center justify-center p-1 bg-surface border border-line rounded-[6px] relative cursor-pointer"
                                                         on:click={() =>
                                                             navigateToItem(
                                                                 ing.itemId,
@@ -1503,7 +1503,7 @@
                                                     )}
                                                 {#if idx > 0}
                                                     <span
-                                                        class="font-sdk text-base text-gray-500 dark:text-gray-400 select-none"
+                                                        class="font-sdk text-base text-secondary select-none"
                                                     >
                                                         +
                                                     </span>
@@ -1528,7 +1528,7 @@
                                                 {:else}
                                                     <button
                                                         type="button"
-                                                        class="w-[60px] h-[60px] shrink-0 flex flex-col items-center justify-center p-1 bg-white dark:bg-[#383838] border border-gray-200 dark:border-[#444444] rounded-[6px] relative cursor-pointer"
+                                                        class="w-[60px] h-[60px] shrink-0 flex flex-col items-center justify-center p-1 bg-surface border border-line rounded-[6px] relative cursor-pointer"
                                                         on:click={() =>
                                                             navigateToItem(
                                                                 outcome.itemId,
@@ -1562,7 +1562,7 @@
             {#if itemId !== "item_gold" && (charObjects.length > 0 || weaponObjects.length > 0 || usedInOutcomeItems.length > 0)}
                 <div class="flex flex-col gap-3">
                     <h3
-                        class="font-bold text-[#21272C] dark:text-white font-sdk"
+                        class="font-bold text-primary font-sdk"
                     >
                         {$t("itemModal.usedFor")}
                     </h3>
@@ -1576,7 +1576,7 @@
                         >
                             <div class="flex items-center justify-between">
                                 <span
-                                    class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider"
+                                    class="text-xs font-semibold text-secondary uppercase tracking-wider"
                                 >
                                     {$t("itemModal.crafting")}
                                 </span>
@@ -1627,7 +1627,7 @@
                                     {:else}
                                         <button
                                             type="button"
-                                            class="w-[80px] h-[80px] shrink-0 flex flex-col items-center justify-center p-1 bg-white dark:bg-[#383838] border border-gray-200 dark:border-[#444444] rounded-[6px] relative cursor-pointer"
+                                            class="w-[80px] h-[80px] shrink-0 flex flex-col items-center justify-center p-1 bg-surface border border-line rounded-[6px] relative cursor-pointer"
                                             on:click={() =>
                                                 navigateToItem(outItem.id)}
                                         >
@@ -1640,7 +1640,7 @@
                                                 height={40}
                                             />
                                             <span
-                                                class="text-[10px] font-bold text-gray-700 dark:text-gray-300 truncate w-full text-center mt-1"
+                                                class="text-[10px] font-bold text-secondary truncate w-full text-center mt-1"
                                             >
                                                 {$t(`itemNames.${outItem.id}`)}
                                             </span>
@@ -1654,7 +1654,7 @@
                     {#if charObjects.length > 0}
                         <div class="flex flex-col gap-2">
                             <span
-                                class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider"
+                                class="text-xs font-semibold text-secondary uppercase tracking-wider"
                             >
                                 {$t("pages.operators")}
                             </span>
@@ -1688,7 +1688,7 @@
                                 : ''}"
                         >
                             <span
-                                class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider"
+                                class="text-xs font-semibold text-secondary uppercase tracking-wider"
                             >
                                 {$t("pages.weapons")}
                             </span>
@@ -1720,7 +1720,7 @@
             {#if droppedByEnemies.length > 0}
                 <div class="flex flex-col gap-2.5">
                     <h3
-                        class="font-bold text-[#21272C] dark:text-white font-sdk"
+                        class="font-bold text-primary font-sdk"
                     >
                         {$t("itemModal.droppedBy")}
                     </h3>
@@ -1747,11 +1747,11 @@
                 </div>
             {/if}
             {#if previewArtUrl && !previewArtFailed}
-                <div class="border-t border-gray-200 dark:border-[#444444] pt-4 flex flex-col gap-2">
+                <div class="border-t border-line pt-4 flex flex-col gap-2">
                     <div
                         role="button"
                         tabindex="0"
-                        class="relative rounded-xl {isPhotoSticker ? 'bg-[#262626] dark:bg-[#1E1E1E]' : 'bg-gray-100 dark:bg-[#1E1E1E]'} border border-gray-200 dark:border-[#444444] overflow-hidden cursor-zoom-in flex items-center justify-center {isSquarePreview ? 'py-5 px-4' : ''}"
+                        class="relative rounded-xl {isPhotoSticker ? 'bg-[#262626] dark:bg-[#1E1E1E]' : 'bg-surface-muted'} border border-line overflow-hidden cursor-zoom-in flex items-center justify-center {isSquarePreview ? 'py-5 px-4' : ''}"
                         on:click={() =>
                             (zoomedImage = {
                                 src: previewArtUrl,

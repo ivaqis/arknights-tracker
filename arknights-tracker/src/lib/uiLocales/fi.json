@@ -533,7 +533,8 @@
   },
   "common": {
     "copy": "Kopioi",
-    "copied": "Kopioitu!"
+    "copied": "Kopioitu!",
+    "remove": "Remove"
   },
   "global": {
     "title": "Globaalit tilastot",
@@ -713,7 +714,8 @@
     "donate": {
       "title": "Tue Goyfieldiä",
       "description": "Kiitos, että käytät Goyfield.moe:ta! Älä odota minulta postauksia Boostyssa ja Patreonissa, mutta tukesi auttaa maksamaan palvelimet ja mahdollistaa projektin olemassaolon."
-    }
+    },
+    "oledTheme": "OLED-teema"
   },
   "home": {
     "promocodes": "Tarjouskoodit",
@@ -798,7 +800,9 @@
     "addAttr1": "Lisää attribuutti 1",
     "addCustomWeapon": "Lisää mukautettu ase",
     "editCustomWeapon": "Muokkaa mukautettua asetta",
-    "attrAlreadySelected": "Farmataan samanaikaisesti:"
+    "attrAlreadySelected": "Farmataan samanaikaisesti:",
+    "optimizerResults": "Optimization Results",
+    "suitableWeapons": "Suitable Weapons"
   },
   "packs": {
     "none": "Ei settiä"

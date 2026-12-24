@@ -1,6 +1,6 @@
-<script>
+<script lang="ts">
     import { goto } from "$app/navigation";
-    import { fetchGetImport } from "$lib/api/import/fetchGetImport.ts";
+    import { fetchGetImport } from "$lib/api/import/fetchGetImport";
     import { fetchPostImport } from "$lib/api/import/fetchPostImport";
     import { fetchSyncPulls } from "$lib/api/syncPulls/fetchSyncPulls";
     import { PullParser } from "$lib/classes/pulls/PullParser";
@@ -27,7 +27,7 @@
     let showToken = false;
     $: isTokenPlatform = platformTab === "android" || platformTab === "pc-web" || platformTab === "pc2" || platformTab === "pc3";
 
-    function validateTokenOrUrl(raw) {
+    function validateTokenOrUrl(raw: string) {
         if (!raw || !raw.trim()) return null;
         const val = raw.trim();
 
@@ -72,11 +72,11 @@
         return validateTokenOrUrl(urlInput);
     })();
     let realImportUrl = "";
-    let importedServerId = null;
+    let importedServerId: string | null = null;
     let isLoading = false;
-    let previewReport = null;
-    let pendingData = null;
-    let signedSyncToken = null;
+    let previewReport: any = null;
+    let pendingData: any = null;
+    let signedSyncToken: string | null = null;
     let errorMsg = "";
     let warningMsg = "";
     let isGlobalStatsEnabled = true;
@@ -87,14 +87,14 @@
     let selectedServer = "3";
     let isSaveTokenEnabled = false;
     let tokenName = "";
-    let savedTokens = [];
+    let savedTokens: any[] = [];
     let isInputError = false;
     let selectedFileName = "";
-    let lastParsedPulls = null;
+    let lastParsedPulls: any = null;
     let toolsDevJsonInput = "";
     let endfieldTrackerJsonInput = "";
     let isDeleteModalOpen = false;
-    let tokenToDeleteIndex = null;
+    let tokenToDeleteIndex: number | null = null;
 
     onMount(() => {
         loadSavedTokens();
@@ -126,7 +126,7 @@
         }
     }
 
-    function extractServerFromUrl(url) {
+    function extractServerFromUrl(url: string) {
         if (!url) return null;
         try {
             const parsed = new URL(url);
@@ -137,7 +137,7 @@
         }
     }
 
-    function updateServerInUrl(url, server) {
+    function updateServerInUrl(url: string, server: string) {
         if (!url || !server) return url;
         try {
             const parsed = new URL(url);
@@ -152,7 +152,7 @@
         }
     }
 
-    function saveTokenToStorage(name, value, serverOverride = null, isUrl = false) {
+    function saveTokenToStorage(name: string, value: string, serverOverride: string | null = null, isUrl = false) {
         try {
             const trimmed = (value || "").trim();
             if (!trimmed) return;
@@ -180,7 +180,7 @@
         }
     }
 
-    function requestDeleteToken(index) {
+    function requestDeleteToken(index: number) {
         tokenToDeleteIndex = index;
         isDeleteModalOpen = true;
     }
@@ -200,7 +200,7 @@
         tokenToDeleteIndex = null;
     }
 
-    function handleServerChange(newServer) {
+    function handleServerChange(newServer: string) {
         selectedServer = newServer;
         if (urlInput) {
             if (urlInput.startsWith("http")) {
@@ -212,7 +212,7 @@
         }
     }
 
-    function selectToken(item) {
+    function selectToken(item: any) {
         if (!item) return;
         let srv = item.server || extractServerFromUrl(item.url);
         if (!srv && item.name) {
@@ -242,7 +242,7 @@
         errorMsg = "";
     }
 
-    function parseInputToken(raw) {
+    function parseInputToken(raw: string) {
         let clean = (raw || "").trim();
         let sId = selectedServer;
         if (clean.includes("token") || (clean.startsWith("{") && clean.endsWith("}"))) {
@@ -281,8 +281,9 @@
         return { token, serverId: sId };
     }
 
-    function handleInputProcessing(e) {
-        const rawValue = e.target.value;
+    function handleInputProcessing(e: Event) {
+        const input = e.target as HTMLInputElement;
+        const rawValue = input.value;
         errorMsg = "";
         isInputError = false;
         if (!rawValue) {
@@ -306,7 +307,7 @@
             selectedServer = parsedServerId;
         }
         urlInput = token;
-        e.target.value = token;
+        input.value = token;
     }
 
     $: if (urlInput) {
@@ -317,7 +318,7 @@
         }
     }
 
-    function mapBackendError(backendMsg) {
+    function mapBackendError(backendMsg: string) {
         if (!backendMsg) return $t("import.error_unknown");
         if (backendMsg.includes("Invalid token") || backendMsg.includes("Token is invalid")) {
             return $t("import.error_invalid_token");
@@ -334,7 +335,7 @@
         return backendMsg;
     }
 
-    function mapStreamCatchError(err) {
+    function mapStreamCatchError(err: any) {
         const code = err?.code || "";
         const msg = err?.message || "";
         if (code === "ACCOUNT_MISMATCH_RECOVERY" || msg === "ACCOUNT_MISMATCH_RECOVERY") {
@@ -356,15 +357,15 @@
     }
 
     function getLastPullTimes(isRecovery = isRecoveryEnabled) {
-        const lastPullTimes = {};
+        const lastPullTimes: Record<string, number> = {};
 
         const currentPullData = get(pullData);
 
         if (currentPullData && !isRecovery) {
-            Object.entries(currentPullData).forEach(([catId, cat]) => {
+            Object.entries(currentPullData).forEach(([catId, cat]: [string, any]) => {
                 let maxTimeForCat = 0;
                 if (cat.pulls && Array.isArray(cat.pulls)) {
-                    cat.pulls.forEach((p) => {
+                    cat.pulls.forEach((p: any) => {
                         const t = new Date(p.time).getTime();
                         if (t > maxTimeForCat) maxTimeForCat = t;
                     });
@@ -445,7 +446,7 @@
             currentPrivateId = localStorage.getItem(`ark_banner_private_id_${selectedAccId}`) || null;
         }
 
-        const currentProfile = get(accountStore.currentAccount);
+        const currentProfile = get(accountStore.currentAccount) as any;
 
         try {
             let targetServerUid = currentProfile.serverUid || currentPrivateId;
@@ -483,7 +484,7 @@
                             newAddedCount[bannerType] = count;
                         }
 
-                        const totalAdded = Object.values(newAddedCount).reduce((sum, c) => sum + c, 0);
+                        const totalAdded = Object.values(newAddedCount).reduce((sum: number, c: any) => sum + Number(c), 0);
 
                         previewReport = {
                             status: "loading",
@@ -534,13 +535,13 @@
         }
     }
 
-    async function handleImportComplete(data, saveSource, currentPublicId) {
+    async function handleImportComplete(data: any, saveSource: any, currentPublicId: any) {
         if (!data)
             return;
 
         signedSyncToken = data.token ?? null;
 
-        const currentProfile = get(accountStore.currentAccount);
+        const currentProfile = get(accountStore.currentAccount) as any;
         const backendServerId = data.serverId || selectedServer || "3";
         importedServerId = backendServerId;
         if (backendServerId === "2" || backendServerId === "3") {
@@ -603,7 +604,7 @@
 
         try {
             let selectedId = get(accountStore.selectedId);
-            let currentAcc = get(accountStore.currentAccount);
+            let currentAcc = get(accountStore.currentAccount) as any;
 
             const serverId = importedServerId || currentAcc?.serverId || selectedServer || "3";
 
@@ -678,7 +679,7 @@
         endfieldTrackerJsonInput = "";
     }
 
-    async function runSmartImportPreview(pullsMapped) {
+    async function runSmartImportPreview(pullsMapped: any) {
         isLoading = true;
         importedServerId = null;
         activeImportRecovery = isRecoveryEnabled;
@@ -705,7 +706,7 @@
         }
     }
 
-    function mapFileImportError(err, platform) {
+    function mapFileImportError(err: any, platform: string) {
         const msg = err?.message || "";
         if (msg === "PROTORIG_PARSE_ERROR") return $t("import.protorig_parse_error");
         if (msg === "PROTORIG_NO_PULLS_ERROR") return $t("import.protorig_no_pulls_error");
@@ -725,7 +726,7 @@
         return $t("import.error_unknown");
     }
 
-    async function processFile(file) {
+    async function processFile(file: File | null | undefined) {
         if (!file) return;
         errorMsg = "";
         isInputError = false;
@@ -737,7 +738,7 @@
         const reader = new FileReader();
         reader.onload = async (event) => {
             try {
-                const fileContent = event.target.result;
+                const fileContent = String(event.target?.result ?? "");
                 if (platformTab === "protorig") {
                     lastParsedPulls = PullParser.parseProtorigBackup(fileContent);
                 } else if (platformTab === "trackmypulls") {
@@ -811,7 +812,7 @@
         }
     }
 
-    function getBannerName(bannerId) {
+    function getBannerName(bannerId: string) {
         const norm = PullParser.normalizeBannerKey(bannerId);
         const bannersKey = `banners.${norm}`;
         const bannersTrans = $t(bannersKey);
@@ -841,9 +842,9 @@
     ) {
         runSmartImportPreview(lastParsedPulls);
     }
-    let tabsContainer;
+    let tabsContainer: HTMLElement | undefined;
 
-    function scrollToTab(tabId) {
+    function scrollToTab(tabId: string) {
         if (!tabsContainer) return;
         const safeId = typeof CSS !== "undefined" && CSS.escape ? CSS.escape(tabId) : tabId;
         scrollHorizontalPeek(tabsContainer, `[data-tab-id="${safeId}"]`);
@@ -867,17 +868,17 @@
             <Icon name="arrowLeft" class="w-5 h-5" />
         </Button>
         <h1
-            class="font-sdk text-5xl tracking-wide text-[#21272C] dark:text-[#FDFDFD] flex items-center gap-3"
+            class="font-sdk text-5xl tracking-wide text-primary flex items-center gap-3"
         >
             {$t("import.title")}
         </h1>
     </div>
 
     <div
-        class="bg-white p-5 md:p-12 rounded-xl dark:bg-[#383838] dark:border-[#444444] shadow-sm border border-gray-100 relative min-h-[400px]"
+        class="bg-surface p-5 md:p-12 rounded-xl shadow-sm border border-line-subtle relative min-h-[400px]"
     >
         <div
-            class="bg-white dark:bg-[#343434] border border-gray-200 dark:border-[#444444] rounded-xl p-4 mb-3 shadow-sm"
+            class="bg-surface-input border border-line rounded-xl p-4 mb-3 shadow-sm"
         >
             <div class="flex items-start gap-3">
                 <div class="mt-0.5 text-[#FACC15] shrink-0">
@@ -885,45 +886,45 @@
                 </div>
                 <div class="flex-1">
                     <h3
-                        class="text-gray-800 dark:text-[#E0E0E0] font-bold text-base uppercase tracking-wider mb-4 border-b border-gray-100 dark:border-[#444] pb-2"
+                        class="text-primary font-bold text-base uppercase tracking-wider mb-4 border-b border-line-subtle pb-2"
                     >
                         {$t("import.faq_security_title")}
                     </h3>
 
                     <div class="mb-3">
                         <h4
-                            class="font-bold text-[#21272C] dark:text-[#FDFDFD] mb-1 text-sm"
+                            class="font-bold text-primary mb-1 text-sm"
                         >
                             {$t("import.faq_q1")}
                         </h4>
                         <p
-                            class="text-sm text-gray-600 dark:text-[#B7B6B3] leading-relaxed"
+                            class="text-sm text-secondary leading-relaxed"
                         >
-                            {@html $t("import.faq_security_desc1")}
+                            {$t("import.faq_security_desc1")}
                         </p>
                     </div>
 
                     <div class="mb-3">
                         <h4
-                            class="font-bold text-[#21272C] dark:text-[#FDFDFD] mb-1 text-sm"
+                            class="font-bold text-primary mb-1 text-sm"
                         >
                             {$t("import.faq_q2")}
                         </h4>
                         <p
-                            class="text-sm text-gray-600 dark:text-[#B7B6B3] leading-relaxed"
+                            class="text-sm text-secondary leading-relaxed"
                         >
-                            {@html $t("import.faq_security_desc2")}
+                            {$t("import.faq_security_desc2")}
                         </p>
                     </div>
 
                     <div
-                        class="mb-1 text-sm text-gray-500 dark:text-[#999] bg-gray-50 dark:bg-[#2C2C2C] border-l-2 border-[#FACC15] p-3 rounded-r-lg"
+                        class="mb-1 text-sm text-gray-500 dark:text-[#999] bg-surface-muted border-l-2 border-[#FACC15] p-3 rounded-r-lg"
                     >
                         <span
-                            class="font-bold text-gray-700 dark:text-[#E0E0E0]"
+                            class="font-bold text-primary"
                             >{$t("import.note")}:</span
                         >
-                        {@html $t("import.faq_security_desc3")}
+                        {$t("import.faq_security_desc3")}
                     </div>
                 </div>
             </div>
@@ -938,8 +939,8 @@
                         data-tab-id={tab.id}
                         class="font-bold transition-all whitespace-nowrap select-none
                             {platformTab === tab.id
-                                ? 'text-[#21272C] dark:text-[#FDFDFD] max-[719px]:bg-white max-[719px]:dark:bg-[#383838] max-[719px]:shadow-sm max-[719px]:rounded-lg max-[719px]:px-4 max-[719px]:py-2 max-[719px]:text-xs min-[720px]:border-b-2 min-[720px]:border-[#FFE145] min-[720px]:px-6 min-[720px]:py-3 min-[720px]:text-sm'
-                                : 'text-gray-400 dark:text-[#B7B6B3] hover:text-gray-600 max-[719px]:text-gray-500 max-[719px]:dark:text-[#B7B6B3] max-[719px]:px-4 max-[719px]:py-2 max-[719px]:text-xs min-[720px]:border-b-2 min-[720px]:border-transparent min-[720px]:hover:bg-gray-50 min-[720px]:hover:dark:bg-[#424242] min-[720px]:px-6 min-[720px]:py-3 min-[720px]:text-sm'}"
+                                ? 'text-primary max-[719px]:bg-white max-[719px]:dark:bg-[#383838] max-[719px]:shadow-sm max-[719px]:rounded-lg max-[719px]:px-4 max-[719px]:py-2 max-[719px]:text-xs min-[720px]:border-b-2 min-[720px]:border-[#FFE145] min-[720px]:px-6 min-[720px]:py-3 min-[720px]:text-sm'
+                                : 'text-muted hover:text-primary max-[719px]:text-gray-500 max-[719px]:dark:text-[#B7B6B3] max-[719px]:px-4 max-[719px]:py-2 max-[719px]:text-xs min-[720px]:border-b-2 min-[720px]:border-transparent min-[720px]:hover:bg-surface-hover min-[720px]:px-6 min-[720px]:py-3 min-[720px]:text-sm'}"
                         on:click={() => {
                             platformTab = tab.id;
                             scrollToTab(tab.id);
@@ -968,13 +969,13 @@
                         <textarea
                             bind:value={toolsDevJsonInput}
                             placeholder={$t("import.toolsdev_placeholder")}
-                            class="w-full min-h-[160px] p-3 mb-3 bg-gray-50 dark:bg-[#343434] dark:border-[#444444] dark:text-[#E0E0E0] border border-gray-200 focus:bg-white focus:border-[#FFE145] focus:dark:border-[#FFE145] rounded-lg text-sm outline-none text-[#21272C] transition-colors font-mono resize-y"
+                            class="w-full min-h-[160px] p-3 mb-3 bg-surface-input border border-line focus:border-[#FFE145] focus:dark:border-[#FFE145] rounded-lg text-sm outline-none text-primary transition-colors font-mono resize-y"
                         ></textarea>
                     {:else}
                         <textarea
                             bind:value={endfieldTrackerJsonInput}
                             placeholder={$t("import.toolsdev_placeholder")}
-                            class="w-full min-h-[160px] p-3 mb-3 bg-gray-50 dark:bg-[#343434] dark:border-[#444444] dark:text-[#E0E0E0] border border-gray-200 focus:bg-white focus:border-[#FFE145] focus:dark:border-[#FFE145] rounded-lg text-sm outline-none text-[#21272C] transition-colors font-mono resize-y"
+                            class="w-full min-h-[160px] p-3 mb-3 bg-surface-input border border-line focus:border-[#FFE145] focus:dark:border-[#FFE145] rounded-lg text-sm outline-none text-primary transition-colors font-mono resize-y"
                         ></textarea>
                     {/if}
                     <div
@@ -1034,13 +1035,13 @@
                 />
             {:else}
                 <div
-                    class="flex items-end gap-0 border-b border-gray-200 dark:border-[#444444] w-full max-w-4xl mb-4"
+                    class="flex items-end gap-0 border-b border-line w-full max-w-4xl mb-4"
                 >
                     <button
                         class="px-6 py-3 text-sm font-bold transition-all relative border-b-2
                     {activeTab === 'new'
-                                ? 'text-[#21272C] dark:text-[#FDFDFD] border-[#FFE145]'
-                                : 'text-gray-400 hover:text-gray-600 hover:dark:bg-[#424242] dark:text-[#B7B6B3] border-transparent hover:bg-gray-50'}"
+                                ? 'text-primary border-[#FFE145]'
+                                : 'text-muted hover:text-primary hover:bg-surface-hover'}"
                             on:click={() => (activeTab = "new")}
                         >
                             {$t("import.tab_new")}
@@ -1048,8 +1049,8 @@
                         <button
                             class="px-6 py-3 text-sm font-bold transition-all relative flex items-center gap-2 border-b-2
                     {activeTab === 'saved'
-                                ? 'text-[#21272C] border-[#FFE145] dark:text-[#FDFDFD]'
-                                : 'text-gray-400 hover:text-gray-600 hover:dark:bg-[#424242] dark:text-[#B7B6B3] border-transparent hover:bg-gray-50'}"
+                                ? 'text-primary border-[#FFE145]'
+                                : 'text-muted hover:text-primary hover:bg-surface-hover'}"
                             on:click={() => (activeTab = "saved")}
                         >
                             {$t("import.tab_saved")}
@@ -1066,13 +1067,13 @@
                         <div class="max-w-4xl mb-6 relative group">
                             {#if platformTab !== "endmin" && platformTab !== "toolsdev" && platformTab !== "protorig"}
                                 <div
-                                    class="flex gap-2 mb-3 p-1 bg-gray-100 dark:bg-[#2C2C2C] rounded-lg w-fit transition-all"
+                                    class="flex gap-2 mb-3 p-1 bg-surface-muted rounded-lg w-fit transition-all"
                                 >
                                     <button
                                         class="px-4 py-1.5 text-sm font-bold rounded-md transition-colors {selectedServer ===
                                         '3'
-                                            ? 'bg-white dark:bg-[#444] text-[#21272C] dark:text-white shadow-sm'
-                                            : 'text-gray-500 hover:text-gray-700 dark:text-gray-400'}"
+                                            ? 'bg-surface-alt dark:bg-surface-hover text-primary shadow-sm'
+                                            : 'text-secondary hover:text-primary'}"
                                         on:click={() =>
                                             handleServerChange("3")}
                                     >
@@ -1081,8 +1082,8 @@
                                     <button
                                         class="px-4 py-1.5 text-sm font-bold rounded-md transition-colors {selectedServer ===
                                         '2'
-                                            ? 'bg-white dark:bg-[#444] text-[#21272C] dark:text-white shadow-sm'
-                                            : 'text-gray-500 hover:text-gray-700 dark:text-gray-400'}"
+                                            ? 'bg-surface-alt dark:bg-surface-hover text-primary shadow-sm'
+                                            : 'text-secondary hover:text-primary'}"
                                         on:click={() =>
                                             handleServerChange("2")}
                                     >
@@ -1099,7 +1100,7 @@
                                 placeholder={isTokenPlatform
                                     ? $t("import.placeholder_token")
                                     : $t("import.placeholder_url")}
-                                class="w-full p-4 {isTokenPlatform ? 'pr-16' : 'pr-12'} bg-gray-50 border-2 border-gray-100 dark:bg-[#343434] dark:border-[#444444] dark:text-[#E0E0E0] focus:bg-white focus:border-[#FFE145] focus:dark:border-[#FFE145] rounded-md outline-none transition-all font-mono text-xs md:text-sm text-gray-700 placeholder-gray-400
+                                class="w-full p-4 {isTokenPlatform ? 'pr-16' : 'pr-12'} bg-surface-input border-2 border-line-subtle focus:border-[#FFE145] focus:dark:border-[#FFE145] rounded-md outline-none transition-all font-mono text-xs md:text-sm text-secondary placeholder-gray-400
                                         {isInputError && errorMsg !== $t('import.error_token_name')
                                             ? '!border-red-500 bg-red-50'
                                             : ''}"
@@ -1120,7 +1121,7 @@
                                         {/if}
                                         <button
                                             type="button"
-                                            class="text-gray-400 dark:text-gray-400 hover:text-gray-600 dark:hover:text-white transition-colors flex items-center justify-center shrink-0"
+                                            class="text-muted hover:text-gray-600 dark:hover:text-white transition-colors flex items-center justify-center shrink-0"
                                             on:click={() => (showToken = !showToken)}
                                             aria-label="Toggle token visibility"
                                         >
@@ -1183,7 +1184,7 @@
                         <Checkbox bind:checked={isSaveTokenEnabled} variant="yellow" align="start">
                             <div>
                                 <span
-                                    class="text-gray-600 dark:text-[#E0E0E0] group-hover:dark:text-[#FDFDFD] group-hover:text-black transition-colors cursor-pointer font-medium text-sm"
+                                    class="text-primary group-hover:dark:text-[#FDFDFD] group-hover:text-black transition-colors cursor-pointer font-medium text-sm"
                                 >
                                     {$t(
                                         platformTab === "android" ||
@@ -1217,7 +1218,7 @@
                                     type="text"
                                     bind:value={tokenName}
                                     placeholder={$t("import.token_name_placeholder")}
-                                    class="w-full md:w-2/3 p-2.5 bg-gray-50 dark:bg-[#343434] dark:border-[#444444] dark:text-[#E0E0E0] border border-gray-200 focus:bg-white focus:border-[#FFE145] focus:dark:border-[#FFE145] rounded-md text-sm outline-none text-[#21272C] transition-all
+                                    class="w-full md:w-2/3 p-2.5 bg-surface-input border border-line focus:border-[#FFE145] focus:dark:border-[#FFE145] rounded-md text-sm outline-none text-primary transition-all
             {isInputError && errorMsg === $t('import.error_token_name')
                 ? '!border-red-500 bg-red-50'
                 : ''}"
@@ -1238,7 +1239,7 @@
                 {#if platformTab !== 'endmin' && platformTab !== 'toolsdev' && platformTab !== 'endfieldtracker' && platformTab !== 'protorig' && platformTab !== 'trackmypulls'}
                     <Checkbox bind:checked={isGlobalStatsEnabled} variant="yellow" align="center">
                         <span
-                            class="text-gray-600 dark:text-[#E0E0E0] group-hover:text-black group-hover:dark:text-[#FDFDFD] transition-colors cursor-pointer font-medium text-sm"
+                            class="text-primary group-hover:text-black group-hover:dark:text-[#FDFDFD] transition-colors cursor-pointer font-medium text-sm"
                         >
                             {$t("import.enableGlobalStats")}
                         </span>
@@ -1247,12 +1248,12 @@
 
                 <Checkbox bind:checked={isRecoveryEnabled} variant="red" align="center">
                     <span
-                        class="text-gray-600 dark:text-[#E0E0E0] group-hover:text-black group-hover:dark:text-[#FDFDFD] transition-colors cursor-pointer font-medium text-sm flex items-center gap-1.5"
+                        class="text-primary group-hover:text-black group-hover:dark:text-[#FDFDFD] transition-colors cursor-pointer font-medium text-sm flex items-center gap-1.5"
                     >
                         {$t("import.recoveryStats")}
                         <Tooltip text={$t("import.recoveryTooltip")}>
                             <span
-                                class="text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-400 mt-0.5 inline-flex items-center"
+                                class="text-muted hover:text-gray-600 dark:hover:text-gray-400 mt-0.5 inline-flex items-center"
                             >
                                 <Icon name="info" class="m-1 w-4 h-4" />
                             </span>

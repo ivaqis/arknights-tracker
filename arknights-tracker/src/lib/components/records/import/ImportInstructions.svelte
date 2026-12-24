@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
     import { t } from "$lib/i18n";
     import CodeBlock from "$lib/components/CodeBlock.svelte";
     import Icon from "$lib/components/Icon.svelte";
@@ -14,9 +14,9 @@
 
     export let platformTab = "pc-web";
 
-    const linkClass = "font-mono font-bold text-[#21272C] dark:text-white hover:text-[#FACC15] transition-colors underline decoration-gray-300 underline-offset-2 hover:decoration-[#FACC15] break-all";
+    const linkClass = "font-mono font-bold text-primary transition-colors underline decoration-gray-300 underline-offset-2 hover:decoration-[#FACC15] break-all";
 
-    function formatStepHtml(html) {
+    function formatStepHtml(html: any) {
         if (!html || typeof html !== "string") return html;
         return html.replace(/class=['"][^'"]*text-blue-600[^'"]*['"]/g, `class="${linkClass}"`);
     }
@@ -77,12 +77,12 @@
                     {i + 1}
                 </div>
                 <div
-                    class="text-lg text-[#21272C] dark:text-[#E0E0E0] pt-1 font-medium leading-relaxed max-w-4xl"
+                    class="text-lg text-primary pt-1 font-medium leading-relaxed max-w-4xl"
                 >
                     {@html formatStepHtml(step.text)}
                     {#if step.subList}
                         <ul
-                            class="list-disc pl-5 mt-3 space-y-2 text-gray-600 text-base dark:border-[#444444] dark:bg-[#343434] dark:text-[#E0E0E0] bg-gray-50 p-4 rounded-lg border border-gray-100"
+                            class="list-disc pl-5 mt-3 space-y-2 text-secondary text-base bg-surface-muted p-4 rounded-lg border border-line-subtle"
                         >
                             {#each step.subList as subItem}
                                 <li>{@html subItem}</li>
@@ -102,7 +102,7 @@
                 1
             </div>
             <div
-                class="text-lg dark:text-[#E0E0E0] text-[#21272C] pt-1 font-medium leading-relaxed max-w-4xl mb-4"
+                class="text-lg text-primary pt-1 font-medium leading-relaxed max-w-4xl mb-4"
             >
                 {$t("import.step2_pre")}
                 <Tooltip text={$t("import.ps_tooltip")}>
@@ -148,7 +148,7 @@
                 2
             </div>
             <p
-                class="text-lg text-[#21272C] dark:text-[#E0E0E0] font-medium pt-1"
+                class="text-lg text-primary font-medium pt-1"
             >
                 {#if platformTab === "pc1"}
                     {$t("import.step3")}
@@ -167,11 +167,11 @@
                 1
             </div>
             <div
-                class="text-lg dark:text-[#E0E0E0] text-[#21272C] pt-1 font-medium leading-relaxed max-w-4xl"
+                class="text-lg text-primary pt-1 font-medium leading-relaxed max-w-4xl"
             >
                 {$t("import.manual_text_pre")}
                 <code
-                    class="select-all bg-gray-100 dark:bg-[#444] px-1.5 py-0.5 rounded font-mono text-sm break-all"
+                    class="select-all bg-surface-hover px-1.5 py-0.5 rounded font-mono text-sm break-all"
                 >%LocalAppData%\PlatformProcess\Cache\data_1</code>,
                 {$t("import.manual_text_mid")}
                 <span
@@ -189,14 +189,14 @@
                 2
             </div>
             <p
-                class="text-lg text-[#21272C] dark:text-[#E0E0E0] font-medium pt-1"
+                class="text-lg text-primary font-medium pt-1"
             >
                 {$t("import.step3")}
             </p>
         </div>
     {:else if platformTab === "endmin" || platformTab === "toolsdev" || platformTab === "endfieldtracker" || platformTab === "protorig" || platformTab === "trackmypulls"}
         <div
-            class="mb-6 p-3 bg-orange-50/70 dark:bg-orange-600/10 border-l-2 border-orange-500 rounded-r-lg max-w-4xl text-sm text-gray-600 dark:text-[#B7B6B3]"
+            class="mb-6 p-3 bg-orange-50/70 dark:bg-orange-600/10 border-l-2 border-orange-500 rounded-r-lg max-w-4xl text-sm text-secondary"
         >
             <span class="font-bold text-orange-600 dark:text-orange-400">
                 {$t("import.warning")}:
@@ -234,7 +234,7 @@
                     {i + 1}
                 </div>
                 <div
-                    class="text-lg text-[#21272C] dark:text-[#E0E0E0] pt-1 font-medium leading-relaxed max-w-4xl pb-3"
+                    class="text-lg text-primary pt-1 font-medium leading-relaxed max-w-4xl pb-3"
                 >
                     {@html formatStepHtml(step.text)}
                 </div>
@@ -258,7 +258,7 @@
                 1
             </div>
             <div
-                class="text-lg dark:text-[#E0E0E0] text-[#21272C] pt-1 font-medium leading-relaxed max-w-4xl"
+                class="text-lg text-primary pt-1 font-medium leading-relaxed max-w-4xl"
             >
                 {$t("import.pc_web_step1")}
                 <a
@@ -279,7 +279,7 @@
                 2
             </div>
             <div
-                class="text-lg dark:text-[#E0E0E0] text-[#21272C] pt-1 font-medium leading-relaxed max-w-4xl mb-4"
+                class="text-lg text-primary pt-1 font-medium leading-relaxed max-w-4xl mb-4"
             >
                 {$t("import.pc_web_step2")}
             </div>
@@ -300,7 +300,7 @@
                 3
             </div>
             <div
-                class="text-lg dark:text-[#E0E0E0] text-[#21272C] pt-1 font-medium leading-relaxed max-w-4xl"
+                class="text-lg text-primary pt-1 font-medium leading-relaxed max-w-4xl"
             >
                 {$t("import.pc_web_step3")}
             </div>
@@ -313,7 +313,7 @@
                 4
             </div>
             <p
-                class="text-lg text-[#21272C] dark:text-[#E0E0E0] font-medium mb-4 pt-1"
+                class="text-lg text-primary font-medium mb-4 pt-1"
             >
                 {$t("import.android_s11")}
             </p>

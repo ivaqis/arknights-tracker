@@ -1,7 +1,7 @@
-<script>
+<script lang="ts">
     import { t } from "$lib/i18n";
 
-    export let stats = {};
+    export let stats: any = {};
     export let totalCharsCount = 0;
     export let profileBackground = false;
 
@@ -41,15 +41,15 @@
     ];
 </script>
 
-<div class="{profileBackground ? 'bg-white dark:bg-[#383838] border border-white/10' : 'bg-white/15 border dark:bg-[#383838]/5 dark:border-[#444444]/20 border-white/20'} rounded-xl p-5 shadow-sm min-w-0 flex flex-col backdrop-blur-[7px]">
-    <h2 class="text-xl font-bold text-[#21272C] dark:text-[#FDFDFD] mb-2 font-sdk border-b {profileBackground ? 'border-gray-100 dark:border-[#444444]' : 'border-gray-100/15 dark:border-[#444444]/15'} pb-3">
+<div class="{profileBackground ? 'bg-surface border border-white/10' : 'bg-white/15 border dark:bg-[#383838]/5 dark:border-[#444444]/20 border-white/20'} rounded-xl p-5 shadow-sm min-w-0 flex flex-col backdrop-blur-[7px]">
+    <h2 class="text-xl font-bold text-primary mb-2 font-sdk border-b {profileBackground ? 'border-line-subtle' : 'border-line-subtle/15'} pb-3">
         {$t("profile.overview")}
     </h2>
     <div class="space-y-1 px-1">
         {#each summaryRows as row}
             <div class="flex justify-between items-center py-1.5 dark:border-[#444444]">
-                <span class="text-gray-800 dark:text-[#E4E4E4] font-medium">{row.label}</span>
-                <span class="font-bold text-[#21272C] dark:text-[#FDFDFD] font-nums">{row.value}</span>
+                <span class="text-primary font-medium">{row.label}</span>
+                <span class="font-bold text-primary font-nums">{row.value}</span>
             </div>
         {/each}
     </div>

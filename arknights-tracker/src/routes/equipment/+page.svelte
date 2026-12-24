@@ -1,5 +1,5 @@
-<script module>
-    import { getEquipmentFilters } from "$lib/stores/filterStore.ts";
+<script lang="ts" module>
+    import { getEquipmentFilters } from "$lib/stores/filterStore";
 
     let savedDisplayLimit = 4;
     let savedFlatDisplayLimit = 60;
@@ -10,18 +10,18 @@
     const equipFilters = getEquipmentFilters();
 </script>
 
-<script>
+<script lang="ts">
     import { page } from "$app/stores";
     import { goto } from "$app/navigation";
-    import { FieldValueComparator } from "$lib/classes/comparators/FieldValueComparator.ts";
-    import { LocaleComparator } from "$lib/classes/comparators/LocaleComparator.ts";
-    import { NumberComparator } from "$lib/classes/comparators/NumberComparator.ts";
-    import { ReactiveNamedComparatorChain } from "$lib/classes/comparators/ReactiveNamedComparatorChain.ts";
-    import { ReactiveFilterChain } from "$lib/classes/filters/ReactiveFilterChain.ts";
-    import { SearchFilter } from "$lib/classes/filters/SearchFilter.ts";
+    import { FieldValueComparator } from "$lib/classes/comparators/FieldValueComparator";
+    import { LocaleComparator } from "$lib/classes/comparators/LocaleComparator";
+    import { NumberComparator } from "$lib/classes/comparators/NumberComparator";
+    import { ReactiveNamedComparatorChain } from "$lib/classes/comparators/ReactiveNamedComparatorChain";
+    import { ReactiveFilterChain } from "$lib/classes/filters/ReactiveFilterChain";
+    import { SearchFilter } from "$lib/classes/filters/SearchFilter";
     import GroupSelectorDropdown from "$lib/components/dataToolbarV2/groupDropdowns/GroupSelectorDropdown.svelte";
     import EquipmentSortDropdown from "$lib/components/dataToolbarV2/sortDropdowns/EquipmentSortDropdown.svelte";
-    import { splitEquipmentView } from "$lib/stores/settings.js";
+    import { splitEquipmentView } from "$lib/stores/settings";
     import BottomSheet from "$lib/components/BottomSheet.svelte";
     import EquipmentDetailsView from "$lib/components/equipment/EquipmentDetailsView.svelte";
     import ImageLightbox from "$lib/components/ImageLightbox.svelte";
@@ -29,14 +29,14 @@
     import DataToolbar from "$lib/components/dataToolbarV2/DataToolbar.svelte";
     import EquipmentFilterDropdown from "$lib/components/dataToolbarV2/filterDropdowns/EquipmentFilterDropdown.svelte";
     import Icon from "$lib/components/Icon.svelte";
-    import { equipment } from "$lib/data/items/equipment.js";
+    import { equipment } from "$lib/data/items/equipment";
     import { t } from "$lib/i18n";
     import {
         equipmentGroupMode, equipmentGroupOption, equipmentGroupSort,
         equipmentSearch, equipmentSortParams, getAllEquipmentStatsGrouped, getDefaultEquipmentSortParams,
     } from "$lib/stores/filterStore";
     import { currentLocale, normalizeLocale } from "$lib/stores/locale";
-    import { groupPreservingOrderAndName, isListItemsEqual } from "$lib/utils/collectionUtils.ts";
+    import { groupPreservingOrderAndName, isListItemsEqual } from "$lib/utils/collectionUtils";
     import { autoScroll } from "$lib/utils/autoScroll";
     import { interpolateBlackboard } from "$lib/utils/blackboardUtils";
     import { loadLocaleNamespace } from "$lib/utils/localeLoader";
@@ -57,7 +57,7 @@
         }
     }
 
-    function checkSortParams(current, defaultParams) {
+    function checkSortParams(current: any, defaultParams: any) {
         if (!current || !current.sortFieldParams || !current.sortFieldOrder) {
             return false;
         }
@@ -92,7 +92,7 @@
     }));
 
     let isBottomSheetOpen = false;
-    let zoomImageUrl = null;
+    let zoomImageUrl: string | null = null;
 
     $: queryId = $page.url.searchParams.get("id");
     let selectedEquipmentId = "";
@@ -139,7 +139,7 @@
         }
     });
 
-    function selectEquipment(eqId, forceSelect = false) {
+    function selectEquipment(eqId: string, forceSelect = false) {
         if (!eqId || (!forceSelect && selectedEquipmentId === eqId)) {
             selectedEquipmentId = "";
             isBottomSheetOpen = false;
@@ -172,10 +172,10 @@
     const stats2Filter = equipFilters.stats_2;
     const stats3Filter = equipFilters.stats_3;
 
-    const nameFilter = new SearchFilter(item => $t(`equipment.${item.id}`));
-    const idFilter = new SearchFilter(item => item.id);
+    const nameFilter = new SearchFilter((item: any) => $t(`equipment.${item.id}`));
+    const idFilter = new SearchFilter((item: any) => item.id);
 
-    let isNumericActive;
+    let isNumericActive = false;
 
     const searchChain = new ReactiveFilterChain()
         .or(nameFilter)
@@ -227,34 +227,34 @@
         noDynamicChain.endManual();
     }
 
-    $: stats1Filter.groups = getAvailableStats(allEquipment, allStats, $excludeFirstAttrChain, item => item.displayAttr.length >= 3 ? item.displayAttr[1].attrType : "NoAttr");
-    $: stats2Filter.groups = getAvailableStats(allEquipment, allStats, $excludeSecondAttrChain, item => item.displayAttr.length >= 4 ? item.displayAttr[2].attrType : "NoAttr");
-    $: stats3Filter.groups = getAvailableStats(allEquipment, allStats, $excludeThirdAttrChain, item => item.displayAttr.length >= 2 ? item.displayAttr.at(-1).attrType : "NoAttr");
+    $: stats1Filter.groups = getAvailableStats(allEquipment, allStats, $excludeFirstAttrChain, (item: any) => item.displayAttr.length >= 3 ? item.displayAttr[1].attrType : "NoAttr");
+    $: stats2Filter.groups = getAvailableStats(allEquipment, allStats, $excludeSecondAttrChain, (item: any) => item.displayAttr.length >= 4 ? item.displayAttr[2].attrType : "NoAttr");
+    $: stats3Filter.groups = getAvailableStats(allEquipment, allStats, $excludeThirdAttrChain, (item: any) => item.displayAttr.length >= 2 ? item.displayAttr.at(-1).attrType : "NoAttr");
 
-    function getAvailableStats(allItems, allGroups, filter, getStatFn) {
-        const filteredItems = allItems.filter(item => filter.satisfies(item));
+    function getAvailableStats(allItems: any[], allGroups: any[][], filter: any, getStatFn: (item: any) => string) {
+        const filteredItems = allItems.filter((item: any) => filter.satisfies(item));
 
-        const map = Map.groupBy(filteredItems, item => getStatFn(item));
+        const map = (Map as any).groupBy(filteredItems, (item: any) => getStatFn(item));
 
         return allGroups
-            .map(group => group.filter(attr => map.has(attr)))
-            .filter(group => group.length > 0);
+            .map((group: any[]) => group.filter((attr: any) => map.has(attr)))
+            .filter((group: any[]) => group.length > 0);
     }
 
-    const rarityComparator = new FieldValueComparator(item => item.rarity);
-    const partTypeComparator = new FieldValueComparator(item => item.partType === 0 ? "body" : item.partType === 1 ? "hand" : "edc");
-    const packComparator = new FieldValueComparator(item => item.pack || "none");
-    const levelComparator = new NumberComparator(item => item.level, $equipmentSortParams.sortFieldParams.level);
-    const nameComparator = new LocaleComparator(item => $t(`equipment.${item.id}`));
+    const rarityComparator = new FieldValueComparator((item: any) => item.rarity);
+    const partTypeComparator = new FieldValueComparator((item: any) => item.partType === 0 ? "body" : item.partType === 1 ? "hand" : "edc");
+    const packComparator = new FieldValueComparator((item: any) => item.pack || "none");
+    const levelComparator = new NumberComparator((item: any) => item.level, $equipmentSortParams.sortFieldParams.level);
+    const nameComparator = new LocaleComparator((item: any) => $t(`equipment.${item.id}`));
 
-    const comparatorChain = new ReactiveNamedComparatorChain(getComparator);
+    const comparatorChain = new ReactiveNamedComparatorChain(getComparator as any);
 
     $: {
         comparatorChain.beginManual();
 
         comparatorChain.setOrderAliased($equipmentSortParams.sortFieldOrder);
         rarityComparator.setValueOrder($equipmentSortParams.sortFieldParams.rarity);
-        partTypeComparator.setValueOrder($equipmentSortParams.sortFieldParams.partType);
+        partTypeComparator.setValueOrder($equipmentSortParams.sortFieldParams.partType as any);
         packComparator.setValueOrder($equipmentSortParams.sortFieldParams.pack);
         levelComparator.direction = $equipmentSortParams.sortFieldParams.level;
         nameComparator.order = $equipmentSortParams.sortFieldParams.localeName;
@@ -264,7 +264,7 @@
 
     $: nameComparator.locale = normalizeLocale($currentLocale);
 
-    function getComparator(name) {
+    function getComparator(name: string) {
         switch (name) {
             case "rarity":
                 return rarityComparator;
@@ -280,26 +280,25 @@
     }
 
     let sortField = savedSortField;
-    let sortDirection = savedSortDirection;
-    let searchQuery = "";
+    let sortDirection: any = savedSortDirection;
     let showOwnedOnly = false;
     let reverseMultiplier = 1;
 
     $: reverseMultiplier = sortDirection === "desc" ? 1 : -1;
 
-    let selectedAttrType = savedSelectedAttrType;
+    let selectedAttrType: any = savedSelectedAttrType;
 
     $: filteredEquipment = getFilteredItems(allEquipment, isNumericActive ? $statsNumericChain : $statsAnyChain, $comparatorChain, reverseMultiplier);
 
-    function getFilteredItems(allItems, filter, comparator, reverseMultiplier) {
-        const filteredItems = allItems.filter(item => filter.satisfies(item));
+    function getFilteredItems(allItems: any[], filter: any, comparator: any, reverseMultiplier: number) {
+        const filteredItems = allItems.filter((item: any) => filter.satisfies(item));
 
-        filteredItems.sort((a, b) => comparator.compare(a, b) * reverseMultiplier);
+        filteredItems.sort((a: any, b: any) => comparator.compare(a, b) * reverseMultiplier);
 
         return filteredItems;
     }
 
-    function getPartTypeId(partType) {
+    function getPartTypeId(partType: number) {
         switch (partType) {
             case 0: return "body";
             case 1: return "hand";
@@ -362,7 +361,7 @@
         "localeName",
     ];
 
-    function getGroupOptionTitle(option) {
+    function getGroupOptionTitle(option: string) {
         switch (option) {
             case "partType":
                 return $t("systemNames.equipmentType");
@@ -373,7 +372,7 @@
         return $t(`sort.${option}`);
     }
 
-    let groupField;
+    let groupField: string;
 
     $: if ($equipmentGroupOption === "inherit_sort") {
         groupField = $equipmentSortParams.sortFieldOrder[0];
@@ -381,11 +380,11 @@
         groupField = $equipmentGroupOption;
     }
 
-    const groupRarityComparator = new FieldValueComparator(entry => entry.key);
-    const groupPartTypeComparator = new FieldValueComparator(entry => entry.key);
-    const groupPackComparator = new FieldValueComparator(entry => entry.key);
-    const groupLevelComparator = new NumberComparator(entry => entry.key);
-    const groupNameComparator = new LocaleComparator(entry => entry.key, normalizeLocale($currentLocale));
+    const groupRarityComparator = new FieldValueComparator((entry: any) => entry.key);
+    const groupPartTypeComparator = new FieldValueComparator((entry: any) => entry.key);
+    const groupPackComparator = new FieldValueComparator((entry: any) => entry.key);
+    const groupLevelComparator = new NumberComparator((entry: any) => entry.key);
+    const groupNameComparator = new LocaleComparator((entry: any) => entry.key, normalizeLocale($currentLocale));
 
     $: {
         groupRarityComparator.setValueOrder($equipmentSortParams.sortFieldParams.rarity);
@@ -397,42 +396,42 @@
 
     $: groupNameComparator.locale = normalizeLocale($currentLocale);
 
-    function groupEquip(filteredList, field) {
+    function groupEquip(filteredList: any[], field: string) {
         switch (field) {
             case "rarity":
-                return groupPreservingOrderAndName(filteredList, item => item.rarity, key => String(key));
+                return groupPreservingOrderAndName(filteredList, (item: any) => item.rarity, (key: any) => String(key));
             case "partType":
-                return groupPreservingOrderAndName(filteredList, item => getPartTypeId(item.partType), key => $t(`equipmentTypes.${key}`));
+                return groupPreservingOrderAndName(filteredList, (item: any) => getPartTypeId(item.partType), (key: any) => $t(`equipmentTypes.${key}`));
             case "pack":
-                return groupPreservingOrderAndName(filteredList, item => item.pack || "none", key => $t(`packs.${key}`));
+                return groupPreservingOrderAndName(filteredList, (item: any) => item.pack || "none", (key: any) => $t(`packs.${key}`));
             case "level":
-                return groupPreservingOrderAndName(filteredList, item => item.level, key => String(key));
+                return groupPreservingOrderAndName(filteredList, (item: any) => item.level, (key: any) => String(key));
             case "localeName":
-                return groupPreservingOrderAndName(filteredList, item => $t(`equipment.${item.id}`).at(0).toUpperCase(), key => key);
+                return groupPreservingOrderAndName(filteredList, (item: any) => ($t(`equipment.${item.id}`).at(0) || "").toUpperCase(), (key: any) => key);
         }
 
         throw new Error(`Unknown group field: ${field}`);
     }
 
-    let groupEquipAndSort;
+    let groupEquipAndSort: (filteredList: any[], field: string) => any[];
 
-    $: groupEquipAndSort = (filteredList, field) => {
+    $: groupEquipAndSort = (filteredList: any[], field: string) => {
         switch (field) {
             case "rarity":
-                return groupPreservingOrderAndName(filteredList, item => item.rarity, key => String(key))
-                    .sort((a, b) => $groupRarityComparator.compare(a, b) * reverseMultiplier);
+                return groupPreservingOrderAndName(filteredList, (item: any) => item.rarity, (key: any) => String(key))
+                    .sort((a: any, b: any) => $groupRarityComparator.compare(a, b) * reverseMultiplier);
             case "partType":
-                return groupPreservingOrderAndName(filteredList, item => getPartTypeId(item.partType), key => $t(`equipmentTypes.${key}`))
-                    .sort((a, b) => $groupPartTypeComparator.compare(a, b) * reverseMultiplier);
+                return groupPreservingOrderAndName(filteredList, (item: any) => getPartTypeId(item.partType), (key: any) => $t(`equipmentTypes.${key}`))
+                    .sort((a: any, b: any) => $groupPartTypeComparator.compare(a, b) * reverseMultiplier);
             case "pack":
-                return groupPreservingOrderAndName(filteredList, item => item.pack || "none", key => $t(`packs.${key}`))
-                    .sort((a, b) => $groupPackComparator.compare(a, b) * reverseMultiplier);
+                return groupPreservingOrderAndName(filteredList, (item: any) => item.pack || "none", (key: any) => $t(`packs.${key}`))
+                    .sort((a: any, b: any) => $groupPackComparator.compare(a, b) * reverseMultiplier);
             case "level":
-                return groupPreservingOrderAndName(filteredList, item => item.level, key => String(key))
-                    .sort((a, b) => $groupLevelComparator.compare(a, b) * reverseMultiplier);
+                return groupPreservingOrderAndName(filteredList, (item: any) => item.level, (key: any) => String(key))
+                    .sort((a: any, b: any) => $groupLevelComparator.compare(a, b) * reverseMultiplier);
             case "localeName":
-                return groupPreservingOrderAndName(filteredList, item => $t(`equipment.${item.id}`).at(0).toUpperCase(), key => key)
-                    .sort((a, b) => $groupNameComparator.compare(a, b) * reverseMultiplier);
+                return groupPreservingOrderAndName(filteredList, (item: any) => ($t(`equipment.${item.id}`).at(0) || "").toUpperCase(), (key: any) => key)
+                    .sort((a: any, b: any) => $groupNameComparator.compare(a, b) * reverseMultiplier);
         }
 
         throw new Error(`Unknown group field: ${field}`);
@@ -440,7 +439,7 @@
 
     $: groupedArray = $equipmentGroupSort ? groupEquipAndSort(filteredEquipment, groupField) : groupEquip(filteredEquipment, groupField);
 
-    function onGroupSelect(event) {
+    function onGroupSelect(event: any) {
         if (event.previousOption === event.newOption) {
             $equipmentGroupMode = !$equipmentGroupMode;
         } else {
@@ -507,7 +506,7 @@
         }
     }
 
-    function formatStatValue(val) {
+    function formatStatValue(val: any) {
         if (val === undefined || val === null) return "";
         if (typeof val === "number") {
             if (Math.abs(val) > 0 && Math.abs(val) < 1) {
@@ -519,7 +518,7 @@
         return val;
     }
 
-    function formatStatType(type) {
+    function formatStatType(type: string) {
         if (!type) return "";
         const lower = type.toLowerCase();
         if (lower === "str" || lower === "atk") return "atk";
@@ -536,7 +535,7 @@
         return lower;
     }
 
-    function cleanSetBonus(text) {
+    function cleanSetBonus(text: string) {
         if (!text) return "";
         let cleaned = text.replace(/<[^>]+>/g, "");
         return cleaned.trim();
@@ -559,10 +558,10 @@
                 : (itemLocale.name || eq.id);
                 
             const displayAttrs = eq.displayAttr || [];
-            const defAttr = displayAttrs.find(a => a.attrType === "Def");
+            const defAttr = displayAttrs.find((a: any) => a.attrType === "Def");
             const defVal = defAttr ? defAttr.values[defAttr.values.length - 1] : "";
             
-            const additionalAttrs = displayAttrs.filter(a => a.attrType !== "Def");
+            const additionalAttrs = displayAttrs.filter((a: any) => a.attrType !== "Def");
             
             const firstAttr = additionalAttrs[0];
             const secondAttr = additionalAttrs[1];
@@ -659,7 +658,7 @@
     <div class="w-full {$splitEquipmentView ? 'xl:w-[calc(100%-min(770px,45%))] xl:mr-6' : ''}">
         <div class="flex items-baseline flex-wrap gap-2 md:gap-3 mb-8 font-sdk">
             <h1
-                class="text-3xl md:text-5xl tracking-wide text-[#21272C] dark:text-[#FDFDFD]"
+                class="text-3xl md:text-5xl tracking-wide text-primary"
             >
                 {$t("pages.equipment")}
             </h1>
@@ -722,12 +721,12 @@
                             {#if groupField === "partType"}
                                 <Icon
                                     name={group.key}
-                                    class="h-5 w-5 text-[#21272C] dark:text-[#E4E4E4]"
+                                    class="h-5 w-5 text-primary"
                                 />
                             {/if}
 
 
-                            <h3 class="text-xl font-bold text-[#21272C] dark:text-[#E4E4E4] font-sdk">
+                            <h3 class="text-xl font-bold text-primary font-sdk">
 
                                 {#if groupField === "level"}
                                     <span class="text-xs">
@@ -742,7 +741,7 @@
                             {#if groupField === "rarity"}
                                 <Icon
                                     name="star"
-                                    class="h-5 w-5 text-[#21272C] dark:text-[#E4E4E4]"
+                                    class="h-5 w-5 text-primary"
                                 />
                             {/if}
 
@@ -815,11 +814,11 @@
 
             {#if filteredEquipment.length === 0}
                 <div
-                    class="text-center py-20 text-gray-400 italic flex flex-col items-center justify-center bg-gray-50 dark:bg-[#2C2C2C] rounded-2xl border border-dashed border-gray-200 dark:border-[#444]"
+                    class="text-center py-20 text-gray-400 italic flex flex-col items-center justify-center bg-surface-muted rounded-2xl border border-dashed border-line"
                 >
                     <Icon name="noData" class="w-10 h-10 mb-3 opacity-30" />
                     <p class="text-sm font-medium">
-                        {$t("emptyState.noData") || "No equipment found"}
+                        {$t("emptyState.noData")}
                     </p>
                 </div>
             {/if}
@@ -840,13 +839,13 @@
                         onZoomImage={(code) => zoomImageUrl = code}
                     />
                 {:else}
-                    <div class="text-center py-20 px-6 text-gray-400 italic bg-white dark:bg-[#2b2b2b] rounded-3xl border border-gray-200 dark:border-[#444] shadow-sm flex flex-col items-center justify-center h-full xl:h-[calc(100vh-64px)] w-full">
+                    <div class="text-center py-20 px-6 text-gray-400 italic bg-surface rounded-3xl border border-line shadow-sm flex flex-col items-center justify-center h-full xl:h-[calc(100vh-64px)] w-full">
                         <Icon name="noData" class="w-12 h-12 mb-3 opacity-30 mx-auto" />
-                        <h3 class="text-lg font-bold text-[#21272C] dark:text-[#E4E4E4] not-italic mb-1 font-sdk">
-                            {$t("emptyState.nothingSelected") || "Nothing selected"}
+                        <h3 class="text-lg font-bold text-primary not-italic mb-1 font-sdk">
+                            {$t("emptyState.nothingSelected")}
                         </h3>
-                        <p class="text-sm font-medium text-gray-500 dark:text-gray-400 not-italic max-w-[320px]">
-                            {$t("emptyState.clickEquipmentHint") || "Click on an equipment on the left to display its details."}
+                        <p class="text-sm font-medium text-secondary not-italic max-w-[320px]">
+                            {$t("emptyState.clickEquipmentHint")}
                         </p>
                     </div>
                 {/if}

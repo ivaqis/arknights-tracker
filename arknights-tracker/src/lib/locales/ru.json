@@ -987,7 +987,8 @@
     "copy": "Копировать",
     "copied": "Скопировано!",
     "previous": "Назад",
-    "next": "Вперед"
+    "next": "Вперед",
+    "remove": "Убрать"
   },
   "global": {
     "pull_one": "Крутка",
@@ -1171,7 +1172,8 @@
     "donate": {
       "title": "Поддержать Goyfield",
       "description": "Спасибо, что пользуетесь Goyfield.moe! Постов в Boosty от меня не ждите, но ваша поддержка поможет оплачивать сервера и даст возможность проекту существовать."
-    }
+    },
+    "oledTheme": "OLED-тема"
   },
   "home": {
     "uiLanguages": "Языки интерфейса",
@@ -1625,7 +1627,9 @@
     "addAttr1": "Добавьте Атрибут 1",
     "attrAlreadySelected": "Будут фармиться одновременно:",
     "addCustomWeapon": "Добавить кастомное оружие",
-    "editCustomWeapon": "Редактировать кастомное оружие"
+    "editCustomWeapon": "Редактировать кастомное оружие",
+    "optimizerResults": "Результаты оптимизации",
+    "suitableWeapons": "Подходящее оружие"
   },
   "equipment": {
     "item_equip_t0_parts_tundra01_body_01": "Базовая броня",

@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
     import { createEventDispatcher, onMount } from "svelte";
     import { t } from "$lib/i18n";
     import { currentUiLocale } from "$lib/stores/locale";
@@ -9,9 +9,9 @@
     import DungeonRunCard from "$lib/components/profile/DungeonRunCard.svelte";
     import DungeonVideoModal from "$lib/components/modals/DungeonVideoModal.svelte";
     import DungeonRunDetailsModal from "$lib/components/modals/DungeonRunDetailsModal.svelte";
-    import { warEchoesSeasons } from "$lib/data/warEchoes.js";
+    import { warEchoesSeasons } from "$lib/data/warEchoes";
 
-    export let activeAccount = null;
+    export let activeAccount: any = null;
     export let hasBackground = false;
     export let isOwner = false;
 
@@ -19,16 +19,16 @@
     const now = new Date();
 
     $: serverId = activeAccount?.serverId || activeAccount?.info?.base?.serverId || 'all';
-    $: visibleWarEchoesSeasons = warEchoesSeasons.filter(s => isEventStarted(s, serverId, now));
+    $: visibleWarEchoesSeasons = warEchoesSeasons.filter((s: any) => isEventStarted(s, serverId, now));
 
     let selectedWarEchoesSeason = warEchoesSeasons[0]?.id || "";
     let mounted = false;
 
     let isVideoModalOpen = false;
-    let videoModalInitialRunId = null;
+    let videoModalInitialRunId: any = null;
     let detailsModalOpen = false;
     let detailsModalTitle = "";
-    let detailsModalVariants = [];
+    let detailsModalVariants: any[] = [];
 
     onMount(() => {
         const savedSeason = localStorage.getItem("profile_warechoes_season");
@@ -38,11 +38,11 @@
         mounted = true;
     });
 
-    $: if (visibleWarEchoesSeasons.length > 0 && (!selectedWarEchoesSeason || !visibleWarEchoesSeasons.some(s => s.id === selectedWarEchoesSeason))) {
+    $: if (visibleWarEchoesSeasons.length > 0 && (!selectedWarEchoesSeason || !visibleWarEchoesSeasons.some((s: any) => s.id === selectedWarEchoesSeason))) {
         selectedWarEchoesSeason = visibleWarEchoesSeasons[0].id;
     }
 
-    function handleSeasonChange(val) {
+    function handleSeasonChange(val: string) {
         selectedWarEchoesSeason = val;
         if (typeof localStorage !== "undefined") {
             localStorage.setItem("profile_warechoes_season", val);
@@ -53,30 +53,30 @@
         localStorage.setItem("profile_warechoes_season", selectedWarEchoesSeason);
     }
 
-    $: warEchoesSeasonOptions = visibleWarEchoesSeasons.map(season => ({
+    $: warEchoesSeasonOptions = visibleWarEchoesSeasons.map((season: any) => ({
         value: season.id,
         label: $t(`warEchoesSeasons.${season.id}`),
         subLabel: formatDateRange(season?.startTime, season?.endTime, $currentUiLocale)
     }));
 
-    $: currentSeason = visibleWarEchoesSeasons.find(s => s.id === selectedWarEchoesSeason) || visibleWarEchoesSeasons[0];
+    $: currentSeason = visibleWarEchoesSeasons.find((s: any) => s.id === selectedWarEchoesSeason) || visibleWarEchoesSeasons[0];
 
     $: userRuns = activeAccount?.info?.warEchoes || activeAccount?.warEchoes || [];
     $: accountChars = activeAccount?.info?.chars || activeAccount?.chars || [];
 
-    function findWarEchoesRunInSeason(runs, seasonId, dungeonId, difficulty, weekId) {
+    function findWarEchoesRunInSeason(runs: any[], seasonId: any, dungeonId: any, difficulty: any, weekId: any) {
         const fullGroupId = `s${seasonId}_w${weekId}`;
-        return runs.find(r =>
+        return runs.find((r: any) =>
             (r.dungeonId === dungeonId || (r.difficulty === difficulty && r.dungeonId && r.dungeonId.startsWith(dungeonId.replace(/(_s|_ex)$/, '')))) &&
             (!r.groupId || r.groupId === fullGroupId || r.groupId === weekId)
         );
     }
 
-    function findWarEchoesRun(dungeonId, difficulty, weekId) {
+    function findWarEchoesRun(dungeonId: any, difficulty: any, weekId: any) {
         return findWarEchoesRunInSeason(userRuns, selectedWarEchoesSeason, dungeonId, difficulty, weekId);
     }
 
-    function getWarEchoesStars(normalRun, hardRun, brutalRun) {
+    function getWarEchoesStars(normalRun: any, hardRun: any, brutalRun: any) {
         if (brutalRun) {
             return ['yellow', 'yellow', 'yellow'];
         }
@@ -89,7 +89,7 @@
         return ['empty', 'empty', 'empty'];
     }
 
-    function cleanStageName(name) {
+    function cleanStageName(name: string) {
         if (!name) return "";
         return name.replace(/[:—\-\u00a0·]+\s*(Normal|Hard|Brutal|обычная|сложная|жестокая|обычный|сложный|жестокий|普通|困难|残酷|困難|殘酷).*$/i, '').trim();
     }
@@ -97,13 +97,13 @@
     $: selectableRunGroups = (() => {
         const translate = $t;
         const uiLoc = $currentUiLocale;
-        const groups = [];
+        const groups: any[] = [];
         for (const season of visibleWarEchoesSeasons) {
             const seasonLabel = translate(`warEchoesSeasons.${season.id}`);
-            const sections = [];
+            const sections: any[] = [];
             for (const week of (season.weeks || [])) {
                 const cycleLabel = translate(`warEchoesCycles.${season.id}_${week.id}`);
-                const runs = [];
+                const runs: any[] = [];
                 for (const stage of (week.stages || [])) {
                     const stageTitle = cleanStageName(translate(`warEchoesStages.${stage.id}`));
                     const brutalRun = findWarEchoesRunInSeason(userRuns, season.id, stage.brutalId, 'brutal', week.id);
@@ -169,7 +169,7 @@
         isVideoModalOpen = true;
     }
 
-    function openStageDetails(week, stage, normalRun, hardRun, brutalRun) {
+    function openStageDetails(week: any, stage: any, normalRun: any, hardRun: any, brutalRun: any) {
         const variants = [];
         if (brutalRun) {
             variants.push({
@@ -201,7 +201,7 @@
         detailsModalOpen = true;
     }
 
-    function applyVideoUpdate(recordId, videoUrl) {
+    function applyVideoUpdate(recordId: any, videoUrl: string | null) {
         const list = activeAccount?.info?.warEchoes || activeAccount?.warEchoes;
         if (Array.isArray(list)) {
             const target = list.find(r => r.id === recordId);
@@ -215,9 +215,9 @@
     }
 </script>
 
-<div class="{!hasBackground ? 'bg-white dark:bg-[#383838] border border-gray-200 dark:border-white/10' : 'bg-white/15 border dark:bg-[#383838]/5 dark:border-[#444444]/20 border-white/20'} rounded-2xl p-5 flex flex-col w-full backdrop-blur-[6px] shadow-sm min-w-0">
+<div class="{!hasBackground ? 'bg-surface border border-line' : 'bg-white/15 border dark:bg-[#383838]/5 dark:border-[#444444]/20 border-white/20'} rounded-2xl p-5 flex flex-col w-full backdrop-blur-[6px] shadow-sm min-w-0">
     <div class="flex items-center justify-between gap-3">
-        <h2 class="text-2xl font-bold text-[#21272C] dark:text-white font-sdk">
+        <h2 class="text-2xl font-bold text-primary font-sdk">
             {$t("leaderboard.echoesOfWar")}
         </h2>
         {#if isOwner && selectableRunGroups.length > 0}
@@ -239,7 +239,7 @@
         <Select
             options={warEchoesSeasonOptions}
             bind:value={selectedWarEchoesSeason}
-            onChange={handleSeasonChange}
+            on:change={(e) => handleSeasonChange(e.detail)}
             className="w-full"
             variant="gray"
         />
@@ -249,7 +249,7 @@
         {#if currentSeason?.weeks?.length}
             {#each currentSeason.weeks as week}
                 <div class="flex flex-col gap-2.5">
-                    <span class="text-xs sm:text-sm font-bold text-gray-700 dark:text-gray-300 font-sdk">
+                    <span class="text-xs sm:text-sm font-bold text-secondary font-sdk">
                         {$t(`warEchoesCycles.${selectedWarEchoesSeason}_${week.id}`)}
                     </span>
 

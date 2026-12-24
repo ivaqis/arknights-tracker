@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
   import { t } from "$lib/i18n";
   import { banners } from "$lib/data/banners";
   import { getWeaponCategory } from "$lib/utils/importUtils";
@@ -9,7 +9,7 @@
   import BannerModal from "$lib/components/modals/BannerModal.svelte";
   import RatingCard from "$lib/components/records/RatingCard.svelte";
 
-  export let rawPulls = [];
+  export let rawPulls: any[] = [];
   export let bannerType = "";
 
   $: isWeapon = bannerType.toLowerCase().includes("weap") || bannerType.toLowerCase().includes("wepon") || bannerType === "weapon_rerun";
@@ -37,7 +37,7 @@
       }
       return b.type === bannerType;
     });
-    const grouped = {};
+    const grouped: Record<string, any> = {};
     const sortedPulls = [...rawPulls].sort(
       (a, b) => new Date(a.time).getTime() - new Date(b.time).getTime(),
     );
@@ -83,13 +83,13 @@
       else grouped[bannerId].c4++;
     });
 
-    return Object.values(grouped).sort((a, b) => {
+    return Object.values(grouped).sort((a: any, b: any) => {
       return new Date(a.startTime).getTime() - new Date(b.startTime).getTime();
     });
   })();
   $: maxBarValue =
     timelineData.length > 0
-      ? Math.ceil(Math.max(...timelineData.map((d) => d.total)) / 10) * 10
+      ? Math.ceil(Math.max(...timelineData.map((d: any) => d.total)) / 10) * 10
       : 10;
 
   $: yTicks = [
@@ -100,9 +100,9 @@
   ];
 
   let isPieHovered = false;
-  let hoveredBarIdx = null;
+  let hoveredBarIdx: number | null = null;
 
-  function handleBarHover(idx) {
+  function handleBarHover(idx: number) {
     hoveredBarIdx = idx;
   }
 
@@ -110,7 +110,7 @@
     hoveredBarIdx = null;
   }
 
-  function getBannerImage(id) {
+  function getBannerImage(id: string) {
     const b = banners.find((x) => x.id === id);
     if (b && b.miniIcon) {
       return `/images/banners/miniIcon/${b.miniIcon}`;
@@ -126,16 +126,16 @@
     return null;
   }
 
-  let selectedBanner = null;
+  let selectedBanner: any = null;
 
-  function handleBarClick(id) {
+  function handleBarClick(id: string) {
     const banner = banners.find((b) => b.id === id);
     if (banner) {
       selectedBanner = banner;
     }
   }
 
-  function hasBanner(id) {
+  function hasBanner(id: string) {
     return banners.some((b) => b.id === id);
   }
 </script>
@@ -143,9 +143,9 @@
 <div class="grid grid-cols-1 xl:grid-cols-3 gap-6 items-start">
   <!-- Pie Chart -->
   <div
-    class="xl:col-span-1 bg-white rounded-xl shadow-sm border dark:bg-[#383838] dark:border-[#444444] border-gray-100 p-4"
+    class="xl:col-span-1 bg-surface rounded-xl shadow-sm border border-line-subtle p-4"
   >
-    <h3 class="text-sm font-bold text-gray-800 text-start mb-2 dark:text-[#FDFDFD]">
+    <h3 class="text-sm font-bold text-primary text-start mb-2">
       {$t("page.bannerTypes.pieGraph")}
     </h3>
     
@@ -255,9 +255,9 @@
   {#if showHistoryGraph}
     <div class="xl:col-span-2 flex flex-col gap-6">
       <div
-        class="bg-white dark:bg-[#383838] dark:border-[#444444] rounded-xl shadow-sm border border-gray-100 p-4 flex flex-col min-w-0 h-[450px] relative z-0"
+        class="bg-surface rounded-xl shadow-sm border border-line-subtle p-4 flex flex-col min-w-0 h-[450px] relative z-0"
       >
-      <h3 class="font-bold text-sm text-start text-gray-800 dark:text-[#FDFDFD] mb-2 px-2 flex-shrink-0">
+      <h3 class="font-bold text-sm text-start text-primary mb-2 px-2 flex-shrink-0">
         {$t("page.bannerTypes.bannerHistoryGraph")}
       </h3>
 
@@ -343,7 +343,7 @@
                                   src={getBannerImage(item.id) || "/images/banners/unknown.jpg"}
                                   alt={item.name}
                                   class="w-full h-full object-cover"
-                                  on:error={(e) => (e.target.style.display = "none")}
+                                  on:error={(e) => { (e.target as HTMLElement).style.display = "none"; }}
                                 />
                               </div>
                             {/if}

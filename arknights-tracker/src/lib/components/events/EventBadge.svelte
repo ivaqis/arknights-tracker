@@ -1,7 +1,7 @@
-<script>
+<script lang="ts">
     import Icon from "$lib/components/Icon.svelte";
 
-    export let event = null;
+    export let event: any = null;
     export let className = "";
 
     $: badge = (() => {

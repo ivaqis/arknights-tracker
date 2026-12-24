@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
     import { t } from "$lib/i18n";
     import Image from "$lib/components/Image.svelte";
     import PotentialIcon from "$lib/components/operators/PotentialIcon.svelte";
@@ -6,11 +6,11 @@
     import Icon from "$lib/components/Icon.svelte";
     import { getSvelteCharId, getOperatorData as getOpDataFallback } from "$lib/utils/operatorUtils";
 
-    export let char = null;
-    export let getOperatorData = null;
-    export let href = null;
+    export let char: any = null;
+    export let getOperatorData: ((item: any) => any) | null = null;
+    export let href: string | null = null;
 
-    function resolveOperator(item) {
+    function resolveOperator(item: any) {
         if (!item) return null;
         return (getOperatorData || getOpDataFallback)(item);
     }

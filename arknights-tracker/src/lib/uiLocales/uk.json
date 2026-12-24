@@ -533,7 +533,8 @@
   },
   "common": {
     "copy": "Копіювати",
-    "copied": "Скопійовано!"
+    "copied": "Скопійовано!",
+    "remove": "Remove"
   },
   "global": {
     "title": "Глобальна статистика",
@@ -713,7 +714,8 @@
     "donate": {
       "title": "Підтримати Goyfield",
       "description": "Дякуємо, що використовуєте Goyfield.moe! Не чекайте від мене постів на Boosty і Patreon, але ваша підтримка допоможе сплатити за сервери і дозволить проєкту існувати."
-    }
+    },
+    "oledTheme": "OLED-тема"
   },
   "home": {
     "promocodes": "Промокоди",
@@ -798,7 +800,9 @@
     "addAttr1": "Додати атрибут 1",
     "addCustomWeapon": "Додати кастомну зброю",
     "editCustomWeapon": "Редагувати кастомну зброю",
-    "attrAlreadySelected": "Будуть фармитися одночасно:"
+    "attrAlreadySelected": "Будуть фармитися одночасно:",
+    "optimizerResults": "Optimization Results",
+    "suitableWeapons": "Suitable Weapons"
   },
   "packs": {
     "none": "Без набору"

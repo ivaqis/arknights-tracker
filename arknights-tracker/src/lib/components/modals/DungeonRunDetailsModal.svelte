@@ -1,14 +1,14 @@
-<script>
+<script lang="ts">
     import { createEventDispatcher } from "svelte";
     import { scale } from "svelte/transition";
     import { t } from "$lib/i18n";
-    import { user } from "$lib/stores/cloudStore.js";
-    import { addNotification } from "$lib/stores/notifications.js";
-    import { deleteMonumentVideo, deleteWarEchoesVideo } from "$lib/api.js";
+    import { user } from "$lib/stores/cloudStore";
+    import { addNotification } from "$lib/stores/notifications";
+    import { deleteMonumentVideo, deleteWarEchoesVideo } from "$lib/api/leaderboard/videoApi";
     import { getOperatorData } from "$lib/utils/operatorUtils";
     import { formatDuration } from "$lib/utils/timeUtils";
     import { getRankTagStyle } from "$lib/utils/colorUtils";
-    import { getYouTubeEmbedUrl } from "$lib/utils/youtubeUtils.js";
+    import { getYouTubeEmbedUrl } from "$lib/utils/youtubeUtils";
 
     import Icon from "$lib/components/Icon.svelte";
     import Button from "$lib/components/Button.svelte";
@@ -19,7 +19,7 @@
     export let isOpen = false;
     export let mode = "monument"; // "monument" | "echoesOfWar"
     export let title = "";
-    export let variants = [];
+    export let variants: any[] = [];
     export let isOwner = false;
 
     const dispatch = createEventDispatcher();
@@ -88,7 +88,7 @@
 <Modal {isOpen} on:close={closeModal}>
     {#if currentRun}
         <div
-            class="relative bg-white dark:bg-[#383838] border border-gray-200 dark:border-[#444444] rounded-2xl p-6 w-full max-w-lg shadow-2xl cursor-auto max-h-[90vh] overflow-y-auto"
+            class="relative bg-surface border border-line rounded-2xl p-6 w-full max-w-lg shadow-2xl cursor-auto max-h-[90vh] overflow-y-auto"
             transition:scale={{ duration: 200, start: 0.95 }}
         >
             <button
@@ -100,10 +100,10 @@
             </button>
 
             <div
-                class="flex flex-col gap-1.5 mb-4 pr-8 pb-3 border-b border-gray-200 dark:border-white/10"
+                class="flex flex-col gap-1.5 mb-4 pr-8 pb-3 border-b border-line"
             >
                 <h3
-                    class="text-lg sm:text-xl font-bold font-sdk text-gray-900 dark:text-white"
+                    class="text-lg sm:text-xl font-bold font-sdk text-primary"
                 >
                     {title}
                 </h3>
@@ -117,7 +117,7 @@
                                 class="px-2.5 py-1 rounded-lg text-xs font-bold font-sdk transition-all cursor-pointer flex items-center gap-1.5 border {selectedVariantIdx ===
                                 idx
                                     ? 'bg-[#FFE145] border-[#FFE145] text-gray-900 shadow-sm'
-                                    : 'bg-gray-100 dark:bg-[#2C2C2C] border-gray-200 dark:border-white/10 text-gray-600 dark:text-gray-300 hover:border-gray-300'}"
+                                    : 'bg-surface-muted border-line text-secondary hover:border-gray-300'}"
                             >
                                 <span>{variant.label}</span>
                                 {#if variant.run?.videoUrl}
@@ -151,11 +151,11 @@
                         </span>
                     {/if}
                     <span
-                        class="text-sm font-medium text-gray-600 dark:text-gray-400"
+                        class="text-sm font-medium text-secondary"
                     >
                         {$t("profile.clear_time_label")}
                         <span
-                            class="font-bold font-nums text-base text-gray-900 dark:text-white ml-1"
+                            class="font-bold font-nums text-base text-primary ml-1"
                         >
                             {formatDuration(currentRun.clearTimeSec, $t)}
                         </span>
@@ -165,7 +165,7 @@
 
             <div class="mb-4">
                 <h5
-                    class="text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400 font-black mb-2.5"
+                    class="text-xs uppercase tracking-wider text-secondary font-black mb-2.5"
                 >
                     {$t("leaderboard.team")}
                 </h5>
@@ -180,11 +180,11 @@
 
             {#if currentRun.videoUrl}
                 <div
-                    class="pt-4 border-t border-gray-200 dark:border-white/10 flex flex-col gap-2.5"
+                    class="pt-4 border-t border-line flex flex-col gap-2.5"
                 >
                     <div class="flex items-center justify-between gap-2">
                         <span
-                            class="text-xs font-bold text-gray-600 dark:text-gray-300 flex items-center gap-1.5"
+                            class="text-xs font-bold text-secondary flex items-center gap-1.5"
                         >
                             <Icon
                                 name="youtube"
@@ -230,7 +230,7 @@
                 </div>
             {:else if isOwner}
                 <div
-                    class="pt-4 border-t border-gray-200 dark:border-white/10 flex justify-end"
+                    class="pt-4 border-t border-line flex justify-end"
                 >
                     <Button
                         variant="roundSmall"
@@ -255,9 +255,9 @@
 <ConfirmationModal
     isOpen={showDeleteModal}
     title={$t("settings.account.delete")}
-    message={$t("contractVideo.delete_confirm")}
+    description={$t("contractVideo.delete_confirm")}
     confirmText={$t("settings.account.delete")}
-    cancelText={$t("settings.account.cancel")}
+    isDestructive={true}
     on:confirm={handleConfirmDelete}
-    on:cancel={() => (showDeleteModal = false)}
+    on:close={() => (showDeleteModal = false)}
 />

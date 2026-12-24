@@ -1,5 +1,5 @@
-<script module>
-    import { changelogData } from "$lib/data/versions.js";
+<script lang="ts" module>
+    import { changelogData } from "$lib/data/versions";
 
     const latestChangelog = [...changelogData].sort((a, b) =>
         b.version.localeCompare(a.version, undefined, { numeric: true })
@@ -9,26 +9,26 @@
     const latestWeaponIds = new Set(latestChangelog?.weapons || []);
 </script>
 
-<script>
+<script lang="ts">
     import { t } from "$lib/i18n";
-    import { pullIndex, getPullCount } from "$lib/stores/pulls.js";
-    import { manualPotentials } from "$lib/stores/potentials.js";
-    import { weaponEssences } from "$lib/stores/weaponEssences.js";
-    import { accountStore } from "$lib/stores/accounts.js";
-    import { disableDarkening, splitEquipmentView } from "$lib/stores/settings.js";
+    import { pullIndex, getPullCount } from "$lib/stores/pulls";
+    import { manualPotentials } from "$lib/stores/potentials";
+    import { weaponEssences } from "$lib/stores/weaponEssences";
+    import { accountStore } from "$lib/stores/accounts";
+    import { disableDarkening, splitEquipmentView } from "$lib/stores/settings";
     import { getEnemyUrl, getEquipmentUrl, getWeaponUrl } from "$lib/utils/linkUtils";
     import { getRarityColor } from "$lib/utils/colorUtils";
-    import { enemies, enemyVariantMap } from "$lib/data/enemies.js";
+    import { enemies, enemyVariantMap } from "$lib/data/enemies";
 
     import Image from "$lib/components/Image.svelte";
     import Tooltip from "$lib/components/Tooltip.svelte";
     import Icon from "$lib/components/Icon.svelte";
     import PotentialIcon from "$lib/components/operators/PotentialIcon.svelte";
 
-    export let weapon = {};
-    export let variant = "default"; // "default" | "small"
+    export let weapon: any = {};
+    export let variant = "default";
     export let className = "";
-    export let isNew = undefined;
+    export let isNew: boolean | undefined = undefined;
     export let hideName = false;
     export let hidePot = true;
     export let hideDarkness = false;
@@ -37,9 +37,9 @@
     export let isEnemy = false;
     export let hideRarity = false;
     export let isStatic = false;
-    export let onClick = undefined;
+    export let onClick: ((e: Event) => void) | undefined = undefined;
     export let setDataId = false;
-    export let dataId = null;
+    export let dataId: string | null = null;
 
     $: computedIsNew =
         isNew !== undefined
@@ -90,8 +90,8 @@
         : $t(`weapons.${safeWeaponType}`) || safeWeaponType;
 
     $: extraAttrs = (() => {
-        if (!isEquipment || !weapon.displayAttr) return [];
-        return weapon.displayAttr.slice(1).map((a) => a.attrType);
+        if (!isEquipment || !weapon.displayAttr) return [] as string[];
+        return weapon.displayAttr.slice(1).map((a: any) => a.attrType as string);
     })();
 
     $: displayedAttrs = extraAttrs.slice(0, 3);
@@ -117,17 +117,17 @@
     $: currentAccountId = isStatic ? null : $selectedId;
     $: basePot = gachaPulls > 0 ? gachaPulls - 1 : -1;
 
-    $: accountPots = isStatic ? {} : ($manualPotentials[currentAccountId] || {});
+    $: accountPots = isStatic || !currentAccountId ? {} : ($manualPotentials[currentAccountId] || {});
     $: currentPot = isStatic
         ? -1
         : (accountPots[weapon.id] !== undefined ? accountPots[weapon.id] : basePot);
 
     $: hasWeapon = isStatic ? true : (currentPot >= 0 || hideDarkness == true);
 
-    $: accountEssences = isStatic ? {} : ($weaponEssences[currentAccountId] || {});
+    $: accountEssences = isStatic || !currentAccountId ? {} : ($weaponEssences[currentAccountId] || {});
     $: currentEssence = isStatic ? 0 : (accountEssences[weapon.id] || 0);
 
-    function getEssenceColor(level) {
+    function getEssenceColor(level: number) {
         if (level === 1) return "#EF4444";
         if (level === 2) return "#F97316";
         if (level === 3) return "#22C55E";
@@ -140,10 +140,11 @@
     $: shouldDarken =
         !isStatic && !hasWeapon && !isEquipment && !isAccountEmpty && !$disableDarkening;
 
-    function tooltipOnlyOnOverflow(node, text) {
+    function tooltipOnlyOnOverflow(node: HTMLElement, _text?: string) {
         if (isStatic) return;
         const checkOverflow = () => {
             requestAnimationFrame(() => {
+                if (!node.parentElement) return;
                 if (
                     node.scrollHeight > node.clientHeight ||
                     node.scrollWidth > node.clientWidth
@@ -178,7 +179,7 @@
         data-sveltekit-preload-data="off"
         data-id={dataId ?? (setDataId ? (isEnemy ? resolvedEnemyId : weapon.id) : undefined)}
         class="{rootClass} no-underline focus:outline-none focus:ring-2 focus:ring-[#F9B90C] rounded-[6px]"
-        on:click={(e) => {
+        on:click={(e: Event) => {
             if (onClick) {
                 e.preventDefault();
                 onClick(e);
@@ -192,11 +193,11 @@
         ></div>
 
         <div
-            class="relative w-full h-full rounded-[6px] overflow-hidden bg-white dark:bg-[#2a2a2a]"
+            class="relative w-full h-full rounded-[6px] overflow-hidden bg-surface-alt"
         >
             <div
                 class="
-                absolute inset-0 bg-gradient-to-br from-[#4a4a4a] to-[#2d2d2d] dark:from-[#3a3a3a] dark:to-[#1a1a1a] transition-all duration-200
+                card-bg absolute inset-0 bg-gradient-to-br from-[#4a4a4a] to-[#2d2d2d] dark:from-[#3a3a3a] dark:to-[#1a1a1a] transition-all duration-200
                 group-hover:from-[#5E5E5E] group-hover:to-[#3E3E3E]
                 dark:group-hover:from-[#404040] dark:group-hover:to-[#2C2C2C]
                 "
@@ -248,7 +249,7 @@
                     {/if}
 
                     {#if !isEquipment && !isEnemy && currentEssence > 0}
-                        <Tooltip text={currentEssence === 3 ? `${$t("stats.essence") || "Essence"} (3/3)` : currentEssence === 2 ? `${$t("stats.essence") || "Essence"} (2/3)` : `${$t("stats.essence") || "Essence"} (1/3)`}>
+                        <Tooltip text={currentEssence === 3 ? `${$t("stats.essence")} (3/3)` : currentEssence === 2 ? `${$t("stats.essence")} (2/3)` : `${$t("stats.essence")} (1/3)`}>
                             <Icon
                                 name="essence"
                                 class="w-5 h-5 drop-shadow-sm cursor-pointer mt-1 filter"
@@ -379,3 +380,12 @@
         </div>
     </svelte:element>
 {/if}
+
+<style>
+    :global(.oled) .card-bg {
+        background-image: linear-gradient(to bottom right, #1a1a1a, #080808);
+    }
+    :global(.oled) .group:hover .card-bg {
+        background-image: linear-gradient(to bottom right, #242424, #101010);
+    }
+</style>

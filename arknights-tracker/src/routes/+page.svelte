@@ -1,4 +1,4 @@
-<script module>
+<script lang="ts" module>
   const creditAvatarsCache = {
     loaded: false,
     ivawa: "",
@@ -6,9 +6,10 @@
   };
 </script>
 
-<script>
+<script lang="ts">
   import { goto } from "$app/navigation";
-  import { getAvatarUrl, getUserProfileByName } from "$lib/api.js";
+  import { getAvatarUrl } from "$lib/api/profile/getAvatarUrl";
+    import { getUserProfileByName } from "$lib/api/profile/profileApi";
   import Button from "$lib/components/Button.svelte";
   import WeaponCard from "$lib/components/cards/WeaponCard.svelte";
   import { openItemModal } from "$lib/stores/itemModal";
@@ -19,12 +20,12 @@
   import SupportModal from "$lib/components/modals/SupportModal.svelte";
   import TableModal from "$lib/components/modals/TableModal.svelte";
   import Tooltip from "$lib/components/Tooltip.svelte";
-  import { banners } from "$lib/data/banners.js";
-  import { promocodes } from "$lib/data/promocodes.js";
+  import { banners } from "$lib/data/banners";
+  import { promocodes } from "$lib/data/promocodes";
   import { rawEvents } from "$lib/data/timeline";
-  import { changelogData } from "$lib/data/versions.js";
-  import { weaponRotations } from "$lib/data/weaponRotations.js";
-  import { weapons } from "$lib/data/weapons.js";
+  import { changelogData } from "$lib/data/versions";
+  import { weaponRotations } from "$lib/data/weaponRotations";
+  import { weapons } from "$lib/data/weapons";
   import { t } from "$lib/i18n";
   import { currentUiLocale } from "$lib/stores/locale";
   import { parseWithServerOffset, formatDate, formatDateTime, formatDateRange } from "$lib/utils/dateUtils";
@@ -32,7 +33,7 @@
   import { fade } from "svelte/transition";
 
   let now = new Date();
-  let timer;
+  let timer: ReturnType<typeof setInterval> | undefined;
   let currentServerId = "3";
   let showServerTime = false;
   let isSupportOpen = false;
@@ -41,12 +42,12 @@
     goht: creditAvatarsCache.goht
   };
 
-  const parseDate = (dateStr, fallback = new Date(9999, 11, 31)) =>
+  const parseDate = (dateStr: string | null | undefined, fallback = new Date(9999, 11, 31)) =>
     parseWithServerOffset(dateStr, currentServerId, fallback);
 
-  function formatTimeLeft(endTimeStr) {
+  function formatTimeLeft(endTimeStr: string | null | undefined) {
     const end = parseDate(endTimeStr);
-    const diff = end - now;
+    const diff = end.getTime() - now.getTime();
     if (diff <= 0) return null;
     const days = Math.floor(diff / (1000 * 60 * 60 * 24));
     const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
@@ -56,10 +57,10 @@
     return $t("timer.left_m", { m: minutes });
   }
 
-  function getTimeStatus(endTimeStr) {
+  function getTimeStatus(endTimeStr: string | null | undefined) {
     if (!endTimeStr) return { timeLeft: null, status: "normal" };
     const end = parseDate(endTimeStr);
-    const diff = end - now;
+    const diff = end.getTime() - now.getTime();
     if (diff <= 0) return { timeLeft: null, status: "ended" };
 
     const timeLeft = formatTimeLeft(endTimeStr);
@@ -86,7 +87,7 @@
       return now >= start && now <= end && b.showOnMain === true;
     })
     .sort((a, b) => {
-      const priority = { special: 1, weapon: 2 };
+      const priority: Record<string, number> = { special: 1, weapon: 2 };
       return (priority[a.type] || 99) - (priority[b.type] || 99);
     });
 
@@ -107,7 +108,7 @@
     .sort((a, b) => a.endTimeMs - b.endTimeMs);
 
   let currentBannerIndex = 0;
-  let bannerInterval;
+  let bannerInterval: ReturnType<typeof setInterval> | undefined;
 
   function startBannerRotation() {
     if (activeBanners.length <= 1) return;
@@ -121,13 +122,13 @@
     if (bannerInterval) clearInterval(bannerInterval);
   }
 
-  function setBanner(index) {
+  function setBanner(index: number) {
     currentBannerIndex = index;
     stopBannerRotation();
     startBannerRotation();
   }
 
-  let selectedBanner = null;
+  let selectedBanner: any = null;
 
   $: currentBannerEndStr = (() => {
     const b = activeBanners[currentBannerIndex];
@@ -150,11 +151,11 @@
       return now <= end;
     });
 
-  function getFormattedDate(dateStr) {
+  function getFormattedDate(dateStr: string | null | undefined) {
     return formatDate(dateStr, { month: "short", day: "numeric" }, { locale: $currentUiLocale, serverId: currentServerId, showServerTime });
   }
 
-  function formatUpdateDate(dateStr) {
+  function formatUpdateDate(dateStr: string | null | undefined) {
     return formatDateTime(dateStr, { locale: $currentUiLocale, serverId: currentServerId, showServerTime });
   }
 
@@ -240,14 +241,14 @@
     return null;
   })();
 
-  function getPromoTimeLabel(dateStr) {
+  function getPromoTimeLabel(dateStr: string | null | undefined) {
     const text = formatTimeLeft(dateStr);
     if (!text) return "";
     return `(${text})`;
   }
 
-  let copiedCode = null;
-  async function copyCode(code) {
+  let copiedCode: string | null = null;
+  async function copyCode(code: string) {
     try {
       await navigator.clipboard.writeText(code);
       copiedCode = code;
@@ -291,7 +292,7 @@
     clearInterval(bannerInterval);
   });
 
-  function getEventBadge(event) {
+  function getEventBadge(event: any) {
     if (!event) return null;
     const origType = (event.originalType || "").toLowerCase();
     const type = (event.type || "").toLowerCase();
@@ -368,20 +369,20 @@
 
   let showCalendarModal = false;
 
-  function getServerDate(date) {
+  function getServerDate(date: Date) {
     const utc = date.getTime() + date.getTimezoneOffset() * 60000;
     const offset = currentServerId === "2" ? 8 : -5;
     return new Date(utc + offset * 3600000);
   }
 
-  function getWeekForDate(date) {
+  function getWeekForDate(date: Date | null) {
     if (!date) return null;
     const y = date.getFullYear();
     const m = String(date.getMonth() + 1).padStart(2, "0");
     const d = String(date.getDate()).padStart(2, "0");
     const dateStr = `${y}/${m}/${d}`;
 
-    return weaponRotations.weeklyRotations.find((w) => {
+    return weaponRotations.weeklyRotations.find((w: any) => {
       return dateStr >= w.startDate && dateStr < w.endDate;
     });
   }
@@ -389,7 +390,7 @@
   const DAILY_TEMPLATE_CYCLE = ["A", "B", "C"];
   const DAILY_BASE_UTC = Date.UTC(2026, 0, 22);
 
-  function getDailyTemplateForDate(date) {
+  function getDailyTemplateForDate(date: Date | null) {
     if (!date) return "A";
     const currentUTC = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());
     const weeksPassed = Math.floor((currentUTC - DAILY_BASE_UTC) / (7 * 86400000));
@@ -397,7 +398,7 @@
     return DAILY_TEMPLATE_CYCLE[weeksPassed % DAILY_TEMPLATE_CYCLE.length];
   }
 
-  function getDailyWeaponsForDate(date) {
+  function getDailyWeaponsForDate(date: Date | null) {
     if (!date) return [];
     const templateKey = getDailyTemplateForDate(date);
     const template = weaponRotations.dailyTemplates[templateKey];
@@ -406,10 +407,10 @@
     const dayKeys = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
     const key = dayKeys[date.getDay()];
     const weaponIds = template[key] || [];
-    return weaponIds.map(id => weapons[id] ? { id, ...weapons[id] } : { id, name: id, rarity: 5 });
+    return weaponIds.map((id: string) => weapons[id] ? { ...weapons[id], id } : { id, name: id, rarity: 5 });
   }
 
-  function getNextDailyResetTimeUTC(nowDate) {
+  function getNextDailyResetTimeUTC(nowDate: Date) {
     const serverResetHourUTC = currentServerId === "2" ? 20 : 9;
     const resetDate = new Date(nowDate);
     resetDate.setUTCHours(serverResetHourUTC, 0, 0, 0);
@@ -420,18 +421,18 @@
     return resetDate;
   }
 
-  function getDailyResetCountdown(currentNow) {
+  function getDailyResetCountdown(currentNow: Date) {
     const resetTime = getNextDailyResetTimeUTC(currentNow);
-    const diff = resetTime - currentNow;
+    const diff = resetTime.getTime() - currentNow.getTime();
     if (diff <= 0) return "00:00:00";
     const hours = Math.floor(diff / 3600000);
     const minutes = Math.floor((diff % 3600000) / 60000);
     const seconds = Math.floor((diff % 60000) / 1000);
-    const pad = (num) => String(num).padStart(2, "0");
+    const pad = (num: number) => String(num).padStart(2, "0");
     return `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
   }
 
-  function getNextWeeklyResetTimeUTC(nowDate) {
+  function getNextWeeklyResetTimeUTC(nowDate: Date) {
     const isAsia = currentServerId === "2";
     const gameNow = new Date(getServerDate(nowDate).getTime() - 4 * 3600000);
     const weekConfig = getWeekForDate(gameNow);
@@ -459,22 +460,22 @@
     return resetDate;
   }
 
-  function getWeeklyResetCountdown(currentNow) {
+  function getWeeklyResetCountdown(currentNow: Date) {
     const resetTime = getNextWeeklyResetTimeUTC(currentNow);
-    const diff = resetTime - currentNow;
+    const diff = resetTime.getTime() - currentNow.getTime();
     if (diff <= 0) return "00:00:00";
     const days = Math.floor(diff / 86400000);
     const hours = Math.floor((diff % 86400000) / 3600000);
     const minutes = Math.floor((diff % 3600000) / 60000);
     const seconds = Math.floor((diff % 60000) / 1000);
-    const pad = (num) => String(num).padStart(2, "0");
+    const pad = (num: number) => String(num).padStart(2, "0");
     if (days > 0) {
       return `${days}d ${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
     }
     return `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
   }
 
-  function formatWeekLabel(weekConfig, locale) {
+  function formatWeekLabel(weekConfig: any, locale: string) {
     return formatDateRange(weekConfig?.startDate, weekConfig?.endDate, locale, { month: "2-digit", day: "2-digit" });
   }
 
@@ -494,22 +495,22 @@
 
   $: currentWeekConfig = getWeekForDate(gameServerNow);
   $: currentWeekIndex = currentWeekConfig
-    ? weaponRotations.weeklyRotations.findIndex(w => w.week === currentWeekConfig.week)
+    ? weaponRotations.weeklyRotations.findIndex((w: any) => w.week === currentWeekConfig.week)
     : -1;
   $: nextWeekConfig = currentWeekIndex !== -1 && currentWeekIndex + 1 < weaponRotations.weeklyRotations.length
     ? weaponRotations.weeklyRotations[currentWeekIndex + 1]
     : null;
 
-  $: currentWeekly6 = currentWeekConfig && weapons[currentWeekConfig.weekly6] ? { id: currentWeekConfig.weekly6, ...weapons[currentWeekConfig.weekly6] } : null;
-  $: currentWeekly5 = currentWeekConfig && weapons[currentWeekConfig.weekly5] ? { id: currentWeekConfig.weekly5, ...weapons[currentWeekConfig.weekly5] } : null;
+  $: currentWeekly6 = currentWeekConfig && weapons[currentWeekConfig.weekly6] ? { ...weapons[currentWeekConfig.weekly6], id: currentWeekConfig.weekly6 } : null;
+  $: currentWeekly5 = currentWeekConfig && weapons[currentWeekConfig.weekly5] ? { ...weapons[currentWeekConfig.weekly5], id: currentWeekConfig.weekly5 } : null;
 
-  $: nextWeekly6 = nextWeekConfig && weapons[nextWeekConfig.weekly6] ? { id: nextWeekConfig.weekly6, ...weapons[nextWeekConfig.weekly6] } : null;
-  $: nextWeekly5 = nextWeekConfig && weapons[nextWeekConfig.weekly5] ? { id: nextWeekConfig.weekly5, ...weapons[nextWeekConfig.weekly5] } : null;
+  $: nextWeekly6 = nextWeekConfig && weapons[nextWeekConfig.weekly6] ? { ...weapons[nextWeekConfig.weekly6], id: nextWeekConfig.weekly6 } : null;
+  $: nextWeekly5 = nextWeekConfig && weapons[nextWeekConfig.weekly5] ? { ...weapons[nextWeekConfig.weekly5], id: nextWeekConfig.weekly5 } : null;
 
   $: visibleWeeklyRotations = (() => {
     const cutoff = new Date(gameServerNow);
     cutoff.setMonth(cutoff.getMonth() - 2);
-    return weaponRotations.weeklyRotations.filter((w) => new Date(w.endDate) >= cutoff);
+    return weaponRotations.weeklyRotations.filter((w: any) => new Date(w.endDate) >= cutoff);
   })();
 
   $: if (showCalendarModal) {
@@ -530,7 +531,7 @@
 </svelte:head>
 
 <div
-  class="min-h-screen w-full relative flex flex-col items-start justify-start py-6 font-sans text-[#21272C] dark:text-[#FDFDFD]"
+  class="min-h-screen w-full relative flex flex-col items-start justify-start py-6 font-sans text-primary"
 >
   <h1 class="sr-only">{$t("seo.title")}</h1>
   <div class="mb-9 flex justify-center w-full">
@@ -546,7 +547,7 @@
       <div class="flex flex-col gap-3">
         <div class="flex items-center justify-between px-1">
           <h2
-            class="text-sm font-bold text-[#21272C] dark:text-[#FDFDFD] flex items-center gap-2"
+            class="text-sm font-bold text-primary flex items-center gap-2"
           >
             <Icon name="headhuntingMenuIcon" class="w-5 h-5 shrink-0" />
             {$t("home.current_banners")}
@@ -568,7 +569,7 @@
         <div
           role="button"
           tabindex="0"
-          class="relative w-full aspect-[21/9] bg-gray-200 dark:bg-[#1E1E1E] rounded-xl overflow-hidden shadow-sm group cursor-pointer border border-white/50 dark:border-[#444444] outline-none focus:ring-4 focus:ring-[#FACC15] select-none"
+          class="relative w-full aspect-[21/9] bg-surface-muted rounded-xl overflow-hidden shadow-sm group cursor-pointer border border-white/50 dark:border-[#444444] outline-none focus:ring-4 focus:ring-[#FACC15] select-none"
           on:click={() => (selectedBanner = activeBanners[currentBannerIndex])}
           on:keydown={(e) =>
             (e.key === "Enter" || e.key === " ") &&
@@ -661,18 +662,18 @@
       </div>
 
       <div
-        class="bg-white dark:bg-[#383838] rounded-xl gap-1 p-4 shadow-sm border border-gray-100 dark:border-[#444444] flex flex-col"
+        class="bg-surface rounded-xl gap-1 p-4 shadow-sm border border-line-subtle flex flex-col"
       >
         <div class="flex items-center justify-between mb-2">
           <h3
-            class="text-sm font-bold text-[#21272C] dark:text-[#FDFDFD] flex items-center gap-1.5"
+            class="text-sm font-bold text-primary flex items-center gap-1.5"
           >
             <Icon name="event" class="w-6 h-6 shrink-0" />
             {$t("home.activeEvents")}
           </h3>
           <button
             on:click={() => goto("/events")}
-            class="text-[11px] select-none text-end font-bold text-gray-500 hover:text-[#FACC15] dark:text-gray-400 dark:hover:text-[#FACC15] transition-colors flex items-center gap-1 group"
+            class="text-[11px] select-none text-end font-bold text-secondary hover:text-[#FACC15] dark:hover:text-[#FACC15] transition-colors flex items-center gap-1 group"
           >
             {$t("home.goToTimeline")}
             →
@@ -693,7 +694,7 @@
               <div
                 role="button"
                 tabindex="0"
-                class="hover:dark:border-white/20 hover:border-1 relative flex items-center p-0 mx-0.5 rounded-lg border-2 border-gray-100 dark:border-[#444] cursor-pointer group outline-none focus:ring-2 focus:ring-[#FACC15] transition-all select-none overflow-hidden shadow-sm hover:shadow-md h-15 shrink-0"
+                class="hover:dark:border-white/20 hover:border-1 relative flex items-center p-0 mx-0.5 rounded-lg border-2 border-line-dim cursor-pointer group outline-none focus:ring-2 focus:ring-[#FACC15] transition-all select-none overflow-hidden shadow-sm hover:shadow-md h-15 shrink-0"
                 style="background-color: {event.color || '#383838'};"
                 on:click={() => (selectedBanner = event)}
                 on:keydown={(e) =>
@@ -784,10 +785,10 @@
 
     <div class="flex flex-col gap-4 lg:col-span-1 xl:col-span-1 2xl:col-span-1 w-full">
       <div
-        class="bg-white/80 dark:bg-[#383838]/80 backdrop-blur-md rounded-xl shadow-sm border border-gray-100 dark:border-[#444444] overflow-hidden flex flex-col h-full w-full"
+        class="bg-surface/80 backdrop-blur-md rounded-xl shadow-sm border border-line-subtle overflow-hidden flex flex-col h-full w-full"
       >
         <div
-          class="flex items-center gap-2 bg-white border-b border-gray-200 dark:border-[#444444] dark:bg-[#424242] py-3 px-4 text-xs font-bold text-gray-700 dark:text-[#FDFDFD]"
+          class="flex items-center gap-2 bg-surface-header border-b border-line py-3 px-4 text-xs font-bold text-primary"
         >
           <div class="w-1/3">{$t("home.promocodes")}</div>
           <div class="flex-1 opacity-0 md:opacity-100">
@@ -803,7 +804,7 @@
         <div class="overflow-y-auto custom-scrollbar flex-1 p-2">
           {#if activePromocodes.length === 0}
             <div
-              class="flex flex-col items-center justify-center py-20 text-gray-400 dark:text-[#7A7A7A]"
+              class="flex flex-col items-center justify-center py-20 text-muted"
             >
               <div class="mb-3 opacity-60">
                 <Icon name="noData" class="w-10 h-10" />
@@ -813,7 +814,7 @@
           {:else}
             {#each activePromocodes as promo}
               <div
-                class="flex flex-col md:flex-row md:items-center gap-1 md:gap-4 py-2 md:py-3 px-2 md:px-3 border-b border-gray-50 dark:border-[#444444]/30 last:border-0 hover:bg-gray-50 hover:dark:bg-[#343434] transition-colors rounded-lg group"
+                class="flex flex-col md:flex-row md:items-center gap-1 md:gap-4 py-2 md:py-3 px-2 md:px-3 border-b border-gray-50 dark:border-line-dim last:border-0 hover:bg-surface-input transition-colors rounded-lg group"
               >
                 <div class="w-full md:w-auto md:max-w-[50%] shrink-0">
                   <div class="flex items-center gap-1.5">
@@ -822,12 +823,12 @@
                         <a
                           href={promo.url}
                           target="_blank"
-                          class="block font-mono font-bold text-sm text-[#21272C] dark:text-white hover:text-[#FACC15] transition-colors whitespace-nowrap underline decoration-gray-300 underline-offset-2 hover:decoration-[#FACC15]"
+                          class="block font-mono font-bold text-sm text-primary transition-colors whitespace-nowrap underline decoration-gray-300 underline-offset-2 hover:decoration-[#FACC15]"
                           >{promo.code}</a
                         >
                       {:else}
                         <span
-                          class="block font-mono font-bold text-sm text-[#21272C] dark:text-[#FDFDFD] whitespace-nowrap select-all"
+                          class="block font-mono font-bold text-sm text-primary whitespace-nowrap select-all"
                           >{promo.code}</span
                         >
                       {/if}
@@ -880,7 +881,7 @@
                     </Tooltip>
                   {:else}
                     <span
-                      class="text-[11px] font-bold text-gray-600 dark:text-[#E0E0E0] whitespace-nowrap leading-tight"
+                      class="text-[11px] font-bold text-primary whitespace-nowrap leading-tight"
                       >{getFormattedDate(promo.displayEndTime)}
                     </span>
                     <span
@@ -896,11 +897,11 @@
       </div>
 
       <div
-        class="bg-white dark:bg-[#383838] rounded-xl gap-4 p-4 shadow-sm border border-gray-100 dark:border-[#444444] flex flex-col w-full"
+        class="bg-surface rounded-xl gap-4 p-4 shadow-sm border border-line-subtle flex flex-col w-full"
       >
         <div class="flex items-center justify-between mb-1">
           <h3
-            class="text-sm font-bold text-[#21272C] dark:text-[#FDFDFD] flex items-center gap-1.5 flex-wrap"
+            class="text-sm font-bold text-primary flex items-center gap-1.5 flex-wrap"
           >
             <span>{$t("home.arsenalExchange")}</span>
             <Tooltip text={$t("home.arsenalExchangeWarning")}>
@@ -911,7 +912,7 @@
           </h3>
           <button
             on:click={() => (showCalendarModal = true)}
-            class="text-[11px] text-end font-bold text-gray-500 hover:text-[#FACC15] dark:text-gray-400 dark:hover:text-[#FACC15] transition-colors flex items-center gap-1 group cursor-pointer select-none"
+            class="text-[11px] text-end font-bold text-secondary hover:text-[#FACC15] dark:hover:text-[#FACC15] transition-colors flex items-center gap-1 group cursor-pointer select-none"
           >
             {$t("home.fullCalendar")}
             →
@@ -922,7 +923,7 @@
           <div class="flex flex-col gap-1 items-center md:items-left justify-between">
             <div class="flex flex-col gap-1 items-center">
               <div class="flex items-center justify-center gap-1.5 flex-wrap">
-                <span class="text-xs font-bold text-gray-800 dark:text-gray-100 leading-none">
+                <span class="text-xs font-bold text-primary leading-none">
                   {$t("home.currentWeek")}
                 </span>
                 <span class="px-1.5 py-0.5 rounded text-[9px] font-bold font-nums bg-[#05D774]/15 text-[#05D774] border border-[#05D774]/10 inline-block leading-none">
@@ -940,7 +941,7 @@
                 {#if currentWeekly6}
                   <div class="flex flex-col items-center gap-1.5 shrink-0">
                     <WeaponCard weapon={currentWeekly6} variant="small" isEquipment={false} asLink={false} onClick={() => openItemModal(currentWeekly6.id)} className="w-[60px] h-[60px] 2xl:w-[75px] 2xl:h-[75px]" />
-                    <div class="flex items-center gap-0.5 text-[10px] font-black text-gray-800 dark:text-white leading-none font-nums">
+                    <div class="flex items-center gap-0.5 text-[10px] font-black text-primary leading-none font-nums">
                       <Icon name="arsenalTicket" class="w-3.5 h-3.5 text-white" style="filter: drop-shadow(0 0 2px #3b82f6) drop-shadow(0 0 4px #3b82f6);" />
                       <span>2480</span>
                     </div>
@@ -949,7 +950,7 @@
                 {#if currentWeekly5}
                   <div class="flex flex-col items-center gap-1.5 shrink-0">
                     <WeaponCard weapon={currentWeekly5} variant="small" isEquipment={false} asLink={false} onClick={() => openItemModal(currentWeekly5.id)} className="w-[60px] h-[60px] 2xl:w-[75px] 2xl:h-[75px]" />
-                    <div class="flex items-center gap-0.5 text-[10px] font-black text-gray-800 dark:text-white leading-none font-nums">
+                    <div class="flex items-center gap-0.5 text-[10px] font-black text-primary leading-none font-nums">
                       <Icon name="arsenalTicket" class="w-3.5 h-3.5 text-white" style="filter: drop-shadow(0 0 2px #3b82f6) drop-shadow(0 0 4px #3b82f6);" />
                       <span>400</span>
                     </div>
@@ -957,7 +958,7 @@
                 {/if}
               </div>
             {:else}
-              <div class="flex-1 flex flex-col items-center justify-center min-h-[96px] py-3 text-gray-400 dark:text-[#7A7A7A] w-full">
+              <div class="flex-1 flex flex-col items-center justify-center min-h-[96px] py-3 text-muted w-full">
                 <Icon name="noData" class="w-8 h-8 mb-1.5 opacity-40" />
                 <span class="text-xs font-medium">{$t("global.noData")}</span>
               </div>
@@ -966,7 +967,7 @@
 
           <div class="flex flex-col gap-1 items-center md:items-left justify-between">
             <div class="flex flex-col gap-1 items-center">
-              <span class="text-xs font-bold text-gray-800 dark:text-gray-100 leading-none">
+              <span class="text-xs font-bold text-primary leading-none">
                 {$t("home.nextWeek")}
               </span>
               {#if nextWeekConfig}
@@ -980,7 +981,7 @@
                 {#if nextWeekly6}
                   <div class="flex flex-col items-center gap-1.5 shrink-0">
                     <WeaponCard weapon={nextWeekly6} variant="small" isEquipment={false} asLink={false} onClick={() => openItemModal(nextWeekly6.id)} className="w-[60px] h-[60px] 2xl:w-[75px] 2xl:h-[75px]" />
-                    <div class="flex items-center gap-0.5 text-[10px] font-black text-gray-800 dark:text-white leading-none font-nums">
+                    <div class="flex items-center gap-0.5 text-[10px] font-black text-primary leading-none font-nums">
                       <Icon name="arsenalTicket" class="w-3.5 h-3.5 text-white" style="filter: drop-shadow(0 0 2px #3b82f6) drop-shadow(0 0 4px #3b82f6);" />
                       <span>2480</span>
                     </div>
@@ -989,7 +990,7 @@
                 {#if nextWeekly5}
                   <div class="flex flex-col items-center gap-1.5 shrink-0">
                     <WeaponCard weapon={nextWeekly5} variant="small" isEquipment={false} asLink={false} onClick={() => openItemModal(nextWeekly5.id)} className="w-[60px] h-[60px] 2xl:w-[75px] 2xl:h-[75px]" />
-                    <div class="flex items-center gap-0.5 text-[10px] font-black text-gray-800 dark:text-white leading-none font-nums">
+                    <div class="flex items-center gap-0.5 text-[10px] font-black text-primary leading-none font-nums">
                       <Icon name="arsenalTicket" class="w-3.5 h-3.5 text-white" style="filter: drop-shadow(0 0 2px #3b82f6) drop-shadow(0 0 4px #3b82f6);" />
                       <span>400</span>
                     </div>
@@ -997,7 +998,7 @@
                 {/if}
               </div>
             {:else}
-              <div class="flex-1 flex flex-col items-center justify-center min-h-[96px] py-3 text-gray-400 dark:text-[#7A7A7A] w-full">
+              <div class="flex-1 flex flex-col items-center justify-center min-h-[96px] py-3 text-muted w-full">
                 <Icon name="noData" class="w-8 h-8 mb-1.5 opacity-40" />
                 <span class="text-xs font-medium">{$t("global.noData")}</span>
               </div>
@@ -1008,7 +1009,7 @@
         <div class="grid grid-cols-2 gap-2 2xl:gap-4 pt-3 border-t border-gray-100 dark:border-[#444444]/40">
           <div class="flex flex-col gap-1 items-center md:items-left justify-between">
             <div class="flex items-center justify-center gap-1.5 flex-wrap">
-              <span class="text-xs font-bold text-gray-800 dark:text-gray-100 leading-none">
+              <span class="text-xs font-bold text-primary leading-none">
                 {$t("home.today")}
               </span>
               <span class="px-1.5 py-0.5 rounded text-[9px] font-bold font-nums bg-[#05D774]/15 text-[#05D774] border border-[#05D774]/10 inline-block leading-none">
@@ -1020,7 +1021,7 @@
                 {#each todayWeapons as wpn}
                   <div class="flex flex-col items-center gap-1.5 shrink-0">
                     <WeaponCard weapon={wpn} variant="small" isEquipment={false} asLink={false} onClick={() => openItemModal(wpn.id)} className="w-[60px] h-[60px] 2xl:w-[75px] 2xl:h-[75px]" />
-                    <div class="flex items-center gap-0.5 text-[10px] font-black text-gray-800 dark:text-white leading-none font-nums">
+                    <div class="flex items-center gap-0.5 text-[10px] font-black text-primary leading-none font-nums">
                       <Icon name="arsenalTicket" class="w-3.5 h-3.5 text-white" style="filter: drop-shadow(0 0 2px #3b82f6) drop-shadow(0 0 4px #3b82f6);" />
                       <span>{wpn.rarity === 6 ? 2480 : 400}</span>
                     </div>
@@ -1028,7 +1029,7 @@
                 {/each}
               </div>
             {:else}
-              <div class="flex-1 flex flex-col items-center justify-center min-h-[96px] py-3 text-gray-400 dark:text-[#7A7A7A] w-full">
+              <div class="flex-1 flex flex-col items-center justify-center min-h-[96px] py-3 text-muted w-full">
                 <Icon name="noData" class="w-8 h-8 mb-1.5 opacity-40" />
                 <span class="text-xs font-medium">{$t("global.noData")}</span>
               </div>
@@ -1036,7 +1037,7 @@
           </div>
 
           <div class="flex flex-col gap-1 items-center md:items-left justify-between">
-            <span class="text-xs font-bold text-gray-800 dark:text-gray-100 leading-none">
+            <span class="text-xs font-bold text-primary leading-none">
               {$t("home.tomorrow")}
             </span>
             {#if tomorrowWeapons && tomorrowWeapons.length > 0}
@@ -1044,7 +1045,7 @@
                 {#each tomorrowWeapons as wpn}
                   <div class="flex flex-col items-center gap-1.5 shrink-0">
                     <WeaponCard weapon={wpn} variant="small" isEquipment={false} asLink={false} onClick={() => openItemModal(wpn.id)} className="w-[60px] h-[60px] 2xl:w-[75px] 2xl:h-[75px]" />
-                    <div class="flex items-center gap-0.5 text-[10px] font-black text-gray-800 dark:text-white leading-none font-nums">
+                    <div class="flex items-center gap-0.5 text-[10px] font-black text-primary leading-none font-nums">
                       <Icon name="arsenalTicket" class="w-3.5 h-3.5 text-white" style="filter: drop-shadow(0 0 2px #3b82f6) drop-shadow(0 0 4px #3b82f6);" />
                       <span>{wpn.rarity === 6 ? 2480 : 400}</span>
                     </div>
@@ -1052,7 +1053,7 @@
                 {/each}
               </div>
             {:else}
-              <div class="flex-1 flex flex-col items-center justify-center min-h-[96px] py-3 text-gray-400 dark:text-[#7A7A7A] w-full">
+              <div class="flex-1 flex flex-col items-center justify-center min-h-[96px] py-3 text-muted w-full">
                 <Icon name="noData" class="w-8 h-8 mb-1.5 opacity-40" />
                 <span class="text-xs font-medium">{$t("global.noData")}</span>
               </div>
@@ -1065,14 +1066,14 @@
     <div class="flex flex-col gap-3 lg:col-span-1 xl:col-span-1 2xl:col-span-1 w-full">
       {#if updateStatus}
         <div
-          class="bg-white/80 dark:bg-[#383838]/80 backdrop-blur-md rounded-xl p-4 shadow-sm border border-gray-100 dark:border-[#444444] flex flex-col gap-3 w-full relative overflow-hidden group"
+          class="bg-surface/80 backdrop-blur-md rounded-xl p-4 shadow-sm border border-line-subtle flex flex-col gap-3 w-full relative overflow-hidden group"
         >
           <div
             class="absolute -right-6 -bottom-6 w-24 h-24 bg-[#FFE145]/10 rounded-full blur-xl pointer-events-none"
           ></div>
 
           <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-bold text-[#21272C] dark:text-[#FDFDFD] truncate leading-tight">
+            <span class="text-xs font-bold text-primary truncate leading-tight">
               {$t("home.currentGameVersion", { version: updateStatus.version })}
             </span>
 
@@ -1106,7 +1107,7 @@
           </div>
 
           <div class="flex items-center justify-between pt-2 border-t border-gray-100 dark:border-[#444444]/40">
-            <div class="flex items-center gap-1.5 text-[11px] font-nums font-bold text-gray-600 dark:text-gray-300 min-w-0">
+            <div class="flex items-center gap-1.5 text-[11px] font-nums font-bold text-secondary min-w-0">
               {#if updateStatus.formattedStartDate && updateStatus.formattedEndDate}
                 <span>{updateStatus.formattedStartDate}</span>
                 <span class="text-gray-400 font-normal">—</span>
@@ -1119,7 +1120,7 @@
             <button
               type="button"
               on:click={() => goto("/changelog")}
-              class="text-[11px] select-none font-bold text-gray-500 hover:text-[#FACC15] dark:text-gray-400 dark:hover:text-[#FACC15] transition-colors flex items-center gap-1 group cursor-pointer shrink-0 ml-2"
+              class="text-[11px] select-none font-bold text-secondary hover:text-[#FACC15] dark:hover:text-[#FACC15] transition-colors flex items-center gap-1 group cursor-pointer shrink-0 ml-2"
             >
               <span>{$t("home.goToChangelog")}</span>
               <span>→</span>
@@ -1148,7 +1149,7 @@
         href="https://github.com/ivaqis/arknights-tracker"
         target="_blank"
         rel="noopener noreferrer"
-        class="w-full min-h-[60px] flex items-center justify-between p-4 bg-[#24292F] border border-gray-100 dark:border-[#333333] hover:bg-[#1C2128] hover:border-white dark:hover:border-white text-white rounded-xl shadow-sm transition-colors group"
+        class="w-full min-h-[60px] flex items-center justify-between p-4 bg-[#24292F] border border-gray-100 dark:border-line-strong hover:bg-[#1C2128] hover:border-white dark:hover:border-white text-white rounded-xl shadow-sm transition-colors group"
       >
         <div class="flex items-center">
           <Icon name="gitHubBig" class="h-[22px] w-auto text-white" />
@@ -1161,7 +1162,7 @@
 
       <button
         on:click={() => (isSupportOpen = true)}
-        class="w-full flex items-center justify-between p-3 bg-white dark:bg-[#383838] border border-gray-100 dark:border-[#444444] hover:border-amber-400 dark:hover:border-amber-500 rounded-xl shadow-sm transition-colors group"
+        class="w-full flex items-center justify-between p-3 bg-surface border border-line-subtle hover:border-amber-400 dark:hover:border-amber-500 rounded-xl shadow-sm transition-colors group"
       >
         <div class="flex items-center gap-2">
           <Image
@@ -1171,13 +1172,13 @@
             className="object-contain"
           />
           <span
-            class="font-bold text-sm text-[#21272C] dark:text-[#FDFDFD] group-hover:text-[#FACC15]"
+            class="font-bold text-sm text-primary group-hover:text-[#FACC15]"
             >{$t("footer.supportProject")}</span
           >
         </div>
       </button>
 
-      <div class="flex flex-col gap-2 px-1 mt-1 text-xs text-gray-500 dark:text-[#B7B6B3] leading-relaxed">
+      <div class="flex flex-col gap-2 px-1 mt-1 text-xs text-secondary leading-relaxed">
         <div class="flex flex-wrap items-center gap-1.5">
           <span>{$t("home.siteCreator")}</span>
           <a
@@ -1227,7 +1228,7 @@
           class="w-[2px] shrink-0 bg-gray-200 dark:bg-[#B7B6B3] rounded-full"
         ></div>
         <div
-          class="text-[11px] text-gray-400 dark:text-[#B7B6B3] text-justify leading-relaxed pl-3"
+          class="text-[11px] text-muted text-justify leading-relaxed pl-3"
         >
           {$t("home.disclaimer")}
         </div>
@@ -1259,52 +1260,52 @@
 
     <div class="p-4">
         <table class="w-full text-center border-collapse min-w-[1000px]">
-            <thead class="sticky top-0 shadow-sm text-xs font-bold text-gray-600 dark:text-[#E4E4E4] z-40">
+            <thead class="sticky top-0 shadow-sm text-xs font-bold text-primary z-40">
                 <tr>
-                    <th class="sticky top-0 z-40 py-3 px-2 border-b dark:border-[#444] bg-gray-50 dark:bg-[#383838] text-[11px] font-bold">№</th>
-                    <th class="sticky top-0 z-40 py-3 px-2 border-b dark:border-[#444] bg-gray-50 dark:bg-[#383838] text-[11px] font-bold">{$t("home.duration")}</th>
-                    <th class="sticky top-0 z-40 py-3 px-2 border-b dark:border-[#444] bg-gray-50 dark:bg-[#383838]">
+                    <th class="sticky top-0 z-40 py-3 px-2 border-b border-line bg-surface-header text-[11px] font-bold">№</th>
+                    <th class="sticky top-0 z-40 py-3 px-2 border-b border-line bg-surface-header text-[11px] font-bold">{$t("home.duration")}</th>
+                    <th class="sticky top-0 z-40 py-3 px-2 border-b border-line bg-surface-header">
                         <div class="flex items-center justify-center gap-0.5 select-none">
                             <span class="font-nums font-black text-amber-500 text-[11px]">6</span>
                             <Icon name="star" class="w-3 h-3 fill-amber-500 text-amber-500" />
                         </div>
                     </th>
-                    <th class="sticky top-0 z-40 py-3 px-2 border-b dark:border-[#444] bg-gray-50 dark:bg-[#383838]">
+                    <th class="sticky top-0 z-40 py-3 px-2 border-b border-line bg-surface-header">
                         <div class="flex items-center justify-center gap-0.5 select-none">
                             <span class="font-nums font-black text-yellow-500 text-[11px]">5</span>
                             <Icon name="star" class="w-3 h-3 fill-yellow-500 text-yellow-500" />
                         </div>
                     </th>
-                    <th class="sticky top-0 z-40 py-3 px-2 border-b dark:border-[#444] bg-gray-50 dark:bg-[#383838] text-[11px] font-bold">{$t("weekdays.thu")}</th>
-                    <th class="sticky top-0 z-40 py-3 px-2 border-b dark:border-[#444] bg-gray-50 dark:bg-[#383838] text-[11px] font-bold">{$t("weekdays.fri")}</th>
-                    <th class="sticky top-0 z-40 py-3 px-2 border-b dark:border-[#444] bg-gray-50 dark:bg-[#383838] text-[11px] font-bold">{$t("weekdays.sat")}</th>
-                    <th class="sticky top-0 z-40 py-3 px-2 border-b dark:border-[#444] bg-gray-50 dark:bg-[#383838] text-[11px] font-bold">{$t("weekdays.sun")}</th>
-                    <th class="sticky top-0 z-40 py-3 px-2 border-b dark:border-[#444] bg-gray-50 dark:bg-[#383838] text-[11px] font-bold">{$t("weekdays.mon")}</th>
-                    <th class="sticky top-0 z-40 py-3 px-2 border-b dark:border-[#444] bg-gray-50 dark:bg-[#383838] text-[11px] font-bold">{$t("weekdays.tue")}</th>
-                    <th class="sticky top-0 z-40 py-3 px-2 border-b dark:border-[#444] bg-gray-50 dark:bg-[#383838] text-[11px] font-bold">{$t("weekdays.wed")}</th>
+                    <th class="sticky top-0 z-40 py-3 px-2 border-b border-line bg-surface-header text-[11px] font-bold">{$t("weekdays.thu")}</th>
+                    <th class="sticky top-0 z-40 py-3 px-2 border-b border-line bg-surface-header text-[11px] font-bold">{$t("weekdays.fri")}</th>
+                    <th class="sticky top-0 z-40 py-3 px-2 border-b border-line bg-surface-header text-[11px] font-bold">{$t("weekdays.sat")}</th>
+                    <th class="sticky top-0 z-40 py-3 px-2 border-b border-line bg-surface-header text-[11px] font-bold">{$t("weekdays.sun")}</th>
+                    <th class="sticky top-0 z-40 py-3 px-2 border-b border-line bg-surface-header text-[11px] font-bold">{$t("weekdays.mon")}</th>
+                    <th class="sticky top-0 z-40 py-3 px-2 border-b border-line bg-surface-header text-[11px] font-bold">{$t("weekdays.tue")}</th>
+                    <th class="sticky top-0 z-40 py-3 px-2 border-b border-line bg-surface-header text-[11px] font-bold">{$t("weekdays.wed")}</th>
                 </tr>
             </thead>
             <tbody class="text-[11px] font-nums text-gray-800 dark:text-gray-300">
                 {#each visibleWeeklyRotations as w (w.week)}
                     {@const isCurrentWeek = currentWeekConfig && currentWeekConfig.week === w.week}
-                    <tr class="transition-colors {isCurrentWeek ? 'active-week-row bg-yellow-500/20 dark:bg-yellow-500/15 border-y-2 border-yellow-500/80 dark:border-yellow-400/80 font-bold' : 'border-b border-gray-100 dark:border-[#333] even:bg-gray-50/50 dark:even:bg-[#383838]/50'}">
-                        <td class="py-4 px-2 border-r dark:border-[#444] {isCurrentWeek ? 'text-yellow-600 dark:text-yellow-400 font-black' : ''}">{w.week}</td>
-                        <td class="py-4 px-2 border-r dark:border-[#444] text-[10px] whitespace-nowrap {isCurrentWeek ? 'text-yellow-700 dark:text-yellow-300 font-bold' : ''}">
+                    <tr class="transition-colors {isCurrentWeek ? 'active-week-row bg-yellow-500/20 dark:bg-yellow-500/15 [&>td]:border-y-2 [&>td]:border-y-yellow-500/80 dark:[&>td]:border-y-yellow-400/80 font-bold' : 'border-b border-line-subtle even:bg-surface-input/50'}">
+                        <td class="py-4 px-2 border-r border-line {isCurrentWeek ? 'text-yellow-600 dark:text-yellow-400 font-black' : ''}">{w.week}</td>
+                        <td class="py-4 px-2 border-r border-line text-[10px] whitespace-nowrap {isCurrentWeek ? 'text-yellow-700 dark:text-yellow-300 font-bold' : ''}">
                             {formatWeekLabel(w, $currentUiLocale)}
                         </td>
-                        <td class="py-4 px-2 border-r dark:border-[#444]">
+                        <td class="py-4 px-2 border-r border-line">
                             <div class="flex justify-center">
                                 {#if weapons[w.weekly6]}
-                                    <WeaponCard weapon={{ id: w.weekly6, ...weapons[w.weekly6] }} variant="small" isEquipment={false} isStatic={true} asLink={false} onClick={() => openItemModal(w.weekly6)} />
+                                    <WeaponCard weapon={{ ...weapons[w.weekly6], id: w.weekly6 }} variant="small" isEquipment={false} isStatic={true} asLink={false} onClick={() => openItemModal(w.weekly6)} />
                                 {:else}
                                     <span class="text-xs">{w.weekly6}</span>
                                   {/if}
                             </div>
                         </td>
-                        <td class="py-4 px-2 border-r dark:border-[#444]">
+                        <td class="py-4 px-2 border-r border-line">
                             <div class="flex justify-center">
                                 {#if weapons[w.weekly5]}
-                                    <WeaponCard weapon={{ id: w.weekly5, ...weapons[w.weekly5] }} variant="small" isEquipment={false} isStatic={true} asLink={false} onClick={() => openItemModal(w.weekly5)} />
+                                    <WeaponCard weapon={{ ...weapons[w.weekly5], id: w.weekly5 }} variant="small" isEquipment={false} isStatic={true} asLink={false} onClick={() => openItemModal(w.weekly5)} />
                                 {:else}
                                     <span class="text-xs">{w.weekly5}</span>
                                 {/if}
@@ -1313,11 +1314,11 @@
                         {#each ["thu", "fri", "sat", "sun", "mon", "tue", "wed"] as day}
                             {@const dayWeaponIds = weaponRotations.dailyTemplates[w.dailyTemplate][day] || []}
                             {@const isCurrentDay = w.week === currentDailyWeekNumber && day === currentDayKey}
-                            <td class="py-4 px-2 border-r dark:border-[#444] last:border-r-0 {isCurrentDay ? 'bg-yellow-500/40 dark:bg-yellow-400/30 ring-1 ring-inset ring-yellow-500/60 font-black' : ''}">
+                            <td class="py-4 px-2 border-r border-line last:border-r-0 {isCurrentDay ? 'bg-yellow-500/40 dark:bg-yellow-400/30 ring-1 ring-inset ring-yellow-500/60 font-black' : ''}">
                                 <div class="flex flex-col gap-1.5 items-center justify-center">
                                     {#each dayWeaponIds as id}
                                         {#if weapons[id]}
-                                            <WeaponCard weapon={{ id, ...weapons[id] }} variant="small" isEquipment={false} isStatic={true} asLink={false} onClick={() => openItemModal(id)} />
+                                            <WeaponCard weapon={{ ...weapons[id], id }} variant="small" isEquipment={false} isStatic={true} asLink={false} onClick={() => openItemModal(id)} />
                                         {:else}
                                             <span class="text-[10px]">{id}</span>
                                         {/if}

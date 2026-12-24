@@ -67,10 +67,10 @@
             ></div>
         {/if}
 
-        <div class="relative w-full h-full rounded-[6px] overflow-hidden bg-white dark:bg-[#2a2a2a]">
+        <div class="relative w-full h-full rounded-[6px] overflow-hidden bg-surface-alt">
 
             <div
-                class="absolute inset-0 bg-gradient-to-br from-[#4F4F4F] to-[#323232] dark:from-[#3a3a3a] dark:to-[#1a1a1a] transition-all duration-200"
+                class="card-bg absolute inset-0 bg-gradient-to-br from-[#4F4F4F] to-[#323232] dark:from-[#3a3a3a] dark:to-[#1a1a1a] transition-all duration-200"
                 class:group-hover:from-[#5E5E5E]={showHoverEffect}
                 class:group-hover:to-[#3E3E3E]={showHoverEffect}
                 class:dark:group-hover:from-[#404040]={showHoverEffect}
@@ -114,5 +114,11 @@
         background-size: 4px 4px;
         mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 0%, transparent 100%);
         -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 0%, transparent 100%);
+    }
+    :global(.oled) .card-bg {
+        background-image: linear-gradient(to bottom right, #1a1a1a, #080808);
+    }
+    :global(.oled) .group:hover .card-bg {
+        background-image: linear-gradient(to bottom right, #242424, #101010);
     }
 </style>

@@ -1,8 +1,9 @@
-<script>
+<script lang="ts">
     import { browser } from "$app/environment";
     import { replaceState } from "$app/navigation";
     import { page } from "$app/stores";
-    import { AUDIO_BASE } from "$lib/api.js";
+    import { config } from "$lib/config";
+    const AUDIO_BASE = config.AUDIO_BASE;
     import Button from "$lib/components/Button.svelte";
     import ItemCard from "$lib/components/cards/ItemCard.svelte";
     import OperatorCard from "$lib/components/cards/OperatorCard.svelte";
@@ -19,36 +20,36 @@
     import SkillCard from "$lib/components/operators/SkillCard.svelte";
     import TalentCard from "$lib/components/operators/TalentCard.svelte";
     import Tooltip from "$lib/components/Tooltip.svelte";
-    import { characters } from "$lib/data/characters.js";
-    import characterGuides from "$lib/data/characterGuides.json";
-    import smartTeams from "$lib/data/smartTeams.json";
-    import { equipment } from "$lib/data/items/equipment.js";
+    import { characters } from "$lib/data/characters";
+    import { characterGuides } from "$lib/data/characterGuides";
+    import { smartTeams } from "$lib/data/smartTeams";
+    import { equipment } from "$lib/data/items/equipment";
     import { items } from "$lib/data/items/items";
-    import { levels as levelUpTable } from "$lib/data/levelUpTable.js";
-    import { monumentGroups } from "$lib/data/monuments.js";
-    import { warEchoesSeasons } from "$lib/data/warEchoes.js";
-    import { weapons } from "$lib/data/weapons.js";
+    import { levels as levelUpTable } from "$lib/data/levelUpTable";
+    import { monumentGroups } from "$lib/data/monuments";
+    import { warEchoesSeasons } from "$lib/data/warEchoes";
+    import { weapons } from "$lib/data/weapons";
     import { t } from "$lib/i18n";
     import { accountStore } from "$lib/stores/accounts";
     import { currentLocale } from "$lib/stores/locale";
-    import { addNotification } from "$lib/stores/notifications.js";
+    import { addNotification } from "$lib/stores/notifications";
     import { manualPotentials } from "$lib/stores/potentials";
     import { pullData } from "$lib/stores/pulls";
     import { getRarityColor } from "$lib/utils/colorUtils";
     import { interpolateBlackboard } from "$lib/utils/blackboardUtils";
     import { copyTableToClipboard } from "$lib/utils/clipboardUtils";
     import { loadCharacterLocale, loadLocaleNamespace } from "$lib/utils/localeLoader";
-    import { getImagePath, getCharacterExtraArts } from "$lib/utils/imageUtils.js";
-    import { hyperlinkAction, parseRichText } from "$lib/utils/richText.js";
+    import { getImagePath, getCharacterExtraArts } from "$lib/utils/imageUtils";
+    import { hyperlinkAction, parseRichText } from "$lib/utils/richText";
     import { onDestroy, onMount } from "svelte";
     import { fly } from "svelte/transition";
 
-    function formatBirthDate(raw, lang) {
+    function formatBirthDate(raw: any, lang: string) {
         if (typeof raw !== "string" || !/^\d{1,2}-\d{1,2}$/.test(raw))
             return null;
         const [day, month] = raw.split("-");
         const date = new Date(2000, parseInt(month) - 1, parseInt(day));
-        const langMap = { zhcn: "zh-CN", zhtw: "zh-TW" };
+        const langMap: Record<string, string> = { zhcn: "zh-CN", zhtw: "zh-TW" };
         let safeLang = langMap[lang?.toLowerCase()] || lang || "en";
         if (safeLang === "my") safeLang = "ms-MY";
         try {
@@ -63,25 +64,25 @@
 
     const dataModules = import.meta.glob("/src/lib/data/charactersData/*.json");
 
-    $: id = $page.params.id;
-    $: char = Object.values(characters).find((c) => c.id === id) || {};
+    $: id = $page.params.id || "";
+    $: char = (Object.values(characters).find((c) => c.id === id) || {}) as any;
     $: isForesight = Boolean(char?.isForesight);
 
-    export let data;
+    export let data: any;
 
-    let charLocale = {};
-    let equipLocales = {};
-    let dungeonLocales = {};
-    let charDetails = {};
+    let charLocale: any = {};
+    let equipLocales: any = {};
+    let dungeonLocales: any = {};
+    let charDetails: any = {};
 
     $: extraArts = data?.extraArts ?? getCharacterExtraArts(char);
     $: sortedForesightMaterials = (char?.materials || [])
         .slice()
-        .sort((a, b) => (items[b]?.rarity || 1) - (items[a]?.rarity || 1));
+        .sort((a: string, b: string) => (items[b]?.rarity || 1) - (items[a]?.rarity || 1));
 
     $: loadCharacterData(id, $currentLocale);
 
-    async function loadCharacterData(targetId, lang) {
+    async function loadCharacterData(targetId: string, lang: string) {
         if (!targetId) return;
 
         lang = lang || "en";
@@ -90,7 +91,7 @@
 
         const dataPath = `/src/lib/data/charactersData/${targetId}.json`;
         if (dataModules[dataPath]) {
-            const mod = await dataModules[dataPath]();
+            const mod = await dataModules[dataPath]() as any;
             charDetails = mod.default || mod;
         } else {
             console.warn(`Character data not found for ID: ${targetId}`);
@@ -108,6 +109,8 @@
     }
 
     $: skillsLocale = charLocale.skills || {};
+    $: potentialEntries = Object.entries(charLocale?.potentials || {}) as [string, any][];
+    $: artEntries = Object.entries(charLocale?.arts || {}) as [string, any][];
     $: baseInfoLocale = charLocale.baseInfo || {};
     $: voiceLines =
         skillsLocale?.voiceLines ||
@@ -125,7 +128,7 @@
         isEditingPot = true;
     }
 
-    function changeDraft(delta) {
+    function changeDraft(delta: number) {
         let newPot = draftPot + delta;
         const minPot = isAlwaysOwned ? 0 : -1;
 
@@ -183,10 +186,10 @@
     $: gachaPulls = (() => {
         if (!$pullData) return 0;
         let count = 0;
-        Object.entries($pullData).forEach(([_, banner]) => {
+        Object.entries($pullData).forEach(([_, banner]: [string, any]) => {
             const pulls = banner?.pulls || [];
             const matches = pulls.filter(
-                (p) =>
+                (p: any) =>
                     p.id === char.id ||
                     p.name === char.id ||
                     p.itemId === char.id ||
@@ -218,7 +221,7 @@
 
     $: isOwned = currentPot >= 0;
 
-    function changePot(delta) {
+    function changePot(delta: number) {
         let newPot = currentPot + delta;
 
         const minPot = isAlwaysOwned ? 0 : -1;
@@ -247,7 +250,7 @@
 
     const skillKeys = ["basicAttack", "battleSkill", "comboSkill", "ultimate"];
 
-    function getSkillMaterials(materials, skillKey) {
+    function getSkillMaterials(materials: any, skillKey: string) {
         if (!materials) return {};
         const mapped = { ...materials };
         for (let i = 2; i <= 12; i++) {
@@ -271,7 +274,7 @@
             agi: charDetails.agi || [],
             int: charDetails.int || [],
             will: charDetails.will || [],
-        },
+        } as Record<string, any>,
     };
 
     $: rarityColor = getRarityColor(char.rarity || 1);
@@ -307,11 +310,11 @@
         { id: "ko", label: "KO" },
     ];
     let selectedAudioLang = (browser && localStorage.getItem("operator_audio_lang")) || "en";
-    let currentAudio = null;
-    let currentPlayingVoId = null;
+    let currentAudio: HTMLAudioElement | null = null;
+    let currentPlayingVoId: string | null = null;
     let isAudioLoading = false;
 
-    function changeAudioLang(langId) {
+    function changeAudioLang(langId: string) {
         selectedAudioLang = langId;
         if (browser) {
             localStorage.setItem("operator_audio_lang", langId);
@@ -324,7 +327,7 @@
         }
     }
 
-    function playAudio(voId) {
+    function playAudio(voId: string) {
         if (!voId || !char.gameId) return;
 
         if (currentPlayingVoId === voId && currentAudio) {
@@ -333,7 +336,7 @@
                 currentPlayingVoId = null;
                 return;
             } else {
-                currentAudio.play().catch(handleAudioError);
+                currentAudio.play().catch(() => {});
                 return;
             }
         }
@@ -425,7 +428,7 @@
         audio.play().catch(handleAudioError);
     }
 
-    async function downloadAudio(voId) {
+    async function downloadAudio(voId: string) {
         if (!voId || !char.gameId) return;
         const cleanBase = AUDIO_BASE.replace(/\/+$/, "");
         const audioUrl = `${cleanBase}/${selectedAudioLang}/${char.gameId}/${voId}.mp3`;
@@ -513,7 +516,7 @@
         activeTab = "about";
     }
 
-    function getWeaponObj(wpnId) {
+    function getWeaponObj(wpnId: string) {
         if (!wpnId) return null;
         const found = Object.values(weapons || {}).find(
             (w) => w.gameId === wpnId || w.id === wpnId,
@@ -528,7 +531,7 @@
         .map(getWeaponObj)
         .filter(Boolean);
 
-    const fileTitleMap = {
+    const fileTitleMap: Record<string, string> = {
         main: "stats.basicInfo",
         humanResources: "stats.humanResourcesSummary",
         file1: "stats.file1",
@@ -537,7 +540,7 @@
         file4: "stats.file4",
     };
 
-    function formatFileTitle(fileKey) {
+    function formatFileTitle(fileKey: string) {
         const key = fileTitleMap[fileKey];
         const raw = key ? $t(key) : fileKey;
         if (!raw) return "";
@@ -546,15 +549,15 @@
 
     $: expertTags = Object.entries(skillsLocale?.tags || {}).filter(([k]) =>
         k.startsWith("expert"),
-    );
+    ) as [string, any][];
     $: hobbyTags = Object.entries(skillsLocale?.tags || {}).filter(([k]) =>
         k.startsWith("hobby"),
-    );
+    ) as [string, any][];
     $: hasFiles =
         skillsLocale?.files && Object.keys(skillsLocale.files).length > 0;
     $: hasTags = expertTags.length > 0 || hobbyTags.length > 0;
 
-    function calculateStat(statArray, currentLvl) {
+    function calculateStat(statArray: any[], currentLvl: number) {
         if (!statArray || statArray.length === 0) return "0";
 
         if (statArray.length > 10) {
@@ -580,7 +583,7 @@
         }
     }
 
-    function getAttrStyles(attrName, mainAttr, secAttr) {
+    function getAttrStyles(attrName: string, mainAttr: string, secAttr: string) {
         if (attrName === mainAttr) {
             return {
                 bg: "bg-[#FFEE00]",
@@ -600,7 +603,7 @@
     }
 
     $: neededMaterials = (() => {
-        const required = {};
+        const required: Record<string, number> = {};
 
         if (
             showAscension &&
@@ -629,7 +632,7 @@
             phasesNeeded.forEach((key) => {
                 const mats = charMaterials[key];
                 if (mats) {
-                    mats.forEach((mat) => {
+                    mats.forEach((mat: any) => {
                         const itemId = mat.name;
                         if (!required[itemId]) required[itemId] = 0;
                         required[itemId] += mat.amount;
@@ -671,7 +674,7 @@
                 required[goldId] = (required[goldId] || 0) + totalGold;
             }
 
-            const addExpItems = (expAmount, expList) => {
+            const addExpItems = (expAmount: number, expList: { id: string; val: number }[]) => {
                 let remaining = expAmount;
                 for (const it of expList) {
                     if (remaining <= 0) break;
@@ -728,10 +731,10 @@
     let selectedGuideWarEchoSeason = "";
 
     $: charGuide =
-        characterGuides[id] ||
-        (id === "endministrator2" ? characterGuides.endministrator1 : null);
+        (characterGuides as Record<string, any>)[id] ||
+        (id === "endministrator2" ? (characterGuides as Record<string, any>).endministrator1 : null);
 
-    function cleanDungeonName(rawName) {
+    function cleanDungeonName(rawName: string) {
         if (!rawName) return "";
         return rawName
             .replace(/[:—\-\u00a0·・]+\s*(Normal|Hard|Brutal|обычная|сложная|жестокая|обычный|сложный|жестокий|普通|困难|残酷|困難|殘酷|通常|苦難|苛烈|일반|고난|잔혹).*$/i, "")
@@ -741,20 +744,20 @@
 
     $: matchGuideCharId = id === "endministrator2" ? "endministrator1" : id;
 
-    $: guideCommonTeams = (smartTeams.common || []).filter((team) =>
+    $: guideCommonTeams = (smartTeams.common || []).filter((team: any) =>
         team.includes(matchGuideCharId),
     );
 
     $: guideMonumentEntries = monumentGroups.flatMap((group) =>
         (group.stages || [])
-            .map((stage) => ({
+            .map((stage: any) => ({
                 groupId: group.id,
                 stageId: stage.id,
-                teams: (smartTeams.monuments?.[stage.id] || []).filter((team) =>
+                teams: ((smartTeams.monuments as Record<string, any>)?.[stage.id] || []).filter((team: any) =>
                     team.includes(matchGuideCharId),
                 ),
             }))
-            .filter((entry) => entry.teams.length > 0),
+            .filter((entry: any) => entry.teams.length > 0),
     );
 
     $: guideMonumentGroupOptions = monumentGroups
@@ -783,8 +786,8 @@
             for (const w of season.weeks || []) {
                 for (const s of w.stages || []) {
                     if (seenInSeason.has(s.id)) continue;
-                    const teams = (smartTeams.warEchoes?.[s.id] || []).filter(
-                        (team) => team.includes(matchGuideCharId),
+                    const teams = ((smartTeams.warEchoes as Record<string, any>)?.[s.id] || []).filter(
+                        (team: any) => team.includes(matchGuideCharId),
                     );
                     if (teams.length > 0) {
                         seenInSeason.add(s.id);
@@ -820,23 +823,23 @@
         (e) => e.seasonId === selectedGuideWarEchoSeason,
     );
 
-    const equipSlotLabelKeys = {
+    const equipSlotLabelKeys: Record<string, string> = {
         body: "equipmentTypes.body",
         arm: "equipmentTypes.hand",
         acc1: "equipmentTypes.edc",
         acc2: "equipmentTypes.edc",
     };
 
-    const equipSlotPartIcon = {
+    const equipSlotPartIcon: Record<string, string> = {
         body: "body",
         arm: "hand",
         acc1: "edc",
         acc2: "edc",
     };
 
-    function getEquipSetSummary(equipSet) {
+    function getEquipSetSummary(equipSet: any) {
         if (!equipSet) return null;
-        const counts = {};
+        const counts: Record<string, number> = {};
         for (const slotKey of ["body", "arm", "acc1", "acc2"]) {
             const raw = equipSet[slotKey];
             const eqId = typeof raw === "string" ? raw : raw?.id;
@@ -849,25 +852,25 @@
         return entry ? { pack: entry[0], count: entry[1] } : null;
     }
 
-    function getEquipRecTier(attrType, eqTerms, eqInfo) {
+    function getEquipRecTier(attrType: string, eqTerms: any[], eqInfo: any) {
         if (!eqTerms || eqTerms.length === 0) return 0;
-        const direct = eqTerms.find(([k]) => k === attrType);
+        const direct = eqTerms.find(([k]: any) => k === attrType);
         if (direct) return direct[1];
         const nonDefAttrs = (eqInfo?.displayAttr || []).filter(
-            (a) => a.attrType.toLowerCase() !== "def",
+            (a: any) => a.attrType.toLowerCase() !== "def",
         );
         if (nonDefAttrs[0]?.attrType === attrType) {
-            const m = eqTerms.find(([k]) => k === "Main");
+            const m = eqTerms.find(([k]: any) => k === "Main");
             if (m) return m[1];
         }
         if (nonDefAttrs[1]?.attrType === attrType) {
-            const s = eqTerms.find(([k]) => k === "Sub");
+            const s = eqTerms.find(([k]: any) => k === "Sub");
             if (s) return s[1];
         }
         return 0;
     }
 
-    function handleKeydown(e) {
+    function handleKeydown(e: KeyboardEvent) {
         if (e.key === "Shift") shiftPressed = true;
         if (e.key === "Escape") {
             selectedArtId = null;
@@ -875,12 +878,12 @@
         }
     }
 
-    function handleKeyup(e) {
+    function handleKeyup(e: KeyboardEvent) {
         if (e.key === "Shift") shiftPressed = false;
     }
 
-    function handleInput(e) {
-        let val = parseInt(e.target.value);
+    function handleInput(e: Event) {
+        let val = parseInt((e.target as HTMLInputElement).value);
 
         if (shiftPressed) {
             val = Math.round(val / 10) * 10;
@@ -892,7 +895,7 @@
     }
 
     let showStatsTable = false;
-    let selectedArtId = null;
+    let selectedArtId: string | null = null;
 
     async function copyStatsTable() {
         const headers = [
@@ -929,7 +932,7 @@
         currentIndex < effectiveMenuItems.length - 1
             ? effectiveMenuItems[currentIndex + 1]
             : null;
-    function switchTab(tabId, scroll = false) {
+    function switchTab(tabId: string, scroll = false) {
         activeTab = tabId;
         if (!browser) return;
 
@@ -953,7 +956,7 @@
         }
     }
 
-    let sidebarEl;
+    let sidebarEl: HTMLElement | undefined;
     let stickyTop = 32;
     let lastScrollY = 0;
     let sidebarTopStyle = "";
@@ -1073,7 +1076,7 @@
                         class="flex items-start md:items-center flex-wrap gap-3 w-full max-w-full min-h-[36px]"
                     >
                         <h1
-                            class="font-sdk text-4xl md:text-5xl font-bold text-[#21272C] dark:text-[#FDFDFD] leading-tight shrink drop-shadow-sm break-words transition-opacity duration-200"
+                            class="font-sdk text-4xl md:text-5xl font-bold text-primary leading-tight shrink drop-shadow-sm break-words transition-opacity duration-200"
                         >
                             {$t(`characters.${id}`) || char.name}
                         </h1>
@@ -1101,12 +1104,11 @@
                                         {/if}
 
                                         <Tooltip
-                                            text={$t("stats.editPotential") ||
-                                                "Edit Potential"}
+                                            text={$t("stats.editPotential")}
                                         >
                                             <button
                                                 on:click={startEditing}
-                                                class="w-7 h-7 flex items-center justify-center rounded-lg bg-gray-100 dark:bg-[#383838] text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-[#444] hover:bg-gray-200 dark:hover:bg-[#444] transition-all"
+                                                class="w-7 h-7 flex items-center justify-center rounded-lg bg-surface-muted text-secondary border border-line hover:bg-surface-hover transition-all"
                                             >
                                                 <Icon
                                                     name="pen"
@@ -1117,11 +1119,11 @@
                                     </div>
                                 {:else}
                                     <div
-                                        class="flex items-center gap-1 bg-white dark:bg-[#383838] border border-gray-200 dark:border-[#444] p-1.5 rounded-lg shadow-sm animate-fadeIn"
+                                        class="flex items-center gap-1 bg-surface border border-line p-1.5 rounded-lg shadow-sm animate-fadeIn"
                                     >
                                         {#if rawSavedPot !== undefined}
                                             <Tooltip
-                                                text={$t("stats.reset") || "Reset"}
+                                                text={$t("stats.reset")}
                                             >
                                                 <button
                                                     on:click={resetPot}
@@ -1140,7 +1142,7 @@
 
                                         <button
                                             on:click={() => changeDraft(-1)}
-                                            class="w-8 h-8 rounded bg-gray-100 hover:bg-gray-200 dark:bg-[#444] dark:hover:bg-[#555] flex items-center justify-center transition-colors disabled:opacity-50 text-gray-700 dark:text-gray-300"
+                                            class="w-8 h-8 rounded bg-surface-hover hover:bg-surface-hover flex items-center justify-center transition-colors disabled:opacity-50 text-secondary"
                                             disabled={draftPot ===
                                                 (isAlwaysOwned ? 0 : -1)}
                                         >
@@ -1151,14 +1153,14 @@
                                         </button>
 
                                         <span
-                                            class="font-nums font-bold px-2 text-center text-[#21272C] dark:text-white uppercase tracking-wider"
+                                            class="font-nums font-bold px-2 text-center text-primary uppercase tracking-wider"
                                         >
                                             {draftPot === -1 ? "" : `P${draftPot}`}
                                         </span>
 
                                         <button
                                             on:click={() => changeDraft(1)}
-                                            class="w-8 h-8 rounded bg-gray-100 hover:bg-gray-200 dark:bg-[#444] dark:hover:bg-[#555] flex items-center justify-center transition-colors disabled:opacity-50 text-gray-700 dark:text-gray-300"
+                                            class="w-8 h-8 rounded bg-surface-hover hover:bg-surface-hover flex items-center justify-center transition-colors disabled:opacity-50 text-secondary"
                                             disabled={draftPot >= 9999}
                                         >
                                             <span
@@ -1172,12 +1174,11 @@
                                         ></div>
 
                                         <Tooltip
-                                            text={$t("settings.account.cancel") ||
-                                                "Cancel"}
+                                            text={$t("settings.account.cancel")}
                                         >
                                             <button
                                                 on:click={cancelEdit}
-                                                class="w-8 h-8 rounded text-gray-500 hover:bg-gray-200 dark:hover:bg-[#444] flex items-center justify-center transition-colors"
+                                                class="w-8 h-8 rounded text-gray-500 hover:bg-surface-hover flex items-center justify-center transition-colors"
                                             >
                                                 <Icon
                                                     name="close"
@@ -1187,8 +1188,7 @@
                                         </Tooltip>
 
                                         <Tooltip
-                                            text={$t("settings.account.save") ||
-                                                "Save"}
+                                            text={$t("settings.account.save")}
                                         >
                                             <button
                                                 on:click={savePot}
@@ -1298,7 +1298,7 @@
                                     </div>
 
                                     <div
-                                        class="bg-[#E5E5E5] text-[#333] px-4 py-1.5 flex items-center font-medium leading-tight"
+                                        class="bio-val bg-[#E5E5E5] text-[#333] px-4 py-1.5 flex items-center font-medium leading-tight"
                                     >
                                         {#if item.localizedVal}
                                             {item.localizedVal}
@@ -1329,7 +1329,7 @@
                                     </div>
 
                                     <div
-                                        class="bg-[#E5E5E5] text-[#333] px-3 py-1.5 flex flex-col justify-center gap-0.5 font-medium text-sm"
+                                        class="bio-val bg-[#E5E5E5] text-[#333] px-3 py-1.5 flex flex-col justify-center gap-0.5 font-medium text-sm"
                                     >
                                         {#each Object.entries(charDetails.cv) as [langKey, name]}
                                             {#if name}
@@ -1337,7 +1337,7 @@
                                                     class="leading-tight whitespace-nowrap"
                                                 >
                                                     <strong
-                                                        class="uppercase text-gray-700"
+                                                        class="bio-cv-key uppercase text-gray-700"
                                                         >{langKey}:</strong
                                                     >
                                                     {name}
@@ -1388,18 +1388,18 @@
                             <div class="flex flex-wrap gap-3 items-start">
                                 {#if !isForesight}
                                 <div
-                                    class="w-full sm:flex-1 min-w-0 sm:min-w-[350px] max-w-[550px] bg-white/90 backdrop-blur-md dark:bg-[#383838]/90 dark:border-[#444444] p-6 rounded-2xl shadow-xl border border-white/50 flex flex-col gap-5"
+                                    class="w-full sm:flex-1 min-w-0 sm:min-w-[350px] max-w-[550px] bg-surface/90 backdrop-blur-md dark:border-line p-6 rounded-2xl shadow-xl border border-white/50 flex flex-col gap-5"
                                 >
                                     <div class="flex flex-col gap-2">
                                         <div class="flex items-center justify-between">
                                             <div class="flex items-baseline gap-1">
                                                 <span
-                                                    class="text-6xl font-sdk font-bold dark:text-[#FDFDFD] text-[#21272C] leading-none"
+                                                    class="text-6xl font-sdk font-bold text-primary leading-none"
                                                 >
                                                     {level}
                                                 </span>
                                                 <span
-                                                    class="text-xl font-bold text-gray-400 dark:text-[#B7B6B3] uppercase"
+                                                    class="text-xl font-bold text-muted uppercase"
                                                     >Lv.</span
                                                 >
                                             </div>
@@ -1420,17 +1420,16 @@
                                                 step="1"
                                                 value={level}
                                                 on:input={handleInput}
-                                                class="touch-none w-full h-2 bg-gray-200 dark:bg-[#2C2C2C] rounded-lg appearance-none cursor-pointer accent-[#F9B90C] outline-none"
+                                                class="touch-none w-full h-2 bg-track rounded-lg appearance-none cursor-pointer accent-[#F9B90C] outline-none"
                                             />
                                         </div>
                                     </div>
 
                                     <div
-                                        class="bg-[#333] rounded h-[36px] flex dark:bg-[#424242] items-center justify-between px-4 text-white shadow-sm"
+                                        class="bg-[#333] rounded h-[36px] flex dark:bg-surface-control items-center justify-between px-4 text-white shadow-sm"
                                     >
                                         <span class="font-bold text-sm">
-                                            {$t("stats.attributes") ||
-                                                "Attributes"}
+                                            {$t("stats.attributes")}
                                         </span>
 
                                         <button
@@ -1447,8 +1446,7 @@
                                                     name="table"
                                                     class="w-4 h-4"
                                                 />
-                                                {$t("stats.table") ||
-                                                    "Table"}</span
+                                                {$t("stats.table")}</span
                                             >
                                         </button>
                                     </div>
@@ -1490,14 +1488,14 @@
                                                         </div>
                                                     </Tooltip>
                                                     <span
-                                                        class="text-lg font-bold text-[#21272C] dark:text-[#E4E4E4]"
+                                                        class="text-lg font-bold text-primary"
                                                     >
                                                         {$t(`stats.${attr}`) ||
                                                             attr}
                                                     </span>
                                                 </div>
                                                 <span
-                                                    class="text-2xl font-sdk font-bold text-[#21272C] dark:text-[#E4E4E4]"
+                                                    class="text-2xl font-sdk font-bold text-primary"
                                                 >
                                                     {calculateStat(
                                                         charStats.attributes[
@@ -1524,13 +1522,12 @@
                                                     />
                                                 </div>
                                                 <span
-                                                    class="text-lg font-bold text-[#21272C] dark:text-[#E4E4E4]"
-                                                    >{$t("stats.baseHp") ||
-                                                        "Base HP"}</span
+                                                    class="text-lg font-bold text-primary"
+                                                    >{$t("stats.baseHp")}</span
                                                 >
                                             </div>
                                             <span
-                                                class="text-2xl font-sdk font-bold text-[#21272C] dark:text-[#E4E4E4]"
+                                                class="text-2xl font-sdk font-bold text-primary"
                                             >
                                                 {calculateStat(
                                                     charStats.hp,
@@ -1554,13 +1551,12 @@
                                                     />
                                                 </div>
                                                 <span
-                                                    class="text-lg font-bold text-[#21272C] dark:text-[#E4E4E4]"
-                                                    >{$t("stats.baseAtk") ||
-                                                        "Base ATK"}</span
+                                                    class="text-lg font-bold text-primary"
+                                                    >{$t("stats.baseAtk")}</span
                                                 >
                                             </div>
                                             <span
-                                                class="text-2xl font-sdk font-bold text-[#21272C] dark:text-[#E4E4E4]"
+                                                class="text-2xl font-sdk font-bold text-primary"
                                             >
                                                 {calculateStat(
                                                     charStats.atk,
@@ -1573,17 +1569,16 @@
                                 {/if}
 
                                 <div
-                                    class="w-full sm:flex-1 min-w-0 sm:min-w-[350px] max-w-[550px] bg-white/90 backdrop-blur-md p-6 dark:bg-[#383838]/90 dark:border-[#444444] rounded-2xl shadow-xl border border-white/50 flex flex-col gap-4"
+                                    class="w-full sm:flex-1 min-w-0 sm:min-w-[350px] max-w-[550px] bg-surface/90 backdrop-blur-md p-6 dark:border-line rounded-2xl shadow-xl border border-white/50 flex flex-col gap-4"
                                 >
                                     <div
-                                        class="flex flex-col md:flex-row md:items-center justify-between border-b border-gray-100 pb-3 dark:border-[#444444] gap-1"
+                                        class="flex flex-col md:flex-row md:items-center justify-between border-b border-line-subtle pb-3 gap-1"
                                     >
                                         <div class="flex items-center gap-2">
                                             <span
-                                                class="font-bold text-[#21272C] text-lg dark:text-[#FDFDFD] mr-2"
+                                                class="font-bold text-primary text-lg mr-2"
                                             >
-                                                {$t("stats.materials") ||
-                                                    "Materials"}
+                                                {$t("stats.materials")}
                                             </span>
                                         </div>
 
@@ -1592,26 +1587,24 @@
                                             class="flex items-center gap-2 flex-wrap"
                                         >
                                             <label
-                                                class="flex items-center gap-1.5 text-xs md:text-sm font-medium text-gray-600 dark:text-[#B7B6B3] cursor-pointer select-none hover:text-black dark:hover:text-white transition-colors"
+                                                class="flex items-center gap-1.5 text-xs md:text-sm font-medium text-secondary cursor-pointer select-none hover:text-black dark:hover:text-white transition-colors"
                                             >
                                                 <input
                                                     type="checkbox"
                                                     bind:checked={showAscension}
                                                     class="accent-[#F9B90C] w-3.5 h-3.5 md:w-4 md:h-4 cursor-pointer rounded"
                                                 />
-                                                {$t("stats.ascension") ||
-                                                    "Ascension"}
+                                                {$t("stats.ascension")}
                                             </label>
                                             <label
-                                                class="flex items-center gap-1.5 text-xs md:text-sm font-medium text-gray-600 dark:text-[#B7B6B3] cursor-pointer select-none hover:text-black dark:hover:text-white transition-colors"
+                                                class="flex items-center gap-1.5 text-xs md:text-sm font-medium text-secondary cursor-pointer select-none hover:text-black dark:hover:text-white transition-colors"
                                             >
                                                 <input
                                                     type="checkbox"
                                                     bind:checked={isCumulative}
                                                     class="accent-[#F9B90C] w-3.5 h-3.5 md:w-4 md:h-4 cursor-pointer rounded"
                                                 />
-                                                {$t("stats.cumulative") ||
-                                                    "Cumulative"}
+                                                {$t("stats.cumulative")}
                                             </label>
                                         </div>
                                         {/if}
@@ -1663,9 +1656,9 @@
                                 class="flex flex-col gap-3 animate-fadeIn w-full"
                             >
                                 <h2
-                                    class="text-3xl dark:text-[#FDFDFD] mb-1 font-bold text-[#21272C] drop-shadow-sm font-sdk text-left 2xl:text-right"
+                                    class="text-3xl mb-1 font-bold text-primary drop-shadow-sm font-sdk text-left 2xl:text-right"
                                 >
-                                    {$t("menu.combatSkills") || "Combat Skills"}
+                                    {$t("menu.combatSkills")}
                                 </h2>
 
                                 <div
@@ -1698,9 +1691,9 @@
                         {:else if activeTab === "talents"}
                             <div class="flex flex-col gap-3 animate-fadeIn">
                                 <h2
-                                    class="text-3xl dark:text-[#FDFDFD] font-bold text-[#21272C] drop-shadow-sm font-sdk text-left 2xl:text-right"
+                                    class="text-3xl font-bold text-primary drop-shadow-sm font-sdk text-left 2xl:text-right"
                                 >
-                                    {$t("menu.talents") || "Talents"}
+                                    {$t("menu.talents")}
                                 </h2>
 
                                 {#if skillsLocale?.talent1 || charMaterials?.talent1 || skillsLocale?.talent2 || charMaterials?.talent2}
@@ -1830,7 +1823,6 @@
                                                     charId={id}
                                                     type="indicator"
                                                     dataKey="indicator"
-                                                    maxLevels={4}
                                                     materials={charMaterials?.indicator}
                                                     indicatorType={charDetails?.indicatorType}
                                                     localizedData={skillsLocale?.indicator}
@@ -1845,7 +1837,7 @@
                                 class="flex flex-col gap-3 animate-fadeIn w-full"
                             >
                                 <h2
-                                    class="text-3xl dark:text-[#FDFDFD] font-bold text-[#21272C] drop-shadow-sm font-sdk text-left 2xl:text-right"
+                                    class="text-3xl font-bold text-primary drop-shadow-sm font-sdk text-left 2xl:text-right"
                                 >
                                     {$t("menu.files")}
                                 </h2>
@@ -1853,20 +1845,20 @@
                                 {#if hasTags || hasFiles}
                                     {#each expertTags as [tagKey, tagData], index}
                                         <div
-                                            class="bg-white/90 backdrop-blur-md dark:bg-[#383838]/90 p-6 rounded-2xl dark:border-[#444444] shadow-xl border border-white/50 flex flex-col gap-3"
+                                            class="bg-surface/90 backdrop-blur-md p-6 rounded-2xl dark:border-line shadow-xl border border-white/50 flex flex-col gap-3"
                                         >
                                             <div
-                                                class="flex items-center justify-between gap-3 border-b border-gray-100 dark:border-[#444444] pb-1.5 flex-wrap"
+                                                class="flex items-center justify-between gap-3 border-b border-line-subtle pb-1.5 flex-wrap"
                                             >
                                                 <h3
-                                                    class="font-bold text-lg text-[#21272C] dark:text-[#E4E4E4]"
+                                                    class="font-bold text-lg text-primary"
                                                 >
                                                     {$t("stats.profile")}: {index +
                                                         1}
                                                 </h3>
                                                 {#if tagData?.name}
                                                     <span
-                                                        class="px-3 py-0.5 bg-gray-100 dark:bg-[#444] rounded-full text-xs font-semibold text-gray-700 dark:text-gray-200 border border-gray-200 dark:border-[#555]"
+                                                        class="px-3 py-0.5 bg-surface-hover rounded-full text-xs font-semibold text-primary border border-line"
                                                     >
                                                         {tagData.name}
                                                     </span>
@@ -1874,7 +1866,7 @@
                                             </div>
                                             {#if tagData?.description}
                                                 <div
-                                                    class="text-gray-700 dark:text-[#E4E4E4] whitespace-pre-wrap text-sm leading-relaxed font-medium"
+                                                    class="text-primary whitespace-pre-wrap text-sm leading-relaxed font-medium"
                                                     use:hyperlinkAction
                                                 >
                                                     {@html parseRichText(
@@ -1887,20 +1879,20 @@
 
                                     {#each hobbyTags as [tagKey, tagData], index}
                                         <div
-                                            class="bg-white/90 backdrop-blur-md dark:bg-[#383838]/90 p-6 rounded-2xl dark:border-[#444444] shadow-xl border border-white/50 flex flex-col gap-3"
+                                            class="bg-surface/90 backdrop-blur-md p-6 rounded-2xl dark:border-line shadow-xl border border-white/50 flex flex-col gap-3"
                                         >
                                             <div
-                                                class="flex items-center justify-between gap-3 border-b border-gray-100 dark:border-[#444444] pb-1.5 flex-wrap"
+                                                class="flex items-center justify-between gap-3 border-b border-line-subtle pb-1.5 flex-wrap"
                                             >
                                                 <h3
-                                                    class="font-bold text-lg text-[#21272C] dark:text-[#E4E4E4]"
+                                                    class="font-bold text-lg text-primary"
                                                 >
                                                     {$t("stats.hobbies")}: {index +
                                                         1}
                                                 </h3>
                                                 {#if tagData?.name}
                                                     <span
-                                                        class="px-3 py-0.5 bg-gray-100 dark:bg-[#444] rounded-full text-xs font-semibold text-gray-700 dark:text-gray-200 border border-gray-200 dark:border-[#555]"
+                                                        class="px-3 py-0.5 bg-surface-hover rounded-full text-xs font-semibold text-primary border border-line"
                                                     >
                                                         {tagData.name}
                                                     </span>
@@ -1908,7 +1900,7 @@
                                             </div>
                                             {#if tagData?.description}
                                                 <div
-                                                    class="text-gray-700 dark:text-[#E4E4E4] whitespace-pre-wrap text-sm leading-relaxed font-medium"
+                                                    class="text-primary whitespace-pre-wrap text-sm leading-relaxed font-medium"
                                                     use:hyperlinkAction
                                                 >
                                                     {@html parseRichText(
@@ -1922,19 +1914,19 @@
                                     {#if skillsLocale?.files}
                                         {#each Object.entries(skillsLocale.files) as [fileKey, fileContent]}
                                             <div
-                                                class="bg-white/90 backdrop-blur-md dark:bg-[#383838]/90 p-6 rounded-2xl dark:border-[#444444] shadow-xl border border-white/50 flex flex-col gap-3"
+                                                class="bg-surface/90 backdrop-blur-md p-6 rounded-2xl dark:border-line shadow-xl border border-white/50 flex flex-col gap-3"
                                             >
                                                 <h3
-                                                    class="font-bold text-lg text-[#21272C] dark:text-[#E4E4E4] border-b border-gray-100 dark:border-[#444444] pb-1"
+                                                    class="font-bold text-lg text-primary border-b border-line-subtle pb-1"
                                                 >
                                                     {formatFileTitle(fileKey)}
                                                 </h3>
                                                 <div
-                                                    class="text-gray-700 dark:text-[#E4E4E4] whitespace-pre-wrap text-sm leading-relaxed font-medium"
+                                                    class="text-primary whitespace-pre-wrap text-sm leading-relaxed font-medium"
                                                     use:hyperlinkAction
                                                 >
                                                     {@html parseRichText(
-                                                        fileContent,
+                                                        String(fileContent || ""),
                                                     )}
                                                 </div>
                                             </div>
@@ -1953,20 +1945,20 @@
                                 class="flex flex-col gap-3 animate-fadeIn w-full potentials-wrapper"
                             >
                                 <h2
-                                    class="text-3xl dark:text-[#FDFDFD] font-bold text-[#21272C] drop-shadow-sm font-sdk text-left 2xl:text-right"
+                                    class="text-3xl font-bold text-primary drop-shadow-sm font-sdk text-left 2xl:text-right"
                                 >
                                     {$t("menu.potentials")}
                                 </h2>
 
                                 {#if charLocale?.potentials}
                                     <div class="flex flex-col gap-3">
-                                        {#each Object.entries(charLocale.potentials) as [potKey, potData]}
+                                        {#each potentialEntries as [potKey, potData]}
                                             {@const bbData =
                                                 charDetails.blackboard?.[
                                                     potKey
                                                 ]}
                                             <div
-                                                class="bg-white/90 backdrop-blur-md dark:bg-[#383838]/90 p-5 rounded-2xl dark:border-[#444444] shadow-xl border border-white/50 flex gap-4 items-start transition-transform"
+                                                class="bg-surface/90 backdrop-blur-md p-5 rounded-2xl dark:border-line shadow-xl border border-white/50 flex gap-4 items-start transition-transform"
                                             >
                                                 <div
                                                     class="relative flex items-center justify-center shrink-0 w-14 h-14 mt-0.5"
@@ -1991,12 +1983,12 @@
                                                     class="flex flex-col gap-1 w-full"
                                                 >
                                                     <h3
-                                                        class="font-bold text-lg text-[#21272C] dark:text-[#E4E4E4] dark:border-[#444444] border-b border-gray-100 pb-1.5"
+                                                        class="font-bold text-lg text-primary border-b border-line-subtle pb-1.5"
                                                     >
                                                         {potData.name}
                                                     </h3>
                                                     <div
-                                                        class="text-gray-700 text-sm dark:text-[#E4E4E4] leading-relaxed font-medium mt-1"
+                                                        class="text-primary text-sm leading-relaxed font-medium mt-1"
                                                         use:hyperlinkAction
                                                     >
                                                         {@html parseRichText(
@@ -2014,7 +2006,7 @@
                                     <div
                                         class="text-gray-500 text-center italic mt-10"
                                     >
-                                        {$t("global.noData") || "No Data"}
+                                        {$t("global.noData")}
                                     </div>
                                 {/if}
                             </div>
@@ -2023,7 +2015,7 @@
                                 class="flex flex-col gap-3 animate-fadeIn w-full"
                             >
                                 <h2
-                                    class="text-3xl dark:text-[#FDFDFD] font-bold text-[#21272C] drop-shadow-sm font-sdk text-left 2xl:text-right"
+                                    class="text-3xl font-bold text-primary drop-shadow-sm font-sdk text-left 2xl:text-right"
                                 >
                                     {$t("menu.guides")}
                                 </h2>
@@ -2032,29 +2024,29 @@
                                     {#if charGuide}
                                         {#if charGuide.weapons?.length > 0}
                                             <div
-                                                class="bg-white/90 backdrop-blur-md dark:bg-[#383838]/90 p-6 rounded-2xl dark:border-[#444444] shadow-xl border border-white/50 flex flex-col gap-4"
+                                                class="bg-surface/90 backdrop-blur-md p-6 rounded-2xl dark:border-line shadow-xl border border-white/50 flex flex-col gap-4"
                                             >
                                                 <h3
-                                                    class="font-bold text-lg text-[#21272C] dark:text-[#E4E4E4] border-b border-gray-100 dark:border-[#444444] pb-2"
+                                                    class="font-bold text-lg text-primary border-b border-line-subtle pb-2"
                                                 >
                                                     {$t("menu.matchingWeapon")}
                                                 </h3>
                                                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                                                     {#each charGuide.weapons as plan, idx}
                                                         {@const weaponObj = weapons[plan.id]}
-                                                        {@const isMatchSkill = skillWeapons.some((w) => w.id === plan.id)}
-                                                        {@const isMatchAttr = attrWeapons.some((w) => w.id === plan.id)}
-                                                        <div class="flex flex-col gap-3 p-3.5 rounded-xl bg-gray-150/80 dark:bg-[#2B2B2B]/80 border border-gray-200/80 dark:border-[#444444]">
-                                                            <div class="flex items-center justify-between gap-2 text-xs font-bold text-gray-500 dark:text-gray-400">
+                                                        {@const isMatchSkill = skillWeapons.some((w: any) => w.id === plan.id)}
+                                                        {@const isMatchAttr = attrWeapons.some((w: any) => w.id === plan.id)}
+                                                        <div class="flex flex-col gap-3 p-3.5 rounded-xl bg-gray-150/80 dark:bg-[#2B2B2B]/80 border border-gray-200/80 dark:border-line">
+                                                            <div class="flex items-center justify-between gap-2 text-xs font-bold text-secondary">
                                                                 <div class="flex flex-wrap items-center gap-1.5 min-w-0">
                                                                     <span class="shrink-0">{$t("guides.plan")} {idx + 1}</span>
                                                                     {#if isMatchSkill}
-                                                                        <span class="px-2 py-0.5 rounded-full bg-gray-200/80 dark:bg-[#383838] border border-gray-300/70 dark:border-[#555] text-gray-700 dark:text-gray-300 text-[10px] font-semibold">
+                                                                        <span class="px-2 py-0.5 rounded-full bg-gray-200/80 dark:bg-[#383838] border border-gray-300/70 dark:border-[#555] text-secondary text-[10px] font-semibold">
                                                                             {$t("stats.matchingSkills")}
                                                                         </span>
                                                                     {/if}
                                                                     {#if isMatchAttr}
-                                                                        <span class="px-2 py-0.5 rounded-full bg-gray-200/80 dark:bg-[#383838] border border-gray-300/70 dark:border-[#555] text-gray-700 dark:text-gray-300 text-[10px] font-semibold">
+                                                                        <span class="px-2 py-0.5 rounded-full bg-gray-200/80 dark:bg-[#383838] border border-gray-300/70 dark:border-[#555] text-secondary text-[10px] font-semibold">
                                                                             {$t("stats.matchingStats")}
                                                                         </span>
                                                                     {/if}
@@ -2063,19 +2055,19 @@
                                                             </div>
                                                             {#if weaponObj}
                                                                 <div class="flex justify-center">
-                                                                    <WeaponCard weapon={{ id: plan.id, ...weaponObj }} />
+                                                                    <WeaponCard weapon={{ ...weaponObj, id: plan.id }} />
                                                                 </div>
                                                             {/if}
                                                             {#if plan.terms?.length > 0}
                                                                 <div class="flex flex-col gap-1.5">
-                                                                    <div class="text-xs font-semibold text-gray-500 dark:text-gray-400">
+                                                                    <div class="text-xs font-semibold text-secondary">
                                                                         {$t("stats.attributes")}
                                                                     </div>
                                                                     <div class="flex flex-col gap-1.5">
                                                                         {#each plan.terms as term}
                                                                             <div class="flex items-center gap-1.5 min-w-0">
                                                                                 <Icon name="circle" class="w-2.5 h-2.5 text-[#888888] shrink-0" />
-                                                                                <span class="text-xs font-medium text-[#21272C] dark:text-[#E4E4E4] truncate">
+                                                                                <span class="text-xs font-medium text-primary truncate">
                                                                                     {$t(`skills.${term}`)}
                                                                                 </span>
                                                                             </div>
@@ -2091,9 +2083,9 @@
 
                                         {#if charGuide.equips?.length > 0}
                                             <div
-                                                class="bg-white/90 backdrop-blur-md dark:bg-[#383838]/90 p-6 rounded-2xl dark:border-[#444444] shadow-xl border border-white/50 flex flex-col gap-4"
+                                                class="bg-surface/90 backdrop-blur-md p-6 rounded-2xl dark:border-line shadow-xl border border-white/50 flex flex-col gap-4"
                                             >
-                                                <h3 class="font-bold text-lg text-[#21272C] dark:text-[#E4E4E4] border-b border-gray-100 dark:border-[#444444] pb-2">
+                                                <h3 class="font-bold text-lg text-primary border-b border-line-subtle pb-2">
                                                     {$t("pages.equipment")}
                                                 </h3>
 
@@ -2101,10 +2093,10 @@
                                                     {#each charGuide.equips as equipSet, idx}
                                                         {@const setInfo = getEquipSetSummary(equipSet)}
                                                         <div class="flex flex-col gap-2.5">
-                                                            <div class="flex items-center gap-2 text-xs font-bold text-gray-500 dark:text-gray-400">
+                                                            <div class="flex items-center gap-2 text-xs font-bold text-secondary">
                                                                 <span>{$t("guides.plan")} {idx + 1}</span>
                                                                 {#if setInfo}
-                                                                    <span class="px-2.5 py-0.5 rounded-full bg-gray-100 dark:bg-[#2B2B2B] text-[#21272C] dark:text-[#E7FF66] border border-gray-200 dark:border-[#444]">
+                                                                    <span class="px-2.5 py-0.5 rounded-full bg-surface-muted text-[#21272C] dark:text-[#E7FF66] border border-line">
                                                                         {$t(`packs.${setInfo.pack}`)} ({setInfo.count}/3)
                                                                     </span>
                                                                 {/if}
@@ -2116,8 +2108,8 @@
                                                                     {@const eqTerms = typeof slotRaw === "object" && slotRaw ? slotRaw.t || [] : []}
                                                                     {@const eqInfo = eqId ? equipment[eqId] : null}
                                                                     {#if eqId}
-                                                                        <div class="flex flex-col gap-2.5 p-3 rounded-xl bg-gray-150/80 dark:bg-[#2B2B2B]/80 border border-gray-200/80 dark:border-[#444444]">
-                                                                            <div class="flex items-center gap-1.5 text-xs font-semibold text-gray-600 dark:text-gray-300">
+                                                                        <div class="flex flex-col gap-2.5 p-3 rounded-xl bg-gray-150/80 dark:bg-[#2B2B2B]/80 border border-gray-200/80 dark:border-line">
+                                                                            <div class="flex items-center gap-1.5 text-xs font-semibold text-secondary">
                                                                                 <Icon name={equipSlotPartIcon[slotKey]} class="w-4 h-4 shrink-0" />
                                                                                 <span>{$t(equipSlotLabelKeys[slotKey])}</span>
                                                                             </div>
@@ -2128,19 +2120,19 @@
                                                                                     variant="small"
                                                                                     hideName={true}
                                                                                 />
-                                                                                <div class="text-xs font-semibold text-center text-[#21272C] dark:text-gray-100 leading-snug min-h-[2.5rem] flex items-center justify-center">
+                                                                                <div class="text-xs font-semibold text-center text-primary leading-snug min-h-[2.5rem] flex items-center justify-center">
                                                                                     {equipLocales[eqId]?.name || eqId}
                                                                                 </div>
                                                                             </div>
                                                                             {#if eqInfo?.displayAttr}
-                                                                                {@const nonDefAttrs = eqInfo.displayAttr.filter((a) => a.attrType.toLowerCase() !== "def")}
-                                                                                <div class="flex flex-col gap-2.5 pt-2 border-t border-gray-200/60 dark:border-[#444444]">
+                                                                                {@const nonDefAttrs = eqInfo.displayAttr.filter((a: any) => a.attrType.toLowerCase() !== "def")}
+                                                                                <div class="flex flex-col gap-2.5 pt-2 border-t border-gray-200/60 dark:border-line">
                                                                                     {#each nonDefAttrs as attr}
                                                                                         {@const iconName = attr.attrType.toLowerCase() === "maxhp" ? "hp" : attr.attrType.toLowerCase()}
                                                                                         {@const recTier = getEquipRecTier(attr.attrType, eqTerms, eqInfo)}
                                                                                         <div class="flex items-center justify-between gap-2 text-xs">
-                                                                                            <div class="flex items-center gap-1.5 min-w-0 text-[#21272C] dark:text-gray-200">
-                                                                                                <Icon name={iconName} class="w-3 h-3 text-gray-600 dark:text-gray-300 shrink-0" />
+                                                                                            <div class="flex items-center gap-1.5 min-w-0 text-primary">
+                                                                                                <Icon name={iconName} class="w-3 h-3 text-secondary shrink-0" />
                                                                                                 <span class="truncate">{$t(`equipSkills.${attr.attrType}`)}</span>
                                                                                             </div>
                                                                                             <div class="flex items-center gap-1 shrink-0">
@@ -2176,25 +2168,25 @@
 
                                     {#if guideCommonTeams.length > 0 || guideMonumentEntries.length > 0 || guideWarEchoEntries.length > 0}
                                         <div
-                                            class="bg-white/90 backdrop-blur-md dark:bg-[#383838]/90 p-6 rounded-2xl dark:border-[#444444] shadow-xl border border-white/50 flex flex-col gap-5"
+                                            class="bg-surface/90 backdrop-blur-md p-6 rounded-2xl dark:border-line shadow-xl border border-white/50 flex flex-col gap-5"
                                         >
-                                            <h3 class="font-bold text-lg text-[#21272C] dark:text-[#E4E4E4] border-b border-gray-100 dark:border-[#444444] pb-2">
+                                            <h3 class="font-bold text-lg text-primary border-b border-line-subtle pb-2">
                                                 {$t("leaderboard.team")}
                                             </h3>
 
                                             {#if guideCommonTeams.length > 0}
                                                 <div class="flex flex-col gap-2.5">
-                                                    <div class="sticky top-0 z-50 bg-white/95 dark:bg-[#383838]/95 backdrop-blur-md py-2.5 -mx-6 px-6 border-b border-gray-100 dark:border-[#444444] flex items-center gap-2 text-sm font-bold text-[#21272C] dark:text-[#E4E4E4]">
+                                                    <div class="sticky top-0 z-50 bg-surface/95 backdrop-blur-md py-2.5 -mx-6 px-6 border-b border-line-subtle flex items-center gap-2 text-sm font-bold text-primary">
                                                         <Icon name="operators" class="w-4 h-4 shrink-0" />
                                                         <span>{$t("guides.commonTeams")}</span>
                                                     </div>
                                                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
                                                         {#each guideCommonTeams as team}
-                                                            <div class="flex flex-wrap items-center justify-center gap-1 py-2 px-1 rounded-xl bg-gray-150/80 dark:bg-[#2B2B2B]/80 border border-gray-200/80 dark:border-[#444444]">
+                                                            <div class="flex flex-wrap items-center justify-center gap-1 py-2 px-1 rounded-xl bg-gray-150/80 dark:bg-[#2B2B2B]/80 border border-gray-200/80 dark:border-line">
                                                                 {#each team as memberId}
                                                                     <div class={memberId === matchGuideCharId ? "ring-2 ring-[#FFE145] shadow-md rounded-[6px]" : ""}>
                                                                         <OperatorCard
-                                                                            operator={{ id: memberId, ...characters[memberId] }}
+                                                                            operator={{ ...characters[memberId], id: memberId }}
                                                                             variant="small"
                                                                         />
                                                                     </div>
@@ -2206,9 +2198,9 @@
                                             {/if}
 
                                             {#if guideMonumentEntries.length > 0}
-                                                <div class="flex flex-col gap-3 {guideCommonTeams.length > 0 ? 'pt-3 border-t border-gray-100 dark:border-[#444444]' : ''}">
-                                                    <div class="sticky top-0 z-50 bg-white/95 dark:bg-[#383838]/95 backdrop-blur-md py-2.5 -mx-6 px-6 border-b border-gray-100 dark:border-[#444444] flex flex-wrap items-center justify-between gap-3">
-                                                        <div class="flex items-center gap-2 text-sm font-bold text-[#21272C] dark:text-[#E4E4E4]">
+                                                <div class="flex flex-col gap-3 {guideCommonTeams.length > 0 ? 'pt-3 border-t border-line-subtle' : ''}">
+                                                    <div class="sticky top-0 z-50 bg-surface/95 backdrop-blur-md py-2.5 -mx-6 px-6 border-b border-line-subtle flex flex-wrap items-center justify-between gap-3">
+                                                        <div class="flex items-center gap-2 text-sm font-bold text-primary">
                                                             <Icon name="monument" class="w-4 h-4 shrink-0" />
                                                             <span>{$t("leaderboard.monument")}</span>
                                                         </div>
@@ -2224,18 +2216,18 @@
                                                         <div class="flex flex-col gap-2">
                                                             <a
                                                                 href="/leaderboard?event=monument&group={entry.groupId}&stage={entry.stageId}"
-                                                                class="flex items-center gap-1.5 text-xs font-semibold text-gray-500 dark:text-gray-400 hover:text-[#21272C] dark:hover:text-[#FFE145] hover:underline w-fit transition-colors"
+                                                                class="flex items-center gap-1.5 text-xs font-semibold text-secondary hover:text-[#21272C] dark:hover:text-[#FFE145] hover:underline w-fit transition-colors"
                                                             >
                                                                 <span>{$t(`monumentStages.${entry.stageId}`)}</span>
                                                                 <Icon name="sendToLink" class="w-3.5 h-3.5 shrink-0" />
                                                             </a>
                                                             <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
                                                                 {#each entry.teams as team}
-                                                                    <div class="flex flex-wrap items-center justify-center gap-1 py-2 px-1 rounded-xl bg-gray-150/80 dark:bg-[#2B2B2B]/80 border border-gray-200/80 dark:border-[#444444]">
+                                                                    <div class="flex flex-wrap items-center justify-center gap-1 py-2 px-1 rounded-xl bg-gray-150/80 dark:bg-[#2B2B2B]/80 border border-gray-200/80 dark:border-line">
                                                                         {#each team as memberId}
                                                                             <div class={memberId === matchGuideCharId ? "ring-2 ring-[#FFE145] shadow-md rounded-[6px]" : ""}>
                                                                                 <OperatorCard
-                                                                                    operator={{ id: memberId, ...characters[memberId] }}
+                                                                                    operator={{ ...characters[memberId], id: memberId }}
                                                                                     variant="small"
                                                                                 />
                                                                             </div>
@@ -2249,9 +2241,9 @@
                                             {/if}
 
                                             {#if guideWarEchoEntries.length > 0}
-                                                <div class="flex flex-col gap-3 {(guideCommonTeams.length > 0 || guideMonumentEntries.length > 0) ? 'pt-3 border-t border-gray-100 dark:border-[#444444]' : ''}">
-                                                    <div class="sticky top-0 z-50 bg-white/95 dark:bg-[#383838]/95 backdrop-blur-md py-2.5 -mx-6 px-6 border-b border-gray-100 dark:border-[#444444] flex flex-wrap items-center justify-between gap-3">
-                                                        <div class="flex items-center gap-2 text-sm font-bold text-[#21272C] dark:text-[#E4E4E4]">
+                                                <div class="flex flex-col gap-3 {(guideCommonTeams.length > 0 || guideMonumentEntries.length > 0) ? 'pt-3 border-t border-line-subtle' : ''}">
+                                                    <div class="sticky top-0 z-50 bg-surface/95 backdrop-blur-md py-2.5 -mx-6 px-6 border-b border-line-subtle flex flex-wrap items-center justify-between gap-3">
+                                                        <div class="flex items-center gap-2 text-sm font-bold text-primary">
                                                             <Icon name="echoesOfWar" class="w-4 h-4 shrink-0" />
                                                             <span>{$t("leaderboard.echoesOfWar")}</span>
                                                         </div>
@@ -2266,18 +2258,18 @@
                                                         <div class="flex flex-col gap-2">
                                                             <a
                                                                 href="/leaderboard?event=echoesOfWar&season={entry.seasonId}&cycle={entry.weekId}&stage={entry.stageId}"
-                                                                class="flex items-center gap-1.5 text-xs font-semibold text-gray-500 dark:text-gray-400 hover:text-[#21272C] dark:hover:text-[#FFE145] hover:underline w-fit transition-colors"
+                                                                class="flex items-center gap-1.5 text-xs font-semibold text-secondary hover:text-[#21272C] dark:hover:text-[#FFE145] hover:underline w-fit transition-colors"
                                                             >
                                                                 <span>{cleanDungeonName(dungeonLocales[entry.stageId]?.name || entry.stageName)}</span>
                                                                 <Icon name="sendToLink" class="w-3.5 h-3.5 shrink-0" />
                                                             </a>
                                                             <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
                                                                 {#each entry.teams as team}
-                                                                    <div class="flex flex-wrap items-center justify-center gap-1 py-2 px-1 rounded-xl bg-gray-150/80 dark:bg-[#2B2B2B]/80 border border-gray-200/80 dark:border-[#444444]">
+                                                                    <div class="flex flex-wrap items-center justify-center gap-1 py-2 px-1 rounded-xl bg-gray-150/80 dark:bg-[#2B2B2B]/80 border border-gray-200/80 dark:border-line">
                                                                         {#each team as memberId}
                                                                             <div class={memberId === matchGuideCharId ? "ring-2 ring-[#FFE145] shadow-md rounded-[6px]" : ""}>
                                                                                 <OperatorCard
-                                                                                    operator={{ id: memberId, ...characters[memberId] }}
+                                                                                    operator={{ ...characters[memberId], id: memberId }}
                                                                                     variant="small"
                                                                                 />
                                                                             </div>
@@ -2298,7 +2290,7 @@
                                 class="flex flex-col gap-3 animate-fadeIn w-full"
                             >
                                 <h2
-                                    class="text-3xl dark:text-[#FDFDFD] font-bold text-[#21272C] drop-shadow-sm font-sdk text-left 2xl:text-right"
+                                    class="text-3xl font-bold text-primary drop-shadow-sm font-sdk text-left 2xl:text-right"
                                 >
                                     {$t("menu.artwork")}
                                 </h2>
@@ -2310,14 +2302,14 @@
                                             : 'md:grid-cols-2'} gap-6 w-full items-start justify-items-start 2xl:justify-items-end"
                                     >
                                         {#if charLocale?.arts}
-                                            {#each Object.entries(charLocale.arts) as [artKey, artData]}
+                                            {#each artEntries as [artKey, artData]}
                                             {@const realKey =
                                                 artKey === "potential6"
                                                     ? "potential5"
                                                     : artKey}
 
                                             <div
-                                                class="w-full bg-white/90 backdrop-blur-md dark:bg-[#383838]/90 group flex flex-col shadow-xl rounded-2xl overflow-hidden border border-white/50 transition-all dark:border-[#444444]"
+                                                class="w-full bg-surface/90 backdrop-blur-md group flex flex-col shadow-xl rounded-2xl overflow-hidden border border-white/50 transition-all dark:border-line"
                                             >
                                                 <div
                                                     role="button"
@@ -2361,27 +2353,27 @@
                                                 </div>
 
                                                 <div
-                                                    class="flex flex-col p-5 h-full dark:border-[#444444]"
+                                                    class="flex flex-col p-5 h-full dark:border-line"
                                                 >
                                                     <div
                                                         class="flex justify-between items-start gap-4 mb-3"
                                                     >
                                                         <h3
-                                                            class="font-bold text-xl text-[#21272C] dark:text-[#E4E4E4] leading-tight line-clamp-2"
+                                                            class="font-bold text-xl text-primary leading-tight line-clamp-2"
                                                         >
                                                             {artData.name}
                                                         </h3>
                                                     </div>
                                                     <p
-                                                        class="text-gray-600 text-sm dark:text-[#E4E4E4] leading-relaxed mb-4 flex-grow italic"
+                                                        class="text-primary text-sm leading-relaxed mb-4 flex-grow italic"
                                                     >
                                                         "{artData.description}"
                                                     </p>
                                                     <div
-                                                        class="flex items-center gap-2 mt-auto pt-3 border-t border-gray-100 dark:border-[#444444]"
+                                                        class="flex items-center gap-2 mt-auto pt-3 border-t border-line-subtle"
                                                     >
                                                         <div
-                                                            class="w-6 h-6 rounded-full bg-gray-200 flex items-center justify-center text-gray-400 dark:text-[#B7B6B3] shrink-0"
+                                                            class="w-6 h-6 rounded-full bg-gray-200 flex items-center justify-center text-muted shrink-0"
                                                         >
                                                             <Icon
                                                                 name="person"
@@ -2389,7 +2381,7 @@
                                                             />
                                                         </div>
                                                         <span
-                                                            class="text-xs font-bold text-gray-500 dark:text-[#B7B6B3]"
+                                                            class="text-xs font-bold text-secondary"
                                                         >
                                                             {artData.author}
                                                         </span>
@@ -2399,7 +2391,7 @@
                                             {/each}
                                         {/if}
                                         <div
-                                            class="w-full bg-white/90 backdrop-blur-md dark:bg-[#383838]/90 group flex flex-col shadow-xl rounded-2xl overflow-hidden border border-white/50 transition-all dark:border-[#444444]"
+                                            class="w-full bg-surface/90 backdrop-blur-md group flex flex-col shadow-xl rounded-2xl overflow-hidden border border-white/50 transition-all dark:border-line"
                                         >
                                             <div
                                                 role="button"
@@ -2437,25 +2429,25 @@
                                             </div>
 
                                             <div
-                                                class="flex flex-col p-5 h-full dark:border-[#444444]"
+                                                class="flex flex-col p-5 h-full dark:border-line"
                                             >
                                                 <div
                                                     class="flex justify-between items-start gap-4 mb-3"
                                                 >
                                                     <h3
-                                                        class="font-bold text-xl text-[#21272C] dark:text-[#E4E4E4] leading-tight line-clamp-2"
+                                                        class="font-bold text-xl text-primary leading-tight line-clamp-2"
                                                     >
                                                         Splash Art
                                                     </h3>
                                                 </div>
                                                 <p
-                                                    class="text-gray-600 text-sm dark:text-[#E4E4E4] leading-relaxed mb-4 flex-grow italic"
+                                                    class="text-primary text-sm leading-relaxed mb-4 flex-grow italic"
                                                 ></p>
                                                 <div
-                                                    class="flex items-center gap-2 mt-auto pt-3 border-t border-gray-100 dark:border-[#444444]"
+                                                    class="flex items-center gap-2 mt-auto pt-3 border-t border-line-subtle"
                                                 >
                                                     <div
-                                                        class="w-6 h-6 rounded-full bg-gray-200 flex items-center justify-center text-gray-400 dark:text-[#B7B6B3] shrink-0"
+                                                        class="w-6 h-6 rounded-full bg-gray-200 flex items-center justify-center text-muted shrink-0"
                                                     >
                                                         <Icon
                                                             name="person"
@@ -2463,7 +2455,7 @@
                                                         />
                                                     </div>
                                                     <span
-                                                        class="text-xs font-bold text-gray-500 dark:text-[#B7B6B3]"
+                                                        class="text-xs font-bold text-secondary"
                                                     >
                                                         Official
                                                     </span>
@@ -2477,13 +2469,13 @@
                                     <div
                                         class="{isForesight
                                             ? 'grid grid-cols-2 gap-4'
-                                            : 'columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-6 [column-fill:_balance]'} pt-3 border-t border-gray-200/50 dark:border-[#444444]/50 w-full"
+                                            : 'columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-6 [column-fill:_balance]'} pt-3 border-t border-line/50 w-full"
                                     >
                                         {#each extraArts as art (art.id)}
                                             <div
                                                 class="break-inside-avoid {isForesight
                                                     ? 'mb-0 h-full'
-                                                    : 'mb-6'} w-full bg-white/90 backdrop-blur-md dark:bg-[#383838]/90 group flex flex-col shadow-xl rounded-2xl overflow-hidden border border-white/50 transition-all dark:border-[#444444]"
+                                                    : 'mb-6'} w-full bg-surface/90 backdrop-blur-md group flex flex-col shadow-xl rounded-2xl overflow-hidden border border-white/50 transition-all dark:border-line"
                                             >
                                                 <div
                                                     role="button"
@@ -2531,7 +2523,7 @@
                                 class="flex flex-col gap-3 animate-fadeIn w-full relative"
                             >
                                 <h2
-                                    class="text-3xl dark:text-[#FDFDFD] font-bold text-[#21272C] drop-shadow-sm font-sdk text-left 2xl:text-right"
+                                    class="text-3xl font-bold text-primary drop-shadow-sm font-sdk text-left 2xl:text-right"
                                 >
                                     {$t("menu.audio")}
                                 </h2>
@@ -2546,7 +2538,7 @@
                                             class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer {selectedAudioLang ===
                                             langOption.id
                                                 ? 'bg-[#FFD800] text-black shadow-sm'
-                                                : 'text-gray-600 dark:text-gray-300 hover:text-black dark:hover:text-white hover:bg-gray-100 dark:hover:bg-[#383838]'}"
+                                                : 'text-secondary hover:text-black dark:hover:text-white hover:bg-surface-hover'}"
                                         >
                                             {langOption.label}
                                         </button>
@@ -2562,7 +2554,7 @@
                                                 currentPlayingVoId ===
                                                 line.voId}
                                             <div
-                                                class="bg-white/90 backdrop-blur-md dark:bg-[#383838]/90 p-5 rounded-2xl dark:border-[#444444] shadow-xl border flex items-start gap-4 transition-all hover:border-gray-300 dark:hover:border-[#555] {isPlaying
+                                                class="bg-surface/90 backdrop-blur-md p-5 rounded-2xl dark:border-line shadow-xl border flex items-start gap-4 transition-all hover:border-gray-300 dark:hover:border-[#555] {isPlaying
                                                     ? 'border-[#FFD800] dark:border-[#FFD800] ring-1 ring-[#FFD800]'
                                                     : 'border-white/50'}"
                                             >
@@ -2577,7 +2569,7 @@
                                                                 )}
                                                             class="w-10 h-10 rounded-xl flex items-center justify-center transition-all cursor-pointer shadow-sm {isPlaying
                                                                 ? 'bg-[#FFD800] text-black scale-105'
-                                                                : 'bg-gray-200 dark:bg-[#444] text-gray-700 dark:text-gray-200 hover:bg-[#FFD800] hover:text-black dark:hover:bg-[#FFD800] dark:hover:text-black'}"
+                                                                : 'bg-surface-hover text-primary hover:bg-[#FFD800] hover:text-black dark:hover:bg-[#FFD800] dark:hover:text-black'}"
                                                             title={isPlaying
                                                                 ? "Pause"
                                                                 : "Play"}
@@ -2604,7 +2596,7 @@
                                                                 downloadAudio(
                                                                     line.voId,
                                                                 )}
-                                                            class="w-9 h-9 rounded-xl flex items-center justify-center transition-all cursor-pointer text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-black bg-gray-200/60 dark:bg-[#444]/60 hover:bg-[#FFD800] hover:text-black dark:hover:bg-[#FFD800] dark:hover:text-black"
+                                                            class="w-9 h-9 rounded-xl flex items-center justify-center transition-all cursor-pointer text-secondary hover:text-black dark:hover:text-black bg-gray-200/60 dark:bg-[#444]/60 hover:bg-[#FFD800] hover:text-black dark:hover:bg-[#FFD800] dark:hover:text-black"
                                                             title="Download Audio"
                                                         >
                                                             <Icon
@@ -2620,14 +2612,14 @@
                                                 >
                                                     {#if line.title}
                                                         <div
-                                                            class="font-bold text-[#21272C] dark:text-[#E4E4E4] font-sdk border-b border-gray-100 dark:border-[#444444] pb-1.5"
+                                                            class="font-bold text-primary font-sdk border-b border-line-subtle pb-1.5"
                                                         >
                                                             {line.title}
                                                         </div>
                                                     {/if}
                                                     {#if line.text}
                                                         <div
-                                                            class="text-gray-700 dark:text-[#E4E4E4] whitespace-pre-wrap text-sm leading-relaxed font-medium"
+                                                            class="text-primary whitespace-pre-wrap text-sm leading-relaxed font-medium"
                                                             use:hyperlinkAction
                                                         >
                                                             {@html parseRichText(
@@ -2664,14 +2656,14 @@
                                 {#if prevTab}
                                     <button
                                         on:click={() => switchTab(prevTab.id, true)}
-                                        class="flex items-center gap-2 px-4 py-3 bg-white/90 backdrop-blur-md dark:bg-[#383838]/90 rounded-2xl shadow-sm border border-white/50 dark:border-[#444444] active:scale-95 transition-all group max-w-full"
+                                        class="flex items-center gap-2 px-4 py-3 bg-surface/90 backdrop-blur-md rounded-2xl shadow-sm border border-white/50 dark:border-line active:scale-95 transition-all group max-w-full"
                                     >
                                         <Icon
                                             name="arrowLeft"
                                             class="w-5 h-5 shrink-0 text-gray-400"
                                         />
                                         <span
-                                            class="font-bold text-sm text-[#21272C] dark:text-[#E4E4E4] truncate"
+                                            class="font-bold text-sm text-primary truncate"
                                             >{$t(prevTab.label) ||
                                                 prevTab.id}</span
                                         >
@@ -2685,10 +2677,10 @@
                                 {#if nextTab}
                                     <button
                                         on:click={() => switchTab(nextTab.id, true)}
-                                        class="flex items-center justify-end gap-2 px-4 py-3 bg-white/90 backdrop-blur-md dark:bg-[#383838]/90 rounded-2xl shadow-sm border border-white/50 dark:border-[#444444] active:scale-95 transition-all group max-w-full"
+                                        class="flex items-center justify-end gap-2 px-4 py-3 bg-surface/90 backdrop-blur-md rounded-2xl shadow-sm border border-white/50 dark:border-line active:scale-95 transition-all group max-w-full"
                                     >
                                         <span
-                                            class="font-bold text-sm text-[#21272C] dark:text-[#E4E4E4] truncate"
+                                            class="font-bold text-sm text-primary truncate"
                                             >{$t(nextTab.label) ||
                                                 nextTab.id}</span
                                         >
@@ -2708,27 +2700,27 @@
 
     <TableModal
         bind:isOpen={showStatsTable}
-        title={$t("stats.attributesTable") || "Attributes Table"}
+        title={$t("stats.attributesTable")}
         {isTableCopied}
         maxWidthClass="max-w-4xl"
         on:copy={copyStatsTable}
     >
         <table class="w-full text-center border-collapse">
             <thead
-                class="bg-gray-50 dark:bg-[#383838] font-bold sticky top-0 shadow-sm text-sm text-gray-600 dark:text-[#E4E4E4]"
+                class="bg-surface-header font-bold sticky top-0 shadow-sm text-sm text-secondary"
             >
                 <tr>
                     <th
-                        class="py-3 px-2 border-b text-gray-600 dark:text-[#E4E4E4] dark:border-[#444]"
-                        >{$t("stats.level") || "Level"}</th
+                        class="py-3 px-2 border-b text-primary dark:border-[#444]"
+                        >{$t("stats.level")}</th
                     >
                     <th
-                        class="py-3 px-2 border-b text-gray-600 dark:text-[#E4E4E4] dark:border-[#444]"
-                        >{$t("stats.baseHp") || "Base HP"}</th
+                        class="py-3 px-2 border-b text-primary dark:border-[#444]"
+                        >{$t("stats.baseHp")}</th
                     >
                     <th
-                        class="py-3 px-2 border-b text-gray-600 dark:text-[#E4E4E4] dark:border-[#444]"
-                        >{$t("stats.baseAtk") || "Base ATK"}</th
+                        class="py-3 px-2 border-b text-primary dark:border-[#444]"
+                        >{$t("stats.baseAtk")}</th
                     >
 
                     {#each ["str", "agi", "int", "will"] as attr}
@@ -2754,7 +2746,7 @@
                                             : ''} {isSec
                                             ? 'bg-[#3B3B3B] dark:bg-[#323232] text-white shadow-sm'
                                             : ''} {!isMain && !isSec
-                                            ? 'text-gray-600 dark:text-[#E4E4E4]'
+                                            ? 'text-secondary'
                                             : ''}"
                                     >
                                         {$t(`stats.${attr}`) || attr}
@@ -2769,33 +2761,33 @@
                 {#each Array(90) as _, i}
                     {@const lvl = i + 1}
                     <tr
-                        class="hover:bg-gray-100 dark:hover:bg-[#3d3d3d] transition-colors border-b border-gray-100 dark:border-[#333] even:bg-gray-50/50 dark:even:bg-[#383838]/50"
+                        class="hover:bg-surface-hover transition-colors even:bg-surface-input/50"
                     >
-                        <td class="py-2 px-4 text-gray-500 dark:text-gray-400"
+                        <td class="py-2 px-4 text-secondary"
                             >{lvl}</td
                         >
                         <td
-                            class="py-2 px-4 font-bold text-[#21272C] dark:text-white"
+                            class="py-2 px-4 font-bold text-primary"
                             >{calculateStat(charStats.hp, lvl)}</td
                         >
                         <td
-                            class="py-2 px-4 font-bold text-[#21272C] dark:text-white"
+                            class="py-2 px-4 font-bold text-primary"
                             >{calculateStat(charStats.atk, lvl)}</td
                         >
                         <td
-                            class="py-2 px-4 font-bold text-[#21272C] dark:text-white"
+                            class="py-2 px-4 font-bold text-primary"
                             >{calculateStat(charStats.attributes.str, lvl)}</td
                         >
                         <td
-                            class="py-2 px-4 font-bold text-[#21272C] dark:text-white"
+                            class="py-2 px-4 font-bold text-primary"
                             >{calculateStat(charStats.attributes.agi, lvl)}</td
                         >
                         <td
-                            class="py-2 px-4 font-bold text-[#21272C] dark:text-white"
+                            class="py-2 px-4 font-bold text-primary"
                             >{calculateStat(charStats.attributes.int, lvl)}</td
                         >
                         <td
-                            class="py-2 px-4 font-bold text-[#21272C] dark:text-white"
+                            class="py-2 px-4 font-bold text-primary"
                             >{calculateStat(charStats.attributes.will, lvl)}</td
                         >
                     </tr>
@@ -2832,5 +2824,12 @@
             black 80%,
             transparent 100%
         );
+    }
+    :global(.oled) .bio-val {
+        background-color: #101010;
+        color: #f5f5f5;
+    }
+    :global(.oled) .bio-cv-key {
+        color: #a8a8a8;
     }
 </style>

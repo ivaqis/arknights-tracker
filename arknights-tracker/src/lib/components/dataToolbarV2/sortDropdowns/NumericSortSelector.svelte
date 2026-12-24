@@ -11,7 +11,7 @@
 </script>
 
 <button
-    class="flex flex-row justify-between gap-2 px-2 min-w-full rounded-md h-8 bg-gray-300 dark:bg-[#2a2a2a] border border-gray-400 dark:border-[#444444]"
+    class="flex flex-row justify-between gap-2 px-2 min-w-full rounded-md h-8 bg-surface-alt border border-line"
     on:click={switchDirection}
 >
 

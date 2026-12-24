@@ -533,7 +533,8 @@
   },
   "common": {
     "copy": "نسخ",
-    "copied": "تم النسخ!"
+    "copied": "تم النسخ!",
+    "remove": "Remove"
   },
   "global": {
     "title": "الإحصائيات العالمية",
@@ -713,7 +714,8 @@
     "donate": {
       "title": "ادعم Goyfield",
       "description": "شكراً لاستخدامك Goyfield.moe! لا تتوقع منشورات مني على Boosty و Patreon، لكن دعمك سيساعد في دفع تكاليف الخوادم ويسمح للمشروع بالبقاء."
-    }
+    },
+    "oledTheme": "سمة OLED"
   },
   "home": {
     "promocodes": "رموز ترويجية",
@@ -798,7 +800,9 @@
     "addAttr1": "إضافة السمة 1",
     "addCustomWeapon": "إضافة سلاح مخصص",
     "editCustomWeapon": "تعديل سلاح مخصص",
-    "attrAlreadySelected": "سيتم زراعتها في نفس الوقت:"
+    "attrAlreadySelected": "سيتم زراعتها في نفس الوقت:",
+    "optimizerResults": "Optimization Results",
+    "suitableWeapons": "Suitable Weapons"
   },
   "packs": {
     "none": "بدون مجموعة"

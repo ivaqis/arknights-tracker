@@ -74,7 +74,7 @@ export function getBaseSkillLocale(opId: string, skillName: string, t: (key: str
 
     if (filterKey.startsWith("moodDropHour_")) {
         const roomKey = filterKey.substring("moodDropHour_".length);
-        const moodDropText = t("baseSkillsFilters.moodDropHour") || "Падение настроения";
+        const moodDropText = t("baseSkillsFilters.moodDropHour");
         const roomText = t(`baseSkillsPositions.${roomKey}`) || roomKey;
 
         return `${moodDropText} (${roomText})`;

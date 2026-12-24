@@ -533,7 +533,8 @@
   },
   "common": {
     "copy": "Көшіру",
-    "copied": "Көшірілді!"
+    "copied": "Көшірілді!",
+    "remove": "Remove"
   },
   "global": {
     "title": "Жаһандық статистика",
@@ -713,7 +714,8 @@
     "donate": {
       "title": "Goyfield-ке қолдау көрсету",
       "description": "Goyfield.moe сайтын пайдаланғаныңыз үшін рақмет! Менен Boosty және Patreon-да жазбалар күтпеңіз, бірақ сіздің қолдауыңыз серверлерді төлеуге және жобаның өмір сүруіне көмектеседі."
-    }
+    },
+    "oledTheme": "OLED тақырыбы"
   },
   "home": {
     "promocodes": "Промокодтар",
@@ -798,7 +800,9 @@
     "addAttr1": "1-атрибут қосу",
     "addCustomWeapon": "Кастомды қару қосу",
     "editCustomWeapon": "Кастомды қаруды өңдеу",
-    "attrAlreadySelected": "Бір уақытта фармдалады:"
+    "attrAlreadySelected": "Бір уақытта фармдалады:",
+    "optimizerResults": "Optimization Results",
+    "suitableWeapons": "Suitable Weapons"
   },
   "packs": {
     "none": "Жинақсыз"

@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
     import { t } from "$lib/i18n";
     import Icon from "$lib/components/Icon.svelte";
     import Image from "$lib/components/Image.svelte";
@@ -8,37 +8,37 @@
     import { formatDuration } from "$lib/utils/timeUtils";
     import { getRankTagStyle } from "$lib/utils/colorUtils";
 
-    export let index = 1;
+    export let index: number | null | undefined = 1;
     export let title = "";
-    export let run = null;
-    export let stars = null;
+    export let run: any = null;
+    export let stars: any[] | null = null;
     export let hasBackground = false;
     export let leaderboardUrl = "";
     export let hasVideo = false;
-    export let onClick = null;
+    export let onClick: (() => void) | null = null;
 
     $: showVideoIndicator = hasVideo || !!run?.videoUrl;
     $: isClickable = !!onClick && showVideoIndicator;
 
-    function getOperatorName(opData) {
+    function getOperatorName(opData: any) {
         if (!opData) return "";
         const key = `characters.${opData.id}`;
         const trans = $t(key);
         return trans !== key ? trans : opData.name;
     }
 
-    const rankTagStyle = (rank) => getRankTagStyle(rank, false);
+    const rankTagStyle = (rank: any) => getRankTagStyle(rank, false);
 </script>
 
 <!-- svelte-ignore a11y-click-events-have-key-events -->
 <!-- svelte-ignore a11y-no-static-element-interactions -->
 <div
-    on:click={() => isClickable && onClick()}
+    on:click={() => isClickable && onClick?.()}
     class="flex items-center justify-between gap-3 p-3 sm:p-3.5 rounded-xl backdrop-blur-xl border transition-all {!hasBackground ? 'bg-gray-50/70 dark:bg-white/5 border-gray-200 dark:border-white/5' : 'bg-black/20 border-white/10'} {isClickable ? 'cursor-pointer hover:border-[#FFE145]/60 dark:hover:border-[#FFE145]/50 hover:bg-gray-100/80 dark:hover:bg-white/10' : ''}"
 >
     <div class="flex items-center gap-2 sm:gap-3 min-w-0">
         {#if index !== undefined && index !== null}
-            <span class="w-6 sm:w-8 text-center text-xl sm:text-2xl font-bold font-nums text-gray-900 dark:text-white shrink-0">
+            <span class="w-6 sm:w-8 text-center text-xl sm:text-2xl font-bold font-nums text-primary shrink-0">
                 {index}
             </span>
             <div class="h-8 w-[1px] bg-gray-200/20 dark:bg-white/10 shrink-0"></div>
@@ -46,7 +46,7 @@
 
         <div class="flex flex-col min-w-0 justify-center gap-1">
             <div class="flex items-center gap-1.5 min-w-0">
-                <span class="font-bold text-xs sm:text-sm text-gray-900 dark:text-white truncate">
+                <span class="font-bold text-xs sm:text-sm text-primary truncate">
                     {title}
                 </span>
                 {#if stars && Array.isArray(stars)}
@@ -55,7 +55,7 @@
                             {#if star === 'yellow'}
                                 <Icon name="echoStarCompl" class="w-3.5 h-3.5 shrink-0" />
                             {:else if star === 'white'}
-                                <Icon name="echoStarWhite" class="w-3.5 h-3.5 shrink-0 text-gray-900 dark:text-white" />
+                                <Icon name="echoStarWhite" class="w-3.5 h-3.5 shrink-0 text-primary" />
                             {:else}
                                 <Icon name="echoStar" class="w-3.5 h-3.5 shrink-0 text-gray-300 dark:text-white/40" />
                             {/if}
@@ -116,7 +116,7 @@
                     {@const charPot = char.potential ?? char.potentialLevel ?? 0}
                     <Tooltip text={`${getOperatorName(opData)} (LV. ${char.level || 1} • P${charPot})`}>
                         <div class="relative shrink-0">
-                            <div class="w-8 h-10 sm:w-9 sm:h-11 -skew-x-12 overflow-hidden rounded-[3px] border border-gray-200 dark:border-white/15 bg-gray-100 dark:bg-white/5 relative shrink-0">
+                            <div class="w-8 h-10 sm:w-9 sm:h-11 -skew-x-12 overflow-hidden rounded-[3px] border border-line bg-surface-muted relative shrink-0">
                                 <div class="w-full h-full skew-x-12 scale-125">
                                     <Image
                                         id={opData.id}
@@ -138,12 +138,12 @@
                 {/each}
                 {#if run.chars.length < 4}
                     {#each Array(4 - run.chars.length) as _}
-                        <div class="w-8 h-10 sm:w-9 sm:h-11 -skew-x-12 rounded-[3px] border border-gray-200 dark:border-white/10 bg-gray-100/50 dark:bg-white/5 shrink-0"></div>
+                        <div class="w-8 h-10 sm:w-9 sm:h-11 -skew-x-12 rounded-[3px] border border-line bg-gray-100/50 dark:bg-white/5 shrink-0"></div>
                     {/each}
                 {/if}
             {:else}
                 {#each [0, 1, 2, 3] as _}
-                    <div class="w-8 h-10 sm:w-9 sm:h-11 -skew-x-12 rounded-[3px] border border-gray-200 dark:border-white/10 bg-gray-100/50 dark:bg-white/5 shrink-0"></div>
+                    <div class="w-8 h-10 sm:w-9 sm:h-11 -skew-x-12 rounded-[3px] border border-line bg-gray-100/50 dark:bg-white/5 shrink-0"></div>
                 {/each}
             {/if}
         </div>

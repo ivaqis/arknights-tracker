@@ -1,9 +1,9 @@
-<script module>
+<script lang="ts" module>
     import { writable } from "svelte/store";
     const selectedVersionStore = writable("");
 </script>
 
-<script>
+<script lang="ts">
     import { t } from "$lib/i18n";
     import { currentLocale, normalizeLocale } from "$lib/stores/locale";
     import { changelogData } from "$lib/data/versions";
@@ -37,7 +37,7 @@
             b.value.localeCompare(a.value, undefined, { numeric: true }),
         );
 
-    let bannerForModal = null;
+    let bannerForModal: any = null;
 
     $: urlVersion = $page.url.searchParams.get("version");
     $: if (urlVersion && changelogData.some((v) => v.version === urlVersion)) {
@@ -53,9 +53,9 @@
     const achievementLocaleModules = import.meta.glob(
         '/src/lib/locales/*/achievements.json'
     );
-    let achievementsLocaleData = {};
+    let achievementsLocaleData: Record<string, any> = {};
 
-    async function loadAchievementsLocale(localeCode) {
+    async function loadAchievementsLocale(localeCode: string) {
         let safeLang = (localeCode || 'ru').toLowerCase().replace('-', '');
         if (safeLang.startsWith('en')) safeLang = 'en';
         else if (safeLang.startsWith('ru')) safeLang = 'ru';
@@ -66,7 +66,7 @@
         const loader = achievementLocaleModules[path] || achievementLocaleModules[fallbackPath];
         if (loader) {
             try {
-                const mod = await loader();
+                const mod = await loader() as any;
                 achievementsLocaleData = mod.default || mod;
             } catch (e) {
                 console.error('Failed to load achievements locale', e);
@@ -77,9 +77,9 @@
     const itemLocaleModules = import.meta.glob(
         '/src/lib/locales/*/items.json',
     );
-    let itemsLocaleData = {};
+    let itemsLocaleData: Record<string, any> = {};
 
-    async function loadItemsLocale(localeCode) {
+    async function loadItemsLocale(localeCode: string) {
         let safeLang = (localeCode || 'ru').toLowerCase().replace('-', '');
         if (safeLang.startsWith('en')) safeLang = 'en';
         else if (safeLang.startsWith('ru')) safeLang = 'ru';
@@ -90,7 +90,7 @@
         const loader = itemLocaleModules[path] || itemLocaleModules[fallbackPath];
         if (loader) {
             try {
-                const mod = await loader();
+                const mod = await loader() as any;
                 itemsLocaleData = mod.default || mod;
             } catch (e) {
                 console.error('Failed to load items locale', e);
@@ -114,27 +114,27 @@
         items: [],
     };
 
-    $: displayCharacters = (currentVersionData.characters || []).map((id) => ({
-        id,
+    $: displayCharacters = (currentVersionData.characters || []).map((id: string) => ({
         ...characters[id],
-    }));
-
-    $: displayWeapons = (currentVersionData.weapons || []).map((id) => ({
         id,
-        ...weapons[id],
     }));
 
-    $: displayEquipment = (currentVersionData.equipment || []).map((id) => ({
+    $: displayWeapons = (currentVersionData.weapons || []).map((id: string) => ({
+        ...weapons[id],
+        id,
+    }));
+
+    $: displayEquipment = (currentVersionData.equipment || []).map((id: string) => ({
         id,
         ...equipment[id],
     }));
 
-    $: displayEnemies = (currentVersionData.enemies || []).map((id) => ({
+    $: displayEnemies = (currentVersionData.enemies || []).map((id: string) => ({
         id,
         ...enemies[id],
     }));
 
-    const achCategoryIcons = {
+    const achCategoryIcons: Record<string, string> = {
         achv_type_quest: "achQuest",
         achv_type_battle: "achBattle",
         achv_type_adventure: "achAdventure",
@@ -146,10 +146,10 @@
     };
 
     $: displayAchievements = (currentVersionData.achievements || [])
-        .map((id) => achievements[id])
+        .map((id: string) => achievements[id])
         .filter(Boolean);
 
-    $: achievementsByType = displayAchievements.reduce((acc, ach) => {
+    $: achievementsByType = displayAchievements.reduce((acc: Record<string, any[]>, ach: any) => {
         const typeKey = ach.type || "achv_type_other";
         if (!acc[typeKey]) acc[typeKey] = [];
         acc[typeKey].push(ach);
@@ -163,11 +163,11 @@
     );
 
     $: displayItems = (currentVersionData.items || [])
-        .map((id) => itemStorage.byId.get(id))
-        .filter((it) => it !== null && it !== undefined)
-        .sort((a, b) => (b.rarity || 1) - (a.rarity || 1));
+        .map((id: string) => itemStorage.byId.get(id))
+        .filter((it: any) => it !== null && it !== undefined)
+        .sort((a: any, b: any) => (b.rarity || 1) - (a.rarity || 1));
 
-    $: itemsByCategory = displayItems.reduce((acc, item) => {
+    $: itemsByCategory = displayItems.reduce((acc: Record<string, any[]>, item: any) => {
         const category =
             itemsLocaleData[item.id]?.type ||
             (item.groupId
@@ -200,7 +200,7 @@
 
     $: displayEvents = rawEvents.filter((ev) => ev.version === $selectedVersionStore);
 
-    $: eventsByType = displayEvents.reduce((acc, ev) => {
+    $: eventsByType = displayEvents.reduce((acc: Record<string, any[]>, ev: any) => {
         const type = ev.type || "other";
         if (!acc[type]) acc[type] = [];
         acc[type].push(ev);
@@ -251,7 +251,7 @@
                 : "Протопропуск",
     };
 
-    const typeIcons = {
+    const typeIcons: Record<string, string> = {
         signIn: "signIn",
         inGame: "clock",
         inGamePermanent: "permanent",
@@ -260,7 +260,7 @@
         protoPass: "protoPass",
     };
 
-    $: equipmentByPack = displayEquipment.reduce((acc, eq) => {
+    $: equipmentByPack = displayEquipment.reduce((acc: Record<string, any[]>, eq: any) => {
         const packName = eq.pack || "none";
         if (!acc[packName]) acc[packName] = [];
         acc[packName].push(eq);
@@ -280,7 +280,7 @@
         { id: "achievements", label: $t("pages.achievements"), count: displayAchievements.length },
     ].filter((s) => s.count > 0);
 
-    let selectedSections = [];
+    let selectedSections: string[] = [];
     let isAllSectionsSelected = true;
 
     $: {
@@ -298,13 +298,14 @@
         }
     }
 
-    function handleSectionsChange(next) {
+    function handleSectionsChange(next: (string | number)[]) {
+        const strNext = next.map(String);
         const allIds = availableSections.map((s) => s.id);
-        isAllSectionsSelected = next.length === allIds.length;
-        selectedSections = next;
+        isAllSectionsSelected = strNext.length === allIds.length;
+        selectedSections = strNext;
     }
 
-    function formatBannerDate(dateStr, loc) {
+    function formatBannerDate(dateStr: string, loc: string) {
         if (!dateStr) return "";
         try {
             const onlyDate = dateStr.split(" ")[0];
@@ -343,7 +344,7 @@
     <div class="flex flex-col gap-3 mb-6 font-sdk">
         <div class="flex items-baseline flex-wrap gap-2 md:gap-3">
             <h1
-                class="text-3xl md:text-5xl tracking-wide text-[#21272C] dark:text-[#FDFDFD]"
+                class="text-3xl md:text-5xl tracking-wide text-primary"
             >
                 {$t("pages.changelog")}
             </h1>
@@ -373,7 +374,7 @@
         {#if displayBanners.length > 0 && selectedSections.includes("banners")}
             <div class="flex flex-col gap-3 animate-fadeIn">
                 <h3
-                    class="text-2xl font-bold text-[#21272C] dark:text-[#E4E4E4] font-sdk flex items-center gap-2"
+                    class="text-2xl font-bold text-primary font-sdk flex items-center gap-2"
                 >
                     {$t("systemNames.banners")}
                 </h3>
@@ -386,7 +387,7 @@
                             <div
                                 role="button"
                                 tabindex="0"
-                                class="relative w-full aspect-[16/9] hover:outline-white hover:dark:outline-white transition-all duration-200 hover:outline-2 bg-gray-200 dark:bg-[#1E1E1E] rounded-lg overflow-hidden shadow-sm group cursor-pointer outline-none focus:ring-2 focus:ring-[#FACC15] select-none hover:shadow-md"
+                                class="relative w-full aspect-[16/9] hover:outline-white hover:dark:outline-white transition-all duration-200 hover:outline-2 bg-surface-muted rounded-lg overflow-hidden shadow-sm group cursor-pointer outline-none focus:ring-2 focus:ring-[#FACC15] select-none hover:shadow-md"
                                 on:click={() => (bannerForModal = banner)}
                                 on:keydown={(e) =>
                                     (e.key === "Enter" || e.key === " ") &&
@@ -417,7 +418,7 @@
 
                             <div class="px-0.5 flex flex-col">
                                 <h4
-                                    class="font-bold font-sdk text-[#21272C] dark:text-[#FDFDFD] text-xs leading-tight line-clamp-2"
+                                    class="font-bold font-sdk text-primary text-xs leading-tight line-clamp-2"
                                 >
                                     {$t(`banners.${banner.id}`) !==
                                     `banners.${banner.id}`
@@ -426,7 +427,7 @@
                                 </h4>
                                 {#if banner.startTime}
                                     <div
-                                        class="text-[9px] font-nums font-medium text-gray-500 dark:text-[#B7B6B3] truncate mt-0.5"
+                                        class="text-[9px] font-nums font-medium text-secondary truncate mt-0.5"
                                     >
                                         {formatBannerDate(
                                             banner.startTime,
@@ -449,7 +450,7 @@
         {#if displayCharacters.length > 0 && selectedSections.includes("characters")}
             <div class="flex flex-col gap-4 animate-fadeIn">
                 <h3
-                    class="text-2xl font-bold text-[#21272C] dark:text-[#E4E4E4] font-sdk flex items-center gap-2"
+                    class="text-2xl font-bold text-primary font-sdk flex items-center gap-2"
                 >
                     {$t("pages.operators")}
                 </h3>
@@ -469,7 +470,7 @@
         {#if displayWeapons.length > 0 && selectedSections.includes("weapons")}
             <div class="flex flex-col gap-4 animate-fadeIn">
                 <h3
-                    class="text-2xl font-bold text-[#21272C] dark:text-[#E4E4E4] font-sdk flex items-center gap-2 mt-4"
+                    class="text-2xl font-bold text-primary font-sdk flex items-center gap-2 mt-4"
                 >
                     {$t("pages.weapons")}
                 </h3>
@@ -489,7 +490,7 @@
         {#if displayEquipment.length > 0 && selectedSections.includes("equipment")}
             <div class="flex flex-col gap-4 animate-fadeIn">
                 <h3
-                    class="text-2xl font-bold text-[#21272C] dark:text-[#E4E4E4] font-sdk flex items-center gap-2 mt-4"
+                    class="text-2xl font-bold text-primary font-sdk flex items-center gap-2 mt-4"
                 >
                     {$t("pages.equipment")}
                 </h3>
@@ -498,7 +499,7 @@
                     {#each packKeys as packName (packName)}
                         <div class="flex flex-col gap-2" style="content-visibility: auto; contain-intrinsic-size: auto 220px;">
                             <h4
-                                class="text-lg font-bold text-gray-600 dark:text-[#B7B6B3] font-sdk"
+                                class="text-lg font-bold text-secondary font-sdk"
                             >
                                 {$t(`packs.${packName}`) || packName}
                             </h4>
@@ -527,7 +528,7 @@
         {#if displayEnemies.length > 0 && selectedSections.includes("enemies")}
             <div class="flex flex-col gap-4 animate-fadeIn" style="content-visibility: auto; contain-intrinsic-size: auto 320px;">
                 <h3
-                    class="text-2xl font-bold text-[#21272C] dark:text-[#E4E4E4] font-sdk flex items-center gap-2 mt-4"
+                    class="text-2xl font-bold text-primary font-sdk flex items-center gap-2 mt-4"
                 >
                     {$t("pages.enemies")}
                 </h3>
@@ -547,7 +548,7 @@
         {#if displayItems.length > 0 && selectedSections.includes("items")}
             <div class="flex flex-col gap-4 animate-fadeIn">
                 <h3
-                    class="text-2xl font-bold text-[#21272C] dark:text-[#E4E4E4] font-sdk flex items-center gap-2 mt-4"
+                    class="text-2xl font-bold text-primary font-sdk flex items-center gap-2 mt-4"
                 >
                     {$t("pages.items")}
                 </h3>
@@ -556,7 +557,7 @@
                     {#each sortedItemCategories as category (category)}
                         <div class="flex flex-col gap-2" style="content-visibility: auto; contain-intrinsic-size: auto 260px;">
                             <h4
-                                class="text-lg font-bold text-gray-600 dark:text-[#B7B6B3] font-sdk"
+                                class="text-lg font-bold text-secondary font-sdk"
                             >
                                 {category}
                             </h4>
@@ -588,7 +589,7 @@
         {#if displayEvents.length > 0 && selectedSections.includes("events")}
             <div class="flex flex-col gap-6 animate-fadeIn mt-4">
                 <h3
-                    class="text-2xl font-bold text-[#21272C] dark:text-[#E4E4E4] font-sdk flex items-center gap-2"
+                    class="text-2xl font-bold text-primary font-sdk flex items-center gap-2"
                 >
                     {$t("sidebar.events")}
                 </h3>
@@ -597,12 +598,12 @@
                     {#each sortedEventTypes as type (type)}
                         <div class="flex flex-col gap-2" style="content-visibility: auto; contain-intrinsic-size: auto 240px;">
                             <h4
-                                class="text-lg font-bold text-gray-600 dark:text-[#B7B6B3] font-sdk pb-1 border-b border-gray-300 dark:border-[#3b3b3b] flex items-center gap-2"
+                                class="text-lg font-bold text-secondary font-sdk pb-1 border-b border-gray-300 dark:border-[#3b3b3b] flex items-center gap-2"
                             >
                                 {#if typeIcons[type]}
                                     <Icon name={typeIcons[type]} class="w-5 h-5 opacity-80 text-current" />
                                 {/if}
-                                <span>{eventTypeLabels[type] || type}</span>
+                                <span>{(eventTypeLabels as Record<string, string>)[type] || type}</span>
                             </h4>
 
                             <div
@@ -613,7 +614,7 @@
                                         <div
                                             role="button"
                                             tabindex="0"
-                                            class="relative w-full aspect-[16/9] hover:outline-white hover:dark:outline-white transition-all duration-200 hover:outline-2 bg-gray-200 dark:bg-[#1E1E1E] rounded-lg overflow-hidden shadow-sm group cursor-pointer outline-none focus:ring-2 focus:ring-[#FACC15] select-none hover:shadow-md"
+                                            class="relative w-full aspect-[16/9] hover:outline-white hover:dark:outline-white transition-all duration-200 hover:outline-2 bg-surface-muted rounded-lg overflow-hidden shadow-sm group cursor-pointer outline-none focus:ring-2 focus:ring-[#FACC15] select-none hover:shadow-md"
                                             on:click={() =>
                                                 (bannerForModal = ev)}
                                             on:keydown={(e) =>
@@ -637,7 +638,7 @@
 
                                         <div class="px-0.5 flex flex-col">
                                             <h5
-                                                class="font-bold font-sdk text-[#21272C] dark:text-[#FDFDFD] text-xs leading-tight line-clamp-2"
+                                                class="font-bold font-sdk text-primary text-xs leading-tight line-clamp-2"
                                             >
                                                 {$t(ev.title) !== ev.title
                                                     ? $t(ev.title)
@@ -645,7 +646,7 @@
                                             </h5>
                                             {#if ev.startTime}
                                                 <div
-                                                    class="text-[9px] font-nums font-medium text-gray-500 dark:text-[#B7B6B3] truncate mt-0.5"
+                                                    class="text-[9px] font-nums font-medium text-secondary truncate mt-0.5"
                                                 >
                                                     {formatBannerDate(
                                                         ev.startTime,
@@ -671,7 +672,7 @@
         {#if displayAchievements.length > 0 && selectedSections.includes("achievements")}
             <div class="flex flex-col gap-4 animate-fadeIn mt-4">
                 <h3
-                    class="text-2xl font-bold text-[#21272C] dark:text-[#E4E4E4] font-sdk flex items-center gap-2"
+                    class="text-2xl font-bold text-primary font-sdk flex items-center gap-2"
                 >
                     {$t("pages.achievements")}
                 </h3>
@@ -680,7 +681,7 @@
                     {#each sortedAchievementTypes as typeKey (typeKey)}
                         <div class="flex flex-col gap-2.5" style="content-visibility: auto; contain-intrinsic-size: auto 320px;">
                             <h4
-                                class="text-lg font-bold text-gray-600 dark:text-[#B7B6B3] font-sdk flex items-center gap-2"
+                                class="text-lg font-bold text-secondary font-sdk flex items-center gap-2"
                             >
                                 {#if achCategoryIcons[typeKey]}
                                     <Icon
@@ -714,7 +715,7 @@
 
         {#if displayBanners.length === 0 && displayCharacters.length === 0 && displayWeapons.length === 0 && displayEquipment.length === 0 && displayEnemies.length === 0 && displayItems.length === 0 && displayEvents.length === 0 && displayAchievements.length === 0}
             <div
-                class="text-center py-20 text-gray-400 italic flex flex-col items-center justify-center bg-gray-50 dark:bg-[#2C2C2C] rounded-2xl border border-dashed border-gray-200 dark:border-[#444] animate-fadeIn"
+                class="text-center py-20 text-gray-400 italic flex flex-col items-center justify-center bg-surface-muted rounded-2xl border border-dashed border-line animate-fadeIn"
             >
                 <Icon name="noData" class="w-10 h-10 mb-3 opacity-30" />
                 <p class="text-sm font-medium">

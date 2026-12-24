@@ -8,15 +8,15 @@
     export let buttonUrl: string | null;
 </script>
 
-<div class="flex h-full w-full bg-white dark:bg-[#383838] rounded-3xl border border-gray-200 dark:border-[#444] transition-colors">
+<div class="flex h-full w-full bg-surface rounded-3xl border border-line transition-colors">
 
     {#if title}
 
         <div class="flex flex-col justify-start w-full">
 
-            <div class="flex-shrink-0 flex items-center pl-6 pr-6 pt-3 pb-3 min-h-16 overflow-hidden border-b border-gray-200 dark:border-[#444]">
+            <div class="flex-shrink-0 flex items-center pl-6 pr-6 pt-3 pb-3 min-h-16 overflow-hidden border-b border-line">
 
-                <h2 class="font-sdk text-xl md:text-2xl font-bold text-[#21272C] dark:text-[#FDFDFD] leading-tight drop-shadow-sm">
+                <h2 class="font-sdk text-xl md:text-2xl font-bold text-primary leading-tight drop-shadow-sm">
                     {title}
                 </h2>
 
@@ -30,7 +30,7 @@
 
             {#if buttonTitle && buttonUrl}
 
-                <div class="flex-shrink-0 flex items-center justify-center pl-6 pr-6 pt-4 pb-4 border-t border-gray-200 dark:border-[#444]">
+                <div class="flex-shrink-0 flex items-center justify-center pl-6 pr-6 pt-4 pb-4 border-t border-line">
 
                     <Button
                         variant="yellow"
@@ -63,7 +63,7 @@
                 {$t("formulaSidebar.emptyState.title")}
             </h3>
 
-            <p class="text-xs text-gray-500 dark:text-gray-400 max-w-[240px] leading-relaxed">
+            <p class="text-xs text-secondary max-w-[240px] leading-relaxed">
                 {$t("formulaSidebar.emptyState.subtitle")}
             </p>
 

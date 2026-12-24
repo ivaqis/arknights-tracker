@@ -1,13 +1,13 @@
-<script>
+<script lang="ts">
     import TextParamBoxTemplate from "$lib/components/dataToolbarV2/paramBoxes/TextParamBoxTemplate.svelte";
     import Icon from "$lib/components/Icon.svelte";
     import { t } from "$lib/i18n";
     import { getTextColorByElement } from "$lib/utils/colorUtils";
 
-    export let styleMode;
+    export let styleMode: any;
 
-    export let paramId;
-    export let getLocaleFunc = (paramId) => $t(`elements.${paramId}`);
+    export let paramId: string;
+    export let getLocaleFunc: (paramId: string) => string = (paramId) => $t(`elements.${paramId}`);
 
     $: textColor = getTextColorByElement(paramId);
 </script>

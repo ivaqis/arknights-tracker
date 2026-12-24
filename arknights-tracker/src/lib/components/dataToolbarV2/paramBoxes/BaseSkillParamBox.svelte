@@ -1,13 +1,13 @@
-<script>
+<script lang="ts">
     import TextParamBoxTemplate from "$lib/components/dataToolbarV2/paramBoxes/TextParamBoxTemplate.svelte";
     import Image from "$lib/components/Image.svelte";
 
-    export let styleMode;
+    export let styleMode: any;
 
-    export let paramId;
-    export let getLocaleFunc = (param) => param;
+    export let paramId: string;
+    export let getLocaleFunc: (param: string) => string = (param) => param;
 
-    const FILTER_ICON_MAP = {
+    const FILTER_ICON_MAP: Record<string, string> = {
         weaponMaterialEfficiency: "facskill_spaceship_manufacture_efficiency",
         operatorMaterialEfficiency: "facskill_spaceship_manufacture_efficiency",
         operatorClueCollectingEfficiency: "facskill_spaceship_guestroom_efficiency",

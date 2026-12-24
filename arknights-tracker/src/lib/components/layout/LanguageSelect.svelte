@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
     import { currentLocale, currentUiLocale, languages, uiLanguages, isSupported } from "$lib/stores/locale";
     import { slide } from "svelte/transition";
     import { t } from "$lib/i18n";
@@ -6,7 +6,7 @@
     import Icon from "$lib/components/Icon.svelte";
 
     let isOpen = false;
-    let selectContainer;
+    let selectContainer: HTMLElement | undefined;
 
     const topoPattern = `
     <svg class="h-full w-auto dark:opacity-[0.5]" viewBox="0 0 126 33" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -24,25 +24,25 @@
         isOpen = !isOpen;
     }
 
-    function selectLanguage(code) {
+    function selectLanguage(code: string) {
         if (isSupported(code)) {
-            $currentLocale = code;
-            $currentUiLocale = code;
+            $currentLocale = code as any;
+            $currentUiLocale = code as any;
             isOpen = false;
         }
     }
 
-    function selectUiLanguage(code) {
+    function selectUiLanguage(code: string) {
         if ($currentUiLocale === code) {
-            $currentUiLocale = $currentLocale;
+            $currentUiLocale = $currentLocale as any;
         } else {
-            $currentUiLocale = code;
+            $currentUiLocale = code as any;
         }
         isOpen = false;
     }
 
-    function handleWindowClick(event) {
-        if (isOpen && selectContainer && !selectContainer.contains(event.target)) {
+    function handleWindowClick(event: MouseEvent) {
+        if (isOpen && selectContainer && !selectContainer.contains(event.target as Node)) {
             isOpen = false;
         }
     }
@@ -60,7 +60,7 @@ bind:this={selectContainer}>
     {#if isOpen}
         <div
             transition:slide={{ duration: 200 }}
-            class="absolute bottom-full mb-2 w-full bg-[#2A2A2A] border border-gray-700 dark:border-[#303030] rounded-md overflow-hidden shadow-xl z-50 max-h-80 overflow-y-auto custom-scrollbar"
+            class="lang-dd absolute bottom-full mb-2 w-full bg-[#2A2A2A] border border-gray-700 dark:border-[#303030] rounded-md overflow-hidden shadow-xl z-50 max-h-80 overflow-y-auto custom-scrollbar"
         >
             <div class="px-4 py-2 text-left bg-black/10">
                 <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">
@@ -128,7 +128,7 @@ bind:this={selectContainer}>
 
     <button
         on:click={toggle}
-        class="relative w-full h-14 bg-[#3A3A3A] hover:bg-[#444] transition-colors flex items-center overflow-hidden group rounded-r-lg"
+        class="lang-btn relative w-full h-14 bg-[#3A3A3A] hover:bg-[#444] transition-colors flex items-center overflow-hidden group rounded-r-lg"
     >
         <div
             class="absolute right-0 top-0 h-full pointer-events-none mix-blend-overlay opacity-30"
@@ -155,3 +155,16 @@ bind:this={selectContainer}>
         </div>
     </button>
 </div>
+
+<style>
+    :global(.oled) .lang-btn {
+        background-color: #1a1a1a;
+    }
+    :global(.oled) .lang-btn:hover {
+        background-color: #262626;
+    }
+    :global(.oled) .lang-dd {
+        background-color: #111111;
+        border-color: #242424;
+    }
+</style>

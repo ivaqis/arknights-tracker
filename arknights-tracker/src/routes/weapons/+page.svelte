@@ -17,7 +17,7 @@
     import type { NamedGroupEntry } from "$lib/classes/NamedGroupEntry";
     import type { Rarity } from "$lib/classes/Rarity";
     import type { SortDirection } from "$lib/classes/SortDirection";
-    import { splitEquipmentView } from "$lib/stores/settings.js";
+    import { splitEquipmentView } from "$lib/stores/settings";
     import BottomSheet from "$lib/components/BottomSheet.svelte";
     import WeaponDetailsView from "$lib/components/weapons/WeaponDetailsView.svelte";
     import WeaponCard from "$lib/components/cards/WeaponCard.svelte";
@@ -29,7 +29,7 @@
     import Icon from "$lib/components/Icon.svelte";
     import ImageLightbox from "$lib/components/ImageLightbox.svelte";
     import Image from "$lib/components/Image.svelte";
-    import { weapons } from "$lib/data/weapons.js";
+    import { weapons } from "$lib/data/weapons";
     import { t } from "$lib/i18n";
     import { accountStore } from "$lib/stores/accounts";
     import type {
@@ -53,7 +53,7 @@
     import { currentLocale, normalizeLocale } from "$lib/stores/locale";
     import { manualPotentials } from "$lib/stores/potentials";
     import { getPullCount, pullIndex } from "$lib/stores/pulls";
-    import { weaponEssences } from "$lib/stores/weaponEssences.js";
+    import { weaponEssences } from "$lib/stores/weaponEssences";
     import { groupPreservingOrderAndName, isListItemsEqual } from "$lib/utils/collectionUtils";
 
     let zoomMapUrl: string | null = null;
@@ -429,7 +429,7 @@
 <div class="max-w-[100%] max-h-[100%] min-h-screen h-full {$splitEquipmentView ? 'flex flex-col xl:flex-row justify-between items-start' : ''}">
     <div class="w-full {$splitEquipmentView ? 'xl:w-[calc(100%-min(770px,45%))] xl:mr-6' : ''}">
         <div class="flex items-baseline flex-wrap gap-2 md:gap-3 mb-8 font-sdk">
-            <h1 class="text-3xl md:text-5xl tracking-wide text-[#21272C] dark:text-[#FDFDFD]">
+            <h1 class="text-3xl md:text-5xl tracking-wide text-primary">
                 {$t("pages.weapons")}
             </h1>
             <span class="text-gray-400 text-xl md:text-3xl font-normal">
@@ -477,7 +477,7 @@
 
         <div class="w-full {$splitEquipmentView ? '' : 'xl:w-[85%]'} pb-8">
             {#if filteredWeapons.length === 0}
-                <div class="text-center py-20 text-gray-400 italic flex flex-col items-center justify-center bg-gray-50 dark:bg-[#2C2C2C] rounded-2xl border border-dashed border-gray-200 dark:border-[#444]">
+                <div class="text-center py-20 text-gray-400 italic flex flex-col items-center justify-center bg-surface-muted rounded-2xl border border-dashed border-line">
                     <Icon name="noData" class="w-10 h-10 mb-3 opacity-30" />
                     <p class="text-sm font-medium">
                         {$t("emptyState.noData")}
@@ -487,13 +487,13 @@
                 {#each groupedWeapons as group (group.key)}
                     <div class="flex flex-col gap-1 pb-6">
                         <div class="flex items-center gap-2 mb-2">
-                            <h3 class="text-xl font-bold text-[#21272C] dark:text-[#E4E4E4] font-sdk pl-0.5">
+                            <h3 class="text-xl font-bold text-primary font-sdk pl-0.5">
                                 {group.title}
                             </h3>
                             {#if groupField === "rarity"}
                                 <Icon
                                     name="star"
-                                    class="h-5 w-5 text-[#21272C] dark:text-[#E4E4E4]"
+                                    class="h-5 w-5 text-primary"
                                 />
                             {/if}
                         </div>
@@ -561,16 +561,16 @@
                     <WeaponDetailsView
                         id={selectedWeaponId}
                         showBackButton={false}
-                        onZoomImage={(code: string) => zoomMapUrl = code}
+                        onZoomImage={(code: string | null) => zoomMapUrl = code}
                         onZoomWeaponImage={(variant: string) => selectedWeaponZoom = { id: selectedWeaponId, variant }}
                     />
                 {:else}
-                    <div class="text-center py-20 px-6 text-gray-400 italic bg-white dark:bg-[#2b2b2b] rounded-3xl border border-gray-200 dark:border-[#444] shadow-sm flex flex-col items-center justify-center h-full xl:h-[calc(100vh-64px)] w-full">
+                    <div class="text-center py-20 px-6 text-gray-400 italic bg-surface rounded-3xl border border-line shadow-sm flex flex-col items-center justify-center h-full xl:h-[calc(100vh-64px)] w-full">
                         <Icon name="noData" class="w-12 h-12 mb-3 opacity-30 mx-auto" />
-                        <h3 class="text-lg font-bold text-[#21272C] dark:text-[#E4E4E4] not-italic mb-1 font-sdk">
+                        <h3 class="text-lg font-bold text-primary not-italic mb-1 font-sdk">
                             {$t("emptyState.nothingSelected")}
                         </h3>
-                        <p class="text-sm font-medium text-gray-500 dark:text-gray-400 not-italic max-w-[320px]">
+                        <p class="text-sm font-medium text-secondary not-italic max-w-[320px]">
                             {$t("emptyState.clickWeaponHint")}
                         </p>
                     </div>

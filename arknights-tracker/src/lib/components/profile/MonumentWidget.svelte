@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
     import { createEventDispatcher, onMount } from "svelte";
     import { t } from "$lib/i18n";
     import Icon from "$lib/components/Icon.svelte";
@@ -7,10 +7,10 @@
     import DungeonRunCard from "$lib/components/profile/DungeonRunCard.svelte";
     import DungeonVideoModal from "$lib/components/modals/DungeonVideoModal.svelte";
     import DungeonRunDetailsModal from "$lib/components/modals/DungeonRunDetailsModal.svelte";
-    import { monumentGroups } from "$lib/data/monuments.js";
+    import { monumentGroups } from "$lib/data/monuments";
     import { isEventStarted } from "$lib/utils/dateUtils";
 
-    export let activeAccount = null;
+    export let activeAccount: any = null;
     export let hasBackground = false;
     export let isOwner = false;
 
@@ -18,17 +18,17 @@
     const now = new Date();
 
     $: serverId = activeAccount?.serverId || activeAccount?.info?.base?.serverId || 'all';
-    $: visibleMonumentGroups = monumentGroups.filter(g => isEventStarted(g, serverId, now));
+    $: visibleMonumentGroups = monumentGroups.filter((g: any) => isEventStarted(g, serverId, now));
 
     let selectedMonumentGroup = monumentGroups[0]?.id || "";
     let isAgony = false;
     let mounted = false;
 
     let isVideoModalOpen = false;
-    let videoModalInitialRunId = null;
+    let videoModalInitialRunId: any = null;
     let detailsModalOpen = false;
     let detailsModalTitle = "";
-    let detailsModalVariants = [];
+    let detailsModalVariants: any[] = [];
 
     onMount(() => {
         const savedGroup = localStorage.getItem("profile_monument_group");
@@ -49,7 +49,7 @@
         }
     }
 
-    function handleGroupChange(val) {
+    function handleGroupChange(val: string) {
         selectedMonumentGroup = val;
         if (typeof localStorage !== "undefined") {
             localStorage.setItem("profile_monument_group", val);
@@ -68,21 +68,21 @@
 
     $: currentGroup = visibleMonumentGroups.find(g => g.id === selectedMonumentGroup) || visibleMonumentGroups[0] || monumentGroups[0];
     $: isStageLadder = currentGroup?.seriesType === 'stage_ladder';
-    $: visibleStages = (currentGroup?.stages || []).filter(s => isEventStarted(s, serverId, now));
+    $: visibleStages = (currentGroup?.stages || []).filter((s: any) => isEventStarted(s, serverId, now));
 
     $: userRuns = activeAccount?.info?.monument || activeAccount?.monument || [];
     $: accountChars = activeAccount?.info?.chars || activeAccount?.chars || [];
 
     $: selectableRunGroups = (() => {
         const translate = $t;
-        const groups = [];
+        const groups: any[] = [];
         for (const group of visibleMonumentGroups) {
             const ladder = group.seriesType === 'stage_ladder';
-            const runs = [];
+            const runs: any[] = [];
             for (const stage of (group.stages || [])) {
                 const stageTitle = translate(`monumentStages.${stage.id}`);
                 if (ladder) {
-                    const r = userRuns.find(x => x.dungeonId === stage.id);
+                    const r = userRuns.find((x: any) => x.dungeonId === stage.id);
                     if (r) {
                         runs.push({
                             id: r.id,
@@ -94,7 +94,7 @@
                     }
                 } else {
                     const hardTarget = stage.hardId || `${stage.id}_s`;
-                    const hardRun = userRuns.find(x => x.dungeonId === hardTarget || (x.isHard === true && (x.dungeonId === stage.id || x.dungeonId === stage.hardId)));
+                    const hardRun = userRuns.find((x: any) => x.dungeonId === hardTarget || (x.isHard === true && (x.dungeonId === stage.id || x.dungeonId === stage.hardId)));
                     if (hardRun) {
                         runs.push({
                             id: hardRun.id,
@@ -106,7 +106,7 @@
                             videoCode: hardRun.videoCode || null
                         });
                     }
-                    const normalRun = userRuns.find(x => x.dungeonId === stage.id || (x.isHard === false && (x.dungeonId === stage.id || x.dungeonId === stage.hardId)));
+                    const normalRun = userRuns.find((x: any) => x.dungeonId === stage.id || (x.isHard === false && (x.dungeonId === stage.id || x.dungeonId === stage.hardId)));
                     if (normalRun) {
                         runs.push({
                             id: normalRun.id,
@@ -130,12 +130,12 @@
         return groups;
     })();
 
-    function openAddVideoModal(recordId = null) {
+    function openAddVideoModal(recordId: any = null) {
         videoModalInitialRunId = recordId;
         isVideoModalOpen = true;
     }
 
-    function openRunDetails(stage, run, leaderboardUrl) {
+    function openRunDetails(stage: any, run: any, leaderboardUrl: string) {
         if (!run || !run.videoUrl) return;
         const stageTitle = $t(`monumentStages.${stage.id}`);
         detailsModalTitle = (!isStageLadder && isAgony) ? `${stageTitle} (${$t("leaderboard.agony")})` : stageTitle;
@@ -148,10 +148,10 @@
         detailsModalOpen = true;
     }
 
-    function applyVideoUpdate(recordId, videoUrl) {
+    function applyVideoUpdate(recordId: any, videoUrl: string | null) {
         const list = activeAccount?.info?.monument || activeAccount?.monument;
         if (Array.isArray(list)) {
-            const target = list.find(r => r.id === recordId);
+            const target = list.find((r: any) => r.id === recordId);
             if (target) target.videoUrl = videoUrl;
             userRuns = [...list];
         }
@@ -162,9 +162,9 @@
     }
 </script>
 
-<div class="{!hasBackground ? 'bg-white dark:bg-[#383838] border border-gray-200 dark:border-white/10' : 'bg-white/15 border dark:bg-[#383838]/5 dark:border-[#444444]/20 border-white/20'} rounded-2xl p-5 flex flex-col w-full backdrop-blur-[7px] shadow-sm min-w-0">
+<div class="{!hasBackground ? 'bg-surface border border-line' : 'bg-white/15 border dark:bg-[#383838]/5 dark:border-[#444444]/20 border-white/20'} rounded-2xl p-5 flex flex-col w-full backdrop-blur-[7px] shadow-sm min-w-0">
     <div class="flex items-center justify-between gap-3">
-        <h2 class="text-2xl font-bold text-[#21272C] dark:text-white font-sdk">
+        <h2 class="text-2xl font-bold text-primary font-sdk">
             {$t("leaderboard.monument")}
         </h2>
         {#if isOwner && selectableRunGroups.length > 0}
@@ -186,7 +186,7 @@
         <Select
             options={monumentGroupOptions}
             bind:value={selectedMonumentGroup}
-            onChange={handleGroupChange}
+            on:change={(e) => handleGroupChange(e.detail)}
             iconVariant="monument-icon"
             className="w-full sm:w-64"
             variant="gray"
@@ -211,8 +211,8 @@
             {#each visibleStages as stage, i}
                 {@const targetId = isStageLadder ? stage.id : (isAgony ? (stage.hardId || `${stage.id}_s`) : stage.id)}
                 {@const stageRun = isStageLadder
-                    ? userRuns.find(r => r.dungeonId === targetId)
-                    : userRuns.find(r => r.dungeonId === targetId || (r.isHard === isAgony && (r.dungeonId === stage.id || r.dungeonId === stage.hardId)))}
+                    ? userRuns.find((r: any) => r.dungeonId === targetId)
+                    : userRuns.find((r: any) => r.dungeonId === targetId || (r.isHard === isAgony && (r.dungeonId === stage.id || r.dungeonId === stage.hardId)))}
                 {@const lbUrl = `/leaderboard?event=monument&group=${currentGroup.id}&stage=${stage.id}${isStageLadder ? '' : `&agony=${isAgony}`}`}
                 <DungeonRunCard
                     index={i + 1}

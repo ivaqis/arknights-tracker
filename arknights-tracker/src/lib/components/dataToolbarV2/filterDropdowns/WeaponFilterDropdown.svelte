@@ -25,7 +25,7 @@
         class="flex items-center gap-3"
     >
 
-        <span class="text-sm font-bold dark:text-[#E0E0E0] text-gray-800">
+        <span class="text-sm font-bold text-primary">
             {$t("sort.ownedOnly")}
         </span>
 

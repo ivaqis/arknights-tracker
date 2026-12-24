@@ -1,24 +1,24 @@
-<script>
+<script lang="ts">
     import { t } from "$lib/i18n";
-    import { equipment } from "$lib/data/items/equipment.js";
-    import { splitEquipmentView } from "$lib/stores/settings.js";
+    import { equipment } from "$lib/data/items/equipment";
+    import { splitEquipmentView } from "$lib/stores/settings";
     import { getEquipmentUrl, getWeaponUrl } from "$lib/utils/linkUtils";
     import { getRarityColor } from "$lib/utils/colorUtils";
-    import { getEquipTier, getWeaponTerms } from "$lib/utils/profileUtils.js";
+    import { getEquipTier, getWeaponTerms } from "$lib/utils/profileUtils";
 
     import Image from "$lib/components/Image.svelte";
     import PotentialIcon from "$lib/components/operators/PotentialIcon.svelte";
     import Tooltip from "$lib/components/Tooltip.svelte";
     import Icon from "$lib/components/Icon.svelte";
 
-    export let char = null;
-    export let getOperatorData;
-    export let getWeaponData;
-    export let getWeaponIcon;
-    export let getEquipIcon;
-    export let getStaticEquipId = null;
-    export let equipmentNames;
-    export let charHref = null;
+    export let char: any = null;
+    export let getOperatorData: (c: any) => any;
+    export let getWeaponData: (w: any) => any;
+    export let getWeaponIcon: (w: any) => string;
+    export let getEquipIcon: (e: any) => string;
+    export let getStaticEquipId: ((e: any) => string) | null = null;
+    export let equipmentNames: Record<string, any>;
+    export let charHref: string | null = null;
 
     $: isEmpty = !char || Object.keys(char).length === 0;
     $: opData = !isEmpty ? getOperatorData(char) : null;
@@ -63,7 +63,7 @@
                         src={getWeaponIcon(char.weapon)} 
                         alt="Weapon" 
                         class="absolute left-[45%] top-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 object-contain pointer-events-none"
-                        on:error={(e) => e.target.src = char.weapon.icon}
+                        on:error={(e) => { (e.target as HTMLImageElement).src = char.weapon.icon; }}
                     />
                     
                     <div class="flex flex-col justify-between h-full z-10 items-start">
@@ -119,7 +119,7 @@
                                 src={getEquipIcon(equip)} 
                                 alt={eqKey} 
                                 class="-mr-1 w-[30px] h-[30px] object-contain pointer-events-none shrink-0"
-                                on:error={(e) => { if (equip.equipData?.iconUrl) e.target.src = equip.equipData.iconUrl; else if (equip.icon) e.target.src = equip.icon; }}
+                                on:error={(e) => { const img = e.target as HTMLImageElement; if (equip.equipData?.iconUrl) img.src = equip.equipData.iconUrl; else if (equip.icon) img.src = equip.icon; }}
                             />
                             
                             <div class="left-0.5 w-[14px] h-[1.5px] bg-[#E3A000] absolute bottom-0.5 rounded"></div>

@@ -12,7 +12,7 @@
 </script>
 
 <button
-    class="flex flex-row gap-2 px-4 py-2 items-center justify-center h-full w-full box-border hover:bg-gray-100 dark:hover:bg-[#484848] cursor-pointer"
+    class="flex flex-row gap-2 px-4 py-2 items-center justify-center h-full w-full box-border hover:bg-surface-hover cursor-pointer"
     on:click={handleClick}
 >
 

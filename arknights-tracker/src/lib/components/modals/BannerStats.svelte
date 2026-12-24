@@ -1,7 +1,7 @@
-<script>
+<script lang="ts">
     import { t } from "$lib/i18n";
-    import { characters } from "$lib/data/characters.js";
-    import { weapons } from "$lib/data/weapons.js";
+    import { characters } from "$lib/data/characters";
+    import { weapons } from "$lib/data/weapons";
     import { currentUiLocale, normalizeLocale } from "$lib/stores/locale";
     import { getWeaponBg } from "$lib/utils/colorUtils";
     
@@ -9,9 +9,9 @@
     import Tooltip from "$lib/components/Tooltip.svelte";
     import Image from "$lib/components/Image.svelte";
 
-    export let pulls = [];
-    export let banner = null;
-    export let stats = {};
+    export let pulls: any[] = [];
+    export let banner: any = null;
+    export let stats: any = {};
 
     $: isSpecial = banner?.type === "special" || banner?.type === "rerun";
     $: isNewPlayer =
@@ -63,9 +63,9 @@
         },
     ];
 
-    const normalize = (str) => str?.toLowerCase().replace(/\s+/g, "") || "";
-    const itemMap = { ...characters, ...weapons };
-    const lookupMap = Object.values(itemMap).reduce((acc, item) => {
+    const normalize = (str: any) => str?.toLowerCase().replace(/\s+/g, "") || "";
+    const itemMap: Record<string, any> = { ...characters, ...weapons };
+    const lookupMap = Object.values(itemMap).reduce((acc: Record<string, any>, item: any) => {
         if (item.name) acc[normalize(item.name)] = item;
         acc[normalize(item.id)] = item;
         return acc;
@@ -73,7 +73,7 @@
 
     $: icons = pulls
         .filter((p) => p.rarity === 6)
-        .sort((a, b) => new Date(a.time) - new Date(b.time))
+        .sort((a, b) => new Date(a.time).getTime() - new Date(b.time).getTime())
         .map((p, index) => {
             const lookupKey = normalize(p.name);
             const itemData = lookupMap[lookupKey];
@@ -92,7 +92,7 @@
             };
         });
 
-    function getPityColor(pity, isWeapon) {
+    function getPityColor(pity: any, isWeapon: boolean) {
         if (!pity || pity === "?") return "#21272C";
         const max = isWeapon ? 80 : 80;
 
@@ -105,7 +105,7 @@
         return "#9A3404";
     }
 
-    function getAvgColor(val, max) {
+    function getAvgColor(val: any, max: number) {
         const num = parseFloat(val) || 0;
         const p = (num / max) * 100;
         if (p <= 35) return "#5DBE5A";
@@ -123,18 +123,18 @@
         >
             {$t("page.banner.stats")}
         </span>
-        <div class="h-px flex-1 bg-gray-100 dark:bg-[#444444]"></div>
+        <div class="h-px flex-1 bg-surface-hover"></div>
     </div>
 
     <div
-        class="bg-gray-50 dark:border-[#444444] dark:bg-[#343434] border rounded-lg p-3 flex items-center justify-between w-full"
+        class="bg-surface-input border-line-subtle border rounded-lg p-3 flex items-center justify-between w-full"
     >
         <div class="flex-1 flex flex-col items-center justify-center">
-            <span class="text-gray-500 dark:text-[#B7B6B3] text-xs block mb-0.5"
+            <span class="text-secondary text-xs block mb-0.5"
                 >{$t("page.banner.total")}</span
             >
             <span
-                class="font-bold text-gray-800 dark:text-[#E0E0E0] font-nums text-lg leading-none"
+                class="font-bold text-primary font-nums text-lg leading-none"
                 >{total}</span
             >
         </div>
@@ -143,13 +143,13 @@
             <div class="w-px h-8 bg-gray-300 dark:bg-[#444444] mx-2"></div>
             <div class="flex-1 flex flex-col items-center justify-center">
                 <span
-                    class="text-gray-500 dark:text-[#B7B6B3] text-xs block mb-0.5"
+                    class="text-secondary text-xs block mb-0.5"
                     >{$t("page.banner.spent")}</span
                 >
                 <div class="flex items-center gap-1.5">
                     <Image id="item_diamond" variant="item-game" size={18} />
                     <span
-                        class="font-bold text-gray-800 dark:text-[#E0E0E0] font-nums text-lg leading-none"
+                        class="font-bold text-primary font-nums text-lg leading-none"
                         >{spent}</span
                     >
                 </div>
@@ -159,7 +159,7 @@
 
     <div>
         <div
-            class="grid grid-cols-4 text-xs dark:text-[#B7B6B3] text-gray-500 mb-1 font-medium"
+            class="grid grid-cols-4 text-xs text-secondary mb-1 font-medium"
         >
             <div>{$t("page.banner.rarity")}</div>
             <div class="text-right">{$t("page.banner.count")}</div>
@@ -169,22 +169,22 @@
 
         {#each statsRows as row}
             <div
-                class="border-b border-gray-50 dark:border-[#444444] last:border-0"
+                class="border-b border-line-subtle last:border-0"
             >
                 <div class="grid grid-cols-4 text-sm items-center py-1">
                     <div
-                        class="font-bold text-gray-700 dark:text-[#E0E0E0] flex items-center gap-1 font-nums"
+                        class="font-bold text-primary flex items-center gap-1 font-nums"
                     >
                         {row.label}
                         <Icon name="star" class="w-4 h-4" />
                     </div>
                     <div
-                        class="text-right font-bold dark:text-[#E0E0E0] font-nums text-[#21272C]"
+                        class="text-right font-bold font-nums text-primary"
                     >
                         {row.count}
                     </div>
                     <div
-                        class="text-right text-gray-600 dark:text-[#B7B6B3] font-nums"
+                        class="text-right text-secondary font-nums"
                     >
                         {row.percent}%
                     </div>
@@ -199,7 +199,7 @@
                 {#if hasRateUp && row.label === "6" && row.winRate.total > 0}
                     <div class="grid grid-cols-4 text-sm items-center py-1">
                         <div
-                            class="text-gray-600 dark:text-[#E0E0E0] text-xs pl-6"
+                            class="text-primary text-xs pl-6"
                         >
                             {#if isWeaponBanner}
                                 25:75
@@ -208,12 +208,12 @@
                             {/if}
                         </div>
                         <div
-                            class="text-right font-nums dark:text-[#E0E0E0] text-[#21272C]"
+                            class="text-right font-nums text-primary"
                         >
                             {row.winRate.won}/{row.winRate.total}
                         </div>
                         <div
-                            class="text-right text-gray-600 dark:text-[#B7B6B3] font-nums"
+                            class="text-right text-secondary font-nums"
                         >
                             {row.winRate.percent}%
                         </div>
@@ -227,7 +227,7 @@
     {#if icons.length > 0}
         <div class="space-y-2">
             <h4
-                class="text-xs font-bold text-[#21272C] dark:text-[#E0E0E0] flex items-center gap-1"
+                class="text-xs font-bold text-primary flex items-center gap-1"
             >
                 <span>{$t("page.banner.pulled")}</span>
                 <span>6</span>

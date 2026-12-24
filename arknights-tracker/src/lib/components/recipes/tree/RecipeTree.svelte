@@ -187,7 +187,7 @@
         {#if tree.startNode}
 
             <div
-                class="absolute right-0 top-0 text-[#21272C] dark:text-[#FDFDFD]"
+                class="absolute right-0 top-0 text-primary"
                 style:width="{getXpx(tree.maxStage) + 500}px"
                 style:height="{getYpx(tree.maxLayer) + 500}px"
             >
