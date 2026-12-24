@@ -343,21 +343,21 @@
 
 <div
     role="figure"
-    class="bg-white dark:bg-[#383838] dark:border-[#444444] rounded-xl p-5 shadow-sm border border-gray-100 flex flex-col gap-4 relative group overflow-visible"
+    class="bg-surface rounded-xl p-5 shadow-sm border border-line-subtle flex flex-col gap-4 relative group overflow-visible"
 >
-    <div class="flex items-center justify-between gap-3 shrink-0 relative z-5">
-        <div class="text-md font-bold text-gray-800 dark:text-[#FDFDFD] z-0">
+    <div class="flex items-center justify-between gap-3 shrink-0 relative z-[5]">
+        <div class="text-md font-bold text-primary z-0">
             {$t("global.pullsPerDay")}
         </div>
 
         {#if availablePresets.length > 1}
-            <div class="hidden sm:flex items-center gap-1 flex-wrap bg-gray-100 dark:bg-[#2b2b2b] p-1 rounded-xl border border-gray-200/80 dark:border-[#444]">
+            <div class="hidden sm:flex items-center gap-1 flex-wrap bg-surface-muted p-1 rounded-xl border border-gray-200/80 dark:border-[#444]">
                 {#each availablePresets as preset (preset.id)}
                     <button
                         type="button"
                         class="px-2.5 py-1 rounded-lg text-xs font-bold transition-colors cursor-pointer {activePresetId === preset.id
                             ? 'bg-[#FACC15] text-black shadow-sm'
-                            : 'text-gray-500 dark:text-gray-400 hover:text-black dark:hover:text-white'}"
+                            : 'text-secondary hover:text-black dark:hover:text-white'}"
                         on:click={() => applyPreset(preset.id, preset.days)}
                     >
                         {$t(preset.labelKey)}
@@ -368,7 +368,7 @@
             <div class="sm:hidden relative z-50" bind:this={presetDropdownContainer}>
                 <button
                     type="button"
-                    class="bg-gray-100 dark:bg-[#2b2b2b] text-gray-800 dark:text-white text-xs font-bold px-2.5 py-1.5 rounded-lg border border-gray-200/80 dark:border-[#444] flex items-center gap-2 cursor-default select-none shadow-sm transition-colors hover:bg-gray-200 dark:hover:bg-[#383838]"
+                    class="bg-surface-muted text-primary text-xs font-bold px-2.5 py-1.5 rounded-lg border border-gray-200/80 dark:border-[#444] flex items-center gap-2 cursor-default select-none shadow-sm transition-colors hover:bg-surface-hover"
                     on:click|stopPropagation={() => (isPresetDropdownOpen = !isPresetDropdownOpen)}
                 >
                     <span>
@@ -378,20 +378,20 @@
                             ---
                         {/if}
                     </span>
-                    <Icon name="arrowDown" class="w-3 h-3 text-gray-500 dark:text-gray-400 transition-transform duration-200 {isPresetDropdownOpen ? 'rotate-180' : ''}" />
+                    <Icon name="arrowDown" class="w-3 h-3 text-secondary transition-transform duration-200 {isPresetDropdownOpen ? 'rotate-180' : ''}" />
                 </button>
 
                 {#if isPresetDropdownOpen}
                     <div
                         transition:slide={{ duration: 150 }}
-                        class="absolute right-0 top-full mt-1.5 z-50 bg-white dark:bg-[#2b2b2b] border border-gray-200 dark:border-[#444] rounded-xl shadow-xl p-1 min-w-[90px] flex flex-col gap-0.5 select-none"
+                        class="absolute right-0 top-full mt-1.5 z-50 bg-surface border border-line rounded-xl shadow-xl p-1 min-w-[90px] flex flex-col gap-0.5 select-none"
                     >
                         {#each availablePresets as preset (preset.id)}
                             <button
                                 type="button"
                                 class="w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-default {activePresetId === preset.id
                                     ? 'bg-[#FACC15] text-black shadow-sm'
-                                    : 'text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-[#383838]'}"
+                                    : 'text-primary hover:bg-surface-hover'}"
                                 on:click={() => {
                                     applyPreset(preset.id, preset.days);
                                     isPresetDropdownOpen = false;
@@ -512,7 +512,7 @@
                 {/if}
             </div>
 
-            <div class="h-6 mt-1.5 relative w-full text-[10px] font-medium text-gray-400 dark:text-[#888] select-none border-t border-dashed border-gray-100 dark:border-[#444] pt-1 shrink-0">
+            <div class="h-6 mt-1.5 relative w-full text-[10px] font-medium text-muted select-none border-t border-dashed border-line-subtle pt-1 shrink-0">
                 {#each displayedAxisDates as d, i}
                     <span
                         class="absolute whitespace-nowrap {i === 0 ? 'text-left' : i === displayedAxisDates.length - 1 ? 'text-right' : 'text-center'} {i % 2 === 1 ? 'hidden sm:block' : ''}"
@@ -523,7 +523,7 @@
                 {/each}
             </div>
         {:else}
-            <div class="absolute inset-0 flex flex-col items-center justify-center text-gray-300 dark:text-[#666]">
+            <div class="absolute inset-0 flex flex-col items-center justify-center text-muted">
                 <Icon name="noData" class="w-8 h-8 mb-2 opacity-30" />
                 <span class="text-xs font-medium opacity-50">
                     {$t("global.noData")}
@@ -536,7 +536,7 @@
         <div class="flex flex-col gap-1 pt-1">
             <div
                 bind:this={navTrackEl}
-                class="w-full h-11 border border-gray-200 dark:border-[#444] relative overflow-hidden bg-transparent cursor-default"
+                class="w-full h-11 border border-line relative overflow-hidden bg-transparent cursor-default"
                 on:click={onTrackClick}
                 on:keydown={(e) => {
                     if (e.key === "ArrowLeft") {
@@ -621,7 +621,7 @@
                 </div>
             </div>
 
-            <div class="h-4 relative w-full text-[9px] font-medium text-gray-400 dark:text-[#787878] select-none mt-1">
+            <div class="h-4 relative w-full text-[9px] font-medium text-muted select-none mt-1">
                 {#each navigatorDates as d, i}
                     <span
                         class="absolute whitespace-nowrap {i === 0 ? 'text-left' : i === navigatorDates.length - 1 ? 'text-right' : 'text-center'} {i > 0 && i < navigatorDates.length - 1 ? 'hidden sm:block' : ''}"

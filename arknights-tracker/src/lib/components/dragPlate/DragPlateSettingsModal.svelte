@@ -1,15 +1,15 @@
-<script>
+<script lang="ts">
     import Button from "$lib/components/Button.svelte";
     import { t } from "$lib/i18n";
-    import { ctrlForZoom } from "$lib/stores/dragPlateSettings.js";
+    import { ctrlForZoom } from "$lib/stores/dragPlateSettings";
 
-    export let isOpen;
+    export let isOpen: boolean = false;
 
     function toggleMode() {
         ctrlForZoom.update((v) => !v);
     }
 
-    function stopPropagation(e) {
+    function stopPropagation(e: Event) {
         e.stopPropagation();
     }
 
@@ -17,7 +17,7 @@
         isOpen = false;
     }
 
-    function handleKeydown(e) {
+    function handleKeydown(e: KeyboardEvent) {
         if (e.key === "Escape") close();
     }
 
@@ -36,7 +36,7 @@
     >
 
         <div
-            class="bg-white rounded-2xl p-8 w-[500px] max-w-[95vw] dark:bg-[#383838] dark:border-[#444444] shadow-2xl transform transition-all scale-100 cursor-default flex flex-col my-auto relative overflow-visible"
+            class="bg-surface rounded-2xl p-8 w-[500px] max-w-[95vw] dark:border-[#444444] shadow-2xl transform transition-all scale-100 cursor-default flex flex-col my-auto relative overflow-visible"
             onclick={stopPropagation}
             onkeydown={stopPropagation}
             role="dialog"
@@ -44,7 +44,7 @@
             tabindex="-1"
         >
 
-            <h2 class="text-2xl font-bold dark:text-[#FDFDFD] mb-6 text-[#21272C] font-sdk shrink-0">
+            <h2 class="text-2xl font-bold mb-6 text-primary font-sdk shrink-0">
                 {$t("settings.title")}
             </h2>
 
@@ -57,7 +57,7 @@
                     aria-checked={$ctrlForZoom}
                     class="shrink-0 relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none {$ctrlForZoom
                     ? 'bg-[#F9B90C]'
-                    : 'bg-gray-200 dark:bg-[#555]'}"
+                    : 'bg-surface-hover'}"
                     onclick={toggleMode}
                 >
                     <span
@@ -67,7 +67,7 @@
                     ></span>
                 </button>
 
-                <span class="text-sm font-bold dark:text-[#E0E0E0] text-gray-800">
+                <span class="text-sm font-bold text-primary">
                     {$t("settings.toggleCtrlForZoom")}
                 </span>
 

@@ -1,16 +1,16 @@
-<script>
+<script lang="ts">
     import { createEventDispatcher } from "svelte";
     import { t } from "$lib/i18n";
     import { currentLocale } from "$lib/stores/locale";
     import { getSvelteCharId, mapProfessionToClass, mapPropertyToElement, getOperatorData, getWeaponData } from "$lib/utils/operatorUtils";
     import { getRankTagStyle } from "$lib/utils/colorUtils";
-    import { getImagePath } from "$lib/utils/imageUtils.js";
-    import { formatContractDescription, normalizeContractTagId } from "$lib/utils/richText.js";
-    import { equipment } from "$lib/data/items/equipment.js";
-    import { user } from "$lib/stores/cloudStore.js";
-    import { addNotification } from "$lib/stores/notifications.js";
-    import { deleteContractVideo } from "$lib/api.js";
-    import { getYouTubeEmbedUrl } from "$lib/utils/youtubeUtils.js";
+    import { getImagePath } from "$lib/utils/imageUtils";
+    import { formatContractDescription, normalizeContractTagId } from "$lib/utils/richText";
+    import { equipment } from "$lib/data/items/equipment";
+    import { user } from "$lib/stores/cloudStore";
+    import { addNotification } from "$lib/stores/notifications";
+    import { deleteContractVideo } from "$lib/api/leaderboard/videoApi";
+    import { getYouTubeEmbedUrl } from "$lib/utils/youtubeUtils";
 
     import Icon from "$lib/components/Icon.svelte";
     import Tooltip from "$lib/components/Tooltip.svelte";
@@ -19,16 +19,16 @@
     import Button from "$lib/components/Button.svelte";
     import ConfirmationModal from "$lib/components/modals/ConfirmationModal.svelte";
     import ContractVideoModal from "$lib/components/modals/ContractVideoModal.svelte";
-    import ruEquip from "../../locales/ru/equipment.json";
-    import enEquip from "../../locales/en/equipment.json";
+    import ruEquip from "$lib/locales/ru/equipment.json";
+    import enEquip from "$lib/locales/en/equipment.json";
 
-    export let contract = null;
-    export let chars = null;
+    export let contract: any = null;
+    export let chars: any[] | null = null;
     export let hasBackground = false;
     export let hideHeader = false;
     export let transparent = false;
     export let hideRank = false;
-    export let charHrefGenerator = null;
+    export let charHrefGenerator: any = null;
     export let isOwner = false;
 
     const dispatch = createEventDispatcher();
@@ -55,12 +55,12 @@
             contract.videoUrl = null;
             addNotification("success", $t("contractVideo.success_deleted"));
             dispatch("videoUpdated", { videoUrl: null });
-        } catch (e) {
-            addNotification("error", e.message || $t("contractVideo.error_generic"));
+        } catch (e: any) {
+            addNotification("error", e?.message || $t("contractVideo.error_generic"));
         }
     }
 
-    function getWeaponIcon(weapon) {
+    function getWeaponIcon(weapon: any) {
         if (!weapon) return "";
         const mapped = getWeaponData(weapon);
         const wpnId = mapped?.id || weapon.id;
@@ -70,7 +70,7 @@
         return weapon.icon || "";
     }
 
-    function getEquipIcon(equip) {
+    function getEquipIcon(equip: any) {
         if (!equip) return "";
         const staticId = getStaticEquipId(equip.equipData) || equip.id;
         if (staticId) {
@@ -79,17 +79,17 @@
         return equip.icon || (equip.equipData?.iconUrl || "");
     }
 
-    function getStaticEquipId(equipData) {
+    function getStaticEquipId(equipData: any) {
         if (!equipData) return "";
         const nameToMatch = equipData.name;
         if (nameToMatch) {
             let matched = Object.keys(equipmentNames).find(key => equipmentNames[key]?.name === nameToMatch);
             if (matched) return matched;
 
-            matched = Object.keys(ruEquip).find(key => ruEquip[key]?.name === nameToMatch);
+            matched = Object.keys(ruEquip).find(key => (ruEquip as Record<string, any>)[key]?.name === nameToMatch);
             if (matched) return matched;
 
-            matched = Object.keys(enEquip).find(key => enEquip[key]?.name === nameToMatch);
+            matched = Object.keys(enEquip).find(key => (enEquip as Record<string, any>)[key]?.name === nameToMatch);
             if (matched) return matched;
         }
 
@@ -102,11 +102,11 @@
         return rawId;
     }
 
-    let equipmentNames = {};
+    let equipmentNames: Record<string, any> = {};
     $: if (typeof window !== 'undefined' && $currentLocale) {
         loadEquipmentNames($currentLocale);
     }
-    async function loadEquipmentNames(lang) {
+    async function loadEquipmentNames(lang: string) {
         try {
             const rawLang = (lang || "en").toLowerCase();
             const safeLang = rawLang.startsWith("en") ? "en" : rawLang.replace("-", "");
@@ -134,12 +134,12 @@
 </script>
 
 <div class="w-full">
-    <div class={transparent ? "flex flex-col" : `${!hasBackground ? 'bg-white dark:bg-[#383838] border border-gray-200 dark:border-white/10' : 'bg-white/15 border dark:bg-[#383838]/5 dark:border-[#444444]/20 border-white/20'} rounded-2xl p-6 backdrop-blur-[7px] shadow-sm flex flex-col`}>
+    <div class={transparent ? "flex flex-col" : `${!hasBackground ? 'bg-surface border border-line' : 'bg-white/15 border dark:bg-[#383838]/5 dark:border-[#444444]/20 border-white/20'} rounded-2xl p-6 backdrop-blur-[7px] shadow-sm flex flex-col`}>
         {#if !hideHeader}
-            <div class="flex items-center justify-between border-b {!hasBackground ? 'border-gray-100 dark:border-[#444444]' : 'border-white/10'} pb-2 mb-4">
+            <div class="flex items-center justify-between border-b {!hasBackground ? 'border-line-subtle' : 'border-white/10'} pb-2 mb-4">
                 <div class="flex items-center gap-2">
-                    <Icon name="contract" class="w-7 h-7 text-[#21272C] dark:text-[#FDFDFD]" />
-                    <h2 class="text-xl font-bold text-[#21272C] dark:text-[#FDFDFD] font-sdk">
+                    <Icon name="contract" class="w-7 h-7 text-primary" />
+                    <h2 class="text-xl font-bold text-primary font-sdk">
                         {$t("profile.crisis_contract")}
                     </h2>
                 </div>
@@ -162,9 +162,9 @@
         {#if contract && contractLevel > 0}
             <div class="flex items-center justify-between mb-4 gap-2 flex-wrap">
                 <div class="flex items-center gap-2 flex-wrap">
-                    <div class="text-sm font-medium dark:text-gray-400 text-gray-600">
+                    <div class="text-sm font-medium text-secondary">
                         {$t("profile.clear_time_label")} 
-                        <span class="dark:text-white text-gray-900 font-bold text-lg ml-1 font-nums">
+                        <span class=" text-primary font-bold text-lg ml-1 font-nums">
                             {$t("leaderboard.sec", { time: clearTime })}
                         </span>
                     </div>
@@ -206,7 +206,7 @@
                         {@const cleanDesc = tagDesc ? tagDesc.replace(/<[^>]*>/g, "") : ""}
                         <Tooltip text={tagName + (cleanDesc ? ": " + cleanDesc : "")}>
                             <div class="w-12 h-12 bg-black/90 border border-white/10 rounded-lg p-1.5 flex items-center justify-center cursor-pointer hover:border-white/30 transition-all">
-                                <img src={getImagePath(tagId, "contract-tag-icon")} alt={tagName} class="w-full h-full object-contain" on:error={(e) => e.target.src = (typeof ind === 'object' ? ind.icon : '')} />
+                                <img src={getImagePath(tagId, "contract-tag-icon")} alt={tagName} class="w-full h-full object-contain" on:error={(e) => { (e.target as HTMLImageElement).src = (typeof ind === 'object' ? ind.icon : ''); }} />
                             </div>
                         </Tooltip>
                     {/each}
@@ -217,7 +217,7 @@
                 {@const embedUrl = getYouTubeEmbedUrl(contract.videoUrl)}
                 <div class="mt-4 pt-4 border-t border-white/10 flex flex-col gap-2">
                     <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold text-gray-600 dark:text-gray-300 flex items-center gap-1.5">
+                        <span class="text-xs font-bold text-secondary flex items-center gap-1.5">
                             <Icon name="youtube" class="w-4 h-4 text-red-500 fill-current" />
                             {$t("contractVideo.video_title")}
                         </span>
@@ -257,7 +257,7 @@
                 </div>
             {/if}
         {:else}
-            <div class="text-center py-10 text-gray-400 italic flex flex-col items-center bg-gray-50/20 dark:bg-[#2C2C2C]/20 rounded-2xl border border-gray-100/50 dark:border-[#444444]/50 w-full backdrop-blur-[7px]">
+            <div class="text-center py-10 text-gray-400 italic flex flex-col items-center bg-surface-muted/20 rounded-2xl border border-line-subtle/50 w-full backdrop-blur-[7px]">
                 <Icon name="noData" class="w-8 h-8 mb-2 opacity-30" />
                 <p class="text-sm">
                     {$t("emptyState.noData")}

@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
   import Icon from "$lib/components/Icon.svelte";
 
   export let href = "";
@@ -9,10 +9,10 @@
   export let active = false;
   export let disabled = false;
 
-  const colors = {
+  const colors: Record<string, { border: string; text: string; hoverBorder: string; hoverText: string }> = {
     gray: {
-      border: "border-gray-300 dark:border-[#444444]",
-      text: "text-gray-700 dark:text-[#E0E0E0]",
+      border: "border-line",
+      text: "text-secondary",
       hoverBorder: "hover:border-gray-500/70 dark:hover:border-[#404040]",
       hoverText: "hover:text-black dark:hover:text-white"
     },
@@ -41,8 +41,8 @@
 
   $: buttonClasses = [
     "group relative flex items-center justify-center overflow-hidden transition-all duration-200 active:scale-95",
-    variant === "round" ? "rounded-full border-2 bg-white dark:bg-[#383838] h-12 px-6" : "",
-    variant === "roundSmall" ? "rounded-full border-2 bg-white dark:bg-[#383838] h-8 px-4 text-xs font-bold" : "",
+    variant === "round" ? "rounded-full border-2 bg-surface h-12 px-6" : "",
+    variant === "roundSmall" ? "rounded-full border-2 bg-surface h-8 px-4 text-xs font-bold" : "",
     !isRound && variant !== "menuButton" ? "w-full h-14 rounded-r-md" : "",
     variant === "menuButton" ? "w-full h-12 rounded-r-md bg-[#2A2A2A] border-none" : "",
     isRound ? `${c.border} ${c.text} ${c.hoverBorder} ${c.hoverText}` : "",
@@ -57,20 +57,20 @@
     class="{buttonClasses} {disabled ? 'opacity-40 pointer-events-none cursor-not-allowed' : ''}"
   >
     {#if variant === "yellow"}
-      <div class="absolute inset-0 bg-[#FFE145] hover:bg-[#FFF055] transition-colors duration-200 z-0"></div>
-      <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-[#D4B929] hover:bg-[#E5C22D] transition-colors duration-200 z-20"></div>
+      <div class="btn-yellow absolute inset-0 bg-[#FFE145] hover:bg-[#FFF055] transition-colors duration-200 z-0"></div>
+      <div class="btn-yellow-bar absolute left-0 top-0 bottom-0 w-1.5 bg-[#D4B929] hover:bg-[#E5C22D] transition-colors duration-200 z-20"></div>
       <div class="absolute top-2 right-2 z-10 text-black opacity-20 pointer-events-none">
         <Icon name="buttonGrid" class="w-6 h-6" />
       </div>
     {:else if variant === "black2"}
-      <div class="absolute inset-0 bg-[#3A3A3A] hover:bg-[#484848] transition-colors duration-200 z-0"></div>
-      <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-[#888888] hover:bg-[#B0B0B0] transition-colors duration-200 z-20"></div>
+      <div class="btn-black absolute inset-0 bg-[#3A3A3A] hover:bg-[#484848] transition-colors duration-200 z-0"></div>
+      <div class="btn-black-bar absolute left-0 top-0 bottom-0 w-1.5 bg-[#888888] hover:bg-[#B0B0B0] transition-colors duration-200 z-20"></div>
       <div class="absolute top-0 right-0 h-full w-full z-0 pointer-events-none mix-blend-overlay dark:opacity-[0.25]">
         <Icon name="buttonTopo" class="w-full h-full min-h-[53px] text-[#D1D1D1]" />
       </div>
     {:else if variant === "black"}
-      <div class="absolute inset-0 bg-[#3A3A3A] hover:bg-[#484848] transition-colors duration-200 z-0"></div>
-      <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-[#888888] hover:bg-[#B0B0B0] transition-colors duration-200 z-20"></div>
+      <div class="btn-black absolute inset-0 bg-[#3A3A3A] hover:bg-[#484848] transition-colors duration-200 z-0"></div>
+      <div class="btn-black-bar absolute left-0 top-0 bottom-0 w-1.5 bg-[#888888] hover:bg-[#B0B0B0] transition-colors duration-200 z-20"></div>
       <div class="absolute inset-0 z-0 pointer-events-none mix-blend-overlay dark:opacity-[0.2]">
         <Icon name="buttonTopo" class="w-full h-full min-h-[53px] text-[#D1D1D1]" />
       </div>
@@ -79,11 +79,11 @@
         <Icon name="buttonTopo" class="w-full h-full opacity-[0.3] text-[#D1D1D1]" />
       </div>
     {:else if variant === "menuButton"}
-      <div class="absolute inset-0 bg-[#2A2A2A] hover:bg-[#363636] transition-colors duration-200 z-0"></div>
+      <div class="btn-menu absolute inset-0 bg-[#2A2A2A] hover:bg-[#363636] transition-colors duration-200 z-0"></div>
       <div class="absolute right-0 top-0 bottom-0 w-3/4 z-0 pointer-events-none mask-linear-fade flex justify-end overflow-hidden rounded-r-full dark:opacity-[0.2]">
         <Icon name="buttonTopo" class="w-full h-full min-h-[53px] text-[#D1D1D1]" />
       </div>
-      <div class="absolute left-0 top-0 bottom-0 w-[5px] bg-[#666] hover:bg-[#888] transition-colors duration-200 z-20"></div>
+      <div class="btn-menu-bar absolute left-0 top-0 bottom-0 w-[5px] bg-[#666] hover:bg-[#888] transition-colors duration-200 z-20"></div>
       {#if active}
         <div class="absolute left-[15px] top-1/2 -translate-y-1/2 h-[20px] w-[3px] bg-[#FFEE00] z-20 rounded-full shadow-[0_0_5px_#FFEE00]"></div>
       {/if}
@@ -124,20 +124,20 @@
     class="{buttonClasses} {disabled ? 'opacity-40 pointer-events-none cursor-not-allowed' : ''}"
   >
     {#if variant === "yellow"}
-      <div class="absolute inset-0 bg-[#FFE145] hover:bg-[#FFF055] transition-colors duration-200 z-0"></div>
-      <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-[#D4B929] hover:bg-[#E5C22D] transition-colors duration-200 z-20"></div>
+      <div class="btn-yellow absolute inset-0 bg-[#FFE145] hover:bg-[#FFF055] transition-colors duration-200 z-0"></div>
+      <div class="btn-yellow-bar absolute left-0 top-0 bottom-0 w-1.5 bg-[#D4B929] hover:bg-[#E5C22D] transition-colors duration-200 z-20"></div>
       <div class="absolute top-2 right-2 z-10 text-black opacity-20 pointer-events-none">
         <Icon name="buttonGrid" class="w-6 h-6" />
       </div>
     {:else if variant === "black2"}
-      <div class="absolute inset-0 bg-[#3A3A3A] hover:bg-[#484848] transition-colors duration-200 z-0"></div>
-      <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-[#888888] hover:bg-[#B0B0B0] transition-colors duration-200 z-20"></div>
+      <div class="btn-black absolute inset-0 bg-[#3A3A3A] hover:bg-[#484848] transition-colors duration-200 z-0"></div>
+      <div class="btn-black-bar absolute left-0 top-0 bottom-0 w-1.5 bg-[#888888] hover:bg-[#B0B0B0] transition-colors duration-200 z-20"></div>
       <div class="absolute top-0 right-0 h-full w-full z-0 pointer-events-none mix-blend-overlay dark:opacity-[0.25]">
         <Icon name="buttonTopo" class="w-full h-full min-h-[53px] text-[#D1D1D1]" />
       </div>
     {:else if variant === "black"}
-      <div class="absolute inset-0 bg-[#3A3A3A] hover:bg-[#484848] transition-colors duration-200 z-0"></div>
-      <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-[#888888] hover:bg-[#B0B0B0] transition-colors duration-200 z-20"></div>
+      <div class="btn-black absolute inset-0 bg-[#3A3A3A] hover:bg-[#484848] transition-colors duration-200 z-0"></div>
+      <div class="btn-black-bar absolute left-0 top-0 bottom-0 w-1.5 bg-[#888888] hover:bg-[#B0B0B0] transition-colors duration-200 z-20"></div>
       <div class="absolute inset-0 z-0 pointer-events-none mix-blend-overlay dark:opacity-[0.2]">
         <Icon name="buttonTopo" class="w-full h-full min-h-[53px] text-[#D1D1D1]" />
       </div>
@@ -146,11 +146,11 @@
         <Icon name="buttonTopo" class="w-full h-full opacity-[0.3] text-[#D1D1D1]" />
       </div>
     {:else if variant === "menuButton"}
-      <div class="absolute inset-0 bg-[#2A2A2A] hover:bg-[#363636] transition-colors duration-200 z-0"></div>
+      <div class="btn-menu absolute inset-0 bg-[#2A2A2A] hover:bg-[#363636] transition-colors duration-200 z-0"></div>
       <div class="absolute right-0 top-0 bottom-0 w-3/4 z-0 pointer-events-none mask-linear-fade flex justify-end overflow-hidden rounded-r-full dark:opacity-[0.2]">
         <Icon name="buttonTopo" class="w-full h-full min-h-[53px] text-[#D1D1D1]" />
       </div>
-      <div class="absolute left-0 top-0 bottom-0 w-[5px] bg-[#666] hover:bg-[#888] transition-colors duration-200 z-20"></div>
+      <div class="btn-menu-bar absolute left-0 top-0 bottom-0 w-[5px] bg-[#666] hover:bg-[#888] transition-colors duration-200 z-20"></div>
       {#if active}
         <div class="absolute left-[15px] top-1/2 -translate-y-1/2 h-[20px] w-[3px] bg-[#FFEE00] z-20 rounded-full shadow-[0_0_5px_#FFEE00]"></div>
       {/if}
@@ -190,5 +190,32 @@
   .mask-linear-fade {
     -webkit-mask-image: linear-gradient(to right, transparent, black);
     mask-image: linear-gradient(to right, transparent, black);
+  }
+  :global(.oled) .btn-yellow {
+    background-color: #f5c400;
+  }
+  :global(.oled) .btn-yellow:hover {
+    background-color: #ffd61f;
+  }
+  :global(.oled) .btn-yellow-bar {
+    background-color: #b58d00;
+  }
+  :global(.oled) .btn-black {
+    background-color: #1a1a1a;
+  }
+  :global(.oled) .btn-black:hover {
+    background-color: #262626;
+  }
+  :global(.oled) .btn-black-bar {
+    background-color: #555555;
+  }
+  :global(.oled) .btn-menu {
+    background-color: #121212;
+  }
+  :global(.oled) .btn-menu:hover {
+    background-color: #202020;
+  }
+  :global(.oled) .btn-menu-bar {
+    background-color: #444444;
   }
 </style>

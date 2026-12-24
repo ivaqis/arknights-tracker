@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
     export let pot = 0;
     export let size = 34;
     export let showNumber = false;

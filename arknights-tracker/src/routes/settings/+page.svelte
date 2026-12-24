@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
     import { browser } from "$app/environment";
     import Button from "$lib/components/Button.svelte";
     import Checkbox from "$lib/components/Checkbox.svelte";
@@ -11,12 +11,13 @@
     import { t } from "$lib/i18n";
     import { accountStore } from "$lib/stores/accounts";
     import { checkSync, initAuth, login, logout, syncStatus, uploadLocalData, user } from "$lib/stores/cloudStore";
-    import { ctrlForZoom } from "$lib/stores/dragPlateSettings.js";
+    import { ctrlForZoom } from "$lib/stores/dragPlateSettings";
     import { currentUiLocale } from "$lib/stores/locale";
     import { addNotification } from "$lib/stores/notifications";
     import { manualPotentials } from "$lib/stores/potentials";
     import { pullData } from "$lib/stores/pulls";
     import { disableDarkening, preferredSkillMode, splitEquipmentView } from "$lib/stores/settings";
+    import { isDarkMode, isOledMode } from "$lib/stores/theme";
     import { weaponEssences } from "$lib/stores/weaponEssences";
     import { onDestroy, onMount } from "svelte";
     import { get } from "svelte/store";
@@ -26,7 +27,7 @@
 
     let showCacheModal = false;
     let isEmailVisible = false;
-    let emailTimer;
+    let emailTimer: ReturnType<typeof setTimeout> | undefined;
 
     function handleEmailClick() {
         isEmailVisible = !isEmailVisible;
@@ -61,6 +62,14 @@
         splitEquipmentView.update((v) => !v);
     }
 
+    function toggleOledMode() {
+        const next = !$isOledMode;
+        isOledMode.set(next);
+        if (next) {
+            isDarkMode.set(true);
+        }
+    }
+
     const { accounts, selectedId } = accountStore;
 
     function handleVisibilityChange() {
@@ -82,8 +91,8 @@
     ];
 
     $: skillModeOptions = [
-        { value: "list", label: $t("settings.preferredSkillModeList") || "List" },
-        { value: "table", label: $t("settings.preferredSkillModeTable") || "Table" }
+        { value: "list", label: $t("settings.preferredSkillModeList") },
+        { value: "table", label: $t("settings.preferredSkillModeTable") }
     ];
 
     let showServerTime = false;
@@ -112,7 +121,7 @@
         }
     });
 
-    function handleServerChange(e) {
+    function handleServerChange(e: CustomEvent<string>) {
         const newServerId = e.detail;
         currentServerId = newServerId;
 
@@ -121,7 +130,7 @@
         }
     }
 
-    function handleSkillModeChange(e) {
+    function handleSkillModeChange(e: CustomEvent<string>) {
         preferredSkillMode.set(e.detail);
     }
 
@@ -148,17 +157,17 @@
           ) + "***"
         : "";
 
-    let fileInputJson;
+    let fileInputJson: HTMLInputElement | undefined;
     let showImportFullModal = false;
     let showImportPullsModal = false;
-    let importedJsonData = null;
+    let importedJsonData: any = null;
 
     function handleExportBackup() {
         try {
             const currentAccounts = get(accounts);
             const currentSelectedId = get(selectedId);
 
-            const fullBackup = {
+            const fullBackup: Record<string, any> = {
                 type: "ark_tracker_full_backup",
                 version: 1,
                 timestamp: new Date().toISOString(),
@@ -166,7 +175,7 @@
                     accounts: currentAccounts,
                     selectedId: currentSelectedId,
                 },
-                data: {},
+                data: {} as Record<string, any>,
                 potentials: get(manualPotentials),
                 essences: get(weaponEssences)
             };
@@ -208,24 +217,25 @@
     }
 
     function handleImportBackup() {
-        fileInputJson.click();
+        fileInputJson?.click();
     }
 
-    function handleFileChangeJson(event) {
-        const file = event.target.files[0];
+    function handleFileChangeJson(event: Event) {
+        const input = event.target as HTMLInputElement;
+        const file = input.files?.[0];
         if (!file) return;
 
         const MAX_SIZE = 10 * 1024 * 1024;
         if (file.size > MAX_SIZE) {
             addNotification("error", $t("settings.backup.error_too_large"));
-            event.target.value = "";
+            input.value = "";
             return;
         }
 
         const reader = new FileReader();
         reader.onload = async (e) => {
             try {
-                const json = JSON.parse(e.target.result);
+                const json = JSON.parse(String(e.target?.result ?? ""));
                 if (!json || typeof json !== "object")
                     throw new Error("Invalid JSON structure: not an object");
 
@@ -250,7 +260,7 @@
                         importedJsonData = null;
                     }
                 }
-            } catch (error) {
+            } catch (error: any) {
                 console.error(error);
                 addNotification("error", $t("settings.backup.error_parse").replace("{error}", error.message));
                 importedJsonData = null;
@@ -261,7 +271,7 @@
             importedJsonData = null;
         };
         reader.readAsText(file);
-        event.target.value = "";
+        input.value = "";
     }
 
     async function confirmImportFull() {
@@ -298,7 +308,7 @@
             setTimeout(() => {
                 window.location.reload();
             }, 1500);
-        } catch (err) {
+        } catch (err: any) {
             console.error("Full Backup Restore Error:", err);
             addNotification("error", $t("settings.backup.error_import").replace("{error}", err.message));
         } finally {
@@ -322,7 +332,7 @@
 
                 checkSync($user, currentMemData);
             }
-        } catch (err) {
+        } catch (err: any) {
             console.error("Smart Import Error:", err);
             addNotification("error", $t("settings.backup.error_import").replace("{error}", err.message));
         } finally {
@@ -330,7 +340,7 @@
         }
     }
 
-    function getServerLabel(sid) {
+    function getServerLabel(sid: string | number) {
         if (String(sid) === "2") return "Asia";
         return "Americas/Europe";
     }
@@ -340,7 +350,7 @@
         label: `${acc.name} (${getServerLabel(acc.serverId || "3")})`,
     }));
 
-    let currentSelection;
+    let currentSelection: string | undefined;
     $: if ($selectedId) {
         currentSelection = $selectedId;
     }
@@ -348,7 +358,7 @@
     let showClearModal = false;
     let showDeleteModal = false;
     let accountToDeleteName = "";
-    function handleAccountChange(e) {
+    function handleAccountChange(e: CustomEvent<string>) {
         const newAccountId = e.detail;
         accountStore.selectAccount(newAccountId);
     }
@@ -426,7 +436,7 @@
 
 <div class="max-w-[1000px] w-full pb-20">
     <h1
-        class="font-sdk dark:text-[#FDFDFD] text-5xl font-black text-[#21272C] mb-8"
+        class="font-sdk text-5xl font-black text-primary mb-8"
     >
         {$t("settings.title")}
     </h1>
@@ -436,7 +446,7 @@
             class="flex flex-col items-start gap-4 mb-4 md:flex-row md:items-center"
         >
             <h2
-                class="font-sdk dark:text-[#FDFDFD] text-2xl font-bold text-[#21272C] whitespace-nowrap"
+                class="font-sdk text-2xl font-bold text-primary whitespace-nowrap"
             >
                 {$t("settings.account.title")}
             </h2>
@@ -487,7 +497,7 @@
                 />
             </div>
 
-            <Tooltip text={$t("settings.account.rename") || "Rename account"}>
+            <Tooltip text={$t("settings.account.rename")}>
                 <Button
                     variant="roundSmall"
                     color="white"
@@ -495,7 +505,7 @@
                     className="w-10 h-10 flex items-center justify-center !p-0"
                 >
                     <div
-                        class="text-gray-500 hover:text-black dark:text-gray-400 dark:hover:text-white transition-colors"
+                        class="text-secondary hover:text-black dark:hover:text-white transition-colors"
                     >
                         <Icon name="pen" class="w-4 h-4" />
                     </div>
@@ -507,9 +517,9 @@
     <section class="mb-2 ml-2">
         <div class="mt-4 flex flex-col items-start gap-2">
             <h2
-                class="font-sdk dark:text-[#FDFDFD] text-2xl font-bold text-[#21272C] whitespace-nowrap"
+                class="font-sdk text-2xl font-bold text-primary whitespace-nowrap"
             >
-                {$t("settings.server.title") || "Select Server"}
+                {$t("settings.server.title")}
             </h2>
 
             <div class="w-80">
@@ -523,14 +533,13 @@
             </div>
 
             <p class="text-xs text-gray-500 dark:text-[#787878] max-w-md">
-                {$t("settings.server.hint") ||
-                    "Changing the server affects import links and data fetching."}
+                {$t("settings.server.hint")}
             </p>
 
             <Checkbox bind:checked={showServerTime} variant="accent" align="start">
                 <div>
                     <span
-                        class="text-gray-600 dark:text-[#E0E0E0] group-hover:dark:text-[#FDFDFD] group-hover:text-black transition-colors cursor-pointer font-medium text-base"
+                        class="text-primary group-hover:dark:text-[#FDFDFD] group-hover:text-black transition-colors cursor-pointer font-medium text-base"
                     >
                         {$t("settings.server.show_server_time")}
                     </span>
@@ -545,13 +554,13 @@
 
     <section class="mb-3 ml-2">
         <h2
-            class="font-sdk dark:text-[#FDFDFD] text-2xl font-bold text-[#21272C] mb-4"
+            class="font-sdk text-2xl font-bold text-primary mb-4"
         >
             {$t("settings.cloud.title")}
         </h2>
 
         <div
-            class="bg-white p-6 rounded-xl dark:bg-[#383838] dark:border-[#444444] border border-gray-200 shadow-sm flex flex-col gap-4 max-w-[500pt] min-h-[180px] relative justify-center"
+            class="bg-surface p-6 rounded-xl border border-line shadow-sm flex flex-col gap-4 max-w-[500pt] min-h-[180px] relative justify-center"
         >
             {#if $user === undefined}
                 <div class="animate-pulse flex flex-col gap-4 w-full" in:fade>
@@ -577,7 +586,7 @@
                         class="flex items-center justify-between flex-wrap gap-2"
                     >
                         <div
-                            class="flex items-center dark:text-[#FDFDFD] gap-2 font-bold text-[#21272C]"
+                            class="flex items-center gap-2 font-bold text-primary"
                         >
                             <Icon name="google" class="w-6 h-6 text-white" />
                             {$t("settings.cloud.integration")}
@@ -586,7 +595,7 @@
                         <div class="flex items-center gap-2">
                             {#if $user}
                                 <div
-                                    class="flex items-center gap-2 px-3 py-1 bg-green-50 text-green-700 dark:bg-[#474C48] dark:border-[#444444] dark:text-green-500 rounded-full text-[10px] font-bold border border-green-200 uppercase tracking-wider"
+                                    class="flex items-center gap-2 px-3 py-1 bg-green-50 text-green-700 dark:bg-green-950/60 dark:border-green-800/60 dark:text-green-400 rounded-full text-xs font-semibold border border-green-200"
                                 >
                                     <div
                                         class="w-1.5 h-1.5 rounded-full bg-green-500"
@@ -595,7 +604,7 @@
                                 </div>
                             {:else}
                                 <div
-                                    class="flex items-center gap-2 dark:bg-[#424242] dark:text-[#B7B6B3] px-3 py-1 bg-gray-100 text-gray-500 rounded-full text-[10px] font-bold uppercase tracking-wider"
+                                    class="flex items-center gap-2 px-3 py-1 bg-surface-control text-secondary rounded-full text-xs font-semibold"
                                 >
                                     {$t("settings.cloud.disconnected")}
                                 </div>
@@ -604,14 +613,14 @@
                             {#if $user}
                                 {#if $syncStatus === "synced"}
                                     <div
-                                        class="flex items-center gap-2 px-3 py-1 bg-blue-50 text-blue-700 dark:bg-[#434548] dark:border-[#444444] dark:text-blue-500 rounded-full text-[10px] font-bold border border-blue-200 uppercase tracking-wider"
+                                        class="flex items-center gap-2 px-3 py-1 bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:border-blue-800/60 dark:text-blue-400 rounded-full text-xs font-semibold border border-blue-200"
                                     >
                                         <Icon name="check" class="w-4 h-4" />
                                         {$t("settings.cloud.synced")}
                                     </div>
                                 {:else}
                                     <div
-                                        class="flex items-center gap-2 px-3 py-1 bg-orange-50 dark:text-orange-400 text-orange-700 dark:bg-[#803E18] dark:border-[#444444] rounded-full text-[10px] font-bold border border-orange-200 uppercase tracking-wider"
+                                        class="flex items-center gap-2 px-3 py-1 bg-orange-50 dark:text-orange-400 text-orange-700 dark:bg-orange-950/60 dark:border-orange-800/60 rounded-full text-xs font-semibold border border-orange-200"
                                     >
                                         <Icon
                                             name="loading"
@@ -625,12 +634,12 @@
                     </div>
 
                     <div
-                        class="h-px bg-gray-100 w-full dark:bg-[#444444] my-4"
+                        class="h-px bg-surface-hover w-full my-4"
                     ></div>
 
                     {#if !$user}
                         <div
-                            class="flex items-start dark:text-[#B7B6B3] gap-3 text-gray-600 text-sm leading-relaxed mb-3"
+                            class="flex items-start gap-3 text-secondary text-sm leading-relaxed mb-3"
                         >
                             <div class="mt-0.5 flex-shrink-0">
                                 <Icon
@@ -643,14 +652,14 @@
 
                         <button
                             on:click={login}
-                            class="flex items-center justify-center gap-3 w-full py-3 border border-gray-300 dark:border-[#444444] dark:bg-[#424242] dark:text-[#E4E4E4] rounded-lg hover:bg-gray-50 transition-all font-bold text-gray-700 bg-white"
+                            class="flex items-center justify-center gap-3 w-full py-3 border border-line bg-surface-alt dark:bg-surface-control rounded-lg hover:text-primary transition-all font-bold text-secondary"
                         >
                             <Icon name="google" class="w-5 h-5" />
                             {$t("settings.cloud.signIn")}
                         </button>
                     {:else}
                         <div
-                            class="flex items-center justify-between dark:bg-[#373737] dark:border-[#444444] gap-4 bg-[#F8F9FA] p-3 rounded-lg border border-gray-200 mb-4"
+                            class="flex items-center justify-between bg-surface-input gap-4 p-3 rounded-lg border border-line mb-4"
                         >
                             <div
                                 class="flex items-center gap-4 overflow-hidden"
@@ -673,7 +682,7 @@
 
                                 <div class="flex flex-col min-w-0">
                                     <span
-                                        class="font-bold text-[#21272C] dark:text-[#E0E0E0] text-sm truncate"
+                                        class="font-bold text-primary text-sm truncate"
                                         title={$user.displayName}
                                     >
                                         {maskedName}
@@ -701,7 +710,7 @@
                                     {$t("settings.cloud.lastSync")}
                                 </div>
                                 <div
-                                    class="text-xs dark:text-[#E0E0E0] font-mono text-[#21272C]"
+                                    class="text-xs font-mono text-primary"
                                 >
                                     {lastSyncDate}
                                 </div>
@@ -723,15 +732,14 @@
                                         <span>Checking...</span>
                                     {:else}
                                         <Icon name="refresh" class="w-4 h-4" />
-                                        {$t("settings.cloud.syncBtn") ||
-                                            "Sync"}
+                                        {$t("settings.cloud.syncBtn")}
                                     {/if}
                                 </button>
                             {/if}
 
                             <button
                                 on:click={logout}
-                                class="px-4 py-2 border dark:border-[#444444] border-red-200 dark:text-red-500 text-red-600 rounded hover:dark:bg-[#5F2121] hover:bg-red-50 font-bold text-sm transition-colors
+                                class="px-4 py-2 border border-red-200 dark:border-line dark:text-red-500 text-red-600 rounded hover:dark:bg-[#5F2121] hover:bg-red-50 font-bold text-sm transition-colors
         {$syncStatus === 'synced' ? 'w-full' : ''}"
                             >
                                 {$t("settings.cloud.logout")}
@@ -745,12 +753,12 @@
 
     <section class="mb-4 ml-2">
         <h2
-            class="font-sdk dark:text-[#FDFDFD] text-2xl font-bold text-[#21272C] mb-4"
+            class="font-sdk text-2xl font-bold text-primary mb-4"
         >
             {$t("settings.backup.title")}
         </h2>
         <div
-            class="bg-gray-200 rounded-xl p-5 dark:bg-[#383838] dark:border-[#444444] dark:text-[#B7B6B3] mb-3 flex items-start gap-3 text-gray-600 text-sm leading-relaxed"
+            class="bg-surface-control rounded-xl p-5 dark:border-[#444444] mb-3 flex items-start gap-3 text-secondary text-sm leading-relaxed"
         >
             <div class="mt-0.5 flex-shrink-0">
                 <Icon name="info" class="w-4 h-4 text-gray-400" />
@@ -778,12 +786,12 @@
 
     <section class="mb-3 ml-2">
         <h2
-            class="font-sdk dark:text-[#FDFDFD] text-2xl font-bold text-[#21272C] mb-4"
+            class="font-sdk text-2xl font-bold text-primary mb-4"
         >
             {$t("settings.feedback.title")}
         </h2>
         <div
-            class="bg-gray-200 rounded-xl p-5 mb-5 dark:bg-[#383838] dark:border-[#444444] dark:text-[#B7B6B3] flex items-start gap-3 text-gray-600 text-sm leading-relaxed"
+            class="bg-surface-control rounded-xl p-5 mb-5 dark:border-[#444444] flex items-start gap-3 text-secondary text-sm leading-relaxed"
         >
             <div class="mt-0.5 flex-shrink-0">
                 <Icon name="info" class="w-4 h-4 text-gray-400" />
@@ -823,7 +831,7 @@
 
     <section class="mb-4 ml-2">
         <h2
-            class="font-sdk dark:text-[#FDFDFD] text-2xl font-bold text-[#21272C] mb-4"
+            class="font-sdk text-2xl font-bold text-primary mb-4"
         >
             {$t("settings.donate.title")}
         </h2>
@@ -874,7 +882,7 @@
     </section>
     <section class="mb-5 ml-2">
         <h2
-            class="font-sdk dark:text-[#FDFDFD] text-2xl font-bold text-[#21272C] mb-4"
+            class="font-sdk text-2xl font-bold text-primary mb-4"
         >
             {$t("settings.other")}
         </h2>
@@ -886,7 +894,7 @@
                 aria-checked={$disableDarkening}
                 class="shrink-0 relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none {$disableDarkening
                     ? 'bg-[#F9B90C]'
-                    : 'bg-gray-200 dark:bg-[#555]'}"
+                    : 'bg-surface-hover'}"
                 on:click={toggleDarkening}
             >
                 <span
@@ -895,8 +903,8 @@
                         : 'translate-x-1'} shadow-sm"
                 ></span>
             </button>
-            <span class="text-sm font-bold dark:text-[#E0E0E0] text-gray-800">
-                {$t("settings.disableDarkening") || "Disable darkening"}
+            <span class="text-sm font-bold text-primary">
+                {$t("settings.disableDarkening")}
             </span>
             
         </div>
@@ -910,7 +918,7 @@
                 aria-checked={$ctrlForZoom}
                 class="shrink-0 relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none {$ctrlForZoom
                     ? 'bg-[#F9B90C]'
-                    : 'bg-gray-200 dark:bg-[#555]'}"
+                    : 'bg-surface-hover'}"
                 on:click={toggleDragPlateMode}
             >
                     <span
@@ -920,7 +928,7 @@
                     ></span>
             </button>
 
-            <span class="text-sm font-bold dark:text-[#E0E0E0] text-gray-800">
+            <span class="text-sm font-bold text-primary">
                     {$t("settings.toggleCtrlForZoom")}
                 </span>
 
@@ -934,7 +942,7 @@
                 aria-checked={$splitEquipmentView}
                 class="shrink-0 relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none {$splitEquipmentView
                     ? 'bg-[#F9B90C]'
-                    : 'bg-gray-200 dark:bg-[#555]'}"
+                    : 'bg-surface-hover'}"
                 on:click={toggleSplitEquipmentView}
             >
                 <span
@@ -943,13 +951,35 @@
                         : 'translate-x-1'} shadow-sm"
                 ></span>
             </button>
-            <span class="text-sm font-bold dark:text-[#E0E0E0] text-gray-800">
+            <span class="text-sm font-bold text-primary">
                 {$t("settings.splitEquipmentView")}
             </span>
         </div>
 
+        <div class="flex items-center gap-3 mt-4">
+            <button
+                type="button"
+                role="switch"
+                aria-checked={$isOledMode}
+                aria-label={$t("settings.oledTheme")}
+                class="shrink-0 relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none {$isOledMode
+                    ? 'bg-[#F9B90C]'
+                    : 'bg-surface-hover'}"
+                on:click={toggleOledMode}
+            >
+                <span
+                    class="inline-block h-4 w-4 transform rounded-full bg-white transition-transform {$isOledMode
+                        ? 'translate-x-6'
+                        : 'translate-x-1'} shadow-sm"
+                ></span>
+            </button>
+            <span class="text-sm font-bold text-primary">
+                {$t("settings.oledTheme")}
+            </span>
+        </div>
+
         <div class="mt-4 flex flex-col items-start gap-2">
-            <span class="text-sm font-bold dark:text-[#E0E0E0] text-gray-800">
+            <span class="text-sm font-bold text-primary">
                 {$t("settings.preferredSkillMode")}
             </span>
             <div class="w-80">
@@ -965,7 +995,7 @@
 
     <section class="mb-10 ml-2">
         <h2
-            class="font-sdk dark:text-[#FDFDFD] text-2xl font-bold text-[#21272C] mb-2"
+            class="font-sdk text-2xl font-bold text-primary mb-2"
         >
             {$t("settings.cache.title")}
         </h2>
@@ -1009,10 +1039,9 @@
 />
 <ConfirmationModal
     isOpen={showRenameModal}
-    title={$t("settings.account.rename") || "Rename Account"}
-    description={$t("settings.account.rename_desc") ||
-        "Enter a new name for this account:"}
-    confirmText={$t("settings.account.save") || "Save"}
+    title={$t("settings.account.rename")}
+    description={$t("settings.account.rename_desc")}
+    confirmText={$t("settings.account.save")}
     enableInput={true}
     bind:value={tempAccountName}
     on:confirm={confirmRename}

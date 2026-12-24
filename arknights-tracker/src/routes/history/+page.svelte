@@ -1,10 +1,10 @@
-<script>
+<script lang="ts">
     import { onMount, onDestroy } from "svelte";
     import { t } from "$lib/i18n";
     import { browser } from "$app/environment";
-    import { banners } from "$lib/data/banners.js";
-    import { characters } from "$lib/data/characters.js";
-    import { weapons } from "$lib/data/weapons.js";
+    import { banners } from "$lib/data/banners";
+    import { characters } from "$lib/data/characters";
+    import { weapons } from "$lib/data/weapons";
 
     import Image from "$lib/components/Image.svelte";
     import Icon from "$lib/components/Icon.svelte";
@@ -12,12 +12,12 @@
     import Select from "$lib/components/Select.svelte";
 
     let now = new Date();
-    let timerInterval;
+    let timerInterval: ReturnType<typeof setInterval> | undefined;
     let currentTab = "operators"; // 'operators' | 'weapons'
     let sortBy = "max_wait"; // 'max_wait' | 'release'
-    let selectedBanner = null;
+    let selectedBanner: any = null;
 
-    function parseDate(dateStr) {
+    function parseDate(dateStr: string | null | undefined) {
         if (!dateStr) return new Date();
         if (
             dateStr.includes("Z") ||
@@ -183,10 +183,10 @@
                     isCurrentVersion,
                 };
             })
-            .filter(Boolean);
+            .filter((x): x is NonNullable<typeof x> => Boolean(x));
     })();
 
-    $: sortedItems = [...processedItems].sort((a, b) => {
+    $: sortedItems = [...processedItems].sort((a: any, b: any) => {
         if (sortBy === "max_wait") {
             if (a.isCurrentlyActive && !b.isCurrentlyActive) return 1;
             if (!a.isCurrentlyActive && b.isCurrentlyActive) return -1;
@@ -228,7 +228,7 @@
     $: totalWidth = timelineEnd + 400;
     $: timelineWidth = getX(now.getTime(), columnWidth);
 
-    function getX(input, colWidth = columnWidth) {
+    function getX(input: string | number | null | undefined, colWidth = columnWidth) {
         if (!input) return 0;
 
         let timeMs;
@@ -262,7 +262,7 @@
         return (activeIdx + progress) * colWidth;
     }
 
-    let bodyContainer;
+    let bodyContainer: HTMLElement | undefined;
 
     onMount(() => {
         if (browser) {
@@ -292,17 +292,17 @@
     <meta property="og:description" content={$t("seo.descriptions.history")} />
 </svelte:head>
 
-<div class="relative flex flex-col w-full text-[#21272C] dark:text-[#FDFDFD]">
+<div class="relative flex flex-col w-full text-primary">
     <div class="flex items-center gap-4 mb-1 shrink-0 font-sdk">
         <h1
-                class="text-3xl md:text-5xl tracking-wide text-[#21272C] dark:text-[#FDFDFD]"
+                class="text-3xl md:text-5xl tracking-wide text-primary"
             >
             {$t("pages.bannerHistory")}
         </h1>
     </div>
 
     <div
-        class="flex flex-col xl:flex-row xl:items-end justify-between border-b border-gray-200 dark:border-[#444444] w-full mb-6 relative z-50 gap-4"
+        class="flex flex-col xl:flex-row xl:items-end justify-between border-b border-line w-full mb-6 relative z-50 gap-4"
     >
         <div
             class="flex items-end gap-0 overflow-x-auto custom-tab-scroll flex-1 min-w-0"
@@ -311,8 +311,8 @@
                 <button
                     class="px-6 py-3 text-md font-bold transition-all relative border-b-2 whitespace-nowrap shrink-0 {currentTab ===
                     tab.id
-                        ? 'text-[#21272C] border-[#FFE145] dark:text-[#FDFDFD]'
-                        : 'text-gray-400 hover:text-gray-600 border-transparent hover:bg-gray-50 hover:dark:bg-[#424242] dark:text-[#B7B6B3]'}"
+                        ? 'text-primary border-[#FFE145]'
+                        : 'text-muted hover:text-primary border-transparent hover:bg-surface-hover'}"
                     on:click={() => (currentTab = tab.id)}
                 >
                     {$t(tab.label) !== tab.label
@@ -338,10 +338,10 @@
         <div class="absolute top-2 right-3 z-40 flex flex-col gap-2 items-center">
             <button
                 type="button"
-                class="flex w-8 h-8 items-center justify-center bg-white dark:bg-[#383838] rounded-xl border border-gray-200 dark:border-[#444] shadow-sm hover:bg-gray-50 dark:hover:bg-[#444] transition-colors cursor-pointer"
+                class="flex w-8 h-8 items-center justify-center bg-surface rounded-xl border border-line shadow-sm hover:bg-surface-hover transition-colors cursor-pointer"
                 on:click={zoomIn}
             >
-                <span class="font-sdk text-xl text-[#21272C] dark:text-[#FDFDFD] leading-none">
+                <span class="font-sdk text-xl text-primary leading-none">
                     +
                 </span>
             </button>
@@ -353,28 +353,28 @@
                     max={maxScale}
                     step="0.01"
                     bind:value={horizontalScale}
-                    class="touch-none w-32 h-2 bg-gray-200 dark:bg-[#2C2C2C] rounded-lg appearance-none cursor-pointer accent-[#F9B90C] outline-none -rotate-90"
+                    class="touch-none w-32 h-2 bg-track rounded-lg appearance-none cursor-pointer accent-[#F9B90C] outline-none -rotate-90"
                 />
             </div>
 
             <button
                 type="button"
-                class="flex w-8 h-8 items-center justify-center bg-white dark:bg-[#383838] rounded-xl border border-gray-200 dark:border-[#444] shadow-sm hover:bg-gray-50 dark:hover:bg-[#444] transition-colors cursor-pointer"
+                class="flex w-8 h-8 items-center justify-center bg-surface rounded-xl border border-line shadow-sm hover:bg-surface-hover transition-colors cursor-pointer"
                 on:click={zoomOut}
             >
-                <span class="font-sdk text-lg text-[#21272C] dark:text-[#FDFDFD] leading-none">
+                <span class="font-sdk text-lg text-primary leading-none">
                     −
                 </span>
             </button>
 
             <button
                 type="button"
-                class="flex w-8 h-8 items-center justify-center bg-white dark:bg-[#383838] rounded-xl border border-gray-200 dark:border-[#444] shadow-sm hover:bg-gray-50 dark:hover:bg-[#444] transition-colors cursor-pointer"
+                class="flex w-8 h-8 items-center justify-center bg-surface rounded-xl border border-line shadow-sm hover:bg-surface-hover transition-colors cursor-pointer"
                 on:click={resetScale}
             >
                 <Icon
                     name="refresh"
-                    class="h-5 w-5 text-[#21272C] dark:text-[#FDFDFD]"
+                    class="h-5 w-5 text-primary"
                 />
             </button>
         </div>
@@ -390,11 +390,11 @@
             <div class="absolute inset-0 z-0 pointer-events-none">
                 {#each versions as v}
                     <div
-                        class="absolute top-0 bottom-0 border-l border-gray-300 dark:border-[#444444]"
+                        class="absolute top-0 bottom-0 border-l border-line"
                         style="left: {getX(v.version, columnWidth)}px;"
                     >
                         <span
-                            class="absolute {columnWidth < 65 ? 'text-[9px] px-0.5' : 'text-[11px] px-1'} font-bold text-gray-500 dark:text-gray-400 leading-none bg-base dark:bg-[#2C2C2C] py-0.5 truncate"
+                            class="absolute {columnWidth < 65 ? 'text-[9px] px-0.5' : 'text-[11px] px-1'} font-bold text-secondary leading-none bg-canvas py-0.5 truncate"
                             style="transform: translateX(-50%); left: 0; top: 0px; max-width: {Math.max(24, columnWidth - 4)}px;"
                         >
                             {v.version}
@@ -440,7 +440,7 @@
 
                             <button
                                 on:click={() => (selectedBanner = banner)}
-                                class="absolute z-20 flex items-center bg-[#21272C] dark:bg-[#1E1E1E] rounded-full h-8 shadow-md outline outline-gray-400 dark:outline-[#444] {showPillText ? 'pr-3' : 'pr-0'} hover:outline-white dark:hover:outline-white transition-colors overflow-hidden"
+                                class="history-pill cursor-pointer absolute z-20 flex items-center bg-[#21272C] dark:bg-[#1E1E1E] rounded-full h-8 shadow-md outline outline-gray-400 dark:outline-[#444] {showPillText ? 'pr-3' : 'pr-0'} hover:outline-white dark:hover:outline-white transition-colors overflow-hidden"
                                 style="left: {bannerX}px; transform: translateX(-16px); {pillWidth
                                     ? `width: ${pillWidth}px;`
                                     : ''}"
@@ -501,7 +501,7 @@
                                 {@const centerX = (endOfFirstPill + startOfNextPill) / 2}
                                 {#if startOfNextPill - endOfFirstPill >= 28}
                                     <div
-                                        class="absolute z-30 px-2 py-0.5 bg-gray-200/80 dark:bg-[#383838]/85 backdrop-blur-sm rounded-full text-[9px] font-bold text-gray-600 dark:text-gray-300 pointer-events-none shadow-sm border border-gray-300 dark:border-[#4c4c4c]"
+                                        class="history-gap-pill absolute z-30 px-2 py-0.5 bg-gray-200/80 dark:bg-[#383838]/85 backdrop-blur-sm rounded-full text-[9px] font-bold text-secondary pointer-events-none shadow-sm border border-gray-300 dark:border-[#4c4c4c]"
                                         style="left: {centerX}px; transform: translateX(-50%);"
                                     >
                                         {banner.gapDays}{$t("systemNames.d")}
@@ -516,7 +516,7 @@
                         >
                             {#if !isLastExpanded}
                                 <button
-                                    class="pointer-events-auto flex items-center bg-[#21272C] dark:bg-[#1E1E1E] rounded-full h-8 pr-3 outline outline-gray-400 w-[130px] dark:outline-[#444] shadow-md transition-all {item.isCurrentlyActive ||
+                                    class="history-pill pointer-events-auto flex items-center bg-[#21272C] dark:bg-[#1E1E1E] rounded-full h-8 pr-3 outline outline-gray-400 w-[130px] dark:outline-[#444] shadow-md transition-all {item.isCurrentlyActive ||
                                     item.isCurrentVersion
                                         ? 'cursor-pointer hover:outline-white dark:hover:outline-white'
                                         : 'cursor-default'}"
@@ -579,7 +579,7 @@
                                 <div class="w-[130px] shrink-0"></div>
                             {/if}
 
-                            <span class="text-sm font-bold whitespace-nowrap text-[#21272C] dark:text-[#FDFDFD] ml-3">
+                            <span class="text-sm font-bold whitespace-nowrap text-primary ml-3">
                                 {currentTab === "operators"
                                     ? $t(`characters.${item.id}`) !==
                                       `characters.${item.id}`
@@ -600,3 +600,17 @@
 </div>
 
 <BannerModal banner={selectedBanner} on:close={() => (selectedBanner = null)} />
+
+<style>
+    :global(.oled) .history-pill {
+        background-color: #0e0e0e;
+        outline-color: #242424;
+    }
+    :global(.oled) .history-pill.cursor-pointer:hover {
+        outline-color: #f5f5f5;
+    }
+    :global(.oled) .history-gap-pill {
+        background-color: rgba(20, 20, 20, 0.9);
+        border-color: #282828;
+    }
+</style>

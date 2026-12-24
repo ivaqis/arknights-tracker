@@ -1,8 +1,8 @@
 import type { RequestHandler } from "@sveltejs/kit";
-import { characters } from "$lib/data/characters.js";
-import { weapons } from "$lib/data/weapons.js";
-import { equipment } from "$lib/data/items/equipment.js";
-import { enemies } from "$lib/data/enemies.js";
+import { characters } from "$lib/data/characters";
+import { weapons } from "$lib/data/weapons";
+import { equipment } from "$lib/data/items/equipment";
+import { enemies } from "$lib/data/enemies";
 import enEquip from "$lib/locales/en/equipment.json";
 import enEnemies from "$lib/locales/en/enemies.json";
 import enLocale from "$lib/locales/en.json";

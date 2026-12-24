@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
   import { createEventDispatcher } from 'svelte';
   import { slide } from 'svelte/transition';
   import { clickOutside } from "$lib/actions/clickOutside";
@@ -6,13 +6,13 @@
   import Image from "$lib/components/Image.svelte";
   import Icon from "$lib/components/Icon.svelte";
 
-  export let options = [];
-  export let value = "";
+  export let options: any[] = [];
+  export let value: any = "";
   export let placeholder = "Select option";
-  export let variant = "black"; // 'black' | 'white' | 'yellow' | 'gray'
+  export let variant = "black";
   export let iconVariant = "banner-mini";
   export let iconFit = "";
-  export let iconBorder = null;
+  export let iconBorder: boolean | null = null;
   export let className = "";
 
   $: isContain = iconFit ? iconFit === 'contain' : iconVariant === 'monument-icon';
@@ -21,12 +21,12 @@
   const dispatch = createEventDispatcher();
   let isOpen = false;
 
-  const themes = {
+  const themes: Record<string, any> = {
     black: {
-      button: "bg-[#363636] border-[#363636] text-white hover:bg-[#404040]",
-      dropdown: "bg-[#363636] border-[#454545] text-white",
-      optionActive: "bg-[#505050] text-white",
-      optionHover: "text-white hover:bg-[#404040]",
+      button: "select-dark-btn bg-[#363636] border-[#363636] text-white hover:bg-[#404040]",
+      dropdown: "select-dark-dd bg-[#363636] border-[#454545] text-white",
+      optionActive: "select-dark-active bg-[#505050] text-white",
+      optionHover: "select-dark-opt text-white hover:bg-[#404040]",
       subLabel: "text-gray-300",
       topoOpacity: "opacity-25"
     },
@@ -47,10 +47,10 @@
       topoOpacity: "opacity-20"
     },
     gray: {
-      button: "bg-[#404040] border-[#404040] text-white hover:bg-[#3f3f3f]",
-      dropdown: "bg-[#3A3A3A] border-[#404040] text-white",
-      optionActive: "bg-[#404040] text-white",
-      optionHover: "text-white hover:bg-[#404040]",
+      button: "select-dark-btn bg-[#404040] border-[#404040] text-white hover:bg-[#3f3f3f]",
+      dropdown: "select-dark-dd bg-[#3A3A3A] border-[#404040] text-white",
+      optionActive: "select-dark-active bg-[#404040] text-white",
+      optionHover: "select-dark-opt text-white hover:bg-[#404040]",
       subLabel: "text-white/60",
       topoOpacity: "opacity-20"
     }
@@ -65,7 +65,7 @@
     isOpen = !isOpen;
   }
 
-  function select(option) {
+  function select(option: any) {
     value = option.value;
     isOpen = false;
     dispatch('change', option.value);
@@ -181,3 +181,23 @@
     </div>
   {/if}
 </div>
+
+<style>
+  :global(.oled) .select-dark-btn {
+    background-color: #121212;
+    border-color: #242424;
+  }
+  :global(.oled) .select-dark-btn:hover {
+    background-color: #1c1c1c;
+  }
+  :global(.oled) .select-dark-dd {
+    background-color: #121212;
+    border-color: #242424;
+  }
+  :global(.oled) .select-dark-active {
+    background-color: #262626;
+  }
+  :global(.oled) .select-dark-opt:hover {
+    background-color: #1e1e1e;
+  }
+</style>

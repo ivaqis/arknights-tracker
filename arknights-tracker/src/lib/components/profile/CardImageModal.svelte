@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
     import { createEventDispatcher } from "svelte";
     import { t } from "$lib/i18n";
     import Icon from "$lib/components/Icon.svelte";
@@ -6,8 +6,8 @@
     import Modal from "$lib/components/modals/Modal.svelte";
 
     export let isOpen = false;
-    export let imageUrl = null;
-    export let imageBlob = null;
+    export let imageUrl: string | null = null;
+    export let imageBlob: Blob | null = null;
     export let operatorName = "operator";
     export let fileName = "";
     export let isGenerating = false;
@@ -45,11 +45,11 @@
 </script>
 
 <Modal {isOpen} on:close={() => dispatch("close")}>
-    <div class="bg-white dark:bg-[#383838] border border-gray-200 dark:border-[#444444] rounded-2xl p-4 md:p-6 w-full max-w-4xl relative flex flex-col items-center">
+    <div class="bg-surface border border-line rounded-2xl p-4 md:p-6 w-full max-w-4xl relative flex flex-col items-center">
 
         <div class="w-full flex items-center justify-center min-h-[250px] max-h-[65vh] mb-4">
             {#if isGenerating}
-                <div class="flex flex-col items-center gap-3 py-12 text-gray-600 dark:text-gray-300 font-sdk">
+                <div class="flex flex-col items-center gap-3 py-12 text-secondary font-sdk">
                     <Icon name="loading" class="w-8 h-8 text-[#FFE145] animate-spin" />
                     <span class="text-sm">{$t("profile.generating_image")}</span>
                 </div>
@@ -59,7 +59,7 @@
                     download={fileName || `goyfield_${operatorName || "operator"}_${new Date().toISOString().slice(0, 10)}.png`}
                     class="inline-flex outline-none cursor-grab active:cursor-grabbing justify-center items-center"
                     on:click={(e) => {
-                        if (e.target.tagName !== "BUTTON") {
+                        if ((e.target as HTMLElement | null)?.tagName !== "BUTTON") {
                             e.preventDefault();
                         }
                     }}
@@ -89,7 +89,7 @@
                     <button
                         type="button"
                         on:click={handleCopy}
-                        class="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs md:text-sm font-bold font-sdk transition-all duration-200 cursor-pointer bg-gray-100 hover:bg-gray-200 dark:bg-white/10 dark:hover:bg-white/15 text-gray-800 dark:text-gray-200 border border-gray-200 dark:border-white/10 active:scale-95"
+                        class="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs md:text-sm font-bold font-sdk transition-all duration-200 cursor-pointer bg-surface-hover hover:bg-surface-hover text-primary border border-line active:scale-95"
                     >
                         {#if copied}
                             <Icon name="success" class="w-4 h-4 text-[#FFE145]" />

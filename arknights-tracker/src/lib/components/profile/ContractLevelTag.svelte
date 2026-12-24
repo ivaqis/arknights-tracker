@@ -1,10 +1,10 @@
-<script>
+<script lang="ts">
     import Icon from "$lib/components/Icon.svelte";
 
     export let level = 0;
     export let className = "";
 
-    function getContractTagStyle(lvlValue) {
+    function getContractTagStyle(lvlValue: any) {
         const lvl = Number(lvlValue) || 0;
         if (lvl >= 40) {
             return {

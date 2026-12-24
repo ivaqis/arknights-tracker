@@ -212,7 +212,7 @@
       "success": "¡Datos importados con éxito!"
     },
     "faq_security_title": "FAQ: Seguridad de la cuenta",
-    "faq_security_desc3": "La ejecución de los scripts de PowerShell <strong>no requiere</strong> privilegios de administrador.",
+    "faq_security_desc3": "La ejecución de los scripts de PowerShell no requiere privilegios de administrador.",
     "faq_q1": "¿Es peligroso usar scripts?",
     "faq_q2": "¿Es peligroso Goyfield.moe?",
     "note": "Nota",

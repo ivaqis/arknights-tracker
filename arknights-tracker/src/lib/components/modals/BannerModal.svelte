@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
     import { browser } from "$app/environment";
     import { replaceState } from "$app/navigation";
     import { CardSize } from "$lib/components/cards/CardSize";
@@ -11,18 +11,18 @@
     import ItemTags from "$lib/components/ItemTags.svelte";
     import BannerStats from "$lib/components/modals/BannerStats.svelte";
     import Modal from "$lib/components/modals/Modal.svelte";
-    import { characters } from "$lib/data/characters.js";
+    import { characters } from "$lib/data/characters";
     import { items } from "$lib/data/items/items";
-    import { weapons } from "$lib/data/weapons.js";
+    import { weapons } from "$lib/data/weapons";
     import { itemStorage } from "$lib/dataStorages/items/itemStorage";
     import { t } from "$lib/i18n";
-    import { accountStore } from "$lib/stores/accounts.js";
+    import { accountStore } from "$lib/stores/accounts";
     import { openItemModal } from "$lib/stores/itemModal";
     import { activeBannerModalData, openLocalBannerId } from "$lib/stores/bannerModal";
     import { currentUiLocale } from "$lib/stores/locale";
     import { parseWithServerOffset, formatDate } from "$lib/utils/dateUtils";
     import { getWeaponBg } from "$lib/utils/colorUtils";
-    import { pullData } from "$lib/stores/pulls.js";
+    import { pullData } from "$lib/stores/pulls";
     import { createEventDispatcher, onDestroy, onMount } from "svelte";
 
     export const bannerId = undefined;
@@ -65,13 +65,13 @@
         }
     });
 
-    function normalize(str) {
+    function normalize(str: any) {
         return String(str || "")
             .toLowerCase()
             .replace(/[^a-z0-9]/g, "");
     }
 
-    function formatTime(d, loc) {
+    function formatTime(d: any, loc: any) {
         if (!d) return "";
         return formatDate(d, {
             day: "numeric",
@@ -89,7 +89,7 @@
         dispatch("close");
     }
 
-    let trackedLocalId = null;
+    let trackedLocalId: string | null = null;
 
     $: isGlobalInstance = Boolean(banner && banner === $activeBannerModalData);
 
@@ -253,7 +253,7 @@
         ];
     })();
 
-    const checkIsFeatured = (itemName) => {
+    const checkIsFeatured = (itemName: any) => {
         const normItem = normalize(itemName);
         return featuredList.some((fid) => {
             const c = characters[fid];
@@ -441,11 +441,11 @@
     $: isActive = now >= realStart && (!realEnd || now <= realEnd);
     $: isUpcoming = now < realStart;
     $: diff = (() => {
-        if (!banner) return 0;
-        if (!realEnd && isActive) return now - realStart;
-        if (isActive && realEnd) return realEnd - now;
-        if (isEnded && realEnd) return now - realEnd;
-        if (isUpcoming) return realStart - now;
+        if (!banner || !realStart) return 0;
+        if (!realEnd && isActive) return now.getTime() - realStart.getTime();
+        if (isActive && realEnd) return realEnd.getTime() - now.getTime();
+        if (isEnded && realEnd) return now.getTime() - realEnd.getTime();
+        if (isUpcoming) return realStart.getTime() - now.getTime();
         return 0;
     })();
 
@@ -468,11 +468,11 @@
             .map((w) => [w.gameId, w]),
     );
 
-    function findCharacterReward(id) {
+    function findCharacterReward(id: string) {
         return characters[id] || charactersByGameId[id] || null;
     }
 
-    function findWeaponReward(id) {
+    function findWeaponReward(id: string) {
         return weapons[id] || weaponsByGameId[id] || null;
     }
 
@@ -483,7 +483,7 @@
             banner.rewards[0]?.items !== undefined ||
             banner.rewards[0]?.label !== undefined);
 
-    function sortRewardList(list) {
+    function sortRewardList(list: any[]) {
         return [...list].sort((a, b) => {
             const charA = findCharacterReward(a.id);
             const charB = findCharacterReward(b.id);
@@ -519,8 +519,8 @@
         ? sortRewardList(banner.rewards)
         : [];
 
-    function marquee(node, _dep) {
-        let anim = null;
+    function marquee(node: HTMLElement, _dep?: any) {
+        let anim: Animation | null = null;
 
         function start() {
             const parent = node.parentElement;
@@ -586,7 +586,7 @@
 
 <Modal isOpen={!!banner} on:close={close}>
     <div
-        class="bg-white dark:bg-[#383838] rounded-2xl shadow-2xl max-w-md w-full overflow-hidden relative animate-in zoom-in-95 duration-200 flex flex-col cursor-auto"
+        class="bg-surface rounded-2xl shadow-2xl max-w-md w-full overflow-hidden relative animate-in zoom-in-95 duration-200 flex flex-col cursor-auto"
     >
             {#if banner}
                 <div class="absolute top-3 left-3 z-20 pointer-events-none">
@@ -634,7 +634,7 @@
                     </h3>
                     <div class="flex items-center justify-between gap-2">
                         <div
-                            class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider backdrop-blur-md border border-white/10 shadow-sm {isActive
+                            class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-sm font-bold backdrop-blur-md border border-white/10 shadow-sm {isActive
                                 ? 'bg-green-500/20 text-green-300'
                                 : ''} {isEnded
                                 ? 'bg-gray-500/40 text-gray-300'
@@ -664,27 +664,27 @@
             </div>
 
             <div
-                class="p-6 space-y-6 overflow-y-auto max-h-[70vh] custom-scrollbar"
+                class="py-4 px-6 space-y-6 overflow-y-auto max-h-[70vh] custom-scrollbar"
             >
                 <div class="space-y-3">
                     <div class="flex justify-between items-start text-sm">
                         <div class="flex flex-col gap-0.5">
                             <span
-                                class="text-gray-400 dark:text-[#B7B6B3] text-xs font-bold uppercase tracking-wide"
+                                class="text-muted text-sm font-bold"
                                 >{$t("systemNames.start")}</span
                             >
                             <span
-                                class="font-nums font-medium dark:text-[#E0E0E0] text-gray-900"
+                                class="font-nums font-medium text-primary"
                                 >{formatTime(realStart, $currentUiLocale)}</span
                             >
                         </div>
                         <div class="flex flex-col gap-0.5 text-right">
                             <span
-                                class="text-gray-400 dark:text-[#B7B6B3] text-xs font-bold uppercase tracking-wide"
+                                class="text-muted text-sm font-bold"
                                 >{$t("systemNames.end")}</span
                             >
                             <span
-                                class="font-nums font-medium dark:text-[#E0E0E0] text-gray-900"
+                                class="font-nums font-medium text-primary"
                                 >{banner.isPermanent || !realEnd
                                     ? "∞"
                                     : formatTime(realEnd, $currentUiLocale)}</span
@@ -693,11 +693,11 @@
                     </div>
 
                     <div
-                        class="p-3 bg-gray-50 rounded-xl border dark:border-[#444444] dark:bg-[#343434] border-gray-100 text-center"
+                        class="p-3 bg-surface-input rounded-xl border border-line-subtle text-center"
                     >
                         {#if !realEnd}
                             <div
-                                class="text-gray-500 dark:text-[#B7B6B3] text-xs mb-0.5"
+                                class="text-secondary text-xs mb-0.5"
                             >
                                 {$t("systemNames.status")}
                             </div>
@@ -710,7 +710,7 @@
                             </div>
                         {:else if isUpcoming}
                             <div
-                                class="text-gray-500 dark:text-[#B7B6B3] text-xs mb-0.5"
+                                class="text-secondary text-xs mb-0.5"
                             >
                                 {$t("systemNames.startsIn")}
                             </div>
@@ -735,18 +735,18 @@
                             </div>
                         {:else if banner.isPermanent}
                             <div
-                                class="text-gray-500 dark:text-[#B7B6B3] text-xs mb-0.5"
+                                class="text-secondary text-xs mb-0.5"
                             >
                                 {$t("systemNames.status")}
                             </div>
                             <div
-                                class="text-gray-500 dark:text-gray-400 font-bold font-nums text-lg leading-none uppercase tracking-wide"
+                                class="text-secondary font-bold font-nums text-lg leading-none uppercase tracking-wide"
                             >
                                 {$t("timer.permanent")}
                             </div>
                         {:else if isActive}
                             <div
-                                class="text-gray-500 dark:text-[#B7B6B3] text-xs mb-0.5"
+                                class="text-secondary text-xs mb-0.5"
                             >
                                 {$t("systemNames.timeRemaining")}
                             </div>
@@ -771,7 +771,7 @@
                             </div>
                         {:else if isEnded}
                             <div
-                                class="text-gray-500 dark:text-[#B7B6B3] text-xs mb-0.5"
+                                class="text-secondary text-xs mb-0.5"
                             >
                                 {$t("status.ended")}
                             </div>
@@ -787,11 +787,11 @@
                             href={banner.webUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="group flex items-center justify-between px-3.5 py-2.5 rounded-xl border dark:border-[#444444] border-gray-200 hover:border-[#E9CF49] hover:dark:border-[#77776A] hover:dark:bg-[#4E4E45] hover:bg-[#fff9f5] transition-all duration-200"
+                            class="group flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-line hover:border-[#E9CF49] hover:dark:border-[#77776A] hover:dark:bg-[#4E4E45] hover:bg-[#fff9f5] transition-all duration-200"
                         >
                             <div class="flex items-center gap-2.5 min-w-0 flex-1 overflow-hidden">
                                 <div
-                                    class="w-8 h-8 shrink-0 rounded-full bg-gray-100 group-hover:bg-[#E9CF49]/10 flex items-center justify-center text-gray-500 dark:text-[#E0E0E0] dark:bg-[#2C2C2C] group-hover:text-[#D4BE48] transition-colors"
+                                    class="w-8 h-8 shrink-0 rounded-full bg-surface-muted group-hover:bg-[#E9CF49]/10 flex items-center justify-center text-secondary group-hover:text-[#D4BE48] transition-colors"
                                 >
                                     <Icon name="link" class="w-4 h-4" />
                                 </div>
@@ -799,7 +799,7 @@
                                     <div class="overflow-hidden w-full">
                                         <span
                                             use:marquee={$currentUiLocale}
-                                            class="font-bold text-sm text-gray-900 dark:text-[#FDFDFD] group-hover:text-[#E9CF49] transition-colors whitespace-nowrap block w-fit"
+                                            class="font-bold text-sm text-primary group-hover:text-[#E9CF49] transition-colors whitespace-nowrap block w-fit"
                                             >{$t("page.openWebEvent")}</span
                                         >
                                     </div>
@@ -823,11 +823,11 @@
                                     href={banner.officialUrl}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    class="group flex items-center justify-between px-3.5 py-2.5 rounded-xl border dark:border-[#444444] border-gray-200 hover:border-[#E9CF49] hover:dark:border-[#77776A] hover:dark:bg-[#4E4E45] hover:bg-[#fff9f5] transition-all duration-200 min-w-0"
+                                    class="group flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-line hover:border-[#E9CF49] hover:dark:border-[#77776A] hover:dark:bg-[#4E4E45] hover:bg-[#fff9f5] transition-all duration-200 min-w-0"
                                 >
                                     <div class="flex items-center gap-2.5 min-w-0 flex-1 overflow-hidden">
                                         <div
-                                            class="w-8 h-8 shrink-0 rounded-full bg-gray-100 group-hover:bg-[#E9CF49]/10 flex items-center justify-center text-gray-500 dark:text-[#E0E0E0] dark:bg-[#2C2C2C] group-hover:text-[#D4BE48] transition-colors"
+                                            class="w-8 h-8 shrink-0 rounded-full bg-surface-muted group-hover:bg-[#E9CF49]/10 flex items-center justify-center text-primary group-hover:text-[#D4BE48] transition-colors"
                                         >
                                             <Icon name="gryphline" class="w-4 h-4" />
                                         </div>
@@ -835,7 +835,7 @@
                                             <div class="overflow-hidden w-full">
                                                 <span
                                                     use:marquee={$currentUiLocale}
-                                                    class="font-bold text-sm text-gray-900 dark:text-[#FDFDFD] group-hover:text-[#E9CF49] transition-colors whitespace-nowrap block w-fit"
+                                                    class="font-bold text-sm text-primary group-hover:text-[#E9CF49] transition-colors whitespace-nowrap block w-fit"
                                                     >{$t("page.openOfficialSource")}</span
                                                 >
                                             </div>
@@ -857,11 +857,11 @@
                                     href={banner.url}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    class="group flex items-center justify-between px-3.5 py-2.5 rounded-xl border dark:border-[#444444] border-gray-200 hover:border-[#E9CF49] hover:dark:border-[#77776A] hover:dark:bg-[#4E4E45] hover:bg-[#fff9f5] transition-all duration-200 min-w-0"
+                                    class="group flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-line hover:border-[#E9CF49] hover:dark:border-[#77776A] hover:dark:bg-[#4E4E45] hover:bg-[#fff9f5] transition-all duration-200 min-w-0"
                                 >
                                     <div class="flex items-center gap-2.5 min-w-0 flex-1 overflow-hidden">
                                         <div
-                                            class="w-8 h-8 shrink-0 rounded-full bg-gray-100 group-hover:bg-[#E9CF49]/10 flex items-center justify-center text-gray-500 dark:text-[#E0E0E0] dark:bg-[#2C2C2C] group-hover:text-[#D4BE48] transition-colors"
+                                            class="w-8 h-8 shrink-0 rounded-full bg-surface-muted group-hover:bg-[#E9CF49]/10 flex items-center justify-center text-primary group-hover:text-[#D4BE48] transition-colors"
                                         >
                                             <Icon name="twitter" class="w-4 h-4" />
                                         </div>
@@ -869,7 +869,7 @@
                                             <div class="overflow-hidden w-full">
                                                 <span
                                                     use:marquee={$currentUiLocale}
-                                                    class="font-bold text-sm text-gray-900 dark:text-[#FDFDFD] group-hover:text-[#E9CF49] transition-colors whitespace-nowrap block w-fit"
+                                                    class="font-bold text-sm text-primary group-hover:text-[#E9CF49] transition-colors whitespace-nowrap block w-fit"
                                                     >{$t("page.openXSource")}</span
                                                 >
                                             </div>
@@ -898,7 +898,7 @@
                                 {$t("systemNames.uniqueRewards")}
                             </span>
                             <div
-                                class="h-px flex-1 bg-gray-100 dark:bg-[#444444]"
+                                class="h-px flex-1 bg-surface-hover"
                             ></div>
                         </div>
 
@@ -910,8 +910,8 @@
                                             group.rewards ||
                                             (group.id ? [group] : []),
                                     )}
-                                    <div class="flex flex-col items-start gap-2 py-2 px-3 rounded-xl bg-gray-50/80 dark:bg-[#343434]/80 border border-gray-100 dark:border-[#444444]/60">
-                                        <span class="shrink-0 min-w-[56px] text-center px-2 py-0.5 rounded-lg text-[11px] font-bold bg-gray-200/80 dark:bg-[#444444] text-gray-700 dark:text-gray-200 select-none">
+                                    <div class="flex flex-col items-start gap-2 py-2 px-3 rounded-xl bg-surface-muted/80 border border-gray-100 dark:border-[#444444]/60">
+                                        <span class="shrink-0 min-w-[56px] text-center px-2 py-0.5 rounded-lg text-[11px] font-bold bg-gray-200/80 dark:bg-[#444444] text-primary select-none">
                                             {#if group.label}
                                                 {$t(group.label) !== group.label ? $t(group.label) : group.label}
                                             {:else if group.name}
@@ -983,7 +983,7 @@
                                 {$t("systemNames.rewards")}
                             </span>
                             <div
-                                class="h-px flex-1 bg-gray-100 dark:bg-[#444444]"
+                                class="h-px flex-1 bg-surface-hover"
                             ></div>
                         </div>
 
@@ -994,9 +994,9 @@
                                     <div
                                         class="flex {isTierGroup
                                             ? 'flex-col items-start gap-2 py-2 px-3'
-                                            : 'items-center gap-2.5 flex-wrap sm:flex-nowrap py-1.5 px-2.5'} rounded-xl bg-gray-50/80 dark:bg-[#343434]/80 border border-gray-100 dark:border-[#444444]/60"
+                                            : 'items-center gap-2.5 flex-wrap sm:flex-nowrap py-1.5 px-2.5'} rounded-xl bg-surface-muted/80 border border-gray-100 dark:border-[#444444]/60"
                                     >
-                                        <span class="shrink-0 min-w-[56px] text-center px-2 py-0.5 rounded-lg text-[11px] font-bold bg-gray-200/80 dark:bg-[#444444] text-gray-700 dark:text-gray-200 select-none">
+                                        <span class="shrink-0 min-w-[56px] text-center px-2 py-0.5 rounded-lg text-[11px] font-bold bg-gray-200/80 dark:bg-[#444444] text-primary select-none">
                                             {#if group.label}
                                                 {$t(group.label) !== group.label ? $t(group.label) : group.label}
                                             {:else if group.name}
@@ -1070,25 +1070,25 @@
                             <span
                                 class="text-gray-400 text-[10px] font-bold uppercase tracking-widest"
                             >
-                                {#if isWeaponBanner || featuredItems.every((item) => item.isWeapon)}
+                                {#if isWeaponBanner || featuredItems.every((item) => item?.isWeapon)}
                                     {$t("page.banner.featuredWeapons")}
                                 {:else}
                                     {$t("systemNames.featuredCharacters")}
                                 {/if}
                             </span>
                             <div
-                                class="h-px flex-1 bg-gray-100 dark:bg-[#444444]"
+                                class="h-px flex-1 bg-surface-hover"
                             ></div>
                         </div>
 
                         <div class="flex flex-wrap gap-2 justify-center">
                             {#each featuredItems as item}
-                                {#if item.isWeapon}
+                                {#if item?.isWeapon}
                                     <WeaponCard
                                         weapon={item}
                                         variant="small"
                                         asLink={false}
-                                        onClick={() => openItemModal(item.id)}
+                                        onClick={() => item && openItemModal(item.id)}
                                         hideDarkness={true}
                                         className="w-[80px] h-[80px]"
                                     />

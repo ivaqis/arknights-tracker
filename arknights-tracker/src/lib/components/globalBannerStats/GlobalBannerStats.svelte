@@ -17,15 +17,15 @@
     export let freeWinrate: number | null = null;
 </script>
 
-<div class="bg-white dark:bg-[#383838] dark:border-[#444444] rounded-xl p-5 shadow-sm border border-gray-100">
+<div class="bg-surface rounded-xl p-5 shadow-sm border border-line-subtle">
 
-    <div class="flex items-center gap-1 text-lg font-bold font-sdk text-[#21272C] dark:text-[#FDFDFD] mb-2">
+    <div class="flex items-center gap-1 text-lg font-bold font-sdk text-primary mb-2">
 
         {rarity}
 
         <Icon
             name="star"
-            class="w-5 h-5 text-[#21272C] dark:text-[#FDFDFD]"
+            class="w-5 h-5 text-primary"
         />
 
         {$t("global.stats")}

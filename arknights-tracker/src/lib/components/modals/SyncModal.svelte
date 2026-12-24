@@ -1,10 +1,11 @@
-<script>
+<script lang="ts">
+    import { get } from "svelte/store";
     import { t } from "$lib/i18n";
     import { currentUiLocale, normalizeLocale } from "$lib/stores/locale";
-    import { syncStatus, cloudDataBuffer, applyCloudData, uploadLocalData } from "$lib/stores/cloudStore.js";
-    import { accountStore } from "$lib/stores/accounts.js";
-    import { pullData } from "$lib/stores/pulls.js";
-    import { readAccountPullData } from "$lib/utils/pullStorage.js";
+    import { syncStatus, cloudDataBuffer, applyCloudData, uploadLocalData } from "$lib/stores/cloudStore";
+    import { accountStore } from "$lib/stores/accounts";
+    import { pullData } from "$lib/stores/pulls";
+    import { readAccountPullData } from "$lib/utils/pullStorage";
 
     import ConfirmationModal from "$lib/components/modals/ConfirmationModal.svelte";
     import Button from "$lib/components/Button.svelte";
@@ -17,10 +18,9 @@
         if (typeof window !== 'undefined') {
             let currentId = 'main';
             try { 
-                if ($accountStore && $accountStore.selectedId) {
-                    currentId = $accountStore.selectedId;
-                }
-            } catch(e) {}
+                const sel = get(accountStore.selectedId);
+                if (sel) currentId = sel;
+            } catch {}
             
             localStorage.removeItem(`ark_tracker_data_${currentId}`);
             localStorage.removeItem("ark_last_sync");
@@ -29,7 +29,7 @@
         }
     }
 
-    $: formatDate = (ts) => {
+    $: formatDate = (ts: number) => {
         if (ts === 0) return $t("settings.cloud.never");
         let activeLocale = normalizeLocale($currentUiLocale);
         return new Date(ts).toLocaleString(activeLocale);
@@ -38,27 +38,31 @@
     function getAllLocalPullsCount() {
         if (typeof window === 'undefined') return 0;
         let total = 0;
-        let accounts = [];
+        let accounts: any[] = [];
         let currentId = 'main';
 
-        try { if ($accountStore && $accountStore.accounts) { accounts = $accountStore.accounts; currentId = $accountStore.selectedId; } } catch(e) {}
-        if (!accounts.length) { try { const raw = localStorage.getItem("ark_tracker_accounts"); if (raw) accounts = JSON.parse(raw).accounts; } catch(e) {} }
+        try {
+            const accs = get(accountStore.accounts);
+            const sel = get(accountStore.selectedId);
+            if (accs?.length) { accounts = accs; currentId = sel || 'main'; }
+        } catch {}
+        if (!accounts.length) { try { const raw = localStorage.getItem("ark_tracker_accounts"); if (raw) accounts = JSON.parse(raw).accounts; } catch {} }
         if (!accounts || !accounts.length) accounts = [{id: 'main'}];
 
-        accounts.forEach(acc => {
+        accounts.forEach((acc: any) => {
             if (acc.id === currentId && $pullData) {
-                Object.values($pullData).forEach(catData => { 
+                Object.values($pullData).forEach((catData: any) => { 
                     if (catData?.pulls) total += catData.pulls.length; 
                 });
             } else {
                 try {
-                    const data = readAccountPullData(acc.id);
+                    const data = readAccountPullData<Record<string, any>>(acc.id);
                     if (data) {
-                        Object.values(data).forEach(catData => {
+                        Object.values(data).forEach((catData: any) => {
                             if (catData?.pulls) total += catData.pulls.length;
                         });
                     }
-                } catch (e) {}
+                } catch {}
             }
         });
         return total;
@@ -121,11 +125,11 @@
 </script>
 
 <Modal isOpen={showModal} closeOnOutsideClick={false} closeOnEscape={false} on:close={handleLeftButton}>
-    <div class="bg-white dark:bg-[#383838] rounded-xl w-full max-w-3xl max-h-[85dvh] shadow-2xl overflow-hidden flex flex-col">
+    <div class="bg-surface rounded-xl w-full max-w-3xl max-h-[85dvh] shadow-2xl overflow-hidden flex flex-col">
         
-        <div class="px-5 py-4 sm:px-6 sm:py-5 border-b border-gray-100 dark:border-[#444444] flex justify-between items-center bg-gray-50 dark:bg-[#343434] shrink-0">
-            <h2 class="text-lg sm:text-xl font-bold text-[#21272C] dark:text-[#FDFDFD] flex items-center gap-3">
-                <Icon name="cloud" class="w-6 h-6 shrink-0 text-[#21272C] dark:text-[#FDFDFD]" />
+        <div class="px-5 py-4 sm:px-6 sm:py-5 border-b border-line-subtle flex justify-between items-center bg-surface-muted shrink-0">
+            <h2 class="text-lg sm:text-xl font-bold text-primary flex items-center gap-3">
+                <Icon name="cloud" class="w-6 h-6 shrink-0 text-primary" />
                 {#if highlightLocal}
                     {$t("settings.cloud.localNewerTitle")}
                 {:else}
@@ -137,9 +141,9 @@
         <div class="flex-1 min-h-0 overflow-y-auto overscroll-contain">
         <div class="p-4 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
             
-            <div class="relative p-5 rounded-lg border-2 transition-all {highlightLocal ? 'border-green-500 bg-green-50 dark:bg-[#1a382e] dark:border-green-600' : 'border-gray-100 dark:border-[#444444] bg-white dark:bg-[#2C2C2C] opacity-60'}">
+            <div class="relative p-5 rounded-lg border-2 transition-all {highlightLocal ? 'border-green-500 bg-green-50 dark:bg-[#1a382e] dark:border-green-600' : 'border-line-subtle bg-white dark:bg-[#2C2C2C] opacity-60'}">
                 <div class="flex flex-col gap-2 items-start mb-2">
-                    <span class="text-xs font-bold text-gray-500 dark:text-[#B7B6B3] tracking-wider">
+                    <span class="text-xs font-bold text-secondary tracking-wider">
                         {$t("settings.cloud.thisDevice")}
                     </span>
                     
@@ -157,16 +161,16 @@
                     </div>
                 </div>
 
-                <div class="text-3xl font-bold text-[#21272C] dark:text-[#FDFDFD] font-nums mb-1">{localCount}</div>
-                <div class="text-sm text-gray-500 dark:text-[#B7B6B3]">{$t("settings.cloud.totalPulls")}</div>
-                <div class="mt-4 pt-3 border-t border-gray-200 dark:border-[#444444] text-xs text-gray-400 dark:text-[#787878] font-mono">
+                <div class="text-3xl font-bold text-primary font-nums mb-1">{localCount}</div>
+                <div class="text-sm text-secondary">{$t("settings.cloud.totalPulls")}</div>
+                <div class="mt-4 pt-3 border-t border-line text-xs text-muted font-mono">
                     {formatDate(localTime)}
                 </div>
             </div>
 
-            <div class="relative p-5 rounded-lg border-2 transition-all {highlightCloud ? 'border-green-500 bg-green-50 dark:bg-[#1a382e] dark:border-green-600' : 'border-gray-100 dark:border-[#444444] bg-white dark:bg-[#2C2C2C] opacity-60'}">
+            <div class="relative p-5 rounded-lg border-2 transition-all {highlightCloud ? 'border-green-500 bg-green-50 dark:bg-[#1a382e] dark:border-green-600' : 'border-line-subtle bg-white dark:bg-[#2C2C2C] opacity-60'}">
                 <div class="flex flex-col gap-2 items-start mb-2">
-                    <span class="text-xs font-bold text-gray-500 dark:text-[#B7B6B3] tracking-wider">
+                    <span class="text-xs font-bold text-secondary tracking-wider">
                         {$t("settings.cloud.googleCloud")}
                     </span>
 
@@ -184,15 +188,15 @@
                     </div>
                 </div>
 
-                <div class="text-3xl font-bold text-[#21272C] dark:text-[#FDFDFD] font-nums mb-1">{cloudCount}</div>
-                <div class="text-sm text-gray-500 dark:text-[#B7B6B3]">{$t("settings.cloud.totalPulls")}</div>
-                <div class="mt-4 pt-3 border-t border-gray-200 dark:border-[#444444] text-xs text-gray-400 dark:text-[#787878] font-mono">
+                <div class="text-3xl font-bold text-primary font-nums mb-1">{cloudCount}</div>
+                <div class="text-sm text-secondary">{$t("settings.cloud.totalPulls")}</div>
+                <div class="mt-4 pt-3 border-t border-line text-xs text-muted font-mono">
                     {formatDate(cloudTime)}
                 </div>
             </div>
         </div>
 
-        <div class="px-4 pb-4 sm:px-6 sm:pb-6 text-sm text-gray-500 dark:text-[#B7B6B3] leading-relaxed">
+        <div class="px-4 pb-4 sm:px-6 sm:pb-6 text-sm text-secondary leading-relaxed">
              {#if $syncStatus === "local_newer"}
                 {@html $t("settings.cloud.localNewerMsg")}
              {:else}
@@ -200,20 +204,20 @@
              {/if}
         </div>
 
-        <div class="px-4 pb-4 sm:px-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-t border-gray-100 dark:border-[#444444] pt-4">
+        <div class="px-4 pb-4 sm:px-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-t border-line-subtle pt-4">
             <span class="text-xs text-gray-500 dark:text-[#787878]">
-                {$t("settings.cloud.syncNotWorking") || "Синхронизация не работает?"}
+                {$t("settings.cloud.syncNotWorking")}
             </span>
             <button 
                 type="button"
                 class="text-xs font-bold text-red-500 hover:text-red-600 dark:hover:text-red-400 transition-colors underline decoration-dashed underline-offset-4 outline-none"
                 on:click={() => showClearModal = true}
             >
-                {$t("settings.cloud.clearAccountData") || "Очистить данные аккаунта"}
+                {$t("settings.cloud.clearAccountData")}
             </button>
         </div>
         </div>
-        <div class="p-3 sm:p-4 bg-gray-50 dark:bg-[#343434] border-t border-gray-100 dark:border-[#444444] flex flex-col sm:flex-row justify-end gap-2.5 sm:gap-3 shrink-0">
+        <div class="p-3 sm:p-4 bg-surface-muted border-t border-line-subtle flex flex-col sm:flex-row justify-end gap-2.5 sm:gap-3 shrink-0">
 
             <Button variant="black2" onClick={handleLeftButton}>
                 <div slot="icon">
@@ -240,9 +244,9 @@
 
 <ConfirmationModal
     isOpen={showClearModal}
-    title={($t("settings.account.clear") || "Очистить данные") + "?"}
-    description={$t("settings.account.clearDescription") || "Вы уверены? Локальные данные будут удалены. Убедитесь, что у вас есть копия в облаке."}
-    confirmText={$t("settings.account.yesClear") || "Удалить"}
+    title={$t("settings.account.clear") + "?"}
+    description={$t("settings.account.clearDescription")}
+    confirmText={$t("settings.account.yesClear")}
     isDestructive={true}
     on:confirm={confirmClear}
     on:close={() => (showClearModal = false)}

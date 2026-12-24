@@ -76,9 +76,9 @@
 </script>
 
 
-<div class="bg-white dark:bg-[#383838] dark:border-[#444444] rounded-xl overflow-hidden shadow-sm border border-gray-100 flex flex-col h-auto">
+<div class="bg-surface rounded-xl overflow-hidden shadow-sm border border-line-subtle flex flex-col h-auto">
 
-    <div class="p-4 border-b border-gray-100 dark:border-[#444] flex items-center justify-center gap-2 shrink-0 bg-white dark:bg-[#383838]">
+    <div class="p-4 border-b border-line-subtle flex items-center justify-center gap-2 shrink-0 bg-surface">
 
         <h3 class="font-bold text-[{headerColor}] text-lg flex items-center gap-1">
 
@@ -99,7 +99,7 @@
 
         <table class="w-full text-sm text-left">
 
-            <thead class="text-xs text-gray-500 dark:text-[#B7B6B3] uppercase bg-gray-50 dark:bg-[#2C2C2C]">
+            <thead class="text-xs text-secondary uppercase bg-surface-muted">
 
             <tr>
 
@@ -119,7 +119,7 @@
 
             </thead>
 
-            <tbody class="divide-y divide-gray-100 dark:divide-[#444]">
+            <tbody class="divide-y divide-line-subtle">
 
             {#if displayedData}
 
@@ -127,9 +127,9 @@
 
                     {@const itemColor = getItemColor(data.item.rarity)}
 
-                    <tr class="hover:bg-gray-50 dark:hover:bg-[#444] transition-colors group">
+                    <tr class="hover:bg-surface-hover transition-colors group">
 
-                        <td class="px-4 py-2 font-medium text-gray-900 dark:text-[#FDFDFD] flex items-center gap-3 relative">
+                        <td class="px-4 py-2 font-medium text-primary flex items-center gap-3 relative">
 
                             {#if data.isFeatured}
 
@@ -141,7 +141,7 @@
                             {/if}
 
                             <div
-                                class="w-10 h-10 rounded-full bg-gray-200 dark:bg-[#1E1E1E] overflow-hidden border-2 shrink-0"
+                                class="w-10 h-10 rounded-full bg-surface-muted overflow-hidden border-2 shrink-0"
                                 style="border-color: {itemColor};"
                             >
 
@@ -160,11 +160,11 @@
 
                         </td>
 
-                        <td class="px-4 py-2 text-right font-nums font-bold text-gray-900 dark:text-[#FDFDFD]">
+                        <td class="px-4 py-2 text-right font-nums font-bold text-primary">
                             {formatGlobalStatsCount(data.count)}
                         </td>
 
-                        <td class="px-4 py-2 text-right font-nums text-gray-500 dark:text-[#B7B6B3]">
+                        <td class="px-4 py-2 text-right font-nums text-secondary">
                             {formatRate(data.rate, 2, "en-US")}
                         </td>
 
@@ -181,7 +181,7 @@
                         class="px-4 py-10"
                     >
 
-                        <div class="flex flex-col items-center justify-center gap-2 text-gray-300 dark:text-[#666]">
+                        <div class="flex flex-col items-center justify-center gap-2 text-muted">
 
                             <Icon
                                 name="noData"

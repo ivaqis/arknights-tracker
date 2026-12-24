@@ -1,16 +1,16 @@
-<script>
+<script lang="ts">
     import { browser } from "$app/environment";
     import Icon from "$lib/components/Icon.svelte";
     import Image from "$lib/components/Image.svelte";
     import BannerModal from "$lib/components/modals/BannerModal.svelte";
-    import { banners } from "$lib/data/banners.js";
+    import { banners } from "$lib/data/banners";
     import { rawEvents } from "$lib/data/timeline";
     import { t } from "$lib/i18n";
     import { currentUiLocale, normalizeLocale } from "$lib/stores/locale";
     import { onDestroy, onMount } from "svelte";
 
-    export let lastVersion = null;
-    export let currentVersion = null;
+    export let lastVersion: string | null = null;
+    export let currentVersion: string | null = null;
 
     let currentServerId = "3";
 
@@ -23,21 +23,21 @@
     $: serverOffset = currentServerId === "2" ? 8 : -5;
     $: serverName = currentServerId === "2" ? "Asia (UTC+8)" : "Global (UTC-5)";
 
-    function parseServerDate(dateStr) {
+    function parseServerDate(dateStr: string | null | undefined) {
         if (!dateStr) return null;
         if (dateStr.includes("Z") || dateStr.includes("+"))
             return new Date(dateStr);
 
         const offset = serverOffset;
         const sign = offset >= 0 ? "+" : "-";
-        const pad = (n) => String(Math.abs(n)).padStart(2, "0");
+        const pad = (n: number) => String(Math.abs(n)).padStart(2, "0");
         const isoStr = dateStr.replace(" ", "T") + `${sign}${pad(offset)}:00`;
         return new Date(isoStr);
     }
     $: TIMEZONES = {
-        local: { name: $t("timeline.local") || "Local", offset: "local" },
+        local: { name: $t("settings.cloud.localBtn"), offset: "local" },
         server: { name: serverName, offset: serverOffset },
-    };
+    } as Record<string, { name: string; offset: number | "local" }>;
 
     let showServerTime = false;
     let isReadyForAnimation = false;
@@ -63,7 +63,7 @@
             return 0;
         });
 
-        let activeVersions = [];
+        let activeVersions: string[] = [];
         if (lastVersion && currentVersion) {
             activeVersions = [String(lastVersion), String(currentVersion)];
         } else {
@@ -78,7 +78,7 @@
             }
         }
 
-        let extendedVersionsForWeapons = [...activeVersions];
+        const extendedVersionsForWeapons = [...activeVersions];
         const earliestIdx = allAvailableVersions.indexOf(activeVersions[0]);
         if (earliestIdx > 0) {
             extendedVersionsForWeapons.push(
@@ -86,7 +86,7 @@
             );
         }
 
-        const filterByVersion = (item) => {
+        const filterByVersion = (item: any) => {
             if (!item.version) return true;
 
             const isWeap =
@@ -147,23 +147,23 @@
 
             if (timeA !== timeB) return timeA - timeB;
 
-            const mainA = !!a.showOnMain;
-            const mainB = !!b.showOnMain;
+            const mainA = !!(a as any).showOnMain;
+            const mainB = !!(b as any).showOnMain;
             if (mainA !== mainB) return mainA ? 1 : -1;
 
             return (a.id || "").localeCompare(b.id || "");
         });
     })();
 
-    let processedEvents = [];
-    let separatorLines = [];
+    let processedEvents: any[] = [];
+    let separatorLines: any[] = [];
     let maxLayerIndex = 0;
 
     $: {
         const currentTz = selectedTimezone;
         const maxGapMs = 2 * 60 * 60 * 1000;
-        const groupedByLayer = {};
-        const tempEvents = allEvents.map((e) => ({
+        const groupedByLayer: Record<number, any[]> = {};
+        const tempEvents: any[] = allEvents.map((e) => ({
             ...e,
             connectLeft: false,
             connectRight: false,
@@ -178,10 +178,10 @@
         });
         maxLayerIndex = maxL;
 
-        const lines = [];
+        const lines: any[] = [];
 
         Object.values(groupedByLayer).forEach((layerEvents) => {
-            layerEvents.sort((a, b) => a.realStartTime - b.realStartTime);
+            layerEvents.sort((a: any, b: any) => (a.realStartTime?.getTime() || 0) - (b.realStartTime?.getTime() || 0));
 
             for (let i = 0; i < layerEvents.length - 1; i++) {
                 const current = layerEvents[i];
@@ -221,7 +221,7 @@
               4
             : HEADER_HEIGHT_PX + 40;
 
-    function getVariant(item) {
+    function getVariant(item: any) {
         if (!item) return "event-icon";
         if (
             item.featured6 ||
@@ -235,30 +235,30 @@
         return "event-icon";
     }
 
-    function convertTime(dateInput, targetTzKey) {
+    function convertTime(dateInput: any, targetTzKey: string) {
         const date = new Date(dateInput);
         if (targetTzKey === "local") return date;
         const tzData = TIMEZONES[targetTzKey];
-        if (!tzData) return date;
+        if (!tzData || tzData.offset === "local") return date;
         const targetOffset = tzData.offset;
         const utc = date.getTime() + date.getTimezoneOffset() * 60000;
         return new Date(utc + 3600000 * targetOffset);
     }
 
     let now = new Date();
-    let timerInterval;
+    let timerInterval: ReturnType<typeof setInterval> | undefined;
 
     const startDate = new Date(now.getFullYear(), now.getMonth() - 2, 1);
     const endDate = new Date(now.getFullYear(), now.getMonth() + 3, 0);
 
-    let days = [];
-    let tempDate = new Date(startDate);
+    const days: Date[] = [];
+    const tempDate = new Date(startDate);
     while (tempDate <= endDate) {
         days.push(new Date(tempDate));
         tempDate.setDate(tempDate.getDate() + 1);
     }
 
-    let months = [];
+    const months: Array<{ key: string; date: Date; daysCount: number }> = [];
     days.forEach((day) => {
         const key = `${day.getFullYear()}-${day.getMonth()}`;
         const lastMonth = months[months.length - 1];
@@ -271,26 +271,26 @@
 
     const totalWidth = days.length * DAY_WIDTH;
 
-    function getPositionX(dateInput, tz = selectedTimezone) {
+    function getPositionX(dateInput: any, tz = selectedTimezone) {
         const displayDate = convertTime(dateInput, tz);
         const diffTime = displayDate.getTime() - startDate.getTime();
         return (diffTime / (1000 * 60 * 60 * 24)) * DAY_WIDTH;
     }
 
-    function getWidth(startInput, endInput, tz = selectedTimezone) {
+    function getWidth(startInput: any, endInput: any, tz = selectedTimezone) {
         if (!startInput || !endInput) return DAY_WIDTH;
         const start = convertTime(startInput, tz);
         const end = convertTime(endInput, tz);
-        const diff = end - start;
+        const diff = end.getTime() - start.getTime();
         return Math.max(
             (diff / (1000 * 60 * 60 * 24)) * DAY_WIDTH,
             DAY_WIDTH / 2,
         );
     }
 
-    function getRemainingTime(endInput, t) {
+    function getRemainingTime(endInput: Date | null, t: (key: string, vars?: any) => string) {
         if (!endInput) return null;
-        const diff = endInput - now;
+        const diff = endInput.getTime() - now.getTime();
         if (diff <= 0) return null;
         const d = Math.floor(diff / (1000 * 60 * 60 * 24));
         const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
@@ -299,9 +299,9 @@
         return t("timer.left_h_m", { h, m });
     }
 
-    function getTimeUntilStart(startInput, t) {
+    function getTimeUntilStart(startInput: Date | null, t: (key: string, vars?: any) => string) {
         if (!startInput) return null;
-        const diff = startInput - now;
+        const diff = startInput.getTime() - now.getTime();
         if (diff <= 0) return null;
         const d = Math.floor(diff / (1000 * 60 * 60 * 24));
         const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
@@ -314,7 +314,7 @@
     $: currentTimeX = getPositionX(now, selectedTimezone);
     $: currentTimeData = formatCurrentTime(now, selectedTimezone);
 
-    function formatCurrentTime(date, timezoneKey) {
+    function formatCurrentTime(date: Date, timezoneKey: string) {
         let adjustedDate = date;
 
         if (timezoneKey === "server") {
@@ -345,22 +345,22 @@
         }
     }
 
-    let headerContainer;
-    let bodyContainer;
+    let headerContainer: HTMLElement | undefined;
+    let bodyContainer: HTMLElement | undefined;
     let scrollLeft = 0;
 
-    function dragScroll(node) {
+    function dragScroll(node: HTMLElement) {
         let isDown = false;
-        let startX;
-        let startY;
-        let scrollLeftStart;
-        let scrollTopStart;
-        let rafId;
+        let startX = 0;
+        let startY = 0;
+        let scrollLeftStart = 0;
+        let scrollTopStart = 0;
+        let rafId: number | null = null;
 
         node.style.cursor = "grab";
         node.style.userSelect = "none";
 
-        const mouseMoveHandler = (e) => {
+        const mouseMoveHandler = (e: MouseEvent) => {
             if (!isDown) return;
             e.preventDefault();
 
@@ -387,13 +387,14 @@
             window.removeEventListener("mouseup", mouseUpHandler);
         };
 
-        const mouseDownHandler = (e) => {
+        const mouseDownHandler = (e: MouseEvent) => {
             if (e.button === 1) {
                 e.preventDefault();
                 return;
             }
             if (e.button !== 0) return;
-            if (e.target.closest("button") || e.target.closest("a")) return;
+            const target = e.target as HTMLElement | null;
+            if (target?.closest("button") || target?.closest("a")) return;
 
             isScrollAnimating = false;
             targetScrollLeft = null;
@@ -430,12 +431,13 @@
         }
     }
 
-    let targetScrollLeft = null;
+    let targetScrollLeft: number | null = null;
     let isScrollAnimating = false;
 
-    function handleWheel(e) {
+    function handleWheel(e: WheelEvent) {
         if (e.shiftKey) return;
-        if (bodyContainer && bodyContainer.scrollHeight > bodyContainer.clientHeight + 2) {
+        if (!bodyContainer) return;
+        if (bodyContainer.scrollHeight > bodyContainer.clientHeight + 2) {
             return;
         }
         if (e.deltaY !== 0) {
@@ -510,8 +512,8 @@
         if (browser && timerInterval) clearInterval(timerInterval);
     });
 
-    let bannerForModal = null;
-    function openEvent(event) {
+    let bannerForModal: any = null;
+    function openEvent(event: any) {
         const fullBanner = event.id
             ? banners.find((b) => b.id === event.id)
             : null;
@@ -542,7 +544,7 @@
         };
     }
 
-    function getEventName(event) {
+    function getEventName(event: any) {
         if (!event) return "Unknown Event";
         if (event.title && typeof event.title === "string") {
             const translated = $t(event.title);
@@ -561,7 +563,7 @@
         return event.name || event.title || event.id || "Unknown Event";
     }
 
-    function getEventBadge(event) {
+    function getEventBadge(event: any) {
         if (!event) return null;
         const origType = (event.originalType || "").toLowerCase();
         const type = (event.type || "").toLowerCase();
@@ -638,7 +640,7 @@
             bg: glassStyle,
         };
     }
-    function isShortEvent(event) {
+    function isShortEvent(event: any) {
         if (!event.realEndTime || !event.realStartTime) return false;
         return (event.realEndTime - event.realStartTime) / 86400000 < 8;
     }
@@ -652,21 +654,21 @@
         class="absolute left-0 right-0 z-40 pointer-events-none overflow-hidden max-w-full"
     >
         <div
-            class="bg-[#21272C] dark:bg-[#1E1E1E] dark:border-[#3F3F3F] text-white rounded-2xl shadow-lg border border-gray-700 overflow-hidden pointer-events-auto"
+            class="tl-header bg-[#21272C] dark:bg-[#1E1E1E] dark:border-[#3F3F3F] text-white rounded-2xl shadow-lg border border-gray-700 overflow-hidden pointer-events-auto"
         >
             <div
                 bind:this={headerContainer}
                 class="overflow-hidden flex flex-col relative"
             >
                 <div class="relative" style="width: {totalWidth}px">
-                    <div class="flex h-10 border-b border-gray-600/30">
+                    <div class="flex h-10 border-b border-gray-600/30 dark:border-line-dim">
                         {#each months as month}
                             <div
-                                class="flex items-center border-l border-gray-600/50 first:border-0 relative"
+                                class="flex items-center border-l border-gray-600/50 dark:border-line-dim first:border-0 relative"
                                 style="width: {month.daysCount * DAY_WIDTH}px;"
                             >
                                 <span
-                                    class="sticky left-0 dark:bg-[#1E1E1E] px-4 whitespace-nowrap font-bold text-sm z-10 block bg-[#21272C]"
+                                    class="tl-sticky sticky left-0 dark:bg-[#1E1E1E] px-4 whitespace-nowrap font-bold text-sm z-10 block bg-[#21272C]"
                                 >
                                     {$t(
                                         `mouths.${month.date.toLocaleString("en-US", { month: "long" }).toLowerCase()}`,
@@ -702,7 +704,7 @@
                                 style="width: {DAY_WIDTH}px;"
                             >
                                 <span
-                                    class="absolute left-0 top-1/2 -translate-y-1/2 transform -translate-x-1/2 bg-[#21272C] dark:bg-[#1E1E1E] px-1"
+                                    class="tl-sticky absolute left-0 top-1/2 -translate-y-1/2 transform -translate-x-1/2 bg-[#21272C] dark:bg-[#1E1E1E] px-1"
                                 >
                                     {day.getDate()}
                                 </span>
@@ -731,7 +733,7 @@
             >
                 {#each days as day}
                     <div
-                        class="border-l border-gray-300/40 dark:border-[#3F3F3F] h-full flex-shrink-0"
+                        class="border-l border-gray-300/40 dark:border-line-dim h-full flex-shrink-0"
                         style="width: {DAY_WIDTH}px;"
                     ></div>
                 {/each}
@@ -895,7 +897,7 @@
                                     <span
                                         class="text-[10px] font-bold uppercase tracking-wide text-gray-300 shadow-sm"
                                     >
-                                        {$t("timer.permanent") || "Permanent"}
+                                        {$t("timer.permanent")}
                                     </span>
                                 </div>
                             </div>
@@ -944,6 +946,13 @@
     .custom-scrollbar::-webkit-scrollbar-thumb {
         background-color: #a1a1aa;
         border-radius: 10px;
+    }
+    :global(.oled) .tl-header {
+        background-color: #0d0d0d;
+        border-color: #222222;
+    }
+    :global(.oled) .tl-sticky {
+        background-color: #0d0d0d;
         border: 3px solid transparent;
         background-clip: content-box;
     }

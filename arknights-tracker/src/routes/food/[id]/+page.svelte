@@ -7,7 +7,7 @@
     import NotFound from "$lib/components/NotFound.svelte";
     import { foodStorage } from "$lib/dataStorages/items/foodStorage";
     import { t } from "$lib/i18n";
-    import { getImagePath } from "$lib/utils/imageUtils.js";
+    import { getImagePath } from "$lib/utils/imageUtils";
 
     export let data;
 

@@ -388,12 +388,12 @@
 <div class="w-full min-h-screen text-gray-100 flex flex-col">
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 md:mb-8">
         <div class="flex items-center gap-3">
-            <h1 class="text-3xl md:text-5xl font-bold tracking-wide text-[#21272C] dark:text-[#FDFDFD]">
+            <h1 class="text-3xl md:text-5xl font-bold tracking-wide text-primary">
                 {$t('pages.achievements')}
             </h1>
 
             <span
-                class="bg-[#2E2E2E] px-3.5 py-1 mt-1.5 text-xs md:text-sm font-bold text-gray-200 rounded-full border border-[#444444] shrink-0 font-nums"
+                class="bg-surface-control px-3.5 py-1 mt-1.5 text-xs md:text-sm font-bold text-primary rounded-full border border-line shrink-0 font-nums"
             >
                 {totalStats.completed} {$t('achievements.of')} {totalStats.total}
             </span>
@@ -413,7 +413,7 @@
             </Button>
 
             <div class="flex items-center gap-2.5 shrink-0 select-none">
-                <span class="text-xs md:text-sm text-gray-700 dark:text-gray-300 font-medium">
+                <span class="text-xs md:text-sm text-secondary font-medium">
                     {$t('achievements.onlyIncomplete')}
                 </span>
                 <SwitchButton bind:isActive={onlyIncomplete} />
@@ -437,7 +437,7 @@
                     type="text"
                     bind:value={searchQuery}
                     placeholder={$t('achievements.searchPlaceholder')}
-                    class="w-full h-[38px] pl-9 pr-8 bg-white dark:bg-[#343434] border border-gray-300 dark:border-[#444444] hover:bg-gray-50 dark:hover:bg-[#383838] focus:border-yellow-400 dark:focus:border-[#FFE145] rounded-full text-xs md:text-sm text-gray-900 dark:text-gray-100 placeholder-gray-400 outline-none transition-all"
+                    class="w-full h-[38px] pl-9 pr-8 bg-white dark:bg-[#343434] border border-line hover:bg-surface-hover focus:border-yellow-400 dark:focus:border-[#FFE145] rounded-full text-xs md:text-sm text-primary placeholder-gray-400 outline-none transition-all"
                 />
 
                 {#if searchQuery}
@@ -463,8 +463,8 @@
                     <button
                         on:click={() => scrollToCategory(cat.id)}
                         class="relative w-full text-left p-3 rounded-xl border transition-all flex items-center justify-between gap-3 select-none overflow-hidden {isSelected
-                            ? 'bg-yellow-50/80 dark:bg-[#2D2D2D] border-yellow-400/80 dark:border-[#FFE145]/40 text-[#21272C] dark:text-white shadow-sm'
-                            : 'bg-white/80 dark:bg-[#222222]/60 hover:bg-gray-100/80 dark:hover:bg-[#2D2D2D] border-gray-200 dark:border-transparent text-gray-600 dark:text-gray-400'}"
+                            ? 'bg-yellow-50/80 dark:bg-[#2D2D2D] border-yellow-400/80 dark:border-[#FFE145]/40 text-primary shadow-sm'
+                            : 'bg-white/80 dark:bg-[#222222]/60 hover:bg-gray-100/80 dark:hover:bg-[#2D2D2D] border-gray-200 dark:border-transparent text-secondary'}"
                     >
                         <div
                             class="absolute -right-4 top-1/2 -translate-y-1/2 pointer-events-none select-none z-0 transition-all duration-200 {isSelected
@@ -478,16 +478,16 @@
                             <div
                                 class="w-7 h-7 flex items-center justify-center shrink-0 transition-colors {isSelected
                                     ? 'text-[#d4b931] dark:text-[#FFE145]'
-                                    : 'text-gray-400 dark:text-gray-500'}"
+                                    : 'text-muted'}"
                             >
                                 <Icon name={iconName} class="w-6 h-6" />
                             </div>
 
                             <div class="flex flex-col min-w-0">
-                                <span class="text-sm font-bold truncate {isSelected ? 'text-[#21272C] dark:text-white' : 'text-gray-700 dark:text-gray-300'}">
+                                <span class="text-sm font-bold truncate {isSelected ? 'text-primary' : 'text-primary'}">
                                     {$t(`achCategories.${cat.id}`)}
                                 </span>
-                                <span class="text-xs text-gray-500 dark:text-gray-400 font-nums">
+                                <span class="text-xs text-secondary font-nums">
                                     {cat.stats.completed}/{cat.stats.total} ({cat.stats.percent}%)
                                 </span>
                             </div>
@@ -503,14 +503,14 @@
                     </button>
 
                     {#if cat.groups.length > 1}
-                        <div class="ml-4 pl-3 border-l border-gray-300 dark:border-[#444444] flex flex-col gap-1 py-1">
+                        <div class="ml-4 pl-3 border-l border-line-dim flex flex-col gap-1 py-1">
                             {#each cat.groups as grp (grp.id)}
                                 {@const isGrpSelected = selectedGroupId === grp.id}
                                 <button
                                     on:click={() => scrollToGroup(grp.id, cat.id)}
                                     class="w-full text-left py-1.5 px-2.5 rounded-lg text-xs font-medium transition-all flex items-center justify-between gap-2 select-none {isGrpSelected
                                         ? 'bg-yellow-100/80 text-[#92780c] dark:bg-[#2E2E2E] dark:text-[#FFE145] font-bold shadow-sm'
-                                        : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100 dark:text-gray-400 dark:hover:text-gray-200 dark:hover:bg-[#262626]'}"
+                                        : 'text-secondary hover:text-gray-900 hover:bg-gray-100 dark:hover:text-gray-200 dark:hover:bg-[#262626]'}"
                                 >
                                     <span class="truncate">{$t(`achGroups.${grp.id}`)}</span>
                                     <span class="text-[11px] font-nums opacity-70 shrink-0">
@@ -524,7 +524,7 @@
             {/each}
         </div>
 
-        <div class="hidden lg:block w-[1px] bg-gray-300 dark:bg-[#444444] self-stretch shrink-0"></div>
+        <div class="hidden lg:block w-[1px] bg-gray-300 dark:bg-line-dim self-stretch shrink-0"></div>
 
         <div class="flex-1 w-full min-w-0 flex flex-col gap-10">
             {#if filteredCategoriesWithGroups.length === 0}
@@ -537,11 +537,11 @@
             {:else}
                 {#each filteredCategoriesWithGroups as catSection (catSection.category.id)}
                     <section id={catSection.category.id} class="scroll-mt-6 flex flex-col gap-6">
-                        <div class="flex items-center gap-3 border-b border-gray-300 dark:border-[#444444] pb-3">
-                            <div class="w-8 h-8 flex items-center justify-center text-gray-800 dark:text-white shrink-0">
+                        <div class="flex items-center gap-3 border-b border-line pb-3">
+                            <div class="w-8 h-8 flex items-center justify-center text-primary shrink-0">
                                 <Icon name={categoryIcons[catSection.category.id] || 'achievement'} class="w-7 h-7" />
                             </div>
-                            <h3 class="text-xl md:text-2xl font-black text-gray-800 dark:text-white tracking-wide">
+                            <h3 class="text-xl md:text-2xl font-black text-primary tracking-wide">
                                 {$t(`achCategories.${catSection.category.id}`)}
                             </h3>
                         </div>
@@ -554,7 +554,7 @@
                                     style="content-visibility: auto; contain-intrinsic-size: auto 320px;"
                                 >
                                     {#if catSection.groups.length > 1}
-                                        <h4 class="text-base md:text-lg font-bold text-gray-600 dark:text-gray-300 tracking-wide">
+                                        <h4 class="text-base md:text-lg font-bold text-secondary tracking-wide">
                                             {group.groupName}
                                         </h4>
                                     {/if}

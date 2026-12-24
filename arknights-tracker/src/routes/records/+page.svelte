@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
   import { goto } from "$app/navigation";
   import { onMount } from "svelte";
   import { flip } from "svelte/animate";
@@ -26,10 +26,10 @@
   import SettingsModal from "$lib/components/records/SettingsModal.svelte";
 
   $: pullsStats = (() => {
-    let allPulls = [];
-    Object.entries($pullData).forEach(([boxId, data]) => {
+    let allPulls: any[] = [];
+    Object.entries($pullData).forEach(([boxId, data]: [string, any]) => {
       if (!data || !data.pulls) return;
-      data.pulls.forEach((p) => {
+      data.pulls.forEach((p: any) => {
         allPulls.push({
           ...p,
           boxId: boxId,
@@ -43,7 +43,7 @@
     let total = 0;
     let billable = 0;
     let billableChar = 0;
-    let bannerCounts = {};
+    let bannerCounts: Record<string, number> = {};
 
     allPulls.forEach((p) => {
       const specificBanner = banners.find((b) => {
@@ -118,7 +118,7 @@
     goto("/records/global");
   }
 
-  function getBanner(id) {
+  function getBanner(id: string) {
     return homeBanners.find((b) => b.id === id);
   }
 
@@ -140,15 +140,15 @@
   let hoverIndex = -1;
 
   $: monthlyData = (() => {
-    let allPulls = [];
-    Object.values($pullData).forEach(data => {
+    let allPulls: any[] = [];
+    Object.values($pullData).forEach((data: any) => {
       if (data && data.pulls) allPulls.push(...data.pulls);
     });
     if (allPulls.length === 0) return [];
 
     allPulls.sort((a, b) => new Date(a.time).getTime() - new Date(b.time).getTime());
 
-    const grouped = {};
+    const grouped: Record<string, any> = {};
     const minDate = new Date(allPulls[0].time);
     const maxDate = new Date(allPulls[allPulls.length - 1].time);
 
@@ -183,7 +183,7 @@
 
   $: maxMonthlyPulls = Math.max(...monthlyData.map(d => d.total), 10);
 
-  function getSmoothLine(data, key, maxY) {
+  function getSmoothLine(data: any[], key: string, maxY: number) {
     if (!data || data.length === 0) return "";
     if (data.length === 1) {
       const y = 100 - (data[0][key]/maxY)*100;
@@ -238,7 +238,7 @@
     return ticks;
   })();
 
-  function formatTooltipMonth(dateObj, loc) {
+  function formatTooltipMonth(dateObj: Date | null, loc: string) {
       if (!dateObj) return "";
       try {
           let targetLoc = loc || 'ru';
@@ -264,12 +264,12 @@
   })();
 
   $: columnsData = (() => {
-    const cols = Array.from({ length: activeCols }, () => []);
+    const cols: any[][] = Array.from({ length: activeCols }, () => []);
     
-    function hasBannerPulls(bannerId) {
+    function hasBannerPulls(bannerId: string) {
       if (!bannerId) return false;
       if (bannerId.includes("weap") || bannerId === "weapon_rerun") {
-        return Object.entries($pullData).some(([key, val]) => {
+        return Object.entries($pullData).some(([key, val]: [string, any]) => {
           if (
             key === bannerId ||
             key === "weapon_rerun" ||
@@ -292,7 +292,7 @@
       return Boolean($pullData[bannerId]?.pulls?.length > 0);
     }
 
-    const cards = [];
+    const cards: any[] = [];
     if (bSpecialChar && !$recordsExcludedBannerTypes.includes("special") && hasBannerPulls("special")) {
       cards.push({ id: 'specialChar', type: "banner", bannerId: bSpecialChar.id, titleKey: bSpecialChar.i18nKey });
     }
@@ -343,23 +343,25 @@
     return cols;
   })();
 
-  let draggedCardId = null;
+  let draggedCardId: string | null = null;
   let lastSwapX = 0;
   let lastSwapY = 0;
 
-  function handleDragStart(event, cardId) {
+  function handleDragStart(event: DragEvent, cardId: string) {
     draggedCardId = cardId;
     lastSwapX = event.clientX;
     lastSwapY = event.clientY;
-    event.dataTransfer.effectAllowed = 'move';
-    event.dataTransfer.setData('text/plain', cardId);
+    if (event.dataTransfer) {
+      event.dataTransfer.effectAllowed = 'move';
+      event.dataTransfer.setData('text/plain', cardId);
+    }
   }
 
-  function handleDragOver(event) {
+  function handleDragOver(event: DragEvent) {
     event.preventDefault();
   }
 
-  function handleDragEnter(event, targetCardId) {
+  function handleDragEnter(event: DragEvent, targetCardId: string) {
     event.preventDefault();
     if (!draggedCardId || draggedCardId === targetCardId) return;
 
@@ -388,7 +390,7 @@
       });
 
       if (draggedColIdx !== -1 && draggedColIdx === targetColIdx) {
-        const rect = event.currentTarget.getBoundingClientRect();
+        const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
         const relativeY = event.clientY - rect.top;
         const margin = Math.min(50, rect.height * 0.2);
 
@@ -407,7 +409,7 @@
     }
   }
 
-  function handleDrop(event) {
+  function handleDrop(event: DragEvent) {
     event.preventDefault();
     draggedCardId = null;
   }
@@ -435,7 +437,7 @@
   <div class="w-full" style="max-width: max(1400px, calc(400px * {activeCols} + 6rem));">
   <div class="flex flex-wrap justify-left items-center mb-6 gap-6">
     <h1
-      class="font-sdk text-5xl tracking-wide text-[#21272C] dark:text-[#FDFDFD]"
+      class="font-sdk text-5xl tracking-wide text-primary"
     >
       {$t("page.title")}
     </h1>
@@ -516,7 +518,7 @@
               class="relative w-full transition-all duration-200 { $recordsEnableDragDrop ? 'cursor-grab active:cursor-grabbing border-2 border-dashed border-transparent' : '' } { draggedCardId === card.id ? 'opacity-40 scale-95' : '' }"
             >
               {#if $recordsEnableDragDrop}
-                <div class="absolute top-3 left-3 z-30 cursor-grab active:cursor-grabbing p-1 bg-white/90 dark:bg-[#2c2c2c]/90 backdrop-blur-sm rounded-lg border border-black/5 dark:border-white/10 text-gray-500 dark:text-gray-400 shadow-md">
+                <div class="absolute top-3 left-3 z-30 cursor-grab active:cursor-grabbing p-1 bg-white/90 dark:bg-[#2c2c2c]/90 backdrop-blur-sm rounded-lg border border-black/5 dark:border-white/10 text-secondary shadow-md">
                   <Icon name="dragDots" class="w-4 h-4" />
                 </div>
               {/if}
@@ -527,16 +529,16 @@
                   titleKey={card.titleKey}
                 />
               {:else if card.type === "chart"}
-                <div class="bg-white dark:bg-[#383838] dark:border-[#444444] rounded-xl p-5 shadow-sm border border-gray-100 flex flex-col min-h-[280px] w-full">
+                <div class="bg-surface rounded-xl p-5 shadow-sm border border-line-subtle flex flex-col min-h-[280px] w-full">
                   
                   <div class="flex justify-between items-start mb-4">
-                    <h3 class="text-xl font-bold font-sdk text-[#21272C] dark:text-[#FDFDFD]">
+                    <h3 class="text-xl font-bold font-sdk text-primary">
                       {$t("page.activityChart")}
                     </h3>
                   </div>
 
                   <div class="relative w-full h-[180px] flex">
-                    <div class="w-8 h-[calc(100%-20px)] flex flex-col justify-between items-end pr-2 text-[10px] text-gray-400 dark:text-[#787878] font-nums font-bold select-none border-r border-gray-200 dark:border-[#444] shrink-0">
+                    <div class="w-8 h-[calc(100%-20px)] flex flex-col justify-between items-end pr-2 text-[10px] text-muted font-nums font-bold select-none border-r border-line shrink-0">
                       <span class="transform -translate-y-1.5">{maxMonthlyPulls}</span>
                       <span class="transform translate-y-0.5">{Math.round(maxMonthlyPulls / 2)}</span>
                       <span class="transform translate-y-1.5">0</span>
@@ -545,13 +547,13 @@
                     <div class="flex-1 relative h-full">
                       
                       <div class="absolute inset-0 w-full h-[calc(100%-20px)] pointer-events-none z-0">
-                        <div class="absolute w-full border-t border-dashed border-gray-300 dark:border-[#555] opacity-50" style="top: 0%;"></div>
-                        <div class="absolute w-full border-t border-dashed border-gray-300 dark:border-[#555] opacity-50" style="top: 50%;"></div>
-                        <div class="absolute w-full border-t border-dashed border-gray-300 dark:border-[#555] opacity-50" style="top: 100%;"></div>
+                        <div class="absolute w-full border-t border-dashed border-line opacity-50" style="top: 0%;"></div>
+                        <div class="absolute w-full border-t border-dashed border-line opacity-50" style="top: 50%;"></div>
+                        <div class="absolute w-full border-t border-dashed border-line opacity-50" style="top: 100%;"></div>
                         
                         {#each xAxisTicks as tick}
                           {#if tick.pos > 0 && tick.pos < 100}
-                            <div class="absolute h-full border-l border-dashed border-gray-300 dark:border-[#555] opacity-50" style="left: {tick.pos}%;"></div>
+                            <div class="absolute h-full border-l border-dashed border-line opacity-50" style="left: {tick.pos}%;"></div>
                           {/if}
                         {/each}
                       </div>
@@ -605,20 +607,20 @@
 
                           <div class="absolute top-0 transition-transform duration-75 ease-out" style="left: {leftPos}%; transform: translateX({leftPos > 60 ? '-105%' : '5%'});">
                             <div class="bg-white/95 dark:bg-[#2C2C2C]/95 backdrop-blur-sm text-xs rounded-lg p-2.5 shadow-lg border border-black/5 dark:border-white/10 mt-1 min-w-[90px]">
-                              <div class="text-gray-400 dark:text-[#A0A0A0] font-bold text-[10px] mb-1.5 border-b border-gray-100 dark:border-[#444] pb-1">
+                              <div class="text-muted font-bold text-[10px] mb-1.5 border-b border-line-subtle pb-1">
                                 {formatTooltipMonth(point.dateObj, $currentLocale)}
                               </div>
                               <div class="flex flex-col gap-1 font-nums text-[11px]">
-                                <div class="flex justify-between gap-3 text-[#4ADE80]"><span class="font-medium text-gray-600 dark:text-[#E4E4E4]">{$t("systemNames.total")}</span> <span class="font-bold">{point.total}</span></div>
-                                <div class="flex justify-between gap-3 text-[#E3BC55]"><span class="font-medium text-gray-600 dark:text-[#E4E4E4] flex items-center gap-0.5">5<Icon name="star" class="w-2.5 h-2.5"/></span> <span class="font-bold">{point.five}</span></div>
-                                <div class="flex justify-between gap-3 text-[#D0926E]"><span class="font-medium text-gray-600 dark:text-[#E4E4E4] flex items-center gap-0.5">6<Icon name="star" class="w-2.5 h-2.5"/></span> <span class="font-bold">{point.six}</span></div>
+                                <div class="flex justify-between gap-3 text-[#4ADE80]"><span class="font-medium text-primary">{$t("systemNames.total")}</span> <span class="font-bold">{point.total}</span></div>
+                                <div class="flex justify-between gap-3 text-[#E3BC55]"><span class="font-medium text-primary flex items-center gap-0.5">5<Icon name="star" class="w-2.5 h-2.5"/></span> <span class="font-bold">{point.five}</span></div>
+                                <div class="flex justify-between gap-3 text-[#D0926E]"><span class="font-medium text-primary flex items-center gap-0.5">6<Icon name="star" class="w-2.5 h-2.5"/></span> <span class="font-bold">{point.six}</span></div>
                               </div>
                             </div>
                           </div>
                         </div>
                       {/if}
 
-                      <div class="absolute bottom-0 left-0 w-full h-5 text-[9px] font-bold text-gray-400 dark:text-[#787878] select-none">
+                      <div class="absolute bottom-0 left-0 w-full h-5 text-[9px] font-bold text-muted select-none">
                         {#each xAxisTicks as tick}
                           <div class="absolute bottom-0 whitespace-nowrap" style="left: {tick.pos}%; transform: translateX({tick.pos === 0 ? '0' : tick.pos === 100 ? '-100%' : '-50%'});">
                             <span class="block transform translate-y-1">{tick.label}</span>
@@ -632,21 +634,21 @@
                 <RatingCard />
               {:else if card.type === "cost"}
                 <div
-                  class="bg-white dark:bg-[#383838] dark:border-[#444444] rounded-xl p-6 shadow-sm border border-gray-100 min-w-0 w-full"
+                  class="bg-surface rounded-xl p-6 shadow-sm border border-line-subtle min-w-0 w-full"
                 >
                   <h3
-                    class="text-xl font-bold mb-4 font-sdk text-[#21272C] dark:text-[#FDFDFD]"
+                    class="text-xl font-bold mb-4 font-sdk text-primary"
                   >
                     {$t("page.totalCost")}
                   </h3>
                   <div
-                    class="text-3xl font-black text-[#21272C] dark:text-[#FDFDFD] flex items-center gap-2 font-nums"
+                    class="text-3xl font-black text-primary flex items-center gap-2 font-nums"
                   >
                     <Image id="item_diamond" variant="item-game" size={32} />
                     {(billablePulls * 500).toLocaleString(normalizeLocale($currentUiLocale))}
                   </div>
                   <div
-                    class="text-xs text-gray-400 dark:text-[#B7B6B3] mt-2 font-medium flex items-center"
+                    class="text-xs text-muted mt-2 font-medium flex items-center"
                   >
                     ≈ <Image id="item_originium_recharge" variant="item-game" size={20} />
                     {((charPullsOnly * 500) / 75).toFixed(0)}

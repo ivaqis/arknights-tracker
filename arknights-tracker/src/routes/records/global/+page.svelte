@@ -188,7 +188,7 @@
 
         </Button>
 
-        <h2 class="font-sdk text-4xl md:text-5xl tracking-wide text-[#21272C] dark:text-[#FDFDFD]">
+        <h2 class="font-sdk text-4xl md:text-5xl tracking-wide text-primary">
             {$t("global.title")}
         </h2>
 

@@ -1,19 +1,19 @@
-<script>
+<script lang="ts">
     import { t } from "$lib/i18n";
     import Icon from "$lib/components/Icon.svelte";
 
-    export let data;
+    export let data: any;
 
     let searchQuery = "";
-    let copiedIcon = null;
+    let copiedIcon: string | null = null;
 
     $: icons = data.icons || [];
     $: svgMap = data.svgMap || {};
-    $: filteredIcons = icons.filter((name) =>
+    $: filteredIcons = icons.filter((name: string) =>
         name.toLowerCase().includes(searchQuery.trim().toLowerCase()),
     );
 
-    async function copySvg(iconName) {
+    async function copySvg(iconName: string) {
         const svgString = svgMap[iconName];
         if (!svgString) return;
 
@@ -47,19 +47,19 @@
     <meta property="og:description" content={$t("seo.descriptions.icons")} />
 </svelte:head>
 
-<div class="min-h-screen w-full py-8 px-4 sm:px-8 max-w-7xl mx-auto flex flex-col gap-6 font-sans text-[#21272C] dark:text-[#FDFDFD]">
-    <div class="flex items-center justify-between gap-4 border-b border-gray-200 dark:border-[#444] pb-5">
+<div class="min-h-screen w-full py-8 px-4 sm:px-8 max-w-7xl mx-auto flex flex-col gap-6 font-sans text-primary">
+    <div class="flex items-center justify-between gap-4 border-b border-line pb-5">
         <div>
             <h1 class="text-3xl sm:text-4xl font-bold font-sdk">
                 {$t("pages.icons")}
             </h1>
-            <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
+            <p class="text-sm text-secondary mt-1">
                 {filteredIcons.length} / {icons.length}
             </p>
         </div>
     </div>
 
-    <div class="flex items-center gap-2.5 w-full max-w-md bg-white dark:bg-[#202020] border border-gray-200 dark:border-[#383838] rounded-xl h-10 px-3.5 shadow-sm focus-within:border-[#F9B90C] transition-colors">
+    <div class="flex items-center gap-2.5 w-full max-w-md bg-surface border border-line rounded-xl h-10 px-3.5 shadow-sm focus-within:border-[#F9B90C] transition-colors">
         <div class="flex items-center justify-center text-gray-400 shrink-0">
             <Icon name="search" class="w-4 h-4 block" />
         </div>
@@ -67,7 +67,7 @@
             type="text"
             bind:value={searchQuery}
             placeholder={$t("sort.search")}
-            class="w-full bg-transparent border-none p-0 text-sm text-[#21272C] dark:text-white placeholder-gray-400 outline-none focus:outline-none focus:ring-0"
+            class="w-full bg-transparent border-none p-0 text-sm text-primary placeholder-gray-400 outline-none focus:outline-none focus:ring-0"
         />
         {#if searchQuery}
             <button
@@ -82,9 +82,9 @@
     </div>
 
     {#if filteredIcons.length === 0}
-        <div class="text-center py-20 bg-white dark:bg-[#202020] rounded-2xl border border-gray-200 dark:border-[#383838] shadow-sm flex flex-col items-center justify-center">
+        <div class="text-center py-20 bg-surface rounded-2xl border border-line shadow-sm flex flex-col items-center justify-center">
             <Icon name="noData" class="w-12 h-12 mb-3 opacity-30" />
-            <p class="text-gray-500 dark:text-gray-400 text-sm">
+            <p class="text-secondary text-sm">
                 {$t("emptyState.noData")}
             </p>
         </div>
@@ -93,9 +93,9 @@
             {#each filteredIcons as iconName (iconName)}
                 <button
                     type="button"
-                    class="bg-white dark:bg-[#202020] border rounded-xl p-3 flex flex-col items-center justify-center gap-2 text-center min-h-[96px] cursor-pointer relative transition-colors {copiedIcon === iconName
+                    class="bg-surface border rounded-xl p-3 flex flex-col items-center justify-center gap-2 text-center min-h-[96px] cursor-pointer relative transition-colors {copiedIcon === iconName
                         ? 'border-[#F9B90C] ring-2 ring-[#F9B90C]/30 bg-amber-50/20 dark:bg-amber-950/20'
-                        : 'border-gray-200 dark:border-[#383838]'}"
+                        : 'border-line'}"
                     on:click={() => copySvg(iconName)}
                     title={iconName}
                 >
@@ -105,11 +105,11 @@
                         </div>
                     {/if}
 
-                    <div class="w-8 h-8 flex items-center justify-center text-[#21272C] dark:text-[#FDFDFD]">
+                    <div class="w-8 h-8 flex items-center justify-center text-primary">
                         <Icon name={iconName} class="w-full h-full object-contain" />
                     </div>
 
-                    <span class="text-xs font-mono font-medium text-gray-700 dark:text-gray-300 truncate w-full text-center">
+                    <span class="text-xs font-mono font-medium text-secondary truncate w-full text-center">
                         {iconName}
                     </span>
                 </button>

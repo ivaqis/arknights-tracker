@@ -43,7 +43,7 @@
     >
         {#if isGroupSortActive !== null}
 
-            <span class="text-sm font-bold dark:text-[#E0E0E0] text-gray-800">
+            <span class="text-sm font-bold text-primary">
                 {$t("sort.sortGroups")}
             </span>
 
@@ -59,10 +59,10 @@
         {#each optionList as option}
 
             <button
-                class="px-4 py-2.5 rounded text-left text-sm hover:bg-gray-50 hover:dark:bg-[#424242] transition-colors {
+                class="px-4 py-2.5 rounded text-left text-sm hover:bg-surface-hover transition-colors {
                     option === selectedOption
-                        ? 'text-black font-bold bg-gray-50 dark:text-[#E0E0E0] dark:bg-[#424242]'
-                        : 'text-gray-600 dark:text-[#B7B6B3]'
+                        ? 'text-primary font-bold bg-surface-hover'
+                        : 'text-secondary'
                 }"
                 on:click|stopPropagation={() => selectOption(option)}
             >

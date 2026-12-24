@@ -32,7 +32,7 @@
         {#if i !== 0 || resourcePoint !== null}
 
             <div class="flex items-center justify-center">
-                <span class="font-sdk text-xl text-[#21272C] dark:text-[#FDFDFD]">
+                <span class="font-sdk text-xl text-primary">
                     +
                 </span>
             </div>

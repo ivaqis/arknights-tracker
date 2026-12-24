@@ -1,27 +1,27 @@
-<script>
+<script lang="ts">
     import { t } from "$lib/i18n";
     import { onMount } from "svelte";
-    import { preferredSkillMode } from "$lib/stores/settings.js";
+    import { preferredSkillMode } from "$lib/stores/settings";
     
     import Icon from "$lib/components/Icon.svelte";
     import ItemCard from "$lib/components/cards/ItemCard.svelte";
     import Button from "$lib/components/Button.svelte";
     import Image from "$lib/components/Image.svelte";
-    import { parseRichText, hyperlinkAction } from "$lib/utils/richText.js";
+    import { parseRichText, hyperlinkAction } from "$lib/utils/richText";
     import { getHexColorByElement } from "$lib/utils/colorUtils";
     import { items } from "$lib/data/items/items";
 
     export let charId = "";
     export let skillKey = "";
-    export let skillData = {};
-    export let skillValues = {};
-    export let blackboard = {};
-    export let materialsData = {};
+    export let skillData: any = {};
+    export let skillValues: any = {};
+    export let blackboard: any = {};
+    export let materialsData: any = {};
     export let weaponType = "";
-    export let itemsDb = [];
+    export let itemsDb: any[] = [];
     export let element = "";
     export let charLevel = 100;
-    export let charDetails = {};
+    export let charDetails: any = {};
 
     $: currentElement = skillValues.elementType || element;
     $: currentColor = getHexColorByElement(currentElement);
@@ -45,14 +45,14 @@
     });
 
     let isDragging = false;
-    let sliderContainer;
+    let sliderContainer: HTMLElement | undefined;
 
-    function startDrag(lvl) {
+    function startDrag(lvl: number) {
         isDragging = true;
         level = lvl;
     }
 
-    function handleGlobalMouseMove(e) {
+    function handleGlobalMouseMove(e: MouseEvent) {
         if (!isDragging || !sliderContainer) return;
         const rect = sliderContainer.getBoundingClientRect();
         const x = e.clientX - rect.left;
@@ -68,17 +68,17 @@
     }
 
     $: neededMaterials = (() => {
-        if (level <= 1) return [];
-        const mats =
+        if (level <= 1) return [] as any[];
+        const mats: any[] =
             materialsData[`skillLevel${level}`] ||
             materialsData[`skillLevel0${level}`] ||
             [];
 
         return mats
-            .map((mat) => {
+            .map((mat: any) => {
                 const itemId = mat.id || mat.name;
-                const fromDb = itemsDb.find((i) => i.id === itemId);
-                const fromItems = items[itemId];
+                const fromDb = itemsDb.find((i: any) => i.id === itemId);
+                const fromItems = (items as Record<string, any>)[itemId];
                 const rarity = fromItems?.rarity || fromDb?.rarity || 1;
                 return {
                     id: itemId,
@@ -88,14 +88,14 @@
                     amount: mat.amount,
                 };
             })
-            .sort((a, b) => {
+            .sort((a: any, b: any) => {
                 if (a.id === "item_gold" || a.id === "t_creds" || a.id === "tCreds") return -1;
                 if (b.id === "item_gold" || b.id === "t_creds" || b.id === "tCreds") return 1;
                 return (a.rarity || 1) - (b.rarity || 1);
             });
     })();
 
-    function getValue(key, lvl, conditionKey = null) {
+    function getValue(key: string, lvl: number, conditionKey: string | null = null) {
         let valObj = null;
 
         if (conditionKey && skillValues && skillValues[conditionKey] && skillValues[conditionKey][key]) {
@@ -130,9 +130,9 @@
         return raw;
     }
 
-    function formatDescriptionString(text) {
+    function formatDescriptionString(text: any) {
         if (!text || typeof text !== "string") return "";
-        let formatted = text.replace(/\{([^{}]+)\}/g, (match, content) => {
+        const formatted = text.replace(/\{([^{}]+)\}/g, (match, content) => {
             const parts = content.split(":");
             if (parts[0] === "floor" && (parts[1] === "deck_wisd" || parts[1] === "deck_will")) {
                 const statKey = parts[1] === "deck_wisd" ? "int" : "will";
@@ -142,7 +142,7 @@
                     const idx = Math.min(charLevel - 1, charDetails[statKey].length - 1);
                     val = charDetails[statKey][idx] || 0;
                 }
-                let result = Math.floor(val);
+                let result: string | number = Math.floor(val);
                 if (format === "0") {
                     result = Math.round(result);
                 } else if (format === "0.0") {
@@ -151,13 +151,13 @@
                 return `<span class="text-[#38BDF8] font-bold drop-shadow-sm">${result}</span>`;
             }
 
-            let rawKey = parts[0];
-            let format = parts[1];
+            const rawKey = parts[0];
+            const format = parts[1];
             const isNegative = rawKey.startsWith("-");
             const cleanKey = isNegative ? rawKey.substring(1) : rawKey;
             const lowerKey = cleanKey.toLowerCase();
 
-            let foundRaw = null;
+            let foundRaw: any = null;
             if (skillValues) {
                 const fk = Object.keys(skillValues).find(
                     (k) => k.toLowerCase() === lowerKey,
@@ -166,7 +166,7 @@
             }
             if (foundRaw === null || foundRaw === undefined) {
                 if (blackboard) {
-                    for (const subSkill of Object.values(blackboard)) {
+                    for (const subSkill of Object.values(blackboard) as any[]) {
                         if (subSkill && typeof subSkill === "object") {
                             const fk = Object.keys(subSkill).find(
                                 (k) => k.toLowerCase() === lowerKey,
@@ -198,7 +198,7 @@
             }
             if (isNaN(num)) return match;
             if (isNegative) num = -num;
-            let result = num;
+            let result: string | number = num;
             if (format) {
                 if (format.includes("%"))
                     result = Math.round(num * 100) + "%";
@@ -322,7 +322,7 @@
 
     let isTableCopied = false;
 
-    function getLocalizedLabel(key, conditionKey = null) {
+    function getLocalizedLabel(key: string, conditionKey: string | null = null) {
         if (!skillData) return null;
         if (conditionKey) {
             if (skillData[conditionKey] && skillData[conditionKey][key]) return skillData[conditionKey][key];
@@ -364,7 +364,7 @@
         return null;
     }
 
-    function getLabel(key, conditionKey = null) {
+    function getLabel(key: string, conditionKey: string | null = null) {
         const localized = getLocalizedLabel(key, conditionKey);
         if (localized) return localized;
         if (key === "costValue" && skillKey !== "ultimate") {
@@ -378,7 +378,7 @@
 
     async function copySkillTable() {
         const headers = [
-            $t("stats.level") || "Level",
+            $t("stats.level"),
             ...Array.from({ length: 12 }, (_, i) => i + 1),
         ];
         let textData = headers.join("\t") + "\n";
@@ -418,7 +418,7 @@
 <svelte:window on:mouseup={stopDrag} on:mousemove={handleGlobalMouseMove} />
 
 <div
-    class="bg-white/90 backdrop-blur-md dark:bg-[#383838]/90 p-6 rounded-2xl shadow-sm border dark:border-[#444444] border-gray-100 flex flex-col gap-4 transition-all duration-300
+    class="bg-surface/90 backdrop-blur-md p-6 rounded-2xl shadow-sm border border-line-subtle flex flex-col gap-4 transition-all duration-300
     {isTableMode
         ? 'w-full basis-full max-w-full is-table-mode'
         : 'w-full grow basis-[calc(50%-6px)] min-w-[min(100%,425px)] max-w-full [@container(min-width:862px)]:max-w-[calc(50%-6px)]'}"
@@ -469,17 +469,17 @@
             <div>
                 <div class="flex items-center gap-2 mb-1">
                     <span
-                        class="px-2 py-0.5 bg-gray-100 dark:text-[#E4E4E4] dark:bg-[#2C2C2C] rounded text-[10px] font-bold uppercase text-gray-500 tracking-wider"
+                        class="px-2 py-0.5 bg-surface-muted rounded text-[10px] font-bold uppercase text-secondary tracking-wider"
                     >
                         {$t(`menu.${skillKey}`) || skillKey.replace(/([A-Z])/g, " $1").trim()}
                     </span>
                 </div>
                 <h3
-                    class="text-xl font-bold text-[#21272C] dark:text-[#E4E4E4] leading-tight flex flex-wrap items-baseline gap-2"
+                    class="text-xl font-bold text-primary leading-tight flex flex-wrap items-baseline gap-2"
                 >
                     {skillData.name || "Unknown Skill"}
                     <span
-                        class="text-gray-400 font-normal dark:text-[#B7B6B3] text-sm font-nums whitespace-nowrap"
+                        class="text-muted font-normal text-sm font-nums whitespace-nowrap"
                         >(RANK {level})</span
                     >
                 </h3>
@@ -491,10 +491,10 @@
                     max="12"
                     step="1"
                     bind:value={level}
-                    class="w-full h-2 bg-gray-200 dark:bg-[#2C2C2C] rounded-lg appearance-none cursor-pointer accent-[#FFC107] outline-none touch-none"
+                    class="w-full h-2 bg-track rounded-lg appearance-none cursor-pointer accent-[#FFC107] outline-none touch-none"
                 />
                 <div
-                    class="flex justify-between text-[10px] text-gray-400 dark:text-gray-500 mt-1.5 font-nums font-bold"
+                    class="flex justify-between text-[10px] text-muted mt-1.5 font-nums font-bold"
                 >
                     <span>Lv. 1</span>
                     <span>Lv. 12</span>
@@ -589,13 +589,13 @@
     <div class="flex flex-col gap-4 mt-2">
         {#if parsedDescription}
             <div
-                class="text-sm text-gray-700 dark:text-[#E4E4E4] leading-relaxed whitespace-pre-wrap"
+                class="text-sm text-primary leading-relaxed whitespace-pre-wrap"
                 use:hyperlinkAction
             >
                 {@html parsedDescription}
             </div>
         {:else if subDescriptions.length === 0}
-            <div class="text-sm text-gray-400 dark:text-gray-500 italic">
+            <div class="text-sm text-muted italic">
                 No description
             </div>
         {/if}
@@ -621,11 +621,11 @@
                         </div>
 
                         <div class="flex flex-col gap-1 w-full min-w-0">
-                            <h4 class="font-bold text-sm text-[#21272C] dark:text-[#E4E4E4]">
+                            <h4 class="font-bold text-sm text-primary">
                                 {sub.name}
                             </h4>
                             {#if sub.desc}
-                                <div class="text-[11px] text-gray-500 dark:text-[#B7B6B3] leading-relaxed bg-gray-700/5 dark:bg-[#2C2C2C]/50 px-2 py-0.5 rounded w-fit" use:hyperlinkAction>
+                                <div class="text-[11px] text-secondary leading-relaxed bg-gray-700/5 dark:bg-[#2C2C2C]/50 px-2 py-0.5 rounded w-fit" use:hyperlinkAction>
                                     {@html formatDescriptionString(sub.desc)}
                                 </div>
                             {/if}
@@ -646,15 +646,15 @@
             <div class="flex flex-col gap-2">
                 {#each groupedMultipliers.base as key}
                     <div
-                        class="flex justify-between items-center text-sm border-b border-gray-100 dark:border-[#444444]/70 pb-1 last:border-0"
+                        class="flex justify-between items-center text-sm border-b border-line-dim pb-1 last:border-0"
                     >
                         <span
-                            class="font-bold text-gray-600 dark:text-[#E4E4E4]"
+                            class="font-bold text-primary"
                         >
                             {getLabel(key)}
                         </span>
                         <span
-                            class="font-nums font-bold text-[#21272C] dark:text-[#E4E4E4]"
+                            class="font-nums font-bold text-primary"
                         >
                             {getValue(key, level)}
                         </span>
@@ -663,21 +663,21 @@
 
                 {#each groupedMultipliers.conditions as group}
                     <div class="mt-3 first:mt-0">
-                        <div class="text-xs font-bold text-yellow-600 dark:text-yellow-400 uppercase tracking-wider mb-2 pb-1 border-b border-gray-100 dark:border-[#444444]/70">
+                        <div class="text-xs font-bold text-yellow-600 dark:text-yellow-400 uppercase tracking-wider mb-2 pb-1 border-b border-line-dim">
                             {group.name}
                         </div>
                         <div class="flex flex-col gap-2">
                             {#each group.keys as key}
                                 <div
-                                    class="flex justify-between items-center text-sm border-b border-gray-100 dark:border-[#444444]/70 last:border-0 pb-1"
+                                    class="flex justify-between items-center text-sm border-b border-line-dim last:border-0 pb-1"
                                 >
                                     <span
-                                        class="font-bold text-gray-600 dark:text-[#E4E4E4]"
+                                        class="font-bold text-primary"
                                     >
                                         {getLabel(key, group.conditionKey)}
                                     </span>
                                     <span
-                                        class="font-nums font-bold text-[#21272C] dark:text-[#E4E4E4]"
+                                        class="font-nums font-bold text-primary"
                                     >
                                         {getValue(key, level, group.conditionKey)}
                                     </span>
@@ -689,7 +689,7 @@
             </div>
         {:else}
             <div
-                class="relative w-full rounded-xl border border-gray-200 dark:border-[#444444] overflow-hidden bg-white dark:bg-[#383838] shadow-sm animate-fadeIn"
+                class="relative w-full rounded-xl border border-line overflow-hidden bg-surface shadow-sm animate-fadeIn"
             >
                 <div class="overflow-x-auto custom-scrollbar">
                     <table class="w-full text-sm border-collapse min-w-max">
@@ -698,7 +698,7 @@
                                 <th
                                     class="static md:sticky md:left-0 md:z-20 bg-[#21272C] dark:bg-[#2C2C2C] pl-4 pr-2 py-2 text-left font-bold border-r border-gray-700 dark:border-[#444444]/40 min-w-[150px]"
                                 >
-                                    {$t("stats.level") || "Level"}
+                                    {$t("stats.level")}
                                 </th>
                                 {#each Array(12) as _, i}
                                     {@const lvl = i + 1}
@@ -714,20 +714,20 @@
                                 {/each}
                             </tr>
                         </thead>
-                        <tbody class="text-gray-700 dark:text-gray-300">
+                        <tbody class="text-secondary">
                             {#each groupedMultipliers.base as key}
                                 <tr
-                                    class="border-b border-gray-100 dark:border-[#444444]/30 last:border-0 hover:bg-gray-50 dark:hover:bg-white/[0.01] transition-colors"
+                                    class="border-b border-line-dim last:border-0 hover:bg-gray-50 dark:hover:bg-white/[0.01] transition-colors"
                                 >
                                     <td
-                                        class="static md:sticky md:left-0 md:z-10 bg-white dark:bg-[#383838] pl-4 pr-2 py-2 font-bold text-gray-600 dark:text-[#B7B6B3] border-r border-gray-100 dark:border-[#444444]/30 md:shadow-[2px_0_5px_-2px_rgba(0,0,0,0.05)] max-w-[200px] break-words whitespace-normal"
+                                        class="static md:sticky md:left-0 md:z-10 bg-surface pl-4 pr-2 py-2 font-bold text-secondary border-r border-line-dim md:shadow-[2px_0_5px_-2px_rgba(0,0,0,0.05)] max-w-[200px] break-words whitespace-normal"
                                     >
                                         {getLabel(key)}
                                     </td>
                                     {#each Array(12) as _, i}
                                         {@const lvl = i + 1}
                                         <td
-                                            class="px-1.5 py-2 text-center font-nums border-r border-gray-100 dark:border-[#444444]/30 last:border-0 whitespace-nowrap cursor-pointer text-gray-700 dark:text-gray-400 {level ===
+                                            class="px-1.5 py-2 text-center font-nums border-r border-line-dim last:border-0 whitespace-nowrap cursor-pointer text-secondary {level ===
                                             lvl
                                                 ? 'bg-yellow-50 dark:bg-yellow-500/10 font-bold text-black dark:text-yellow-400'
                                                 : ''}"
@@ -740,25 +740,25 @@
                             {/each}
 
                             {#each groupedMultipliers.conditions as group}
-                                <tr class="bg-gray-50/50 dark:bg-[#2F2F2F]/40 border-b border-gray-100 dark:border-[#444444]/30">
-                                    <td class="static md:sticky md:left-0 md:z-10 bg-gray-50 dark:bg-[#2F2F2F] pl-4 py-2 font-bold text-xs text-[#21272C] dark:text-[#E4E4E4] uppercase tracking-wider border-r border-gray-100 dark:border-[#444444]/30 md:shadow-[2px_0_5px_-2px_rgba(0,0,0,0.05)]">
+                                <tr class="bg-gray-50/50 dark:bg-[#2F2F2F]/40 border-b border-line-dim">
+                                    <td class="static md:sticky md:left-0 md:z-10 bg-gray-50 dark:bg-[#2F2F2F] pl-4 py-2 font-bold text-xs text-primary uppercase tracking-wider border-r border-line-dim md:shadow-[2px_0_5px_-2px_rgba(0,0,0,0.05)]">
                                         {group.name}
                                     </td>
                                     <td colspan="12" class="bg-gray-50 dark:bg-[#2F2F2F]"></td>
                                 </tr>
                                 {#each group.keys as key}
                                     <tr
-                                        class="border-b border-gray-100 dark:border-[#444444]/30 last:border-0 hover:bg-gray-50 dark:hover:bg-white/[0.01] transition-colors"
+                                        class="border-b border-line-dim last:border-0 hover:bg-gray-50 dark:hover:bg-white/[0.01] transition-colors"
                                     >
                                         <td
-                                            class="static md:sticky md:left-0 md:z-10 bg-white dark:bg-[#383838] pl-4 pr-2 py-2 font-bold text-gray-600 dark:text-[#B7B6B3] border-r border-gray-100 dark:border-[#444444]/30 md:shadow-[2px_0_5px_-2px_rgba(0,0,0,0.05)] max-w-[200px] break-words whitespace-normal"
+                                            class="static md:sticky md:left-0 md:z-10 bg-surface pl-4 pr-2 py-2 font-bold text-secondary border-r border-line-dim md:shadow-[2px_0_5px_-2px_rgba(0,0,0,0.05)] max-w-[200px] break-words whitespace-normal"
                                         >
                                             {getLabel(key, group.conditionKey)}
                                         </td>
                                         {#each Array(12) as _, i}
                                             {@const lvl = i + 1}
                                             <td
-                                                class="px-1.5 py-2 text-center font-nums border-r border-gray-100 dark:border-[#444444]/30 last:border-0 whitespace-nowrap cursor-pointer text-gray-700 dark:text-gray-400 {level ===
+                                                class="px-1.5 py-2 text-center font-nums border-r border-line-dim last:border-0 whitespace-nowrap cursor-pointer text-secondary {level ===
                                                 lvl
                                                     ? 'bg-yellow-50 dark:bg-yellow-500/10 font-bold text-black dark:text-yellow-400'
                                                     : ''}"
@@ -786,26 +786,26 @@
                 ? "!border-[#21272C] ring-2 ring-[#FDFD1F] dark:ring-[#FDFD1F]"
                 : ""}
         >
-            {$t("stats.table") || "Table"}
+            {$t("stats.table")}
         </Button>
 
         {#if isTableMode}
             <button
                 on:click={copySkillTable}
-                class="flex items-center justify-center gap-2 px-3 py-1.5 bg-gray-100 hover:bg-gray-200 dark:bg-[#444444] dark:hover:bg-[#555] rounded-md transition-colors text-gray-700 dark:text-[#E4E4E4] text-sm font-bold border border-gray-200 dark:border-transparent shrink-0 shadow-sm animate-fadeIn"
+                class="flex items-center justify-center gap-2 px-3 py-1.5 bg-surface-hover hover:bg-surface-hover rounded-md transition-colors text-secondary text-sm font-bold border border-gray-200 dark:border-transparent shrink-0 shadow-sm animate-fadeIn"
             >
                 {#if isTableCopied}
                     <Icon name="success" class="w-3.5 h-3.5 text-yellow-400" />
                 {:else}
                     <Icon name="copy" class="w-4 h-4" />
                 {/if}
-                <span>{$t("common.copy") || "Copy"}</span>
+                <span>{$t("common.copy")}</span>
             </button>
         {/if}
     </div>
 
     <div
-        class="bg-[#F0F2F4] rounded-xl p-4 dark:bg-[#343434] overflow-x-auto custom-scrollbar"
+        class="bg-canvas dark:bg-surface-input rounded-xl p-4 overflow-x-auto custom-scrollbar"
     >
         <div class="flex gap-2 w-max min-w-full justify-center">
             {#if neededMaterials.length > 0}
@@ -818,7 +818,7 @@
                 <div
                     class="w-full text-center text-gray-400 text-xs py-2 italic shrink-0"
                 >
-                    {$t("systemNames.noMaterialsNeeded") || "No materials needed"}
+                    {$t("systemNames.noMaterialsNeeded")}
                 </div>
             {/if}
         </div>

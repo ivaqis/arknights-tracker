@@ -1,15 +1,18 @@
-<script>
+<script lang="ts">
+    import type { PageData } from "./$types";
     import { page } from "$app/stores";
     import { goto } from "$app/navigation";
     import { onMount } from "svelte";
-    import { splitEquipmentView } from "$lib/stores/settings.js";
+    import { splitEquipmentView } from "$lib/stores/settings";
     import { t } from "$lib/i18n";
-    import { enemies, enemyVariantMap } from "$lib/data/enemies.js";
-    import { getImagePath } from "$lib/utils/imageUtils.js";
+    import { enemies, enemyVariantMap } from "$lib/data/enemies";
+    import { getImagePath } from "$lib/utils/imageUtils";
     import EnemyDetailsView from "$lib/components/enemies/EnemyDetailsView.svelte";
 
-    $: rawId = $page.params.id;
-    $: mapping = enemyVariantMap[rawId];
+    export let data: PageData;
+
+    $: rawId = data.id;
+    $: mapping = (enemyVariantMap as Record<string, any>)[rawId];
     $: id = mapping ? mapping.baseId : rawId;
     $: initialVariant = $page.url.searchParams.get("variant") || mapping?.postfix;
     $: levelParam = $page.url.searchParams.get("level") || $page.url.searchParams.get("lvl");
@@ -23,7 +26,7 @@
         }
     });
 
-    $: enemyName = $t(`enemies.${id}`) !== `enemies.${id}` ? $t(`enemies.${id}`) : (enemies[id]?.name || id);
+    $: enemyName = $t(`enemies.${id}`) !== `enemies.${id}` ? $t(`enemies.${id}`) : ((enemies as Record<string, any>)[id]?.name || id);
     $: pageTitle = enemyName ? `${enemyName} - ${$t("pages.enemies")} - Goyfield` : `${$t("pages.enemies")} - Goyfield`;
     $: pageDescription = $t("seo.descriptions.enemyDetail", { name: enemyName || id });
     $: imageUrl = `${$page.url.origin}${getImagePath(id, "enemy-icon")}`;

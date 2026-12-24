@@ -1,5 +1,5 @@
-import { characters } from "$lib/data/characters.js";
-import { weapons } from "$lib/data/weapons.js";
+import { characters } from "$lib/data/characters";
+import { weapons } from "$lib/data/weapons";
 
 export const charOrderMap: Record<string, number> = Object.keys(characters || {}).reduce((acc: Record<string, number>, key, idx) => {
     acc[key] = idx;

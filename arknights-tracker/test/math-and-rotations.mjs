@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 
 export async function verifyMathAndRotations(vite) {
     const { evaluateSafeMath, interpolateBlackboard } = await vite.ssrLoadModule("/src/lib/utils/blackboardUtils.ts");
-    const { weaponRotations } = await vite.ssrLoadModule("/src/lib/data/weaponRotations.js");
+    const { weaponRotations } = await vite.ssrLoadModule("/src/lib/data/weaponRotations.ts");
 
     assert.equal(evaluateSafeMath("1 + 2 * 3"), 7);
     assert.equal(evaluateSafeMath("(1 + 2) * -3.5"), -10.5);

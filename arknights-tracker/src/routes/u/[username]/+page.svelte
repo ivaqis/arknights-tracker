@@ -1,6 +1,7 @@
-<script>
+<script lang="ts">
     import { page } from "$app/stores";
-    import { getAvatarUrl, getUserProfileByName } from "$lib/api.js";
+    import { getAvatarUrl } from "$lib/api/profile/getAvatarUrl";
+    import { getUserProfileByName } from "$lib/api/profile/profileApi";
     import Button from "$lib/components/Button.svelte";
     import Icon from "$lib/components/Icon.svelte";
     import Image from "$lib/components/Image.svelte";
@@ -14,15 +15,15 @@
     import ProfileSkeleton from "$lib/components/profile/ProfileSkeleton.svelte";
     import RatingCard from "$lib/components/records/RatingCard.svelte";
     import Tooltip from "$lib/components/Tooltip.svelte";
-    import { characters } from "$lib/data/characters.js";
+    import { characters } from "$lib/data/characters";
     import { t } from "$lib/i18n";
-    import { addNotification } from "$lib/stores/notifications.js";
-    import { hasProfileBackground, isPageLoading } from "$lib/stores/pageLoading.js";
-    import { getServerLabel } from "$lib/utils/profileUtils.js";
+    import { addNotification } from "$lib/stores/notifications";
+    import { hasProfileBackground, isPageLoading } from "$lib/stores/pageLoading";
+    import { getServerLabel } from "$lib/utils/profileUtils";
     import { onDestroy } from "svelte";
     import { fade } from "svelte/transition";
 
-    export let data;
+    export let data: any;
 
     $: username = $page.params.username;
     $: initialChar = $page.url.searchParams.get("char") || $page.url.searchParams.get("operator");
@@ -30,22 +31,22 @@
     $: urlUid = $page.url.searchParams.get("uid");
     $: urlAcc = $page.url.searchParams.get("acc") || $page.url.searchParams.get("account");
 
-    let profile = data?.profile ?? null;
+    let profile: any = data?.profile ?? null;
     let loading = !data?.profile;
     let errorMsg = "";
-    let selectedGameUid = null;
+    let selectedGameUid: string | null = null;
     let favoriteGameUid = "";
     let linkCopied = false;
-    let copiedUid = null;
+    let copiedUid: string | null = null;
     let showFullAvatarModal = false;
     let currentLoadedName = data?.profile ? (data.username || username) : "";
 
-    function setupProfile(p) {
+    function setupProfile(p: any) {
         profile = p;
         if (!p) return;
         favoriteGameUid = profile.favorite_game_uid || "";
         if (profile.details && profile.details.length > 0) {
-            const sortedList = [...profile.details].sort((a, b) => {
+            const sortedList = [...profile.details].sort((a: any, b: any) => {
                 if (favoriteGameUid) {
                     if (a.game_uid === favoriteGameUid) return -1;
                     if (b.game_uid === favoriteGameUid) return 1;
@@ -56,19 +57,19 @@
             });
 
             const accIdx = parseInt(urlAcc || "", 10);
-            if (urlUid && profile.details.some(d => d.game_uid === urlUid)) {
+            if (urlUid && profile.details.some((d: any) => d.game_uid === urlUid)) {
                 selectedGameUid = urlUid;
             } else if (!isNaN(accIdx) && accIdx >= 1 && accIdx <= sortedList.length) {
                 selectedGameUid = sortedList[accIdx - 1].game_uid;
-            } else if (urlServer && profile.details.some(d => String(d.info?.base?.serverId ?? d.serverId) === urlServer)) {
-                const matched = profile.details.find(d => String(d.info?.base?.serverId ?? d.serverId) === urlServer);
+            } else if (urlServer && profile.details.some((d: any) => String(d.info?.base?.serverId ?? d.serverId) === urlServer)) {
+                const matched = profile.details.find((d: any) => String(d.info?.base?.serverId ?? d.serverId) === urlServer);
                 selectedGameUid = matched ? matched.game_uid : sortedList[0].game_uid;
-            } else if (initialChar && sortedList.some(d => (d.info?.chars || []).some(c => c.id === initialChar || c.charData?.id === initialChar))) {
-                const matchedCharAcc = sortedList.find(d => (d.info?.chars || []).some(c => c.id === initialChar || c.charData?.id === initialChar));
+            } else if (initialChar && sortedList.some((d: any) => (d.info?.chars || []).some((c: any) => c.id === initialChar || c.charData?.id === initialChar))) {
+                const matchedCharAcc = sortedList.find((d: any) => (d.info?.chars || []).some((c: any) => c.id === initialChar || c.charData?.id === initialChar));
                 selectedGameUid = matchedCharAcc ? matchedCharAcc.game_uid : sortedList[0].game_uid;
             } else {
                 const fav = favoriteGameUid;
-                const hasFav = sortedList.some(d => d.game_uid === fav);
+                const hasFav = sortedList.some((d: any) => d.game_uid === fav);
                 selectedGameUid = hasFav ? fav : sortedList[0].game_uid;
             }
         }
@@ -88,7 +89,7 @@
         loadProfile(username);
     }
 
-    async function loadProfile(name) {
+    async function loadProfile(name: string) {
         loading = true;
         errorMsg = "";
         try {
@@ -99,7 +100,7 @@
             } else {
                 setupProfile(res);
             }
-        } catch (e) {
+        } catch (e: any) {
             errorMsg = e.message || "Failed to load profile";
         } finally {
             loading = false;
@@ -115,7 +116,7 @@
 
     $: sortedDetails = (() => {
         const details = profile?.details || [];
-        return [...details].sort((a, b) => {
+        return [...details].sort((a: any, b: any) => {
             if (favoriteGameUid) {
                 if (a.game_uid === favoriteGameUid) return -1;
                 if (b.game_uid === favoriteGameUid) return 1;
@@ -126,7 +127,7 @@
         });
     })();
 
-    $: activeAccount = profile?.details?.find(d => d.game_uid === selectedGameUid) || sortedDetails?.[0];
+    $: activeAccount = profile?.details?.find((d: any) => d.game_uid === selectedGameUid) || sortedDetails?.[0];
     $: activeContract = activeAccount?.info?.contract || activeAccount?.contract;
     $: hasContractRun = !!activeContract && ((activeContract.level || activeContract.contractLevel || activeContract.indicatorCount || 0) > 0 || (activeContract.indicators?.length || 0) > 0);
     $: isUidHidden = profile ? (profile.hideUid !== false && profile.hide_uid !== 0) : true;
@@ -145,7 +146,7 @@
         });
     }
 
-    function handleCopyUid(uid) {
+    function handleCopyUid(uid: string) {
         navigator.clipboard.writeText(uid).then(() => {
             copiedUid = uid;
             setTimeout(() => {
@@ -195,12 +196,12 @@
         <div class="flex flex-col items-center justify-center min-h-[80vh] text-center relative z-10" in:fade>
             <div class="bg-white/5 border border-white/10 p-8 rounded-2xl max-w-md backdrop-blur-md shadow-2xl">
                 <img src="/images/empty.png" alt="Empty" class="w-36 h-auto object-contain mb-4 mx-auto select-none pointer-events-none" />
-                <h3 class="text-xl font-bold dark:text-white text-gray-900 mb-2 font-sdk">
+                <h3 class="text-xl font-bold text-primary mb-2 font-sdk">
                     {errorMsg === "Profile not found" ? $t("profile.profile_not_found") : $t("profile.profile_hidden")}
                 </h3>
-                <p class="text-sm dark:text-gray-400 text-gray-600">
+                <p class="text-sm text-secondary">
                     {errorMsg === "Profile not found" 
-                        ? $t("profile.profile_not_registered_desc", { username }) 
+                        ? $t("profile.profile_not_registered_desc", { username: username || "" }) 
                         : $t("profile.profile_hidden_desc")}
                 </p>
                 <Button variant="yellow" onClick={() => window.location.href = '/leaderboard'} className="mt-6 ">
@@ -213,7 +214,7 @@
         </div>
     {:else if profile}
         <div class="space-y-6 relative z-10" in:fade>
-            <div class="{!profile?.background ? 'bg-white dark:bg-[#383838] border border-white/10' : 'bg-white/15 border dark:bg-[#383838]/5 dark:border-[#444444]/20 border-white/20'} rounded-2xl p-6 backdrop-blur-[7px] shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div class="{!profile?.background ? 'bg-surface border border-white/10' : 'bg-white/15 border dark:bg-[#383838]/5 dark:border-[#444444]/20 border-white/20'} rounded-2xl p-6 backdrop-blur-[7px] shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
                 <div class="flex items-center gap-4">
                     <div class="relative group shrink-0 w-28 h-28">
                         <button
@@ -242,12 +243,12 @@
 
                     <div class="flex flex-col gap-1 relative min-w-0 flex-1">
                         <div class="flex items-center gap-2 flex-wrap">
-                            <h1 class="text-3xl font-bold dark:text-white text-gray-900 font-sdk leading-tight break-words [word-break:break-word] max-w-full">
+                            <h1 class="text-3xl font-bold text-primary font-sdk leading-tight break-words [word-break:break-word] max-w-full">
                                 {profile.name}
                             </h1>
                             <div class="flex items-center gap-1.5 shrink-0">
                                 <Tooltip text={$t("profile.copy_profile_link")}>
-                                    <button on:click={handleCopyProfileLink} class="w-7 h-7 rounded-lg bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 border border-black/5 dark:border-white/10 backdrop-blur-sm text-gray-500 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-all flex items-center justify-center">
+                                    <button on:click={handleCopyProfileLink} class="w-7 h-7 rounded-lg bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 border border-black/5 dark:border-white/10 backdrop-blur-sm text-secondary hover:text-gray-900 dark:hover:text-white transition-all flex items-center justify-center">
                                         {#if linkCopied}
                                             <Icon name="success" class="w-3.5 h-3.5 text-yellow-400" />
                                         {:else}
@@ -282,17 +283,17 @@
                                     alt="Roster Leader"
                                     referrerpolicy="no-referrer"
                                     class="w-12 h-12 rounded bg-white/10 border border-white/20 object-cover shrink-0"
-                                    on:error={(e) => e.target.src = '/images/operators/icons/endministrator1.png'}
+                                    on:error={(e) => { (e.currentTarget as HTMLImageElement).src = '/images/operators/icons/endministrator1.png'; }}
                                 />
                                 <div class="flex-1 min-w-0 flex flex-col gap-0.5">
                                     <div class="flex items-center gap-1.5">
-                                        <span class="text-md font-bold dark:text-white text-gray-900 font-sdk truncate">{d.info?.base?.name || "Profile"}</span>
+                                        <span class="text-md font-bold text-primary font-sdk truncate">{d.info?.base?.name || "Profile"}</span>
                                         {#if (d.info?.contract?.level || d.info?.contract?.contractLevel || d.info?.contract?.indicatorCount || d.contract?.level || d.contract?.indicatorCount || 0) > 0}
                                             <ContractLevelTag level={d.info?.contract?.level || d.info?.contract?.contractLevel || d.info?.contract?.indicatorCount || d.contract?.level || d.contract?.indicatorCount || 0} />
                                         {/if}
                                     </div>
                                     {#if !isUidHidden}
-                                        <div class="text-[10px] text-gray-500 dark:text-gray-400 font-mono truncate flex items-center gap-1">
+                                        <div class="text-[10px] text-secondary font-mono truncate flex items-center gap-1">
                                             <span>UID: {d.game_uid}</span>
                                             <Tooltip text={$t("profile.copy_uid")}>
                                                 <button 
@@ -308,13 +309,13 @@
                                             </Tooltip>
                                         </div>
                                     {/if}
-                                    <div class="bg-gray-200 text-gray-600 dark:bg-[#383838] dark:text-[#B0B0B0] px-1.5 py-0.5 rounded text-[9px] font-medium font-sans w-fit truncate">
+                                    <div class="bg-surface-hover text-gray-600 dark:text-[#B0B0B0] px-1.5 py-0.5 rounded text-[9px] font-medium font-sans w-fit truncate">
                                         {getServerLabel(d.info?.base?.serverId)}
                                     </div>
                                 </div>
                                 <div class="flex flex-col items-center justify-center shrink-0 min-w-[36px] border-l border-white/10 pl-3">
                                     <span class="bg-gray-800 text-white dark:bg-white dark:text-black font-black text-[9px] px-1 tracking-tighter uppercase leading-none mb-0.5 select-none">Lv.</span>
-                                    <span class="text-2xl font-black dark:text-white text-gray-900 font-mono leading-none">{d.info?.base?.level || 1}</span>
+                                    <span class="text-2xl font-black text-primary font-mono leading-none">{d.info?.base?.level || 1}</span>
                                 </div>
                             </div>
                         {/each}
@@ -375,7 +376,7 @@
                     </div>
                 </div>
             {:else}
-                <div class="{!profile?.background ? 'bg-white dark:bg-[#383838] border border-white/10' : 'bg-white/15 border dark:bg-[#383838]/5 dark:border-[#444444]/20 border-white/20'} rounded-2xl p-12 text-center backdrop-blur-[7px] text-gray-500 dark:text-gray-400 font-mono text-sm shadow-sm leading-relaxed" in:fade>
+                <div class="{!profile?.background ? 'bg-surface border border-white/10' : 'bg-white/15 border dark:bg-[#383838]/5 dark:border-[#444444]/20 border-white/20'} rounded-2xl p-12 text-center backdrop-blur-[7px] text-secondary font-mono text-sm shadow-sm leading-relaxed" in:fade>
                     {$t("profile.no_connected_accounts")}
                 </div>
             {/if}

@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
     import { afterNavigate, goto } from "$app/navigation";
     import { browser } from "$app/environment";
     import { t } from "$lib/i18n";
@@ -38,7 +38,7 @@
                 404
             </h1>
             <div class="w-full h-[1px] bg-gray-500/30 my-2.5 sm:hidden"></div>
-            <p class="text-xl md:text-2xl font-bold text-gray-600 dark:text-gray-300 leading-normal tracking-wide mt-1">
+            <p class="text-xl md:text-2xl font-bold text-secondary leading-normal tracking-wide mt-1">
                 Not Found
             </p>
         </div>
@@ -50,7 +50,7 @@
             href="/"
             class="w-full sm:w-auto shrink-0 flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg font-bold text-sm bg-[#FFC107] hover:bg-[#F9B90C] text-black transition-all shadow-md hover:shadow-lg no-underline cursor-pointer"
         >
-            <span>{$t("home.go_back") || "Back"}</span>
+            <span>{$t("home.go_back")}</span>
         </a>
     </div>
 </div>

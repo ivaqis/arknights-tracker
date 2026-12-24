@@ -986,7 +986,8 @@
     "copy": "Copy",
     "copied": "Copied!",
     "previous": "Previous",
-    "next": "Next"
+    "next": "Next",
+    "remove": "Remove"
   },
   "global": {
     "title": "Global Statistics",
@@ -1167,7 +1168,8 @@
     "donate": {
       "title": "Support Goyfield",
       "description": "Thank you for using Goyfield.moe! Do not expect posts from me on Boosty and Patreon, but your support will help pay for the servers and allow the project to exist."
-    }
+    },
+    "oledTheme": "OLED Theme"
   },
   "home": {
     "uiLanguages": "Interface Languages",
@@ -1621,7 +1623,9 @@
     "addAttr1": "Add Attribute 1",
     "attrAlreadySelected": "Will be farmed simultaneously:",
     "addCustomWeapon": "Add custom weapon",
-    "editCustomWeapon": "Edit custom weapon"
+    "editCustomWeapon": "Edit custom weapon",
+    "optimizerResults": "Optimization Results",
+    "suitableWeapons": "Suitable Weapons"
   },
   "equipment": {
     "item_equip_t0_parts_tundra01_body_01": "Basic Armor",

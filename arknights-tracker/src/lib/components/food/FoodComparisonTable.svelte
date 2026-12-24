@@ -385,7 +385,7 @@
 
 <table class="min-w-full border-collapse">
 
-    <thead class="bg-gray-200 dark:bg-[#424242] font-sdk font-bold text-sm text-gray-700 dark:text-[#FDFDFD] sticky top-0 z-50">
+    <thead class="bg-surface-header font-sdk font-bold text-sm text-secondary sticky top-0 z-50">
 
     <tr class="bg-inherit">
         <th
@@ -428,7 +428,7 @@
                         class="p-1.5 rounded-lg transition-colors cursor-pointer relative {
                             !$targetTypeSelector.isEmpty
                                 ? 'bg-[#F9B90C] text-black hover:bg-[#E5AA0B]'
-                                : 'text-gray-500 hover:text-black dark:text-gray-400 dark:hover:text-white hover:bg-gray-300 dark:hover:bg-[#505050]'
+                                : 'text-secondary hover:text-black dark:hover:text-white hover:bg-surface-hover'
                         }"
                         on:click={toggleTargetType}
                         title={$t("sort.filters")}
@@ -449,7 +449,7 @@
                         ></button>
 
                         <div
-                            class="z-[100] fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[calc(100vw-2rem)] max-w-[320px] sm:absolute sm:top-full sm:right-0 sm:left-auto sm:translate-x-0 sm:translate-y-0 sm:w-[320px] mt-2 dark:bg-[#383838] dark:border-[#444444] bg-[#F2F2F2] rounded-2xl shadow-2xl border border-gray-200 p-4 flex flex-col gap-3 font-sdk text-left normal-case select-none whitespace-normal"
+                            class="z-[100] fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[calc(100vw-2rem)] max-w-[320px] sm:absolute sm:top-full sm:right-0 sm:left-auto sm:translate-x-0 sm:translate-y-0 sm:w-[320px] mt-2 bg-surface rounded-2xl shadow-2xl border border-line p-4 flex flex-col gap-3 font-sdk text-left normal-case select-none whitespace-normal"
                             role="dialog"
                             aria-modal="true"
                             tabindex="-1"
@@ -495,7 +495,7 @@
                         class="p-1.5 rounded-lg transition-colors cursor-pointer relative {
                             !$condTypeSelector.isEmpty
                                 ? 'bg-[#F9B90C] text-black hover:bg-[#E5AA0B]'
-                                : 'text-gray-500 hover:text-black dark:text-gray-400 dark:hover:text-white hover:bg-gray-300 dark:hover:bg-[#505050]'
+                                : 'text-secondary hover:text-black dark:hover:text-white hover:bg-surface-hover'
                         }"
                         on:click={toggleCondType}
                         title={$t("sort.filters")}
@@ -516,7 +516,7 @@
                         ></button>
 
                         <div
-                            class="z-[100] fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[calc(100vw-2rem)] max-w-[320px] sm:absolute sm:top-full sm:right-0 sm:left-auto sm:translate-x-0 sm:translate-y-0 sm:w-[320px] mt-2 dark:bg-[#383838] dark:border-[#444444] bg-[#F2F2F2] rounded-2xl shadow-2xl border border-gray-200 p-4 flex flex-col gap-3 font-sdk text-left normal-case select-none whitespace-normal"
+                            class="z-[100] fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[calc(100vw-2rem)] max-w-[320px] sm:absolute sm:top-full sm:right-0 sm:left-auto sm:translate-x-0 sm:translate-y-0 sm:w-[320px] mt-2 bg-surface rounded-2xl shadow-2xl border border-line p-4 flex flex-col gap-3 font-sdk text-left normal-case select-none whitespace-normal"
                             role="dialog"
                             aria-modal="true"
                             tabindex="-1"
@@ -623,13 +623,13 @@
 
     </thead>
 
-    <tbody class="bg-white dark:bg-[#383838] font-sdk text-sm text-gray-700 dark:text-[#FDFDFD]">
+    <tbody class="bg-surface font-sdk text-sm text-secondary">
 
     {#each sortedItems as food}
 
         {@const tactical = food.tactical}
 
-        <tr class="odd:bg-white dark:odd:bg-[#363636] even:bg-gray-100 dark:even:bg-[#393939]">
+        <tr class="odd:bg-surface-alt even:bg-surface-input">
 
             <td class="xl:sticky left-0 z-10 bg-inherit">
                 <div class="flex flex-row items-center gap-2.5 p-0.5">
@@ -816,7 +816,7 @@
     }
 
     :global(.dark) th {
-        border-right: 1px solid #444;
+        border-right: 1px solid rgb(var(--color-border));
     }
 
     td {
@@ -825,7 +825,7 @@
     }
 
     :global(.dark) td {
-        border-right: 1px solid #444;
+        border-right: 1px solid rgb(var(--color-border));
     }
 
     td:last-child {

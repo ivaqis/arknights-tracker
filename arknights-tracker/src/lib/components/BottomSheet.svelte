@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
     export let isOpen = false;
     export let className = "";
 
@@ -7,7 +7,7 @@
     let startHeight = 50;
     let heightPercent = 50;
 
-    function handleDragStart(e) {
+    function handleDragStart(e: any) {
         if (e.cancelable) e.preventDefault();
         
         isDragging = true;
@@ -16,19 +16,19 @@
         startHeight = heightPercent;
     }
 
-    function handleTouchMove(e) {
+    function handleTouchMove(e: any) {
         if (!isDragging) return;
         const clientY = e.touches[0].clientY;
         updateHeight(clientY);
     }
 
-    function handleMouseMove(e) {
+    function handleMouseMove(e: any) {
         if (!isDragging) return;
         const clientY = e.clientY;
         updateHeight(clientY);
     }
 
-    function updateHeight(clientY) {
+    function updateHeight(clientY: number) {
         const windowHeight = window.innerHeight;
         const deltaY = startY - clientY;
         const deltaPercent = (deltaY / windowHeight) * 100;

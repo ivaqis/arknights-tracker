@@ -19,7 +19,7 @@ import type { EnemySortParams } from "$lib/stores/filters/enemies/EnemySortParam
 import type { EquipmentFilters } from "$lib/stores/filters/equipment/EquipmentFilters";
 import type { EquipmentGroupOption } from "$lib/stores/filters/equipment/EquipmentGroupField";
 import type { EquipmentSortParams } from "$lib/stores/filters/equipment/EquipmentSortParams";
-import { changelogData } from "$lib/data/versions.js";
+import { changelogData } from "$lib/data/versions";
 import type {
     AllItemsFilters,
     AllItemsGroupOption,

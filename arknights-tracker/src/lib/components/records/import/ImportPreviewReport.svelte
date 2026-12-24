@@ -1,19 +1,19 @@
-<script>
+<script lang="ts">
     import { createEventDispatcher } from "svelte";
     import { t } from "$lib/i18n";
     import Button from "$lib/components/Button.svelte";
     import Icon from "$lib/components/Icon.svelte";
 
-    export let previewReport = null;
+    export let previewReport: any = null;
     export let isLoading = false;
-    export let getBannerName = (bannerId) => bannerId;
+    export let getBannerName: (bannerId: string) => string = (bannerId) => bannerId;
 
     const dispatch = createEventDispatcher();
 </script>
 
 {#if previewReport}
     <div
-        class="mt-5 p-5 rounded-lg bg-gray-50 dark:bg-[#343434] dark:border-[#444444] border border-gray-200 animate-in fade-in slide-in-from-bottom-2"
+        class="mt-5 p-5 rounded-lg bg-surface-muted border border-line animate-in fade-in slide-in-from-bottom-2"
     >
         {#if previewReport.status === "up_to_date"}
             <div
@@ -27,7 +27,7 @@
             </div>
         {:else}
             <h3
-                class="font-bold text-lg dark:text-[#E0E0E0] text-[#21272C] mb-4 flex items-center gap-2"
+                class="font-bold text-lg text-primary mb-4 flex items-center gap-2"
             >
                 {#if isLoading}
                     <span class="relative flex h-3 w-3 mr-1">
@@ -51,12 +51,12 @@
             </h3>
 
             <div class="space-y-2 mb-3 ml-1">
-                {#each Object.entries(previewReport.addedCount || {}).filter(([_, count]) => count > 0) as [bannerId, count]}
+                {#each Object.entries(previewReport.addedCount || {}).filter(([_, count]) => Number(count) > 0) as [bannerId, count]}
                     <div
-                        class="flex justify-between dark:bg-[#373737] dark:border-[#444444] items-center bg-white p-3 rounded border border-gray-100 shadow-sm max-w-md transition-all duration-300"
+                        class="flex justify-between items-center bg-surface p-3 rounded border border-line-subtle shadow-sm max-w-md transition-all duration-300"
                     >
                         <span
-                            class="text-gray-700 dark:text-[#E0E0E0] font-medium flex items-center gap-2"
+                            class="text-primary font-medium flex items-center gap-2"
                         >
                             {getBannerName(bannerId)}
                         </span>

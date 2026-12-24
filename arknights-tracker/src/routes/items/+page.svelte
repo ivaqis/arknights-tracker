@@ -4,8 +4,8 @@
     import { ItemType } from "$lib/classes/gameData/items/ItemType";
     import { ImageVariant } from "$lib/classes/icons/ImageVariant";
     import type { Rarity } from "$lib/classes/Rarity";
-    import { changelogData } from "$lib/data/versions.js";
-    import { weapons } from "$lib/data/weapons.js";
+    import { changelogData } from "$lib/data/versions";
+    import { weapons } from "$lib/data/weapons";
     import { itemStorage } from "$lib/dataStorages/items/itemStorage";
     import type { AllItemsFilters } from "$lib/stores/filters/items/AllItemsTypes";
     import { getAllItemsFilters } from "$lib/stores/filterStore";
@@ -488,7 +488,7 @@
 
         <div class="flex items-baseline flex-wrap gap-2 md:gap-3 mb-8 font-sdk">
 
-            <h1 class="text-3xl md:text-5xl tracking-wide text-[#21272C] dark:text-[#FDFDFD]">
+            <h1 class="text-3xl md:text-5xl tracking-wide text-primary">
                 {$t("pages.items")}
             </h1>
 
@@ -543,7 +543,7 @@
 
             {#if filteredItems.length === 0}
 
-                <div class="text-center py-20 text-gray-400 italic flex flex-col items-center justify-center bg-gray-50 dark:bg-[#2C2C2C] rounded-2xl border border-dashed border-gray-200 dark:border-[#444] animate-fadeIn">
+                <div class="text-center py-20 text-gray-400 italic flex flex-col items-center justify-center bg-surface-muted rounded-2xl border border-dashed border-line animate-fadeIn">
                     {$t("systemNames.emptyPageMsg")}
                 </div>
 
@@ -555,7 +555,7 @@
 
                         <div class="flex items-center gap-2 mb-2">
 
-                            <h3 class="text-xl font-bold text-[#21272C] dark:text-[#E4E4E4] font-sdk pl-0.5">
+                            <h3 class="text-xl font-bold text-primary font-sdk pl-0.5">
                                 {group.title}
                             </h3>
 
@@ -563,7 +563,7 @@
 
                                 <Icon
                                     name="star"
-                                    class="h-5 w-5 text-[#21272C] dark:text-[#E4E4E4]"
+                                    class="h-5 w-5 text-primary"
                                 />
 
                             {/if}

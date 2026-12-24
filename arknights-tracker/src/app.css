@@ -75,22 +75,67 @@
 
 @layer base {
   :root {
-    --color-bg-base: #F0F2F4;
-    --color-bg-surface: #ffffff;
-    --color-bg-surface-hover: #f3f4f6;
-    --color-text-primary: #21272C;
-    --color-text-secondary: #6b7280;
-    --color-border: #E5E7EB;
-    --color-accent: #F9B90C;
+    --color-bg-canvas: 240 242 244;
+    --color-bg-surface: 255 255 255;
+    --color-bg-surface-alt: 255 255 255;
+    --color-bg-surface-muted: 243 244 246;
+    --color-bg-surface-deep: 249 250 251;
+    --color-bg-surface-input: 249 250 251;
+    --color-bg-surface-control: 229 231 235;
+    --color-bg-surface-header: 249 250 251;
+    --color-bg-surface-hover: 229 231 235;
+    --color-bg-track: 229 231 235;
+    --color-text-primary: 33 39 44;
+    --color-text-secondary: 107 114 128;
+    --color-text-muted: 156 163 175;
+    --color-text-subtle: 156 163 175;
+    --color-border: 229 231 235;
+    --color-border-subtle: 243 244 246;
+    --color-border-dim: 229 231 235;
+    --color-border-strong: 209 213 219;
+    --color-accent: 249 185 12;
   }
   .dark {
-    --color-bg-base: #2a2a2a;
-    --color-bg-surface: #383838;
-    --color-bg-surface-hover: #444444;
-    --color-text-primary: #FDFDFD;
-    --color-text-secondary: #B7B6B3;
-    --color-border: #444444;
-    --color-accent: #FFE145;
+    --color-bg-canvas: 42 42 42;
+    --color-bg-surface: 56 56 56;
+    --color-bg-surface-alt: 43 43 43;
+    --color-bg-surface-muted: 44 44 44;
+    --color-bg-surface-deep: 32 32 32;
+    --color-bg-surface-input: 52 52 52;
+    --color-bg-surface-control: 56 56 56;
+    --color-bg-surface-header: 56 56 56;
+    --color-bg-surface-hover: 68 68 68;
+    --color-bg-track: 44 44 44;
+    --color-text-primary: 253 253 253;
+    --color-text-secondary: 183 182 179;
+    --color-text-muted: 136 136 136;
+    --color-text-subtle: 85 85 85;
+    --color-border: 68 68 68;
+    --color-border-subtle: 68 68 68;
+    --color-border-dim: 51 51 51;
+    --color-border-strong: 68 68 68;
+    --color-accent: 255 225 69;
+  }
+  .oled {
+    --color-bg-canvas: 0 0 0;
+    --color-bg-surface: 14 14 14;
+    --color-bg-surface-alt: 0 0 0;
+    --color-bg-surface-muted: 22 22 22;
+    --color-bg-surface-deep: 0 0 0;
+    --color-bg-surface-input: 16 16 16;
+    --color-bg-surface-control: 20 20 20;
+    --color-bg-surface-header: 18 18 18;
+    --color-bg-surface-hover: 34 34 34;
+    --color-bg-track: 22 22 22;
+    --color-text-primary: 245 245 245;
+    --color-text-secondary: 168 168 168;
+    --color-text-muted: 112 112 112;
+    --color-text-subtle: 58 58 58;
+    --color-border: 34 34 34;
+    --color-border-subtle: 28 28 28;
+    --color-border-dim: 28 28 28;
+    --color-border-strong: 36 36 36;
+    --color-accent: 255 225 69;
   }
 
   * {
@@ -100,6 +145,10 @@
 
   .dark * {
     scrollbar-color: #464646 transparent;
+  }
+
+  .oled * {
+    scrollbar-color: #262626 transparent;
   }
 
   *::-webkit-scrollbar {
@@ -135,14 +184,10 @@
   }
 }
 
-:root {
-  --color-main: #21272C;
-}
-
 body {
   font-family: var(--font-locale, 'Noto Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);
-  color: var(--color-main);
-  background-color: #F9F9F9;
+  color: rgb(var(--color-text-primary));
+  background-color: rgb(var(--color-bg-canvas));
 }
 
 .font-nums {

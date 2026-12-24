@@ -77,13 +77,13 @@
     }
 </script>
 
-<div class="bg-white dark:bg-[#383838] dark:border-[#444444] rounded-xl p-5 shadow-sm border border-gray-100 h-[220px] flex flex-col z-0">
-    <div class="text-md font-bold text-gray-800 dark:text-[#FDFDFD] mb-4 flex items-center gap-0.5">
+<div class="bg-surface rounded-xl p-5 shadow-sm border border-line-subtle h-[220px] flex flex-col z-0">
+    <div class="text-md font-bold text-primary mb-4 flex items-center gap-0.5">
         {$t("global.pityDist")}
         {rarity}
         <Icon
             name="star"
-            class="w-3.5 h-3.5 text-gray-800 dark:text-[#FDFDFD]"
+            class="w-3.5 h-3.5 text-primary"
         />
     </div>
 
@@ -95,7 +95,7 @@
                 {@const height = (data.count / maxValue) * 100}
 
                 <div
-                    class="flex-1 bg-gray-100 dark:bg-[#2C2C2C] relative flex items-end rounded-t-sm h-full"
+                    class="flex-1 bg-surface-muted relative flex items-end rounded-t-sm h-full"
                 >
                     {#if data.count > 0}
                         <Tooltip class="w-full h-full flex items-end">
@@ -120,7 +120,7 @@
                 </div>
             {/each}
         {:else}
-            <div class="w-full h-full flex flex-col items-center justify-center text-gray-300 dark:text-[#666]">
+            <div class="w-full h-full flex flex-col items-center justify-center text-muted">
                 <Icon
                     name="noData"
                     class="w-8 h-8 mb-2 opacity-50"
@@ -132,7 +132,7 @@
         {/if}
     </div>
 
-    <div class="flex justify-between text-[10px] text-gray-400 dark:text-[#B7B6B3] mt-2 px-1">
+    <div class="flex justify-between text-[10px] text-muted mt-2 px-1">
         {#each displayedPities as pity}
             <span>
                 {pity}

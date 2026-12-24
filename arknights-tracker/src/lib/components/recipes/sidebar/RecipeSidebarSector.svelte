@@ -12,7 +12,7 @@
 
         <div class="flex items-center">
 
-            <span class="font-sdk text-lg text-[#21272C] dark:text-[#FDFDFD]">
+            <span class="font-sdk text-lg text-primary">
                 {title}
             </span>
 

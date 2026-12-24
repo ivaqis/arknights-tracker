@@ -1,8 +1,8 @@
-<script>
+<script lang="ts">
     import { createEventDispatcher } from "svelte";
     import { scale } from "svelte/transition";
     import { t } from "$lib/i18n";
-    import { characters } from "$lib/data/characters.js";
+    import { characters } from "$lib/data/characters";
     import { getPickRateColor } from "$lib/utils/colorUtils";
     import { isDarkMode } from "$lib/stores/theme";
 
@@ -13,14 +13,14 @@
 
     export let isOpen = false;
     export let title = "";
-    export let included = [];
-    export let excluded = [];
-    export let usageRates = {};
+    export let included: string[] = [];
+    export let excluded: string[] = [];
+    export let usageRates: Record<string, any> = {};
 
     const dispatch = createEventDispatcher();
 
-    let tempIncluded = [];
-    let tempExcluded = [];
+    let tempIncluded: string[] = [];
+    let tempExcluded: string[] = [];
     let searchQuery = "";
 
     $: if (isOpen) {
@@ -32,7 +32,7 @@
     const baseOperators = Object.values(characters)
         .filter(c => c && c.id && c.id !== "endministrator2");
 
-    function getOperatorName(op) {
+    function getOperatorName(op: any) {
         if (!op) return "";
         const key = `characters.${op.id}`;
         const trans = $t(key);
@@ -53,7 +53,7 @@
         return name.includes(q);
     });
 
-    function toggle(id) {
+    function toggle(id: string) {
         if (tempIncluded.includes(id)) {
             tempIncluded = tempIncluded.filter(x => x !== id);
             tempExcluded = [...tempExcluded, id];
@@ -81,18 +81,18 @@
 
 <Modal {isOpen} on:close={handleClose}>
     <div
-        class="relative bg-white dark:bg-[#383838] border border-gray-200 dark:border-[#444444] rounded-2xl p-6 sm:p-7 w-full max-w-2xl shadow-2xl cursor-auto max-h-[85vh] flex flex-col"
+        class="relative bg-surface border border-line rounded-2xl p-6 sm:p-7 w-full max-w-2xl shadow-2xl cursor-auto max-h-[85vh] flex flex-col"
         transition:scale={{ duration: 200, start: 0.95 }}
     >
         <button
             type="button"
             on:click={handleClose}
-            class="absolute top-4 right-4 text-gray-400 dark:text-gray-400 hover:text-gray-600 dark:hover:text-white transition-colors cursor-pointer"
+            class="absolute top-4 right-4 text-muted hover:text-gray-600 dark:hover:text-white transition-colors cursor-pointer"
         >
             <Icon name="close" class="w-6 h-6" />
         </button>
 
-        <h3 class="text-lg sm:text-xl font-bold font-sdk dark:text-[#FDFDFD] text-[#21272C] mb-4 select-text">
+        <h3 class="text-lg sm:text-xl font-bold font-sdk text-primary mb-4 select-text">
             {title}
         </h3>
 
@@ -101,11 +101,11 @@
                 type="text"
                 bind:value={searchQuery}
                 placeholder={$t("sort.search")}
-                class="w-full px-4 py-2 text-sm rounded-xl bg-gray-50 dark:bg-[#2C2C2C] border border-gray-300 dark:border-[#555] text-gray-900 dark:text-[#FDFDFD] focus:outline-none focus:ring-2 focus:ring-[#FFE145] transition-all font-sans"
+                class="w-full px-4 py-2 text-sm rounded-xl bg-surface-muted border border-line text-primary focus:outline-none focus:ring-2 focus:ring-[#FFE145] transition-all font-sans"
             />
         </div>
 
-        <div class="flex items-center justify-between gap-2 mb-3 text-xs text-gray-500 dark:text-gray-400">
+        <div class="flex items-center justify-between gap-2 mb-3 text-xs text-secondary">
             <div class="flex items-center gap-3">
                 <span class="inline-flex items-center gap-1.5">
                     <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
@@ -139,7 +139,7 @@
                         ? 'bg-emerald-500/15 border-emerald-500 text-emerald-800 dark:text-emerald-300 ring-1 ring-emerald-500'
                         : isExcluded
                             ? 'bg-red-500/15 border-red-500 text-red-700 dark:text-red-300 ring-1 ring-red-500'
-                            : 'bg-gray-100 dark:bg-[#2C2C2C] border-gray-300 dark:border-[#555] text-gray-700 dark:text-gray-300 hover:border-gray-400 dark:hover:border-white/30'}"
+                            : 'bg-surface-muted border-line text-secondary hover:border-gray-400 dark:hover:border-white/30'}"
                 >
                     <div class="w-7 h-7 rounded-full overflow-hidden bg-gradient-to-t from-[#591C00] to-[#CA774C] shrink-0">
                         <Image id={op.id} variant="operator-preview" className="scale-[1.35] w-full h-full object-cover" />
@@ -157,7 +157,7 @@
             {/each}
         </div>
 
-        <div class="flex items-center justify-end gap-3 mt-5 pt-4 border-t border-gray-200 dark:border-white/10 shrink-0">
+        <div class="flex items-center justify-end gap-3 mt-5 pt-4 border-t border-line shrink-0">
             <Button
                 variant="round"
                 color="gray"

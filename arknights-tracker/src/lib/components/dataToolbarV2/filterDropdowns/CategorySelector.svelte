@@ -1,35 +1,34 @@
-<script>
-    export let categoryList = [];
-    export let highlightedCategoryList = [];
+<script lang="ts">
+    export let categoryList: any[] = [];
+    export let highlightedCategoryList: any[] = [];
 
-    export let getLocaleFunc = (category) => category;
+    export let getLocaleFunc: (category: any) => string = (category) => String(category);
 
-    // bindable
-    export let selectedCategory;
+    export let selectedCategory: any;
 
-    function selectCategory(category) {
+    function selectCategory(category: any) {
         selectedCategory = category;
     }
 
-    $: isSelected = (category) => selectedCategory === category;
+    $: isSelected = (category: any) => selectedCategory === category;
 
-    $: isHighlighted = (category) => highlightedCategoryList.includes(category);
+    $: isHighlighted = (category: any) => highlightedCategoryList.includes(category);
 
-    $: getClasses = (category) => {
+    $: getClasses = (category: any) => {
         if (isSelected(category)) {
-            return "bg-white dark:bg-[#444] shadow-sm text-[#21272C] dark:text-white";
+            return "bg-surface-alt dark:bg-surface-hover shadow-sm text-primary";
         }
 
         if (isHighlighted(category)) {
             return "hover:bg-gray-200 dark:hover:bg-[#333] text-[#F9B90C]";
         }
 
-        return "hover:bg-gray-200 dark:hover:bg-[#333] text-gray-500 dark:text-gray-400";
+        return "hover:bg-gray-200 dark:hover:bg-[#333] text-secondary";
     };
 
 </script>
 
-<div class="flex items-center gap-1 p-1 w-fit bg-gray-100 dark:bg-[#2C2C2C] rounded-lg">
+<div class="flex items-center gap-1 p-1 w-fit bg-surface-muted rounded-lg">
 
     {#each categoryList as category}
 

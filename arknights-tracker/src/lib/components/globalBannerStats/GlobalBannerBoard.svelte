@@ -46,7 +46,7 @@
     }
 </script>
 
-<div class="relative w-full aspect-[21/9] bg-gray-200 dark:bg-[#1E1E1E] rounded-xl overflow-hidden shadow-2xl group border border-white/50 dark:border-[#444444]  transition-all">
+<div class="relative w-full aspect-[21/9] bg-surface-muted rounded-xl overflow-hidden shadow-2xl group border border-white/50 dark:border-[#444444]  transition-all">
 
     <div
         class="absolute inset-0"

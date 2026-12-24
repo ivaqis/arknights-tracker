@@ -533,7 +533,8 @@
   },
   "common": {
     "copy": "Kopiuj",
-    "copied": "Skopiowano!"
+    "copied": "Skopiowano!",
+    "remove": "Remove"
   },
   "global": {
     "title": "Globalne Statystyki",
@@ -713,7 +714,8 @@
     "donate": {
       "title": "Wesprzyj Goyfield",
       "description": "Dziękujemy za korzystanie z Goyfield.moe! Nie oczekuj moich postów na Boosty i Patreon, ale Twoje wsparcie pomoże w opłaceniu serwerów i pozwoli projektowi istnieć."
-    }
+    },
+    "oledTheme": "Motyw OLED"
   },
   "home": {
     "promocodes": "Kody promocyjne",
@@ -798,7 +800,9 @@
     "addAttr1": "Dodaj Atrybut 1",
     "addCustomWeapon": "Dodaj niestandardową broń",
     "editCustomWeapon": "Edytuj niestandardową broń",
-    "attrAlreadySelected": "Będą farmione jednocześnie:"
+    "attrAlreadySelected": "Będą farmione jednocześnie:",
+    "optimizerResults": "Optimization Results",
+    "suitableWeapons": "Suitable Weapons"
   },
   "packs": {
     "none": "Brak zestawu"

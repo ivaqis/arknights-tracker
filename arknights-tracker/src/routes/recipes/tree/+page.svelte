@@ -250,24 +250,13 @@
                 onClick={() => history.back()}
             >
 
-                <svg
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                >
-                    <path
-                        d="M15 18l-6-6 6-6"
-                    />
-                </svg>
+                <Icon name="chevronLeft" class="w-3 h-3" />
 
             </Button>
 
             <div class="flex items-baseline flex-wrap gap-2 md:gap-3 font-sdk">
 
-                <h1 class="text-3xl md:text-5xl tracking-wide text-[#21272C] dark:text-[#FDFDFD]">
+                <h1 class="text-3xl md:text-5xl tracking-wide text-primary">
                     {$t("pages.recipeTree")}
                 </h1>
 

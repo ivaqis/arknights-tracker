@@ -533,7 +533,8 @@
   },
   "common": {
     "copy": "კოპირება",
-    "copied": "დაკოპირებულია!"
+    "copied": "დაკოპირებულია!",
+    "remove": "Remove"
   },
   "global": {
     "title": "გლობალური სტატისტიკა",
@@ -713,7 +714,8 @@
     "donate": {
       "title": "Goyfield-ის მხარდაჭერა",
       "description": "მადლობას გიხდით Goyfield.moe-ს გამოყენებისთვის! ნუ ელით ჩემგან პოსტებს Boosty-სა და Patreon-ზე, მაგრამ თქვენი მხარდაჭერა დაგვეხმარება სერვერების გადახდაში და პროექტის არსებობაში."
-    }
+    },
+    "oledTheme": "OLED თემა"
   },
   "home": {
     "promocodes": "პრომოკოდები",
@@ -798,7 +800,9 @@
     "addAttr1": "ატრიბუტი 1-ის დამატება",
     "addCustomWeapon": "მორგებული იარაღის დამატება",
     "editCustomWeapon": "მორგებული იარაღის რედაქტირება",
-    "attrAlreadySelected": "ერთდროულად დაიფარმება:"
+    "attrAlreadySelected": "ერთდროულად დაიფარმება:",
+    "optimizerResults": "Optimization Results",
+    "suitableWeapons": "Suitable Weapons"
   },
   "packs": {
     "none": "ნაკრების გარეშე"

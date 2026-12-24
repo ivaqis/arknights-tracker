@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
   import { t } from "$lib/i18n";
   import { createEventDispatcher, onDestroy, tick } from "svelte";
   import { browser } from "$app/environment";
@@ -14,8 +14,8 @@
   export { className as class };
 
   let open = false;
-  let triggerEl;
-  let tooltipEl;
+  let triggerEl: HTMLElement | undefined;
+  let tooltipEl: HTMLElement | undefined;
   let top = 0;
   let left = 0;
   let arrowLeft = 50; 
@@ -58,7 +58,7 @@
     }
   }
 
-  async function show(e) {
+  async function show(e?: Event) {
     if (!browser || disabled) return; 
     if (disableOnTouch && (window.matchMedia("(pointer: coarse)").matches || window.matchMedia("(hover: none)").matches || "ontouchstart" in window)) return;
     open = true;
@@ -74,7 +74,7 @@
     window.addEventListener("resize", onScrollOrResize, { passive: true });
   }
 
-  function hide(e) {
+  function hide(e?: Event) {
     if (!browser) return;
     open = false;
     if (e) {

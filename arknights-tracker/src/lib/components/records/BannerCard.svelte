@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
   import { browser } from "$app/environment";
   import { goto } from "$app/navigation";
   import { banners } from "$lib/data/banners";
@@ -8,7 +8,7 @@
   import { recordsExcludedBanners } from "$lib/stores/filterStore";
   import { currentUiLocale, normalizeLocale } from "$lib/stores/locale";
   import { pullData } from "$lib/stores/pulls";
-  import { splitEquipmentView } from "$lib/stores/settings.js";
+  import { splitEquipmentView } from "$lib/stores/settings";
   import { formatDate } from "$lib/utils/dateUtils";
   import { clickOutside } from "$lib/actions/clickOutside";
   import { openItemModal } from "$lib/stores/itemModal";
@@ -21,8 +21,8 @@
   import Icon from "$lib/components/Icon.svelte";
   import Tooltip from "$lib/components/Tooltip.svelte";
 
-  export let bannerId;
-  export let titleKey;
+  export let bannerId: string;
+  export let titleKey: string;
 
   let selectedSubBannerId = "";
 
@@ -147,11 +147,11 @@
 
   $: aggregatedData = (() => {
     if (selectedSubBannerId === "all") {
-      let combinedPulls = [];
+      let combinedPulls: any[] = [];
       subBannerIds.forEach(id => {
         const store = $pullData[id];
         if (store && Array.isArray(store.pulls)) {
-          combinedPulls = [...combinedPulls, ...store.pulls.map(pull => ({ ...pull, cardBannerId: id }))];
+          combinedPulls = [...combinedPulls, ...store.pulls.map((pull: any) => ({ ...pull, cardBannerId: id }))];
         }
       });
       combinedPulls.sort((a, b) => {
@@ -171,8 +171,8 @@
       
       let sumPity6 = 0;
       let sumPity5 = 0;
-      let p6Counters = {};
-      let p5Counters = {};
+      const p6Counters: Record<string, number> = {};
+      const p5Counters: Record<string, number> = {};
 
       combinedPulls.forEach(p => {
         const bid = p.cardBannerId || "other";
@@ -240,7 +240,7 @@
   $: hasReceivedRateUp = stats.hasReceivedRateUp || false;
   $: billableCount = (() => {
     if (isWeaponCard || isNewPlayer) return 0;
-    return pulls.filter(p => !p.isFree).length;
+    return pulls.filter((p: any) => !p.isFree).length;
   })();
   $: spent = (billableCount * 500).toLocaleString(normalizeLocale($currentUiLocale));
   $: count6 = stats.count6 || 0;
@@ -256,21 +256,21 @@
   $: showRateUpGuarantee =
     isWeaponCard && !bannerId.includes("constant") && !hasReceivedRateUp;
   $: showWinRate = winRate.total > 0 && !isNewPlayer && bannerId !== "standard";
-  const normalize = (str) => str?.toLowerCase().replace(/[^a-z0-9]/g, "") || "";
+  const normalize = (str: any) => str?.toLowerCase().replace(/[^a-z0-9]/g, "") || "";
 
-  const itemMap = { ...characters, ...weapons };
+  const itemMap: Record<string, any> = { ...characters, ...weapons };
   const charIds = new Set(Object.values(characters).map((c) => c.id));
   const weaponIds = new Set(Object.values(weapons).map((w) => w.id));
-  const lookupMap = Object.values(itemMap).reduce((acc, item) => {
+  const lookupMap = Object.values(itemMap).reduce((acc: Record<string, any>, item: any) => {
     if (item.name) acc[normalize(item.name)] = item;
     if (item.id) acc[normalize(item.id)] = item;
     return acc;
   }, {});
 
   $: icons = pulls
-    .filter((p) => p.rarity === 6)
-    .sort((a, b) => new Date(a.time) - new Date(b.time))
-    .map((p) => {
+    .filter((p: any) => p.rarity === 6)
+    .sort((a: any, b: any) => new Date(a.time).getTime() - new Date(b.time).getTime())
+    .map((p: any) => {
       const normName = normalize(p.name);
       let itemId = normName;
       const itemData = lookupMap[normName];
@@ -306,7 +306,7 @@
     });
 
   $: currentMaxPity = isWeaponCard ? 40 : bannerId.includes("new") ? 40 : 80;
-  function getPityColor(pity) {
+  function getPityColor(pity: any) {
     const p = (pity / currentMaxPity) * 100;
     if (p <= 25) return "#5DBE5A";
     if (p <= 40) return "#3CAF38";
@@ -315,7 +315,7 @@
     return "#9A3404";
   }
 
-  function getAvgColor(val, max) {
+  function getAvgColor(val: any, max: number) {
     const num = parseFloat(val) || 0;
     const p = (num / max) * 100;
 
@@ -331,14 +331,14 @@
     goto(`/records/${targetId}`);
   }
 
-  function getBannerImage(id) {
+  function getBannerImage(id: string) {
     const b = banners.find((x) => x.id === id);
     return b ? `/images/banners/miniIcon/${b.miniIcon}` : null;
   }
 
   $: mileage = stats.mileage || { show: false, current: 0, max: 0, label: "" };
 
-  function getMileageLabel(label) {
+  function getMileageLabel(label: string) {
     if (label === "selector_6") return $t("stats.selector");
     if (label === "guaranteed_6") return $t("stats.guaranteed");
     if (label === "bonus_copy_6") return $t("stats.bonus_copy");
@@ -347,7 +347,7 @@
     return label;
   }
 
-  function getBannerMiniIcon(id) {
+  function getBannerMiniIcon(id: string) {
     const b = banners.find((x) => x.id === id);
     return b?.miniIcon || `${id}.webp`;
   }
@@ -360,7 +360,7 @@
     }
   }
 
-  function formatBannerDate(dateStr, locale) {
+  function formatBannerDate(dateStr: any, locale: string) {
     return formatDate(dateStr, { day: "2-digit", month: "2-digit", year: "2-digit" }, { locale });
   }
 
@@ -385,9 +385,9 @@
       iconId: b?.miniIcon ? b.miniIcon.replace(/\.[^/.]+$/, "") : bId,
     };
   });
-  let scrollContainer;
+  let scrollContainer: HTMLElement | undefined;
 
-  function scrollToActiveBanner(bId) {
+  function scrollToActiveBanner(bId: string) {
     if (!scrollContainer) return;
     const safeId = typeof CSS !== "undefined" && CSS.escape ? CSS.escape(bId) : bId;
     scrollHorizontalPeek(scrollContainer, `[data-banner-id="${safeId}"]`);
@@ -395,7 +395,7 @@
 </script>
 
 <div
-  class="bg-white dark:bg-[#383838] dark:border-[#444444] rounded-xl p-5 shadow-sm border border-gray-100 min-w-0 flex flex-col"
+  class="bg-surface rounded-xl p-5 shadow-sm border border-line-subtle min-w-0 flex flex-col"
 >
   {#if availableSubBanners.length > 1}
     <div
@@ -409,7 +409,7 @@
               class="group relative {bId === 'all' ? 'px-2' : ''} h-12 w-18 flex-shrink-0 rounded shadow-sm border overflow-hidden transition-all focus:outline-none flex items-center justify-center
                     {selectedSubBannerId === bId
                 ? 'ring-2 ring-[#e44e25] border-[#e44e25] bg-transparent text-[#e44e25] dark:text-[#e44e25]'
-                : 'border-gray-200 hover:ring-2 hover:ring-[#e44e25] dark:border-[#7A7A7A] opacity-60 hover:opacity-100 bg-gray-50 dark:bg-[#2e2e2e] text-[#21272C] dark:text-[#FDFDFD]'}"
+                : 'border-gray-200 hover:ring-2 hover:ring-[#e44e25] dark:border-[#7A7A7A] opacity-60 hover:opacity-100 bg-gray-50 dark:bg-[#2e2e2e] text-primary'}"
               on:click={() => {
                 selectedSubBannerId = bId;
                 scrollToActiveBanner(bId);
@@ -441,12 +441,12 @@
   <div class="flex justify-between items-start mb-2.5 pt-1 relative" use:clickOutside={() => isDropdownOpen = false}>
     <div class="w-2/3 min-w-0">
       <button
-        class="w-full text-left font-bold font-sdk text-[#21272C] dark:text-[#FDFDFD] text-xl leading-tight transition-opacity
+        class="w-full text-left font-bold font-sdk text-primary text-xl leading-tight transition-opacity
                {isWeaponCard && availableSubBanners.length > 1 ? 'hover:opacity-85 cursor-pointer' : 'cursor-default'}"
         on:click={toggleDropdown}
       >
         {#if isWeaponCard && availableSubBanners.length > 1}
-          {titleParts.start}<span class="whitespace-nowrap">{titleParts.last}<span class="inline-flex items-center align-middle ml-1.5 transition-transform duration-200 {isDropdownOpen ? 'rotate-180' : ''}"><Icon name="arrowDown" class="w-3.5 h-3.5 text-gray-700 dark:text-[#FDFDFD]" /></span></span>
+          {titleParts.start}<span class="whitespace-nowrap">{titleParts.last}<span class="inline-flex items-center align-middle ml-1.5 transition-transform duration-200 {isDropdownOpen ? 'rotate-180' : ''}"><Icon name="arrowDown" class="w-3.5 h-3.5 text-primary" /></span></span>
         {:else}
           {displayTitle}
         {/if}
@@ -466,7 +466,7 @@
         class="
           absolute left-0 top-full mt-1.5 z-50 
           w-72 shadow-xl border overflow-hidden rounded-md
-          bg-white dark:bg-[#363636] border-gray-100 dark:border-[#454545] text-[#21272C] dark:text-white
+          bg-white dark:bg-[#363636] border-gray-100 dark:border-[#454545] text-primary
         "
       >
         <ul class="max-h-60 overflow-y-auto custom-scrollbar">
@@ -486,7 +486,7 @@
                 "
               >
                 {#if option.value === "all"}
-                   <div class="w-10 h-6 rounded-sm overflow-hidden flex-shrink-0 shadow-sm border border-gray-200 dark:border-[#555] flex items-center justify-center bg-gray-50 dark:bg-[#2e2e2e] text-gray-500 dark:text-[#B7B6B3]">
+                   <div class="w-10 h-6 rounded-sm overflow-hidden flex-shrink-0 shadow-sm border border-line flex items-center justify-center bg-gray-50 dark:bg-[#2e2e2e] text-secondary">
                        <Icon name="list" class="w-3.5 h-3.5" />
                    </div>
                 {:else}
@@ -505,7 +505,7 @@
                 <div class="flex flex-col min-w-0 items-start leading-none py-0.5">
                   <span class="truncate leading-tight">{option.label}</span>
                   {#if option.subLabel}
-                    <span class="text-[11px] font-mono tracking-tight mt-0.5 opacity-60 text-gray-500 dark:text-gray-300">
+                    <span class="text-[11px] font-mono tracking-tight mt-0.5 opacity-60 text-secondary">
                       {option.subLabel}
                     </span>
                   {/if}
@@ -520,22 +520,22 @@
 
   <div class="space-y-2.5 mb-2 px-1">
     <div class="flex justify-between items-center">
-      <span class="text-gray-600 dark:text-[#E4E4E4]"
+      <span class="text-primary"
         >{$t("page.banner.total")}</span
       >
       <span
-        class="font-bold text-xl font-nums text-[#21272C] dark:text-[#FDFDFD]"
+        class="font-bold text-xl font-nums text-primary"
         >{total}</span
       >
     </div>
 
     {#if !isNewPlayer && !isWeaponCard}
       <div class="flex justify-between items-center">
-        <span class="text-gray-600 dark:text-[#E4E4E4]"
+        <span class="text-primary"
           >{$t("page.banner.spent")}</span
         >
         <span
-          class="font-bold text-gray-900 dark:text-[#FDFDFD] flex items-center gap-1 font-nums text-xl"
+          class="font-bold text-primary flex items-center gap-1 font-nums text-xl"
         >
           <Image id="item_diamond" variant="item-game" size={25} />
           {spent}
@@ -545,15 +545,15 @@
 
     {#if !isAllBannersSelected}
       <div class="flex justify-between items-center">
-        <div class="flex items-center gap-1 text-gray-600 dark:text-[#E4E4E4]">
+        <div class="flex items-center gap-1 text-primary">
           <span class="font-bold">6</span>
           <Icon name="star" class="w-4 h-4" />
           <span>{$t("page.banner.pity6")}</span>
         </div>
         <span
-          class="font-bold text-xl font-nums text-[#21272C] dark:text-[#FDFDFD]"
+          class="font-bold text-xl font-nums text-primary"
         >
-          {pity6}<span class="text-sm text-gray-400 dark:text-[#B7B6B3]"
+          {pity6}<span class="text-sm text-muted"
             >/{maxPity6}</span
           >
         </span>
@@ -561,16 +561,16 @@
 
       {#if mileage.show && !showRateUpGuarantee}
         <div class="flex justify-between items-center">
-          <div class="flex items-center gap-1 text-gray-600 dark:text-[#E4E4E4]">
+          <div class="flex items-center gap-1 text-primary">
             <span class="font-bold">6</span>
             <Icon name="star" class="w-4 h-4" />
             <span>{getMileageLabel(mileage.label)}</span>
           </div>
           <span
-            class="font-bold text-xl font-nums text-[#21272C] dark:text-[#FDFDFD]"
+            class="font-bold text-xl font-nums text-primary"
           >
             {mileage.current}<span
-              class="text-sm text-gray-400 dark:text-[#B7B6B3]"
+              class="text-sm text-muted"
               >/{mileage.max}</span
             >
           </span>
@@ -579,16 +579,16 @@
 
       {#if showRateUpGuarantee}
         <div class="flex justify-between items-center">
-          <div class="flex items-center gap-1 text-gray-600 dark:text-[#E4E4E4]">
+          <div class="flex items-center gap-1 text-primary">
             <span class="font-bold">6</span>
             <Icon name="star" class="w-4 h-4" />
             <span>{$t("page.banner.guarantee_rateup")}</span>
           </div>
           <span
-            class="font-bold text-xl font-nums text-[#21272C] dark:text-[#FDFDFD]"
+            class="font-bold text-xl font-nums text-primary"
           >
             {guaranteeProgress}<span
-              class="text-sm text-gray-400 dark:text-[#B7B6B3]"
+              class="text-sm text-muted"
               >/{maxGuaranteed}</span
             >
           </span>
@@ -596,15 +596,15 @@
       {/if}
 
       <div class="flex justify-between items-center">
-        <div class="flex items-center gap-1 text-gray-600 dark:text-[#E4E4E4]">
+        <div class="flex items-center gap-1 text-primary">
           <span class="font-bold">5</span>
           <Icon name="star" class="w-4 h-4" />
           <span>{$t("page.banner.pity5")}</span>
         </div>
         <span
-          class="font-bold text-xl font-nums text-[#21272C] dark:text-[#FDFDFD]"
+          class="font-bold text-xl font-nums text-primary"
         >
-          {pity5}<span class="text-sm text-gray-400 dark:text-[#B7B6B3]">/10</span
+          {pity5}<span class="text-sm text-muted">/10</span
           >
         </span>
       </div>
@@ -612,12 +612,12 @@
   </div>
 
   <div class="mb-2 mt-1 px-1">
-    <h4 class="font-bold text-sm mb-3 text-[#21272C] dark:text-[#FDFDFD]">
+    <h4 class="font-bold text-sm mb-3 text-primary">
       {$t("page.banner.stats")}
     </h4>
 
     <div
-      class="grid grid-cols-4 text-xs text-gray-500 dark:text-[#B7B6B3] mb-1 font-medium"
+      class="grid grid-cols-4 text-xs text-secondary mb-1 font-medium"
     >
       <div>{$t("page.banner.rarity")}</div>
       <div class="text-right">{$t("page.banner.count")}</div>
@@ -625,19 +625,19 @@
       <div class="text-right">{$t("page.banner.avg")}</div>
     </div>
 
-    <div class="border-t border-gray-50 dark:border-[#444444]">
-      <div class="grid grid-cols-4 text-sm items-center py-1.5 border-b border-gray-50 dark:border-[#444444]">
+    <div class="border-t border-line-subtle">
+      <div class="grid grid-cols-4 text-sm items-center py-1.5 border-b border-line-subtle">
         <div
-          class="font-bold text-gray-700 dark:text-[#FDFDFD] flex items-center gap-1 font-nums"
+          class="font-bold text-primary flex items-center gap-1 font-nums"
         >
           6 <Icon name="star" class="w-4 h-4" />
         </div>
         <div
-          class="text-right font-bold font-nums text-[#21272C] dark:text-[#E4E4E4]"
+          class="text-right font-bold font-nums text-primary"
         >
           {count6}
         </div>
-        <div class="text-right text-gray-600 dark:text-[#B7B6B3] font-nums">
+        <div class="text-right text-secondary font-nums">
           {percent6}%
         </div>
         <div
@@ -649,9 +649,9 @@
       </div>
 
       {#if showWinRate}
-        <div class="grid grid-cols-4 text-sm items-center py-1.5 pb-1.5 border-b border-gray-50 dark:border-[#444444]">
+        <div class="grid grid-cols-4 text-sm items-center py-1.5 pb-1.5 border-b border-line-subtle">
           <div
-            class="text-gray-600 dark:text-[#E4E4E4] text-xs pl-6 col-span-1"
+            class="text-primary text-xs pl-6 col-span-1"
           >
             {#if bannerId.includes("weap")}
               25:75
@@ -660,12 +660,12 @@
             {/if}
           </div>
           <div
-            class="text-right font-nums text-[#21272C] dark:text-[#E4E4E4] col-span-1"
+            class="text-right font-nums text-primary col-span-1"
           >
             {winRate.won}/{winRate.total}
           </div>
           <div
-            class="text-right text-gray-600 dark:text-[#B7B6B3] font-nums col-span-1"
+            class="text-right text-secondary font-nums col-span-1"
           >
             {winRate.percent}%
           </div>
@@ -676,16 +676,16 @@
 
     <div class="grid grid-cols-4 text-sm items-center py-1.5">
       <div
-        class="font-bold text-gray-700 dark:text-[#FDFDFD] flex items-center gap-1 font-nums"
+        class="font-bold text-primary flex items-center gap-1 font-nums"
       >
         5 <Icon name="star" class="w-4 h-4" />
       </div>
       <div
-        class="text-right font-bold font-nums text-[#21272C] dark:text-[#E4E4E4]"
+        class="text-right font-bold font-nums text-primary"
       >
         {count5}
       </div>
-      <div class="text-right text-gray-600 dark:text-[#B7B6B3] font-nums">
+      <div class="text-right text-secondary font-nums">
         {percent5}%
       </div>
       <div
@@ -699,7 +699,7 @@
 
   <div class="px-1">
     <h4
-      class="font-bold text-sm mb-3 text-[#21272C] dark:text-[#FDFDFD] flex items-center gap-1"
+      class="font-bold text-sm mb-3 text-primary flex items-center gap-1"
     >
       <span>
         {$t(isWeaponCard ? "page.banner.recentWeap" : "page.banner.recent")}
@@ -810,7 +810,7 @@
         {/each}
       </div>
     {:else}
-      <div class="text-sm text-gray-400 dark:text-[#787878] italic">
+      <div class="text-sm text-muted italic">
         {$t(
           isWeaponCard
             ? "page.banner.fallBackWeapons"

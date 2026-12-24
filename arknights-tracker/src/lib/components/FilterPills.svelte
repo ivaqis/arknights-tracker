@@ -74,8 +74,8 @@
                 type="button"
                 on:click={() => toggle(option.id)}
                 class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-sm font-bold transition-all border shadow-sm cursor-pointer {isSelected
-                    ? 'bg-[#21272C] text-white border-[#21272C] dark:bg-[#363636] dark:text-white dark:border-[#404040]'
-                    : 'bg-gray-400/10 text-gray-400 border-transparent hover:bg-gray-400/20 hover:text-gray-600 dark:bg-white/5 dark:text-[#787878] dark:hover:bg-white/10 dark:hover:text-[#B0B0B0]'}"
+                    ? 'pill-active bg-[#21272C] text-white border-[#21272C] dark:bg-[#363636] dark:text-white dark:border-[#404040]'
+                    : 'pill-inactive bg-gray-400/10 text-muted border-transparent hover:bg-gray-400/20 hover:text-gray-600 dark:bg-white/5 dark:hover:bg-white/10 dark:hover:text-[#B0B0B0]'}"
             >
                 {#if option.icon}
                     <Icon name={option.icon} class="w-3.5 h-3.5 shrink-0" />
@@ -90,3 +90,17 @@
         {/if}
     {/each}
 </div>
+
+<style>
+    :global(.oled) .pill-active {
+        background-color: #1c1c1c;
+        border-color: #333333;
+    }
+    :global(.oled) .pill-inactive {
+        background-color: #0e0e0e;
+        border-color: #1f1f1f;
+    }
+    :global(.oled) .pill-inactive:hover {
+        background-color: #1a1a1a;
+    }
+</style>

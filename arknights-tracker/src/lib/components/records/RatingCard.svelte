@@ -1,25 +1,25 @@
-<script>
+<script lang="ts">
     import { browser } from "$app/environment";
-    import { fetchRankingRate } from "$lib/api.js";
-    import { bannerTypes } from "$lib/data/bannerTypes.js";
+    import { fetchRankingRate } from "$lib/api/rankings/fetchRankingRate";
+    import { bannerTypes } from "$lib/data/bannerTypes";
     import { t } from "$lib/i18n";
-    import { accountStore } from "$lib/stores/accounts.js";
+    import { accountStore } from "$lib/stores/accounts";
     import { currentUiLocale, normalizeLocale } from "$lib/stores/locale";
-    import { pullData } from "$lib/stores/pulls.js";
+    import { pullData } from "$lib/stores/pulls";
     import { getWeaponCategory } from "$lib/utils/importUtils";
     import Button from "../Button.svelte";
     import Icon from "../Icon.svelte";
 
-    export let customGameUid = undefined;
+    export let customGameUid: string | undefined = undefined;
     export let isProfile = false;
     export let hideBorders = false;
     export let activeTab = "total";
     export let showTabs = true;
-    export let profileStats = undefined;
+    export let profileStats: any = undefined;
 
     const { accounts, selectedId } = accountStore;
 
-    $: currentAccount = $accounts.find(a => a.id === $selectedId);
+    $: currentAccount = $accounts.find((a: any) => a.id === $selectedId) as any;
     $: gameUid = customGameUid || currentAccount?.serverUid;
 
     const totalTab = {
@@ -137,7 +137,7 @@
         };
     })();
 
-    let serverData = null;
+    let serverData: any = null;
     let lastFetchKey = "";
 
     $: if (isProfile || profileStats !== undefined) {
@@ -153,14 +153,14 @@
         }
     }
 
-    async function loadRankings(bannerType, stats) {
+    async function loadRankings(bannerType: string, stats: any) {
         if (!browser || !stats || stats.total === 0) {
             serverData = null;
             return;
         }
         try {
             const isEvent = bannerType === "all" || ["special", "joint", "rerun", "weap-special", "weap-standard", "weapon_rerun", "weap-rerun"].includes(bannerType);
-            const params = {
+            const params: any = {
                 bannerType,
                 totalPulls: stats.total,
                 total5Pulls: Math.min(stats.count5, stats.total),
@@ -178,7 +178,7 @@
         }
     }
 
-    const parseRating = (val) => {
+    const parseRating = (val: any) => {
         if (!val) return null;
         if (typeof val === "object" && typeof val.from === "number" && typeof val.to === "number") {
             return ((val.from + val.to) / 2) * 100;
@@ -200,26 +200,26 @@
         ? (serverData.luck5050.winRate * 100).toFixed(1)
         : (serverData?.myStats?.winRate ?? (isProfile || profileStats !== undefined ? "0.0" : localStats.winRate));
 
-    const getRankValue = (rank) => {
+    const getRankValue = (rank: number | null) => {
         if (rank === null) return null;
         const val = rank > 50 ? (100 - rank) : rank;
         if (val < 1) return Math.max(val, 0.01).toFixed(2);
         return val.toFixed(0);
     };
 
-    const getComparisonValue = (rank) => {
-        if (rank === null) return null;
+    const getComparisonValue = (rank: number | null): string => {
+        if (rank === null) return "";
         const val = rank > 50 ? rank : (100 - rank);
         if (val > 99) return Math.min(val, 99.99).toFixed(2);
         return val.toFixed(0);
     };
 
-    const getRankLabel = (rank) => {
+    const getRankLabel = (rank: number | null) => {
         if (rank === null) return "page.rating.top";
         return rank > 50 ? "page.rating.top" : "page.rating.bottom";
     };
 
-    function formatVal(val) {
+    function formatVal(val: any) {
         if (val === null || val === undefined) return "0";
         const num = Number(val);
         if (isNaN(num)) return "0";
@@ -230,24 +230,24 @@
 <div
     class="rounded-xl p-6 shadow-sm h-full min-w-0 border
     {hideBorders 
-        ? 'bg-white/5 dark:bg-[#383838]/5 border-white/10 backdrop-blur-[6px]' 
-        : 'bg-white dark:bg-[#383838] dark:border-[#444444] border-gray-100'}"
+        ? 'bg-surface/5 border-white/10 backdrop-blur-[6px]' 
+        : 'bg-surface border-line-subtle'}"
 >
     <div class="flex justify-between items-center mb-4 relative z-20">
-        <h3 class="text-xl font-bold dark:text-[#FDFDFD] font-sdk text-[#21272C]">
+        <h3 class="text-xl font-bold font-sdk text-primary">
             {isProfile ? $t("profile.pulls_rating") : $t("page.rating.ratingTitle")}
         </h3>
 
         <div class="group relative flex items-center py-1 pl-4 text-gray-400/90 dark:text-[#7A7A7A]">
             <Icon
-                class="w-5 h-5 text-gray-300 hover:text-gray-400 dark:text-[#666] dark:hover:text-[#888] transition-colors cursor-default"
+                class="w-5 h-5 text-muted hover:text-gray-400 dark:hover:text-[#888] transition-colors cursor-default"
                 name="info"
             />
 
-            <div class="absolute right-0 top-full mt-1 w-[240px] p-3 bg-white dark:bg-[#252525] rounded-lg shadow-sm border border-gray-100 dark:border-[#383838] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 text-left">
+            <div class="absolute right-0 top-full mt-1 w-[240px] p-3 bg-surface rounded-lg shadow-sm border border-line-subtle opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 text-left">
 
                 <div class="mb-3">
-                    <div class="font-bold text-xs text-gray-900 dark:text-[#E0E0E0]">
+                    <div class="font-bold text-xs text-primary">
                         {$t("page.rating.info.wonTitle")}
                     </div>
                     <div class="font-mono text-[10px] text-gray-500 dark:text-[#999] my-0.5">
@@ -259,7 +259,7 @@
                 </div>
 
                 <div class="mb-3">
-                    <div class="font-bold text-xs text-gray-900 dark:text-[#E0E0E0] flex items-center gap-1">
+                    <div class="font-bold text-xs text-primary flex items-center gap-1">
                         {$t("page.rating.info.luck")} 6
                         <Icon
                             class="w-3 h-3"
@@ -275,7 +275,7 @@
                 </div>
 
                 <div class="mb-3">
-                    <div class="font-bold text-xs text-gray-900 dark:text-[#E0E0E0] flex items-center gap-1">
+                    <div class="font-bold text-xs text-primary flex items-center gap-1">
                         {$t("page.rating.info.luck")} 5
                         <Icon
                             class="w-3 h-3"
@@ -291,8 +291,8 @@
                 </div>
 
                 {#if totalUsers > 0}
-                    <div class="pt-2 mt-2 border-t border-gray-100 dark:border-[#333]">
-                        <div class="text-[10px] text-gray-400 dark:text-[#666] italic text-center">
+                    <div class="pt-2 mt-2 border-t border-line-subtle">
+                        <div class="text-[10px] text-muted italic text-center">
                             {$t("page.rating.info.basedOn", { n: totalUsers })}
                         </div>
                     </div>
@@ -305,11 +305,11 @@
     <div class="space-y-6">
 
         {#if activeTab !== 'new-player'}
-            <div class="flex justify-between items-center border-b {hideBorders ? 'border-gray-100/20 dark:border-[#444444]/30' : 'border-gray-100 dark:border-[#444444]'} pb-4 h-[72px]">
+            <div class="flex justify-between items-center border-b {hideBorders ? 'border-gray-100/20 dark:border-[#444444]/30' : 'border-line-subtle'} pb-4 h-[72px]">
                 <div class="flex flex-col justify-center">
-                    <div class="font-medium text-[#21272C] dark:text-[#FDFDFD]">{$t("page.rating.luckyTotal")}</div>
+                    <div class="font-medium text-primary">{$t("page.rating.luckyTotal")}</div>
                     {#if rankTotal !== null}
-                        <div class="text-xs text-gray-400 dark:text-[#B7B6B3] mt-1">
+                        <div class="text-xs text-muted mt-1">
                             {#if rankTotal < 50}
                                 {$t("page.rating.luckyLessThan", { n: getComparisonValue(rankTotal) })}
                             {:else}
@@ -320,15 +320,15 @@
                 </div>
                 <div class="text-right flex flex-col justify-center h-full">
                     {#if rankTotal !== null}
-                        <div class="text-2xl font-black dark:text-[#FDFDFD] text-gray-900 font-nums whitespace-nowrap">
+                        <div class="text-2xl font-black text-primary font-nums whitespace-nowrap">
                             {$t(getRankLabel(rankTotal))} {getRankValue(rankTotal)}%
                         </div>
-                        <div class="text-sm text-gray-400 dark:text-[#B7B6B3] font-semibold">
+                        <div class="text-sm text-muted font-semibold">
                             {Number(displayTotal).toLocaleString(normalizeLocale($currentUiLocale))}
                         </div>
                     {:else}
                         <div class="flex items-center gap-2 opacity-50 justify-end">
-                            <span class="text-sm font-medium text-gray-700 dark:text-[#B7B6B3]">{$t("page.rating.noData")}</span>
+                            <span class="text-sm font-medium text-secondary">{$t("page.rating.noData")}</span>
                             <Icon
                                 name="noData"
                                 class="w-4 h-4 text-[#A0A0A0]"
@@ -340,9 +340,9 @@
         {/if}
 
         {#if activeTab !== 'standard' && activeTab !== 'new-player' && activeTab !== 'joint'}
-            <div class="flex justify-between items-center border-b {hideBorders ? 'border-gray-100/20 dark:border-[#444444]/30' : 'border-gray-100 dark:border-[#444444]'} pb-4 h-[72px]">
+            <div class="flex justify-between items-center border-b {hideBorders ? 'border-gray-100/20 dark:border-[#444444]/30' : 'border-line-subtle'} pb-4 h-[72px]">
                 <div class="flex flex-col justify-center">
-                    <div class="font-medium text-[#21272C] dark:text-[#FDFDFD]">
+                    <div class="font-medium text-primary">
                         {#if activeTab.includes('weap')}
                             {$t("page.rating.lucky2575")}{:else}
                             {$t("page.rating.lucky5050")}
@@ -350,7 +350,7 @@
                     </div>
 
                     {#if rank5050 !== null}
-                        <div class="text-xs text-gray-400 dark:text-[#B7B6B3] mt-1">
+                        <div class="text-xs text-muted mt-1">
                             {#if rank5050 < 50}
                                 {$t("page.rating.luckyLessLuckierThan", { n: getComparisonValue(rank5050) })}
                             {:else}
@@ -361,15 +361,15 @@
                 </div>
                 <div class="text-right flex flex-col justify-center h-full">
                     {#if rank5050 !== null}
-                        <div class="text-2xl font-black dark:text-[#FDFDFD] text-[#21272C] font-nums whitespace-nowrap">
+                        <div class="text-2xl font-black text-primary font-nums whitespace-nowrap">
                             {$t(getRankLabel(rank5050))} {getRankValue(rank5050)}%
                         </div>
-                        <div class="text-sm text-gray-400 dark:text-[#B7B6B3] font-semibold">
+                        <div class="text-sm text-muted font-semibold">
                             {formatVal(displayWinRate)}%
                         </div>
                     {:else}
                         <div class="flex items-center gap-2 opacity-50 justify-end">
-                            <span class="text-sm font-medium text-gray-700 dark:text-[#B7B6B3]">{$t("page.rating.noData")}</span>
+                            <span class="text-sm font-medium text-secondary">{$t("page.rating.noData")}</span>
                             <Icon
                                 name="noData"
                                 class="w-4 h-4 text-[#A0A0A0]"
@@ -380,9 +380,9 @@
             </div>
         {/if}
 
-        <div class="flex justify-between items-center border-b {hideBorders ? 'border-gray-100/20 dark:border-[#444444]/30' : 'border-gray-100 dark:border-[#444444]'} pb-4 h-[72px]">
+        <div class="flex justify-between items-center border-b {hideBorders ? 'border-gray-100/20 dark:border-[#444444]/30' : 'border-line-subtle'} pb-4 h-[72px]">
             <div class="flex flex-col justify-center">
-                <div class="font-medium text-[#21272C] dark:text-[#FDFDFD] flex items-center gap-1">
+                <div class="font-medium text-primary flex items-center gap-1">
                     {$t("page.rating.lucky6")} 6
                     <Icon
                         class="w-4 h-4"
@@ -390,7 +390,7 @@
                     />
                 </div>
                 {#if rankLuck6 !== null}
-                    <div class="text-xs dark:text-[#B7B6B3] text-gray-400 mt-1">
+                    <div class="text-xs text-muted mt-1">
                         {#if rankLuck6 < 50}
                             {$t("page.rating.luckyLessLuckierThan", { n: getComparisonValue(rankLuck6) })}
                         {:else}
@@ -410,7 +410,7 @@
                     </div>
                 {:else}
                     <div class="flex items-center gap-2 opacity-50 justify-end">
-                        <span class="text-sm font-medium text-gray-700 dark:text-[#B7B6B3]">{$t("page.rating.noData")}</span>
+                        <span class="text-sm font-medium text-secondary">{$t("page.rating.noData")}</span>
                         <Icon
                             name="noData"
                             class="w-4 h-4 text-[#A0A0A0]"
@@ -420,9 +420,9 @@
             </div>
         </div>
 
-        <div class="flex justify-between items-center {showTabs ? 'border-b pb-4 h-[72px]' : ' h-[62px]'} {hideBorders ? 'border-gray-100/20 dark:border-[#444444]/30' : 'border-gray-100 dark:border-[#444444]'}">
+        <div class="flex justify-between items-center {showTabs ? 'border-b pb-4 h-[72px]' : ' h-[62px]'} {hideBorders ? 'border-gray-100/20 dark:border-[#444444]/30' : 'border-line-subtle'}">
             <div class="flex flex-col justify-center">
-                <div class="font-medium text-[#21272C] dark:text-[#FDFDFD] flex items-center gap-1">
+                <div class="font-medium text-primary flex items-center gap-1">
                     {$t("page.rating.lucky5")} 5
                     <Icon
                         class="w-4 h-4"
@@ -430,7 +430,7 @@
                     />
                 </div>
                 {#if rankLuck5 !== null}
-                    <div class="text-xs dark:text-[#B7B6B3] text-gray-400 mt-1">
+                    <div class="text-xs text-muted mt-1">
                         {#if rankLuck5 < 50}
                             {$t("page.rating.luckyLessLuckierThan", { n: getComparisonValue(rankLuck5) })}
                         {:else}
@@ -450,7 +450,7 @@
                     </div>
                 {:else}
                     <div class="flex items-center gap-2 opacity-50 justify-end">
-                        <span class="text-sm font-medium text-gray-700 dark:text-[#B7B6B3]">{$t("page.rating.noData")}</span>
+                        <span class="text-sm font-medium text-secondary">{$t("page.rating.noData")}</span>
                         <Icon
                             name="noData"
                             class="w-4 h-4 text-[#A0A0A0]"

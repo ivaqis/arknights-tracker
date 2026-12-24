@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
     import { t } from "$lib/i18n";
     import { currentLocale } from "$lib/stores/locale";
     import { fade } from "svelte/transition";
@@ -8,60 +8,60 @@
     import AscensionIcon from "$lib/components/operators/AscensionIcon.svelte";
     import { createEventDispatcher, tick } from "svelte";
     import Tooltip from "$lib/components/Tooltip.svelte";
-    import { equipment } from "$lib/data/items/equipment.js";
-    import { getImagePath } from "$lib/utils/imageUtils.js";
+    import { equipment } from "$lib/data/items/equipment";
+    import { getImagePath } from "$lib/utils/imageUtils";
     import { getRarityColor, getHexColorByElement } from "$lib/utils/colorUtils";
     import { interpolateBlackboard } from "$lib/utils/blackboardUtils";
-    import { parseRichText, hyperlinkAction } from "$lib/utils/richText.js";
-    import { addNotification } from "$lib/stores/notifications.js";
-    import { splitEquipmentView } from "$lib/stores/settings.js";
+    import { parseRichText, hyperlinkAction } from "$lib/utils/richText";
+    import { addNotification } from "$lib/stores/notifications";
+    import { splitEquipmentView } from "$lib/stores/settings";
     import { getEquipmentUrl, getWeaponUrl } from "$lib/utils/linkUtils";
-    import { getWeaponTerms as defaultGetWeaponTerms } from "$lib/utils/profileUtils.js";
+    import { getWeaponTerms as defaultGetWeaponTerms } from "$lib/utils/profileUtils";
     import { loadLocaleNamespace } from "$lib/utils/localeLoader";
 
-    let equipLocaleData = {};
-    let weaponLocaleData = {};
+    let equipLocaleData: Record<string, any> = {};
+    let weaponLocaleData: Record<string, any> = {};
 
     $: loadEquipLocale($currentLocale);
     $: loadWeaponLocale($currentLocale);
     $: curLabel = $currentLocale === 'ru' ? 'текущ.' : 'current';
 
-    async function loadEquipLocale(lang) {
+    async function loadEquipLocale(lang: string) {
         equipLocaleData = await loadLocaleNamespace("equipment", lang);
     }
 
-    async function loadWeaponLocale(lang) {
+    async function loadWeaponLocale(lang: string) {
         weaponLocaleData = await loadLocaleNamespace("weapons", lang);
     }
 
-    function tOrFallback(key, fallback) {
+    function tOrFallback(key: string, fallback: string) {
         const translated = $t(key);
         if (typeof translated === "object") return fallback;
         return translated === key ? fallback : translated;
     }
 
-    export let selectedChar;
-    export let detailedChar;
-    export let opData;
-    export let targetCharData;
-    export let elementColor;
-    export let svelteId;
-    export let talentsList;
-    export let getWeaponData;
-    export let getWeaponIcon;
-    export let getWeaponTerms = defaultGetWeaponTerms;
-    export let getStaticEquipId;
-    export let getEquipRarity;
-    export let getEquipTier;
-    export let getStatIcon;
-    export let charDetails = null;
-    export let charLocale = null;
-    export let weaponDetails = null;
+    export let selectedChar: any;
+    export let detailedChar: any;
+    export let opData: any;
+    export let targetCharData: any;
+    export let elementColor: any;
+    export let svelteId: any;
+    export let talentsList: any[];
+    export let getWeaponData: any;
+    export let getWeaponIcon: any;
+    export let getWeaponTerms: any = defaultGetWeaponTerms;
+    export let getStaticEquipId: any;
+    export let getEquipRarity: any;
+    export let getEquipTier: any;
+    export let getStatIcon: any;
+    export let charDetails: any = null;
+    export let charLocale: any = null;
+    export let weaponDetails: any = null;
     export let profileName = "";
-    export let activeAccount = null;
+    export let activeAccount: any = null;
     export let hideUid = false;
     export let accountSlot = 1;
-    export let favoriteChars = [];
+    export let favoriteChars: any[] = [];
     export let canEditFavorite = false;
 
     $: isFavorite = (() => {
@@ -101,7 +101,7 @@
         return 0;
     })();
 
-    function getEquipName(staticId, fallbackName) {
+    function getEquipName(staticId: string, fallbackName?: string) {
         if (!staticId) return fallbackName || "";
         const transKey = `equipment.${staticId}`;
         const trans = $t(transKey);
@@ -109,7 +109,7 @@
         return fallbackName || staticId;
     }
 
-    function getSkillDescription(skillKey, skillLvl) {
+    function getSkillDescription(skillKey: string, skillLvl: number) {
         const skillData = charLocale?.skills?.[skillKey] || {};
         let text = skillData.description;
         if (text && typeof text === "object") {
@@ -120,7 +120,7 @@
         }
         if (!text) {
             const skillMeta = Array.isArray(targetCharData?.skills) 
-                ? targetCharData.skills.find(s => s.key === skillKey || s.id?.includes(skillKey)) 
+                ? targetCharData.skills.find((s: any) => s.key === skillKey || s.id?.includes(skillKey)) 
                 : targetCharData?.skills?.[skillKey];
             text = skillMeta?.desc || skillMeta?.description || "";
         }
@@ -151,7 +151,7 @@
                                     (k) => k.toLowerCase() === lowerKey,
                                 );
                                 if (fk) {
-                                    foundRaw = subSkill[fk];
+                                    foundRaw = (subSkill as Record<string, any>)[fk];
                                     break;
                                 }
                             }
@@ -177,7 +177,7 @@
                 }
                 if (isNaN(num)) return match;
                 if (isNegative) num = -num;
-                let result = num;
+                let result: number | string = num;
                 if (format) {
                     if (format.includes("%"))
                         result = Math.round(num * 100) + "%";
@@ -197,7 +197,7 @@
         return text;
     }
 
-    function getGemIcon(gemData) {
+    function getGemIcon(gemData: any) {
         if (!gemData) return "";
         if (gemData.iconId) return gemData.iconId;
         const id = gemData.templateId || gemData.termId || gemData.id || gemData.itemId || "";
@@ -209,7 +209,7 @@
         return "";
     }
 
-    const DB_PROP_TO_ATTR_TYPE = {
+    const DB_PROP_TO_ATTR_TYPE: Record<string, string> = {
         "equip_attr_def": "Def",
         "equip_attr_maxhp": "MaxHp",
         "equip_attr_atk": "Atk",
@@ -233,24 +233,24 @@
         "equip_attr_spell_vulnerable": "SpellVulnerable"
     };
 
-    function matchDisplayAttr(propKey, displayAttrs) {
+    function matchDisplayAttr(propKey: string, displayAttrs: any[]) {
         if (!propKey || !displayAttrs) return null;
         const lowerProp = propKey.toLowerCase();
         
         const targetType = DB_PROP_TO_ATTR_TYPE[propKey] || DB_PROP_TO_ATTR_TYPE[lowerProp];
         if (targetType) {
-            const found = displayAttrs.find(a => a.attrType === targetType || a.attrType.toLowerCase() === targetType.toLowerCase());
+            const found = displayAttrs.find((a: any) => a.attrType === targetType || a.attrType.toLowerCase() === targetType.toLowerCase());
             if (found) return found;
         }
         
         const cleanProp = lowerProp.replace("equip_attr_", "").replace("equip_", "").replace("_increase", "").replace(/_/g, "");
-        let match = displayAttrs.find(a => {
+        let match = displayAttrs.find((a: any) => {
             const cleanAttr = a.attrType.toLowerCase().replace(/_/g, "");
             return cleanAttr === cleanProp || cleanAttr.includes(cleanProp) || cleanProp.includes(cleanAttr);
         });
         if (match) return match;
         
-        return displayAttrs.find(a => {
+        return displayAttrs.find((a: any) => {
             const cleanAttr = a.attrType.toLowerCase();
             return lowerProp.includes(cleanAttr) || cleanAttr.includes(cleanProp);
         });
@@ -261,13 +261,13 @@
     function getOperatorDataDetails() {
         if (charDetails) return charDetails;
         if (svelteId) {
-            const mod = characterDataModules[`/src/lib/data/charactersData/${svelteId}.json`];
+            const mod = characterDataModules[`/src/lib/data/charactersData/${svelteId}.json`] as any;
             return mod?.default || mod || null;
         }
         return null;
     }
 
-    function getOperatorMainStatIcon(opClass) {
+    function getOperatorMainStatIcon(opClass?: string) {
         const details = getOperatorDataDetails();
         if (details?.mainAttribute) {
             const m = details.mainAttribute.toLowerCase();
@@ -285,7 +285,7 @@
         return "circle";
     }
 
-    function resolveAttributeIcon(attrKey, defaultIcon = "circle") {
+    function resolveAttributeIcon(attrKey: string, defaultIcon = "circle") {
         if (!attrKey) return defaultIcon;
         const lower = attrKey.toLowerCase();
         if (lower === "main" || lower === "mainattr" || lower === "primary_attr_up" || lower === "primary_attr" || lower === "equip_attr_main" || lower === "equip_main") {
@@ -307,7 +307,7 @@
         return defaultIcon;
     }
 
-    function getPrimaryAttrIcon(charClass) {
+    function getPrimaryAttrIcon(charClass?: string) {
         const cls = charClass?.toLowerCase() || "";
         if (cls.includes("caster") || cls.includes("supporter")) return "int";
         if (cls.includes("specialist") || cls.includes("recon")) return "agi";
@@ -315,7 +315,7 @@
         return "str";
     }
 
-    function getEquippedPackCount(targetPack) {
+    function getEquippedPackCount(targetPack: string) {
         if (!targetPack || targetPack === "none") return 0;
         let count = 0;
         for (const key of ['bodyEquip', 'armEquip', 'firstAccessory', 'secondAccessory']) {
@@ -331,13 +331,13 @@
         return count;
     }
 
-    function getWeaponStatLabel(statKey) {
+    function getWeaponStatLabel(statKey: string) {
         if (!statKey) return "";
         const sKey = statKey.toLowerCase();
         if (sKey === "baseatk") {
             return $t("stats.baseAtk");
         }
-        const mappings = {
+        const mappings: Record<string, string> = {
             "str": "equipSkills.Str",
             "agi": "equipSkills.Agi",
             "wisd": "equipSkills.Wisd",
@@ -403,13 +403,13 @@
             .join(" ");
     }
 
-    function getPropertyLabel(propKey) {
+    function getPropertyLabel(propKey: string) {
         if (!propKey) return "Stat";
         const rawKey = propKey.replace("equip_attr_", "").replace("equip_", "");
         const lowerKey = rawKey.toLowerCase();
         
         // Exact mapping from database keys to existing i18n keys
-        const mappings = {
+        const mappings: Record<string, string> = {
             "wisd": "equipSkills.Wisd",
             "str": "equipSkills.Str",
             "agi": "equipSkills.Agi",
@@ -489,7 +489,7 @@
             .join(" ");
     }
 
-    function getWeaponStatsToRender(wpn, wpnStatic, weaponDetails, opClass) {
+    function getWeaponStatsToRender(wpn: any, wpnStatic: any, weaponDetails: any, opClass?: string) {
         if (!wpn) return [];
         let list = [];
         
@@ -576,7 +576,7 @@
         return list;
     }
 
-    function getWeaponSkillsToRender(wpn, wpnStatic, weaponDetails, opClass) {
+    function getWeaponSkillsToRender(wpn: any, wpnStatic: any, weaponDetails: any, opClass?: string) {
         if (!wpn || !wpnStatic) return [];
         const wpnId = wpnStatic.id;
         const wpnLocale = weaponLocaleData[wpnId] || {};
@@ -617,11 +617,12 @@
             if (rank < 1) rank = 1;
 
             const bbRaw = weaponDetails?.blackboard?.[skillKey];
-            const bb = {};
+            const bb: Record<string, any> = {};
             if (bbRaw) {
                 for (const [k, v] of Object.entries(bbRaw)) {
-                    const idx = Math.min(Math.max(0, rank - 1), v.length - 1);
-                    bb[k] = v[idx];
+                    const arr = v as any[];
+                    const idx = Math.min(Math.max(0, rank - 1), arr.length - 1);
+                    bb[k] = arr[idx];
                 }
             }
 
@@ -664,7 +665,7 @@
         return result;
     }
 
-    function getSkillStatLabel(skillKey, key, charLocale, lang = "en", conditionKey = null) {
+    function getSkillStatLabel(skillKey: string, key: string, charLocale: any, lang = "en", conditionKey: string | null = null) {
         const skillObj = charLocale?.skills?.[skillKey];
         if (conditionKey && skillObj?.[conditionKey]?.[key]) {
             return skillObj[conditionKey][key];
@@ -681,7 +682,7 @@
         const trans = $t(tKey);
         if (trans && trans !== tKey) return trans;
 
-        const statsKeyMap = {
+        const statsKeyMap: Record<string, string> = {
             "hp": "stats.hp",
             "atk": "stats.atk",
             "def": "stats.def",
@@ -706,7 +707,7 @@
             .join(" ");
     }
 
-    function getSkillStatsList(skillKey, skillLvl, charDetails, charLocale, lang = "en") {
+    function getSkillStatsList(skillKey: string, skillLvl: number, charDetails: any, charLocale: any, lang = "en") {
         if (!charDetails || !charDetails.skills || !charDetails.skills[skillKey]) {
             return [];
         }
@@ -718,15 +719,17 @@
         for (const [key, valObj] of Object.entries(skillValues)) {
             if (key === "elementType") continue;
 
-            if (valObj && typeof valObj === "object" && !Array.isArray(valObj) && !Array.isArray(valObj.data)) {
-                for (const [subKey, subVal] of Object.entries(valObj)) {
+            const v = valObj as any;
+            if (v && typeof v === "object" && !Array.isArray(v) && !Array.isArray(v.data)) {
+                for (const [subKey, subVal] of Object.entries(v)) {
+                    const sv = subVal as any;
                     let subData = null;
                     let subIsPercent = false;
-                    if (subVal && typeof subVal === "object" && Array.isArray(subVal.data)) {
-                        subData = subVal.data;
-                        subIsPercent = subVal.dataType === "percent";
-                    } else if (Array.isArray(subVal)) {
-                        subData = subVal;
+                    if (sv && typeof sv === "object" && Array.isArray(sv.data)) {
+                        subData = sv.data;
+                        subIsPercent = sv.dataType === "percent";
+                    } else if (Array.isArray(sv)) {
+                        subData = sv;
                     }
                     if (!subData || subData.length === 0) continue;
                     const currentIdx = Math.min(skillLvl - 1, subData.length - 1);
@@ -753,9 +756,9 @@
             let data = null;
             let isPercent = false;
 
-            if (valObj && typeof valObj === "object" && Array.isArray(valObj.data)) {
-                data = valObj.data;
-                isPercent = valObj.dataType === "percent";
+            if (v && typeof v === "object" && Array.isArray(v.data)) {
+                data = v.data;
+                isPercent = v.dataType === "percent";
             } else if (Array.isArray(valObj)) {
                 data = valObj;
             }
@@ -825,7 +828,7 @@
 
     const dispatch = createEventDispatcher();
 
-    let cardElement;
+    let cardElement: HTMLElement | undefined;
 
     async function handleSavePhoto() {
         if (!cardElement || typeof window === "undefined") return;
@@ -847,11 +850,11 @@
             imageBlob: null
         });
 
-        let tempSvg = null;
+        let tempSvg: SVGSVGElement | null = null;
         try {
             const useElements = cardElement.querySelectorAll("use");
-            const neededIds = new Set();
-            useElements.forEach(u => {
+            const neededIds = new Set<string>();
+            useElements.forEach((u: SVGUseElement) => {
                 const href = u.getAttribute("href") || u.getAttribute("xlink:href") || "";
                 if (href.startsWith("#")) {
                     neededIds.add(href.slice(1));
@@ -869,7 +872,7 @@
 
                 neededIds.forEach(id => {
                     const sym = spriteSheet.querySelector(`symbol#${CSS.escape(id)}`) || document.getElementById(id);
-                    if (sym) {
+                    if (sym && tempSvg) {
                         tempSvg.appendChild(sym.cloneNode(true));
                     }
                 });
@@ -1016,9 +1019,9 @@
                         <div class="flex flex-col gap-1.5">
                             {#each ["basicAttack", "battleSkill", "comboSkill", "ultimate"] as skillKey, idx}
                                 {@const skillMeta = (Array.isArray(targetCharData?.skills) ? targetCharData.skills[idx] : targetCharData?.skills?.[skillKey]) || charDetails?.skills?.[skillKey] || charLocale?.skills?.[skillKey] || { name: skillKey }}
-                                {@const skillTypeMap = { basicAttack: "skill_type_normal_attack", battleSkill: "skill_type_normal_skill", comboSkill: "skill_type_combo_skill", ultimate: "skill_type_ultimate_skill" }}
+                                {@const skillTypeMap: Record<string, string> = { basicAttack: "skill_type_normal_attack", battleSkill: "skill_type_normal_skill", comboSkill: "skill_type_combo_skill", ultimate: "skill_type_ultimate_skill" }}
                                 {@const skillTypeKey = skillTypeMap[skillKey]}
-                                {@const skillLvl = detailedChar?.userSkills?.[skillTypeKey]?.level || (Array.isArray(detailedChar?.skills) ? detailedChar.skills.find(s => s.type === skillTypeKey)?.level : null) || detailedChar?.userSkills?.[skillMeta?.id]?.level || detailedChar?.userSkills?.[skillKey]?.level || 1}
+                                {@const skillLvl = detailedChar?.userSkills?.[skillTypeKey]?.level || (Array.isArray(detailedChar?.skills) ? detailedChar.skills.find((s: any) => s.type === skillTypeKey)?.level : null) || detailedChar?.userSkills?.[skillMeta?.id]?.level || detailedChar?.userSkills?.[skillKey]?.level || 1}
                                 {@const skillImageId = skillKey === "basicAttack" ? (opData?.weapon || "sword") : `${svelteId}_${skillKey}`}
                                 {@const currentElement = skillMeta?.elementType || skillMeta?.property?.key?.replace("skill_property_", "") || targetCharData?.property?.key?.replace("char_property_", "") || opData?.element || "physical"}
                                 {@const currentColor = getHexColorByElement(currentElement) || "#5E5D5D"}
@@ -1212,8 +1215,9 @@
                                                         class="relative z-10 w-6 h-6 object-contain left-0.5 bottom-0.5" 
                                                         on:error={(e) => {
                                                             const fallback = wpn.gem.gemData?.icon || wpn.gem.iconUrl;
-                                                            if (fallback && e.target.src !== fallback) {
-                                                                e.target.src = fallback;
+                                                            const img = e.currentTarget as HTMLImageElement;
+                                                            if (fallback && img.src !== fallback) {
+                                                                img.src = fallback;
                                                             }
                                                         }}
                                                     />
@@ -1251,7 +1255,7 @@
                                             src={getWeaponIcon(wpn) || wpn.weaponData?.iconUrl || ''} 
                                             alt="Weapon" 
                                             class="w-full h-full object-contain pointer-events-none ml-5 mr-2"
-                                            on:error={(e) => { if (wpn.weaponData?.iconUrl && e.target.src !== wpn.weaponData.iconUrl) e.target.src = wpn.weaponData.iconUrl; }} 
+                                            on:error={(e) => { const img = e.currentTarget as HTMLImageElement; if (wpn.weaponData?.iconUrl && img.src !== wpn.weaponData.iconUrl) img.src = wpn.weaponData.iconUrl; }} 
                                         />
                                     </div>
                                 </div>
@@ -1369,13 +1373,13 @@
                                         }
                                     }
                                 } else {
-                                    const staticDefAttr = staticEquip?.displayAttr?.find(a => a.attrType.toLowerCase() === "def");
+                                    const staticDefAttr = staticEquip?.displayAttr?.find((a: any) => a.attrType.toLowerCase() === "def");
                                     if (staticDefAttr) {
                                         list.push({ attrType: "def", icon: "def", value: `+${staticDefAttr.values[tier] || staticDefAttr.values[0]}` });
                                     } else {
                                         list.push({ attrType: "def", icon: "def", value: `+${10 + tier * 5}` });
                                     }
-                                    const subProperties = (equip.equipData?.properties || []).filter(p => !p.toLowerCase().includes("def"));
+                                    const subProperties = (equip.equipData?.properties || []).filter((p: string) => !p.toLowerCase().includes("def"));
                                     for (const propKey of subProperties) {
                                         const statIcon = resolveAttributeIcon(propKey, "circle");
                                         const displayAttr = matchDisplayAttr(propKey, staticEquip?.displayAttr);
@@ -1413,7 +1417,7 @@
                                         {/if}
                                         
                                         <div class="relative w-16 h-16 flex items-center justify-center">
-                                            <img src={staticId ? getImagePath(staticId, 'equipment') : (equip.equipData?.iconUrl || '')} alt="Equip" class="w-full h-full object-contain pointer-events-none scale-125" on:error={(e) => { if (equip.equipData?.iconUrl) e.target.src = equip.equipData.iconUrl; }} />
+                                            <img src={staticId ? getImagePath(staticId, 'equipment') : (equip.equipData?.iconUrl || '')} alt="Equip" class="w-full h-full object-contain pointer-events-none scale-125" on:error={(e) => { const img = e.currentTarget as HTMLImageElement; if (equip.equipData?.iconUrl) img.src = equip.equipData.iconUrl; }} />
                                         </div>
                                         <div class="w-10 h-[4px] rounded mt-1" style="background-color: {rarityColor};"></div>
                                     </div>
@@ -1592,7 +1596,7 @@
         <button
             type="button"
             on:click={handleSavePhoto}
-            class="flex items-center justify-center px-2.5 py-1.5 rounded-xl text-xs font-bold font-sdk transition-all duration-200 cursor-pointer bg-white/5 hover:bg-white/15 dark:bg-black/30 dark:hover:bg-black/50 text-gray-700 dark:text-gray-200 hover:text-black dark:hover:text-white border border-gray-200/40 dark:border-white/10 active:scale-95 shadow-sm"
+            class="flex items-center justify-center px-2.5 py-1.5 rounded-xl text-xs font-bold font-sdk transition-all duration-200 cursor-pointer bg-white/5 hover:bg-white/15 dark:bg-black/30 dark:hover:bg-black/50 text-primary hover:text-black dark:hover:text-white border border-gray-200/40 dark:border-white/10 active:scale-95 shadow-sm"
         >
             <Icon name="camera" class="w-4 h-3.5" />
         </button>
@@ -1600,7 +1604,7 @@
         <button
             type="button"
             on:click={handleShare}
-            class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold font-sdk transition-all duration-200 cursor-pointer bg-white/5 hover:bg-white/15 dark:bg-black/30 dark:hover:bg-black/50 text-gray-700 dark:text-gray-200 hover:text-black dark:hover:text-white border border-gray-200/40 dark:border-white/10 active:scale-95 shadow-sm"
+            class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold font-sdk transition-all duration-200 cursor-pointer bg-white/5 hover:bg-white/15 dark:bg-black/30 dark:hover:bg-black/50 text-primary hover:text-black dark:hover:text-white border border-gray-200/40 dark:border-white/10 active:scale-95 shadow-sm"
         >
             {#if copied}
                 <Icon name="success" class="w-3.5 h-3.5 text-[#FFE145]" />

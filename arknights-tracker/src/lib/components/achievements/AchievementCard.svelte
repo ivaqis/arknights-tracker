@@ -158,7 +158,7 @@
 
 <div
     id={achievement.id}
-    class="relative border rounded-xl px-3 md:px-3.5 py-3.5 flex flex-col justify-between overflow-hidden transition-all duration-200 bg-transparent {isHighlighted ? 'border-[#FFE145] ring-2 ring-[#FFE145]' : 'border-gray-300 dark:border-[#444444]'}"
+    class="relative border rounded-xl px-3 md:px-3.5 py-3.5 flex flex-col justify-between overflow-hidden transition-all duration-200 bg-transparent {isHighlighted ? 'border-[#FFE145] ring-2 ring-[#FFE145]' : 'border-line-strong'}"
 >
     {#if isCompleted}
         <div
@@ -235,7 +235,7 @@
 
         <div class="flex-1 min-w-0 w-full">
             <div class="flex flex-wrap items-center gap-2 {computedIsNew ? 'pr-12' : ''}">
-                <h4 class="text-[#21272C] dark:text-white md:text-lg font-bold leading-tight">
+                <h4 class="text-primary md:text-lg font-bold leading-tight">
                     {localeData?.name || achievement.id}
                 </h4>
 
@@ -274,7 +274,7 @@
                             <span
                                 class="text-xs md:text-sm leading-snug break-words flex-1 transition-colors {isLevelDone
                                     ? 'text-gray-400 dark:text-gray-200'
-                                    : 'text-gray-500 dark:text-gray-400'}"
+                                    : 'text-secondary'}"
                             >
                                 {@html formatAchievementDesc(localeData?.levels?.[lvl]?.desc || '', achievement.levelInfos?.[lvl]?.conditions)}
                             </span>
@@ -304,7 +304,7 @@
                             <span
                                 class="text-xs md:text-sm leading-snug break-words flex-1 transition-colors {isPlateDone
                                     ? 'text-gray-400 dark:text-gray-200'
-                                    : 'text-gray-500 dark:text-gray-400'}"
+                                    : 'text-secondary'}"
                             >
                                 {@html formatAchievementDesc(localeData?.plating?.desc || '', achievement.plateConditions)}
                             </span>
@@ -325,7 +325,7 @@
         <div class="relative z-10 flex items-center justify-end mt-1 pt-2">
             <a
                 href="/changelog?version={addedVersion}"
-                class="text-[11px] md:text-xs text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors no-underline ml-auto"
+                class="text-[11px] md:text-xs text-muted hover:text-gray-600 dark:hover:text-gray-300 transition-colors no-underline ml-auto"
             >
                 {$t('systemNames.addedInVersion', { version: addedVersion })}
             </a>

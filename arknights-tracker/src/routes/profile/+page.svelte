@@ -1,15 +1,15 @@
-<script>
+<script lang="ts">
+    import { getAvatarUrl } from "$lib/api/profile/getAvatarUrl";
     import {
         createUserProfile,
         deleteGameAccount,
-        getAvatarUrl,
         getUserProfile,
         linkUserPulls,
         syncGameAccount,
         unlinkUserPulls,
         updateUserProfile,
         uploadAvatar
-    } from "$lib/api.js";
+    } from "$lib/api/profile/profileApi";
     import Button from "$lib/components/Button.svelte";
     import Icon from "$lib/components/Icon.svelte";
     import Image from "$lib/components/Image.svelte";
@@ -28,21 +28,21 @@
     import SyncModal from "$lib/components/profile/SyncModal.svelte";
     import RatingCard from "$lib/components/records/RatingCard.svelte";
     import Tooltip from "$lib/components/Tooltip.svelte";
-    import { characters } from "$lib/data/characters.js";
+    import { characters } from "$lib/data/characters";
     import { t } from "$lib/i18n";
-    import { accountStore } from "$lib/stores/accounts.js";
-    import { login, logout, user } from "$lib/stores/cloudStore.js";
-    import { addNotification } from "$lib/stores/notifications.js";
-    import { hasProfileBackground, isPageLoading } from "$lib/stores/pageLoading.js";
-    import { getServerLabel } from "$lib/utils/profileUtils.js";
+    import { accountStore } from "$lib/stores/accounts";
+    import { login, logout, user } from "$lib/stores/cloudStore";
+    import { addNotification } from "$lib/stores/notifications";
+    import { hasProfileBackground, isPageLoading } from "$lib/stores/pageLoading";
+    import { getServerLabel } from "$lib/utils/profileUtils";
     import { onDestroy, onMount } from "svelte";
     import { fade } from "svelte/transition";
 
     const { accounts } = accountStore;
 
-    let profile = null;
+    let profile: any = null;
     let linkCopied = false;
-    let copiedUid = null;
+    let copiedUid: string | null = null;
     let loading = true;
     let needsRegistration = false;
     let syncModalOpen = false;
@@ -50,14 +50,15 @@
     let showCropModal = false;
     let showFullAvatarModal = false;
     let cropImageSrc = "";
-    let cropModal;
+    let cropModal: any;
     let isEditingName = false;
     let newProfileName = "";
     let showNameWarning = false;
-    let warningTimeout = null;
+    let warningTimeout: ReturnType<typeof setTimeout> | null = null;
 
-    function handleNameInput(e) {
-        const inputVal = e.target.value;
+    function handleNameInput(e: Event) {
+        const input = e.target as HTMLInputElement;
+        const inputVal = input.value;
         const sanitized = inputVal.replace(/[^a-zA-Z0-9_]/g, "");
         if (inputVal !== sanitized) {
             showNameWarning = true;
@@ -67,9 +68,9 @@
             }, 3000);
         }
         newProfileName = sanitized;
-        e.target.value = sanitized;
+        input.value = sanitized;
     }
-    let avatarInput;
+    let avatarInput: HTMLInputElement | undefined;
     let isPrivate = false;
     let hideLeaderboard = false;
     let hideUid = true;
@@ -141,11 +142,11 @@
         return "";
     })();
 
-    function translateBackendError(message) {
+    function translateBackendError(message: string) {
         if (!message) return "";
         const msg = message.trim();
 
-        const exactMappings = {
+        const exactMappings: Record<string, string> = {
             "Username must be between 3 and 20 characters long.": "profile.name_length_error",
             "Username can only contain English letters, numbers, and underscores.": "profile.name_invalid_error",
             "Username contains inappropriate language.": "profile.name_profanity_error",
@@ -242,20 +243,21 @@
         return bg.name.toLowerCase().includes(query) || localizedName.includes(query);
     });
 
-    async function handleSelectBackground(bgId) {
+    async function handleSelectBackground(bgId: string | null) {
+        if (!$user) return;
         try {
             const token = await $user.getIdToken();
             await updateUserProfile(token, profile.name, { backgroundId: bgId || null });
             profile.background = bgId || null;
             profile.backgroundId = bgId || null;
             addNotification("success", $t("profile.background_updated"));
-        } catch (e) {
+        } catch (e: any) {
             addNotification("error", translateBackendError(e.message));
         }
     }
 
-    async function handleSelectRecordsUid(recordsUid) {
-        if (!activeAccount) return;
+    async function handleSelectRecordsUid(recordsUid: string | null) {
+        if (!activeAccount || !$user) return;
         try {
             const token = await $user.getIdToken();
             if (recordsUid) {
@@ -290,14 +292,14 @@
             if (refreshed) {
                 profile = refreshed;
                 if (recordsUid && refreshed.details) {
-                    const refreshedAcc = refreshed.details.find(d => d.game_uid === activeAccount.game_uid);
+                    const refreshedAcc = refreshed.details.find((d: any) => d.game_uid === activeAccount.game_uid);
                     if (refreshedAcc?.pulls?.profileId && typeof window !== "undefined") {
                         localStorage.setItem(`ark_banner_public_id_${recordsUid}`, refreshedAcc.pulls.profileId);
                     }
                 }
             }
             addNotification("success", $t("profile.primary_account_updated"));
-        } catch (e) {
+        } catch (e: any) {
             console.error("[handleSelectRecordsUid] Error:", e);
             addNotification("error", translateBackendError(e.message));
         }
@@ -310,6 +312,7 @@
     }
 
     async function handleTogglePrivate() {
+        if (!$user) return;
         try {
             const token = await $user.getIdToken();
             const nextPrivateVal = !isPrivate;
@@ -318,12 +321,13 @@
             profile.is_private = nextPrivateVal ? 1 : 0;
             profile.isPrivate = nextPrivateVal;
             addNotification("success", $t("profile.privacy_settings_updated"));
-        } catch (e) {
+        } catch (e: any) {
             addNotification("error", translateBackendError(e.message));
         }
     }
 
     async function handleToggleHideLeaderboard() {
+        if (!$user) return;
         try {
             const token = await $user.getIdToken();
             const nextHideLeaderboardVal = !hideLeaderboard;
@@ -332,12 +336,13 @@
             profile.hide_leaderboard = nextHideLeaderboardVal ? 1 : 0;
             profile.hideLeaderboard = nextHideLeaderboardVal;
             addNotification("success", $t("profile.privacy_settings_updated"));
-        } catch (e) {
+        } catch (e: any) {
             addNotification("error", translateBackendError(e.message));
         }
     }
 
     async function handleToggleHideUid() {
+        if (!$user) return;
         try {
             const token = await $user.getIdToken();
             const nextHideUidVal = !hideUid;
@@ -346,13 +351,13 @@
             profile.hide_uid = nextHideUidVal ? 1 : 0;
             profile.hideUid = nextHideUidVal;
             addNotification("success", $t("profile.privacy_settings_updated"));
-        } catch (e) {
+        } catch (e: any) {
             addNotification("error", translateBackendError(e.message));
         }
     }
 
-    async function handleToggleFavoriteChar(event) {
-        if (!profile) return;
+    async function handleToggleFavoriteChar(event: CustomEvent<any>) {
+        if (!profile || !$user) return;
         const { charId, char, opData } = event.detail;
         const targetId = opData?.id || charId;
         const currentFavs = Array.isArray(profile.favoriteChars) ? [...profile.favoriteChars] : [];
@@ -378,15 +383,15 @@
             if (updated) {
                 profile = updated;
             }
-        } catch (e) {
+        } catch (e: any) {
             addNotification("error", translateBackendError(e.message));
         }
     }
 
-    let selectedGameUid = null;
+    let selectedGameUid: string | null = null;
     let favoriteGameUid = "";
 
-    function toggleFavorite(uid) {
+    function toggleFavorite(uid: string) {
         const nextFavoriteUid = favoriteGameUid === uid ? "" : uid;
         favoriteGameUid = nextFavoriteUid;
         if (typeof window !== 'undefined') {
@@ -417,11 +422,11 @@
         });
     })();
 
-    $: activeAccount = profile?.details?.find(d => d.game_uid === selectedGameUid) || sortedDetails?.[0];
+    $: activeAccount = profile?.details?.find((d: any) => d.game_uid === selectedGameUid) || sortedDetails?.[0];
 
     let localAvatar = "";
 
-    onMount(async () => {
+    onMount(() => {
         if (typeof window !== 'undefined') {
             localAvatar = localStorage.getItem("goyfield_local_avatar") || "";
             favoriteGameUid = localStorage.getItem("goyfield_favorite_game_uid") || "";
@@ -436,7 +441,7 @@
                     profile = data;
                     if (profile.details && profile.details.length > 0) {
                         const fav = favoriteGameUid;
-                        const hasFav = profile.details.some(d => d.game_uid === fav);
+                        const hasFav = profile.details.some((d: any) => d.game_uid === fav);
                         const highestLevelAcc = [...profile.details].sort((a, b) => {
                             const levelA = a.info?.base?.level ?? a.level ?? 1;
                             const levelB = b.info?.base?.level ?? b.level ?? 1;
@@ -492,6 +497,7 @@
             return;
         }
         try {
+            if (!$user) return;
             loading = true;
             const token = await $user.getIdToken();
             
@@ -519,14 +525,14 @@
                             avatar_strike: 0
                         };
                     }
-                } catch (uploadErr) {
+                } catch (uploadErr: any) {
                     console.error("Failed to upload avatar after registration:", uploadErr);
                     addNotification("error", $t("profile.profile_created_avatar_failed") + translateBackendError(uploadErr.message));
                 }
             }
             
             addNotification("success", $t("profile.profile_created"));
-        } catch (e) {
+        } catch (e: any) {
             addNotification("error", translateBackendError(e.message));
         } finally {
             loading = false;
@@ -548,6 +554,7 @@
             addNotification("error", $t("profile.name_validation_error"));
             return;
         }
+        if (!$user) return;
         try {
             const token = await $user.getIdToken();
             const data = await updateUserProfile(token, profile.name, { newUid: trimmed });
@@ -555,7 +562,7 @@
             profile.publicUid = data.name;
             isEditingName = false;
             addNotification("success", $t("profile.username_updated"));
-        } catch (e) {
+        } catch (e: any) {
             addNotification("error", translateBackendError(e.message));
         }
     }
@@ -580,7 +587,7 @@
         });
     }
 
-    function handleCopyUid(uid) {
+    function handleCopyUid(uid: string) {
         navigator.clipboard.writeText(uid).then(() => {
             copiedUid = uid;
             setTimeout(() => {
@@ -592,7 +599,7 @@
         });
     }
 
-    function getLastSyncText(updatedAt) {
+    function getLastSyncText(updatedAt: any) {
         if (!updatedAt) return "";
         const diff = Date.now() - new Date(updatedAt).getTime();
         const mins = Math.floor(diff / 60000);
@@ -605,7 +612,7 @@
     }
 
 
-    function processAndUploadImage(file) {
+    function processAndUploadImage(file: File) {
         const allowedTypes = ["image/jpeg", "image/jpg", "image/png", "image/webp", "image/avif"];
         if (!allowedTypes.includes(file.type)) {
             addNotification("error", $t("profile.image_format_error"));
@@ -621,16 +628,16 @@
                     return;
                 }
 
-                cropImageSrc = event.target.result;
+                cropImageSrc = String(event.target?.result ?? "");
                 cropModal.reset(img);
                 showCropModal = true;
             };
-            img.src = event.target.result;
+            img.src = String(event.target?.result ?? "");
         };
         reader.readAsDataURL(file);
     }
 
-    async function handleCropSave(e) {
+    async function handleCropSave(e: CustomEvent<any>) {
         const webpBase64 = e.detail;
         showCropModal = false;
 
@@ -639,6 +646,7 @@
             return;
         }
 
+        if (!$user) return;
         try {
             loading = true;
             const token = await $user.getIdToken();
@@ -667,24 +675,25 @@
                 }
                 addNotification("success", $t("profile.avatar_success"));
             }
-        } catch (err) {
+        } catch (err: any) {
             addNotification("error", translateBackendError(err.message));
         } finally {
             loading = false;
         }
     }
 
-    function handleFileChange(e) {
-        const file = e.target.files[0];
+    function handleFileChange(e: Event) {
+        const file = (e.target as HTMLInputElement).files?.[0];
         if (file) {
             processAndUploadImage(file);
         }
     }
 
-    let syncModal;
+    let syncModal: any;
 
-    async function handleSync(e) {
+    async function handleSync(e: CustomEvent<any>) {
         const { token: gameToken, server, onSuccess, onError } = e.detail;
+        if (!$user) return;
         try {
             const authToken = await $user.getIdToken();
             await syncGameAccount(authToken, gameToken, null, server, profile.name);
@@ -692,10 +701,10 @@
             if (refreshed) {
                 profile = refreshed;
                 if (profile.details && profile.details.length > 0) {
-                    const currentSelectedExists = profile.details.some(d => d.game_uid === selectedGameUid);
+                    const currentSelectedExists = profile.details.some((d: any) => d.game_uid === selectedGameUid);
                     if (!currentSelectedExists) {
                         const fav = favoriteGameUid;
-                        const hasFav = profile.details.some(d => d.game_uid === fav);
+                        const hasFav = profile.details.some((d: any) => d.game_uid === fav);
                         const highestLevelAcc = [...profile.details].sort((a, b) => {
                             const levelA = a.info?.base?.level ?? a.level ?? 1;
                             const levelB = b.info?.base?.level ?? b.level ?? 1;
@@ -708,29 +717,29 @@
             syncModalOpen = false;
             addNotification("success", $t("profile.sync_success"));
             onSuccess?.(false);
-        } catch (err) {
+        } catch (err: any) {
             addNotification("error", translateBackendError(err.message));
             onError?.(err);
         }
     }
 
     let showDeleteAccountModal = false;
-    let accountToDeleteUid = null;
+    let accountToDeleteUid: string | null = null;
 
-    function triggerDeleteAccount(gameUid) {
+    function triggerDeleteAccount(gameUid: string) {
         accountToDeleteUid = gameUid;
         showDeleteAccountModal = true;
     }
 
     async function confirmDeleteAccount() {
         showDeleteAccountModal = false;
-        if (!accountToDeleteUid) return;
+        if (!accountToDeleteUid || !$user) return;
         try {
             const token = await $user.getIdToken();
             await deleteGameAccount(token, accountToDeleteUid, profile.name);
             profile = {
                 ...profile,
-                details: profile.details.filter(d => d.game_uid !== accountToDeleteUid)
+                details: profile.details.filter((d: any) => d.game_uid !== accountToDeleteUid)
             };
             if (accountToDeleteUid === favoriteGameUid) {
                 favoriteGameUid = "";
@@ -741,7 +750,7 @@
             if (selectedGameUid === accountToDeleteUid) {
                 const fav = favoriteGameUid;
                 const remaining = profile.details;
-                const hasFav = remaining.some(d => d.game_uid === fav);
+                const hasFav = remaining.some((d: any) => d.game_uid === fav);
                 const highestLevelAcc = [...remaining].sort((a, b) => {
                     const levelA = a.info?.base?.level ?? a.level ?? 1;
                     const levelB = b.info?.base?.level ?? b.level ?? 1;
@@ -750,7 +759,7 @@
                 selectedGameUid = hasFav ? fav : (highestLevelAcc?.game_uid || null);
             }
             addNotification("success", $t("profile.unlink_success"));
-        } catch (e) {
+        } catch (e: any) {
             addNotification("error", translateBackendError(e.message));
         } finally {
             accountToDeleteUid = null;
@@ -780,15 +789,15 @@
     {:else if !$user}
         <div class="flex items-center justify-center min-h-[70vh] relative z-10" in:fade>
             <div class="bg-white dark:bg-white/5 border border-white/10 p-8 rounded-2xl max-w-lg text-center flex flex-col items-center">
-                <h2 class="text-2xl font-bold dark:text-white text-gray-900 mb-4 font-sdk">
+                <h2 class="text-2xl font-bold text-primary mb-4 font-sdk">
                     {$t("profile.sync_title")}
                 </h2>
-                <p class="text-sm dark:text-gray-400 text-gray-600 mb-6 leading-relaxed">
+                <p class="text-sm text-secondary mb-6 leading-relaxed">
                     {$t("profile.register_subtitle")}
                 </p>
                 <button
                     on:click={handleGoogleLogin}
-                    class="flex items-center gap-3 px-6 py-3 border border-gray-300 dark:border-[#444444] dark:bg-[#424242] dark:text-[#E4E4E4] rounded-lg hover:bg-gray-100 transition-all font-bold text-gray-700 bg-white"
+                    class="flex items-center gap-3 px-6 py-3 border border-line dark:bg-[#424242] rounded-lg hover:bg-gray-100 transition-all font-bold text-secondary bg-white"
                 >
                     <Icon name="google" class="w-5 h-5" />
                     {$t("profile.sync_btn")}
@@ -798,7 +807,7 @@
     {:else if needsRegistration}
         <div class="flex items-center justify-center min-h-[70vh] relative z-10" in:fade>
             <div class="bg-white dark:bg-white/5 border border-white/10 p-8 rounded-2xl w-full max-w-md flex flex-col items-center">
-                <h2 class="text-2xl font-bold dark:text-white text-gray-900 mb-6 font-sdk">
+                <h2 class="text-2xl font-bold text-primary mb-6 font-sdk">
                     {$t("profile.register_title")}
                 </h2>
                 <div class="relative group mb-6 w-28 h-28">
@@ -814,7 +823,7 @@
                         <button
                             type="button"
                             class="absolute bottom-1.5 right-1.5 w-7 h-7 bg-[#FFE145] hover:bg-[#ebd03e] text-gray-900 rounded-full flex items-center justify-center shadow-md transition-all scale-0 group-hover:scale-100 opacity-0 group-hover:opacity-100 z-10 cursor-pointer focus:scale-100 focus:opacity-100 outline-none"
-                            on:click|stopPropagation={() => avatarInput.click()}
+                            on:click|stopPropagation={() => avatarInput?.click()}
                             aria-label="Change avatar"
                         >
                             <Icon name="pen" class="w-3.5 h-3.5" />
@@ -822,8 +831,8 @@
                     {:else}
                         <button
                             type="button"
-                            class="w-full h-full rounded-xl bg-gray-100 dark:bg-white/10 border-2 border-gray-200 dark:border-white/20 hover:border-[#FFE145] transition-colors flex items-center justify-center text-gray-700 dark:text-white/50 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#FFE145]"
-                            on:click={() => avatarInput.click()}
+                            class="w-full h-full rounded-xl bg-surface-hover border-2 border-line hover:border-[#FFE145] transition-colors flex items-center justify-center text-gray-700 dark:text-white/50 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#FFE145]"
+                            on:click={() => avatarInput?.click()}
                             aria-label="Upload avatar"
                         >
                             <span class="text-4xl">+</span>
@@ -833,7 +842,7 @@
                 </div>
 
                 <div class="w-full mb-6 mt-2 relative pb-6">
-                    <label class="block text-sm dark:text-gray-400 text-gray-600 font-bold mb-2" for="reg-username">
+                    <label class="block text-sm text-secondary font-bold mb-2" for="reg-username">
                         {$t("profile.register_name")}
                     </label>
                     <input
@@ -842,7 +851,7 @@
                         value={newProfileName}
                         on:input={handleNameInput}
                         placeholder="e.g. user69"
-                        class="w-full bg-gray-100 dark:bg-white/5 border border-white/10 text-gray-700 dark:text-white rounded-lg px-4 py-3 outline-none focus:border-[#FFE145] transition-colors font-mono"
+                        class="w-full bg-surface-muted border border-white/10 text-gray-700 dark:text-white rounded-lg px-4 py-3 outline-none focus:border-[#FFE145] transition-colors font-mono"
                     />
                     {#if showNameWarning}
                         <p class="absolute text-xs text-orange-400 font-sans w-full mt-2" transition:fade>
@@ -856,7 +865,7 @@
                 </div>
 
                 <div class="w-full flex items-center justify-between mb-6 select-none">
-                    <span class="text-sm dark:text-gray-400 text-gray-400 font-bold font-sdk pr-4 select-text">
+                    <span class="text-sm text-muted font-bold font-sdk pr-4 select-text">
                         {$t("profile.settings_hide_uid")}
                     </span>
                     <!-- svelte-ignore a11y_click_events_have_key_events -->
@@ -888,7 +897,7 @@
         </div>
     {:else if profile}
         <div class="space-y-6 relative z-10" in:fade>
-            <div class="{!profile?.background ? 'bg-white dark:bg-[#383838] border border-white/10' : 'bg-white/15 border dark:bg-[#383838]/5 dark:border-[#444444]/20 border-white/20'} rounded-2xl p-6 backdrop-blur-[7px] shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div class="{!profile?.background ? 'bg-surface border border-white/10' : 'bg-white/15 border dark:bg-[#383838]/5 dark:border-[#444444]/20 border-white/20'} rounded-2xl p-6 backdrop-blur-[7px] shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
                 <div class="flex items-center gap-4">
                     <div class="relative group shrink-0 w-28 h-28">
                         <button
@@ -898,7 +907,7 @@
                                 if (localAvatar || getAvatarUrl(profile.picture)) {
                                     showFullAvatarModal = true;
                                 } else {
-                                    avatarInput.click();
+                                    avatarInput?.click();
                                 }
                             }}
                             aria-label="View avatar"
@@ -919,7 +928,7 @@
                             <button
                                 type="button"
                                 class="absolute bottom-1.5 right-1.5 w-7 h-7 bg-[#FFE145] hover:bg-[#ebd03e] text-gray-900 rounded-full flex items-center justify-center shadow-md transition-all scale-0 group-hover:scale-100 opacity-0 group-hover:opacity-100 z-10 cursor-pointer focus:scale-100 focus:opacity-100 outline-none"
-                                on:click|stopPropagation={() => avatarInput.click()}
+                                on:click|stopPropagation={() => avatarInput?.click()}
                                 aria-label="Change avatar"
                             >
                                 <Icon name="pen" class="w-3.5 h-3.5" />
@@ -935,7 +944,7 @@
                                     type="text"
                                     value={newProfileName}
                                     on:input={handleNameInput}
-                                    class="bg-gray-300/40 dark:bg-white/10 border-gray-400 dark:border-white/20 text-gray-900 dark:text-white rounded px-2 py-1 outline-none font-mono text-xl w-full min-w-0 max-w-[150px] sm:max-w-xs"
+                                    class="bg-gray-300/40 dark:bg-white/10 border-gray-400 dark:border-white/20 text-primary rounded px-2 py-1 outline-none font-mono text-xl w-full min-w-0 max-w-[150px] sm:max-w-xs"
                                     on:keydown={(e) => { if (e.key === "Enter") handleUpdateName(); else if (e.key === "Escape") handleCancelEditName(); }}
                                 />
                                 <Tooltip text={$t("settings.account.cancel")}>
@@ -962,17 +971,17 @@
                             {/if}
                         {:else}
                             <div class="flex items-center gap-2 flex-wrap">
-                                <h1 class="text-3xl font-bold dark:text-white text-gray-900 font-sdk leading-tight break-words [word-break:break-word] max-w-full">
+                                <h1 class="text-3xl font-bold text-primary font-sdk leading-tight break-words [word-break:break-word] max-w-full">
                                     {profile.name}
                                 </h1>
                                 <div class="flex items-center gap-1.5 shrink-0">
                                     <Tooltip text={$t("profile.edit_nickname")}>
-                                        <button on:click={() => { newProfileName = profile.name || ""; isEditingName = true; }} class="w-7 h-7 rounded-lg bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 border border-black/5 dark:border-white/10 backdrop-blur-sm text-gray-500 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-all flex items-center justify-center">
+                                        <button on:click={() => { newProfileName = profile.name || ""; isEditingName = true; }} class="w-7 h-7 rounded-lg bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 border border-black/5 dark:border-white/10 backdrop-blur-sm text-secondary hover:text-gray-900 dark:hover:text-white transition-all flex items-center justify-center">
                                             <Icon name="pen" class="w-4 h-4" />
                                         </button>
                                     </Tooltip>
                                     <Tooltip text={$t("profile.copy_profile_link")}>
-                                        <button on:click={handleCopyProfileLink} class="w-7 h-7 rounded-lg bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 border border-black/5 dark:border-white/10 backdrop-blur-sm text-gray-500 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-all flex items-center justify-center">
+                                        <button on:click={handleCopyProfileLink} class="w-7 h-7 rounded-lg bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 border border-black/5 dark:border-white/10 backdrop-blur-sm text-secondary hover:text-gray-900 dark:hover:text-white transition-all flex items-center justify-center">
                                             {#if linkCopied}
                                                 <Icon name="success" class="w-3.5 h-3.5 text-yellow-400" />
                                             {:else}
@@ -1033,11 +1042,11 @@
                                     alt="Roster Leader"
                                     referrerpolicy="no-referrer"
                                     class="w-12 h-12 rounded bg-white/10 border border-white/20 object-cover shrink-0"
-                                    on:error={(e) => e.target.src = '/images/operators/icons/endministrator1.png'}
+                                    on:error={(e) => { (e.currentTarget as HTMLImageElement).src = '/images/operators/icons/endministrator1.png'; }}
                                 />
                                 <div class="flex-1 min-w-0 flex flex-col gap-0.5">
                                     <div class="flex items-center gap-1.5">
-                                        <span class="text-md font-bold dark:text-white text-gray-900 font-sdk truncate">{d.info?.base?.name || "Profile"}</span>
+                                        <span class="text-md font-bold text-primary font-sdk truncate">{d.info?.base?.name || "Profile"}</span>
                                         {#if (d.info?.contract?.level || d.info?.contract?.contractLevel || d.info?.contract?.indicatorCount || d.contract?.level || d.contract?.indicatorCount || 0) > 0}
                                             <ContractLevelTag level={d.info?.contract?.level || d.info?.contract?.contractLevel || d.info?.contract?.indicatorCount || d.contract?.level || d.contract?.indicatorCount || 0} />
                                         {/if}
@@ -1057,13 +1066,13 @@
                                             </button>
                                         </Tooltip>
                                     </div>
-                                    <div class="bg-gray-200 text-gray-600 dark:bg-[#383838] dark:text-[#B0B0B0] px-1.5 py-0.5 rounded text-[9px] font-medium font-sans w-fit truncate">
+                                    <div class="bg-surface-hover text-gray-600 dark:text-[#B0B0B0] px-1.5 py-0.5 rounded text-[9px] font-medium font-sans w-fit truncate">
                                         {getServerLabel(d.info?.base?.serverId)}
                                     </div>
                                 </div>
                                 <div class="flex flex-col items-center justify-center shrink-0 min-w-[36px] border-l border-white/10 pl-3">
                                     <span class="bg-gray-800 text-white dark:bg-white dark:text-black font-black text-[9px] px-1 tracking-tighter uppercase leading-none mb-0.5 select-none">Lv.</span>
-                                    <span class="text-2xl font-black dark:text-white text-gray-900 font-mono leading-none">{d.info?.base?.level || 1}</span>
+                                    <span class="text-2xl font-black text-primary font-mono leading-none">{d.info?.base?.level || 1}</span>
                                 </div>
                             </div>
                         {/each}
@@ -1110,11 +1119,11 @@
                             {#if activeAccount?.records_uid || activeAccount?.pulls}
                                 <RatingCard customGameUid={activeAccount.records_uid} profileStats={activeAccount?.pulls} isProfile={true} hideBorders={!!profile?.background} />
                             {:else}
-                                <div class="{!profile?.background ? 'bg-white dark:bg-[#383838] border border-white/10' : 'bg-white/15 border dark:bg-[#383838]/5 dark:border-[#444444]/20 border-white/20'} rounded-xl p-5 min-w-0 flex flex-col backdrop-blur-[7px] shadow-sm">
-                                    <h2 class="text-xl font-bold text-[#21272C] dark:text-[#FDFDFD] mb-4 font-sdk border-b {!profile?.background ? 'border-gray-100 dark:border-[#444444]' : 'border-gray-100/15 dark:border-[#444444]/15'} pb-3">
+                                <div class="{!profile?.background ? 'bg-surface border border-white/10' : 'bg-white/15 border dark:bg-[#383838]/5 dark:border-[#444444]/20 border-white/20'} rounded-xl p-5 min-w-0 flex flex-col backdrop-blur-[7px] shadow-sm">
+                                    <h2 class="text-xl font-bold text-primary mb-4 font-sdk border-b {!profile?.background ? 'border-line-subtle' : 'border-line-subtle/15'} pb-3">
                                         {$t("profile.stats")}
                                     </h2>
-                                    <div class="flex flex-col items-center h-40 justify-center text-center border border-gray-100/10 dark:border-[#444444]/20 rounded-lg bg-gray-400/10 dark:bg-[#2e2e2e]/10 text-xs text-gray-500 dark:text-gray-400 px-4">
+                                    <div class="flex flex-col items-center h-40 justify-center text-center border border-gray-100/10 dark:border-[#444444]/20 rounded-lg bg-gray-400/10 dark:bg-[#2e2e2e]/10 text-xs text-secondary px-4">
                                         <Icon name="noData" class="w-8 h-8 mb-2 opacity-70" />
                                         <p class="italic text-shadow-xl">
                                             {$t("profile.bind_to_view_luck")}
@@ -1173,7 +1182,7 @@
                     </div>
                 </div>
             {:else}
-                <div class="{!profile?.background ? 'bg-white dark:bg-[#383838] border border-white/10' : 'bg-white/15 border dark:bg-[#383838]/5 dark:border-[#444444]/20 border-white/20'} rounded-2xl p-12 text-center backdrop-blur-[7px] text-gray-500 dark:text-gray-400 font-mono text-sm shadow-sm leading-relaxed" in:fade>
+                <div class="{!profile?.background ? 'bg-surface border border-white/10' : 'bg-white/15 border dark:bg-[#383838]/5 dark:border-[#444444]/20 border-white/20'} rounded-2xl p-12 text-center backdrop-blur-[7px] text-secondary font-mono text-sm shadow-sm leading-relaxed" in:fade>
                     {$t("profile.no_connected_accounts")}
                 </div>
             {/if}

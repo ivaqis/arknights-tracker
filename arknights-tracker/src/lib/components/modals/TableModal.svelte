@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
   import { createEventDispatcher } from "svelte";
   import Modal from "./Modal.svelte";
   import Icon from "../Icon.svelte";
@@ -24,10 +24,10 @@
 
 <Modal {isOpen} on:close={handleClose}>
   <div
-    class="bg-white dark:bg-[#2b2b2b] rounded-2xl w-[calc(100vw-2rem)] md:w-full {maxWidthClass} max-h-[85vh] flex flex-col shadow-2xl overflow-hidden border border-gray-200 dark:border-[#444] transition-all duration-300"
+    class="bg-surface-alt rounded-2xl w-[calc(100vw-2rem)] md:w-full {maxWidthClass} max-h-[85vh] flex flex-col shadow-2xl overflow-hidden border border-line transition-all duration-300"
   >
     <div
-      class="flex items-center justify-between px-6 py-4 bg-[#21272C] text-white dark:bg-[#2C2C2C] shrink-0 select-none border-b border-gray-200/10 dark:border-white/5"
+      class="flex items-center justify-between px-6 py-4 bg-[#21272C] text-white dark:bg-surface-muted shrink-0 select-none border-b border-gray-200/10 dark:border-line"
     >
       <h3 class="font-bold text-lg tracking-wide select-text">
         {title}
@@ -43,7 +43,7 @@
             {:else}
               <Icon name="copy" class="w-4 h-4" />
             {/if}
-            <span>{$t("common.copy") || "Copy"}</span>
+            <span>{$t("common.copy")}</span>
           </button>
         {/if}
         <button
@@ -56,7 +56,7 @@
     </div>
 
     <div
-      class="overflow-auto custom-scrollbar p-0 bg-white dark:bg-[#2b2b2b]"
+      class="overflow-auto custom-scrollbar p-0 bg-surface-alt"
     >
       <slot />
     </div>

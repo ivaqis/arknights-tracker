@@ -1,21 +1,21 @@
-<script>
+<script lang="ts">
     import TextParamBoxTemplate from "$lib/components/dataToolbarV2/paramBoxes/TextParamBoxTemplate.svelte";
     import Icon from "$lib/components/Icon.svelte";
     import { t } from "$lib/i18n";
 
-    export let styleMode;
-    export let paramId; // 0 | 1 | 2 | 3
+    export let styleMode: any;
+    export let paramId: number;
 
-    function getEssenceColor(level) {
+    function getEssenceColor(level: number) {
         if (level === 1) return "#EF4444";
         if (level === 2) return "#F97316";
         if (level === 3) return "#22C55E";
         return "";
     }
 
-    function getLabel(level) {
-        if (level === 0) return $t("stats.none") || "No Essence";
-        return `${$t("stats.essence") || "Essence"} (${level}/3)`;
+    function getLabel(level: number) {
+        if (level === 0) return $t("stats.none");
+        return `${$t("stats.essence")} (${level}/3)`;
     }
 </script>
 

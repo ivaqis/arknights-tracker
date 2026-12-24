@@ -1,5 +1,5 @@
 <script module lang="ts">
-    import { changelogData } from "$lib/data/versions.js";
+    import { changelogData } from "$lib/data/versions";
 
     const latestVersion = [...changelogData].sort((a, b) =>
         b.version.localeCompare(a.version, undefined, { numeric: true })

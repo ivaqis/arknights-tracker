@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
     import { goto } from "$app/navigation";
     import { page } from "$app/stores";
     import Button from "$lib/components/Button.svelte";
@@ -18,7 +18,7 @@
     import { currentUiLocale, normalizeLocale } from "$lib/stores/locale";
     import { pullData } from "$lib/stores/pulls";
     import { isDarkMode } from "$lib/stores/theme";
-    import { splitEquipmentView } from "$lib/stores/settings.js";
+    import { splitEquipmentView } from "$lib/stores/settings";
     import { formatDate } from "$lib/utils/dateUtils";
     import { getRarityColor, getWeaponBg } from "$lib/utils/colorUtils";
     import { openItemModal } from "$lib/stores/itemModal";
@@ -26,8 +26,8 @@
     import { PullDateHelper } from "$lib/classes/pulls/PullDateHelper";
     import { onMount } from "svelte";
 
-    $: bannerType = $page.params.type;
-    let selectedBanner = null;
+    $: bannerType = $page.params.type || "";
+    let selectedBanner: any = null;
     $: isAllWeaponCategory = bannerType === "weap-special" || bannerType === "weap-standard" || bannerType === "weapon_rerun" || bannerType === "weap-rerun";
     $: bannerData = (() => {
         if (isAllWeaponCategory) {
@@ -35,7 +35,7 @@
                 (key) => getWeaponCategory(key) === bannerType
             );
             
-            let combinedPulls = [];
+            let combinedPulls: any[] = [];
             subBannerIds.forEach(id => {
                 const store = $pullData[id];
                 if (store && Array.isArray(store.pulls)) {
@@ -43,15 +43,15 @@
                 }
             });
             
-            combinedPulls.sort((a, b) => {
+            combinedPulls.sort((a: any, b: any) => {
                 const tDiff = new Date(a.time).getTime() - new Date(b.time).getTime();
                 if (tDiff !== 0) return tDiff;
                 return (Number(a.seqId) || 0) - (Number(b.seqId) || 0);
             });
 
             const total = combinedPulls.length;
-            const pulls6 = combinedPulls.filter(p => p.rarity === 6);
-            const pulls5 = combinedPulls.filter(p => p.rarity === 5);
+            const pulls6 = combinedPulls.filter((p: any) => p.rarity === 6);
+            const pulls5 = combinedPulls.filter((p: any) => p.rarity === 5);
             
             const count6 = pulls6.length;
             const count5 = pulls5.length;
@@ -59,10 +59,10 @@
             const percent5 = total > 0 ? ((count5 / total) * 100).toFixed(2) : "0.00";
             let sumPity6 = 0;
             let sumPity5 = 0;
-            let p6Counters = {};
-            let p5Counters = {};
+            let p6Counters: Record<string, number> = {};
+            let p5Counters: Record<string, number> = {};
 
-            combinedPulls.forEach(p => {
+            combinedPulls.forEach((p: any) => {
                 const banner = getBannerForPull(p, bannerType);
                 const bid = banner ? banner.id : "other";
 
@@ -90,7 +90,7 @@
 
             let won = 0;
             let total5050 = 0;
-            pulls6.forEach(p => {
+            pulls6.forEach((p: any) => {
                 const status = p.status || p.gachaStatus;
                 if (status === "won") {
                     won++;
@@ -145,7 +145,7 @@
 
     const { accounts, selectedId } = accountStore;
 
-    $: currentAccount = $accounts.find((a) => a.id === $selectedId);
+    $: currentAccount = $accounts.find((a) => a.id === $selectedId) as any;
     $: currentServerId = currentAccount?.serverId || "3";
 
     $: isAsia = String(currentServerId) === "2";
@@ -153,7 +153,7 @@
     $: serverOffset =
         currentServerId === "2" || currentServerId === "1" ? 8 : -5;
 
-    function getBannerDates(b) {
+    function getBannerDates(b: any) {
         if (!b) return { startStr: null, endStr: null };
         const startStr =
             isAsia && b.startTimeAsia ? b.startTimeAsia : b.startTime;
@@ -161,7 +161,7 @@
         return { startStr, endStr };
     }
 
-    function parseServerDate(dateStr) {
+    function parseServerDate(dateStr: any) {
         if (!dateStr) return null;
         if (dateStr instanceof Date) return dateStr;
         if (dateStr.includes("Z") || dateStr.includes("+"))
@@ -169,13 +169,13 @@
 
         const offset = serverOffset;
         const sign = offset >= 0 ? "+" : "-";
-        const pad = (n) => String(Math.abs(n)).padStart(2, "0");
+        const pad = (n: number) => String(Math.abs(n)).padStart(2, "0");
         const isoStr = dateStr.replace(" ", "T") + `${sign}${pad(offset)}:00`;
         return new Date(isoStr);
     }
 
     onMount(() => {});
-    function getMileageLabel(label) {
+    function getMileageLabel(label: string) {
         if (label === "selector_6") return $t("stats.selector");
         if (label === "guaranteed_6") return $t("stats.guaranteed");
         if (label === "bonus_copy_6") return $t("stats.bonus_copy");
@@ -195,9 +195,9 @@
         featured5: [],
     };
 
-    const normalize = (str) => str?.toLowerCase().replace(/\s+/g, "") || "";
+    const normalize = (str: string) => str?.toLowerCase().replace(/\s+/g, "") || "";
     const itemMap = { ...characters, ...weapons };
-    const lookupMap = Object.values(itemMap).reduce((acc, item) => {
+    const lookupMap = Object.values(itemMap).reduce((acc: Record<string, any>, item: any) => {
         if (item.name) acc[normalize(item.name)] = item;
         if (item.id) acc[normalize(item.id)] = item;
         return acc;
@@ -205,7 +205,7 @@
 
     $: totalCount = stats.total || rawPulls.length || 0;
     $: billableCount = tableData
-        ? tableData.filter((p) => !p.isFree).length
+        ? tableData.filter((p: any) => !p.isFree).length
         : 0;
     $: spent = (billableCount * 500).toLocaleString(normalizeLocale($currentUiLocale));
     $: currentPity6 = stats.pity6 || 0;
@@ -238,7 +238,7 @@
         },
     ];
 
-    function getBannerForPull(pull, pageType) {
+    function getBannerForPull(pull: any, pageType: string) {
         if (!pull) return null;
 
         const rawId = pull.rawPoolId || pull.bannerId;
@@ -294,9 +294,9 @@
 
         let matches = candidates.filter((b) => {
             const dates = getBannerDates(b);
-            const start = parseServerDate(dates.startStr).getTime();
+            const start = parseServerDate(dates.startStr)?.getTime() ?? 0;
             const end = dates.endStr
-                ? parseServerDate(dates.endStr).getTime()
+                ? (parseServerDate(dates.endStr)?.getTime() ?? Infinity)
                 : Infinity;
 
             return pTime >= start && pTime <= end;
@@ -331,19 +331,19 @@
 
                 const durationA =
                     (datesA.endStr
-                        ? parseServerDate(datesA.endStr).getTime()
+                        ? (parseServerDate(datesA.endStr)?.getTime() ?? 4102444800000)
                         : 4102444800000) -
-                    parseServerDate(datesA.startStr).getTime();
+                    (parseServerDate(datesA.startStr)?.getTime() ?? 0);
                 const durationB =
                     (datesB.endStr
-                        ? parseServerDate(datesB.endStr).getTime()
+                        ? (parseServerDate(datesB.endStr)?.getTime() ?? 4102444800000)
                         : 4102444800000) -
-                    parseServerDate(datesB.startStr).getTime();
+                    (parseServerDate(datesB.startStr)?.getTime() ?? 0);
 
                 if (durationA !== durationB) return durationA - durationB;
                 return (
-                    parseServerDate(datesB.startStr) -
-                    parseServerDate(datesA.startStr)
+                    (parseServerDate(datesB.startStr)?.getTime() ?? 0) -
+                    (parseServerDate(datesA.startStr)?.getTime() ?? 0)
                 );
             });
             return matches[0];
@@ -356,21 +356,21 @@
         const pastBanners = candidates
             .filter((b) => {
                 const dates = getBannerDates(b);
-                return parseServerDate(dates.startStr).getTime() <= pTime;
+                return (parseServerDate(dates.startStr)?.getTime() ?? 0) <= pTime;
             })
             .sort((a, b) => {
                 const datesA = getBannerDates(a);
                 const datesB = getBannerDates(b);
                 return (
-                    parseServerDate(datesB.startStr) -
-                    parseServerDate(datesA.startStr)
+                    (parseServerDate(datesB.startStr)?.getTime() ?? 0) -
+                    (parseServerDate(datesA.startStr)?.getTime() ?? 0)
                 );
             });
 
         return pastBanners[0];
     }
 
-    $: getRowBackground = (rarity) => {
+    $: getRowBackground = (rarity: number) => {
         if ($isDarkMode) {
             if (rarity === 6)
                 return "linear-gradient(90deg, transparent 0%, rgba(255, 100, 0, 0.5) 100%)";
@@ -385,7 +385,7 @@
         return "transparent";
     };
 
-    function getAvgColor(val, max) {
+    function getAvgColor(val: any, max: number) {
         const num = parseFloat(val) || 0;
         const p = (num / max) * 100;
         if (p <= 35) return "#5DBE5A";
@@ -395,12 +395,12 @@
         return "#B03E09";
     }
 
-    const isFeatured = (itemName, banner, rarity) => {
+    const isFeatured = (itemName: string, banner: any, rarity: number) => {
         if (!banner) return false;
         const list = rarity === 6 ? banner.featured6 : banner.featured5;
         if (!list || !Array.isArray(list)) return false;
         const normName = normalize(itemName);
-        return list.some((f) => {
+        return list.some((f: string) => {
             const normF = normalize(f);
             return (
                 normF === normName ||
@@ -412,16 +412,16 @@
     $: tableData = (() => {
         const _ = serverOffset;
         const sorted = [...rawPulls].sort(
-            (a, b) => new Date(a.time) - new Date(b.time),
+            (a: any, b: any) => new Date(a.time).getTime() - new Date(b.time).getTime(),
         );
         let p6 = 0,
             p5 = 0;
-        let p6Counters = {};
-        let p5Counters = {};
-        let bannerCounts = {};
+        let p6Counters: Record<string, number> = {};
+        let p5Counters: Record<string, number> = {};
+        let bannerCounts: Record<string, number> = {};
 
-        let rateUpCounters = {};
-        let rateUpObtained = {};
+        let rateUpCounters: Record<string, number> = {};
+        let rateUpObtained: Record<string, boolean> = {};
 
         const isWeapon =
             bannerType.includes("weap") || bannerType.includes("wepon");
@@ -546,8 +546,8 @@
             return p;
         });
 
-        let batches = [];
-        let currentBatch = [];
+        let batches: any[][] = [];
+        let currentBatch: any[] = [];
 
         processed.forEach((p, i) => {
             const prev = processed[i - 1];
@@ -585,14 +585,14 @@
         color: getRarityColor(rarity),
     }));
 
-    let selectedBanners = [];
+    let selectedBanners: string[] = [];
     $: {
         if (bannerType) {
             selectedBanners = [];
         }
     }
 
-    function formatBannerDate(dateStr, locale) {
+    function formatBannerDate(dateStr: string, locale: string) {
         if (!dateStr) return "";
         const parsed = new Date(dateStr.replace(" ", "T"));
         if (isNaN(parsed.getTime())) return "";
@@ -614,7 +614,7 @@
     $: bannerOptions = (() => {
         const seenBanners = new Set();
         let hasOther = false;
-        rawPulls.forEach(p => {
+        rawPulls.forEach((p: any) => {
             const b = getBannerForPull(p, bannerType);
             if (b) seenBanners.add(b.id);
             else hasOther = true;
@@ -648,7 +648,7 @@
                 value: "other",
                 label: $t("systemNames.other"),
                 subLabel: "",
-                iconId: null
+                iconId: ""
             });
         }
         return opts;
@@ -671,7 +671,7 @@
         .filter((b) => b.showOnHome)
         .sort((a, b) => a.order - b.order);
 
-    function getBannerImage(id) {
+    function getBannerImage(id: string) {
         const b = banners.find((x) => x.id === id);
         if (b && b.miniIcon) {
             return `/images/banners/miniIcon/${b.miniIcon}`;
@@ -687,11 +687,11 @@
         return null;
     }
 
-    function formatDateShort(time, locale) {
+    function formatDateShort(time: any, locale: string) {
         return formatDate(time, { day: "2-digit", month: "2-digit", year: "2-digit", hour: "2-digit", minute: "2-digit" }, { locale });
     }
 
-    function formatDateFull(time, locale) {
+    function formatDateFull(time: any, locale: string) {
         return formatDate(time, { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit" }, { locale });
     }
 
@@ -725,7 +725,7 @@
         </Button>
 
         <h1
-            class="font-sdk text-[#21272C] dark:text-[#FDFDFD] flex flex-col items-start gap-0 md:flex-row md:items-center md:gap-3"
+            class="font-sdk text-primary flex flex-col items-start gap-0 md:flex-row md:items-center md:gap-3"
         >
             <span class="text-2xl md:text-5xl tracking-wide">
                 {$t("page.title")}
@@ -744,14 +744,14 @@
             class="flex mt-3 xl:mt-11 flex-col gap-6 w-full order-1 xl:order-2 min-w-0"
         >
             <div class="flex flex-wrap gap-6 items-stretch">
-                <div class="bg-white dark:bg-[#383838] dark:border-[#444444] rounded-xl shadow-sm border border-gray-100 p-5 flex-1 min-w-[315px]">
+                <div class="bg-surface rounded-xl shadow-sm border border-line-subtle p-5 flex-1 min-w-[315px]">
                     <div class="space-y-2.5">
                         <div class="flex justify-between items-center">
-                            <span class="text-gray-600 dark:text-[#E0E0E0]"
+                            <span class="text-primary"
                                 >{$t("page.banner.total")}</span
                             >
                             <span
-                                class="font-bold text-xl font-nums text-[#21272C] dark:text-[#FDFDFD]"
+                                class="font-bold text-xl font-nums text-primary"
                             >
                                 {totalCount}
                             </span>
@@ -759,10 +759,10 @@
 
                         {#if !isNewPlayer && !isWeaponType}
                             <div class="flex justify-between items-center">
-                                <span class="text-gray-600 dark:text-[#E0E0E0]">
+                                <span class="text-primary">
                                     {$t("page.banner.spent")}
                                 </span>
-                                <span class="font-bold text-gray-900 dark:text-[#FDFDFD] flex items-center gap-0.5 font-nums text-xl">
+                                <span class="font-bold text-primary flex items-center gap-0.5 font-nums text-xl">
                                     <Image
                                         id="item_diamond"
                                         variant="item-game"
@@ -775,14 +775,14 @@
 
                         {#if !isAllWeaponCategory}
                             <div class="flex justify-between items-center">
-                                <div class="flex items-center gap-1 text-gray-600 dark:text-[#E0E0E0]">
+                                <div class="flex items-center gap-1 text-primary">
                                     <span class="font-bold">6</span>
                                     <Icon name="star" class="w-4 h-4" />
                                     <span>{$t("page.banner.pity6")}</span>
                                 </div>
-                                <span class="font-bold text-xl font-nums text-[#21272C] dark:text-[#FDFDFD]">
+                                <span class="font-bold text-xl font-nums text-primary">
                                     {currentPity6}
-                                    <span class="text-sm text-gray-400 dark:text-[#787878]">
+                                    <span class="text-sm text-muted">
                                         /{maxPity6}
                                     </span>
                                 </span>
@@ -790,16 +790,16 @@
 
                             {#if mileage.show}
                                 <div class="flex justify-between items-center">
-                                    <div class="flex items-center gap-1 text-gray-600 dark:text-[#E0E0E0]">
+                                    <div class="flex items-center gap-1 text-primary">
                                         <span class="font-bold">6</span>
                                         <Icon name="star" class="w-4 h-4" />
                                         <span>
                                             {getMileageLabel(mileage.label)}
                                         </span>
                                     </div>
-                                    <span class="font-bold text-xl font-nums text-[#21272C] dark:text-[#FDFDFD]">
+                                    <span class="font-bold text-xl font-nums text-primary">
                                         {mileage.current}
-                                        <span class="text-sm text-gray-400 dark:text-[#787878]">
+                                        <span class="text-sm text-muted">
                                             /{mileage.max}
                                         </span>
                                     </span>
@@ -808,16 +808,16 @@
 
                             {#if isWeaponType && !hasReceivedRateUp}
                                 <div class="flex justify-between items-center">
-                                    <div class="flex items-center gap-1 text-gray-600 dark:text-[#E0E0E0]">
+                                    <div class="flex items-center gap-1 text-primary">
                                         <span class="font-bold">6</span>
                                         <Icon name="star" class="w-4 h-4" />
                                         <span>
                                             {$t("page.banner.guarantee_rateup")}
                                         </span>
                                     </div>
-                                    <span class="font-bold text-xl font-nums text-[#21272C] dark:text-[#FDFDFD]">
+                                    <span class="font-bold text-xl font-nums text-primary">
                                         {weaponGuaranteeProgress}
-                                        <span class="text-sm text-gray-400 dark:text-[#787878]">
+                                        <span class="text-sm text-muted">
                                             /80
                                         </span>
                                     </span>
@@ -826,17 +826,17 @@
 
                             <div class="flex justify-between items-center">
                                 <div
-                                    class="flex items-center gap-1 text-gray-600 dark:text-[#E0E0E0]"
+                                    class="flex items-center gap-1 text-primary"
                                 >
                                     <span class="font-bold">5</span>
                                     <Icon name="star" class="w-4 h-4" />
                                     <span>{$t("page.banner.pity5")}</span>
                                 </div>
                                 <span
-                                    class="font-bold text-xl font-nums text-[#21272C] dark:text-[#FDFDFD]"
+                                    class="font-bold text-xl font-nums text-primary"
                                 >
                                     {currentPity5}<span
-                                        class="text-sm text-gray-400 dark:text-[#787878]"
+                                        class="text-sm text-muted"
                                         >/10</span
                                     >
                                 </span>
@@ -846,16 +846,16 @@
                 </div>
 
                 <div
-                    class="bg-white dark:bg-[#383838] dark:border-[#444444] rounded-xl shadow-sm border border-gray-100 p-5 flex-1 min-w-[315px]"
+                    class="bg-surface rounded-xl shadow-sm border border-line-subtle p-5 flex-1 min-w-[315px]"
                 >
                     <h4
-                        class="font-bold text-sm mb-3 text-[#21272C] dark:text-[#FDFDFD]"
+                        class="font-bold text-sm mb-3 text-primary"
                     >
                         {$t("page.banner.stats")}
                     </h4>
 
                     <div
-                        class="grid grid-cols-4 text-xs text-gray-500 dark:text-[#B7B6B3] mb-1 font-medium"
+                        class="grid grid-cols-4 text-xs text-secondary mb-1 font-medium"
                     >
                         <div>{$t("page.banner.rarity")}</div>
                         <div class="text-right">{$t("page.banner.count")}</div>
@@ -865,27 +865,27 @@
                         <div class="text-right">{$t("page.banner.avg")}</div>
                     </div>
 
-                    <div class="border-t border-gray-50 dark:border-[#444444]">
+                    <div class="border-t border-line-subtle">
                         {#each statsRows as row}
                             <div
-                                class="border-b border-gray-50 dark:border-[#444444] last:border-0"
+                                class="border-b border-line-subtle last:border-0"
                             >
                                 <div
                                     class="grid grid-cols-4 text-sm items-center py-1.5"
                                 >
                                     <div
-                                        class="font-bold text-gray-700 dark:text-[#FDFDFD] flex items-center gap-1 font-nums"
+                                        class="font-bold text-primary flex items-center gap-1 font-nums"
                                     >
                                         {row.label}
                                         <Icon name="star" class="w-4 h-4" />
                                     </div>
                                     <div
-                                        class="text-right font-bold font-nums text-[#21272C] dark:text-[#E4E4E4]"
+                                        class="text-right font-bold font-nums text-primary"
                                     >
                                         {row.count}
                                     </div>
                                     <div
-                                        class="text-right text-gray-600 dark:text-[#B7B6B3] font-nums"
+                                        class="text-right text-secondary font-nums"
                                     >
                                         {row.percent}%
                                     </div>
@@ -902,10 +902,10 @@
 
                                 {#if hasRateUp && row.winRate.total > 0}
                                     <div
-                                        class="grid grid-cols-4 border-t border-gray-50 dark:border-[#444444] text-sm items-center pb-1.5 pt-1.5"
+                                        class="grid grid-cols-4 border-t border-line-subtle text-sm items-center pb-1.5 pt-1.5"
                                     >
                                         <div
-                                            class="text-gray-600 dark:text-[#E4E4E4] text-xs pl-6 col-span-1"
+                                            class="text-primary text-xs pl-6 col-span-1"
                                         >
                                             {#if isWeaponType}
                                                 25:75
@@ -914,13 +914,13 @@
                                             {/if}
                                         </div>
                                         <div
-                                            class="text-right font-nums text-[#21272C] dark:text-[#E4E4E4] col-span-1"
+                                            class="text-right font-nums text-primary col-span-1"
                                         >
                                             {row.winRate.won}/{row.winRate
                                                 .total}
                                         </div>
                                         <div
-                                            class="text-right text-gray-600 dark:text-[#B7B6B3] font-nums col-span-1"
+                                            class="text-right text-secondary font-nums col-span-1"
                                         >
                                             {row.winRate.percent}%
                                         </div>
@@ -949,7 +949,7 @@
                         <MultiSelect
                             options={bannerOptions}
                             bind:value={selectedBanners}
-                            placeholder={$t("systemNames.banners") || "Banners"}
+                            placeholder={$t("systemNames.banners")}
                             maxVisibleTags={1}
                             resetLabel={$t("sort.reset")}
                         />
@@ -957,13 +957,13 @@
                 {/if}
             </div>
             <div
-                class="w-full bg-white rounded-xl dark:border-[#444444] dark:bg-[#383838] shadow-sm border border-gray-100 overflow-hidden order-2 xl:order-1"
+                class="w-full bg-surface rounded-xl shadow-sm border border-line-subtle overflow-hidden order-2 xl:order-1"
                 style="transform: translate3d(0, 0, 0); backface-visibility: hidden; -webkit-backface-visibility: hidden;"
             >
                 <div class="overflow-x-auto w-full" style="transform: translate3d(0, 0, 0); backface-visibility: hidden; -webkit-backface-visibility: hidden;">
                     <div class="min-w-[340px] sm:min-w-[600px]">
                         <div
-                            class="records-grid px-2 sm:px-4 py-2 sm:py-3 border-b border-gray-100 bg-white dark:border-[#444444] dark:bg-[#424242] dark:text-[#FDFDFD] text-xs sm:text-sm font-bold text-gray-700 pl-4 sm:pl-6"
+                            class="records-grid px-2 sm:px-4 py-2 sm:py-3 border-b border-line-subtle bg-surface-alt dark:bg-surface-hover text-xs sm:text-sm font-bold text-primary pl-4 sm:pl-6"
                         >
                             <div class="whitespace-nowrap text-center text-[10px] sm:text-sm">
                                 {$t("systemNames.pull")}
@@ -1005,7 +1005,7 @@
                                 >
                                     <Icon name="noData" class="w-4 h-4" />
                                     <p class="text-sm">
-                                        {$t("emptyState.noData") || "No data"}
+                                        {$t("emptyState.noData")}
                                     </p>
                                 </div>
                             {:else}
@@ -1078,7 +1078,7 @@
                                             style="background: {getRowBackground(row.rarity)}"
                                         >
                                             <div
-                                                class="font-nums text-gray-400 dark:text-[#B7B6B3] text-xs text-center justify-center flex items-center"
+                                                class="font-nums text-muted text-xs text-center justify-center flex items-center"
                                             >
                                                 {row.pullNumber}
                                             </div>
@@ -1139,7 +1139,7 @@
                                                         )}"
                                                     >
                                                         <span
-                                                            class="text-gray-800 dark:text-[#E0E0E0] text-xs sm:text-sm font-medium leading-tight block w-full truncate cursor-pointer group-hover/item:text-yellow-600 dark:group-hover/item:text-yellow-400 transition-all duration-200"
+                                                            class="text-primary text-xs sm:text-sm font-medium leading-tight block w-full truncate cursor-pointer group-hover/item:text-yellow-600 dark:group-hover/item:text-yellow-400 transition-all duration-200"
                                                             title={translatedName}
                                                         >
                                                             {translatedName}
@@ -1197,7 +1197,7 @@
                                             </div>
 
                                             <div
-                                                class="text-gray-500 dark:text-[#B7B6B3] font-nums text-[10px] sm:text-xs whitespace-nowrap"
+                                                class="text-secondary font-nums text-[10px] sm:text-xs whitespace-nowrap"
                                             >
                                                 <span class="block sm:hidden">{formatDateShort(row.time, $currentUiLocale)}</span>
                                                 <span class="hidden sm:block">
@@ -1224,7 +1224,7 @@
                                                             alt={currentBanner.name}
                                                             class="h-full w-full object-cover transition-transform"
                                                             on:error={(e) =>
-                                                                (e.target.style.display =
+                                                                ((e.currentTarget as HTMLImageElement).style.display =
                                                                     "none")}
                                                         />
 

@@ -12,7 +12,7 @@
     import { getRarityColor } from "$lib/utils/colorUtils";
     import { loadLocaleItem } from "$lib/utils/localeLoader";
     import { hyperlinkAction, parseRichText } from "$lib/utils/richText";
-    import { changelogData } from "$lib/data/versions.js";
+    import { changelogData } from "$lib/data/versions";
     import { RecipeDataStorage } from "$lib/classes/storages/recipes/RecipeDataStorage";
     import { machineCraftDataStorage } from "$lib/dataStorages/crafts/machineCraftDataStorage";
     import { manualCraftDataStorage } from "$lib/dataStorages/crafts/manualCraftDataStorage";
@@ -25,7 +25,7 @@
     import { itemStorage } from "$lib/dataStorages/items/itemStorage";
     import { gasEnvStorage } from "$lib/dataStorages/gasEnv/gasEnvStorage";
     import { openItemModal } from "$lib/stores/itemModal";
-    import { getImagePath } from "$lib/utils/imageUtils.js";
+    import { getImagePath } from "$lib/utils/imageUtils";
     import type { IGasEnv } from "$lib/classes/gameData/gasEnv/IGasEnv";
     import type { IResourcePoint } from "$lib/classes/gameData/resourcePoints/IResourcePoint";
 
@@ -148,9 +148,9 @@
             }"
         >
 
-            <div class="bg-white dark:bg-[#2b2b2b] rounded-3xl flex flex-col overflow-hidden border border-gray-200 dark:border-[#444] transition-colors shadow-sm">
+            <div class="bg-surface-alt rounded-3xl flex flex-col overflow-hidden border border-line transition-colors shadow-sm">
 
-                <div class="relative min-h-[230px] flex p-6 overflow-hidden bg-white dark:bg-[#2b2b2b]">
+                <div class="relative min-h-[230px] flex p-6 overflow-hidden bg-surface-alt">
 
                     <div
                         class="absolute inset-0 z-0 pointer-events-none card-gradient"
@@ -180,7 +180,7 @@
                     <div class="relative z-20 gap-1 flex flex-col h-full w-[65%]">
 
                         <svelte:element
-                            class="font-sdk text-3xl md:text-4xl font-bold text-[#21272C] dark:text-[#FDFDFD] leading-tight drop-shadow-sm mb-3"
+                            class="font-sdk text-3xl md:text-4xl font-bold text-primary leading-tight drop-shadow-sm mb-3"
                             class:hover:underline={showSelfLink}
                             href={showSelfLink ? `/food/${item.gameId}` : undefined}
                             this={showSelfLink ? "a" : "h2"}
@@ -194,7 +194,7 @@
                                 <div class="w-9 h-9 rounded bg-[#21272C] flex items-center justify-center shadow-sm min-w-[35px]">
                                     <Icon name="usableItem" class="w-6 h-6 text-white" />
                                 </div>
-                                <span class="text-[15px] font-bold text-[#21272C] dark:text-[#E4E4E4]">
+                                <span class="text-[15px] font-bold text-primary">
                                     {$t("sort.usable")}
                                 </span>
                             </div>
@@ -223,12 +223,12 @@
                     {#if foodDetailLocale}
                         <div class="flex flex-col gap-0.5">
 
-                            <span class="text-lg text-[#21272C] dark:text-[#FDFDFD] font-bold font-sdk">
+                            <span class="text-lg text-primary font-bold font-sdk">
                                 {$t("sort.usageEffect")}
                             </span>
 
                             <div
-                                class="text-gray-700 dark:text-[#E0E0E0] whitespace-pre-wrap text-[14px] leading-relaxed"
+                                class="text-primary whitespace-pre-wrap text-[14px] leading-relaxed"
                                 use:hyperlinkAction
                             >
 
@@ -246,11 +246,11 @@
 
                             <div class="flex flex-col gap-0.5">
 
-                                <span class="text-lg text-[#21272C] dark:text-[#FDFDFD] font-bold font-sdk">
+                                <span class="text-lg text-primary font-bold font-sdk">
                                     {node.key}
                                 </span>
 
-                                <span class="text-gray-700 dark:text-[#E0E0E0] whitespace-pre-wrap text-[14px] leading-relaxed">
+                                <span class="text-primary whitespace-pre-wrap text-[14px] leading-relaxed">
                                         {node.value}
                                 </span>
 
@@ -264,7 +264,7 @@
 
                         <div>
 
-                            <h2 class="text-lg font-bold text-[#21272C] dark:text-[#FDFDFD] font-sdk pb-1.5">
+                            <h2 class="text-lg font-bold text-primary font-sdk pb-1.5">
                                 {$t("stats.effects")}
                             </h2>
 
@@ -281,7 +281,7 @@
                                                 class="w-3 h-3 text-[#888888]"
                                             />
 
-                                            <h3 class="font-medium text-[#21272C] dark:text-[#E4E4E4] text-[15px] leading-tight">
+                                            <h3 class="font-medium text-primary text-[15px] leading-tight">
                                                 {$t(buff.i18nKey)}
                                             </h3>
 
@@ -320,7 +320,7 @@
                         <div class="flex justify-end pt-1">
                             <a
                                 href="/changelog?version={addedVersion}"
-                                class="text-xs text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors"
+                                class="text-xs text-muted hover:text-gray-600 dark:hover:text-gray-300 transition-colors"
                             >
                                 {$t("systemNames.addedInVersion", { version: addedVersion })}
                             </a>
@@ -335,18 +335,18 @@
 
                 {@const tactical = item.tactical}
 
-                <div class="bg-white dark:bg-[#2b2b2b] rounded-3xl flex flex-col overflow-hidden border border-gray-200 dark:border-[#444] transition-colors shadow-sm">
+                <div class="bg-surface-alt rounded-3xl flex flex-col overflow-hidden border border-line transition-colors shadow-sm">
 
                     <div class="px-6 pb-5 flex flex-col gap-1 mt-4">
 
-                        <h2 class="text-2xl font-bold text-[#21272C] dark:text-[#FDFDFD] font-sdk border-b border-gray-100 dark:border-[#444] pb-3 mb-4">
+                        <h2 class="text-2xl font-bold text-primary font-sdk border-b border-line-subtle pb-3 mb-4">
                             {$t("page.food.tactical")}
                         </h2>
 
                         {#if equipDetailLocale}
 
                             <div
-                                class="text-gray-700 dark:text-[#E0E0E0] whitespace-pre-wrap text-[14px] leading-relaxed mb-4"
+                                class="text-primary whitespace-pre-wrap text-[14px] leading-relaxed mb-4"
                                 use:hyperlinkAction
                             >
 
@@ -366,7 +366,7 @@
                                         {node.key}
                                     </span>
 
-                                    <span class="text-lg font-bold text-[#21272C] dark:text-[#FDFDFD] truncate">
+                                    <span class="text-lg font-bold text-primary truncate">
                                         {node.value}
                                     </span>
 
@@ -393,10 +393,10 @@
         >
 
             {#if itemRecipes.length > 0}
-                <div class="bg-white dark:bg-[#2b2b2b] rounded-3xl flex flex-col overflow-hidden border border-gray-200 dark:border-[#444] transition-colors shadow-sm">
+                <div class="bg-surface-alt rounded-3xl flex flex-col overflow-hidden border border-line transition-colors shadow-sm">
                     <div class="px-6 pb-5 flex flex-col gap-3 mt-4">
-                        <div class="flex items-center justify-between border-b border-gray-100 dark:border-[#444] pb-3 mb-1">
-                            <h2 class="text-2xl font-bold text-[#21272C] dark:text-[#FDFDFD] font-sdk">
+                        <div class="flex items-center justify-between border-b border-line-subtle pb-3 mb-1">
+                            <h2 class="text-2xl font-bold text-primary font-sdk">
                                 {$t("page.food.recipe")}
                             </h2>
                             <div class="flex items-center gap-3">
@@ -419,7 +419,7 @@
 
                         <div class="flex flex-col gap-2.5">
                             {#each itemRecipes as recipe (recipe.id)}
-                                <div class="bg-gray-50 dark:bg-[#242424] border border-gray-200 dark:border-[#444444] rounded-2xl p-3 flex flex-col gap-2">
+                                <div class="bg-surface-muted border border-line rounded-2xl p-3 flex flex-col gap-2">
                                     {#if recipe.buildingNameKey || recipe.buildingIconId}
                                         <div class="flex items-center gap-1.5 text-xs text-gray-500 dark:text-[#aaaaaa] font-medium">
                                             {#if recipe.buildingIconId}
@@ -427,14 +427,14 @@
                                                     <Image
                                                         id={recipe.buildingIconId}
                                                         variant="building-icon"
-                                                        className="w-full h-full object-contain"
+                                                        className="w-full h-full object-contain invert opacity-60 dark:invert-0 dark:opacity-100"
                                                         width={16}
                                                         height={16}
                                                     />
                                                 </div>
                                             {/if}
                                             {#if recipe.buildingNameKey}
-                                                <span class="font-sdk text-gray-700 dark:text-gray-300">
+                                                <span class="font-sdk text-secondary">
                                                     {$t(recipe.buildingNameKey)}
                                                 </span>
                                             {/if}
@@ -456,7 +456,7 @@
                                                         />
                                                     </div>
                                                     {#if recipe.ingredients.length > 0}
-                                                        <span class="font-sdk text-base text-gray-500 dark:text-gray-400 select-none">
+                                                        <span class="font-sdk text-base text-secondary select-none">
                                                             +
                                                         </span>
                                                     {/if}
@@ -465,7 +465,7 @@
                                                 {#each recipe.ingredients as ing, idx (ing.itemId)}
                                                     {@const ingItem = itemStorage.byGameId.get(ing.itemId)}
                                                     {#if idx > 0}
-                                                        <span class="font-sdk text-base text-gray-500 dark:text-gray-400 select-none">
+                                                        <span class="font-sdk text-base text-secondary select-none">
                                                             +
                                                         </span>
                                                     {/if}
@@ -486,7 +486,7 @@
                                                     {:else}
                                                         <button
                                                             type="button"
-                                                            class="w-[60px] h-[60px] shrink-0 flex flex-col items-center justify-center p-1 bg-white dark:bg-[#383838] border border-gray-200 dark:border-[#444444] rounded-[6px] relative cursor-pointer"
+                                                            class="w-[60px] h-[60px] shrink-0 flex flex-col items-center justify-center p-1 bg-surface border border-line rounded-[6px] relative cursor-pointer"
                                                             on:click={() => openItemModal(ing.itemId)}
                                                         >
                                                             <Image id={ing.itemId} variant="item-game" className="w-8 h-8 object-contain" interactive={false} width={32} height={32} />
@@ -500,7 +500,7 @@
                                                 {#each recipe.outcomes as outcome, idx (outcome.itemId)}
                                                     {@const outcomeItem = itemStorage.byGameId.get(outcome.itemId)}
                                                     {#if idx > 0}
-                                                        <span class="font-sdk text-base text-gray-500 dark:text-gray-400 select-none">
+                                                        <span class="font-sdk text-base text-secondary select-none">
                                                             +
                                                         </span>
                                                     {/if}
@@ -521,7 +521,7 @@
                                                     {:else}
                                                         <button
                                                             type="button"
-                                                            class="w-[60px] h-[60px] shrink-0 flex flex-col items-center justify-center p-1 bg-white dark:bg-[#383838] border border-gray-200 dark:border-[#444444] rounded-[6px] relative cursor-pointer"
+                                                            class="w-[60px] h-[60px] shrink-0 flex flex-col items-center justify-center p-1 bg-surface border border-line rounded-[6px] relative cursor-pointer"
                                                             on:click={() => openItemModal(outcome.itemId)}
                                                         >
                                                             <Image id={outcome.itemId} variant="item-game" className="w-8 h-8 object-contain" interactive={false} width={32} height={32} />
@@ -538,9 +538,9 @@
                     </div>
                 </div>
             {:else if hasRecipe}
-                <div class="bg-white dark:bg-[#2b2b2b] rounded-3xl flex flex-col overflow-hidden border border-gray-200 dark:border-[#444] transition-colors shadow-sm">
+                <div class="bg-surface-alt rounded-3xl flex flex-col overflow-hidden border border-line transition-colors shadow-sm">
                     <div class="px-6 pb-5 flex flex-col gap-1 mt-4">
-                        <h2 class="text-2xl font-bold text-[#21272C] dark:text-[#FDFDFD] font-sdk border-b border-gray-100 dark:border-[#444] pb-3 mb-4">
+                        <h2 class="text-2xl font-bold text-primary font-sdk border-b border-line-subtle pb-3 mb-4">
                             {$t("page.food.recipe")}
                         </h2>
 
@@ -589,7 +589,7 @@
     :global(.dark) .card-gradient {
         background: linear-gradient(
                 to right,
-                #383838 20%,
+                rgb(var(--color-bg-surface-alt)) 20%,
                 var(--rarity-color) 100%
         );
         opacity: 0.85;

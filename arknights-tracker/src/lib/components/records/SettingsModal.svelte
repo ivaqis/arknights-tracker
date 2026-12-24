@@ -1,9 +1,9 @@
-<script>
+<script lang="ts">
   import Button from "$lib/components/Button.svelte";
   import Checkbox from "$lib/components/Checkbox.svelte";
   import Icon from "$lib/components/Icon.svelte";
   import MultiSelect from "$lib/components/MultiSelect.svelte";
-  import { banners } from "$lib/data/banners.js";
+  import { banners } from "$lib/data/banners";
   import { t } from "$lib/i18n";
   import {
     recordsCardsOrder,
@@ -15,14 +15,14 @@
     recordsShowRating,
     recordsShowTotalCost
   } from "$lib/stores/filterStore";
-  import { addNotification } from "$lib/stores/index.js";
+  import { addNotification } from "$lib/stores/index";
   import { currentUiLocale, normalizeLocale } from "$lib/stores/locale";
-  import { pullData } from "$lib/stores/pulls.js";
+  import { pullData } from "$lib/stores/pulls";
   import { getWeaponCategory } from "$lib/utils/importUtils";
   import { onDestroy } from "svelte";
 
   export let isOpen = false;
-  export let onClose;
+  export let onClose: () => void;
 
   $: if (typeof document !== 'undefined') {
     if (isOpen) {
@@ -41,16 +41,16 @@
     }
   });
 
-  let fileInputExcel;
+  let fileInputExcel: HTMLInputElement | undefined;
 
-  function getDate(d) {
+  function getDate(d: any) {
       if (!d) return 0;
       return new Date(d).getTime();
   }
 
   async function exportExcel() {
     const XLSX = await import("xlsx");
-    let dataToExport;
+    let dataToExport: Record<string, any> = {};
     const unsubscribe = pullData.subscribe((value) => {
       dataToExport = value;
     });
@@ -59,7 +59,7 @@
     const workbook = XLSX.utils.book_new();
     const usedBannersMap = new Map();
 
-    const categories = {
+    const categories: Record<string, any[]> = {
         "special": [],
         "rerun": [],
         "standard": [],
@@ -82,10 +82,10 @@
         else if (keyLower.includes('joint')) cat = 'joint';
         else if (keyLower === 'standard' || keyLower.includes('standard')) cat = 'standard';
         else if (keyLower.includes('special') || keyLower.includes('event')) cat = 'special';
-        const pulls = [...bannerData.pulls].sort((a, b) => new Date(a.time) - new Date(b.time));
-        const bannerCounters = {}; 
+        const pulls = [...bannerData.pulls].sort((a: any, b: any) => new Date(a.time).getTime() - new Date(b.time).getTime());
+        const bannerCounters: Record<string, number> = {};
 
-        pulls.forEach((pull, index) => {
+        pulls.forEach((pull: any, index: number) => {
             const pullTime = new Date(pull.time).getTime();
             let foundBanner = banners.find(b => b.id === pull.rawPoolId);
             if (!foundBanner) {
@@ -144,7 +144,7 @@
         });
     }
 
-    const catNames = {
+    const catNames: Record<string, string> = {
         "special": "Special",
         "standard": "Standard",
         "weapon": "Weapon",
@@ -203,7 +203,7 @@
     XLSX.writeFile(workbook, `Goyfield_Export_${new Date().toISOString().slice(0,10)}.xlsx`);
   }
 
-  function handleKeydown(event) {
+  function handleKeydown(event: KeyboardEvent) {
     if (event.key === "Escape") onClose();
   }
 
@@ -211,7 +211,7 @@
     return 'import_' + Math.random().toString(36).substr(2, 9) + '_' + Date.now();
   }
 
-  function parseLocaleDateStr(dateStr) {
+  function parseLocaleDateStr(dateStr: any) {
     if (!dateStr) return new Date();
     if (dateStr instanceof Date) return dateStr;
     if (!isNaN(dateStr) && String(dateStr).length > 5) return new Date(Number(dateStr));
@@ -230,31 +230,33 @@
     }
   }
 
-  async function importExcel(event) {
+  async function importExcel(event: Event) {
     const XLSX = await import("xlsx");
-    const file = event.target.files[0];
+    const file = (event.target as HTMLInputElement | null)?.files?.[0];
     if (!file) return;
 
     const reader = new FileReader();
     reader.onload = async (e) => {
-      const data = new Uint8Array(e.target.result);
+      const result = e.target?.result;
+      if (!result || typeof result === "string") return;
+      const data = new Uint8Array(result);
       const workbook = XLSX.read(data, { type: 'array' });
       
-      const bannerNameToIdMap = new Map();
+      const bannerNameToIdMap = new Map<string, string>();
       if (workbook.SheetNames.includes("Banners List")) {
         const bannersSheet = workbook.Sheets["Banners List"];
-        const bannersRows = XLSX.utils.sheet_to_json(bannersSheet);
-        bannersRows.forEach(row => {
+        const bannersRows = XLSX.utils.sheet_to_json<Record<string, any>>(bannersSheet);
+        bannersRows.forEach((row) => {
           if (row["Banner Name"] && row["ID"]) {
             bannerNameToIdMap.set(row["Banner Name"], row["ID"]);
           }
         });
       }
 
-      const allPullsToImport = [];
+      const allPullsToImport: any[] = [];
       let msOffset = 0;
 
-      const sheetMapping = {
+      const sheetMapping: Record<string, string> = {
         "Special": "special",
         "Rerun": "rerun",
         "Standard": "standard",
@@ -264,14 +266,14 @@
         "Other": "standard"
       };
 
-      workbook.SheetNames.forEach(sheetName => {
+      workbook.SheetNames.forEach((sheetName) => {
         const defaultBannerId = sheetMapping[sheetName];
         if (!defaultBannerId) return;
 
         const sheet = workbook.Sheets[sheetName];
-        const rows = XLSX.utils.sheet_to_json(sheet);
+        const rows = XLSX.utils.sheet_to_json<Record<string, any>>(sheet);
         
-        rows.forEach(row => {
+        rows.forEach((row) => {
           if (!row["Name"]) return;
 
           const bannerName = row["Banner"];
@@ -301,12 +303,12 @@
       if (allPullsToImport.length > 0) {
         try {
           const accountsData = JSON.parse(localStorage.getItem('ark_tracker_accounts') || '{}');
-          const currentAccount = Object.values(accountsData).find(a => a.selected);
+          const currentAccount = Object.values(accountsData).find((a: any) => a?.selected) as any;
           const serverId = currentAccount?.serverId || '3';
 
           const report = await pullData.smartImport(allPullsToImport, serverId, true);
 
-          if (report.totalAdded > 0) {
+          if (report && report.totalAdded > 0) {
             addNotification('success', $t('page.recordsSettings.importSuccess', { n: report.totalAdded }));
             setTimeout(() => {
               onClose();
@@ -325,7 +327,7 @@
     reader.readAsArrayBuffer(file);
   }
   function triggerFileInput() {
-    fileInputExcel.click();
+    fileInputExcel?.click();
   }
 
   $: bannerTypeOptions = [
@@ -339,7 +341,7 @@
     { value: "joint", label: $t("bannerTypes.joint") }
   ];
 
-  function formatBannerDate(dateStr, locale) {
+  function formatBannerDate(dateStr: string, locale: string) {
     if (!dateStr) return "";
     const parsed = new Date(dateStr.replace(" ", "T"));
     if (isNaN(parsed.getTime())) return "";
@@ -392,7 +394,7 @@
     tabindex="0"
   >
     <div
-      class="bg-white rounded-2xl p-8 w-[500px] max-w-[95vw] dark:bg-[#383838] dark:border-[#444444] shadow-2xl transform transition-all scale-100 cursor-default flex flex-col my-auto relative overflow-visible"
+      class="bg-surface rounded-2xl p-8 w-[500px] max-w-[95vw] dark:border-[#444444] shadow-2xl transform transition-all scale-100 cursor-default flex flex-col my-auto relative overflow-visible"
       on:click|stopPropagation
       on:keydown|stopPropagation
       role="dialog"
@@ -400,7 +402,7 @@
       tabindex="-1"
     >
 
-      <h2 class="text-2xl font-bold dark:text-[#FDFDFD] mb-6 text-[#21272C] font-sdk shrink-0">
+      <h2 class="text-2xl font-bold mb-6 text-primary font-sdk shrink-0">
         {$t("page.recordsSettings.settings")}
       </h2>
 
@@ -412,12 +414,12 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <button
               on:click={exportExcel}
-              class="flex flex-col dark:border-[#444444] dark:bg-[#383838] hover:dark:bg-[#373737] items-center justify-center p-4 border border-gray-200 rounded-xl hover:border-[#1D6F42] hover:bg-green-50 transition group bg-white h-24 w-full"
+              class="flex flex-col hover:bg-surface-hover items-center justify-center p-4 border border-line rounded-xl hover:bg-green-50 transition group bg-surface h-24 w-full"
             >
               <div class="mb-2 text-gray-400 group-hover:text-[#1D6F42] dark:text-[#E0E0E0] transition-colors">
                 <Icon name="export" class="w-6 h-6" />
               </div>
-              <div class="font-bold dark:text-[#E0E0E0] text-[#21272C] text-sm">
+              <div class="font-bold text-primary text-sm">
                 {$t("page.recordsSettings.exportXLSX")}
               </div>
             </button>
@@ -431,19 +433,19 @@
             />
             <button
               on:click={triggerFileInput}
-              class="flex flex-col dark:border-[#444444] dark:bg-[#383838] hover:dark:bg-[#373737] items-center justify-center p-4 border border-gray-200 rounded-xl hover:border-[#F9B90C] hover:bg-amber-50/50 transition group bg-white h-24 w-full"
+              class="flex flex-col hover:bg-surface-hover items-center justify-center p-4 border border-line rounded-xl hover:bg-amber-50/50 transition group bg-surface h-24 w-full"
             >
               <div class="mb-2 text-gray-400 group-hover:text-[#1D6F42] dark:text-[#E0E0E0] transition-colors">
                 <Icon name="import" class="w-6 h-6" />
               </div>
-              <div class="font-bold dark:text-[#E0E0E0] text-[#21272C] text-sm">
+              <div class="font-bold text-primary text-sm">
                 {$t("page.recordsSettings.importXLSX")}
               </div>
             </button>
           </div>
         </div>
 
-        <hr class="border-gray-100 dark:border-[#444]" />
+        <hr class="border-line-subtle" />
 
         <div>
           <h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-4 font-sdk">
@@ -454,7 +456,7 @@
             <!-- Grid Max Columns -->
             <div>
               <div class="flex justify-between items-center mb-1.5">
-                <span class="text-sm font-medium text-gray-600 dark:text-[#E0E0E0]">
+                <span class="text-sm font-medium text-primary">
                   {$t("page.recordsSettings.maxCols")}
                 </span>
                 <span class="text-sm font-bold text-[#F9B90C] dark:text-[#FFE145] font-nums">
@@ -467,14 +469,14 @@
                 max="10"
                 step="1"
                 bind:value={$recordsMaxCols}
-                class="w-full h-2 bg-gray-200 dark:bg-[#444] rounded-lg appearance-none cursor-pointer accent-[#F9B90C] dark:accent-[#FFE145]"
+                class="w-full h-2 bg-surface-hover rounded-lg appearance-none cursor-pointer accent-[#F9B90C] dark:accent-[#FFE145]"
               />
             </div>
 
             <!-- Banner Type Exclusions -->
             <div class="relative z-30">
               <div class="flex justify-between items-center mb-1.5">
-                <span class="text-sm font-medium text-gray-600 dark:text-[#E0E0E0]">
+                <span class="text-sm font-medium text-primary">
                   {$t("page.recordsSettings.bannerTypeExclusions")}
                 </span>
                 {#if $recordsExcludedBannerTypes.length > 0}
@@ -490,14 +492,14 @@
               <MultiSelect
                 options={bannerTypeOptions}
                 bind:value={$recordsExcludedBannerTypes}
-                placeholder={$t("page.recordsSettings.noneSelected") || "None Selected"}
+                placeholder={$t("page.recordsSettings.noneSelected")}
               />
             </div>
 
             <!-- Weapon Banner Exclusions -->
             <div class="relative z-20">
               <div class="flex justify-between items-center mb-1.5">
-                <span class="text-sm font-medium text-gray-600 dark:text-[#E0E0E0]">
+                <span class="text-sm font-medium text-primary">
                   {$t("page.recordsSettings.bannerExclusions")}
                 </span>
                 {#if $recordsExcludedBanners.length > 0}
@@ -513,7 +515,7 @@
               <MultiSelect
                 options={weaponBannerOptions}
                 bind:value={$recordsExcludedBanners}
-                placeholder={$t("page.recordsSettings.noneSelected") || "None Selected"}
+                placeholder={$t("page.recordsSettings.noneSelected")}
               />
             </div>
 
@@ -549,7 +551,7 @@
                 </span>
               </Checkbox>
 
-              <hr class="border-gray-100 dark:border-[#444] my-2" />
+              <hr class="border-line-subtle my-2" />
 
               <Checkbox
                 variant="yellow"

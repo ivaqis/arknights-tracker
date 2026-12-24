@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
     import { t } from "$lib/i18n";
 
     export let powerProvide = 0;
@@ -12,7 +12,7 @@
     </div>
 
     <div>
-        <span class="font-sdk text-2xl text-[#21272C] dark:text-[#FDFDFD] tracking-wider">
+        <span class="font-sdk text-2xl text-primary tracking-wider">
             {powerProvide}
         </span>
     </div>

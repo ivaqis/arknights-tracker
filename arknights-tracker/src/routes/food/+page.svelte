@@ -70,7 +70,7 @@
         nameGroups
     } from "$lib/utils/collectionUtils";
     import { onMount } from "svelte";
-    import { currentLocale, normalizeLocale } from "$lib/stores/locale.js";
+    import { currentLocale, normalizeLocale } from "$lib/stores/locale";
 
     type CondType = EquipableItemConditionType | "null";
 
@@ -515,7 +515,7 @@
 
         <div class="flex items-baseline flex-wrap gap-2 md:gap-3 mb-8 font-sdk">
 
-            <h1 class="text-3xl md:text-5xl tracking-wide text-[#21272C] dark:text-[#FDFDFD]">
+            <h1 class="text-3xl md:text-5xl tracking-wide text-primary">
                 {$t("pages.food")}
             </h1>
 
@@ -585,7 +585,7 @@
 
                             <div class="flex items-center gap-2 mb-2">
 
-                                <h3 class="text-xl font-bold text-[#21272C] dark:text-[#E4E4E4] font-sdk pl-0.5">
+                                <h3 class="text-xl font-bold text-primary font-sdk pl-0.5">
                                     {group.title}
                                 </h3>
 
@@ -593,7 +593,7 @@
 
                                     <Icon
                                         name="star"
-                                        class="h-5 w-5 text-[#21272C] dark:text-[#E4E4E4]"
+                                        class="h-5 w-5 text-primary"
                                     />
 
                                 {/if}

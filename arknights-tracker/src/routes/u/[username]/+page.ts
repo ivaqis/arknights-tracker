@@ -1,5 +1,5 @@
 import type { PageLoad } from "./$types";
-import { getUserProfileByName } from "$lib/api.js";
+import { getUserProfileByName } from "$lib/api/profile/profileApi";
 
 export const load: PageLoad = async ({ params, fetch }) => {
     const username = params.username;

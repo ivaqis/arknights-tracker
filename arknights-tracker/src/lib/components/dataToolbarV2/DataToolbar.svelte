@@ -73,18 +73,18 @@
 
 <svelte:window on:click={closeAllDropdown}/>
 
-<div class="flex flex-wrap gap-3 items-center w-full mb-6 {isFilterDropdownOpen || isSortDropdownOpen || isGroupDropdownOpen ? 'z-60' : 'z-40'}">
+<div class="flex flex-wrap gap-3 items-center w-full mb-6 {isFilterDropdownOpen || isSortDropdownOpen || isGroupDropdownOpen ? 'z-[60]' : 'z-40'}">
 
     {#if showSortDropdownButton}
 
         <div class="relative">
 
             <button
-                class="h-[40px] dark:bg-[#383838] dark:border dark:border-[#444444] hover:bg-gray-300 hover:dark:bg-[#373737] px-4 bg-gray-200 rounded-full flex items-center gap-2 transition-colors min-w-[140px] justify-between cursor-pointer select-none"
+                class="h-[40px] dark:border border-line hover:bg-gray-300 hover:bg-surface-hover px-4 bg-surface-control rounded-full flex items-center gap-2 transition-colors min-w-[140px] justify-between cursor-pointer select-none"
                 on:click|stopPropagation={toggleSortDropdown}
             >
 
-                <span class="text-sm font-medium dark:text-[#E0E0E0] text-gray-700 capitalize pointer-events-none">
+                <span class="text-sm font-medium text-primary capitalize pointer-events-none">
                     {$t("sort.title")}
                 </span>
 
@@ -112,11 +112,11 @@
     {#if showSortDirectionButton}
 
         <button
-            class="h-[40px] px-4 bg-gray-200 hover:bg-gray-300 dark:border dark:bg-[#383838] dark:border-[#444444] hover:dark:bg-[#373737] rounded-full flex items-center gap-2 transition-colors cursor-pointer"
+            class="h-[40px] px-4 bg-surface-control hover:bg-gray-300 dark:border border-line hover:bg-surface-hover rounded-full flex items-center gap-2 transition-colors cursor-pointer"
             on:click={toggleSortDirection}
         >
 
-            <span class="text-sm font-medium dark:text-[#E0E0E0] text-gray-700 pointer-events-none">
+            <span class="text-sm font-medium text-primary pointer-events-none">
                 {$t(`sort.${sortDirection}`)}
             </span>
 
@@ -148,7 +148,7 @@
                 class="flex items-center h-[40px] rounded-full transition-colors {
                     isFilterActive
                         ? 'bg-[#F9B90C] text-black dark:bg-[#F9B90C] dark:text-black shadow-sm'
-                        : 'bg-gray-200 text-gray-800 dark:bg-[#383838] dark:text-[#E0E0E0] dark:border-[#444444] dark:border'
+                        : 'bg-surface-control text-primary border-line dark:border'
                 }"
             >
 
@@ -157,7 +157,7 @@
                     class="flex items-center gap-2 h-full pl-4 {
                         isFilterActive
                             ? 'pr-3 rounded-l-full hover:bg-[#E5AA0B] dark:hover:bg-[#E5AA0B]'
-                            : 'pr-4 rounded-full hover:bg-gray-300 hover:dark:bg-[#373737]'
+                            : 'pr-4 rounded-full hover:bg-gray-300 hover:bg-surface-hover'
                     }"
                     on:click|stopPropagation={toggleFilterDropdown}
                 >
@@ -219,7 +219,7 @@
 
         <div class="relative flex-grow max-w-[400px]">
 
-            <div class="absolute left-3 top-1/2 -translate-y-1/2 dark:text-[#E0E0E0] text-gray-500 pointer-events-none">
+            <div class="absolute left-3 top-1/2 -translate-y-1/2 text-primary pointer-events-none">
 
                 <Icon
                     name="search"
@@ -231,7 +231,7 @@
             <input
                 type="text"
                 bind:value={searchString}
-                class="w-full h-[40px] dark:border dark:text-[#E0E0E0] hover:bg-gray-300 dark:placeholder-[#E0E0E0] pl-10 pr-8 bg-gray-200 dark:bg-[#383838] dark:border-[#444444] hover:dark:bg-[#373737] rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-[#FFE145] transition-all placeholder-gray-500 text-gray-900"
+                class="w-full h-[40px] dark:border hover:bg-gray-300 dark:placeholder-[#E0E0E0] pl-10 pr-8 bg-surface-control border-line hover:bg-surface-hover rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-[#FFE145] transition-all placeholder-gray-500 text-primary"
                 placeholder={$t("sort.search")}
             />
 
@@ -262,7 +262,7 @@
             class="h-[40px] w-[40px] flex shrink-0 items-center justify-center rounded-full transition-colors cursor-pointer {
                 isGrouped
                     ? 'bg-[#F9B90C] text-black hover:bg-[#E5AA0B] dark:bg-[#F9B90C] dark:text-black dark:hover:bg-[#E5AA0B]'
-                    : 'bg-gray-200 text-gray-400 hover:bg-gray-300 dark:bg-[#383838] dark:text-[#787878] dark:border-[#444444] dark:border hover:dark:bg-[#373737]'
+                    : 'bg-surface-control text-muted hover:bg-gray-300 border-line dark:border hover:bg-surface-hover'
             }"
             on:click={toggleGrouping}
             title="Toggle Grouping"
@@ -282,7 +282,7 @@
         <div class="relative">
 
             <div
-                class="flex items-center h-[40px] rounded-full bg-gray-200 dark:bg-[#383838] dark:border dark:border-[#444444] transition-colors"
+                class="flex items-center h-[40px] rounded-full bg-surface-control dark:border border-line transition-colors"
             >
 
                 <div class="flex items-center justify-center px-1.5 h-full rounded-l-full">
@@ -311,11 +311,11 @@
                 ></div>
 
                 <button
-                    class="h-full pl-3 pr-4 rounded-r-full flex items-center gap-2 hover:bg-gray-300 hover:dark:bg-[#373737] transition-colors min-w-[110px] justify-between cursor-pointer select-none"
+                    class="h-full pl-3 pr-4 rounded-r-full flex items-center gap-2 hover:bg-gray-300 hover:bg-surface-hover transition-colors min-w-[110px] justify-between cursor-pointer select-none"
                     on:click|stopPropagation={toggleGroupDropdown}
                 >
 
-                    <span class="text-sm font-medium dark:text-[#E0E0E0] text-gray-700 capitalize pointer-events-none">
+                    <span class="text-sm font-medium text-primary capitalize pointer-events-none">
                         {$t("sort.grouping")}
                     </span>
 
@@ -343,7 +343,7 @@
     {#if showExportExcelButton}
 
         <button
-            class="h-[40px] bg-gray-200 px-4 rounded-full dark:bg-[#383838] hover:bg-gray-300 hover:dark:bg-[#373737]text-gray-700 dark:text-[#E0E0E0] dark:border-[#444444] dark:border hover:text-[#0B8140] dark:hover:text-green-400 transition-all flex items-center justify-center gap-2 text-sm shadow-sm cursor-pointer whitespace-nowrap shrink-0"
+            class="h-[40px] bg-surface-control px-4 rounded-full hover:bg-gray-300 hover:bg-surface-hover text-gray-700 dark:text-[#E0E0E0] border-line dark:border hover:text-[#0B8140] dark:hover:text-green-400 transition-all flex items-center justify-center gap-2 text-sm shadow-sm cursor-pointer whitespace-nowrap shrink-0"
             on:click={onExportExcel}
         >
 

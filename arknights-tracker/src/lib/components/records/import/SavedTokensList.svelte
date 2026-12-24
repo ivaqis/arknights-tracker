@@ -1,10 +1,10 @@
-<script>
+<script lang="ts">
     import { createEventDispatcher } from "svelte";
     import { t } from "$lib/i18n";
     import { currentUiLocale, normalizeLocale } from "$lib/stores/locale";
     import Icon from "$lib/components/Icon.svelte";
 
-    export let savedTokens = [];
+    export let savedTokens: any[] = [];
 
     const dispatch = createEventDispatcher();
 </script>
@@ -12,7 +12,7 @@
 <div class="max-w-4xl mb-2 min-h-[100px]">
     {#if savedTokens.length === 0}
         <div
-            class="flex flex-col items-center justify-center py-6 border-2 dark:border-[#444444] dark:text-[#B7B6B3] border-dashed border-gray-200 rounded-lg text-gray-400"
+            class="flex flex-col items-center justify-center py-6 border-2 border-dashed border-line rounded-lg text-muted"
         >
             <Icon
                 name="noData"
@@ -26,7 +26,7 @@
         <div class="grid gap-3 pb-3">
             {#each savedTokens as token, i}
                 <div
-                    class="group relative flex items-center justify-between p-4 bg-white border border-gray-200 dark:bg-[#343434] dark:border-[#444444] hover:border-[#FFE145] hover:shadow-sm transition-all text-left rounded-md overflow-hidden"
+                    class="group relative flex items-center justify-between p-4 bg-surface-input border border-line hover:border-[#FFE145] hover:shadow-sm transition-all text-left rounded-md overflow-hidden"
                 >
                     <button
                         type="button"
@@ -36,7 +36,7 @@
                     ></button>
                     <div class="pl-2 relative z-10 pointer-events-none">
                         <div
-                            class="font-bold text-[#21272C] dark:text-[#E0E0E0] text-lg font-sdk flex items-center gap-2"
+                            class="font-bold text-primary text-lg font-sdk flex items-center gap-2"
                         >
                             <span>{token.name}</span>
                             {#if token.server === "2" || (token.url && token.url.includes("server=2"))}
@@ -54,7 +54,7 @@
                             {/if}
                         </div>
                         <div
-                            class="text-[10px] text-gray-400 dark:text-[#B7B6B3] mt-1 font-medium"
+                            class="text-[10px] text-muted mt-1 font-medium"
                         >
                             {new Date(token.date).toLocaleDateString(normalizeLocale($currentUiLocale))}
                         </div>

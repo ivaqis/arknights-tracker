@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
     import { createEventDispatcher } from "svelte";
     import { t } from "$lib/i18n";
     import Icon from "$lib/components/Icon.svelte";
@@ -11,14 +11,14 @@
     const dispatch = createEventDispatcher();
     let isDragging = false;
 
-    function handleFileSelect(e) {
-        const file = e.target.files?.[0];
+    function handleFileSelect(e: Event) {
+        const file = (e.target as HTMLInputElement | null)?.files?.[0];
         if (file) {
             dispatch("select", file);
         }
     }
 
-    function handleFileDrop(e) {
+    function handleFileDrop(e: DragEvent) {
         isDragging = false;
         const file = e.dataTransfer?.files?.[0];
         if (file) {
@@ -32,8 +32,8 @@
         for={inputId}
         class="flex flex-col items-center justify-center w-full min-h-[160px] p-6 border-2 border-dashed rounded-lg cursor-pointer transition-all text-center
         {isDragging
-            ? 'bg-white border-[#FFE145] dark:bg-[#424242] dark:border-[#FFE145]'
-            : 'bg-gray-50 border-gray-300 dark:bg-[#343434] dark:border-[#444444] hover:bg-white hover:border-[#FFE145] hover:dark:border-[#FFE145]'}"
+            ? 'bg-surface-hover border-[#FFE145] dark:border-[#FFE145]'
+            : 'bg-surface-input border-line hover:bg-surface-hover hover:border-[#FFE145] hover:dark:border-[#FFE145]'}"
         on:dragover|preventDefault={() => (isDragging = true)}
         on:dragenter|preventDefault={() => (isDragging = true)}
         on:dragleave|preventDefault={() => (isDragging = false)}
@@ -43,10 +43,10 @@
             <div class="text-[#FFE145] mb-3">
                 <Icon name="import" class="w-12 h-12" />
             </div>
-            <p class="mb-2 text-sm text-gray-500 dark:text-gray-400 font-semibold">
+            <p class="mb-2 text-sm text-secondary font-semibold">
                 {$t("import.endmin_drag_drop")}
             </p>
-            <p class="text-xs text-gray-400 dark:text-gray-500">
+            <p class="text-xs text-muted">
                 {selectedFileName || filesLabel}
             </p>
         </div>

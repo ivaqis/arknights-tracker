@@ -65,14 +65,14 @@
 
             {#if processTimeMs}
 
-            <span class="font-sdk text-xs text-[#21272C] dark:text-[#FDFDFD]">
+            <span class="font-sdk text-xs text-primary">
                 {displayedTime}
             </span>
 
             {/if}
 
             <Icon
-                class="text-[#21272C] dark:text-[#FDFDFD] w-full"
+                class="text-primary w-full"
                 name="doubleArrows"
             />
 

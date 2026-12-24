@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
   import { createEventDispatcher } from 'svelte';
   import { slide } from 'svelte/transition';
   import { clickOutside } from "$lib/actions/clickOutside";
@@ -7,12 +7,12 @@
   import Icon from "$lib/components/Icon.svelte";
   import Checkbox from "$lib/components/Checkbox.svelte";
 
-  export let options = [];
-  export let value = []; // Array of selected values
+  export let options: any[] = [];
+  export let value: any[] = [];
   export let placeholder = "Select options";
-  export let variant = "white"; // 'white' | 'black'
+  export let variant = "white";
   export let className = "";
-  export let maxVisibleTags = null;
+  export let maxVisibleTags: number | null = null;
   export let resetLabel = "";
 
   const dispatch = createEventDispatcher();
@@ -22,16 +22,16 @@
     isOpen = !isOpen;
   }
 
-  function toggleOption(optValue) {
+  function toggleOption(optValue: any) {
     if (value.includes(optValue)) {
-      value = value.filter(v => v !== optValue);
+      value = value.filter((v) => v !== optValue);
     } else {
       value = [...value, optValue];
     }
     dispatch('change', value);
   }
 
-  function removeOption(e, optValue) {
+  function removeOption(e: Event, optValue: any) {
     e.stopPropagation();
     value = value.filter(v => v !== optValue);
     dispatch('change', value);
@@ -50,11 +50,11 @@
       w-full min-h-11 py-1.5 px-3 flex items-center justify-between border rounded-md transition text-left text-sm focus:outline-none gap-2 flex-wrap cursor-pointer select-none
       {variant === 'black'
         ? 'bg-[#363636] border-[#454545] text-white hover:bg-[#404040]'
-        : 'bg-white dark:bg-[#383838] border-gray-200 dark:border-[#444] text-[#21272C] dark:text-[#E0E0E0] hover:border-gray-300 dark:hover:border-[#555]'}
+        : 'bg-surface border-line text-primary hover:border-gray-300 dark:hover:border-[#555]'}
     "
   >
     {#if selectedOptions.length === 0}
-      <span class="text-gray-400 dark:text-[#888]">{placeholder}</span>
+      <span class="text-muted">{placeholder}</span>
     {:else}
       <div class="flex flex-wrap gap-1.5 max-w-[90%]">
         {#each (maxVisibleTags ? selectedOptions.slice(0, maxVisibleTags) : selectedOptions) as opt}
@@ -112,7 +112,7 @@
         absolute left-0 right-0 mt-1.5 z-50 border shadow-md rounded-md max-h-80 overflow-y-auto p-2 space-y-1 custom-scrollbar w-full
         {variant === 'black'
           ? 'bg-[#363636] border-[#454545] text-white'
-          : 'bg-white dark:bg-[#383838] border-gray-100 dark:border-[#444] text-[#21272C] dark:text-[#E0E0E0]'}
+          : 'bg-surface border-line-subtle text-primary'}
       "
     >
       {#if options.length === 0}
@@ -126,7 +126,7 @@
               value = [];
               dispatch('change', value);
             }}
-            class="w-full text-left px-2 py-1.5 text-xs font-bold transition-colors border-b border-gray-100 dark:border-[#444] mb-1.5
+            class="w-full text-left px-2 py-1.5 text-xs font-bold transition-colors border-b border-line-subtle mb-1.5
               {value.length === 0
                 ? 'text-gray-300 dark:text-gray-600 cursor-not-allowed opacity-60'
                 : 'text-[#F9B90C] hover:text-[#e0a60a] dark:text-[#FFE145] dark:hover:text-white cursor-pointer'}"
@@ -135,7 +135,7 @@
           </button>
         {/if}
         {#each options as opt}
-          <div class="px-2 py-1.5 hover:bg-gray-100 dark:hover:bg-[#444] rounded-lg cursor-pointer flex">
+          <div class="px-2 py-1.5 hover:bg-surface-hover rounded-lg cursor-pointer flex">
             <Checkbox
               variant="yellow"
               align="center"
@@ -158,7 +158,7 @@
                 <div class="flex flex-col leading-none min-w-0 flex-1">
                   <span class="text-sm dark:text-[#E0E0E0] truncate" title={opt.label}>{opt.label}</span>
                   {#if opt.subLabel}
-                    <span class="text-[10px] font-mono tracking-tight mt-0.5 opacity-60 text-gray-500 dark:text-gray-300 truncate" title={opt.subLabel}>
+                    <span class="text-[10px] font-mono tracking-tight mt-0.5 opacity-60 text-secondary truncate" title={opt.subLabel}>
                       {opt.subLabel}
                     </span>
                   {/if}

@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
     import { t } from "$lib/i18n";
     import { currentUiLocale, normalizeLocale } from "$lib/stores/locale";
     import { items } from "$lib/data/items/items";
@@ -7,16 +7,16 @@
     import { getRarityColor } from "$lib/utils/colorUtils";
     import Image from "$lib/components/Image.svelte";
 
-    export let item = {};
+    export let item: any = {};
     export let amount = 0;
-    export let customPath = undefined;
+    export let customPath: string | undefined = undefined;
     export let hideAmount = false;
     export let linkToRecipe = false;
 
     $: void customPath;
     $: void linkToRecipe;
 
-    const equipmentMatToItemMap = {
+    const equipmentMatToItemMap: Record<string, string> = {
         'origocrust': 'item_crystal_shell',
         'wood': 'item_plant_tundra_wood',
         'amethystComponent': 'item_equip_script_1',
@@ -29,7 +29,7 @@
     };
 
     $: resolvedItemId = item.id ? (equipmentMatToItemMap[item.id] || item.id) : null;
-    $: itemRarity = item.rarity || (resolvedItemId ? items[resolvedItemId]?.rarity : 3) || 3;
+    $: itemRarity = item.rarity || (resolvedItemId ? (items as Record<string, any>)[resolvedItemId]?.rarity : 3) || 3;
     $: color = getRarityColor(itemRarity);
     $: itemIdKey = resolvedItemId ? resolvedItemId.replace(/\s+/g, '') : (item.id ? item.id.replace(/\s+/g, '') : "unknown");
     $: imageVariant = "item";
@@ -81,7 +81,7 @@
         ></div>
     </div>
 
-    <div class="bg-[#333] w-full min-h-[24px] flex items-center justify-center py-1 px-1 mt-[2px]">
+    <div class="bg-[#333] dark:bg-surface-control w-full min-h-[24px] flex items-center justify-center py-1 px-1 mt-[2px]">
         <span class="text-white text-[10px] font-bold text-center leading-tight break-words select-text">
             {$t(`itemNames.${itemIdKey}`)}
         </span>

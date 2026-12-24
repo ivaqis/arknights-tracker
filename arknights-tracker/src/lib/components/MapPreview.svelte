@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
     import Icon from "$lib/components/Icon.svelte";
     import ImageLightbox from "$lib/components/ImageLightbox.svelte";
 
@@ -6,11 +6,11 @@
     export let title = "";
     export let variant = "default";
     export let className = "";
-    export let onZoom = null;
+    export let onZoom: ((code: string | null) => void) | null = null;
 
     let showZoomModal = false;
 
-    function extractShortCode(rawUrl) {
+    function extractShortCode(rawUrl: string): string | null {
         if (!rawUrl) return null;
         try {
             const parsed = new URL(rawUrl);
@@ -44,7 +44,7 @@
 {#if code}
     {#if variant === "mini"}
         <div
-            class="relative rounded-xl overflow-hidden aspect-[16/9] w-full md:w-48 shrink-0 shadow-sm border border-gray-200 dark:border-[#555] block bg-black/20 {className}"
+            class="relative rounded-xl overflow-hidden aspect-[16/9] w-full md:w-48 shrink-0 shadow-sm border border-line block bg-black/20 {className}"
         >
             <a
                 href={url}
@@ -76,7 +76,7 @@
         </div>
     {:else}
         <div
-            class="relative rounded-2xl overflow-hidden aspect-[1200/630] w-full block shadow-md border border-gray-100 dark:border-[#444] {className}"
+            class="relative rounded-2xl overflow-hidden aspect-[1200/630] w-full block shadow-md border border-line-subtle {className}"
         >
             <a
                 href={url}

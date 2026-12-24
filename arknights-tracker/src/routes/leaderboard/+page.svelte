@@ -1,26 +1,27 @@
-<script>
+<script lang="ts">
     import { onMount, tick } from "svelte";
     import { browser } from "$app/environment";
     import { page } from "$app/stores";
     import { t } from "$lib/i18n";
     import { currentLocale } from "$lib/stores/locale";
-    import { fetchLeaderboard, fetchLeaderboardRun, getAvatarUrl } from "$lib/api.js";
-    import { getYouTubeEmbedUrl } from "$lib/utils/youtubeUtils.js";
-    import { user } from "$lib/stores/cloudStore.js";
-    import { addNotification } from "$lib/stores/notifications.js";
+    import { fetchLeaderboard, fetchLeaderboardRun } from "$lib/api/leaderboard/leaderboardApi";
+    import { getAvatarUrl } from "$lib/api/profile/getAvatarUrl";
+    import { getYouTubeEmbedUrl } from "$lib/utils/youtubeUtils";
+    import { user } from "$lib/stores/cloudStore";
+    import { addNotification } from "$lib/stores/notifications";
     import { fade, fly } from "svelte/transition";
-    import { characters } from "$lib/data/characters.js";
-    import { weapons } from "$lib/data/weapons.js";
-    import { enemies, enemyVariantMap } from "$lib/data/enemies.js";
+    import { characters } from "$lib/data/characters";
+    import { weapons } from "$lib/data/weapons";
+    import { enemies, enemyVariantMap } from "$lib/data/enemies";
     import { getRarityColor, getRankColor } from "$lib/utils/colorUtils";
-    import { getImagePath } from "$lib/utils/imageUtils.js";
-    import { parseRichText } from "$lib/utils/richText.js";
+    import { getImagePath } from "$lib/utils/imageUtils";
+    import { parseRichText } from "$lib/utils/richText";
     import { isEventStarted, formatDateRange } from "$lib/utils/dateUtils";
     import { getOperatorData, getSvelteCharId, mapProfessionToClass, mapPropertyToElement } from "$lib/utils/operatorUtils";
     import { formatDuration, formatRelativeTime as formatRelTime, getServerLabel } from "$lib/utils/timeUtils";
-    import { monumentGroups } from "$lib/data/monuments.js";
-    import { warEchoesSeasons } from "$lib/data/warEchoes.js";
-    import { contingencyContracts } from "$lib/data/contracts.ts";
+    import { monumentGroups } from "$lib/data/monuments";
+    import { warEchoesSeasons } from "$lib/data/warEchoes";
+    import { contingencyContracts } from "$lib/data/contracts";
 
     import Icon from "$lib/components/Icon.svelte";
     import Image from "$lib/components/Image.svelte";
@@ -37,14 +38,14 @@
     import PotentialIcon from "$lib/components/operators/PotentialIcon.svelte";
 
     const dungeonModules = import.meta.glob('/src/lib/locales/*/dungeons.json');
-    let dungeonLocales = {};
+    let dungeonLocales: Record<string, any> = {};
 
     $: {
         const safeLang = ($currentLocale || 'en').toLowerCase().replace('-', '');
         const targetLang = safeLang.startsWith('en') ? 'en' : safeLang;
         const loader = dungeonModules[`/src/lib/locales/${targetLang}/dungeons.json`] || dungeonModules['/src/lib/locales/en/dungeons.json'];
         if (loader) {
-            loader().then(mod => {
+            loader().then((mod: any) => {
                 dungeonLocales = mod.default || mod;
             });
         }
@@ -58,7 +59,7 @@
 
     let now = new Date();
 
-    $: checkStarted = (item) => isEventStarted(item, serverFilter, now);
+    $: checkStarted = (item: any) => isEventStarted(item, serverFilter, now);
     $: visibleMonumentGroups = monumentGroups.filter(checkStarted);
 
     $: monumentGroupOptions = visibleMonumentGroups.map(g => ({
@@ -97,7 +98,7 @@
         ? `/images/crisisContract/cover/${currentContract.picPath}.webp`
         : null;
 
-    let entries = [];
+    let entries: any[] = [];
     let totalEntries = 0;
     let loading = true;
     let currentPage = 1;
@@ -111,7 +112,7 @@
     let selectedWarEchoesDifficulty = (selectedEvent === "echoesOfWar" ? $page.url.searchParams.get("diff") : null) || "brutal";
     let selectedWarEchoesStageId = (selectedEvent === "echoesOfWar" ? $page.url.searchParams.get("stage") : null) || (warEchoesSeasons[0]?.weeks?.[0]?.stages?.[0]?.id) || "indie_battletower012";
     let serverFilter = "all";
-    let teamSizeFilter = null;
+    let teamSizeFilter: number | null = null;
     let withVideoFilter = $page.url.searchParams.has("video") ? $page.url.searchParams.get("video") === "true" : false;
     let mounted = false;
 
@@ -208,11 +209,11 @@
 
     const ROMAN_DIFFICULTIES = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
 
-    function getDifficultyRoman(level) {
+    function getDifficultyRoman(level: number) {
         return ROMAN_DIFFICULTIES[level] || String(level || "");
     }
 
-    function getBossTitle(translate, stageId, fallbackName = "") {
+    function getBossTitle(translate: any, stageId: string, fallbackName = "") {
         const localized = translate(`monumentStages.${stageId}`);
         const raw = (localized && localized !== `monumentStages.${stageId}`) ? localized : fallbackName;
         return raw.replace(/[\s\u00a0]*(?:[ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ]+|[IVX]+)$/, "").trim();
@@ -242,31 +243,31 @@
 
     $: currentCoverPath = currentStage?.picPath || "dung_high_difficulty_s6_01";
 
-    $: if (visibleMonumentStages.length > 0 && !visibleMonumentStages.some(s => s.id === selectedStageId)) {
+    $: if (visibleMonumentStages.length > 0 && !visibleMonumentStages.some((s: any) => s.id === selectedStageId)) {
         selectedStageId = visibleMonumentStages[0]?.id || "";
     }
 
-    $: currentStage = visibleMonumentStages.find(s => s.id === selectedStageId) || visibleMonumentStages[0] || currentGroup?.stages?.[0];
+    $: currentStage = visibleMonumentStages.find((s: any) => s.id === selectedStageId) || visibleMonumentStages[0] || currentGroup?.stages?.[0];
 
-    $: if (visibleWarEchoesSeasons.length > 0 && !visibleWarEchoesSeasons.some(s => s.id === selectedWarEchoesSeason)) {
+    $: if (visibleWarEchoesSeasons.length > 0 && !visibleWarEchoesSeasons.some((s: any) => s.id === selectedWarEchoesSeason)) {
         selectedWarEchoesSeason = visibleWarEchoesSeasons[0].id;
     }
 
-    $: currentSeason = visibleWarEchoesSeasons.find(s => s.id === selectedWarEchoesSeason) || visibleWarEchoesSeasons[0] || warEchoesSeasons[0];
+    $: currentSeason = visibleWarEchoesSeasons.find((s: any) => s.id === selectedWarEchoesSeason) || visibleWarEchoesSeasons[0] || warEchoesSeasons[0];
 
     $: visibleWeeks = (currentSeason?.weeks || []).filter(checkStarted);
 
-    $: if (visibleWeeks.length > 0 && !visibleWeeks.some(w => w.id === selectedWarEchoesCycle)) {
+    $: if (visibleWeeks.length > 0 && !visibleWeeks.some((w: any) => w.id === selectedWarEchoesCycle)) {
         selectedWarEchoesCycle = visibleWeeks[0]?.id || "1";
     }
 
-    $: currentCycle = visibleWeeks.find(w => w.id === selectedWarEchoesCycle) || visibleWeeks[0] || currentSeason?.weeks?.[0];
+    $: currentCycle = visibleWeeks.find((w: any) => w.id === selectedWarEchoesCycle) || visibleWeeks[0] || currentSeason?.weeks?.[0];
 
-    $: if (currentCycle && !currentCycle.stages.some(s => s.id === selectedWarEchoesStageId)) {
+    $: if (currentCycle && !currentCycle.stages.some((s: any) => s.id === selectedWarEchoesStageId)) {
         selectedWarEchoesStageId = currentCycle.stages[0]?.id || "indie_battletower001";
     }
 
-    $: currentWarEchoesStage = currentCycle?.stages?.find(s => s.id === selectedWarEchoesStageId) || currentCycle?.stages?.[0];
+    $: currentWarEchoesStage = currentCycle?.stages?.find((s: any) => s.id === selectedWarEchoesStageId) || currentCycle?.stages?.[0];
 
     $: currentWarEchoesCover = currentWarEchoesStage?.id
         ? `/images/warEchoes/icon_seasontower_levels_${parseInt(currentWarEchoesStage.id.match(/\d+$/)?.[0] || '1', 10)}.webp`
@@ -287,7 +288,7 @@
         || {};
 
     $: currentEnemies = (selectedEvent === 'monument'
-        ? ((effectiveIsAgony && currentStage?.hardEnemyIds ? currentStage.hardEnemyIds : currentStage?.enemyIds) || []).map((rawId, idx) => {
+        ? ((effectiveIsAgony && currentStage?.hardEnemyIds ? currentStage.hardEnemyIds : currentStage?.enemyIds) || []).map((rawId: string, idx: number) => {
             const mapping = enemyVariantMap[rawId];
             const baseId = mapping ? mapping.baseId : rawId;
             const variant = mapping ? mapping.postfix : undefined;
@@ -320,7 +321,7 @@
                     name: baseId
                 };
             })
-            : (currentWarEchoesStage?.enemyIds || []).map((rawId, idx) => {
+            : (currentWarEchoesStage?.enemyIds || []).map((rawId: string, idx: number) => {
                 const mapping = enemyVariantMap[rawId];
                 const baseId = mapping ? mapping.baseId : rawId;
                 const variant = mapping ? mapping.postfix : undefined;
@@ -343,19 +344,19 @@
                 };
             })));
 
-    const weaponsById = Object.values(weapons || {}).reduce((acc, w) => {
+    const weaponsById = Object.values(weapons || {}).reduce((acc: Record<string, any>, w: any) => {
         if (w && w.id) acc[w.id] = w;
         if (w && w.gameId) acc[w.gameId] = w;
         return acc;
     }, {});
 
-    function getWeaponData(weapon) {
+    function getWeaponData(weapon: any) {
         if (!weapon) return null;
         const wpnId = weapon.id;
         return weaponsById[wpnId] || { name: weapon.id || "Weapon" };
     }
 
-    function getDungeonName(id) {
+    function getDungeonName(id: string) {
         if (!id) return "";
         if (selectedEvent === 'echoesOfWar') {
             const key = `warEchoesStages.${id}`;
@@ -366,7 +367,7 @@
         }
         const baseId = id.replace(/_s$/, "");
         for (const group of monumentGroups) {
-            const stage = group.stages.find(s => s.id === baseId);
+            const stage = group.stages.find((s: any) => s.id === baseId);
             if (stage) {
                 const groupName = $t(`monument.${group.id}`);
                 const stageName = $t(`monumentStages.${stage.id}`);
@@ -383,8 +384,8 @@
         }
     }
 
-    let selectedEntry = null;
-    let selectedRunDetails = null;
+    let selectedEntry: any = null;
+    let selectedRunDetails: any = null;
     let runDetailsLoading = false;
     let sortField = "default";
     let sortAsc = true;
@@ -392,9 +393,9 @@
     let prevEvent = selectedEvent;
     let prevDungeon = currentDungeonId;
     let prevServer = serverFilter;
-    let prevTeamSize = teamSizeFilter;
+    let prevTeamSize: number | null = teamSizeFilter;
 
-    async function selectEntry(entry) {
+    async function selectEntry(entry: any) {
         if (!entry) {
             selectedEntry = null;
             selectedRunDetails = null;
@@ -415,7 +416,7 @@
         }
     }
 
-    function handleSort(field) {
+    function handleSort(field: string) {
         if (sortField === field) {
             if (field === "level" || field === "contractLevel") {
                 if (!sortAsc) {
@@ -442,13 +443,13 @@
         loadLeaderboard();
     }
 
-    function setPage(newPage) {
+    function setPage(newPage: number) {
         if (newPage < 1 || newPage > totalPages || newPage === currentPage) return;
         currentPage = newPage;
         loadLeaderboard();
     }
 
-    function setPageSize(newSize) {
+    function setPageSize(newSize: number) {
         if (pageSize === newSize) return;
         pageSize = newSize;
         currentPage = 1;
@@ -458,7 +459,7 @@
         loadLeaderboard();
     }
 
-    function getPageNumbers(current, total) {
+    function getPageNumbers(current: number, total: number) {
         if (total <= 7) {
             return Array.from({ length: total }, (_, i) => i + 1);
         }
@@ -471,30 +472,30 @@
         return [1, '...', current - 1, current, current + 1, '...', total];
     }
 
-    let includedChars = [];
-    let excludedChars = [];
+    let includedChars: string[] = [];
+    let excludedChars: string[] = [];
     let operatorModalOpen = false;
 
     function openOperatorModal() {
         operatorModalOpen = true;
     }
 
-    function handleOperatorModalSave(e) {
+    function handleOperatorModalSave(e: CustomEvent<any>) {
         includedChars = e.detail.included || [];
         excludedChars = e.detail.excluded || [];
     }
 
-    function removeIncludedChar(id) {
+    function removeIncludedChar(id: string) {
         includedChars = includedChars.filter(x => x !== id);
     }
 
-    function removeExcludedChar(id) {
+    function removeExcludedChar(id: string) {
         excludedChars = excludedChars.filter(x => x !== id);
     }
 
-    const mapCharIdsToBackend = (ids) => ids.map(id => characters[id]?.gameId || id);
+    const mapCharIdsToBackend = (ids: string[]) => ids.map(id => characters[id]?.gameId || id);
 
-    let rawCharFilters = [];
+    let rawCharFilters: any[] = [];
     let stageTotalRuns = 0;
     let showAllTopOperators = false;
     let prevRoomKey = '';
@@ -543,7 +544,7 @@
 
     $: topOperators = showAllTopOperators ? operatorUsageList : operatorUsageList.slice(0, 10);
 
-    $: operatorUsageRates = operatorUsageList.reduce((acc, item) => {
+    $: operatorUsageRates = operatorUsageList.reduce((acc: Record<string, any>, item: any) => {
         if (item.id && item.count > 0 && !acc[item.id]) {
             acc[item.id] = { percent: item.percent, percentLabel: item.percentLabel };
         }
@@ -578,7 +579,7 @@
             rawCharFilters = data.filters?.chars || [];
             const charCounts = data.filters?.charCount || [];
             if (charCounts.length > 0) {
-                stageTotalRuns = charCounts.reduce((sum, item) => sum + (item.count || 0), 0);
+                stageTotalRuns = charCounts.reduce((sum: number, item: any) => sum + (item.count || 0), 0);
             } else if (serverFilter === 'all' && teamSizeFilter === null && !withVideoFilter && includedChars.length === 0 && excludedChars.length === 0) {
                 stageTotalRuns = data.totalCount || 0;
             }
@@ -643,8 +644,8 @@
         loadLeaderboard();
     }
 
-    let prevIncludedChars = [];
-    let prevExcludedChars = [];
+    let prevIncludedChars: string[] = [];
+    let prevExcludedChars: string[] = [];
     $: if (mounted && (JSON.stringify(includedChars) !== JSON.stringify(prevIncludedChars) || JSON.stringify(excludedChars) !== JSON.stringify(prevExcludedChars))) {
         prevIncludedChars = [...includedChars];
         prevExcludedChars = [...excludedChars];
@@ -793,18 +794,18 @@
 
     $: filteredEntries = entries;
 
-    $: formatTime = (seconds) => formatDuration(seconds, $t);
-    $: formatRelativeTime = (updatedAt) => formatRelTime(updatedAt, $t);
+    $: formatTime = (seconds: any) => formatDuration(seconds, $t);
+    $: formatRelativeTime = (updatedAt: any) => formatRelTime(updatedAt, $t);
     const getServerName = getServerLabel;
 
-    function getOperatorName(opData) {
+    function getOperatorName(opData: any) {
         if (!opData) return "";
         const key = `characters.${opData.id}`;
         const trans = $t(key);
         return trans !== key ? trans : opData.name;
     }
 
-    function getWeaponName(wpnData, charWeapon) {
+    function getWeaponName(wpnData: any, charWeapon: any) {
         if (!wpnData) return charWeapon?.id || "Weapon";
         const key = `weaponsList.${wpnData.id}`;
         const trans = $t(key);
@@ -822,15 +823,15 @@
 <div class="max-w-[1600px] mx-auto w-full pb-10">
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-6 font-sdk">
         <div class="flex flex-wrap items-center gap-4">
-            <h1 class="text-3xl md:text-5xl font-bold tracking-wide text-[#21272C] dark:text-[#FDFDFD]">
+            <h1 class="text-3xl md:text-5xl font-bold tracking-wide text-primary">
                 {$t("leaderboard.title")}
             </h1>
 
-            <div class="flex bg-gray-200 dark:bg-black/30 p-1 rounded-xl max-w-full overflow-x-auto no-scrollbar [scrollbar-width:none] [&::-webkit-scrollbar]:hidden shrink-0">
+            <div class="flex bg-surface-control p-1 rounded-xl max-w-full overflow-x-auto no-scrollbar [scrollbar-width:none] [&::-webkit-scrollbar]:hidden shrink-0">
                 <button
                     type="button"
                     on:click={() => selectedEvent = "monument"}
-                    class="px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-lg text-xs sm:text-sm font-bold font-sdk transition-colors flex items-center gap-1.5 sm:gap-2 whitespace-nowrap shrink-0 {selectedEvent === 'monument' ? 'bg-[#FFE145] text-gray-900' : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 hover:dark:text-gray-300'}"
+                    class="px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-lg text-xs sm:text-sm font-bold font-sdk transition-colors flex items-center gap-1.5 sm:gap-2 whitespace-nowrap shrink-0 {selectedEvent === 'monument' ? 'bg-[#FFE145] text-gray-900' : 'text-secondary hover:text-gray-700 hover:dark:text-gray-300'}"
                 >
                     <Icon name="monument" class="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
                     {$t("leaderboard.monument")}
@@ -838,7 +839,7 @@
                 <button
                     type="button"
                     on:click={() => selectedEvent = "echoesOfWar"}
-                    class="px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-lg text-xs sm:text-sm font-bold font-sdk transition-colors flex items-center gap-1.5 sm:gap-2 whitespace-nowrap shrink-0 {selectedEvent === 'echoesOfWar' ? 'bg-[#FFE145] text-gray-900' : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 hover:dark:text-gray-300'}"
+                    class="px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-lg text-xs sm:text-sm font-bold font-sdk transition-colors flex items-center gap-1.5 sm:gap-2 whitespace-nowrap shrink-0 {selectedEvent === 'echoesOfWar' ? 'bg-[#FFE145] text-gray-900' : 'text-secondary hover:text-gray-700 hover:dark:text-gray-300'}"
                 >
                     <Icon name="echoesOfWar" class="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
                     {$t("leaderboard.echoesOfWar")}
@@ -846,7 +847,7 @@
                 <button
                     type="button"
                     on:click={() => selectedEvent = "contract"}
-                    class="px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-lg text-xs sm:text-sm font-bold font-sdk transition-colors flex items-center gap-1.5 sm:gap-2 whitespace-nowrap shrink-0 {selectedEvent === 'contract' ? 'bg-[#FFE145] text-gray-900' : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 hover:dark:text-gray-300'}"
+                    class="px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-lg text-xs sm:text-sm font-bold font-sdk transition-colors flex items-center gap-1.5 sm:gap-2 whitespace-nowrap shrink-0 {selectedEvent === 'contract' ? 'bg-[#FFE145] text-gray-900' : 'text-secondary hover:text-gray-700 hover:dark:text-gray-300'}"
                 >
                     <Icon name="contract" class="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
                     {$t("leaderboard.contract")}
@@ -869,11 +870,11 @@
 
     <div class="flex flex-col lg:flex-row gap-6 items-start">
         <div class="w-full lg:w-[320px] xl:w-[340px] shrink-0 flex flex-col gap-4">
-            <div class="bg-white dark:bg-[#383838] border border-gray-200 dark:border-white/10 rounded-2xl p-5 shadow-sm flex flex-col gap-5">
+            <div class="bg-surface border border-line rounded-2xl p-5 shadow-sm flex flex-col gap-5">
             {#if selectedEvent === 'monument'}
                 <div class="flex flex-col gap-1.5">
                     <div class="flex items-center justify-between">
-                        <span class="text-xs sm:text-sm font-bold text-gray-700 dark:text-gray-300">
+                        <span class="text-xs sm:text-sm font-bold text-primary">
                             {$t("leaderboard.monument_filter")}
                         </span>
                         {#if hasActiveFilters}
@@ -897,7 +898,7 @@
             {:else if selectedEvent === 'echoesOfWar'}
                 <div class="flex flex-col gap-1.5">
                     <div class="flex items-center justify-between">
-                        <span class="text-xs sm:text-sm font-bold text-gray-700 dark:text-gray-300">
+                        <span class="text-xs sm:text-sm font-bold text-primary">
                             {$t("events.echoesOfWar")}
                         </span>
                         {#if hasActiveFilters}
@@ -920,7 +921,7 @@
             {:else if selectedEvent === 'contract'}
                 <div class="flex flex-col gap-1.5">
                     <div class="flex items-center justify-between">
-                        <span class="text-xs sm:text-sm font-bold text-gray-700 dark:text-gray-300">
+                        <span class="text-xs sm:text-sm font-bold text-primary">
                             {$t("leaderboard.contract")}
                         </span>
                         {#if hasActiveFilters}
@@ -943,7 +944,7 @@
             {/if}
 
             <div class="flex flex-col gap-1.5">
-                <span class="text-xs sm:text-sm font-bold text-gray-700 dark:text-gray-300">
+                <span class="text-xs sm:text-sm font-bold text-primary">
                     {$t("leaderboard.server")}
                 </span>
                 <Select
@@ -956,7 +957,7 @@
 
             {#if selectedEvent === 'monument' && !isMonumentStageLadder}
                 <div class="flex flex-col gap-1.5">
-                    <span class="text-xs sm:text-sm font-bold text-gray-700 dark:text-gray-300">
+                    <span class="text-xs sm:text-sm font-bold text-primary">
                         {$t("leaderboard.difficulty")}
                     </span>
                     <div class="flex items-center">
@@ -975,28 +976,28 @@
                 </div>
             {:else if selectedEvent === 'echoesOfWar'}
                 <div class="flex flex-col gap-1.5">
-                    <span class="text-xs sm:text-sm font-bold text-gray-700 dark:text-gray-300">
+                    <span class="text-xs sm:text-sm font-bold text-primary">
                         {$t("leaderboard.difficulty")}
                     </span>
                     <div class="flex items-center gap-1.5 bg-gray-100 dark:bg-black/30 p-1 rounded-xl">
                         <button
                             type="button"
                             on:click={() => selectedWarEchoesDifficulty = "normal"}
-                            class="flex-1 py-1.5 px-2 rounded-lg text-xs font-bold font-sdk transition-all text-center cursor-pointer {selectedWarEchoesDifficulty === 'normal' ? 'bg-[#FFE145] text-gray-900 shadow-sm' : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'}"
+                            class="flex-1 py-1.5 px-2 rounded-lg text-xs font-bold font-sdk transition-all text-center cursor-pointer {selectedWarEchoesDifficulty === 'normal' ? 'bg-[#FFE145] text-gray-900 shadow-sm' : 'text-secondary hover:text-gray-900 dark:hover:text-white'}"
                         >
                             {$t("warEchoesDiff.normal")}
                         </button>
                         <button
                             type="button"
                             on:click={() => selectedWarEchoesDifficulty = "hard"}
-                            class="flex-1 py-1.5 px-2 rounded-lg text-xs font-bold font-sdk transition-all text-center cursor-pointer {selectedWarEchoesDifficulty === 'hard' ? 'bg-[#FFE145] text-gray-900 shadow-sm' : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'}"
+                            class="flex-1 py-1.5 px-2 rounded-lg text-xs font-bold font-sdk transition-all text-center cursor-pointer {selectedWarEchoesDifficulty === 'hard' ? 'bg-[#FFE145] text-gray-900 shadow-sm' : 'text-secondary hover:text-gray-900 dark:hover:text-white'}"
                         >
                             {$t("warEchoesDiff.hard")}
                         </button>
                         <button
                             type="button"
                             on:click={() => selectedWarEchoesDifficulty = "brutal"}
-                            class="flex-1 py-1.5 px-2 rounded-lg text-xs font-bold font-sdk transition-all text-center cursor-pointer {selectedWarEchoesDifficulty === 'brutal' ? 'bg-[#FFE145] text-gray-900 shadow-sm' : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'}"
+                            class="flex-1 py-1.5 px-2 rounded-lg text-xs font-bold font-sdk transition-all text-center cursor-pointer {selectedWarEchoesDifficulty === 'brutal' ? 'bg-[#FFE145] text-gray-900 shadow-sm' : 'text-secondary hover:text-gray-900 dark:hover:text-white'}"
                         >
                             {$t("warEchoesDiff.brutal")}
                         </button>
@@ -1009,7 +1010,7 @@
                     <div class="flex flex-col gap-3">
                         {#each groupedLadderBosses as boss (boss.key)}
                             <div class="flex flex-col gap-1.5">
-                                <span class="text-xs sm:text-sm font-bold text-gray-700 dark:text-gray-300">
+                                <span class="text-xs sm:text-sm font-bold text-primary">
                                     {boss.title}
                                 </span>
                                 <div class="flex flex-wrap gap-1.5">
@@ -1019,7 +1020,7 @@
                                             on:click={() => selectedStageId = stage.id}
                                             class="min-w-[2.25rem] px-2.5 py-1.5 rounded-xl text-xs font-bold font-sdk transition-all cursor-pointer border text-center {selectedStageId === stage.id
                                                 ? 'bg-[#FFE145] border-[#FFE145] text-gray-900 shadow-sm'
-                                                : 'bg-white dark:bg-[#383838] border-gray-200 dark:border-white/10 text-gray-600 dark:text-gray-300 hover:border-gray-300 dark:hover:border-white/20'}"
+                                                : 'bg-surface border-line text-secondary hover:border-gray-300 dark:hover:border-white/20'}"
                                         >
                                             {getDifficultyRoman(stage.difficultyLevel)}
                                         </button>
@@ -1030,7 +1031,7 @@
                     </div>
                 {:else}
                     <div class="flex flex-col gap-1.5">
-                        <span class="text-xs sm:text-sm font-bold text-gray-700 dark:text-gray-300">
+                        <span class="text-xs sm:text-sm font-bold text-primary">
                             {$t("leaderboard.room")}
                         </span>
                         <div class="flex flex-wrap gap-2">
@@ -1040,7 +1041,7 @@
                                     on:click={() => selectedStageId = stage.id}
                                     class="px-3 py-1.5 rounded-xl text-xs font-bold font-sdk transition-all cursor-pointer border {selectedStageId === stage.id
                                         ? 'bg-[#FFE145] border-[#FFE145] text-gray-900 shadow-sm'
-                                        : 'bg-white dark:bg-[#383838] border-gray-200 dark:border-white/10 text-gray-600 dark:text-gray-300 hover:border-gray-300 dark:hover:border-white/20'}"
+                                        : 'bg-surface border-line text-secondary hover:border-gray-300 dark:hover:border-white/20'}"
                                 >
                                     {$t(`monumentStages.${stage.id}`)}
                                 </button>
@@ -1050,7 +1051,7 @@
                 {/if}
             {:else if selectedEvent === 'echoesOfWar' && currentSeason?.weeks?.length}
                 <div class="flex flex-col gap-1.5">
-                    <span class="text-xs sm:text-sm font-bold text-gray-700 dark:text-gray-300">
+                    <span class="text-xs sm:text-sm font-bold text-primary">
                         {$t(`warEchoesSeasons.${selectedWarEchoesSeason}`)}
                     </span>
                     <div class="flex flex-wrap gap-2">
@@ -1060,7 +1061,7 @@
                                 on:click={() => selectedWarEchoesCycle = week.id}
                                 class="px-3 py-1.5 rounded-xl text-xs font-bold font-sdk transition-all cursor-pointer border {selectedWarEchoesCycle === week.id
                                     ? 'bg-[#FFE145] border-[#FFE145] text-gray-900 shadow-sm'
-                                    : 'bg-white dark:bg-[#383838] border-gray-200 dark:border-white/10 text-gray-600 dark:text-gray-300 hover:border-gray-300 dark:hover:border-white/20'}"
+                                    : 'bg-surface border-line text-secondary hover:border-gray-300 dark:hover:border-white/20'}"
                             >
                                 {$t(`warEchoesCycles.${selectedWarEchoesSeason}_${week.id}`)}
                             </button>
@@ -1070,7 +1071,7 @@
 
                 {#if currentCycle?.stages?.length}
                     <div class="flex flex-col gap-1.5">
-                        <span class="text-xs sm:text-sm font-bold text-gray-700 dark:text-gray-300">
+                        <span class="text-xs sm:text-sm font-bold text-primary">
                             {$t("leaderboard.room")}
                         </span>
                         <div class="flex flex-wrap gap-2">
@@ -1080,7 +1081,7 @@
                                     on:click={() => selectedWarEchoesStageId = stage.id}
                                     class="px-3 py-1.5 rounded-xl text-xs font-bold font-sdk transition-all cursor-pointer border {selectedWarEchoesStageId === stage.id
                                         ? 'bg-[#FFE145] border-[#FFE145] text-gray-900 shadow-sm'
-                                        : 'bg-white dark:bg-[#383838] border-gray-200 dark:border-white/10 text-gray-600 dark:text-gray-300 hover:border-gray-300 dark:hover:border-white/20'}"
+                                        : 'bg-surface border-line text-secondary hover:border-gray-300 dark:hover:border-white/20'}"
                                 >
                                     {dungeonLocales[stage.id]?.name ? dungeonLocales[stage.id].name.replace(/[:—\-\u00a0·・]+\s*(Normal|Hard|Brutal|обычная|сложная|жестокая|обычный|сложный|жестокий|普通|困难|残酷|困難|殘酷|通常|苦難|苛烈|일반|고난|잔혹).*$/i, '').replace(/[\u200b\s\-]+[NHBSD]$/, '').trim() : stage.name}
                                 </button>
@@ -1091,7 +1092,7 @@
             {/if}
 
             <div class="flex flex-col gap-1.5">
-                <span class="text-xs sm:text-sm font-bold text-gray-700 dark:text-gray-300">
+                <span class="text-xs sm:text-sm font-bold text-primary">
                     {$t("leaderboard.operators_in_team")}
                 </span>
                 <div class="flex items-center gap-2">
@@ -1101,7 +1102,7 @@
                             on:click={() => teamSizeFilter = teamSizeFilter === size ? null : size}
                             class="w-8 h-8 rounded-xl font-bold text-xs sm:text-sm font-nums transition-colors flex items-center justify-center border {teamSizeFilter === size
                                 ? 'bg-[#FFE145] border-[#FFE145] text-gray-900 shadow-sm'
-                                : 'bg-white dark:bg-[#383838] border-gray-200 dark:border-white/10 text-gray-600 dark:text-gray-300 hover:border-gray-300 dark:hover:border-white/20'}"
+                                : 'bg-surface border-line text-secondary hover:border-gray-300 dark:hover:border-white/20'}"
                         >
                             {size}
                         </button>
@@ -1114,13 +1115,13 @@
                     bind:checked={withVideoFilter}
                     variant="yellow"
                     label={$t("leaderboard.filter_with_video")}
-                    className="text-xs sm:text-sm font-bold text-gray-700 dark:text-gray-300 select-none"
+                    className="text-xs sm:text-sm font-bold text-primary select-none"
                 />
             </div>
 
             <div class="flex flex-col gap-3">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs sm:text-sm font-bold text-gray-700 dark:text-gray-300">
+                    <span class="text-xs sm:text-sm font-bold text-primary">
                         {$t("leaderboard.filter_by_operators")}
                     </span>
                     <button
@@ -1136,7 +1137,7 @@
                     <div class="flex flex-wrap gap-1.5">
                         {#each includedChars as charId}
                             {@const opData = characters[charId]}
-                            <div class="flex items-center bg-emerald-500/10 dark:bg-emerald-500/15 text-gray-900 dark:text-white rounded-full h-7 pl-0.5 pr-2 gap-1.5 border border-emerald-500/60 shadow-xs">
+                            <div class="flex items-center bg-emerald-500/10 dark:bg-emerald-500/15 text-primary rounded-full h-7 pl-0.5 pr-2 gap-1.5 border border-emerald-500/60 shadow-xs">
                                 <div class="w-6 h-6 rounded-full overflow-hidden bg-gradient-to-t from-[#591C00] to-[#CA774C] shrink-0">
                                     <Image id={charId} variant="operator-preview" className="scale-[1.35] w-full h-full object-cover" />
                                 </div>
@@ -1152,7 +1153,7 @@
                         {/each}
                         {#each excludedChars as charId}
                             {@const opData = characters[charId]}
-                            <div class="flex items-center bg-red-500/10 dark:bg-red-500/15 text-gray-900 dark:text-white rounded-full h-7 pl-0.5 pr-2 gap-1.5 border border-red-500/60 shadow-xs">
+                            <div class="flex items-center bg-red-500/10 dark:bg-red-500/15 text-primary rounded-full h-7 pl-0.5 pr-2 gap-1.5 border border-red-500/60 shadow-xs">
                                 <div class="w-6 h-6 rounded-full overflow-hidden bg-gradient-to-t from-[#591C00] to-[#CA774C] shrink-0">
                                     <Image id={charId} variant="operator-preview" className="scale-[1.35] w-full h-full object-cover" />
                                 </div>
@@ -1172,9 +1173,9 @@
             </div>
 
             {#if topOperators.length > 0}
-                <div class="bg-white dark:bg-[#383838] border border-gray-200 dark:border-white/10 rounded-2xl overflow-hidden shadow-sm flex flex-col">
-                    <div class="px-4 py-3 border-b border-gray-100 dark:border-white/10 flex items-center justify-between">
-                        <span class="text-xs sm:text-sm font-bold text-gray-700 dark:text-gray-300">
+                <div class="bg-surface border border-line rounded-2xl overflow-hidden shadow-sm flex flex-col">
+                    <div class="px-4 py-3 border-b border-line-subtle flex items-center justify-between">
+                        <span class="text-xs sm:text-sm font-bold text-primary">
                             {$t("leaderboard.top_operators")}
                         </span>
                     </div>
@@ -1189,7 +1190,7 @@
                                 ></div>
                                 <div class="flex items-center gap-2.5 min-w-0">
                                     <div
-                                        class="w-7 h-7 rounded-full bg-gray-200 dark:bg-[#1E1E1E] overflow-hidden border shrink-0"
+                                        class="w-7 h-7 rounded-full bg-surface-muted overflow-hidden border shrink-0"
                                         style="border-color: {rarityColor};"
                                     >
                                         <Image
@@ -1199,11 +1200,11 @@
                                             alt={item.opData?.name || item.id}
                                         />
                                     </div>
-                                    <span class="text-xs font-medium text-gray-900 dark:text-[#FDFDFD] truncate" title={getOperatorName(item.opData)}>
+                                    <span class="text-xs font-medium text-primary truncate" title={getOperatorName(item.opData)}>
                                         {getOperatorName(item.opData)}
                                     </span>
                                 </div>
-                                <span class="text-xs font-bold font-nums text-gray-900 dark:text-[#FDFDFD] shrink-0">
+                                <span class="text-xs font-bold font-nums text-primary shrink-0">
                                     {item.percentLabel}
                                 </span>
                             </div>
@@ -1213,7 +1214,7 @@
                         <button
                             type="button"
                             on:click={() => showAllTopOperators = true}
-                            class="w-full py-2.5 text-xs font-bold text-[#e8cc3c] dark:text-[#FFE145] hover:bg-gray-50 dark:hover:bg-white/5 border-t border-gray-100 dark:border-white/10 transition-colors cursor-pointer text-center"
+                            class="w-full py-2.5 text-xs font-bold text-[#e8cc3c] dark:text-[#FFE145] hover:bg-surface-hover border-t border-line-subtle transition-colors cursor-pointer text-center"
                         >
                             {$t("loadMore")}
                         </button>
@@ -1224,7 +1225,7 @@
 
         <div class="flex-1 min-w-0 w-full flex flex-col gap-4">
             {#if selectedEvent === 'monument' && currentStage}
-                <div class="relative bg-white dark:bg-[#262626] border border-gray-200 dark:border-white/10 rounded-2xl overflow-hidden shadow-sm min-h-[220px]">
+                <div class="relative bg-surface-alt border border-line rounded-2xl overflow-hidden shadow-sm min-h-[220px]">
                     {#if currentCoverPath}
                         <div class="absolute right-0 top-0 bottom-0 w-full sm:w-3/4 md:w-3/5 lg:w-1/2 pointer-events-none overflow-hidden">
                             <img
@@ -1232,24 +1233,25 @@
                                 alt={currentStage.name}
                                 class="w-full h-full object-cover scale-120 translate-x-8"
                                 on:error={(e) => {
-                                    if (!e.currentTarget.src.includes('dung_high_difficulty_s6_01')) {
-                                        e.currentTarget.src = '/images/umbralMonument/cover/dung_high_difficulty_s6_01.png';
+                                    const img = e.currentTarget as HTMLImageElement;
+                                    if (!img.src.includes('dung_high_difficulty_s6_01')) {
+                                        img.src = '/images/umbralMonument/cover/dung_high_difficulty_s6_01.png';
                                     }
                                 }}
                             />
-                            <div class="absolute inset-0 bg-gradient-to-r from-white via-white/20 to-transparent dark:from-[#262626] dark:via-[#262626]/20"></div>
-                            <div class="absolute inset-0 bg-gradient-to-t from-white/30 via-transparent to-transparent dark:from-[#262626]/30"></div>
+                            <div class="absolute inset-0 bg-gradient-to-r from-surface-alt via-surface-alt/20 to-transparent"></div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-surface-alt/30 via-transparent to-transparent"></div>
                         </div>
                     {/if}
 
                     <div class="relative z-10 p-5 sm:p-6 flex flex-col md:flex-row justify-between gap-6">
                         <div class="max-w-xl flex flex-col gap-2">
-                            <h3 class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white font-sdk tracking-wide">
+                            <h3 class="text-lg sm:text-xl font-bold text-primary font-sdk tracking-wide">
                                 {currentDungeonLocale.name || $t(`monumentStages.${selectedStageId}`)}
                             </h3>
 
                             {#if currentDungeonLocale.featureDesc}
-                                <div class="text-xs sm:text-sm text-gray-600 dark:text-gray-300 whitespace-pre-line leading-relaxed font-sans">
+                                <div class="text-xs sm:text-sm text-secondary whitespace-pre-line leading-relaxed font-sans">
                                     {@html parseRichText(currentDungeonLocale.featureDesc)}
                                 </div>
                             {/if}
@@ -1257,7 +1259,7 @@
 
                         <div class="flex flex-col justify-between items-start md:items-end gap-4 min-w-0 md:max-w-md">
                             {#if currentDungeonLocale.description}
-                                <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-300 italic text-left md:text-right font-sans leading-snug">
+                                <p class="text-xs sm:text-sm text-secondary italic text-left md:text-right font-sans leading-snug">
                                     {currentDungeonLocale.description}
                                 </p>
                             {/if}
@@ -1281,7 +1283,7 @@
                     </div>
                 </div>
             {:else if selectedEvent === 'echoesOfWar' && currentWarEchoesStage}
-                <div class="relative bg-white dark:bg-[#262626] border border-gray-200 dark:border-white/10 rounded-2xl overflow-hidden shadow-sm min-h-[220px]">
+                <div class="relative bg-surface-alt border border-line rounded-2xl overflow-hidden shadow-sm min-h-[220px]">
                     {#if currentWarEchoesCover}
                         <div class="absolute right-0 top-0 bottom-0 w-full sm:w-3/4 md:w-3/5 lg:w-1/2 pointer-events-none">
                             <img
@@ -1289,19 +1291,19 @@
                                 alt={currentWarEchoesStage.name}
                                 class="w-full h-full object-contain object-right scale-110 opacity-75"
                             />
-                            <div class="absolute inset-0 bg-gradient-to-r from-white via-white/20 to-transparent dark:from-[#262626] dark:via-[#262626]/20"></div>
-                            <div class="absolute inset-0 bg-gradient-to-t from-white/30 via-transparent to-transparent dark:from-[#262626]/30"></div>
+                            <div class="absolute inset-0 bg-gradient-to-r from-surface-alt via-surface-alt/20 to-transparent"></div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-surface-alt/30 via-transparent to-transparent"></div>
                         </div>
                     {/if}
 
                     <div class="relative z-10 p-5 sm:p-6 flex flex-col md:flex-row justify-between gap-6">
                         <div class="max-w-xl flex flex-col gap-2">
-                            <h3 class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white font-sdk tracking-wide">
+                            <h3 class="text-lg sm:text-xl font-bold text-primary font-sdk tracking-wide">
                                 {currentDungeonLocale.name || currentWarEchoesStage.name}
                             </h3>
 
                             {#if currentDungeonLocale.featureDesc}
-                                <div class="text-xs sm:text-sm text-gray-600 dark:text-gray-300 whitespace-pre-line leading-relaxed font-sans">
+                                <div class="text-xs sm:text-sm text-secondary whitespace-pre-line leading-relaxed font-sans">
                                     {@html parseRichText(currentDungeonLocale.featureDesc)}
                                 </div>
                             {/if}
@@ -1309,7 +1311,7 @@
 
                         <div class="flex flex-col justify-between items-start md:items-end gap-4 min-w-0 md:max-w-md">
                             {#if currentDungeonLocale.description}
-                                <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-300 italic text-left md:text-right font-sans leading-snug">
+                                <p class="text-xs sm:text-sm text-secondary italic text-left md:text-right font-sans leading-snug">
                                     {currentDungeonLocale.description}
                                 </p>
                             {/if}
@@ -1333,7 +1335,7 @@
                     </div>
                 </div>
             {:else if selectedEvent === 'contract' && currentContract}
-                <div class="relative bg-white dark:bg-[#262626] border border-gray-200 dark:border-white/10 rounded-2xl overflow-hidden shadow-sm min-h-[220px]">
+                <div class="relative bg-surface-alt border border-line rounded-2xl overflow-hidden shadow-sm min-h-[220px]">
                     {#if currentContractCover}
                         <div class="absolute right-0 top-0 bottom-0 w-full sm:w-3/4 md:w-3/5 lg:w-1/2 pointer-events-none overflow-hidden">
                             <img
@@ -1341,19 +1343,19 @@
                                 alt={currentContract.name}
                                 class="w-full h-full object-cover scale-120 translate-x-8"
                             />
-                            <div class="absolute inset-0 bg-gradient-to-r from-white via-white/20 to-transparent dark:from-[#262626] dark:via-[#262626]/20"></div>
-                            <div class="absolute inset-0 bg-gradient-to-t from-white/30 via-transparent to-transparent dark:from-[#262626]/30"></div>
+                            <div class="absolute inset-0 bg-gradient-to-r from-surface-alt via-surface-alt/20 to-transparent"></div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-surface-alt/30 via-transparent to-transparent"></div>
                         </div>
                     {/if}
 
                     <div class="relative z-10 p-5 sm:p-6 flex flex-col md:flex-row justify-between gap-6">
                         <div class="max-w-xl flex flex-col gap-2">
-                            <h3 class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white font-sdk tracking-wide">
+                            <h3 class="text-lg sm:text-xl font-bold text-primary font-sdk tracking-wide">
                                 {currentDungeonLocale.name || currentContract.name}
                             </h3>
 
                             {#if currentDungeonLocale.description}
-                                <div class="text-xs sm:text-sm text-gray-600 dark:text-gray-300 whitespace-pre-line leading-relaxed font-sans">
+                                <div class="text-xs sm:text-sm text-secondary whitespace-pre-line leading-relaxed font-sans">
                                     {@html parseRichText(currentDungeonLocale.description)}
                                 </div>
                             {/if}
@@ -1361,7 +1363,7 @@
 
                         <div class="flex flex-col justify-between items-start md:items-end gap-4 min-w-0 md:max-w-md">
                             {#if currentDungeonLocale.featureDesc}
-                                <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-300 italic text-left md:text-right font-sans leading-snug whitespace-pre-line">
+                                <p class="text-xs sm:text-sm text-secondary italic text-left md:text-right font-sans leading-snug whitespace-pre-line">
                                     {@html parseRichText(currentDungeonLocale.featureDesc)}
                                 </p>
                             {/if}
@@ -1391,18 +1393,18 @@
                     <Icon name="loading" class="w-10 h-10 text-[#FFE145] animate-spin" />
                 </div>
             {:else if filteredEntries.length === 0}
-                <div class="text-center py-20 text-gray-400 italic flex flex-col items-center justify-center bg-gray-50 dark:bg-[#2C2C2C] rounded-2xl border border-dashed border-gray-200 dark:border-[#444]">
+                <div class="text-center py-20 text-gray-400 italic flex flex-col items-center justify-center bg-surface-muted rounded-2xl border border-dashed border-line">
                     <Icon name="noData" class="w-10 h-10 mb-3 opacity-30" />
                     <p class="text-sm font-medium">
                         {$t("leaderboard.no_entries")}
                     </p>
                 </div>
             {:else}
-                <div class="bg-white dark:bg-[#383838] border border-gray-200 dark:border-white/10 rounded-2xl overflow-hidden shadow-sm" in:fade>
+                <div class="bg-surface border border-line rounded-2xl overflow-hidden shadow-sm" in:fade>
                     <div class="hidden md:block overflow-x-auto">
                         <table class="w-full text-left border-collapse text-sm">
                             <thead>
-                                <tr class="border-b border-gray-200 dark:border-white/10 bg-gray-100 dark:bg-white/5 text-gray-600 dark:text-[#FDFDFD] text-xs">
+                                <tr class="border-b border-line bg-surface-hover/50 text-primary text-xs">
                                     <th class="py-3 px-5 w-20">{$t("leaderboard.rank")}</th>
                                     <th class="py-3 px-3 min-w-[200px]">{$t("leaderboard.operator")}</th>
                                     <th 
@@ -1460,7 +1462,7 @@
                                                     <span class="relative font-black font-nums text-xs pb-0.5">{rank}</span>
                                                 </div>
                                             {:else}
-                                                <span class="w-8 text-center text-gray-600 dark:text-gray-400 font-bold font-nums text-sm block">{rank}</span>
+                                                <span class="w-8 text-center text-secondary font-bold font-nums text-sm block">{rank}</span>
                                             {/if}
                                         </td>
 
@@ -1477,7 +1479,7 @@
                                                         </a>
                                                     {:else}
                                                         <a href="/u/{entry.user.name}{entry.serverId ? `?server=${entry.serverId}` : ''}" class="shrink-0" on:click|stopPropagation>
-                                                            <div class="w-9 h-9 rounded-md bg-gray-200 border-gray-300 dark:bg-white/10 border dark:border-white/20 flex items-center justify-center text-gray-500 dark:text-white/70 font-bold text-xs shrink-0 select-none group-hover/user:bg-white/20 transition-colors">
+                                                            <div class="w-9 h-9 rounded-md bg-surface-hover border-line border flex items-center justify-center text-gray-500 dark:text-white/70 font-bold text-xs shrink-0 select-none group-hover/user:bg-white/20 transition-colors">
                                                                 {entry.user.name ? entry.user.name[0].toUpperCase() : "?"}
                                                             </div>
                                                         </a>
@@ -1502,7 +1504,7 @@
                                             </div>
                                         </td>
 
-                                        <td class="py-1 px-3 text-gray-600 dark:text-gray-300">
+                                        <td class="py-1 px-3 text-secondary">
                                             {entry.level}
                                         </td>
 
@@ -1516,7 +1518,7 @@
                                             {formatTime(entry.clear_time)}
                                         </td>
 
-                                        <td class="py-1 px-3 text-gray-600 dark:text-gray-300">
+                                        <td class="py-1 px-3 text-secondary">
                                             {formatRelativeTime(entry.updatedAt)}
                                         </td>
 
@@ -1529,7 +1531,7 @@
                                                     {@const charPot = char.potential ?? char.potentialLevel ?? 0}
                                                     <Tooltip text={`${getOperatorName(opData)} (LV. ${char.level || 1} • P${charPot})${char.weapon ? ` • ${getWeaponName(wpnData, char.weapon)}` : ''}`}>
                                                         <div class="relative shrink-0">
-                                                            <div class="w-10 h-12 -skew-x-12 overflow-hidden rounded-[3px] border border-gray-200 dark:border-white/15 bg-gray-100 dark:bg-white/5 relative shrink-0">
+                                                            <div class="w-10 h-12 -skew-x-12 overflow-hidden rounded-[3px] border border-line bg-surface-muted relative shrink-0">
                                                                 <div class="w-full h-full skew-x-12 scale-125">
                                                                     <Image
                                                                         id={opData.id}
@@ -1553,7 +1555,7 @@
                                                                         alt={wpnData?.name || ''}
                                                                         class="w-4 h-4 rounded-full border bg-black object-contain pointer-events-none"
                                                                         style="border-color: {getRarityColor(wpnRarity)}80;"
-                                                                        on:error={(e) => e.target.style.display = 'none'}
+                                                                        on:error={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
                                                                     />
                                                                 </div>
                                                             {/if}
@@ -1568,7 +1570,7 @@
                         </table>
                     </div>
 
-                    <div class="block md:hidden divide-y divide-gray-200 dark:divide-white/10">
+                    <div class="block md:hidden divide-y divide-line">
                         {#each filteredEntries as entry, index}
                             {@const rank = (currentPage - 1) * pageSize + index + 1}
                             <div 
@@ -1576,7 +1578,7 @@
                                 on:keydown={(e) => e.key === 'Enter' && selectEntry(entry)}
                                 role="button"
                                 tabindex="0"
-                                class="p-4 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors cursor-pointer flex flex-col gap-1.5"
+                                class="p-4 hover:bg-surface-hover transition-colors cursor-pointer flex flex-col gap-1.5"
                             >
                                 <div class="flex items-center justify-between">
                                     <div class="flex items-center gap-3">
@@ -1586,7 +1588,7 @@
                                                 <span class="relative font-black font-nums text-[11px] pb-0.5">{rank}</span>
                                             </div>
                                         {:else}
-                                            <span class="w-7 text-center text-gray-500 dark:text-gray-400 font-bold font-nums text-xs shrink-0">{rank}</span>
+                                            <span class="w-7 text-center text-secondary font-bold font-nums text-xs shrink-0">{rank}</span>
                                         {/if}
 
                                         <div class="flex items-center gap-2">
@@ -1594,23 +1596,23 @@
                                                 <img
                                                     src={getAvatarUrl(entry.user.picture)}
                                                     alt={entry.user.name}
-                                                    class="w-8 h-8 rounded object-cover border border-gray-200 dark:border-white/10"
+                                                    class="w-8 h-8 rounded object-cover border border-line"
                                                 />
                                             {:else}
-                                                <div class="w-8 h-8 rounded bg-gray-100 dark:bg-white/10 border border-gray-300 dark:border-white/20 flex items-center justify-center text-gray-700 dark:text-white/70 font-bold text-xs select-none">
+                                                <div class="w-8 h-8 rounded bg-surface-hover border border-line flex items-center justify-center text-gray-700 dark:text-white/70 font-bold text-xs select-none">
                                                     {entry.user.name ? entry.user.name[0].toUpperCase() : "?"}
                                                 </div>
                                             {/if}
                                             <div class="flex flex-col">
                                                 <div class="flex items-center gap-1.5">
-                                                    <span class="font-bold text-gray-900 dark:text-white text-sm">{entry.user.name}</span>
+                                                    <span class="font-bold text-primary text-sm">{entry.user.name}</span>
                                                     {#if entry.videoUrl}
                                                         <a href={entry.videoUrl} target="_blank" rel="noopener noreferrer" class="text-red-500 hover:text-red-400 transition-colors inline-flex items-center shrink-0" title="YouTube" on:click|stopPropagation>
                                                             <Icon name="youtube" class="w-3.5 h-3.5 text-red-500 fill-current" />
                                                         </a>
                                                     {/if}
                                                 </div>
-                                                <span class="text-[10px] text-gray-500 dark:text-gray-400">
+                                                <span class="text-[10px] text-secondary">
                                                     Lvl {entry.level}{#if serverFilter === 'all'} &bull; {getServerName(entry.serverId)}{/if}
                                                 </span>
                                             </div>
@@ -1635,7 +1637,7 @@
                                             {@const wpnRarity = wpnData?.rarity || char.weapon?.rarity || 4}
                                             {@const charPot = char.potential ?? char.potentialLevel ?? 0}
                                             <div class="relative shrink-0">
-                                                <div class="w-9 h-11 -skew-x-12 overflow-hidden rounded-[3px] border border-gray-200 dark:border-white/15 bg-gray-100 dark:bg-white/5 relative shrink-0 shadow-sm">
+                                                <div class="w-9 h-11 -skew-x-12 overflow-hidden rounded-[3px] border border-line bg-surface-muted relative shrink-0 shadow-sm">
                                                     <div class="w-full h-full skew-x-12 scale-125">
                                                         <Image
                                                             id={opData.id}
@@ -1659,7 +1661,7 @@
                                                             alt={wpnData?.name || ''}
                                                             class="w-3.5 h-3.5 rounded-full border bg-black object-contain pointer-events-none shadow-sm"
                                                             style="border-color: {getRarityColor(wpnRarity)}80;"
-                                                            on:error={(e) => e.target.style.display = 'none'}
+                                                            on:error={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
                                                         />
                                                     </div>
                                                 {/if}
@@ -1667,7 +1669,7 @@
                                         {/each}
                                     </div>
 
-                                    <span class="text-[10px] text-gray-500 dark:text-gray-400">
+                                    <span class="text-[10px] text-secondary">
                                         {formatRelativeTime(entry.updatedAt)}
                                     </span>
                                 </div>
@@ -1676,15 +1678,15 @@
                     </div>
 
                     {#if totalEntries >= 10}
-                        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 px-5 py-3.5 border-t border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-white/[0.02]">
-                            <div class="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400 font-medium select-none">
+                        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 px-5 py-3.5 border-t border-line bg-gray-50 dark:bg-white/[0.02]">
+                            <div class="flex items-center gap-2 text-xs text-secondary font-medium select-none">
                                 <span>{$t("leaderboard.per_page")}:</span>
                                 <div class="flex items-center bg-gray-200/70 dark:bg-black/30 p-0.5 rounded-lg">
                                     {#each [10, 20, 50] as size}
                                         <button
                                             type="button"
                                             on:click={() => setPageSize(size)}
-                                            class="px-2.5 py-1 rounded-md text-xs font-bold font-nums transition-colors {pageSize === size ? 'bg-[#FFE145] text-gray-900 shadow-xs' : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'}"
+                                            class="px-2.5 py-1 rounded-md text-xs font-bold font-nums transition-colors {pageSize === size ? 'bg-[#FFE145] text-gray-900 shadow-xs' : 'text-secondary hover:text-gray-900 dark:hover:text-white'}"
                                         >
                                             {size}
                                         </button>
@@ -1697,7 +1699,7 @@
                                     type="button"
                                     on:click={() => setPage(currentPage - 1)}
                                     disabled={currentPage <= 1}
-                                    class="w-8 h-8 rounded-lg text-xs font-bold font-sdk transition-colors flex items-center justify-center bg-gray-100 dark:bg-white/5 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-white/10 disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
+                                    class="w-8 h-8 rounded-lg text-xs font-bold font-sdk transition-colors flex items-center justify-center bg-surface-muted text-secondary hover:bg-surface-hover disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
                                     aria-label={$t("leaderboard.prev_page")}
                                 >
                                     <Icon name="chevronLeft" class="w-3.5 h-3.5" />
@@ -1705,12 +1707,12 @@
 
                                 {#each getPageNumbers(currentPage, totalPages) as p}
                                     {#if p === '...'}
-                                        <span class="w-8 h-8 flex items-center justify-center text-xs text-gray-400 dark:text-gray-500 font-bold">...</span>
+                                        <span class="w-8 h-8 flex items-center justify-center text-xs text-muted font-bold">...</span>
                                     {:else}
                                         <button
                                             type="button"
-                                            on:click={() => setPage(p)}
-                                            class="w-8 h-8 rounded-lg text-xs font-bold font-nums transition-colors flex items-center justify-center cursor-pointer {currentPage === p ? 'bg-[#FFE145] text-gray-900 shadow-xs font-black' : 'bg-gray-100 dark:bg-white/5 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-white/10'}"
+                                            on:click={() => setPage(Number(p))}
+                                            class="w-8 h-8 rounded-lg text-xs font-bold font-nums transition-colors flex items-center justify-center cursor-pointer {currentPage === p ? 'bg-[#FFE145] text-gray-900 shadow-xs font-black' : 'bg-surface-muted text-secondary hover:bg-surface-hover'}"
                                         >
                                             {p}
                                         </button>
@@ -1721,7 +1723,7 @@
                                     type="button"
                                     on:click={() => setPage(currentPage + 1)}
                                     disabled={currentPage >= totalPages}
-                                    class="w-8 h-8 rounded-lg text-xs font-bold font-sdk transition-colors flex items-center justify-center bg-gray-100 dark:bg-white/5 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-white/10 disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
+                                    class="w-8 h-8 rounded-lg text-xs font-bold font-sdk transition-colors flex items-center justify-center bg-surface-muted text-secondary hover:bg-surface-hover disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
                                     aria-label={$t("leaderboard.next_page")}
                                 >
                                     <Icon name="chevronRight" class="w-3.5 h-3.5" />
@@ -1736,7 +1738,7 @@
 
     <Modal isOpen={!!selectedEntry} on:close={() => selectEntry(null)}>
         {#if selectedEntry}
-            <div class="bg-white dark:bg-[#383838] border border-gray-200 dark:border-[#444444] rounded-2xl p-6 md:p-8 w-full max-w-lg shadow-2xl relative cursor-auto" transition:fly={{ y: 50 }}>
+            <div class="bg-surface border border-line rounded-2xl p-6 md:p-8 w-full max-w-lg shadow-2xl relative cursor-auto" transition:fly={{ y: 50 }}>
                 <button
                     on:click={() => selectEntry(null)}
                     class="absolute top-4 right-4 text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
@@ -1744,25 +1746,25 @@
                     <Icon name="close" class="w-6 h-6" />
                 </button>
 
-                <div class="border-b border-gray-200 dark:border-white/10 pb-3 mb-3">
+                <div class="border-b border-line pb-3 mb-3">
                     <a href="/u/{selectedEntry.user.name}{selectedEntry.serverId ? `?server=${selectedEntry.serverId}` : ''}" class="inline-flex items-center gap-4 group">
                         {#if selectedEntry.user.picture && selectedEntry.user.avatar_strike === 0}
                             <img
                                 src={getAvatarUrl(selectedEntry.user.picture)}
                                 alt={selectedEntry.user.name}
-                                class="w-14 h-14 rounded-xl object-cover border border-gray-200 dark:border-white/10 group-hover:opacity-85 transition-opacity"
+                                class="w-14 h-14 rounded-xl object-cover border border-line group-hover:opacity-85 transition-opacity"
                             />
                         {:else}
-                            <div class="w-14 h-14 rounded-xl bg-gray-100 dark:bg-white/10 border border-gray-300 dark:border-white/20 flex items-center justify-center text-gray-700 dark:text-white/70 font-bold text-lg select-none group-hover:bg-gray-200 group-hover:dark:bg-white/20 transition-colors">
+                            <div class="w-14 h-14 rounded-xl bg-surface-hover border border-line flex items-center justify-center text-gray-700 dark:text-white/70 font-bold text-lg select-none group-hover:bg-gray-200 group-hover:dark:bg-white/20 transition-colors">
                                 {selectedEntry.user.name ? selectedEntry.user.name[0].toUpperCase() : "?"}
                             </div>
                         {/if}
                         <div>
-                            <h4 class="text-xl font-bold text-gray-900 dark:text-white font-sdk group-hover:text-[#d9a009] group-hover:dark:text-[#FFE145] transition-colors inline-flex items-center gap-1">
+                            <h4 class="text-xl font-bold text-primary font-sdk group-hover:text-[#d9a009] group-hover:dark:text-[#FFE145] transition-colors inline-flex items-center gap-1">
                                 <span>{selectedEntry.user.name}</span>
                                 <Icon name="sendToLink" class="w-4 h-4 text-gray-400 group-hover:text-[#d9a009] group-hover:dark:text-[#FFE145] transition-colors shrink-0" />
                             </h4>
-                            <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                            <div class="text-xs text-secondary mt-1">
                                 Level {selectedEntry.level} &bull; {getServerName(selectedEntry.serverId)}
                             </div>
                         </div>
@@ -1772,7 +1774,7 @@
                 {#if runDetailsLoading}
                     <div class="flex flex-col items-center justify-center py-12 gap-3">
                         <Icon name="loading" class="w-8 h-8 text-[#d9a009] dark:text-[#FFE145] animate-spin" />
-                        <span class="text-xs text-gray-500 dark:text-gray-400">{$t("leaderboard.loading_details")}</span>
+                        <span class="text-xs text-secondary">{$t("leaderboard.loading_details")}</span>
                     </div>
                 {:else if selectedRunDetails}
                     {#if selectedEvent === 'contract'}
@@ -1783,28 +1785,28 @@
                             hasBackground={false}
                             transparent={true}
                             hideRank={true}
-                            charHrefGenerator={(char) => {
+                            charHrefGenerator={(char: any) => {
                                 const op = getOperatorData(char);
                                 return (selectedEntry && op) ? `/u/${selectedEntry.user.name}?char=${op.id}${selectedEntry.serverId ? `&server=${selectedEntry.serverId}` : ''}` : null;
                             }}
                         />
                     {:else}
-                        <div class="flex flex-col gap-1.5 mb-3 pb-3 border-b border-gray-200 dark:border-white/10">
-                            <div class="text-sm font-medium dark:text-gray-400 text-gray-600">
+                        <div class="flex flex-col gap-1.5 mb-3 pb-3 border-b border-line">
+                            <div class="text-sm font-medium text-secondary">
                                 {$t("leaderboard.stage")}:
-                                <span class="text-gray-900 dark:text-white font-bold font-sdk ml-1">
+                                <span class="text-primary font-bold font-sdk ml-1">
                                     {selectedEvent === 'monument' || selectedEvent === 'echoesOfWar' ? getDungeonName(selectedRunDetails?.dungeonId || currentDungeonId) : $t(`leaderboard.${selectedEvent}`)}
                                 </span>
                             </div>
-                            <div class="text-sm font-medium dark:text-gray-400 text-gray-600">
+                            <div class="text-sm font-medium text-secondary">
                                 {$t("profile.clear_time_label")} 
-                                <span class="dark:text-white text-gray-900 font-bold text-lg ml-1 font-nums">
+                                <span class=" text-primary font-bold text-lg ml-1 font-nums">
                                     {$t("leaderboard.sec", { time: selectedRunDetails?.passTs !== undefined ? selectedRunDetails.passTs : selectedEntry.clear_time })}
                                 </span>
                             </div>
                         </div>
 
-                        <h5 class="text-sm text-gray-500 dark:text-gray-400 font-black mb-3">
+                        <h5 class="text-sm text-secondary font-black mb-3">
                             {$t("leaderboard.team")}
                         </h5>
                         
@@ -1826,8 +1828,8 @@
                         {#if selectedRunDetails.videoUrl || selectedEntry?.videoUrl}
                             {@const runVideoUrl = selectedRunDetails.videoUrl || selectedEntry?.videoUrl}
                             {@const embedUrl = getYouTubeEmbedUrl(runVideoUrl)}
-                            <div class="mt-4 pt-4 border-t border-gray-200 dark:border-white/10 flex flex-col gap-2">
-                                <span class="text-xs font-bold text-gray-600 dark:text-gray-300 flex items-center gap-1.5">
+                            <div class="mt-4 pt-4 border-t border-line flex flex-col gap-2">
+                                <span class="text-xs font-bold text-secondary flex items-center gap-1.5">
                                     <Icon name="youtube" class="w-4 h-4 text-red-500 fill-current" />
                                     {$t("contractVideo.video_title")}
                                 </span>
@@ -1847,7 +1849,7 @@
                         {/if}
                     {/if}
                 {:else}
-                    <div class="text-center py-10 text-gray-500 dark:text-gray-400 flex flex-col items-center justify-center gap-2">
+                    <div class="text-center py-10 text-secondary flex flex-col items-center justify-center gap-2">
                         <Icon name="noData" class="w-8 h-8 opacity-40" />
                         <span class="text-sm font-medium">{$t("emptyState.noData")}</span>
                     </div>

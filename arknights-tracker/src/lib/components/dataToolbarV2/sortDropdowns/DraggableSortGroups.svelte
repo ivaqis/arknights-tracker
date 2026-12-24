@@ -185,7 +185,7 @@
                     class="h-5 w-5 {
                         isGroupDragged(group)
                             ? 'text-[#f9b90c]'
-                            : 'text-gray-500 dark:text-gray-400'
+                            : 'text-secondary'
                     }"
                 />
 
@@ -196,7 +196,7 @@
                 {#if openableGroups}
 
                     <button
-                        class="flex flex-row gap-2 items-center text-sm dark:text-[#E0E0E0] font-bold text-gray-800 mb-2 hover:opacity-70"
+                        class="flex flex-row gap-2 items-center text-sm font-bold text-primary mb-2 hover:opacity-70"
                         on:click={() => toggleGroupOpen(group)}
                     >
 
@@ -217,7 +217,7 @@
 
                 {:else}
 
-                    <div class="flex flex-row gap-2 items-center text-sm dark:text-[#E0E0E0] font-bold text-gray-800 mb-2">
+                    <div class="flex flex-row gap-2 items-center text-sm font-bold text-primary mb-2">
 
                         <span>
                             {getLocaleFunc(group)}

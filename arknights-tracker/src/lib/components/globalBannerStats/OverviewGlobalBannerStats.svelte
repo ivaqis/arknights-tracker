@@ -11,9 +11,9 @@
     export let arsenalTicketsSpent: number | null = null;
 </script>
 
-<div class="bg-white dark:bg-[#383838] dark:border-[#444444] rounded-xl p-5 shadow-sm border border-gray-100">
+<div class="bg-surface rounded-xl p-5 shadow-sm border border-line-subtle">
 
-    <h3 class="text-lg font-bold font-sdk text-[#21272C] dark:text-[#FDFDFD] mb-2">
+    <h3 class="text-lg font-bold font-sdk text-primary mb-2">
         {$t("global.overview")}
     </h3>
 

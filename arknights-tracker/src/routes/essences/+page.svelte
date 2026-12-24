@@ -1,5 +1,12 @@
-<script module>
-    const savedSelection = {
+<script lang="ts" module>
+    const savedSelection: {
+        activeTab: string;
+        ids: Set<string>;
+        primaryId: string | null;
+        invAttr1: string | null;
+        invAttr2: string | null;
+        invAttr3: string | null;
+    } = {
         activeTab: "optimizer",
         ids: new Set(),
         primaryId: null,
@@ -9,7 +16,7 @@
     };
 </script>
 
-<script>
+<script lang="ts">
     import { browser } from "$app/environment";
     import { page } from "$app/stores";
     import BottomSheet from "$lib/components/BottomSheet.svelte";
@@ -22,6 +29,7 @@
     import { ReactiveFilterChain } from "$lib/classes/filters/ReactiveFilterChain";
     import { SearchFilter } from "$lib/classes/filters/SearchFilter";
     import DataToolbar from "$lib/components/dataToolbarV2/DataToolbar.svelte";
+    import TabSelector from "$lib/components/tabSelector/TabSelector.svelte";
     import WeaponFilterDropdown from "$lib/components/dataToolbarV2/filterDropdowns/WeaponFilterDropdown.svelte";
     import GroupTitle from "$lib/components/dataToolbarV2/GroupTitle.svelte";
     import SkillParamBox from "$lib/components/dataToolbarV2/paramBoxes/SkillParamBox.svelte";
@@ -31,10 +39,10 @@
     import Image from "$lib/components/Image.svelte";
     import Modal from "$lib/components/modals/Modal.svelte";
     import Tooltip from "$lib/components/Tooltip.svelte";
-    import { essences } from "$lib/data/items/essences.js";
-    import { enemyVariantMap } from "$lib/data/enemies.js";
-    import { locations } from "$lib/data/locations.js";
-    import { weapons } from "$lib/data/weapons.js";
+    import { essences } from "$lib/data/items/essences";
+    import { enemyVariantMap } from "$lib/data/enemies";
+    import { locations } from "$lib/data/locations";
+    import { weapons } from "$lib/data/weapons";
     import { t } from "$lib/i18n";
     import { accountStore } from "$lib/stores/accounts";
     import {
@@ -48,15 +56,15 @@
     import { isListItemsEqual } from "$lib/utils/collectionUtils";
     import { manualPotentials } from "$lib/stores/potentials";
     import { getPullCount, pullIndex } from "$lib/stores/pulls";
-    import { weaponEssences } from "$lib/stores/weaponEssences.js";
-    import { splitEquipmentView } from "$lib/stores/settings.js";
+    import { weaponEssences } from "$lib/stores/weaponEssences";
+    import { splitEquipmentView } from "$lib/stores/settings";
     import { openItemModal } from "$lib/stores/itemModal";
     import { getEnemyUrl } from "$lib/utils/linkUtils";
     import { getRarityColor } from "$lib/utils/colorUtils";
     import { scale } from "svelte/transition";
 
     const baseWeapons = Object.values(weapons || {}).filter((wp) => wp && wp.id);
-    let customWeapon = (() => {
+    let customWeapon: any = (() => {
         if (browser) {
             try {
                 const stored = localStorage.getItem("custom_weapon_essence");
@@ -69,7 +77,7 @@
     $: allWeapons = customWeapon ? [...baseWeapons, customWeapon] : baseWeapons;
 
     let isCustomModalOpen = false;
-    const modalAttr1Selector = new FilterSelector(["attr_agi", "attr_str", "attr_will", "attr_wisd", "attr_main"], x => x, 1);
+    const modalAttr1Selector = new FilterSelector(["attr_agi", "attr_str", "attr_will", "attr_wisd", "attr_main"], (x: any) => x, 1);
     const modalAttr2Selector = new FilterSelector([
         "attr_firedam",
         "attr_icedam",
@@ -83,7 +91,7 @@
         "attr_usp",
         "attr_physpell",
         "attr_magicdam"
-    ], x => x, 1);
+    ], (x: any) => x, 1);
     const modalAttr3Selector = new FilterSelector([
         "tacafter",
         "magabn",
@@ -99,11 +107,11 @@
         "keyword",
         "phyabn",
         "smash"
-    ], x => x, 1);
+    ], (x: any) => x, 1);
 
-    $: modalAttr1 = $modalAttr1Selector.paramList.find(p => $modalAttr1Selector.isSelected(p)) ?? null;
-    $: modalAttr2 = $modalAttr2Selector.paramList.find(p => $modalAttr2Selector.isSelected(p)) ?? null;
-    $: modalAttr3 = $modalAttr3Selector.paramList.find(p => $modalAttr3Selector.isSelected(p)) ?? null;
+    $: modalAttr1 = $modalAttr1Selector.paramList.find((p: any) => $modalAttr1Selector.isSelected(p)) ?? null;
+    $: modalAttr2 = $modalAttr2Selector.paramList.find((p: any) => $modalAttr2Selector.isSelected(p)) ?? null;
+    $: modalAttr3 = $modalAttr3Selector.paramList.find((p: any) => $modalAttr3Selector.isSelected(p)) ?? null;
 
     function openCustomModal() {
         modalAttr1Selector.clear();
@@ -151,11 +159,11 @@
         isCustomModalOpen = false;
     }
 
-    let sortDirection = "asc";
+    let sortDirection: any = "asc";
     let reverseMultiplier = 1;
     $: reverseMultiplier = sortDirection === "desc" ? -1 : 1;
 
-    const skillIcons = {
+    const skillIcons: Record<string, string> = {
         attr_atk: "atk",
         attr_hp: "hp",
         attr_agi: "agi",
@@ -173,7 +181,7 @@
         attr_physpell: "magicdam",
     };
 
-    const elementColors = {
+    const elementColors: Record<string, string> = {
         attr_firedam: "text-[#FE633D]",
         attr_icedam: "text-[#22C6D0]",
         attr_naturaldam: "text-[#AFCD47] dark:text-[#C3E354]",
@@ -224,7 +232,7 @@
 
     const defaultSortParams = getDefaultWeaponSortParams();
 
-    function checkSortParams(current, defaults) {
+    function checkSortParams(current: any, defaults: any) {
         if (!current || !current.sortFieldOrder || !current.sortFieldParams) {
             return false;
         }
@@ -251,7 +259,7 @@
         }
     }
 
-    function isWeaponOwned(wp) {
+    function isWeaponOwned(wp: any) {
         const activeId = $selectedId;
         const manualPots = $manualPotentials[activeId] || {};
         const pullsCount = getPullCount($pullIndex, wp.id, wp.name);
@@ -262,7 +270,7 @@
     }
 
     const weaponFiltersObj = getWeaponFilters(
-        (weaponId) => accountEssences[weaponId] || 0,
+        (weaponId: string) => accountEssences[weaponId] || 0,
         essenceWeaponSortParams
     );
 
@@ -273,9 +281,9 @@
     const attr3Filter = weaponFiltersObj.attr3;
     const essenceFilter = weaponFiltersObj.essence;
 
-    const locNameFilter = new SearchFilter(wp => $t(`weaponsList.${wp.id}`));
-    const engNameFilter = new SearchFilter(wp => wp.name || "");
-    const idFilter = new SearchFilter(wp => wp.id);
+    const locNameFilter = new SearchFilter((wp: any) => $t(`weaponsList.${wp.id}`));
+    const engNameFilter = new SearchFilter((wp: any) => wp.name || "");
+    const idFilter = new SearchFilter((wp: any) => wp.id);
 
     const searchChain = new ReactiveFilterChain()
         .or(locNameFilter)
@@ -307,15 +315,15 @@
         filterChain.endManual();
     }
 
-    const rarityComparator = new FieldValueComparator(wp => wp.rarity);
-    const typeComparator = new FieldValueComparator(wp => wp.type || wp.weapon || "");
-    const essenceComparator = new FieldValueComparator(wp => accountEssences[wp.id] || 0);
+    const rarityComparator = new FieldValueComparator((wp: any) => wp.rarity);
+    const typeComparator = new FieldValueComparator((wp: any) => wp.type || wp.weapon || "");
+    const essenceComparator = new FieldValueComparator((wp: any) => accountEssences[wp.id] || 0);
     const nameComparator = new LocaleComparator(
-        wp => $t(`weaponsList.${wp.id}`),
+        (wp: any) => $t(`weaponsList.${wp.id}`),
         normalizeLocale($currentLocale)
     );
 
-    function getComparator(name) {
+    function getComparator(name: string) {
         switch (name) {
             case "rarity":
                 return rarityComparator;
@@ -328,7 +336,7 @@
         }
     }
 
-    const comparatorChain = new ReactiveNamedComparatorChain(getComparator);
+    const comparatorChain = new ReactiveNamedComparatorChain(getComparator as any);
 
     $: {
         comparatorChain.beginManual();
@@ -382,7 +390,7 @@
 
     export const snapshot = {
         capture: () => displayLimit,
-        restore: (value) => {
+        restore: (value: any) => {
             if (typeof value === "number" && value > displayLimit) {
                 displayLimit = value;
             }
@@ -405,7 +413,7 @@
     }
     $: displayedWeapons = filteredWeapons.slice(0, displayLimit);
 
-    function infiniteScroll(node) {
+    function infiniteScroll(node: HTMLElement) {
         const observer = new IntersectionObserver(
             (entries) => {
                 if (
@@ -431,9 +439,9 @@
             : savedSelection.ids.size > 0)
         : false;
 
-    const invAttr1Selector = new FilterSelector(attr1Skills, x => x, 1);
-    const invAttr2Selector = new FilterSelector(attr2Skills, x => x, 1);
-    const invAttr3Selector = new FilterSelector(attr3Skills, x => x, 1);
+    const invAttr1Selector = new FilterSelector(attr1Skills, (x: any) => x, 1);
+    const invAttr2Selector = new FilterSelector(attr2Skills, (x: any) => x, 1);
+    const invAttr3Selector = new FilterSelector(attr3Skills, (x: any) => x, 1);
 
     if (browser) {
         if (savedSelection.invAttr1 && invAttr1Selector.isValidParam(savedSelection.invAttr1)) {
@@ -447,9 +455,9 @@
         }
     }
 
-    $: invAttr1 = $invAttr1Selector.paramList.find(p => $invAttr1Selector.isSelected(p)) ?? null;
-    $: invAttr2 = $invAttr2Selector.paramList.find(p => $invAttr2Selector.isSelected(p)) ?? null;
-    $: invAttr3 = $invAttr3Selector.paramList.find(p => $invAttr3Selector.isSelected(p)) ?? null;
+    $: invAttr1 = $invAttr1Selector.paramList.find((p: any) => $invAttr1Selector.isSelected(p)) ?? null;
+    $: invAttr2 = $invAttr2Selector.paramList.find((p: any) => $invAttr2Selector.isSelected(p)) ?? null;
+    $: invAttr3 = $invAttr3Selector.paramList.find((p: any) => $invAttr3Selector.isSelected(p)) ?? null;
 
     $: if (browser) {
         savedSelection.activeTab = activeTab;
@@ -497,8 +505,8 @@
     $: invGroup1 = invMatches
         .filter((m) => m.matchCount === 1)
         .sort((a, b) => b.weapon.rarity - a.weapon.rarity);
-    let selectedWeaponIds = browser ? new Set(savedSelection.ids) : new Set();
-    let primaryWeaponId = browser ? savedSelection.primaryId : null;
+    let selectedWeaponIds = browser ? new Set<string>(savedSelection.ids) : new Set<string>();
+    let primaryWeaponId: string | null = browser ? savedSelection.primaryId : null;
     let hasLoadedUrlParam = false;
 
     $: if (browser) {
@@ -521,7 +529,7 @@
         }
     }
 
-    function toggleWeaponSelection(wpId) {
+    function toggleWeaponSelection(wpId: string) {
         if (selectedWeaponIds.has(wpId)) {
             selectedWeaponIds.delete(wpId);
             if (primaryWeaponId === wpId) {
@@ -541,7 +549,7 @@
         }
     }
 
-    function setPrimaryWeapon(wpId) {
+    function setPrimaryWeapon(wpId: string) {
         primaryWeaponId = wpId;
     }
 
@@ -558,8 +566,14 @@
         allWeapons,
     );
 
-    function computeWishlist(selectedIds, primaryId, weaponsList) {
-        let wishlist = {
+    function computeWishlist(selectedIds: Set<string>, primaryId: string | null, weaponsList: any[]) {
+        let wishlist: {
+            primary: any;
+            secondary: any[];
+            attr1: string[];
+            lockedAttr23: string | null;
+            totalConflicts: number;
+        } = {
             primary: null,
             secondary: [],
             attr1: [],
@@ -570,26 +584,26 @@
         if (selectedIds.size === 0 || !primaryId) return wishlist;
 
         let selectedWeapons = Array.from(selectedIds)
-            .map((id) => weaponsList.find((w) => w.id === id))
+            .map((id) => weaponsList.find((w: any) => w.id === id))
             .filter(Boolean);
-        wishlist.primary = selectedWeapons.find((w) => w.id === primaryId);
+        wishlist.primary = selectedWeapons.find((w: any) => w.id === primaryId);
 
         if (!wishlist.primary) return wishlist;
 
-        let pAttr1 = wishlist.primary.skills.filter((s) =>
+        let pAttr1 = wishlist.primary.skills.filter((s: string) =>
             attr1Skills.includes(s),
         );
         let pAttr23 = wishlist.primary.skills.filter(
-            (s) => attr2Skills.includes(s) || attr3Skills.includes(s),
+            (s: string) => attr2Skills.includes(s) || attr3Skills.includes(s),
         );
 
-        let bestLock = null;
+        let bestLock: string | null = null;
         let maxIntersections = -1;
 
         if (pAttr23.length > 0) {
-            pAttr23.forEach((stat) => {
+            pAttr23.forEach((stat: string) => {
                 let intersections = 0;
-                selectedWeapons.forEach((w) => {
+                selectedWeapons.forEach((w: any) => {
                     if (w.id !== primaryId && w.skills.includes(stat))
                         intersections++;
                 });
@@ -602,29 +616,30 @@
         }
 
         wishlist.attr1.push(...pAttr1);
-        selectedWeapons.forEach((w) => {
+        selectedWeapons.forEach((w: any) => {
             if (w.id === primaryId) return;
-            let wAttr1 = w.skills.filter((s) => attr1Skills.includes(s));
-            wAttr1.forEach((s) => {
+            let wAttr1 = w.skills.filter((s: string) => attr1Skills.includes(s));
+            wAttr1.forEach((s: string) => {
                 if (wishlist.attr1.length < 3 && !wishlist.attr1.includes(s)) {
                     wishlist.attr1.push(s);
                 }
             });
         });
 
-        selectedWeapons.forEach((w) => {
+        selectedWeapons.forEach((w: any) => {
             if (w.id === primaryId) return;
-            let weaponData = { weapon: w, stats: [], hasConflict: false };
+            let weaponData: { weapon: any; stats: any[]; hasConflict: boolean } = { weapon: w, stats: [], hasConflict: false };
 
             let wAttr23 = w.skills.filter(
-                (s) => attr2Skills.includes(s) || attr3Skills.includes(s),
+                (s: string) => attr2Skills.includes(s) || attr3Skills.includes(s),
             );
-            let hasAttr23Conflict =
+            let hasAttr23Conflict = Boolean(
                 wAttr23.length > 0 &&
                 wishlist.lockedAttr23 &&
-                !wAttr23.includes(wishlist.lockedAttr23);
+                !wAttr23.includes(wishlist.lockedAttr23),
+            );
 
-            w.skills.forEach((s) => {
+            w.skills.forEach((s: string) => {
                 let isConflict = false;
 
                 if (attr1Skills.includes(s)) {
@@ -648,9 +663,9 @@
     }
 
     let isEssenceModalOpen = false;
-    let activeDungeonId = null;
+    let activeDungeonId: string | null = null;
 
-    function openEssencesModal(dungeonId) {
+    function openEssencesModal(dungeonId: string) {
         activeDungeonId = dungeonId;
         isEssenceModalOpen = true;
     }
@@ -660,15 +675,15 @@
         activeDungeonId = null;
     }
 
-    function getDungeonAttributes(dungeonId) {
+    function getDungeonAttributes(dungeonId: string | null) {
         if (!dungeonId) return { attr1: [], attr2: [], attr3: [] };
         const dungeonEssences = Object.values(essences).filter(
-            (e) => e.obtain && e.obtain.includes(dungeonId)
+            (e: any) => e.obtain && e.obtain.includes(dungeonId)
         );
 
-        const skills = new Set();
-        dungeonEssences.forEach((essence) => {
-            essence.skills.forEach((s) => {
+        const skills = new Set<string>();
+        dungeonEssences.forEach((essence: any) => {
+            essence.skills.forEach((s: any) => {
                 skills.add(s.id);
             });
         });
@@ -689,35 +704,35 @@
     );
 
     function computeOptimizer(
-        selectedIds,
-        primaryId,
-        weaponsList,
-        essencesData,
-        wishlist,
+        selectedIds: Set<string>,
+        primaryId: string | null,
+        weaponsList: any[],
+        essencesData: Record<string, any>,
+        wishlist: any,
     ) {
         if (selectedIds.size === 0) return [];
 
         const selectedWeapons = Array.from(selectedIds)
-            .map((id) => weaponsList.find((w) => w.id === id))
+            .map((id) => weaponsList.find((w: any) => w.id === id))
             .filter(Boolean);
-        const dungeonMap = {};
+        const dungeonMap: Record<string, Record<string, any>> = {};
 
-        const allDungeons = new Set();
-        Object.values(essencesData).forEach((essence) => {
+        const allDungeons = new Set<string>();
+        Object.values(essencesData).forEach((essence: any) => {
             if (essence.obtain) {
-                essence.obtain.forEach((d) => allDungeons.add(d));
+                essence.obtain.forEach((d: string) => allDungeons.add(d));
             }
         });
 
         allDungeons.forEach((dungeonId) => {
             const dungeonEssences = Object.values(essencesData).filter(
-                (essence) => essence.obtain && essence.obtain.includes(dungeonId)
+                (essence: any) => essence.obtain && essence.obtain.includes(dungeonId)
             );
 
-            selectedWeapons.forEach((wp) => {
-                const matchedSkills = wp.skills.filter((skillId) =>
-                    dungeonEssences.some((essence) =>
-                        essence.skills.some((s) => s.id === skillId)
+            selectedWeapons.forEach((wp: any) => {
+                const matchedSkills = wp.skills.filter((skillId: string) =>
+                    dungeonEssences.some((essence: any) =>
+                        essence.skills.some((s: any) => s.id === skillId)
                     )
                 );
 
@@ -727,32 +742,32 @@
                 let effectiveCount = matchCount;
                 if (wishlist && primaryId !== wp.id) {
                     const secData = wishlist.secondary.find(
-                        (s) => s.weapon.id === wp.id,
+                        (s: any) => s.weapon.id === wp.id,
                     );
                     if (secData) {
-                        effectiveCount = matchedSkills.filter((skillId) => {
+                        effectiveCount = matchedSkills.filter((skillId: string) => {
                             const stat = secData.stats.find(
-                                (s) => s.id === skillId,
+                                (s: any) => s.id === skillId,
                             );
                             return stat ? !stat.isConflict : true;
                         }).length;
                     }
                 }
 
-                let bestEssence = null;
+                let bestEssence: any = null;
                 let bestEssenceMatchCount = -1;
                 let bestEssenceRarity = -1;
                 let bestEssenceLevelSum = -1;
 
-                dungeonEssences.forEach((essence) => {
-                    const essenceSkillIds = essence.skills.map((s) => s.id);
-                    const essenceMatchCount = wp.skills.filter((s) =>
+                dungeonEssences.forEach((essence: any) => {
+                    const essenceSkillIds = essence.skills.map((s: any) => s.id);
+                    const essenceMatchCount = wp.skills.filter((s: string) =>
                         essenceSkillIds.includes(s)
                     ).length;
                     if (essenceMatchCount === 0) return;
 
                     const essenceLevelSum = essence.skills.reduce(
-                        (sum, s) => sum + s.level,
+                        (sum: number, s: any) => sum + s.level,
                         0,
                     );
 
@@ -809,22 +824,22 @@
                 ).length;
 
                 const pWeapon = wishlist.primary;
-                let suggestionBlocks = [];
+                let suggestionBlocks: any[] = [];
                 let totalSuggestionsCount = 0;
 
                 if (pWeapon && weaponsMatched[pWeapon.id]) {
                     const dungeonEssences = Object.values(essencesData).filter(
-                        (e) => e.obtain && e.obtain.includes(dungeonId),
+                        (e: any) => e.obtain && e.obtain.includes(dungeonId),
                     );
 
                     let possibleLocks = pWeapon.skills.filter(
-                        (s) =>
+                        (s: string) =>
                             attr2Skills.includes(s) || attr3Skills.includes(s),
                     );
-                    let validLocks = possibleLocks.filter((lockStat) => {
-                        return wishlist.secondary.every((sec) => {
+                    let validLocks = possibleLocks.filter((lockStat: string) => {
+                        return wishlist.secondary.every((sec: any) => {
                             let wAttr23 = sec.weapon.skills.filter(
-                                (s) =>
+                                (s: string) =>
                                     attr2Skills.includes(s) ||
                                     attr3Skills.includes(s),
                             );
@@ -835,16 +850,16 @@
                         });
                     });
 
-                    validLocks.forEach((lockStat) => {
+                    validLocks.forEach((lockStat: string) => {
                         let isAttr2 = attr2Skills.includes(lockStat);
-                        let block = { lock: lockStat, isAttr2, groups: {} };
+                        let block: { lock: string; isAttr2: boolean; groups: Record<string, any>; groupsList?: any[] } = { lock: lockStat, isAttr2, groups: {} };
 
-                        weaponsList.forEach((wp) => {
+                        weaponsList.forEach((wp: any) => {
                             if (selectedIds.has(wp.id)) return;
                             if (wp.id === "custom_weapon") return;
 
                             const wAttr23 = wp.skills.filter(
-                                (s) =>
+                                (s: string) =>
                                     attr2Skills.includes(s) ||
                                     attr3Skills.includes(s),
                             );
@@ -854,14 +869,14 @@
                             )
                                 return;
 
-                            const can3_3 = wp.skills.every((skill) =>
-                                dungeonEssences.some((essence) =>
-                                    essence.skills.some((s) => s.id === skill)
+                            const can3_3 = wp.skills.every((skill: string) =>
+                                dungeonEssences.some((essence: any) =>
+                                    essence.skills.some((s: any) => s.id === skill)
                                 )
                             );
 
                             if (can3_3) {
-                                const wAttr1 = wp.skills.find((s) =>
+                                const wAttr1 = wp.skills.find((s: string) =>
                                     attr1Skills.includes(s),
                                 );
                                 if (!wAttr1) return;
@@ -885,14 +900,14 @@
 
                         if (Object.keys(block.groups).length > 0) {
                             block.groupsList = Object.entries(block.groups)
-                                .map(([key, data]) => {
+                                .map(([key, data]: [string, any]) => {
                                     totalSuggestionsCount +=
                                         data.weapons.length;
                                     return {
                                         attr: key === "FREE_GROUP" ? null : key,
                                         isFree: data.isFree,
                                         weapons: data.weapons
-                                            .sort((a, b) => b.rarity - a.rarity)
+                                            .sort((a: any, b: any) => b.rarity - a.rarity)
                                             .slice(0, 16),
                                     };
                                 })
@@ -938,7 +953,7 @@
         return results.slice(0, 3);
     }
 
-    function getLocationIcon(dungeonId) {
+    function getLocationIcon(dungeonId: string) {
         const loc = locations[dungeonId];
         if (loc && loc.region) {
             return loc.region;
@@ -946,50 +961,50 @@
         return "theHub";
     }
 
-    const regionColors = {
+    const regionColors: Record<string, string> = {
         theBase: "#BCE200",
         wuling: "#00B4A8",
         default: "#00B4A8",
     };
 
-    function getRegionColor(regionId) {
+    function getRegionColor(regionId: string) {
         return regionColors[regionId] || regionColors["default"];
     }
 
-    let collapsedSuggestions = {};
+    let collapsedSuggestions: Record<string, boolean> = {};
 
-    function toggleSuggestions(dungeonId) {
+    function toggleSuggestions(dungeonId: string) {
         collapsedSuggestions[dungeonId] = !collapsedSuggestions[dungeonId];
         collapsedSuggestions = { ...collapsedSuggestions };
     }
 
-    let dimmedWeaponIds = new Set();
+    let dimmedWeaponIds = new Set<string>();
 
     $: {
-        let newDimmed = new Set();
+        let newDimmed = new Set<string>();
         if (selectedWeaponIds.size > 0) {
-            let selectedWeaponsDungeons = [];
+            let selectedWeaponsDungeons: Set<string>[] = [];
 
             Array.from(selectedWeaponIds).forEach((wpId) => {
-                let dSet = new Set();
-                const wp = allWeapons.find((w) => w.id === wpId);
+                let dSet = new Set<string>();
+                const wp = allWeapons.find((w: any) => w.id === wpId);
                 if (wp) {
                     // Find all unique dungeons
-                    const dungeons = new Set();
-                    Object.values(essences).forEach((ess) => {
+                    const dungeons = new Set<string>();
+                    Object.values(essences).forEach((ess: any) => {
                         if (ess.obtain) {
-                            ess.obtain.forEach((dId) => dungeons.add(dId));
+                            ess.obtain.forEach((dId: string) => dungeons.add(dId));
                         }
                     });
                     
                     // Check if all 3 skills of the weapon are dropped in that dungeon
                     dungeons.forEach((dId) => {
                         const dungeonEssences = Object.values(essences).filter(
-                            (e) => e.obtain && e.obtain.includes(dId)
+                            (e: any) => e.obtain && e.obtain.includes(dId)
                         );
-                        const allCovered = wp.skills.every((skillId) =>
-                            dungeonEssences.some((e) =>
-                                e.skills.some((es) => es.id === skillId)
+                        const allCovered = wp.skills.every((skillId: string) =>
+                            dungeonEssences.some((e: any) =>
+                                e.skills.some((es: any) => es.id === skillId)
                             )
                         );
                         if (allCovered) {
@@ -1000,28 +1015,28 @@
                 selectedWeaponsDungeons.push(dSet);
             });
 
-            let commonDungeons = new Set(selectedWeaponsDungeons[0] || []);
+            let commonDungeons = new Set<string>(selectedWeaponsDungeons[0] || []);
             for (let i = 1; i < selectedWeaponsDungeons.length; i++) {
-                commonDungeons = new Set(
+                commonDungeons = new Set<string>(
                     [...commonDungeons].filter((x) =>
                         selectedWeaponsDungeons[i].has(x),
                     ),
                 );
             }
 
-            allWeapons.forEach((wp) => {
+            allWeapons.forEach((wp: any) => {
                 if (selectedWeaponIds.has(wp.id)) return;
                 let hasConflict = false;
                 let wAttr23 = wp.skills.filter(
-                    (s) => attr2Skills.includes(s) || attr3Skills.includes(s),
+                    (s: string) => attr2Skills.includes(s) || attr3Skills.includes(s),
                 );
                 if (selectedWeaponIds.size === 1) {
                     const pWp = allWeapons.find(
-                        (w) => w.id === primaryWeaponId,
+                        (w: any) => w.id === primaryWeaponId,
                     );
                     const pAttr23 = pWp
                         ? pWp.skills.filter(
-                              (s) =>
+                              (s: string) =>
                                   attr2Skills.includes(s) ||
                                   attr3Skills.includes(s),
                           )
@@ -1029,7 +1044,7 @@
                     if (
                         wAttr23.length > 0 &&
                         pAttr23.length > 0 &&
-                        !wAttr23.some((s) => pAttr23.includes(s))
+                        !wAttr23.some((s: string) => pAttr23.includes(s))
                     ) {
                         hasConflict = true;
                     }
@@ -1043,8 +1058,8 @@
                     }
                 }
 
-                let wAttr1 = wp.skills.filter((s) => attr1Skills.includes(s));
-                wAttr1.forEach((s) => {
+                let wAttr1 = wp.skills.filter((s: string) => attr1Skills.includes(s));
+                wAttr1.forEach((s: string) => {
                     if (
                         wishlistData.attr1.length >= 3 &&
                         !wishlistData.attr1.includes(s)
@@ -1057,11 +1072,11 @@
                 if (!hasConflict && commonDungeons.size > 0) {
                     for (const dId of commonDungeons) {
                         const dungeonEssences = Object.values(essences).filter(
-                            (e) => e.obtain && e.obtain.includes(dId)
+                            (e: any) => e.obtain && e.obtain.includes(dId)
                         );
-                        const allCovered = wp.skills.every((skillId) =>
-                            dungeonEssences.some((e) =>
-                                e.skills.some((es) => es.id === skillId)
+                        const allCovered = wp.skills.every((skillId: string) =>
+                            dungeonEssences.some((e: any) =>
+                                e.skills.some((es: any) => es.id === skillId)
                             )
                         );
                         if (allCovered) {
@@ -1090,42 +1105,29 @@
 <div class="max-w-[100%] min-h-screen flex flex-col xl:flex-row gap-8">
     <h1 class="sr-only">{$t("pages.essences")}</h1>
     <div
-        class="w-full xl:w-[45%] flex flex-col xl:border-r border-gray-200 dark:border-[#333] xl:pr-8"
+        class="w-full xl:w-[45%] flex flex-col xl:border-r border-line-dim xl:pr-8"
     >
         <div
-            class="flex items-center justify-between mb-6 border-b border-gray-200 dark:border-[#333] mt-2"
+            class="flex items-center justify-between mb-6 border-b border-line-dim mt-2"
         >
-            <div class="flex gap-6">
-                <button
-                    class="text-lg font-bold pb-2 border-b-2 transition-colors {activeTab ===
-                    'optimizer'
-                        ? 'border-[#F9B90C] text-[#21272C] dark:text-white'
-                        : 'border-transparent text-gray-400 hover:text-gray-600 dark:hover:text-gray-300'}"
-                    on:click={() => (activeTab = "optimizer")}
-                >
-                    {$t("essencesPage.optimizer")}
-                </button>
-                <button
-                    class="text-lg font-bold pb-2 border-b-2 transition-colors {activeTab ===
-                    'inventory'
-                        ? 'border-[#F9B90C] text-[#21272C] dark:text-white'
-                        : 'border-transparent text-gray-400 hover:text-gray-600 dark:hover:text-gray-300'}"
-                    on:click={() => (activeTab = "inventory")}
-                >
-                    {$t("essencesPage.inventory")}
-                </button>
-            </div>
+            <TabSelector
+                tabList={["optimizer", "inventory"]}
+                activeTab={activeTab}
+                showBorder={false}
+                onTabSelect={({ selectedTab }) => (activeTab = selectedTab)}
+                getLocaleFn={(tab) => $t(`essencesPage.${tab}`)}
+            />
 
             {#if activeTab === "optimizer" && selectedWeaponIds.size > 0}
                 <button
-                    class="text-xs font-bold text-gray-500 mb-2 dark:text-gray-400 border border-gray-300 dark:border-[#444444] rounded-full px-4 py-1.5 hover:text-[#F9B90C] hover:border-[#F9B90C] hover:bg-white hover:dark:bg-[#FFB200]/80 hover:dark:border-[#FFB200] hover:dark:text-[#E0E0E0] transition-all uppercase tracking-wider"
+                    class="text-xs font-bold text-secondary mb-2 border border-line rounded-full px-4 py-1.5 hover:text-[#F9B90C] hover:border-[#F9B90C] hover:bg-white hover:dark:bg-[#FFB200]/80 hover:dark:border-[#FFB200] hover:dark:text-[#E0E0E0] transition-all uppercase tracking-wider"
                     on:click={clearSelection}
                 >
                     {$t("essencesPage.reset")}
                 </button>
             {:else if activeTab === "inventory" && invSelectedCount > 0}
                 <button
-                    class="text-xs font-bold text-gray-500 mb-2 dark:text-gray-400 border border-gray-300 dark:border-[#444444] rounded-full px-4 py-1.5 hover:text-[#F9B90C] hover:border-[#F9B90C] hover:bg-white hover:dark:bg-[#FFB200]/80 hover:dark:border-[#FFB200] hover:dark:text-[#E0E0E0] transition-all uppercase tracking-wider"
+                    class="text-xs font-bold text-secondary mb-2 border border-line rounded-full px-4 py-1.5 hover:text-[#F9B90C] hover:border-[#F9B90C] hover:bg-white hover:dark:bg-[#FFB200]/80 hover:dark:border-[#FFB200] hover:dark:text-[#E0E0E0] transition-all uppercase tracking-wider"
                     on:click={clearInvFilters}
                 >
                     {$t("essencesPage.reset")}
@@ -1172,7 +1174,7 @@
                         <Tooltip text={$t("essencesPage.addCustomWeapon")} class="w-full h-full block">
                             <button
                                 type="button"
-                                class="w-full h-full aspect-square rounded-[6px] border-2 border-dashed border-gray-400 dark:border-[#555] hover:border-[#F8B80C] dark:hover:border-[#F8B80C] hover:text-[#F8B80C] dark:hover:text-[#F8B80C] transition-colors flex items-center justify-center text-gray-400 dark:text-gray-500 bg-transparent cursor-pointer"
+                                class="w-full h-full aspect-square rounded-[6px] border-2 border-dashed border-gray-400 dark:border-[#555] hover:border-[#F8B80C] dark:hover:border-[#F8B80C] hover:text-[#F8B80C] dark:hover:text-[#F8B80C] transition-colors flex items-center justify-center text-muted bg-transparent cursor-pointer"
                                 on:click={openCustomModal}
                             >
                                 <span class="text-3xl font-bold select-none">+</span>
@@ -1200,7 +1202,7 @@
 
                         <div class="relative w-full h-full rounded-[6px] overflow-hidden bg-white dark:bg-[#2a2a2a]">
                             <div
-                                class="absolute inset-0 bg-gradient-to-br from-[#4a4a4a] to-[#2d2d2d] dark:from-[#3a3a3a] dark:to-[#1a1a1a] transition-all duration-200 group-hover:from-[#5E5E5E] group-hover:to-[#3E3E3E] dark:group-hover:from-[#404040] dark:group-hover:to-[#2C2C2C]"
+                                class="card-bg absolute inset-0 bg-gradient-to-br from-[#4a4a4a] to-[#2d2d2d] dark:from-[#3a3a3a] dark:to-[#1a1a1a] transition-all duration-200 group-hover:from-[#5E5E5E] group-hover:to-[#3E3E3E] dark:group-hover:from-[#404040] dark:group-hover:to-[#2C2C2C]"
                             ></div>
 
                             <div class="absolute inset-0 flex items-center justify-center z-0 bottom-[6px]">
@@ -1269,7 +1271,6 @@
                     >
                         <WeaponCard
                             weapon={wp}
-                            isNew={wp.isNew}
                             asLink={false}
                             className="w-full h-full"
                             hidePot={false}
@@ -1303,11 +1304,11 @@
 
             {#if filteredWeapons.length === 0}
                 <div
-                    class="text-center py-10 text-gray-400 italic flex flex-col items-center bg-gray-50 dark:bg-[#2C2C2C] rounded-2xl border border-dashed dark:border-[#333]"
+                    class="text-center py-10 text-gray-400 italic flex flex-col items-center bg-surface-muted rounded-2xl border border-dashed dark:border-[#333]"
                 >
                     <Icon name="noData" class="w-8 h-8 mb-2 opacity-30" />
                     <p class="text-sm">
-                        {$t("emptyState.noData") || "No weapons found"}
+                        {$t("emptyState.noData")}
                     </p>
                 </div>
             {/if}
@@ -1358,10 +1359,6 @@
 
     <BottomSheet
         bind:isOpen={isBottomSheetOpen}
-        title={activeTab === 'optimizer' ? ($t("essencesPage.optimizerResults") || "Optimization Results") : ($t("essencesPage.suitableWeapons") || "Suitable Weapons")}
-        showReset={activeTab === 'optimizer' ? selectedWeaponIds.size > 0 : invSelectedCount > 0}
-        onReset={activeTab === 'optimizer' ? clearSelection : clearInvFilters}
-        resetLabel={$t("essencesPage.reset") || "Reset"}
         className="w-full xl:w-[55%] flex flex-col pb-8 pt-2"
     >
         {#if activeTab === "optimizer"}
@@ -1371,7 +1368,7 @@
                 >
                     <Icon name="noData" class="w-16 h-16 mb-4 text-gray-500" />
                     <h3
-                        class="text-xl font-bold dark:text-white text-gray-800 mb-2"
+                        class="text-xl font-bold text-primary mb-2"
                     >
                         {$t("essencesPage.nothingSelected")}
                     </h3>
@@ -1402,7 +1399,7 @@
                             class="bg-white dark:bg-[#1A1A1A] rounded-xl overflow-hidden shadow-sm"
                         >
                             <div
-                                class="flex items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-[#202020] border-l-4"
+                                class="flex items-center gap-2 px-4 py-2 bg-surface-muted border-l-4"
                                 style="border-left-color: {rColor};"
                             >
                                 <Icon
@@ -1411,7 +1408,7 @@
                                     style="color: {rColor};"
                                 />
                                 <h3
-                                    class="text-md font-bold text-gray-900 dark:text-white"
+                                    class="text-md font-bold text-primary"
                                 >
                                     {$t(`energyPoints.${dungeon.dungeonId}`) ||
                                         dungeon.dungeonId}
@@ -1419,7 +1416,7 @@
                             </div>
 
                             <div
-                                class="px-4 py-3 flex flex-wrap gap-4 justify-between items-center border-b border-gray-200 dark:border-[#333]"
+                                class="px-4 py-3 flex flex-wrap gap-4 justify-between items-center border-b border-line"
                             >
                                 <div class="flex items-center gap-3 group">
                                     <div
@@ -1434,7 +1431,7 @@
                                                     src={`/images/enemies/${baseEnemyId}.png`}
                                                     alt={$t(`enemies.${baseEnemyId}`)}
                                                     class="w-full h-full object-cover"
-                                                    on:error={(e) => (e.target.src = "/images/boss_placeholder.png")}
+                                                    on:error={(e) => { (e.currentTarget as HTMLImageElement).src = "/images/boss_placeholder.png"; }}
                                                 />
                                             </a>
                                         {:else}
@@ -1447,17 +1444,17 @@
                                     </div>
                                     <div>
                                         <div
-                                            class="text-md font-bold text-gray-900 dark:text-[#E0E0E0]"
+                                            class="text-md font-bold text-primary"
                                         >
                                             {#if firstEnemyId}
                                                 <a 
                                                     href={enemyUrl}
-                                                    class="text-md font-bold text-gray-900 dark:text-[#E0E0E0] group-hover:text-black group-hover:dark:text-white transition-opacity block w-max"
+                                                    class="text-md font-bold text-primary group-hover:text-black group-hover:dark:text-white transition-opacity block w-max"
                                                 >
                                                     {$t(`enemies.${baseEnemyId}`)}
                                                 </a>
                                             {:else}
-                                                <div class="text-md font-bold text-gray-900 dark:text-[#E0E0E0]">
+                                                <div class="text-md font-bold text-primary">
                                                     {$t("essencesPage.unknownBoss")}
                                                 </div>
                                             {/if}
@@ -1466,7 +1463,7 @@
                                             class="flex items-center gap-2 mt-0.5"
                                         >
                                             <span
-                                                class="text-xs text-gray-500 dark:text-gray-400"
+                                                class="text-xs text-secondary"
                                             >
                                                 {$t("essencesPage.covers")}
                                                 {dungeon.perfectMatches}/{selectedWeaponIds.size}
@@ -1492,7 +1489,6 @@
                                         variant="roundSmall"
                                         color="gray"
                                         onClick={() => openEssencesModal(dungeon.dungeonId)}
-                                        title={$t("essencesPage.viewEssences") || "Essences"}
                                     >
                                         <span class="flex items-center justify-center">
                                             <Icon name="essence" class="w-4 h-4 text-current" />
@@ -1520,7 +1516,7 @@
                             </div>
 
                             <div
-                                class="px-4 py-3 bg-gray-50/50 dark:bg-[#202020] border-b border-gray-200 dark:border-[#333]"
+                                class="px-4 py-3 bg-gray-50/50 dark:bg-[#202020] border-b border-line"
                             >
                                 <div
                                     class="text-[11px] font-bold text-gray-500 mb-2"
@@ -1530,7 +1526,7 @@
                                 <div class="flex flex-col gap-2">
                                     <div class="flex items-center gap-2">
                                         <span
-                                            class="text-xs font-medium text-gray-700 dark:text-gray-300 w-[80px] shrink-0"
+                                            class="text-xs font-medium text-secondary w-[80px] shrink-0"
                                         >
                                             {$t("essencesPage.attr1")}:
                                         </span>
@@ -1545,7 +1541,7 @@
                                             {/each}
                                             {#each Array(Math.max(0, 3 - wishlistData.attr1.length)) as _}
                                                 <div
-                                                    class="px-2 py-0.5 rounded text-[11px] font-bold border border-dashed border-gray-400 text-gray-500 dark:text-gray-400 bg-transparent"
+                                                    class="px-2 py-0.5 rounded text-[11px] font-bold border border-dashed border-gray-400 text-secondary bg-transparent"
                                                 >
                                                     {$t("essencesPage.anyAttr")}
                                                 </div>
@@ -1555,7 +1551,7 @@
                                     {#if wishlistData.lockedAttr23}
                                         <div class="flex items-center gap-2">
                                             <span
-                                                class="text-xs font-medium text-gray-700 dark:text-gray-300 w-[80px] shrink-0"
+                                                class="text-xs font-medium text-secondary w-[80px] shrink-0"
                                             >
                                                 {attr2Skills.includes(
                                                     wishlistData.lockedAttr23,
@@ -1593,14 +1589,14 @@
                                         : null}
 
                                     <div
-                                        class="flex items-center gap-3 bg-gray-50 dark:bg-[#252525] rounded-lg p-3"
+                                        class="flex items-center gap-3 bg-surface-muted rounded-lg p-3"
                                     >
                                         <div
                                             class="relative w-12 h-12 flex-shrink-0 group/icon"
                                         >
                                             {#if match.weapon.id === "custom_weapon"}
                                                 <div
-                                                    class="block w-full h-full rounded border border-gray-300 dark:border-[#333] border-b-[3px] border-b-[#F4700C] scale-110 overflow-hidden bg-gradient-to-br from-gray-50 to-gray-200 dark:from-[#3a3a3a] dark:to-[#1a1a1a] flex items-center justify-center shadow-sm"
+                                                    class="card-bg block w-full h-full rounded border border-line border-b-[3px] border-b-[#F4700C] scale-110 overflow-hidden bg-gradient-to-br from-gray-50 to-gray-200 dark:from-[#3a3a3a] dark:to-[#1a1a1a] flex items-center justify-center shadow-sm"
                                                 >
                                                     <Icon name="sword" class="w-5 h-5 text-gray-400 dark:text-gray-300" />
                                                 </div>
@@ -1608,7 +1604,7 @@
                                                 <button
                                                     type="button"
                                                     on:click={() => openItemModal(match.weapon.id)}
-                                                    class="block w-full h-full rounded border border-gray-300 dark:border-[#333] border-b-[3px] scale-110 overflow-hidden bg-gradient-to-br from-gray-50 to-gray-200 dark:from-[#3a3a3a] dark:to-[#1a1a1a] flex items-center justify-center shadow-sm transition-all duration-300 hover:ring-2 hover:ring-white dark:hover:ring-white hover:border-white cursor-pointer"
+                                                    class="card-bg block w-full h-full rounded border border-line border-b-[3px] scale-110 overflow-hidden bg-gradient-to-br from-gray-50 to-gray-200 dark:from-[#3a3a3a] dark:to-[#1a1a1a] flex items-center justify-center shadow-sm transition-all duration-300 hover:ring-2 hover:ring-white dark:hover:ring-white hover:border-white cursor-pointer"
                                                     style="border-bottom-color: {getRarityColor(
                                                         match.weapon.rarity
                                                     )};"
@@ -1636,7 +1632,7 @@
 
                                         <div class="flex flex-col flex-1">
                                             <div
-                                                class="text-sm font-bold text-gray-900 dark:text-[#E0E0E0]"
+                                                class="text-sm font-bold text-primary"
                                             >
                                                 {$t(
                                                     `weaponsList.${match.weapon.id}`,
@@ -1659,11 +1655,11 @@
                                             >
                                                 {#each [...match.weapon.skills].sort( (a, b) => {
                                                         const isCoveredA = match.matchedSkills.includes(a);
-                                                        const isConflictA = secData ? secData.stats.find((s) => s.id === a)?.isConflict : false;
+                                                        const isConflictA = secData ? secData.stats.find((s: any) => s.id === a)?.isConflict : false;
                                                         const rankA = !isCoveredA ? 2 : isConflictA ? 1 : 0;
 
                                                         const isCoveredB = match.matchedSkills.includes(b);
-                                                        const isConflictB = secData ? secData.stats.find((s) => s.id === b)?.isConflict : false;
+                                                        const isConflictB = secData ? secData.stats.find((s: any) => s.id === b)?.isConflict : false;
                                                         const rankB = !isCoveredB ? 2 : isConflictB ? 1 : 0;
 
                                                         return rankA - rankB;
@@ -1674,7 +1670,7 @@
                                                         )}
                                                     {@const isConflict = secData
                                                         ? secData.stats.find(
-                                                              (s) =>
+                                                              (s: any) =>
                                                                   s.id ===
                                                                   skillId,
                                                           )?.isConflict
@@ -1727,8 +1723,7 @@
                                         <button
                                             type="button"
                                             class="w-7 h-7 rounded-md bg-red-500/10 text-red-500 hover:bg-red-500 hover:text-white flex items-center justify-center transition-colors border select-none border-red-500/30 flex-shrink-0 cursor-pointer ml-2"
-                                            title={$t("common.remove") ||
-                                                "Remove"}
+                                            title={$t("common.remove")}
                                             on:click|preventDefault|stopPropagation={() =>
                                                 toggleWeaponSelection(
                                                     match.weapon.id,
@@ -1768,7 +1763,7 @@
                                                     class="flex flex-col gap-2"
                                                 >
                                                     <div
-                                                        class="text-[11px] font-bold text-gray-600 dark:text-gray-400"
+                                                        class="text-[11px] font-bold text-secondary"
                                                     >
                                                         {$t(
                                                             "essencesPage.ifLock",
@@ -1794,7 +1789,7 @@
                                                     >
                                                         {#each block.groupsList as group}
                                                             <div
-                                                                class="bg-white/50 dark:bg-[#252525]/50 rounded-lg p-2 border border-gray-100 dark:border-[#333]"
+                                                                class="bg-surface/50 rounded-lg p-2 border border-line-subtle"
                                                             >
                                                                 <div
                                                                     class="flex items-center gap-1.5 mb-2"
@@ -1809,7 +1804,7 @@
                                                                         </span>
                                                                     {:else}
                                                                         <span
-                                                                            class="text-[11px] font-bold text-gray-500 dark:text-gray-400"
+                                                                            class="text-[11px] font-bold text-secondary"
                                                                         >
                                                                             {$t(
                                                                                 "essencesPage.addAttr1",
@@ -1831,11 +1826,11 @@
                                                                 >
                                                                     {#each group.weapons as wp}
                                                                         <div
-                                                                            class="group/weapon relative flex items-center justify-between bg-white dark:bg-[#1A1A1A] rounded-[6px] border border-gray-200 dark:border-[#444] shadow-sm transition-all overflow-hidden pr-1.5"
+                                                                            class="group/weapon relative flex items-center justify-between bg-white dark:bg-[#1A1A1A] rounded-[6px] border border-line shadow-sm transition-all overflow-hidden pr-1.5"
                                                                             style="min-height: 36px;"
                                                                         >
                                                                             <div
-                                                                                class="relative w-10 h-full flex items-center justify-center dark:border-[#333] bg-gradient-to-br from-gray-50 to-gray-200 dark:from-[#3a3a3a] dark:to-[#1a1a1a] flex-shrink-0"
+                                                                                class="card-bg relative w-10 h-full flex items-center justify-center dark:border-[#333] bg-gradient-to-br from-gray-50 to-gray-200 dark:from-[#3a3a3a] dark:to-[#1a1a1a] flex-shrink-0"
                                                                                 style="border-left: 3px solid {getRarityColor(
                                                                                     wp
                                                                                         .rarity
@@ -1862,7 +1857,7 @@
                                                                             </div>
 
                                                                             <span
-                                                                                class="text-[11px] font-bold text-gray-800 dark:text-[#E0E0E0] whitespace-nowrap px-2 flex-1 truncate"
+                                                                                class="text-[11px] font-bold text-primary whitespace-nowrap px-2 flex-1 truncate"
                                                                             >
                                                                                 {$t(
                                                                                     `weaponsList.${wp.id}`,
@@ -1873,10 +1868,7 @@
                                                                             <button
                                                                                 type="button"
                                                                                 class="w-5 h-5 rounded-md bg-[#4ADE80]/10 text-[#4ADE80] hover:bg-[#4ADE80] hover:text-white flex items-center justify-center select-none transition-colors border border-[#4ADE80]/30 flex-shrink-0 cursor-pointer"
-                                                                                title={$t(
-                                                                                    "common.add",
-                                                                                ) ||
-                                                                                    "Add"}
+                                                                                title={$t("settings.account.add")}
                                                                                 on:click|preventDefault|stopPropagation={() =>
                                                                                     toggleWeaponSelection(
                                                                                         wp.id,
@@ -1907,7 +1899,7 @@
                 >
                     <Icon name="noData" class="w-16 h-16 mb-4 text-gray-500" />
                     <h3
-                        class="text-xl font-bold dark:text-white text-gray-800 mb-2"
+                        class="text-xl font-bold text-primary mb-2"
                     >
                         {$t("essencesPage.invEmptyTitle")}
                     </h3>
@@ -1994,7 +1986,7 @@
                                     class="w-2 h-6 bg-gray-400 rounded-full"
                                 ></div>
                                 <h3
-                                    class="text-lg font-bold text-gray-500 dark:text-gray-400"
+                                    class="text-lg font-bold text-secondary"
                                 >
                                     {$t("essencesPage.minimalMatch")} (1/3)
                                 </h3>
@@ -2043,11 +2035,11 @@
   {@const rColor = getRegionColor(regionId)}
   <Modal isOpen={isEssenceModalOpen} on:close={closeEssencesModal}>
     <div
-      class="relative bg-white rounded-2xl dark:bg-[#383838] dark:border-[#444444] p-6 md:p-8 w-full max-w-3xl shadow-2xl border border-gray-100 flex flex-col max-h-[90vh]"
+      class="relative bg-surface rounded-2xl p-6 md:p-8 w-full max-w-3xl shadow-2xl border border-line-subtle flex flex-col max-h-[90vh]"
       transition:scale={{ duration: 200, start: 0.95 }}
     >
-      <div class="flex justify-between items-start mb-6 shrink-0 border-b border-gray-100 dark:border-[#444444] pb-4">
-        <h3 class="text-xl md:text-2xl font-bold font-sdk dark:text-[#FDFDFD] text-[#21272C] flex items-start gap-2.5 pr-4 leading-tight">
+      <div class="flex justify-between items-start mb-6 shrink-0 border-b border-line-subtle pb-4">
+        <h3 class="text-xl md:text-2xl font-bold font-sdk text-primary flex items-start gap-2.5 pr-4 leading-tight">
           <Icon name={regionId} class="w-7 h-7 shrink-0 mt-0.5" style="color: {rColor};" />
           <span>{$t(`energyPoints.${activeDungeonId}`) || activeDungeonId}</span>
         </h3>
@@ -2059,11 +2051,11 @@
         </button>
       </div>
 
-      <div class="overflow-y-auto custom-scrollbar pr-3 space-y-6 text-sm dark:text-[#B7B6B3] text-gray-600 leading-relaxed flex-1">
+      <div class="overflow-y-auto custom-scrollbar pr-3 space-y-6 text-sm text-secondary leading-relaxed flex-1">
         
         <section>
-          <h4 class="text-base font-bold text-gray-900 dark:text-[#E0E0E0] mb-3">
-            {$t("essencesPage.attr1") || "Attribute 1"}
+          <h4 class="text-base font-bold text-primary mb-3">
+            {$t("essencesPage.attr1")}
           </h4>
           {#if dungeonAttrs.attr1.length > 0}
             <div class="flex flex-wrap gap-2">
@@ -2079,13 +2071,13 @@
               {/each}
             </div>
           {:else}
-            <p class="text-xs text-gray-400 italic">{$t("emptyState.noData") || "No attributes"}</p>
+            <p class="text-xs text-gray-400 italic">{$t("emptyState.noData")}</p>
           {/if}
         </section>
 
         <section>
-          <h4 class="text-base font-bold text-gray-900 dark:text-[#E0E0E0] mb-3">
-            {$t("essencesPage.attr2") || "Attribute 2"}
+          <h4 class="text-base font-bold text-primary mb-3">
+            {$t("essencesPage.attr2")}
           </h4>
           {#if dungeonAttrs.attr2.length > 0}
             <div class="flex flex-wrap gap-2">
@@ -2105,13 +2097,13 @@
               {/each}
             </div>
           {:else}
-            <p class="text-xs text-gray-400 italic">{$t("emptyState.noData") || "No attributes"}</p>
+            <p class="text-xs text-gray-400 italic">{$t("emptyState.noData")}</p>
           {/if}
         </section>
 
         <section>
-          <h4 class="text-base font-bold text-gray-900 dark:text-[#E0E0E0] mb-3">
-            {$t("essencesPage.attr3") || "Attribute 3"}
+          <h4 class="text-base font-bold text-primary mb-3">
+            {$t("essencesPage.attr3")}
           </h4>
           {#if dungeonAttrs.attr3.length > 0}
             <div class="flex flex-wrap gap-2">
@@ -2125,13 +2117,13 @@
               {/each}
             </div>
           {:else}
-            <p class="text-xs text-gray-400 italic">{$t("emptyState.noData") || "No attributes"}</p>
+            <p class="text-xs text-gray-400 italic">{$t("emptyState.noData")}</p>
           {/if}
         </section>
 
       </div>
 
-      <div class="mt-6 pt-4 flex justify-end shrink-0 border-t border-gray-100 dark:border-[#444444]">
+      <div class="mt-6 pt-4 flex justify-end shrink-0 border-t border-line-subtle">
         <div class="w-auto min-w-[120px]">
           <Button variant="round" color="gray" onClick={closeEssencesModal}>
             {$t("privacy.close")}
@@ -2143,8 +2135,8 @@
 {/if}
 
 <Modal isOpen={isCustomModalOpen} on:close={closeCustomModal}>
-    <div class="bg-white dark:bg-[#383838] dark:border-[#444444] text-gray-900 dark:text-white rounded-2xl p-6 w-full max-w-lg shadow-xl border border-gray-200 flex flex-col gap-6">
-        <div class="flex items-center justify-between border-b border-gray-100 dark:border-[#444] pb-4">
+    <div class="bg-surface text-primary rounded-2xl p-6 w-full max-w-lg shadow-xl border border-line flex flex-col gap-6">
+        <div class="flex items-center justify-between border-b border-line-subtle pb-4">
             <h2 class="text-xl font-bold">
                 {$t("weaponsList.custom_weapon")}
             </h2>
@@ -2189,7 +2181,7 @@
             </div>
         </div>
 
-        <div class="flex items-center justify-end gap-3 pt-4 border-t border-gray-100 dark:border-[#444]">
+        <div class="flex items-center justify-end gap-3 pt-4 border-t border-line-subtle">
             <Button
                 variant="roundSmall"
                 color="gray"
@@ -2208,3 +2200,12 @@
         </div>
     </div>
 </Modal>
+
+<style>
+    :global(.oled) .card-bg {
+        background-image: linear-gradient(to bottom right, #1a1a1a, #080808);
+    }
+    :global(.oled) .group:hover .card-bg {
+        background-image: linear-gradient(to bottom right, #242424, #101010);
+    }
+</style>

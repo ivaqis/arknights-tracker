@@ -1,14 +1,17 @@
-<script>
+<script lang="ts">
+    import type { PageData } from "./$types";
     import { page } from "$app/stores";
     import { goto } from "$app/navigation";
     import { onMount } from "svelte";
-    import { splitEquipmentView } from "$lib/stores/settings.js";
+    import { splitEquipmentView } from "$lib/stores/settings";
     import { t } from "$lib/i18n";
-    import { weapons } from "$lib/data/weapons.js";
-    import { getImagePath } from "$lib/utils/imageUtils.js";
+    import { weapons } from "$lib/data/weapons";
+    import { getImagePath } from "$lib/utils/imageUtils";
     import WeaponDetailsView from "$lib/components/weapons/WeaponDetailsView.svelte";
 
-    $: id = $page.params.id;
+    export let data: PageData;
+
+    $: id = data.id;
 
     onMount(() => {
         if ($splitEquipmentView) {
@@ -16,9 +19,10 @@
         }
     });
 
-    $: weaponName = $t(`weaponsList.${id}`) !== `weaponsList.${id}` ? $t(`weaponsList.${id}`) : (weapons[id]?.name || id);
+    $: weaponMap = weapons as Record<string, any>;
+    $: weaponName = $t(`weaponsList.${id}`) !== `weaponsList.${id}` ? $t(`weaponsList.${id}`) : (weaponMap[id]?.name || id);
     $: pageTitle = weaponName ? `${weaponName} - ${$t("pages.weapons")} - Goyfield` : `${$t("pages.weapons")} - Goyfield`;
-    $: weaponData = weapons[id];
+    $: weaponData = weaponMap[id];
     $: metaDetails = weaponData?.rarity ? `${weaponData.rarity}★ ${weaponData.weapon || ""}`.trim() : "";
     $: baseDesc = $t("seo.descriptions.weaponDetail", { name: weaponName || id });
     $: pageDescription = metaDetails ? `${metaDetails}. ${baseDesc}` : baseDesc;

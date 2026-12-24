@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
   import { createEventDispatcher } from "svelte";
   import { t } from "$lib/i18n";
   import Modal from "./Modal.svelte";
@@ -12,7 +12,7 @@
 
 <Modal {isOpen} on:close={() => dispatch("close")}>
   <div
-    class="bg-white dark:bg-[#383838] dark:border-[#444444] rounded-2xl p-8 max-w-sm w-full mx-4 shadow-2xl relative cursor-default"
+    class="bg-surface dark:border-[#444444] rounded-2xl p-8 max-w-sm w-full mx-4 shadow-2xl relative cursor-default"
   >
     <button
       class="absolute top-4 right-4 text-gray-400 hover:text-gray-800 dark:hover:text-white transition-colors cursor-pointer"
@@ -23,13 +23,13 @@
     </button>
 
     <h2
-      class="font-sdk dark:text-[#FDFDFD] text-2xl font-bold text-[#21272C] mb-2 text-center"
+      class="font-sdk text-2xl font-bold text-primary mb-2 text-center"
     >
       {$t("settings.donate.title")}
     </h2>
 
     <p
-      class="text-sm text-gray-500 dark:text-gray-400 mb-6 text-center leading-relaxed"
+      class="text-sm text-secondary mb-6 text-center leading-relaxed"
     >
       {$t("settings.donate.description")}
     </p>

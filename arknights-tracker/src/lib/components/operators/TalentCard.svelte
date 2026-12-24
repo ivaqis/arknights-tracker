@@ -1,6 +1,6 @@
-<script>
+<script lang="ts">
     import { t } from "$lib/i18n";
-    import { parseRichText, hyperlinkAction } from "$lib/utils/richText.js";
+    import { parseRichText, hyperlinkAction } from "$lib/utils/richText";
     import { interpolateBlackboard } from "$lib/utils/blackboardUtils";
     
     import ItemCard from "$lib/components/cards/ItemCard.svelte";
@@ -10,13 +10,13 @@
     export let type = "talent";
     export const weaponType = "";
     export let index = 0;
-    export let blackboard = {};
+    export let blackboard: Record<string, any> = {};
     export let dataKey = "";
-    export let materials = [];
-    export let localizedData = {};
+    export let materials: any[] = [];
+    export let localizedData: any = {};
     export let indicatorType = "";
     export let facSkillImage = "";
-    export let postfixes = [];
+    export let postfixes: any[] = [];
 
     $: levelsCount = (() => {
         const descLength = localizedData?.levels?.length || 0;
@@ -52,7 +52,7 @@
 
     $: if (dataKey) currentLevel = 1;
 
-    function getLevelLabel(lvl) {
+    function getLevelLabel(lvl: number) {
         if (type === "base") {
             if (index === 0) return lvl === 1 ? "β" : "γ";
             if (index === 1) return lvl === 1 ? "α" : "β";
@@ -74,7 +74,7 @@
 
     $: cumulativeTotals = (() => {
         if (type !== "indicator" || !localizedData?.levels) return [];
-        let totals = [];
+        const totals: number[] = [];
         let sum = 0;
         for (let i = 0; i < levelsCount; i++) {
             const text = localizedData.levels[i] || "";
@@ -91,12 +91,12 @@
 </script>
 
 <div
-    class="bg-white/90 backdrop-blur-md dark:bg-[#383838]/90 rounded-xl p-5 shadow-sm dark:border-[#444444] border border-gray-200 w-full grow basis-[calc(50%-6px)] min-w-[min(100%,425px)] max-w-full [@container(min-width:862px)]:max-w-[calc(50%-6px)] flex flex-col gap-2 transition-all hover:border-gray-300"
+    class="bg-surface/90 backdrop-blur-md rounded-xl p-5 shadow-sm border border-line w-full grow basis-[calc(50%-6px)] min-w-[min(100%,425px)] max-w-full [@container(min-width:862px)]:max-w-[calc(50%-6px)] flex flex-col gap-2 transition-all"
 >
     <div class="flex-1 flex flex-col gap-2">
         <div class="flex items-center gap-2 mb-1">
             <span
-                class="px-2 py-0.5 bg-gray-200 dark:text-[#E4E4E4] dark:bg-[#2C2C2C] rounded text-[10px] font-bold uppercase text-gray-500 tracking-wider"
+                class="px-2 py-0.5 bg-surface-muted rounded text-[10px] font-bold uppercase text-secondary tracking-wider"
             >
                 {$t(
                     type === "indicator"
@@ -110,7 +110,7 @@
                 <div
                     class="inline-flex items-center px-2 py-0.5 bg-[#38BDF8]/10 text-[#38BDF8] rounded text-xs font-bold tracking-wider shadow-sm"
                 >
-                    {$t("systemNames.total") || "Total"}: {cumulativeTotals[
+                    {$t("systemNames.total")}: {cumulativeTotals[
                         currentLevel - 1
                     ] > 0
                         ? "+"
@@ -148,7 +148,7 @@
 
             <div class="flex flex-col gap-1 w-full justify-center">
                 <h3
-                    class="text-xl font-black text-[#21272C] dark:text-[#E4E4E4] leading-none tracking-tight"
+                    class="text-xl font-black text-primary leading-none tracking-tight"
                 >
                     {name}
                 </h3>
@@ -171,14 +171,14 @@
                                             (isCurrent
                                                 ? 'scale-110 shadow-sm'
                                                 : '')
-                                          : 'border-gray-400 text-gray-500 hover:border-gray-600 hover:bg-gray-50')
+                                          : 'border-gray-400 text-gray-500 hover:border-gray-600 hover:bg-surface-hover')
                                     : 'w-[12px] h-[22px] rounded-full border-[1.5px] transform rotate-[30deg] ' +
                                       (isFilled
                                           ? 'border-[#FACC15] bg-[#FACC15] ' +
                                             (isCurrent
                                                 ? 'scale-110 shadow-sm'
                                                 : '')
-                                          : 'border-gray-500 bg-transparent hover:border-gray-700 hover:bg-gray-50')}"
+                                          : 'border-gray-500 bg-transparent hover:border-gray-700 hover:bg-surface-hover')}"
                             >
                                 {#if type === "base"}
                                     <span class="not-italic">{label}</span>
@@ -191,7 +191,7 @@
         </div>
 
         <div
-            class="text-sm text-gray-700 dark:text-[#E4E4E4] leading-relaxed min-h-[25px] whitespace-pre-wrap mt-1 flex flex-col items-start gap-2"
+            class="text-sm text-primary leading-relaxed min-h-[25px] whitespace-pre-wrap mt-1 flex flex-col items-start gap-2"
         >
             <div use:hyperlinkAction>
                 {@html parseRichText(
@@ -201,15 +201,15 @@
         </div>
     </div>
 
-    <div class="h-px w-full bg-gray-100 dark:bg-[#444444]"></div>
+    <div class="h-px w-full bg-surface-hover"></div>
 
     <div class="w-full shrink-0 flex flex-col gap-2">
-        <span class="text-xs font-bold text-gray-400 dark:text-[#B7B6B3]">
-            {$t("stats.materials") || "Materials"}
+        <span class="text-xs font-bold text-muted">
+            {$t("stats.materials")}
         </span>
 
         <div
-            class="bg-[#F0F2F4] rounded-xl pt-4 px-4 dark:bg-[#343434] overflow-x-auto materials-scroll w-full snap-x"
+            class="bg-canvas dark:bg-surface-input rounded-xl pt-4 px-4 overflow-x-auto materials-scroll w-full snap-x"
         >
             <div class="flex gap-2 w-max min-w-full justify-center">
                 {#if currentMaterials.length > 0}
@@ -220,11 +220,10 @@
                     {/each}
                 {:else}
                     <div
-                        class="w-full text-center dark:bg-[#343434] py-4 mb-4 bg-gray-50 rounded border border-gray-200 dark:border-[#444444]"
+                        class="w-full text-center py-4 mb-4 bg-surface-muted rounded border border-line"
                     >
                         <span class="text-xs text-gray-400 italic">
-                            {$t("systemNames.noMaterialsNeeded") ||
-                                "No materials needed"}
+                            {$t("systemNames.noMaterialsNeeded")}
                         </span>
                     </div>
                 {/if}

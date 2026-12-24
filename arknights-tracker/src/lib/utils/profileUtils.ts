@@ -1,6 +1,6 @@
-import { characters } from "$lib/data/characters.js";
-import { weapons } from "$lib/data/weapons.js";
-import { equipment } from "$lib/data/items/equipment.js";
+import { characters } from "$lib/data/characters";
+import { weapons } from "$lib/data/weapons";
+import { equipment } from "$lib/data/items/equipment";
 import { getImagePath } from "$lib/utils/imageUtils";
 import ruEquip from "$lib/locales/ru/equipment.json";
 import enEquip from "$lib/locales/en/equipment.json";
