@@ -61,25 +61,25 @@ export const uiLanguages: readonly LocaleLabel<UiOnlyLocale>[] = [
     { code: "my", label: "Bahasa Malaysia" },
 ];
 
-const supportedLocaleSet = new Set<SupportedLocale | string>([
+const supportedLocaleSet = new Set<string>([
     ...languages.map(lang => lang.code),
     "en"
 ]);
-const supportedUiLocaleSet = new Set<SupportedUiLocale | string>([
+const supportedUiLocaleSet = new Set<string>([
     ...languages.map(lang => lang.code),
     ...uiLanguages.map(lang => lang.code),
     "en"
 ]);
 
-export function isSupported(code: SupportedLocale | string): boolean {
+export function isSupported(code: string): boolean {
     return supportedLocaleSet.has(code);
 }
 
-export function isSupportedUi(code: SupportedUiLocale | string): boolean {
+export function isSupportedUi(code: string): boolean {
     return supportedUiLocaleSet.has(code);
 }
 
-export function normalizeLocale(code: SupportedUiLocale | string | null | undefined): string {
+export function normalizeLocale(code: string | null | undefined): string {
     if (!code) return "en-US";
 
     if (code === "my") return "ms-MY";
@@ -205,8 +205,7 @@ const LOCALE_FONTS: Record<string, LocaleFontConfig> = {
 export function updateLocaleFont(uiCode: string, mainCode?: string) {
     if (typeof document === "undefined") return;
 
-    const targetCode = LOCALE_FONTS[uiCode] ? uiCode : (mainCode && LOCALE_FONTS[mainCode] ? mainCode : null);
-    const fontConfig = targetCode ? LOCALE_FONTS[targetCode] : null;
+    const fontConfig = LOCALE_FONTS[uiCode] ?? (mainCode ? LOCALE_FONTS[mainCode] : undefined) ?? null;
 
     const linkId = "dynamic-locale-font";
     let linkElem = document.getElementById(linkId) as HTMLLinkElement | null;

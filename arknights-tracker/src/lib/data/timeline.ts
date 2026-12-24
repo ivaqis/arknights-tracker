@@ -2471,7 +2471,7 @@ export const rawEvents: GenericEventData[] = [
     },
     {
         id: "ev5-v1.7",
-        title: "events.",
+        title: "events.workersGuardsRollCall",
         name: "Workers' Guards: Roll Call",
         startTime: "2026-12-16 12:00:00",
         endTime: "2027-01-06 17:00:00",

@@ -5,7 +5,8 @@ import { ImageVariant } from "$lib/classes/icons/ImageVariant";
 import type { ITextable } from "$lib/classes/ITextable";
 import type { Rarity } from "$lib/classes/Rarity";
 import { WeaponType } from "$lib/classes/weapons/WeaponType";
-import { type CharacterData, characters } from "$lib/data/characters";
+import { characters } from "$lib/data/characters";
+import type { CharacterData } from "$lib/data/types/characters";
 import { getMap } from "$lib/utils/collectionUtils";
 
 export class Character implements ITextable, IImageIcon {

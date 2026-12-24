@@ -1,4 +1,6 @@
-export const enemies: Record<string, any> = {
+import type { EnemyData, EnemyVariantRef } from "$lib/data/types/enemies";
+
+export const enemies: Record<string, EnemyData> = {
   "eny_0007_mimicw": {
     "id": "eny_0007_mimicw",
     "hp": [
@@ -70956,7 +70958,7 @@ export const enemies: Record<string, any> = {
   }
 };
 
-export const enemyVariantMap: Record<string, any> = {
+export const enemyVariantMap: Record<string, EnemyVariantRef> = {
   "eny_0007_mimicw_activityspecial_01": {
     "baseId": "eny_0007_mimicw",
     "postfix": "activityspecial_01"

@@ -3,7 +3,8 @@ import { ImageVariant } from "$lib/classes/icons/ImageVariant";
 import type { ITextable } from "$lib/classes/ITextable";
 import type { Rarity } from "$lib/classes/Rarity";
 import { WeaponType } from "$lib/classes/weapons/WeaponType";
-import { type WeaponData, weapons } from "$lib/data/weapons";
+import type { WeaponData } from "$lib/data/types/weapons";
+import { weapons } from "$lib/data/weapons";
 import { getMap } from "$lib/utils/collectionUtils";
 
 export class Weapon implements ITextable, IImageIcon {

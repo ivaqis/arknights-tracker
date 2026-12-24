@@ -1,33 +1,6 @@
-export interface AchievementCondition {
-    conditionId: string;
-    progressToCompare: number;
-}
+import type { AchievementCategoryData, AchievementData } from "$lib/data/types/achievements";
 
-export interface AchievementLevelInfo {
-    achieveLevel: number;
-    conditions: AchievementCondition[];
-}
-
-export interface AchievementData {
-    id: string;
-    type: string;
-    groupId: string;
-    order: number;
-    initLevel: number;
-    upgradable: boolean;
-    plateable: boolean;
-    specialProgress: boolean;
-    applyRareEffect: boolean;
-    levelInfos: Record<number, AchievementLevelInfo>;
-    plateConditions: AchievementCondition[];
-}
-
-export interface AchievementCategoryData {
-    id: string;
-    priority: number;
-    noObtainCanView: boolean;
-    groupIds: string[];
-}
+export type { AchievementCategoryData, AchievementCondition, AchievementData, AchievementLevelInfo } from "$lib/data/types/achievements";
 
 export const achievementCategories: Record<string, AchievementCategoryData> = {
     "achv_type_adventure": {

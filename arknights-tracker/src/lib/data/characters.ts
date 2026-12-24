@@ -1,15 +1,6 @@
-export interface CharacterData {
-    id: string;
-    name: string;
-    rarity: number;
-    element: string;
-    class: string;
-    weapon: string;
-    birthDate: string;
-    gameId: string;
-    apiId: string | null;
-    readonly isForesight?: boolean;
-}export const characters: Record<string, CharacterData> = {
+import type { CharacterData } from "$lib/data/types/characters";
+
+export const characters: Record<string, CharacterData> = {
   endministrator2: {
     id: "endministrator2",
     name: "Endministrator",

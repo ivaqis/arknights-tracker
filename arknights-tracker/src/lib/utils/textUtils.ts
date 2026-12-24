@@ -29,13 +29,13 @@ export function getDateFromISOString(iso: `${number}-${number}-${number}`): Date
     const [year, month, day] = iso.split("-");
 
     return new Date(
-        parseInt(year, 10),
-        parseInt(month, 10) - 1,
-        parseInt(day, 10)
+        Number.parseInt(year, 10),
+        Number.parseInt(month, 10) - 1,
+        Number.parseInt(day, 10)
     );
 }
 
-export function getDateTime(dateStr: `${number}-${number}-${number} ${number}:${number}:${number}` | string): Date {
+export function getDateTime(dateStr: string): Date {
     const [date, time] = dateStr.split(" ");
 
     return new Date(`${date}T${time}Z`);

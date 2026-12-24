@@ -22,30 +22,29 @@ export function getImageCandidateUrls(url: string): string[] {
   return list;
 }
 
+function applyExtension(name: string, targetExt: string): string {
+  const match = EXT_REGEX.exec(name);
+  if (targetExt) {
+    const base = match ? name.slice(0, -match[0].length) : name;
+    return `${base}${targetExt}`;
+  }
+  return match ? name : `${name}.png`;
+}
+
 export function resolveDownloadFilename(url: string, filename?: string, forceExt?: string): string {
   const isInline = url.startsWith("data:") || url.startsWith("blob:");
   const cleanUrl = isInline ? "" : url.split(/[?#]/)[0];
-  const urlExtMatch = cleanUrl.match(EXT_REGEX);
+  const urlExtMatch = EXT_REGEX.exec(cleanUrl);
   const targetExt = forceExt || (urlExtMatch ? `.${urlExtMatch[1].toLowerCase()}` : "");
 
-  if (filename && filename.trim()) {
-    const trimmed = filename.trim();
-    const fileExtMatch = trimmed.match(EXT_REGEX);
-    if (targetExt) {
-      const base = fileExtMatch ? trimmed.slice(0, -fileExtMatch[0].length) : trimmed;
-      return `${base}${targetExt}`;
-    }
-    return fileExtMatch ? trimmed : `${trimmed}.png`;
+  const trimmed = filename?.trim();
+  if (trimmed) {
+    return applyExtension(trimmed, targetExt);
   }
 
   if (cleanUrl) {
     const segment = cleanUrl.split("/").pop() || "image";
-    if (targetExt) {
-      const segExtMatch = segment.match(EXT_REGEX);
-      const base = segExtMatch ? segment.slice(0, -segExtMatch[0].length) : segment;
-      return `${base}${targetExt}`;
-    }
-    return EXT_REGEX.test(segment) ? segment : `${segment}.png`;
+    return applyExtension(segment, targetExt);
   }
 
   return "image.png";
@@ -127,7 +126,7 @@ export async function downloadImage(url: string, filename?: string): Promise<boo
       link.download = resolveDownloadFilename(fetched.resolvedUrl, filename, forceExt);
       document.body.appendChild(link);
       link.click();
-      document.body.removeChild(link);
+      link.remove();
       setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
       return true;
     }
@@ -140,7 +139,7 @@ export async function downloadImage(url: string, filename?: string): Promise<boo
     link.download = resolveDownloadFilename(url, filename);
     document.body.appendChild(link);
     link.click();
-    document.body.removeChild(link);
+    link.remove();
     return true;
   } catch (err) {
     console.error("Failed to download image:", err);

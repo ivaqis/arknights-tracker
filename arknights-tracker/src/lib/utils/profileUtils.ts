@@ -1,25 +1,23 @@
 import { characters } from "$lib/data/characters";
-import { weapons } from "$lib/data/weapons";
 import { equipment } from "$lib/data/items/equipment";
 import { getImagePath } from "$lib/utils/imageUtils";
 import ruEquip from "$lib/locales/ru/equipment.json";
 import enEquip from "$lib/locales/en/equipment.json";
 import { interpolateBlackboard } from "./blackboardUtils";
 import {
-    charOrderMap,
     getSvelteCharId,
-    mapProfessionToClass,
-    mapPropertyToElement,
-    getOperatorData,
     getWeaponData
 } from "./operatorUtils";
 
 export {
     charOrderMap,
-    getSvelteCharId,
-    mapProfessionToClass,
-    mapPropertyToElement,
     getOperatorData,
+    mapProfessionToClass,
+    mapPropertyToElement
+} from "./operatorUtils";
+
+export {
+    getSvelteCharId,
     getWeaponData
 };
 
@@ -382,7 +380,7 @@ export function getTalents(char: any, detailedChar: any, staticDetails: any = nu
             const blackboard = staticDetails?.blackboard || {};
             const currentBlackboard = blackboard[bbKey] || blackboard?.indicator || {};
             description = interpolateBlackboard(description, currentBlackboard);
-            description = description.replace(/([-+]?\s*)(\d+(?:\.\d+)?)/, `$1${totalValue}`);
+            description = description.replace(/\d+(?:\.\d+)?/, String(totalValue));
 
             const attrType = staticDetails?.indicatorType || staticDetails?.mainAttribute || "str";
             const localImageId = `icon_attribute_${attrType}`;
@@ -584,7 +582,7 @@ export function getTalents(char: any, detailedChar: any, staticDetails: any = nu
         const currentBlackboard = blackboard[bbKey] || blackboard?.indicator || {};
         description = interpolateBlackboard(description, currentBlackboard);
 
-        description = description.replace(/([-+]?\s*)(\d+(?:\.\d+)?)/, `$1${totalValue}`);
+        description = description.replace(/\d+(?:\.\d+)?/, String(totalValue));
 
         const getAttributeType = (desc: string) => {
             if (!desc) return "str";

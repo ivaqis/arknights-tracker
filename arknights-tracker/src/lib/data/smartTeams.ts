@@ -1,4 +1,6 @@
-export const smartTeams: Record<string, any> = {
+import type { SmartTeamsData } from "$lib/data/types/smartTeams";
+
+export const smartTeams: SmartTeamsData = {
   "common": [
     [
       "lastRite",

@@ -1,5 +1,7 @@
 import { normalizeLocale } from "$lib/stores/locale";
 
+type DateInput = string | number | Date | null;
+
 export interface DateFormatConfig extends Intl.DateTimeFormatOptions {
     locale?: string;
     serverId?: string;
@@ -22,10 +24,10 @@ export function parseWithServerOffset(
     if (!dateInput) return fallback;
     if (dateInput instanceof Date) return dateInput;
     if (typeof dateInput !== "string") return fallback;
-    const str = dateInput.replace(/\//g, "-").trim();
+    const str = dateInput.replaceAll("/", "-").trim();
     if (str.includes("Z") || (str.includes("T") && (str.includes("+") || str.includes("-")))) {
         const d = new Date(str);
-        return isNaN(d.getTime()) ? fallback : d;
+        return Number.isNaN(d.getTime()) ? fallback : d;
     }
     const offset = getServerOffsetHours(serverId);
     const sign = offset >= 0 ? "+" : "-";
@@ -33,7 +35,7 @@ export function parseWithServerOffset(
     const formatted = str.includes(":") ? str.replace(" ", "T") : `${str}T00:00:00`;
     const iso = `${formatted}${sign}${pad(offset)}:00`;
     const parsed = new Date(iso);
-    return isNaN(parsed.getTime()) ? fallback : parsed;
+    return Number.isNaN(parsed.getTime()) ? fallback : parsed;
 }
 
 export function parseDateInput(input: string | number | Date, serverId?: string): Date {
@@ -43,8 +45,8 @@ export function parseDateInput(input: string | number | Date, serverId?: string)
     if (serverId) return parseWithServerOffset(str, serverId);
     const normalized = str.includes(" ") ? str.replace(" ", "T") : str;
     const d = new Date(normalized);
-    if (!isNaN(d.getTime())) return d;
-    return new Date(str.replace(/\//g, "-"));
+    if (!Number.isNaN(d.getTime())) return d;
+    return new Date(str.replaceAll("/", "-"));
 }
 
 export function isEventStarted(
@@ -75,16 +77,21 @@ export function isEventStarted(
 }
 
 export function formatDate(
-    dateInput?: string | number | Date | null,
+    dateInput?: DateInput,
     options?: DateFormatConfig,
     config?: DateFormatConfig
 ): string {
     if (!dateInput) return "";
     const merged: DateFormatConfig = { ...options, ...config };
-    const d = typeof dateInput === "string"
-        ? (merged.serverId ? parseWithServerOffset(dateInput, merged.serverId) : parseDateInput(dateInput))
-        : (dateInput instanceof Date ? dateInput : new Date(dateInput));
-    if (isNaN(d.getTime())) return "";
+    let d: Date;
+    if (typeof dateInput === "string") {
+        d = merged.serverId ? parseWithServerOffset(dateInput, merged.serverId) : parseDateInput(dateInput);
+    } else if (dateInput instanceof Date) {
+        d = dateInput;
+    } else {
+        d = new Date(dateInput);
+    }
+    if (Number.isNaN(d.getTime())) return "";
     const loc = normalizeLocale(merged.locale);
     const { locale: _, serverId, showServerTime, ...intlOptions } = merged;
     const finalOptions: Intl.DateTimeFormatOptions = {
@@ -103,7 +110,7 @@ export function formatDate(
 }
 
 export function formatDateTime(
-    dateInput?: string | number | Date | null,
+    dateInput?: DateInput,
     config?: DateFormatConfig
 ): string {
     return formatDate(
@@ -114,8 +121,8 @@ export function formatDateTime(
 }
 
 export function formatDateRange(
-    startInput?: string | number | Date | null,
-    endInput?: string | number | Date | null,
+    startInput?: DateInput,
+    endInput?: DateInput,
     config?: DateFormatConfig | string,
     options?: Intl.DateTimeFormatOptions
 ): string {
@@ -126,7 +133,7 @@ export function formatDateRange(
     const finalOptions: Intl.DateTimeFormatOptions = customOptions ? { ...customOptions } : defaultOptions;
     const start = parseDateInput(startInput, userConfig.serverId);
     const end = parseDateInput(endInput, userConfig.serverId);
-    if (isNaN(start.getTime()) || isNaN(end.getTime())) {
+    if (Number.isNaN(start.getTime()) || Number.isNaN(end.getTime())) {
         return `${String(startInput).slice(0, 10)} - ${String(endInput).slice(0, 10)}`;
     }
     const loc = normalizeLocale(userConfig.locale);

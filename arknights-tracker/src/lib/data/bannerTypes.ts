@@ -1,13 +1,5 @@
-export interface ApiBannerTypeData {
-    id: string;
-    gameType: string;
-    name?: string;
-    i18nKey: string;
-    order: number;
-    showOnHome: boolean;
-    showInRating: boolean;
-    color?: string;
-}
+import type { ApiBannerTypeData } from "$lib/data/types/bannerTypes";
+
 export const bannerTypes: ApiBannerTypeData[] = [
     {
         id: "standard",
