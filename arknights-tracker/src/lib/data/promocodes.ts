@@ -1,4 +1,6 @@
-export const promocodes: any[] = [
+import type { PromocodeData } from "$lib/data/types/promocodes";
+
+export const promocodes: PromocodeData[] = [
     {
         code: "RETURNOFALL",
         rewards: [

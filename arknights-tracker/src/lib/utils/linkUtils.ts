@@ -49,7 +49,7 @@ export function getWeaponUrl(id: string, isSplitView = false, params?: Record<st
     if (isSplitView) {
         return `/weapons?${qStr}`;
     }
-    return `/weapons/${id}${qStr ? `?${qStr}` : ""}`;
+    return qStr ? `/weapons/${id}?${qStr}` : `/weapons/${id}`;
 }
 
 export function getEquipmentUrl(id: string, isSplitView = false): string {
@@ -76,5 +76,5 @@ export function getEnemyUrl(id: string, isSplitView = false, params?: { variant?
     if (isSplitView) {
         return `/enemies?${qStr}`;
     }
-    return `/enemies/${id}${qStr ? `?${qStr}` : ""}`;
+    return qStr ? `/enemies/${id}?${qStr}` : `/enemies/${id}`;
 }

@@ -1,4 +1,6 @@
-export const warEchoesSeasons: any[] = [
+import type { WarEchoesSeason } from "$lib/data/types/warEchoes";
+
+export const warEchoesSeasons: WarEchoesSeason[] = [
     {
         "id": "8",
         "name": "Season of Wariness",

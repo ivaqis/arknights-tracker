@@ -1,16 +1,4 @@
-export interface ChestItem {
-    id: string;
-    gameId?: string;
-    type: 'weapon' | 'character' | 'item';
-    count: number;
-}
-
-export interface ChestData {
-    id: string;
-    type: number;
-    selectedCount: number;
-    options: ChestItem[][];
-}
+import type { ChestData } from "$lib/data/types/chests";
 
 export const chests: Record<string, ChestData> = {
     "item_case_bp_random_1": {

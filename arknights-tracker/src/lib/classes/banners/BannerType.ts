@@ -1,6 +1,7 @@
 import { ApiBannerType } from "$lib/classes/banners/ApiBannerType";
 import { GameBannerType } from "$lib/classes/banners/GameBannerType";
-import { type ApiBannerTypeData, bannerTypes } from "$lib/data/bannerTypes";
+import { bannerTypes } from "$lib/data/bannerTypes";
+import type { ApiBannerTypeData } from "$lib/data/types/bannerTypes";
 import { getMap } from "$lib/utils/collectionUtils";
 
 export class BannerType {

@@ -38,14 +38,14 @@ function getNestedValue(obj: LocaleStructure, path: string): string | null {
     let current: string | LocaleStructure | undefined = obj;
 
     for (const key of path.split(".")) {
-        if (typeof current === "string" || typeof current === "undefined") {
+        if (typeof current === "string" || current === undefined) {
             return null;
         }
 
         current = current[key];
     }
 
-    if (typeof current === "object" || typeof current === "undefined") {
+    if (typeof current === "object" || current === undefined) {
         return null;
     }
 
@@ -140,14 +140,15 @@ async function getHyperlinkData(fileName: string): Promise<HyperlinkDataMap> {
                 for (let i = 0; i < parts.length - 1; i++) {
                     const part = parts[i];
 
-                    if (!current[part]) {
-                        current[part] = {};
-                    }
+                    current[part] ??= {};
 
                     current = current[part] as HyperlinkDataMap;
                 }
 
-                current[parts[parts.length - 1]] = value;
+                const lastPart = parts.at(-1);
+                if (lastPart !== undefined) {
+                    current[lastPart] = value;
+                }
             }
         } catch (error) {
             console.error(`Failed to load hyperlink data for ${fileName}`, error);

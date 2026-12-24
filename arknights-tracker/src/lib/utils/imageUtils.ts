@@ -26,9 +26,42 @@ const ITEM_ALIAS_MAP: Record<string, string> = {
     item_expcard_2_3: 'item_expcard_stage1_high'
 };
 
-const IMAGE_EXT_REGEX = /\.(png|jpg|jpeg|webp|gif|svg)$/i;
+type IdInput = string | number | null | undefined;
 
-export function normalizeId(str: string | number | null | undefined): string {
+const IMAGE_EXT_REGEX = /\.(png|jpg|jpeg|webp|gif|svg)$/i;
+const SKILL_ICON_REGEX = /^([a-z0-9]+)_(battleSkill|comboSkill|ultimate|talent[12]|skill[12]|normalAttack|basicAttack)$/i;
+
+function findCharacter(key: string): any {
+    return (characters as Record<string, any>)[key]
+        || Object.values(characters || {}).find((c: any) => c.id === key || c.gameId === key || c.apiId === key);
+}
+
+function buildCharSkillIcon(char: any, skillType: string): string | null {
+    const shortName = char.gameId.replace(/^chr_\d+_/, '');
+    const skillShortName = (shortName === 'endminm' || shortName === 'endminf') ? 'endmin' : shortName;
+    const talentShortName = shortName === 'endminf' ? 'endminm' : shortName;
+
+    switch (skillType) {
+        case 'battleskill':
+        case 'skill1':
+            return `icon_skill_${skillShortName}_01`;
+        case 'comboskill':
+            return `icon_combo_skill_${skillShortName}_01`;
+        case 'ultimate':
+            return `icon_ultimate_skill_${skillShortName}_01`;
+        case 'talent1':
+            return `icon_talent_${talentShortName}_01`;
+        case 'talent2':
+            return `icon_talent_${talentShortName}_02`;
+        case 'basicattack':
+        case 'normalattack':
+            return char.weapon ? WEAPON_ATTACK_ICON_MAP[char.weapon] || null : null;
+        default:
+            return null;
+    }
+}
+
+export function normalizeId(str: IdInput): string {
     if (!str) return "";
     const strVal = str.toString();
     if (strVal.startsWith("http")) return strVal;
@@ -39,7 +72,7 @@ export function normalizeId(str: string | number | null | undefined): string {
     return clean.replace(/\s+/g, "_").replace(/[^a-zA-Z0-9_\-./]/g, "");
 }
 
-export function resolveArtName(idOrName: string | number | null | undefined): string {
+export function resolveArtName(idOrName: IdInput): string {
     if (!idOrName) return "";
     let clean = idOrName.toString().trim();
     if (clean.startsWith("http")) return clean;
@@ -74,7 +107,7 @@ export function resolveArtName(idOrName: string | number | null | undefined): st
     return clean;
 }
 
-export function resolveWeaponName(idOrName: string | number | null | undefined): string {
+export function resolveWeaponName(idOrName: IdInput): string {
     if (!idOrName) return "";
     let clean = idOrName.toString().trim();
     if (clean.startsWith("http")) return clean;
@@ -84,7 +117,7 @@ export function resolveWeaponName(idOrName: string | number | null | undefined):
     return w?.gameId || weaponIdToGameId[clean] || clean;
 }
 
-export function resolvePreviewName(idOrName: string | number | null | undefined): string {
+export function resolvePreviewName(idOrName: IdInput): string {
     if (!idOrName) return "";
     let clean = idOrName.toString().trim();
     if (clean.startsWith("http")) return clean;
@@ -111,7 +144,7 @@ const WEAPON_ATTACK_ICON_MAP: Record<string, string> = {
     handcannon: 'icon_attack_pistol'
 };
 
-export function resolveBattleIconName(idOrName: string | number | null | undefined): string {
+export function resolveBattleIconName(idOrName: IdInput): string {
     if (!idOrName) return "";
     let clean = idOrName.toString().trim();
     if (clean.startsWith("http")) return clean;
@@ -123,7 +156,7 @@ export function resolveBattleIconName(idOrName: string | number | null | undefin
     return clean;
 }
 
-export function resolveBarkIconName(idOrName: string | number | null | undefined): string {
+export function resolveBarkIconName(idOrName: IdInput): string {
     if (!idOrName) return "";
     let clean = idOrName.toString().trim();
     if (clean.startsWith("http")) return clean;
@@ -135,7 +168,7 @@ export function resolveBarkIconName(idOrName: string | number | null | undefined
     return clean;
 }
 
-export function resolveCharGameId(idOrName: string | number | null | undefined): string {
+export function resolveCharGameId(idOrName: IdInput): string {
     if (!idOrName) return "";
     let clean = idOrName.toString().trim();
     if (clean.startsWith("http")) return clean;
@@ -144,7 +177,7 @@ export function resolveCharGameId(idOrName: string | number | null | undefined):
     return char?.gameId || clean;
 }
 
-export function resolveCharInfoName(idOrName: string | number | null | undefined): string {
+export function resolveCharInfoName(idOrName: IdInput): string {
     if (!idOrName) return "";
     let clean = idOrName.toString().trim();
     if (clean.startsWith("http")) return clean;
@@ -156,7 +189,7 @@ export function resolveCharInfoName(idOrName: string | number | null | undefined
     return clean;
 }
 
-export function resolveReceptionPosterName(idOrName: string | number | null | undefined): string {
+export function resolveReceptionPosterName(idOrName: IdInput): string {
     if (!idOrName) return "";
     let clean = idOrName.toString().trim();
     if (clean.startsWith("http")) return clean;
@@ -168,7 +201,7 @@ export function resolveReceptionPosterName(idOrName: string | number | null | un
     return clean;
 }
 
-export function resolveSkillIconName(idOrName: string | number | null | undefined): string {
+export function resolveSkillIconName(idOrName: IdInput): string {
     if (!idOrName) return "";
     let clean = idOrName.toString().trim();
     if (clean.startsWith("http")) return clean;
@@ -176,48 +209,17 @@ export function resolveSkillIconName(idOrName: string | number | null | undefine
     if (clean.startsWith("icon_") || clean.startsWith("btn_") || clean.startsWith("decal_")) {
         return clean;
     }
-
     if (WEAPON_ATTACK_ICON_MAP[clean]) {
         return WEAPON_ATTACK_ICON_MAP[clean];
     }
 
-    const match = clean.match(/^([a-zA-Z0-9]+)_(battleSkill|comboSkill|ultimate|talent[12]|skill[12]|normalAttack|basicAttack)$/i);
-    if (match) {
-        const charKey = match[1];
-        const skillType = match[2].toLowerCase();
+    const match = SKILL_ICON_REGEX.exec(clean);
+    if (!match) return clean;
 
-        const char = (characters as Record<string, any>)[charKey] || Object.values(characters || {}).find((c: any) => c.id === charKey || c.gameId === charKey || c.apiId === charKey);
-        if (char?.gameId) {
-            const shortName = char.gameId.replace(/^chr_\d+_/, '');
-            const skillShortName = (shortName === 'endminm' || shortName === 'endminf') ? 'endmin' : shortName;
+    const char = findCharacter(match[1]);
+    if (!char?.gameId) return clean;
 
-            if (skillType === 'battleskill' || skillType === 'skill1') {
-                return `icon_skill_${skillShortName}_01`;
-            }
-            if (skillType === 'comboskill') {
-                return `icon_combo_skill_${skillShortName}_01`;
-            }
-            if (skillType === 'ultimate') {
-                return `icon_ultimate_skill_${skillShortName}_01`;
-            }
-            if (skillType === 'talent1') {
-                const tName = (shortName === 'endminf') ? 'endminm' : shortName;
-                return `icon_talent_${tName}_01`;
-            }
-            if (skillType === 'talent2') {
-                const tName = (shortName === 'endminf') ? 'endminm' : shortName;
-                return `icon_talent_${tName}_02`;
-            }
-            if (skillType === 'basicattack' || skillType === 'normalattack') {
-                const weapon = char.weapon;
-                if (weapon && WEAPON_ATTACK_ICON_MAP[weapon]) {
-                    return WEAPON_ATTACK_ICON_MAP[weapon];
-                }
-            }
-        }
-    }
-
-    return clean;
+    return buildCharSkillIcon(char, match[2].toLowerCase()) || clean;
 }
 
 const CHAPTER_ICON_MAP: Record<string, string> = {
@@ -233,7 +235,7 @@ const CHAPTER_ICON_MAP: Record<string, string> = {
     chr_0034_typhoea: 'chapter_character_char_icon_011'
 };
 
-export function getImagePath(idOrName: string | number | null | undefined, variant: string = 'operator-icon'): string {
+export function getImagePath(idOrName: IdInput, variant: string = 'operator-icon'): string {
     if (!idOrName) return "";
     const str = idOrName.toString();
     if (str.startsWith("http")) return str;

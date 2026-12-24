@@ -1,5 +1,5 @@
 export function formatDuration(seconds: number | null | undefined, t: (key: string, values?: any) => string): string {
-    if (!seconds || isNaN(seconds)) return t("leaderboard.sec", { time: 0 });
+    if (!seconds || Number.isNaN(seconds)) return t("leaderboard.sec", { time: 0 });
     const m = Math.floor(seconds / 60);
     const s = Math.round(seconds % 60);
     if (m > 0 && s > 0) return t("leaderboard.min_sec", { m, s });
@@ -10,10 +10,13 @@ export function formatDuration(seconds: number | null | undefined, t: (key: stri
 export function formatRelativeTime(updatedAt: string | number | null | undefined, t: (key: string, values?: any) => string): string {
     if (!updatedAt) return "";
     const num = Number(updatedAt);
-    const parsed = (!isNaN(num) && isFinite(num))
-        ? (num < 1e11 ? num * 1000 : num)
-        : new Date(String(updatedAt).replace(" ", "T")).getTime();
-    if (isNaN(parsed)) return "";
+    let parsed: number;
+    if (Number.isFinite(num)) {
+        parsed = num < 1e11 ? num * 1000 : num;
+    } else {
+        parsed = new Date(String(updatedAt).replace(" ", "T")).getTime();
+    }
+    if (Number.isNaN(parsed)) return "";
     const diff = Date.now() - parsed;
     if (diff < 0) return t("profile.time_just_now");
     const mins = Math.floor(diff / 60000);

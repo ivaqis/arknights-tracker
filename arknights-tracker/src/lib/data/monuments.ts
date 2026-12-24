@@ -1,4 +1,6 @@
-export const monumentGroups: any[] = [
+import type { MonumentGroup } from "$lib/data/types/monuments";
+
+export const monumentGroups: MonumentGroup[] = [
     {
         "id": "indie_group_h09",
         "seriesType": "stage_ladder",

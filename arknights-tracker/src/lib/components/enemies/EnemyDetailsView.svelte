@@ -83,10 +83,10 @@
     let showStatsTable = false;
     let isTableCopied = false;
 
-    $: enemyData = enemies[baseId] || {};
+    $: enemyData = enemies[baseId] || ({} as typeof enemies[string]);
     $: statVariantsList = enemyData.variants || [];
-    $: activeVariantObj = statVariantsList.find((v: any) => v.postfix === selectedStatVariant || v.id === selectedStatVariant);
-    $: activeStatData = activeVariantObj || enemyData;
+    $: activeVariantObj = statVariantsList.find((v) => v.postfix === selectedStatVariant || v.id === selectedStatVariant);
+    $: activeStatData = (activeVariantObj || enemyData) as typeof enemies[string];
 
     $: resistances = [
         { key: "Physical", val: activeStatData.PhysicalDamageTakenScalar ?? enemyData.PhysicalDamageTakenScalar, locKey: "physRez" },
@@ -94,7 +94,7 @@
         { key: "Pulse", val: activeStatData.PulseDamageTakenScalar ?? enemyData.PulseDamageTakenScalar, locKey: "elecrtoRez" },
         { key: "Crystal", val: activeStatData.CrystDamageTakenScalar ?? enemyData.CrystDamageTakenScalar, locKey: "cryoRez" },
         { key: "Natural", val: activeStatData.NaturalDamageTakenScalar ?? enemyData.NaturalDamageTakenScalar, locKey: "narureRez" }
-    ].filter(r => r.val !== undefined);
+    ].filter((r): r is { key: string; val: number; locKey: string } => r.val !== undefined);
 
     $: maxLevel = (activeStatData.hp || enemyData.hp) ? (activeStatData.hp || enemyData.hp).length : 1;
     let level = initialLevel || 90;

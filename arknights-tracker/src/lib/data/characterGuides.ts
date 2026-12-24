@@ -1,4 +1,6 @@
-export const characterGuides: Record<string, any> = {
+import type { CharacterGuideData } from "$lib/data/types/characterGuides";
+
+export const characterGuides: Record<string, CharacterGuideData> = {
   "kay": {
     "weapons": [
       {

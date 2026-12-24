@@ -130,8 +130,8 @@
     }));
 
     $: displayEnemies = (currentVersionData.enemies || []).map((id: string) => ({
-        id,
         ...enemies[id],
+        id,
     }));
 
     const achCategoryIcons: Record<string, string> = {

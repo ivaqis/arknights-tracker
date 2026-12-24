@@ -1,4 +1,6 @@
-export const changelogData: any[] = [
+import type { VersionChangelogEntry } from "$lib/data/types/versions";
+
+export const changelogData: VersionChangelogEntry[] = [
     {
         "version": "1.0",
         "characters": [

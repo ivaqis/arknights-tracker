@@ -25,15 +25,13 @@ export function addNotification(
 ): string {
     const id = Math.random().toString(36).substring(2, 9) + Date.now();
 
-    let duration = 4000;
+    let duration = typeof durationOrSubtitle === "number" ? durationOrSubtitle : 4000;
     let subtitle: string | null = null;
     let finalAction = action;
 
-    if (typeof durationOrSubtitle === "number") {
-        duration = durationOrSubtitle;
-    } else if (typeof durationOrSubtitle === "string" && durationOrSubtitle) {
+    if (typeof durationOrSubtitle === "string" && durationOrSubtitle) {
         if (/^\d+$/.test(durationOrSubtitle)) {
-            const parsed = parseInt(durationOrSubtitle, 10);
+            const parsed = Number.parseInt(durationOrSubtitle, 10);
             if (parsed > 1000) {
                 duration = parsed;
             } else {

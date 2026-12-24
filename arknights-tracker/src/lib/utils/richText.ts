@@ -349,8 +349,9 @@ export function hyperlinkAction(node: HTMLElement) {
             html += `<div class="tooltip-card" style="${index > 0 ? "border-top: 1px solid rgba(255,255,255,0.08); padding-top: 8px; margin-top: 8px;" : ""}">`;
 
             const titleImgSrc = getTermIconSrc(card.termId);
+            const titleIconFilter = isLast ? "none" : "grayscale(100%) opacity(50%)";
             const titleIconHtml = titleImgSrc
-                ? `<img src="${titleImgSrc}" width="44" height="36" alt="" style="height:20px;width:auto;aspect-ratio:44/36;object-fit:contain;flex-shrink:0;vertical-align:text-bottom; filter: ${isLast ? "none" : "grayscale(100%) opacity(50%)"};" onerror="this.style.display='none'" />`
+                ? `<img src="${titleImgSrc}" width="44" height="36" alt="" style="height:20px;width:auto;aspect-ratio:44/36;object-fit:contain;flex-shrink:0;vertical-align:text-bottom; filter: ${titleIconFilter};" onerror="this.style.display='none'" />`
                 : "";
 
             let backButtonHtml = "";
@@ -594,13 +595,13 @@ export function formatContractDescription(id: string, text: string | null | unde
         let tagId: string | null = null;
         let expr = "";
         let format = "";
-        const crossRefMatch = content.match(/^@(\d+)@([^:]+)(?::([^}]+))?$/);
+        const crossRefMatch = /^@(\d+)@([^:]+)(?::([^}]+))?$/.exec(content);
         if (crossRefMatch) {
             tagId = crossRefMatch[1];
             expr = crossRefMatch[2];
             format = crossRefMatch[3] || "";
         } else {
-            const localMatch = content.match(/^([^:]+)(?::([^}]+))?$/);
+            const localMatch = /^([^:]+)(?::([^}]+))?$/.exec(content);
             if (localMatch) {
                 expr = localMatch[1];
                 format = localMatch[2] || "";

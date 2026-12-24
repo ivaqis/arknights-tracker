@@ -39,7 +39,9 @@ function loadInitialData(): Record<string, TrackedAchievement> {
         if (stored && typeof stored === 'object') {
             return stored;
         }
-    } catch (e) {}
+    } catch (e) {
+        console.error('Failed to load achievement store:', e);
+    }
     return {};
 }
 
@@ -49,7 +51,9 @@ if (browser) {
     achievementStore.subscribe((value) => {
         try {
             writeCompressedJson(STORAGE_KEY, value);
-        } catch (e) {}
+        } catch (e) {
+            console.error('Failed to save achievement store:', e);
+        }
     });
 }
 
@@ -141,19 +145,15 @@ export function syncAchievementsFromProfile(source: any): { syncedCount: number;
         const meta = achievements[achId];
         const sortedLevels = meta ? Object.keys(meta.levelInfos || {}).map(Number).sort((a, b) => a - b) : [1];
         const levelsList = sortedLevels.length > 0 ? sortedLevels : [meta?.initLevel || 1];
-        let targetLevel = levelsList[0];
-        if (levelsList.length > 1) {
-            const idx = Math.min(Math.max(rawLevel - 1, 0), levelsList.length - 1);
-            targetLevel = levelsList[idx];
-        } else {
-            targetLevel = levelsList[0];
-        }
+        const targetLevel = levelsList.length > 1
+            ? levelsList[Math.min(Math.max(rawLevel - 1, 0), levelsList.length - 1)]
+            : levelsList[0];
 
         const gamePlated = Boolean(m.isPlated ?? achData.isPlated);
         const rawTs = m.obtainTs ?? achData.obtainTs;
         const obtainTs = rawTs ? Number(rawTs) : null;
         let completedAt: string | undefined;
-        if (obtainTs && !isNaN(obtainTs) && obtainTs > 0) {
+        if (obtainTs && !Number.isNaN(obtainTs) && obtainTs > 0) {
             const ms = obtainTs > 1e11 ? obtainTs : obtainTs * 1000;
             completedAt = new Date(ms).toISOString();
         }

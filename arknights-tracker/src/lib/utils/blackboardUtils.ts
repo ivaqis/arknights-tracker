@@ -72,6 +72,29 @@ export function evaluateSafeMath(expr: string): number {
     return result;
 }
 
+function applyBlackboardFallbacks(bb: Record<string, any>): Record<string, any> {
+    const localBb: Record<string, any> = { ...bb };
+    for (const [key, fallbacks] of Object.entries(BLACKBOARD_FALLBACKS)) {
+        if (localBb[key] !== undefined) continue;
+        const found = fallbacks.find((fallbackKey) => localBb[fallbackKey] !== undefined);
+        if (found !== undefined) {
+            localBb[key] = localBb[found];
+        }
+    }
+    return localBb;
+}
+
+function formatBlackboardValue(value: number, format?: string): string | number {
+    if (!format) return value;
+    if (format.includes("%")) {
+        return Number.parseFloat((value * 100).toFixed(4)) + "%";
+    }
+    if (format === "0") {
+        return Math.round(value);
+    }
+    return Number.parseFloat(Number(value).toFixed(4));
+}
+
 export function interpolateBlackboard(
     text: string,
     bb?: Record<string, any> | null,
@@ -80,26 +103,15 @@ export function interpolateBlackboard(
     if (!text) return "";
     if (!bb || Object.keys(bb).length === 0) return text;
     const wrapSpan = options?.wrapSpan ?? true;
+    const localBb = applyBlackboardFallbacks(bb);
+    const bbKeys = Object.keys(bb);
 
     return text.replace(/\{([^{}]+)\}/g, (match, content) => {
         const [expr, format] = content.split(":");
-        const localBb: Record<string, any> = { ...bb };
-
-        for (const [key, fallbacks] of Object.entries(BLACKBOARD_FALLBACKS)) {
-            if (localBb[key] === undefined) {
-                for (const fallbackKey of fallbacks) {
-                    if (localBb[fallbackKey] !== undefined) {
-                        localBb[key] = localBb[fallbackKey];
-                        break;
-                    }
-                }
-            }
-        }
-
-        let mathStr = expr.replace(/\b(\d+),(\d+)\b/g, (m: string, f: string) => Object.keys(bb)[Number(f)] || m);
+        let mathStr = expr.replace(/\b(\d+),(\d+)\b/g, (m: string, f: string) => bbKeys[Number(f)] || m);
 
         for (const key in localBb) {
-            const regex = new RegExp(`\\b${key}\\b`, "gi");
+            const regex = new RegExp(String.raw`\b${key}\b`, "gi");
             mathStr = mathStr.replace(regex, `(${localBb[key]})`);
         }
 
@@ -112,17 +124,9 @@ export function interpolateBlackboard(
             return match;
         }
 
-        if (format) {
-            if (format.includes("%")) {
-                result = Number.parseFloat((result * 100).toFixed(4)) + "%";
-            } else if (format === "0") {
-                result = Math.round(result);
-            } else {
-                result = Number.parseFloat(Number(result).toFixed(4));
-            }
-        }
+        const formatted = formatBlackboardValue(result, format);
         return wrapSpan
-            ? `<span class="text-[#38BDF8] font-bold drop-shadow-sm">${result}</span>`
-            : `${result}`;
+            ? `<span class="text-[#38BDF8] font-bold drop-shadow-sm">${formatted}</span>`
+            : `${formatted}`;
     });
 }
