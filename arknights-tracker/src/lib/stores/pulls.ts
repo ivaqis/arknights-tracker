@@ -491,6 +491,7 @@ function createPullStore() {
                             const oldList = newData[targetKey].pulls;
                             const incomeList = incomingByBanner[bannerId];
                             const hasLegacyPulls = Array.isArray(oldList) && oldList.some((p: any) => !p.seqId || String(p.id || "").startsWith("import_"));
+                            let hasLegacyUpgraded = false;
 
                             if (hasLegacyPulls) {
                                 const matches = findLCSMatches(oldList, incomeList);
@@ -509,6 +510,7 @@ function createPullStore() {
                                     oldP.isNew = newP.isNew;
                                     oldP.isFree = newP.isFree;
                                     oldP.type = newP.type;
+                                    hasLegacyUpgraded = true;
                                 });
                             }
 
@@ -518,7 +520,7 @@ function createPullStore() {
                                 hasEnriched
                             } = mergePullsWithReport(oldList, incomeList);
 
-                            if (addedCount > 0 || hasEnriched || isRecoveryEnabled || hasLegacyPulls) {
+                            if (addedCount > 0 || hasEnriched || isRecoveryEnabled || hasLegacyUpgraded) {
                                 const pullsWithPity = calculatePity(mergedList, targetKey, serverId);
 
                                 newData[targetKey].pulls = pullsWithPity;
