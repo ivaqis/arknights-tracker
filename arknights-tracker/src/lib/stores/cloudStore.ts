@@ -7,7 +7,14 @@ import { t } from "$lib/i18n";
 import { addNotification } from "$lib/stores/notifications";
 import { manualPotentials } from "$lib/stores/potentials";
 import { weaponEssences } from "$lib/stores/weaponEssences";
-import { compactLegacyPullStorage, readAccountPullData, writeAccountPullData } from "$lib/utils/pullStorage";
+import {
+    compactLegacyPullStorage,
+    readAccountPullData,
+    writeAccountPullData,
+    readAccountManualPullData,
+    writeAccountManualPullData,
+    removeAccountManualPullData
+} from "$lib/utils/pullStorage";
 
 export const user = writable<User | null>(null);
 export const syncStatus = writable<string>("idle");
@@ -125,19 +132,16 @@ export async function decompressCloudPayload(data: unknown): Promise<string | nu
     return data;
 }
 
-function compressDataForCloud(fullBackup: any): any {
-    const compressed: any = {
-        meta: fullBackup.meta,
-        data: {},
-        potentials: fullBackup.potentials || {},
-        essences: fullBackup.essences || {}
-    };
+function compressPullBuckets(source: Record<string, any> | null | undefined, includeManualFlags = false): Record<string, any> {
+    const out: Record<string, any> = {};
+    if (!source || typeof source !== "object") return out;
 
-    Object.entries(fullBackup.data).forEach(([accId, accData]) => {
-        compressed.data[accId] = {};
+    Object.entries(source).forEach(([accId, accData]) => {
+        if (!accData || typeof accData !== "object") return;
+        const accOut: Record<string, any> = {};
         Object.entries(accData as Record<string, any>).forEach(([cat, catData]) => {
-            if (catData?.pulls) {
-                compressed.data[accId][cat] = {
+            if (catData?.pulls && Array.isArray(catData.pulls) && catData.pulls.length > 0) {
+                accOut[cat] = {
                     pulls: catData.pulls.map((p: any) => ({
                         n: p.name,
                         t: p.time ? new Date(p.time).getTime() : p.timestamp,
@@ -150,13 +154,53 @@ function compressDataForCloud(fullBackup: any): any {
                         type: p.type ?? p.itemType,
                         isNew: p.isNew,
                         b: p.bannerId,
-                        f: p.isFree
+                        f: p.isFree,
+                        ...(includeManualFlags ? { m: 1, ...(p.hasAutoDate ? { ad: 1 } : {}) } : {})
                     }))
                 };
             }
         });
+        out[accId] = accOut;
     });
-    return compressed;
+
+    return out;
+}
+
+function restorePullBuckets(accData: Record<string, any>, forceManual = false): Record<string, any> {
+    const restored: Record<string, any> = {};
+    Object.entries(accData || {}).forEach(([cat, content]) => {
+        restored[cat] = {
+            pulls: (content?.pulls || []).map((p: any) => ({
+                name: p.n ?? p.name,
+                time: p.t ? new Date(p.t) : new Date(p.time || p.timestamp),
+                timestamp: p.t ?? (p.timestamp ?? p.time),
+                rarity: p.r ?? p.rarity,
+                pity: p.p ?? p.pity,
+                seqId: p.s ?? p.seqId,
+                gachaStatus: p.g ?? p.gachaStatus,
+                id: p.id,
+                rawPoolId: p.rpid ?? p.rawPoolId ?? p.pid ?? p.poolId,
+                type: p.type ?? p.it ?? p.itemType,
+                isNew: p.isNew ?? false,
+                bannerId: p.b ?? p.bannerId,
+                isFree: p.f ?? p.isFree,
+                ...(forceManual || p.m || p.isManual ? { isManual: true } : {}),
+                ...(p.ad || p.hasAutoDate ? { hasAutoDate: true } : {})
+            })),
+            stats: {}
+        };
+    });
+    return restored;
+}
+
+function compressDataForCloud(fullBackup: any): any {
+    return {
+        meta: fullBackup.meta,
+        data: compressPullBuckets(fullBackup.data, false),
+        manualData: compressPullBuckets(fullBackup.manualData, true),
+        potentials: fullBackup.potentials || {},
+        essences: fullBackup.essences || {}
+    };
 }
 
 export function initAuth(): void {
@@ -238,6 +282,12 @@ export async function checkSync(currentUser: User | null, freshSnapshot: Record<
                             if (catData?.pulls) localTotal += catData.pulls.length;
                         });
                     }
+                    const manual = readAccountManualPullData<Record<string, any>>(acc.id);
+                    if (manual) {
+                        Object.values(manual).forEach((catData: any) => {
+                            if (catData?.pulls) localTotal += catData.pulls.length;
+                        });
+                    }
                 } catch (e) {
                     console.error(e);
                 }
@@ -316,7 +366,7 @@ function setConflict(backup: any, time: number, total: number, status: string): 
 export function applyCloudData(): void {
     const buffer = get(cloudDataBuffer);
     if (!buffer || !buffer.fullBackup) return;
-    const { meta, data, potentials, essences } = buffer.fullBackup;
+    const { meta, data, manualData, potentials, essences } = buffer.fullBackup;
     try {
         if (meta && meta.accounts) {
             localStorage.setItem("ark_tracker_accounts", JSON.stringify({ accounts: meta.accounts, selectedId: meta.selectedId || "main" }));
@@ -330,30 +380,18 @@ export function applyCloudData(): void {
         if (data) {
             compactLegacyPullStorage();
             Object.entries(data).forEach(([accId, accData]) => {
-                const restoredAccData: Record<string, any> = {};
-
-                Object.entries(accData as Record<string, any>).forEach(([cat, content]) => {
-                    restoredAccData[cat] = {
-                        pulls: (content.pulls || []).map((p: any) => ({
-                            name: p.n ?? p.name,
-                            time: p.t ? new Date(p.t) : new Date(p.time || p.timestamp),
-                            timestamp: p.t ?? (p.timestamp ?? p.time),
-                            rarity: p.r ?? p.rarity,
-                            pity: p.p ?? p.pity,
-                            seqId: p.s ?? p.seqId,
-                            gachaStatus: p.g ?? p.gachaStatus,
-                            id: p.id,
-                            rawPoolId: p.rpid ?? p.rawPoolId ?? p.pid ?? p.poolId,
-                            type: p.type ?? p.it ?? p.itemType,
-                            isNew: p.isNew ?? false,
-                            bannerId: p.b ?? p.bannerId,
-                            isFree: p.f ?? p.isFree
-                        })),
-                        stats: {}
-                    };
-                });
-
-                writeAccountPullData(accId, restoredAccData);
+                writeAccountPullData(accId, restorePullBuckets(accData as Record<string, any>, false));
+            });
+        }
+        if (manualData && typeof manualData === "object") {
+            Object.entries(manualData).forEach(([accId, accData]) => {
+                const restoredManual = restorePullBuckets(accData as Record<string, any>, true);
+                const hasAny = Object.values(restoredManual).some((cat: any) => Array.isArray(cat?.pulls) && cat.pulls.length > 0);
+                if (hasAny) {
+                    writeAccountManualPullData(accId, restoredManual);
+                } else {
+                    removeAccountManualPullData(accId);
+                }
             });
         }
         if (potentials) {
@@ -402,6 +440,7 @@ export async function uploadLocalData(freshSnapshot: Record<string, any> | null 
         const fullBackup: any = {
             meta: { accounts, selectedId },
             data: {},
+            manualData: {},
             potentials: get(manualPotentials),
             essences: get(weaponEssences)
         };
@@ -428,6 +467,20 @@ export async function uploadLocalData(freshSnapshot: Record<string, any> | null 
                 } else {
                     fullBackup.data[acc.id] = {};
                 }
+            }
+
+            const parsedManual = readAccountManualPullData<Record<string, any>>(acc.id);
+            if (parsedManual) {
+                fullBackup.manualData[acc.id] = parsedManual;
+                if (!(acc.id === selectedId && freshSnapshot)) {
+                    Object.values(parsedManual).forEach((catData: any) => {
+                        const list = catData?.pulls || [];
+                        totalPulls += list.length;
+                        sixStars += list.filter((p: any) => p.rarity === 6).length;
+                    });
+                }
+            } else {
+                fullBackup.manualData[acc.id] = {};
             }
         });
 

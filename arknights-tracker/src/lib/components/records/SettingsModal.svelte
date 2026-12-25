@@ -3,6 +3,9 @@
   import Checkbox from "$lib/components/Checkbox.svelte";
   import Icon from "$lib/components/Icon.svelte";
   import MultiSelect from "$lib/components/MultiSelect.svelte";
+  import ConfirmationModal from "$lib/components/modals/ConfirmationModal.svelte";
+  import ManualPullsModal from "$lib/components/records/ManualPullsModal.svelte";
+  import { accountStore } from "$lib/stores/accounts";
   import { banners } from "$lib/data/banners";
   import { t } from "$lib/i18n";
   import {
@@ -42,6 +45,27 @@
   });
 
   let fileInputExcel: HTMLInputElement | undefined;
+  let isManualModalOpen = false;
+  let showDeleteManualConfirm = false;
+
+  const manualPullsStore = pullData.manual;
+  const { currentAccount } = accountStore;
+
+  $: manualPullsCount = Object.values($manualPullsStore || {}).reduce(
+    (sum, cat) => sum + (Array.isArray(cat?.pulls) ? cat.pulls.length : 0),
+    0
+  );
+
+  function openManualModal() {
+    isManualModalOpen = true;
+    onClose();
+  }
+
+  function confirmDeleteAllManual() {
+    showDeleteManualConfirm = false;
+    pullData.saveManualPulls({}, $currentAccount?.serverId || "3");
+    addNotification("success", $t("page.recordsSettings.manualImport.deleteSuccess"));
+  }
 
   function getDate(d: any) {
       if (!d) return 0;
@@ -138,7 +162,8 @@
                 "Name": pull.name,
                 "Rarity": pull.rarity,
                 "Pity": pull.pity,
-                "Roll": bannerCounters[trackingId]
+                "Roll": bannerCounters[trackingId],
+                "Manual": pull.isManual ? "Yes" : ""
             };
             categories[cat].push(row);
         });
@@ -146,6 +171,7 @@
 
     const catNames: Record<string, string> = {
         "special": "Special",
+        "rerun": "Rerun",
         "standard": "Standard",
         "weapon": "Weapon",
         "new_player": "New Player",
@@ -162,7 +188,8 @@
             { wch: 13 }, 
             { wch: 6 },  
             { wch: 4 },  
-            { wch: 6 }
+            { wch: 6 },
+            { wch: 8 }
         ];
         XLSX.utils.book_append_sheet(workbook, ws, catNames[key]);
     });
@@ -204,7 +231,7 @@
   }
 
   function handleKeydown(event: KeyboardEvent) {
-    if (event.key === "Escape") onClose();
+    if (isOpen && event.key === "Escape") onClose();
   }
 
   function generateId() {
@@ -254,6 +281,7 @@
       }
 
       const allPullsToImport: any[] = [];
+      const manualPullsToImport: any[] = [];
       let msOffset = 0;
 
       const sheetMapping: Record<string, string> = {
@@ -288,28 +316,47 @@
           const uniqueTime = new Date(baseDate.getTime() + msOffset);
           msOffset++;
 
-          allPullsToImport.push({
-            id: generateId(),
+          const manualFlag = String(row["Manual"] ?? "").trim().toLowerCase();
+          const sourceFlag = String(row["Source"] ?? "").trim().toLowerCase();
+          const isManualRow = manualFlag === "yes" || manualFlag === "true" || manualFlag === "1" || sourceFlag === "manual";
+
+          const record = {
+            id: isManualRow ? `manual_${generateId()}` : generateId(),
             time: uniqueTime, 
             name: row["Name"],
             rarity: Number(row["Rarity"]),
             pity: Number(row["Pity"]) || 1,
             bannerId: storeBannerId,     
-            rawPoolId: realId || defaultBannerId     
-          });
+            rawPoolId: realId || defaultBannerId,
+            ...(isManualRow ? { isManual: true } : {})
+          };
+
+          if (isManualRow) {
+            manualPullsToImport.push(record);
+          } else {
+            allPullsToImport.push(record);
+          }
         });
       });
 
-      if (allPullsToImport.length > 0) {
+      if (allPullsToImport.length > 0 || manualPullsToImport.length > 0) {
         try {
           const accountsData = JSON.parse(localStorage.getItem('ark_tracker_accounts') || '{}');
           const currentAccount = Object.values(accountsData).find((a: any) => a?.selected) as any;
           const serverId = currentAccount?.serverId || '3';
 
-          const report = await pullData.smartImport(allPullsToImport, serverId, true);
+          let totalAdded = 0;
+          if (allPullsToImport.length > 0) {
+            const report = await pullData.smartImport(allPullsToImport, serverId, true);
+            if (report) totalAdded += report.totalAdded;
+          }
+          if (manualPullsToImport.length > 0) {
+            const manualReport = pullData.importManualPulls(manualPullsToImport, serverId);
+            totalAdded += manualReport.totalAdded;
+          }
 
-          if (report && report.totalAdded > 0) {
-            addNotification('success', $t('page.recordsSettings.importSuccess', { n: report.totalAdded }));
+          if (totalAdded > 0) {
+            addNotification('success', $t('page.recordsSettings.importSuccess', { n: totalAdded }));
             setTimeout(() => {
               onClose();
             }, 2500);
@@ -443,6 +490,53 @@
               </div>
             </button>
           </div>
+        </div>
+
+        <hr class="border-line-subtle" />
+
+        <div>
+          {#if manualPullsCount > 0}
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button
+                type="button"
+                on:click={openManualModal}
+                class="flex flex-col hover:bg-surface-hover items-center justify-center p-4 border border-line rounded-xl transition group bg-surface h-24 w-full"
+              >
+                <div class="mb-2 text-gray-400 group-hover:text-primary dark:text-[#E0E0E0] transition-colors">
+                  <Icon name="pen" class="w-6 h-6" />
+                </div>
+                <div class="font-bold text-primary text-sm">
+                  {$t("page.recordsSettings.manualEditPulls")}
+                </div>
+              </button>
+
+              <button
+                type="button"
+                on:click={() => (showDeleteManualConfirm = true)}
+                class="flex flex-col hover:bg-red-500/10 items-center justify-center p-4 border border-line hover:border-red-500/40 rounded-xl transition group bg-surface h-24 w-full"
+              >
+                <div class="mb-2 text-red-500/80 group-hover:text-red-500 transition-colors">
+                  <Icon name="trash" class="w-6 h-6" />
+                </div>
+                <div class="font-bold text-red-600 dark:text-red-400 text-sm">
+                  {$t("page.recordsSettings.manualDeletePulls")}
+                </div>
+              </button>
+            </div>
+          {:else}
+            <button
+              type="button"
+              on:click={openManualModal}
+              class="flex flex-col hover:bg-surface-hover items-center justify-center p-4 border border-line rounded-xl transition group bg-surface h-24 w-full"
+            >
+              <div class="mb-2 text-gray-400 group-hover:text-primary dark:text-[#E0E0E0] transition-colors">
+                <Icon name="pen" class="w-6 h-6" />
+              </div>
+              <div class="font-bold text-primary text-sm">
+                {$t("page.recordsSettings.manualAddPulls")}
+              </div>
+            </button>
+          {/if}
         </div>
 
         <hr class="border-line-subtle" />
@@ -590,3 +684,18 @@
     </div>
   </div>
 {/if}
+
+<ManualPullsModal
+  isOpen={isManualModalOpen}
+  onClose={() => (isManualModalOpen = false)}
+/>
+
+<ConfirmationModal
+  isOpen={showDeleteManualConfirm}
+  title={$t("page.recordsSettings.manualImport.confirmDeleteAllTitle")}
+  description={$t("page.recordsSettings.manualImport.confirmDeleteAllDesc", { n: manualPullsCount })}
+  confirmText={$t("page.recordsSettings.manualImport.deleteAll")}
+  isDestructive={true}
+  on:confirm={confirmDeleteAllManual}
+  on:close={() => (showDeleteManualConfirm = false)}
+/>
