@@ -8,6 +8,7 @@
     import { foodStorage } from "$lib/dataStorages/items/foodStorage";
     import { t } from "$lib/i18n";
     import { getImagePath } from "$lib/utils/imageUtils";
+    import { goBackOr } from "$lib/utils/linkUtils";
 
     export let data;
 
@@ -35,7 +36,7 @@
 {#if food !== null}
 
     <div class="w-full max-w-[1500px] mx-auto mb-6">
-        <Button variant="roundSmall" color="white" onClick={() => history.back()}>
+        <Button variant="roundSmall" color="white" onClick={() => goBackOr("/food")}>
             <Icon name="arrowLeft" class="w-5 h-5" />
         </Button>
     </div>

@@ -259,6 +259,11 @@
   }
 
   onMount(() => {
+    if (typeof window !== "undefined") {
+      if (new URLSearchParams(window.location.search).get("calendar") === "1") {
+        showCalendarModal = true;
+      }
+    }
     if (typeof localStorage !== "undefined") {
       const savedServer = localStorage.getItem("ark_server_id");
       if (savedServer) currentServerId = savedServer;
@@ -671,13 +676,13 @@
             <Icon name="event" class="w-6 h-6 shrink-0" />
             {$t("home.activeEvents")}
           </h3>
-          <button
-            on:click={() => goto("/events")}
+          <a
+            href="/events"
             class="text-[11px] select-none text-end font-bold text-secondary hover:text-[#FACC15] dark:hover:text-[#FACC15] transition-colors flex items-center gap-1 group"
           >
             {$t("home.goToTimeline")}
             →
-          </button>
+          </a>
         </div>
 
         <div
@@ -910,13 +915,19 @@
               </div>
             </Tooltip>
           </h3>
-          <button
-            on:click={() => (showCalendarModal = true)}
+          <a
+            href="/?calendar=1"
+            on:click={(e) => {
+              if (!e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) {
+                e.preventDefault();
+                showCalendarModal = true;
+              }
+            }}
             class="text-[11px] text-end font-bold text-secondary hover:text-[#FACC15] dark:hover:text-[#FACC15] transition-colors flex items-center gap-1 group cursor-pointer select-none"
           >
             {$t("home.fullCalendar")}
             →
-          </button>
+          </a>
         </div>
 
         <div class="grid grid-cols-2 gap-2 2xl:gap-4">
@@ -1117,14 +1128,13 @@
               {/if}
             </div>
 
-            <button
-              type="button"
-              on:click={() => goto("/changelog")}
+            <a
+              href="/changelog"
               class="text-[11px] select-none font-bold text-secondary hover:text-[#FACC15] dark:hover:text-[#FACC15] transition-colors flex items-center gap-1 group cursor-pointer shrink-0 ml-2"
             >
               <span>{$t("home.goToChangelog")}</span>
               <span>→</span>
-            </button>
+            </a>
           </div>
         </div>
       {/if}

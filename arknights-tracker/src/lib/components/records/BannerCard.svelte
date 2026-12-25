@@ -12,7 +12,7 @@
   import { formatDate } from "$lib/utils/dateUtils";
   import { clickOutside } from "$lib/actions/clickOutside";
   import { openItemModal } from "$lib/stores/itemModal";
-  import { getWeaponCategory } from "$lib/utils/importUtils";
+  import { collectMilestoneTokens, getWeaponCategory } from "$lib/utils/importUtils";
   import { slide } from "svelte/transition";
   import { scrollHorizontalPeek } from "$lib/utils/autoScroll";
 
@@ -243,9 +243,10 @@
     return pulls.filter((p: any) => !p.isFree).length;
   })();
   $: spent = (billableCount * 500).toLocaleString(normalizeLocale($currentUiLocale));
-  $: count6 = stats.count6 || 0;
+  $: freeCount6 = isWeaponCard ? 0 : pulls.filter((p: any) => p.isFree && p.rarity === 6).length;
+  $: count6 = (stats.count6 || 0) + freeCount6;
   $: count5 = stats.count5 || 0;
-  $: percent6 = stats.percent6 || "0.00";
+  $: percent6 = total > 0 ? ((count6 / total) * 100).toFixed(2) : (stats.percent6 || "0.00");
   $: percent5 = stats.percent5 || "0.00";
   $: avg6 = stats.avg6 || "0.0";
   $: avg5 = stats.avg5 || "0.0";
@@ -256,6 +257,8 @@
   $: showRateUpGuarantee =
     isWeaponCard && !bannerId.includes("constant") && !hasReceivedRateUp;
   $: showWinRate = winRate.total > 0 && !isNewPlayer && bannerId !== "standard";
+  $: freePercent6 = count6 > 0 ? ((freeCount6 / count6) * 100).toFixed(1) : "0.0";
+  $: showFreeStats = !isWeaponCard && freeCount6 > 0;
   const normalize = (str: any) => str?.toLowerCase().replace(/[^a-z0-9]/g, "") || "";
 
   const itemMap: Record<string, any> = { ...characters, ...weapons };
@@ -267,43 +270,72 @@
     return acc;
   }, {});
 
-  $: icons = pulls
-    .filter((p: any) => p.rarity === 6)
-    .sort((a: any, b: any) => new Date(a.time).getTime() - new Date(b.time).getTime())
-    .map((p: any) => {
-      const normName = normalize(p.name);
-      let itemId = normName;
-      const itemData = lookupMap[normName];
-      if (itemData?.id) itemId = itemData.id;
+  $: icons = (() => {
+    const pullIcons = pulls
+      .filter((p: any) => p.rarity === 6)
+      .map((p: any) => {
+        const normName = normalize(p.name);
+        let itemId = normName;
+        const itemData = lookupMap[normName];
+        if (itemData?.id) itemId = itemData.id;
 
-      let isWeapon = false;
-      if (p.type === "weapon") {
-        isWeapon = true;
-      } else if (p.type === "character") {
-        isWeapon = false;
-      } else {
-        if (charIds.has(itemId) || (itemData && !itemData.weapon)) {
-          isWeapon = false;
-        } else if (weaponIds.has(itemId) || (itemData && itemData.weapon)) {
+        let isWeapon = false;
+        if (p.type === "weapon") {
           isWeapon = true;
+        } else if (p.type === "character") {
+          isWeapon = false;
+        } else {
+          if (charIds.has(itemId) || (itemData && !itemData.weapon)) {
+            isWeapon = false;
+          } else if (weaponIds.has(itemId) || (itemData && itemData.weapon)) {
+            isWeapon = true;
+          }
         }
-      }
 
-      const translationKey = isWeapon
-        ? `weaponsList.${itemId}`
-        : `characters.${itemId}`;
+        const translationKey = isWeapon
+          ? `weaponsList.${itemId}`
+          : `characters.${itemId}`;
 
-      return {
-        id: itemId,
-        pity: p.pity || "?",
-        name: p.name,
-        translationKey,
-        isWeapon,
-        isFree: p.isFree,
-        isGuaranteed: p.isGuaranteed || p.status === "guaranteed", 
-        status: p.status || p.gachaStatus,
-      };
+        return {
+          id: itemId,
+          pity: p.pity || "?",
+          name: p.name,
+          translationKey,
+          isWeapon,
+          isFree: p.isFree,
+          isGuaranteed: p.isGuaranteed || p.status === "guaranteed",
+          status: p.status || p.gachaStatus,
+          isToken: false,
+          tokenItemId: "",
+          milestoneCount: 0,
+          timeMs: new Date(p.time).getTime(),
+          seqId: Number(p.seqId) || 0,
+        };
+      });
+
+    const tokenIcons = !isWeaponCard && (bannerId === "special" || bannerId === "rerun")
+      ? collectMilestoneTokens(pulls, { bannerType: bannerId }).map((award) => ({
+          id: award.charId,
+          pity: 0,
+          name: award.charName,
+          translationKey: `itemNames.${award.tokenItemId}`,
+          isWeapon: false,
+          isFree: false,
+          isGuaranteed: false,
+          status: null,
+          isToken: true,
+          tokenItemId: award.tokenItemId,
+          milestoneCount: award.milestoneCount,
+          timeMs: new Date(award.time).getTime(),
+          seqId: award.seqId,
+        }))
+      : [];
+
+    return [...pullIcons, ...tokenIcons].sort((a, b) => {
+      if (a.timeMs !== b.timeMs) return a.timeMs - b.timeMs;
+      return a.seqId - b.seqId;
     });
+  })();
 
   $: currentMaxPity = isWeaponCard ? 40 : bannerId.includes("new") ? 40 : 80;
   function getPityColor(pity: any) {
@@ -324,11 +356,6 @@
     if (p <= 65) return "#D4AD3D";
     if (p <= 80) return "#C55E2F";
     return "#B03E09";
-  }
-
-  function goToDetails() {
-    const targetId = displayId === "all" ? bannerId : displayId;
-    goto(`/records/${targetId}`);
   }
 
   function getBannerImage(id: string) {
@@ -455,7 +482,7 @@
     <Button
       variant="roundSmall"
       color="gray"
-      onClick={goToDetails}
+      href={`/records/${displayId === "all" ? bannerId : displayId}`}
     >
       {$t("page.banner.details")}
     </Button>
@@ -672,6 +699,21 @@
           <div class="col-span-1"></div>
         </div>
       {/if}
+
+      {#if showFreeStats}
+        <div class="grid grid-cols-4 text-sm items-center py-1.5 pb-1.5 border-b border-line-subtle">
+          <div class="text-primary text-xs pl-6 col-span-1">
+            FREE
+          </div>
+          <div class="text-right font-nums text-primary col-span-1">
+            {freeCount6}/{count6}
+          </div>
+          <div class="text-right text-secondary font-nums col-span-1">
+            {freePercent6}%
+          </div>
+          <div class="col-span-1"></div>
+        </div>
+      {/if}
     </div>
 
     <div class="grid grid-cols-4 text-sm items-center py-1.5">
@@ -718,11 +760,11 @@
         {#each icons as icon}
           <div class="relative inline-flex">
             
-            <Tooltip text={$t(icon.translationKey) || icon.name}>
+            <Tooltip text={icon.isToken ? `${$t(icon.translationKey)} (${icon.milestoneCount})` : $t(icon.translationKey)}>
               <!-- svelte-ignore a11y-no-noninteractive-element-to-interactive-role -->
               <div
-                on:click={() => icon.isWeapon ? openItemModal(icon.id) : goto(`/operators/${icon.id}`)}
-                on:keydown={(e) => (e.key === 'Enter' || e.key === ' ') && (icon.isWeapon ? openItemModal(icon.id) : goto(`/operators/${icon.id}`))}
+                on:click={() => icon.isToken ? openItemModal(icon.tokenItemId) : (icon.isWeapon ? openItemModal(icon.id) : goto(`/operators/${icon.id}`))}
+                on:keydown={(e) => (e.key === 'Enter' || e.key === ' ') && (icon.isToken ? openItemModal(icon.tokenItemId) : (icon.isWeapon ? openItemModal(icon.id) : goto(`/operators/${icon.id}`)))}
                 role="button"
                 tabindex="0"
                 class="relative w-12 h-12 transition-transform cursor-pointer hover:scale-110 outline-none
@@ -748,7 +790,19 @@
                   </div>
                 </div>
 
-                {#if icon.isFree}
+                {#if icon.isToken}
+                  <div
+                    class="absolute -bottom-3 -right-6 w-11 h-11 z-20 pointer-events-none flex items-center justify-center filter drop-shadow-[0_2px_3px_rgba(0,0,0,0.75)]"
+                  >
+                    <Image
+                      id={icon.tokenItemId}
+                      variant="item-icon"
+                      size="100%"
+                      alt={icon.name}
+                      className="w-full h-full object-contain"
+                    />
+                  </div>
+                {:else if icon.isFree}
                   <div
                     class="absolute -bottom-1 -right-1 bg-green-500 text-white font-bold rounded px-1 shadow-md z-20 pointer-events-none"
                     style="font-size: 0.65rem; line-height: 1.2rem; min-width: 1.7rem; text-align: center;"

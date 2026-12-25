@@ -54,6 +54,13 @@
         <p>{$t("privacy.cloud_text1")}</p>
         <p class="mt-2">{$t("privacy.cloud_text2")}</p>
       </section>
+
+      <section>
+        <h4 class="text-base font-bold text-primary mb-2">{$t("privacy.profile_title")}</h4>
+        <p>{$t("privacy.profile_text1")}</p>
+        <p class="mt-2">{$t("privacy.profile_text2")}</p>
+        <p class="mt-2">{$t("privacy.profile_text3")}</p>
+      </section>
     </div>
 
     <div class="mt-6 pt-4 flex justify-end shrink-0 border-t border-line-subtle">

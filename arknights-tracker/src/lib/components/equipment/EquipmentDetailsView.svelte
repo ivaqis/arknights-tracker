@@ -10,6 +10,7 @@
     import { copyTableToClipboard } from "$lib/utils/clipboardUtils";
     import { loadLocaleItem } from "$lib/utils/localeLoader";
     import { getImagePath } from "$lib/utils/imageUtils";
+    import { goBackOr } from "$lib/utils/linkUtils";
 
     import Icon from "$lib/components/Icon.svelte";
     import Tooltip from "$lib/components/Tooltip.svelte";
@@ -356,7 +357,7 @@
             <Button
                 variant="roundSmall"
                 color="white"
-                onClick={() => history.back()}
+                onClick={() => goBackOr("/equipment")}
             >
                 <Icon name="arrowLeft" class="w-5 h-5" />
             </Button>

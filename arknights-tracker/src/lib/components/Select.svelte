@@ -96,7 +96,7 @@
   >
     <div 
         class="
-          absolute right-0 top-0 h-full z-0 pointer-events-none overflow-hidden rounded-r-md
+          absolute right-0 top-0 h-full z-0 pointer-events-none overflow-hidden rounded-r-md mask-linear-fade
           {theme.topoOpacity}
         "
     >
@@ -183,6 +183,10 @@
 </div>
 
 <style>
+  .mask-linear-fade {
+    -webkit-mask-image: linear-gradient(to right, transparent, black);
+    mask-image: linear-gradient(to right, transparent, black);
+  }
   :global(.oled) .select-dark-btn {
     background-color: #121212;
     border-color: #242424;

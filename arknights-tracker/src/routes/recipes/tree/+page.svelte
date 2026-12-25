@@ -50,7 +50,7 @@
     import { gasEnvStorage } from "$lib/dataStorages/gasEnv/gasEnvStorage";
     import { itemStorage } from "$lib/dataStorages/items/itemStorage";
     import { t } from "$lib/i18n";
-    import { getRecipeTreeUrlBuilding, getRecipeTreeUrlCraft, getRecipeTreeUrlItem } from "$lib/utils/linkUtils";
+    import { getRecipeTreeUrlBuilding, getRecipeTreeUrlCraft, getRecipeTreeUrlItem, goBackOr } from "$lib/utils/linkUtils";
 
     export let data;
 
@@ -247,7 +247,7 @@
             <Button
                 variant="roundSmall"
                 color="white"
-                onClick={() => history.back()}
+                onClick={() => goBackOr("/recipes")}
             >
 
                 <Icon name="chevronLeft" class="w-3 h-3" />

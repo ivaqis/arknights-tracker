@@ -1,6 +1,7 @@
 <script lang="ts">
     import { browser } from "$app/environment";
     import { replaceState } from "$app/navigation";
+    import { goBackOr } from "$lib/utils/linkUtils";
     import { page } from "$app/stores";
     import { config } from "$lib/config";
     const AUDIO_BASE = config.AUDIO_BASE;
@@ -1066,7 +1067,7 @@
                         <Button
                             variant="roundSmall"
                             color="white"
-                            onClick={() => history.back()}
+                            onClick={() => goBackOr("/operators")}
                         >
                             <Icon name="arrowLeft" class="w-5 h-5" />
                         </Button>

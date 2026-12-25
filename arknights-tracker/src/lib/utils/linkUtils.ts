@@ -1,4 +1,32 @@
+import { browser } from "$app/environment";
+import { goto } from "$app/navigation";
+import type { AfterNavigate } from "@sveltejs/kit";
 import type { RecipeType } from "$lib/classes/gameData/recipes/RecipeType";
+
+let internalNavDepth = 0;
+
+export function trackNavigation(nav: AfterNavigate): void {
+    if (nav.type === "enter") {
+        internalNavDepth = 0;
+        return;
+    }
+    if (nav.type === "popstate") {
+        internalNavDepth = Math.max(0, internalNavDepth + (nav.delta ?? -1));
+        return;
+    }
+    if (nav.from && nav.to && nav.from.url.pathname !== nav.to.url.pathname) {
+        internalNavDepth += 1;
+    }
+}
+
+export function goBackOr(fallback: string): void {
+    if (!browser) return;
+    if (internalNavDepth > 0) {
+        window.history.back();
+    } else {
+        goto(fallback);
+    }
+}
 
 export function getRecipeTreeLinkParameters(itemId: string, formula: any): string | null {
     if (!formula) {

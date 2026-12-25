@@ -272,7 +272,9 @@ const STAT_ICON_RULES: [string[], string][] = [
     [["normal_attack_damage"], "normalattackdamageincrease"],
     [["physical_damage", "physical", "phy"], "physicaldamageincrease"],
     [["physical_and_spellinfliction", "spellinfliction"], "magicdam"],
-    [["cryst_and_pulse_damage", "all_skill_damage", "spell_damage", "sub"], "alldamagetakenscalar"],
+    [["cryst_and_pulse_damage"], "crystandpulsedamageincrease"],
+    [["fire_and_natural_damage"], "fireandnaturaldamageincrease"],
+    [["all_skill_damage", "spell_damage", "sub"], "alldamagetakenscalar"],
     [["crit"], "crirate"]
 ];
 

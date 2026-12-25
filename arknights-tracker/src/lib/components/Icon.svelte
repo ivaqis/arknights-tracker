@@ -41,6 +41,11 @@
         }
     };
 
+    const splitIcons: Record<string, [string, string]> = {
+        "crystandpulsedamageincrease": ["cryo", "electric"],
+        "fireandnaturaldamageincrease": ["heat", "nature"]
+    };
+
     const aliases: Record<string, string> = {
         "wisd": "int",
         "criticalrate": "crirate",
@@ -49,13 +54,11 @@
         "ultimatespgainscalar": "usp",
         "usgs": "usp",
         "sp_gain": "usp",
-        "crystandpulsedamageincrease": "alldamagetakenscalar",
         "spelldamageincrease": "alldamagetakenscalar",
         "allskilldamageincrease": "alldamagetakenscalar",
         "sub": "alldamagetakenscalar",
         "main": "alldamagetakenscalar",
         "circle": "alldamagetakenscalar",
-        "fireandnaturaldamageincrease": "alldamagetakenscalar",
         "healoutputincrease": "heal",
         "originiumarts": "magicdam",
         "physical_damage": "physicaldamageincrease",
@@ -67,6 +70,7 @@
         "spell_dmg_up": "magicdam"
     };
 
+    $: splitPair = splitIcons[name] || null;
     $: resolvedName = aliases[name] || name;
     $: meta = iconMeta[resolvedName] || { viewBox: "0 0 24 24", fill: "none" };
     $: viewBox = meta.viewBox;
@@ -81,6 +85,17 @@
     $: preserveAspectRatio = meta.preserveAspectRatio || $$props.preserveAspectRatio || null;
 </script>
 
+{#if splitPair}
+<svg class="{$$props.class || ''} rounded-[20%] overflow-hidden" style={$$props.style} viewBox="0 0 20 20" fill="none">
+    <svg x="0" y="0" width="10" height="20" viewBox="0 0 10 20">
+        <use href="#{splitPair[0]}" width="20" height="20" />
+    </svg>
+    <svg x="10" y="0" width="10" height="20" viewBox="10 0 10 20">
+        <use href="#{splitPair[1]}" width="20" height="20" />
+    </svg>
+</svg>
+{:else}
 <svg class={$$props.class} style={$$props.style} {viewBox} {width} {height} {fill} {stroke} stroke-width={strokeWidth} stroke-linecap={strokeLinecap} stroke-linejoin={strokeLinejoin} {opacity} {preserveAspectRatio}>
     <use href="#{resolvedName}" {fill} {stroke} stroke-width={strokeWidth} stroke-linecap={strokeLinecap} stroke-linejoin={strokeLinejoin} />
 </svg>
+{/if}

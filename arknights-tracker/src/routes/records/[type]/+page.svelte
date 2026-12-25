@@ -22,8 +22,9 @@
     import { formatDate } from "$lib/utils/dateUtils";
     import { getRarityColor, getWeaponBg } from "$lib/utils/colorUtils";
     import { openItemModal } from "$lib/stores/itemModal";
-    import { getWeaponCategory, isWeaponBanner } from "$lib/utils/importUtils";
+    import { collectMilestoneTokens, getWeaponCategory, isWeaponBanner } from "$lib/utils/importUtils";
     import { PullDateHelper } from "$lib/classes/pulls/PullDateHelper";
+    import { PullPityCalculator } from "$lib/classes/pulls/PullPityCalculator";
     import { onMount } from "svelte";
 
     $: bannerType = $page.params.type || "";
@@ -205,7 +206,7 @@
 
     $: totalCount = stats.total || rawPulls.length || 0;
     $: billableCount = tableData
-        ? tableData.filter((p: any) => !p.isFree).length
+        ? tableData.filter((p: any) => !p.isFree && !p.isToken).length
         : 0;
     $: spent = (billableCount * 500).toLocaleString(normalizeLocale($currentUiLocale));
     $: currentPity6 = stats.pity6 || 0;
@@ -219,11 +220,16 @@
     $: avg5Max = 10;
     $: avgMax = 0;
     $: avg = 0;
+    $: freeCount6 = isWeaponType ? 0 : rawPulls.filter((p: any) => p.isFree && p.rarity === 6).length;
+    $: totalCount6 = (stats.count6 || 0) + freeCount6;
+    $: percent6WithFree = totalCount > 0 ? ((totalCount6 / totalCount) * 100).toFixed(2) : (stats.percent6 || "0.00");
+    $: freePercent6 = totalCount6 > 0 ? ((freeCount6 / totalCount6) * 100).toFixed(1) : "0.0";
+    $: showFreeStats = !isWeaponType && freeCount6 > 0;
     $: statsRows = [
         {
             label: "6",
-            count: stats.count6 || 0,
-            percent: stats.percent6 || "0.00",
+            count: totalCount6,
+            percent: percent6WithFree,
             avg: avg6 || "0.0",
             winRate: stats.winRate || { won: 0, total: 0, percent: 0 },
             avgMax: avg6Max,
@@ -411,9 +417,8 @@
 
     $: tableData = (() => {
         const _ = serverOffset;
-        const sorted = [...rawPulls].sort(
-            (a: any, b: any) => new Date(a.time).getTime() - new Date(b.time).getTime(),
-        );
+        const sorted = [...rawPulls].sort((a: any, b: any) => PullDateHelper.sortPulls(a, b));
+        const freeFlags = PullPityCalculator.resolveFreeFlags(sorted, bannerType, currentServerId);
         let p6 = 0,
             p5 = 0;
         let p6Counters: Record<string, number> = {};
@@ -439,27 +444,7 @@
             if (rateUpCounters[bid] === undefined) rateUpCounters[bid] = 0;
             if (rateUpObtained[bid] === undefined) rateUpObtained[bid] = false;
 
-            let isFree = false;
-
-            if (typeof p.isFree === "boolean") {
-                isFree = p.isFree;
-            } else if (!isWeapon && banner) {
-                const c = bannerCounts[bid];
-                if (
-                    (banner.type === "special" || banner.type === "joint") &&
-                    c >= 30 &&
-                    c < 40
-                ) {
-                    isFree = true;
-                } else if (
-                    banner.type === "rerun" &&
-                    ((c >= 30 && c < 40) ||
-                        (c >= 60 && c < 70) ||
-                        (c >= 90 && c < 100))
-                ) {
-                    isFree = true;
-                }
-            }
+            const isFree = freeFlags[i];
 
             p.isFree = isFree;
 
@@ -578,7 +563,57 @@
             }
         });
 
-        return processed.reverse();
+        let finalRows = processed;
+        if (bannerType === "special" || bannerType === "rerun") {
+            const awards = collectMilestoneTokens(processed, {
+                bannerType,
+                serverId: currentServerId,
+                resolveBanner: (p) => getBannerForPull(p, bannerType),
+            });
+            if (awards.length > 0) {
+                const awardQueue = [...awards];
+                const pendingBatchAwards: any[] = [];
+                const merged: any[] = [];
+                for (const p of processed) {
+                    merged.push(p);
+                    const pTime = new Date(p.time).getTime();
+                    const pSeq = Number(p.seqId) || 0;
+                    while (
+                        awardQueue.length > 0 &&
+                        new Date(awardQueue[0].time).getTime() === pTime &&
+                        Math.floor(awardQueue[0].seqId) === pSeq
+                    ) {
+                        const a = awardQueue.shift()!;
+                        pendingBatchAwards.push({
+                            name: a.charName,
+                            rarity: 6,
+                            type: "character",
+                            time: a.time,
+                            seqId: a.seqId,
+                            rawPoolId: a.bannerId,
+                            bannerId: a.bannerId,
+                            isFree: false,
+                            isToken: true,
+                            tokenItemId: a.tokenItemId,
+                            milestoneCount: a.milestoneCount,
+                            pullNumber: null,
+                            pity: null,
+                            status: null,
+                        });
+                    }
+                    if (pendingBatchAwards.length > 0 && (!p.isBatch || p.batchEnd)) {
+                        merged.push(...pendingBatchAwards);
+                        pendingBatchAwards.length = 0;
+                    }
+                }
+                if (pendingBatchAwards.length > 0) {
+                    merged.push(...pendingBatchAwards);
+                }
+                finalRows = merged;
+            }
+        }
+
+        return finalRows.reverse();
     })();
 
     let selectedRarities = [6, 5, 4];
@@ -932,6 +967,23 @@
                                         <div class="col-span-1"></div>
                                     </div>
                                 {/if}
+
+                                {#if showFreeStats && row.label === "6"}
+                                    <div
+                                        class="grid grid-cols-4 border-t border-line-subtle text-sm items-center pb-1.5 pt-1.5"
+                                    >
+                                        <div class="text-primary text-xs pl-6 col-span-1">
+                                            FREE
+                                        </div>
+                                        <div class="text-right font-nums text-primary col-span-1">
+                                            {freeCount6}/{totalCount6}
+                                        </div>
+                                        <div class="text-right text-secondary font-nums col-span-1">
+                                            {freePercent6}%
+                                        </div>
+                                        <div class="col-span-1"></div>
+                                    </div>
+                                {/if}
                             </div>
                         {/each}
                 </div>
@@ -1032,12 +1084,13 @@
                                         ? "#5DBE5A"
                                         : "#D0926E"}
 
-                                    {@const translatedName =
-                                        $t(
+                                    {@const translatedName = row.isToken
+                                        ? $t(`itemNames.${row.tokenItemId}`)
+                                        : $t(
                                             isWeapon
                                                 ? `weaponsList.${itemId}`
                                                 : `characters.${itemId}`,
-                                        ) || row.name}
+                                        )}
 
                                     <div class="relative group/row">
                                         {#if showBatches && row.isBatch}
@@ -1085,7 +1138,7 @@
                                             <div
                                                 class="font-nums text-muted text-xs text-center justify-center flex items-center"
                                             >
-                                                {row.pullNumber}
+                                                {row.isToken ? "—" : row.pullNumber}
                                             </div>
 
                                             <div
@@ -1103,8 +1156,8 @@
                                                 <div
                                                     role="button"
                                                     tabindex="0"
-                                                    on:click={() => isWeapon ? openItemModal(itemId) : goto(`/operators/${itemId}`)}
-                                                    on:keydown={(e) => (e.key === 'Enter' || e.key === ' ') && (isWeapon ? openItemModal(itemId) : goto(`/operators/${itemId}`))}
+                                                    on:click={() => row.isToken ? openItemModal(row.tokenItemId) : (isWeapon ? openItemModal(itemId) : goto(`/operators/${itemId}`))}
+                                                    on:keydown={(e) => (e.key === 'Enter' || e.key === ' ') && (row.isToken ? openItemModal(row.tokenItemId) : (isWeapon ? openItemModal(itemId) : goto(`/operators/${itemId}`)))}
                                                     class="relative inline-flex items-center max-w-full cursor-pointer group/item outline-none"
                                                 >
                                                     <div
@@ -1159,6 +1212,21 @@
                                                     row.rarity,
                                                 )}"
                                             >
+                                                {#if row.isToken}
+                                                    <Tooltip text={`${$t("stats.bonus_copy")} (${row.milestoneCount})`}>
+                                                        <div class="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center">
+                                                            <Image
+                                                                id={row.tokenItemId}
+                                                                variant="item-icon"
+                                                                size="100%"
+                                                                alt={translatedName}
+                                                                className="w-full h-full object-contain"
+                                                            />
+                                                        </div>
+                                                    </Tooltip>
+                                                {:else if row.isFree}
+                                                    <span class="text-[#5DBE5A] font-bold text-[10px] sm:text-xs">FREE</span>
+                                                {:else}
                                                 <span>{row.pity}</span>
 
                                                 {#if row.rarity >= 5 && row.status && !row.isFree}
@@ -1198,6 +1266,7 @@
                                                             </Tooltip>
                                                         {/if}
                                                     {/if}
+                                                {/if}
                                                 {/if}
                                             </div>
 
