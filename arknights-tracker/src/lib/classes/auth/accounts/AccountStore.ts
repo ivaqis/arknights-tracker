@@ -262,6 +262,7 @@ export class AccountStore {
         const current = get(this._currentAccount);
 
         localStorage.removeItem(`ark_tracker_data_${current.id}`);
+        localStorage.removeItem(`ark_tracker_manual_data_${current.id}`);
 
         current.update({
             serverId: "3",

@@ -12,6 +12,8 @@ export interface PullRecord {
     rawPoolId?: string;
     status?: "won" | "lost" | "guaranteed";
     pity?: number;
+    isManual?: boolean;
+    hasAutoDate?: boolean;
 }
 
 export interface MileageData {

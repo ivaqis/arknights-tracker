@@ -1,6 +1,7 @@
 import LZString from "lz-string";
 
 const KEY_PREFIX = "ark_tracker_data_";
+const MANUAL_KEY_PREFIX = "ark_tracker_manual_data_";
 const EXTRA_COMPACT_KEYS = ["tracked_achievements"];
 const LZ_PREFIX = "LZ1:";
 
@@ -14,6 +15,10 @@ function isQuotaError(err: unknown): boolean {
 
 export function getAccountStorageKey(id: string): string {
     return `${KEY_PREFIX}${id}`;
+}
+
+export function getAccountManualStorageKey(id: string): string {
+    return `${MANUAL_KEY_PREFIX}${id}`;
 }
 
 export function readCompressedJson<T = any>(key: string): T | null {
@@ -32,10 +37,15 @@ export function readAccountPullData<T = any>(id: string): T | null {
     return readCompressedJson<T>(getAccountStorageKey(id));
 }
 
+export function readAccountManualPullData<T = any>(id: string): T | null {
+    if (!id) return null;
+    return readCompressedJson<T>(getAccountManualStorageKey(id));
+}
+
 export function compactLegacyPullStorage(): void {
     if (typeof window === "undefined") return;
     for (const key of Object.keys(localStorage)) {
-        if (!key.startsWith(KEY_PREFIX) && !EXTRA_COMPACT_KEYS.includes(key)) continue;
+        if (!key.startsWith(KEY_PREFIX) && !key.startsWith(MANUAL_KEY_PREFIX) && !EXTRA_COMPACT_KEYS.includes(key)) continue;
         const raw = localStorage.getItem(key);
         if (!raw || raw.startsWith(LZ_PREFIX)) continue;
         try {
@@ -63,4 +73,14 @@ export function writeCompressedJson(key: string, data: unknown): void {
 export function writeAccountPullData(id: string, data: unknown): void {
     if (!id) return;
     writeCompressedJson(getAccountStorageKey(id), data);
+}
+
+export function writeAccountManualPullData(id: string, data: unknown): void {
+    if (!id) return;
+    writeCompressedJson(getAccountManualStorageKey(id), data);
+}
+
+export function removeAccountManualPullData(id: string): void {
+    if (typeof window === "undefined" || !id) return;
+    localStorage.removeItem(getAccountManualStorageKey(id));
 }

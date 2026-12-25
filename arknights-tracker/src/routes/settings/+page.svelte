@@ -23,7 +23,14 @@
     import { get } from "svelte/store";
     import { fade } from "svelte/transition";
     import { formatDate } from "$lib/utils/dateUtils";
-    import { compactLegacyPullStorage, readAccountPullData, writeAccountPullData } from "$lib/utils/pullStorage";
+    import {
+        compactLegacyPullStorage,
+        readAccountPullData,
+        writeAccountPullData,
+        readAccountManualPullData,
+        writeAccountManualPullData,
+        removeAccountManualPullData
+    } from "$lib/utils/pullStorage";
 
     let showCacheModal = false;
     let isEmailVisible = false;
@@ -176,6 +183,7 @@
                     selectedId: currentSelectedId,
                 },
                 data: {} as Record<string, any>,
+                manualData: {} as Record<string, any>,
                 potentials: get(manualPotentials),
                 essences: get(weaponEssences)
             };
@@ -192,6 +200,17 @@
                     fullBackup.data[acc.id] = {
                         standard: { pulls: [], stats: {} },
                     };
+                }
+                try {
+                    const parsedManual = readAccountManualPullData(acc.id);
+                    if (parsedManual) {
+                        fullBackup.manualData[acc.id] = parsedManual;
+                    }
+                } catch (e) {
+                    console.error(
+                        `Error exporting manual data for account ${acc.id}`,
+                        e,
+                    );
                 }
             });
 
@@ -285,6 +304,17 @@
                     if (accData) writeAccountPullData(accId, accData);
                 },
             );
+            if (importedJsonData.manualData && typeof importedJsonData.manualData === "object") {
+                Object.entries(importedJsonData.manualData).forEach(
+                    ([accId, accManualData]) => {
+                        if (accManualData) {
+                            writeAccountManualPullData(accId, accManualData);
+                        } else {
+                            removeAccountManualPullData(accId);
+                        }
+                    },
+                );
+            }
             accountStore.accounts.set(importedJsonData.meta.accounts);
             if (importedJsonData.meta.selectedId)
                 accountStore.selectAccount(importedJsonData.meta.selectedId);

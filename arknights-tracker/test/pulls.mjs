@@ -120,6 +120,84 @@ export async function verifyPulls(vite) {
     assert.equal(PullParser.isWeaponBanner("rerun_wpn_yvonne"), true);
     assert.equal(PullParser.isWeaponBanner("special"), false);
 
+    const {
+        computeDraftRowMetrics,
+        computeManualDraftDiff,
+        buildManualStorageFromDrafts,
+        loadDraftsFromManualStorage,
+        getAllowedGameIdsForBanner,
+        isManualDateOutOfBannerRange,
+        formatManualDateDisplay,
+        getDateMaskConfig,
+        formatDigitsWithMask,
+        parseMaskedDigitsToIso,
+        validateManualDateIso
+    } = await vite.ssrLoadModule("/src/lib/utils/manualPullsUtils.ts");
+    const { banners } = await vite.ssrLoadModule("/src/lib/data/banners.ts");
+
+    const s101 = banners.find((b) => b.id === "special_1_0_1");
+    const allowed101 = getAllowedGameIdsForBanner(s101);
+    assert.ok(allowed101);
+    assert.equal(allowed101.has(characters.laevatain.gameId), true);
+    if (characters.rossi?.gameId) {
+        assert.equal(allowed101.has(characters.rossi.gameId), false);
+    }
+    assert.equal(isManualDateOutOfBannerRange("2026-01-25T12:00:00", s101, "3"), false);
+    assert.equal(isManualDateOutOfBannerRange("2026-06-01T12:00:00", s101, "3"), true);
+    assert.equal(validateManualDateIso(""), "ok");
+    assert.equal(validateManualDateIso("2026-01-25T12:00:00", new Date("2026-06-01T00:00:00").getTime()), "ok");
+    assert.equal(validateManualDateIso("2025-12-31T23:59:59", new Date("2026-06-01T00:00:00").getTime()), "past");
+    assert.equal(validateManualDateIso("2027-01-01T00:00:00", new Date("2026-06-01T00:00:00").getTime()), "future");
+    assert.ok(formatManualDateDisplay("2026-01-25T12:30:00", "en-US").includes("/"));
+    assert.ok(formatManualDateDisplay("2026-01-25T12:30:00", "ru-RU").includes("."));
+
+    const ruMask = getDateMaskConfig("ru-RU");
+    assert.equal(ruMask.template, "dd.mm.yyyy hh:mm:ss");
+    assert.equal(formatDigitsWithMask("2302202618", ruMask), "23.02.2026 18");
+    assert.equal(parseMaskedDigitsToIso("23022026", ruMask), "2026-02-23T00:00:00");
+    assert.equal(parseMaskedDigitsToIso("230220261846", ruMask), "2026-02-23T18:46:00");
+    assert.equal(parseMaskedDigitsToIso("23022026184640", ruMask), "2026-02-23T18:46:40");
+
+    const enMask = getDateMaskConfig("en-US");
+    assert.equal(enMask.template, "mm/dd/yyyy hh:mm:ss");
+    assert.equal(formatDigitsWithMask("0223202618", enMask), "02/23/2026 18");
+    assert.equal(parseMaskedDigitsToIso("02232026184640", enMask), "2026-02-23T18:46:40");
+
+    const sampleDrafts = [
+        { uid: "m3", id: "m3", bannerId: "special_1_0_1", itemId: "perlica", name: "Perlica", rarity: 5, type: "character", manualDate: "" },
+        { uid: "m2", id: "m2", bannerId: "special_1_0_1", itemId: "laevatain", name: "Laevatain", rarity: 6, type: "character", manualDate: "" },
+        { uid: "m1", id: "m1", bannerId: "special_1_0_1", itemId: "perlica", name: "Perlica", rarity: 5, type: "character", manualDate: "" }
+    ];
+    const metrics = computeDraftRowMetrics(sampleDrafts);
+    assert.deepEqual(metrics, [
+        { pullNumber: 3, pity: 1 },
+        { pullNumber: 2, pity: 2 },
+        { pullNumber: 1, pity: 1 }
+    ]);
+
+    const diffSummary = computeManualDraftDiff(
+        { special_1_0_1: [sampleDrafts[2]] },
+        { special_1_0_1: [sampleDrafts[0], sampleDrafts[1]] }
+    );
+    assert.equal(diffSummary.hasChanges, true);
+    assert.equal(diffSummary.hasMissingDates, true);
+    assert.equal(diffSummary.bannerChanges.length, 1);
+    assert.equal(diffSummary.bannerChanges[0].added, 2);
+    assert.equal(diffSummary.bannerChanges[0].removed, 1);
+
+    const builtManual = buildManualStorageFromDrafts({ special_1_0_1: sampleDrafts }, "3");
+    assert.ok(builtManual.special);
+    assert.equal(builtManual.special.pulls.length, 3);
+    assert.equal(builtManual.special.pulls[0].isManual, true);
+    assert.equal(builtManual.special.pulls[0].hasAutoDate, true);
+    assert.ok(builtManual.special.pulls[0].time.getTime() < builtManual.special.pulls[1].time.getTime());
+    assert.ok(builtManual.special.pulls[1].time.getTime() < builtManual.special.pulls[2].time.getTime());
+
+    const reloaded = loadDraftsFromManualStorage(builtManual, "3");
+    assert.equal(reloaded.special_1_0_1.length, 3);
+    assert.equal(reloaded.special_1_0_1[0].uid, "m3");
+    assert.equal(reloaded.special_1_0_1[0].manualDate, "");
+
     return { checkedPulls: withPity.length + doubleRateUp.length };
 }
 

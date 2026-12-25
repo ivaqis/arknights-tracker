@@ -12,7 +12,13 @@ import {
 } from "$lib/utils/importUtils";
 import { accountStore } from "./accounts";
 import { uploadLocalData, user } from "$lib/stores/cloudStore";
-import { readAccountPullData, writeAccountPullData } from "$lib/utils/pullStorage";
+import {
+    readAccountPullData,
+    writeAccountPullData,
+    readAccountManualPullData,
+    writeAccountManualPullData,
+    removeAccountManualPullData
+} from "$lib/utils/pullStorage";
 
 export interface PullIndex {
     byExact: Map<string, Set<number>>;
@@ -36,10 +42,17 @@ const defaultData: Record<string, { pulls: any[]; stats: Record<string, any> }> 
 
 function createPullStore() {
     const { subscribe, set, update } = writable<Record<string, any>>(JSON.parse(JSON.stringify(defaultData)));
+    const manualStore = writable<Record<string, { pulls: any[] }>>({});
 
     let currentAccountId: string | null = null;
+    let currentServerId = "3";
+    let importedData: Record<string, any> = JSON.parse(JSON.stringify(defaultData));
+    let manualData: Record<string, { pulls: any[] }> = {};
 
     const resetStore = () => {
+        importedData = JSON.parse(JSON.stringify(defaultData));
+        manualData = {};
+        manualStore.set({});
         set(JSON.parse(JSON.stringify(defaultData)));
     };
 
@@ -182,6 +195,65 @@ function createPullStore() {
         });
     };
 
+    const sanitizeManualData = (data: Record<string, any> | null | undefined): Record<string, { pulls: any[] }> => {
+        const clean: Record<string, { pulls: any[] }> = {};
+        if (!data || typeof data !== "object") return clean;
+
+        Object.entries(data).forEach(([key, value]) => {
+            if (!value || !Array.isArray(value.pulls)) return;
+            const validPulls = value.pulls
+                .filter((p: any) => {
+                    if (!p || !p.name || p.name === "undefined" || p.name === "null") return false;
+                    if (!p.time) return false;
+                    const d = new Date(p.time);
+                    return !Number.isNaN(d.getTime()) && d.getFullYear() >= 2000;
+                })
+                .map((p: any) => ({
+                    ...p,
+                    time: new Date(p.time),
+                    name: canonicalizeName(p.name),
+                    isManual: true
+                }));
+
+            if (validPulls.length > 0) {
+                clean[key] = { pulls: mergePulls(validPulls, []) };
+            }
+        });
+
+        return clean;
+    };
+
+    const buildCombinedData = (
+        imported: Record<string, any>,
+        manual: Record<string, { pulls: any[] }>,
+        serverId?: string
+    ): Record<string, any> => {
+        const combined: Record<string, any> = JSON.parse(JSON.stringify(defaultData));
+        const allKeys = new Set<string>([
+            ...Object.keys(defaultData),
+            ...Object.keys(imported || {}),
+            ...Object.keys(manual || {})
+        ]);
+
+        allKeys.forEach((key) => {
+            const impPulls = Array.isArray(imported?.[key]?.pulls)
+                ? imported[key].pulls.map((p: any) => ({ ...p, time: new Date(p.time) }))
+                : [];
+            const manPulls = Array.isArray(manual?.[key]?.pulls)
+                ? manual[key].pulls.map((p: any) => ({ ...p, time: new Date(p.time), isManual: true }))
+                : [];
+
+            const mergedPulls = mergePulls(impPulls, manPulls);
+            const pullsWithPity = serverId ? calculatePity(mergedPulls, key, serverId) : mergedPulls;
+            combined[key] = {
+                pulls: pullsWithPity,
+                stats: calculateBannerStats(pullsWithPity, key, serverId)
+            };
+        });
+
+        return combined;
+    };
+
     const saveDataToStorage = (id: string | null, data: Record<string, any>) => {
         if (browser && id) {
             try {
@@ -192,22 +264,42 @@ function createPullStore() {
         }
     };
 
+    const saveManualToStorage = (id: string | null, data: Record<string, { pulls: any[] }>) => {
+        if (browser && id) {
+            try {
+                const hasAny = Object.values(data).some((cat) => Array.isArray(cat?.pulls) && cat.pulls.length > 0);
+                if (hasAny) {
+                    writeAccountManualPullData(id, data);
+                } else {
+                    removeAccountManualPullData(id);
+                }
+            } catch (e) {
+                console.error("Failed to save manual pulls to localStorage:", e);
+            }
+        }
+    };
+
     const loadDataForAccount = (id: string, serverId = "3") => {
         if (!browser) return;
 
         currentAccountId = id;
+        currentServerId = serverId;
 
         try {
             const parsed = readAccountPullData<Record<string, any>>(id);
+            const parsedManual = readAccountManualPullData<Record<string, any>>(id);
+            manualData = sanitizeManualData(parsedManual);
+            manualStore.set(manualData);
 
             if (parsed) {
                 const wasMigrated = migrateLegacyRerunPulls(parsed);
 
                 restoreDatesAndStats(parsed, serverId);
-                set(parsed);
+                importedData = parsed;
+                set(buildCombinedData(importedData, manualData, serverId));
 
                 if (wasMigrated) {
-                    saveDataToStorage(id, parsed);
+                    saveDataToStorage(id, importedData);
                 }
             } else {
                 const legacyData = localStorage.getItem("ark_tracker_pulls");
@@ -216,12 +308,14 @@ function createPullStore() {
                     const parsedLegacy = JSON.parse(legacyData);
 
                     restoreDatesAndStats(parsedLegacy, serverId);
-                    set(parsedLegacy);
+                    importedData = parsedLegacy;
+                    set(buildCombinedData(importedData, manualData, serverId));
 
-                    saveDataToStorage(id, parsedLegacy);
+                    saveDataToStorage(id, importedData);
                     localStorage.removeItem("ark_tracker_pulls");
                 } else {
-                    resetStore();
+                    importedData = JSON.parse(JSON.stringify(defaultData));
+                    set(buildCombinedData(importedData, manualData, serverId));
                 }
             }
         } catch (e) {
@@ -252,6 +346,81 @@ function createPullStore() {
         subscribe,
         set,
         update,
+        manual: { subscribe: manualStore.subscribe },
+        getManualData: (): Record<string, { pulls: any[] }> => manualData,
+        saveManualPulls: (
+            nextManualData: Record<string, { pulls: any[] }>,
+            serverId?: string
+        ): void => {
+            if (!browser) return;
+            const resolvedServerId = serverId || currentServerId || "3";
+            manualData = sanitizeManualData(nextManualData);
+            manualStore.set(manualData);
+            saveManualToStorage(currentAccountId, manualData);
+            set(buildCombinedData(importedData, manualData, resolvedServerId));
+            localStorage.setItem("ark_last_sync", Date.now().toString());
+            if (get(user)) {
+                uploadLocalData();
+            }
+        },
+        importManualPulls: (
+            newPulls: any[],
+            serverId?: string
+        ): SmartImportReport => {
+            const report: SmartImportReport = {
+                status: "up_to_date",
+                addedCount: {},
+                totalAdded: 0
+            };
+            if (!browser || !Array.isArray(newPulls) || newPulls.length === 0) {
+                return report;
+            }
+            const resolvedServerId = serverId || currentServerId || "3";
+            const nextManual: Record<string, { pulls: any[] }> = sanitizeManualData(manualData);
+
+            const incomingByBanner: Record<string, any[]> = {};
+            newPulls.forEach((p: any) => {
+                const bid = p.bannerId || "standard";
+                const isKnownKey = nextManual[bid]
+                    || bid === "standard"
+                    || bid === "special"
+                    || bid === "new-player"
+                    || bid === "joint"
+                    || bid === "rerun";
+                const targetKey = (isKnownKey || isWeaponBanner(bid)) ? bid : "standard";
+                if (!incomingByBanner[targetKey]) incomingByBanner[targetKey] = [];
+                incomingByBanner[targetKey].push({
+                    ...p,
+                    bannerId: targetKey,
+                    name: canonicalizeName(p.name),
+                    isManual: true
+                });
+            });
+
+            Object.entries(incomingByBanner).forEach(([targetKey, incomeList]) => {
+                const oldList = nextManual[targetKey]?.pulls || [];
+                const { merged, addedCount } = mergePullsWithReport(oldList, incomeList);
+                if (addedCount > 0) {
+                    nextManual[targetKey] = { pulls: merged.map((p: any) => ({ ...p, isManual: true })) };
+                    report.addedCount[targetKey] = (report.addedCount[targetKey] || 0) + addedCount;
+                    report.totalAdded += addedCount;
+                }
+            });
+
+            if (report.totalAdded > 0) {
+                report.status = "updated";
+                manualData = sanitizeManualData(nextManual);
+                manualStore.set(manualData);
+                saveManualToStorage(currentAccountId, manualData);
+                set(buildCombinedData(importedData, manualData, resolvedServerId));
+                localStorage.setItem("ark_last_sync", Date.now().toString());
+                if (get(user)) {
+                    uploadLocalData();
+                }
+            }
+
+            return report;
+        },
         smartImport: async (
             newPulls: any[],
             serverId = "3",
@@ -268,7 +437,7 @@ function createPullStore() {
             return new Promise<SmartImportReport>((resolve, reject) => {
                 update((currentData) => {
                     try {
-                        const newData: Record<string, any> = JSON.parse(JSON.stringify(currentData));
+                        const newData: Record<string, any> = JSON.parse(JSON.stringify(importedData));
 
                         restoreDatesAndStats(newData, serverId);
 
@@ -365,7 +534,8 @@ function createPullStore() {
                             report.status = "updated";
 
                             if (commit) {
-                                saveDataToStorage(currentAccountId, newData);
+                                importedData = newData;
+                                saveDataToStorage(currentAccountId, importedData);
                                 if (browser) {
                                     localStorage.setItem("ark_last_sync", Date.now().toString());
                                 }
@@ -375,7 +545,7 @@ function createPullStore() {
                                 }
 
                                 resolve(report);
-                                return newData;
+                                return buildCombinedData(importedData, manualData, serverId);
                             } else {
                                 resolve(report);
                                 return currentData;
