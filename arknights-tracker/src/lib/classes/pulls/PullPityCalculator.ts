@@ -1,5 +1,6 @@
 import type { PullRecord } from "$lib/classes/pulls/PullTypes";
 import { PullDateHelper } from "$lib/classes/pulls/PullDateHelper";
+import { PullParser } from "$lib/classes/pulls/PullParser";
 
 export class PullPityCalculator {
     public static calculate(
@@ -7,8 +8,10 @@ export class PullPityCalculator {
         bannerId: string,
         accountServerId: string | null = null
     ): PullRecord[] {
-        const isSpecialCategory = bannerId?.includes("special") && !bannerId.includes("weap");
+        const isWeaponCategory = PullParser.isWeaponBanner(bannerId);
+        const isSpecialCategory = bannerId?.includes("special") && !isWeaponCategory;
         const isJointCategory = bannerId?.includes("joint");
+        const isRerunCategory = bannerId === "rerun" || (bannerId?.includes("rerun") && !isWeaponCategory);
 
         let pityCounter = 0;
         const bannerSpecificCounts: Record<string, number> = {};
@@ -25,7 +28,6 @@ export class PullPityCalculator {
                 isFreePull = pull.isFree;
             } else {
                 const countInThisBanner = bannerSpecificCounts[uniqueBannerKey];
-                const isRerunCategory = bannerId === "rerun" || (bannerId?.includes("rerun") && !bannerId.includes("weap"));
                 if (isSpecialCategory || isJointCategory) {
                     isFreePull = 30 <= countInThisBanner && countInThisBanner < 40;
                 } else if (isRerunCategory) {

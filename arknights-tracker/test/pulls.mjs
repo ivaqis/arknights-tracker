@@ -146,6 +146,7 @@ export async function verifyPulls(vite) {
     assert.equal(isManualDateOutOfBannerRange("2026-06-01T12:00:00", s101, "3"), true);
     assert.equal(validateManualDateIso(""), "ok");
     assert.equal(validateManualDateIso("2026-01-25T12:00:00", new Date("2026-06-01T00:00:00").getTime()), "ok");
+    assert.equal(validateManualDateIso("2026-01-21T23:59:59", new Date("2026-06-01T00:00:00").getTime()), "past");
     assert.equal(validateManualDateIso("2025-12-31T23:59:59", new Date("2026-06-01T00:00:00").getTime()), "past");
     assert.equal(validateManualDateIso("2027-01-01T00:00:00", new Date("2026-06-01T00:00:00").getTime()), "future");
     assert.ok(formatManualDateDisplay("2026-01-25T12:30:00", "en-US").includes("/"));
@@ -157,6 +158,8 @@ export async function verifyPulls(vite) {
     assert.equal(parseMaskedDigitsToIso("23022026", ruMask), "2026-02-23T00:00:00");
     assert.equal(parseMaskedDigitsToIso("230220261846", ruMask), "2026-02-23T18:46:00");
     assert.equal(parseMaskedDigitsToIso("23022026184640", ruMask), "2026-02-23T18:46:40");
+    assert.equal(parseMaskedDigitsToIso("29022026120000", ruMask), null);
+    assert.equal(parseMaskedDigitsToIso("31042026120000", ruMask), null);
 
     const enMask = getDateMaskConfig("en-US");
     assert.equal(enMask.template, "mm/dd/yyyy hh:mm:ss");
@@ -168,12 +171,41 @@ export async function verifyPulls(vite) {
         { uid: "m2", id: "m2", bannerId: "special_1_0_1", itemId: "laevatain", name: "Laevatain", rarity: 6, type: "character", manualDate: "" },
         { uid: "m1", id: "m1", bannerId: "special_1_0_1", itemId: "perlica", name: "Perlica", rarity: 5, type: "character", manualDate: "" }
     ];
-    const metrics = computeDraftRowMetrics(sampleDrafts);
+    const metrics = computeDraftRowMetrics(sampleDrafts, "special");
     assert.deepEqual(metrics, [
-        { pullNumber: 3, pity: 1 },
-        { pullNumber: 2, pity: 2 },
-        { pullNumber: 1, pity: 1 }
+        { pullNumber: 3, pity: 1, isFree: false },
+        { pullNumber: 2, pity: 2, isFree: false },
+        { pullNumber: 1, pity: 1, isFree: false }
     ]);
+
+    const spec40Drafts = Array.from({ length: 40 }, (_, i) => ({
+        uid: `s40_${i}`, id: `s40_${i}`, bannerId: "special_1_0_1", itemId: "perlica", name: "Perlica", rarity: 5, type: "character", manualDate: ""
+    }));
+    const spec40Metrics = computeDraftRowMetrics(spec40Drafts, "special");
+    assert.equal(spec40Metrics[0].isFree, true);
+    assert.equal(spec40Metrics[0].pity, 1);
+
+    const tightMixed = [
+        { uid: "tm3", id: "tm3", bannerId: "special_1_0_1", itemId: "perlica", name: "Perlica", rarity: 5, type: "character", manualDate: "2026-01-25T10:00:01" },
+        { uid: "tm2", id: "tm2", bannerId: "special_1_0_1", itemId: "laevatain", name: "Laevatain", rarity: 6, type: "character", manualDate: "" },
+        { uid: "tm1", id: "tm1", bannerId: "special_1_0_1", itemId: "perlica", name: "Perlica", rarity: 5, type: "character", manualDate: "2026-01-25T10:00:00" }
+    ];
+    const tightBuilt = buildManualStorageFromDrafts({ special_1_0_1: tightMixed }, "3");
+    assert.ok(tightBuilt.special.pulls[0].time.getTime() < tightBuilt.special.pulls[1].time.getTime());
+    assert.ok(tightBuilt.special.pulls[1].time.getTime() < tightBuilt.special.pulls[2].time.getTime());
+
+    const rerunCharPulls = Array.from({ length: 105 }, (_, i) => ({
+        id: `rc_${i}`,
+        time: new Date(new Date("2026-09-25T10:00:00Z").getTime() + i * 2000),
+        name: i === 104 ? "Yvonne" : "Akekuri",
+        rarity: i === 104 ? 6 : 4,
+        bannerId: "rerun",
+        rawPoolId: "rerun_chr_yvonne",
+        seqId: i + 1
+    }));
+    const rerunCharPity = PullPityCalculator.calculate(rerunCharPulls, "rerun", "3");
+    assert.equal(rerunCharPity.filter((p) => p.isFree).length, 30);
+    assert.equal(rerunCharPity[104].pity, 75);
 
     const diffSummary = computeManualDraftDiff(
         { special_1_0_1: [sampleDrafts[2]] },
@@ -197,6 +229,18 @@ export async function verifyPulls(vite) {
     assert.equal(reloaded.special_1_0_1.length, 3);
     assert.equal(reloaded.special_1_0_1[0].uid, "m3");
     assert.equal(reloaded.special_1_0_1[0].manualDate, "");
+
+    const rerunWpnPulls = Array.from({ length: 66 }, (_, i) => ({
+        id: `rw_${i}`,
+        time: new Date(new Date("2026-09-25T10:00:00Z").getTime() + i * 2000),
+        name: "Industry 0.1",
+        rarity: 4,
+        bannerId: "rerun_wpn_wulfa",
+        rawPoolId: "rerun_wpn_wulfa",
+        seqId: 0
+    }));
+    const rerunWpnWithPity = PullPityCalculator.calculate(rerunWpnPulls, "rerun_wpn_wulfa", "3");
+    assert.equal(rerunWpnWithPity.some((p) => p.isFree), false);
 
     return { checkedPulls: withPity.length + doubleRateUp.length };
 }

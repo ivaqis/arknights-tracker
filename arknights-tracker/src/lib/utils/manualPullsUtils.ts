@@ -338,20 +338,38 @@ export function loadDraftsFromManualStorage(
     return byBanner;
 }
 
-export function computeDraftRowMetrics(draftsNewestFirst: ManualDraftPull[]): Array<{ pullNumber: number; pity: number }> {
+export function computeDraftRowMetrics(
+    draftsNewestFirst: ManualDraftPull[],
+    bannerType?: string
+): Array<{ pullNumber: number; pity: number; isFree: boolean }> {
     const total = draftsNewestFirst.length;
-    const result: Array<{ pullNumber: number; pity: number }> = new Array(total);
+    const result: Array<{ pullNumber: number; pity: number; isFree: boolean }> = new Array(total);
     let pityCounter = 0;
 
     for (let i = total - 1; i >= 0; i--) {
-        pityCounter++;
-        const currentPity = pityCounter;
-        if (draftsNewestFirst[i].rarity === 6) {
+        const chronologicalIndex = total - 1 - i;
+        let isFree = false;
+        if (bannerType === "special" || bannerType === "joint") {
+            isFree = chronologicalIndex >= 30 && chronologicalIndex < 40;
+        } else if (bannerType === "rerun") {
+            isFree = (chronologicalIndex >= 30 && chronologicalIndex < 40)
+                || (chronologicalIndex >= 60 && chronologicalIndex < 70)
+                || (chronologicalIndex >= 90 && chronologicalIndex < 100);
+        }
+
+        if (!isFree) {
+            pityCounter++;
+        }
+
+        const currentPity = isFree ? 1 : pityCounter;
+        if (draftsNewestFirst[i].rarity === 6 && !isFree) {
             pityCounter = 0;
         }
+
         result[i] = {
-            pullNumber: total - i,
-            pity: currentPity
+            pullNumber: chronologicalIndex + 1,
+            pity: currentPity,
+            isFree
         };
     }
 
@@ -359,6 +377,7 @@ export function computeDraftRowMetrics(draftsNewestFirst: ManualDraftPull[]): Ar
 }
 
 export const MIN_MANUAL_PULL_YEAR = 2026;
+export const MIN_MANUAL_PULL_DATE_MS = new Date(2026, 0, 22, 0, 0, 0).getTime();
 
 export type ManualDateValidationStatus = "ok" | "invalid" | "past" | "future";
 
@@ -369,7 +388,7 @@ export function validateManualDateIso(
     if (!manualDate || !manualDate.trim()) return "ok";
     const parsed = parseLocalDateTimeInput(manualDate);
     if (!parsed) return "invalid";
-    if (parsed.getFullYear() < MIN_MANUAL_PULL_YEAR) return "past";
+    if (parsed.getTime() < MIN_MANUAL_PULL_DATE_MS) return "past";
     if (parsed.getTime() > nowMs + 60_000) return "future";
     return "ok";
 }
@@ -483,31 +502,70 @@ export function buildManualStorageFromDrafts(
 
         const chronological = [...draftsNewestFirst].reverse();
         const count = chronological.length;
+        const stepMs = 2000;
+        const isWeapon = isWeaponBannerData(banner);
 
         const baseAutoStart = Math.min(
             startMs + 3600_000,
-            Math.max(startMs + 1000, endMs - (count + 5) * 1000)
+            Math.max(startMs + stepMs, endMs - (count + 5) * stepMs)
         );
 
-        let lastTimeMs = baseAutoStart - 1000;
-        const resolvedRecords: PullRecord[] = chronological.map((draft, idx) => {
-            const parsedManual = parseLocalDateTimeInput(draft.manualDate);
-            let timeMs: number;
-            let hasAutoDate = false;
+        const parsedManualTimes: Array<number | null> = chronological.map((draft) => {
+            const parsed = parseLocalDateTimeInput(draft.manualDate);
+            return parsed ? parsed.getTime() : null;
+        });
 
-            if (parsedManual) {
-                timeMs = parsedManual.getTime();
+        const resolvedTimes: number[] = new Array(count);
+        let idx = 0;
+        while (idx < count) {
+            if (parsedManualTimes[idx] !== null) {
+                resolvedTimes[idx] = parsedManualTimes[idx]!;
+                idx++;
+                continue;
+            }
+
+            const runStart = idx;
+            while (idx < count && parsedManualTimes[idx] === null) {
+                idx++;
+            }
+            const runEnd = idx - 1;
+            const runLen = runEnd - runStart + 1;
+
+            const prevMs = runStart > 0 ? resolvedTimes[runStart - 1] : null;
+            const nextMs = idx < count ? parsedManualTimes[idx] : null;
+
+            if (prevMs !== null && nextMs !== null && nextMs > prevMs) {
+                const span = nextMs - prevMs;
+                for (let k = 0; k < runLen; k++) {
+                    const interpolated = prevMs + Math.floor((span * (k + 1)) / (runLen + 1));
+                    resolvedTimes[runStart + k] = Math.max(prevMs + k + 1, Math.min(nextMs - (runLen - k), interpolated));
+                }
+            } else if (prevMs !== null) {
+                for (let k = 0; k < runLen; k++) {
+                    let t = prevMs + (k + 1) * stepMs;
+                    if (t > endMs) t = endMs - (runLen - 1 - k) * stepMs;
+                    resolvedTimes[runStart + k] = t;
+                }
+            } else if (nextMs !== null) {
+                for (let k = 0; k < runLen; k++) {
+                    const t = Math.max(startMs + k * stepMs, nextMs - (runLen - k) * stepMs);
+                    resolvedTimes[runStart + k] = t;
+                }
             } else {
-                hasAutoDate = true;
-                timeMs = Math.max(baseAutoStart + idx * 1000, lastTimeMs + 1000);
-                if (timeMs > endMs) {
-                    timeMs = endMs - (count - 1 - idx) * 1000;
+                for (let k = 0; k < runLen; k++) {
+                    let t = baseAutoStart + k * stepMs;
+                    if (t > endMs) t = endMs - (runLen - 1 - k) * stepMs;
+                    resolvedTimes[runStart + k] = t;
                 }
             }
-            lastTimeMs = timeMs;
+        }
+
+        const resolvedRecords: PullRecord[] = chronological.map((draft, i) => {
+            const hasAutoDate = parsedManualTimes[i] === null;
+            const timeMs = resolvedTimes[i];
 
             return {
-                id: draft.id || `manual_${bannerId}_${timeMs}_${idx}`,
+                id: draft.id || `manual_${bannerId}_${timeMs}_${i}`,
                 time: new Date(timeMs),
                 name: draft.name,
                 rarity: draft.rarity,
@@ -515,6 +573,7 @@ export function buildManualStorageFromDrafts(
                 rawPoolId: bannerId,
                 seqId: 0,
                 type: draft.type,
+                ...(isWeapon ? { isFree: false } : {}),
                 isManual: true,
                 hasAutoDate
             };

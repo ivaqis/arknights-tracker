@@ -141,7 +141,7 @@
 </script>
 
 <div
-    class="relative flex items-center w-full max-w-[215px] bg-surface-input border rounded-lg px-2 py-1 transition-colors {isInvalidInput
+    class="relative flex items-center w-full min-w-[195px] max-w-[225px] bg-surface-input border rounded-lg px-2 py-1 transition-colors {isInvalidInput
         ? 'border-red-500/80 focus-within:border-red-500'
         : outOfRange
             ? 'border-orange-500/80 focus-within:border-orange-500'

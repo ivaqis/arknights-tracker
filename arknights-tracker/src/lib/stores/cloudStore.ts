@@ -449,12 +449,14 @@ export async function uploadLocalData(freshSnapshot: Record<string, any> | null 
 
         accounts.forEach((acc) => {
             if (acc.id === selectedId && freshSnapshot) {
-                fullBackup.data[acc.id] = freshSnapshot;
-                Object.values(freshSnapshot).forEach((catData: any) => {
-                    const list = catData?.pulls || [];
+                const importedOnly: Record<string, any> = {};
+                Object.entries(freshSnapshot).forEach(([cat, catData]: [string, any]) => {
+                    const list = (catData?.pulls || []).filter((p: any) => !p?.isManual);
+                    importedOnly[cat] = { ...catData, pulls: list };
                     totalPulls += list.length;
                     sixStars += list.filter((p: any) => p.rarity === 6).length;
                 });
+                fullBackup.data[acc.id] = importedOnly;
             } else {
                 const parsed = readAccountPullData<Record<string, any>>(acc.id);
                 if (parsed) {
@@ -472,13 +474,11 @@ export async function uploadLocalData(freshSnapshot: Record<string, any> | null 
             const parsedManual = readAccountManualPullData<Record<string, any>>(acc.id);
             if (parsedManual) {
                 fullBackup.manualData[acc.id] = parsedManual;
-                if (!(acc.id === selectedId && freshSnapshot)) {
-                    Object.values(parsedManual).forEach((catData: any) => {
-                        const list = catData?.pulls || [];
-                        totalPulls += list.length;
-                        sixStars += list.filter((p: any) => p.rarity === 6).length;
-                    });
-                }
+                Object.values(parsedManual).forEach((catData: any) => {
+                    const list = catData?.pulls || [];
+                    totalPulls += list.length;
+                    sixStars += list.filter((p: any) => p.rarity === 6).length;
+                });
             } else {
                 fullBackup.manualData[acc.id] = {};
             }

@@ -16,7 +16,7 @@
     recordsShowRating,
     recordsShowTotalCost
   } from "$lib/stores/filterStore";
-  import { getWeaponCategory } from "$lib/utils/importUtils";
+  import { getWeaponCategory, isWeaponBanner } from "$lib/utils/importUtils";
   import { t } from "$lib/i18n";
   import Button from "$lib/components/Button.svelte";
   import Icon from "$lib/components/Icon.svelte";
@@ -52,12 +52,14 @@
         if (p.timeMs < start || p.timeMs > end) return false;
         const bType = (b.type || "").toLowerCase();
         const pBox = p.boxId.toLowerCase();
-        if (pBox.includes("special") && bType === "special") return true;
-        if (pBox.includes("rerun") && !pBox.includes("weap") && bType === "rerun") return true;
-        if (pBox.includes("weap") && (bType === "weapon" || bType === "weap-rerun")) return true;
+        if (pBox.includes("special") && !isWeaponBanner(p.boxId) && bType === "special") return true;
+        if (pBox.includes("rerun") && !isWeaponBanner(p.boxId) && bType === "rerun") return true;
+        if (isWeaponBanner(p.boxId) && (bType === "weapon" || bType === "weapon_rerun" || bType === "weap-rerun")) return true;
+        if (pBox.includes("joint") && bType === "joint") return true;
         if (pBox.includes("new") && bType === "new-player") return true;
         if (
           pBox.includes("standard") &&
+          !isWeaponBanner(p.boxId) &&
           (bType === "standard" || bType === "constant")
         )
           return true;
@@ -68,22 +70,34 @@
       const bid = specificBanner ? specificBanner.id : p.boxId;
       const bType = specificBanner
         ? specificBanner.type
-        : p.boxId.includes("weap")
+        : isWeaponBanner(p.boxId)
           ? "weapon"
           : p.boxId.includes("rerun")
             ? "rerun"
-            : "special";
+            : p.boxId.includes("joint")
+              ? "joint"
+              : "special";
       const isWeapon =
         bType === "weapon" ||
+        bType === "weapon_rerun" ||
         bType === "weap-rerun" ||
-        p.boxId.includes("weap") ||
-        p.boxId.includes("wepon");
+        isWeaponBanner(p.boxId);
       const isNewPlayer = bType === "new-player" || p.boxId.includes("new");
       const isSpecial = bType === "special" && !isWeapon && !isNewPlayer;
+      const isJoint = bType === "joint" && !isWeapon && !isNewPlayer;
       const isRerun = bType === "rerun" && !isWeapon && !isNewPlayer;
       if (!bannerCounts[bid]) bannerCounts[bid] = 0;
       let isFree = false;
-      if (isSpecial && bannerCounts[bid] >= 30 && bannerCounts[bid] < 40) {
+      if (typeof p.isFree === "boolean") {
+        isFree = p.isFree;
+      } else if ((isSpecial || isJoint) && bannerCounts[bid] >= 30 && bannerCounts[bid] < 40) {
+        isFree = true;
+      } else if (
+        isRerun &&
+        ((bannerCounts[bid] >= 30 && bannerCounts[bid] < 40) ||
+          (bannerCounts[bid] >= 60 && bannerCounts[bid] < 70) ||
+          (bannerCounts[bid] >= 90 && bannerCounts[bid] < 100))
+      ) {
         isFree = true;
       }
 
