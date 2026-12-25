@@ -63,6 +63,7 @@
 
     let openPickerUid: string | null = null;
     let itemSearchQuery = "";
+    let itemPickerPos = { top: 0, left: 0 };
 
     let rowDragList = new DraggableList<string>([]);
     let draggedRowUid: string | null = null;
@@ -201,7 +202,7 @@
     $: isActiveWeaponBanner = isWeaponBannerData(activeBanner);
     $: activeDrafts = activeBannerId ? (draftByBanner[activeBannerId] || []) : [];
     $: rowDragList.itemList = activeDrafts.map((r) => r.uid);
-    $: activeMetrics = computeDraftRowMetrics(activeDrafts);
+    $: activeMetrics = computeDraftRowMetrics(activeDrafts, activeBanner?.type);
     $: diff = computeManualDraftDiff(initialByBanner, draftByBanner, serverId);
     $: hasInvalidDates = (() => {
         if (invalidDateUids.size > 0) return true;
@@ -406,14 +407,26 @@
         draftByBanner = { ...draftByBanner, [activeBannerId]: list };
     }
 
-    function toggleItemPicker(uid: string) {
+    function toggleItemPicker(uid: string, e: MouseEvent) {
         if (openPickerUid === uid) {
             openPickerUid = null;
-        } else {
-            openPickerUid = uid;
-            itemSearchQuery = "";
-            showBannerDropdown = false;
+            return;
         }
+        const btn = e.currentTarget as HTMLElement | null;
+        if (btn && typeof window !== "undefined") {
+            const rect = btn.getBoundingClientRect();
+            const dropdownWidth = Math.min(260, window.innerWidth - 24);
+            const dropdownHeight = 296;
+            const left = Math.max(12, Math.min(rect.left, window.innerWidth - dropdownWidth - 12));
+            const spaceBelow = window.innerHeight - rect.bottom - 12;
+            const top = spaceBelow >= dropdownHeight
+                ? rect.bottom + 6
+                : Math.max(12, rect.top - dropdownHeight - 6);
+            itemPickerPos = { top, left };
+        }
+        openPickerUid = uid;
+        itemSearchQuery = "";
+        showBannerDropdown = false;
     }
 
     function startRowDrag(uid: string) {
@@ -725,14 +738,17 @@
                 </div>
             </div>
 
-            <div class="flex-1 overflow-y-auto px-6 pb-4 custom-scrollbar">
+            <div
+                class="flex-1 overflow-auto px-4 sm:px-6 pb-4 custom-scrollbar"
+                on:scroll={() => { if (openPickerUid) openPickerUid = null; }}
+            >
                 {#if !activeBannerId || !activeBanner}
                     <div class="h-full flex items-center justify-center text-muted text-sm sm:text-base select-none">
                         {$t("page.recordsSettings.manualImport.emptyPrompt")}
                     </div>
                 {:else}
-                    <div class="min-w-[520px] max-w-[700px]">
-                        <div class="grid grid-cols-[36px_64px_210px_72px_1fr_40px] items-center gap-2 px-1 py-2 border-b border-line-dim text-xs font-bold text-secondary select-none">
+                    <div class="min-w-[600px] sm:min-w-[660px] max-w-[760px]">
+                        <div class="grid grid-cols-[28px_48px_minmax(150px,190px)_52px_minmax(215px,1fr)_36px] items-center gap-2 px-1 py-2 border-b border-line-dim text-xs font-bold text-secondary select-none">
                             <div></div>
                             <div class="text-center">{$t("systemNames.pull")}</div>
                             <div>{isActiveWeaponBanner ? $t("sort.weapon") : $t("systemNames.operator")}</div>
@@ -776,7 +792,7 @@
                                     <div animate:flip={{ duration: 100 }}>
                                         <div
                                             data-pull-uid={row.uid}
-                                            class="grid grid-cols-[36px_64px_210px_72px_1fr_40px] items-center gap-2 px-1 py-1.5 rounded-lg transition-colors {draggedRowUid === row.uid
+                                            class="grid grid-cols-[28px_48px_minmax(150px,190px)_52px_minmax(215px,1fr)_36px] items-center gap-2 px-1 py-1.5 rounded-lg transition-colors {draggedRowUid === row.uid
                                                 ? 'bg-surface-hover/80 ring-1 ring-[#f9b90c]/50'
                                                 : 'hover:bg-surface-hover/40'}"
                                         >
@@ -801,8 +817,8 @@
                                         <div class="relative" on:click|stopPropagation>
                                             <button
                                                 type="button"
-                                                class="inline-flex items-center gap-2 pl-1 pr-3 py-0.5 rounded-full border text-xs font-medium max-w-[205px] transition-all hover:brightness-110 {getRarityPillClasses(row.rarity)}"
-                                                on:click={() => toggleItemPicker(row.uid)}
+                                                class="inline-flex items-center gap-2 pl-1 pr-3 py-0.5 rounded-full border text-xs font-medium max-w-full transition-all hover:brightness-110 {getRarityPillClasses(row.rarity)}"
+                                                on:click={(e) => toggleItemPicker(row.uid, e)}
                                             >
                                                 <div class="w-6 h-6 rounded-full overflow-hidden shrink-0 bg-black/20">
                                                     <Image
@@ -820,7 +836,8 @@
 
                                             {#if openPickerUid === row.uid}
                                                 <div
-                                                    class="absolute left-0 top-full mt-1.5 w-[260px] bg-surface border border-line rounded-xl shadow-sm z-50 overflow-hidden"
+                                                    class="fixed w-[260px] max-w-[calc(100vw-24px)] bg-surface border border-line rounded-xl shadow-sm z-[100015] overflow-hidden"
+                                                    style="top: {itemPickerPos.top}px; left: {itemPickerPos.left}px;"
                                                     transition:fade={{ duration: 100 }}
                                                 >
                                                     <div class="p-2 border-b border-line-dim">

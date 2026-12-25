@@ -112,7 +112,7 @@
     
     function handleLeftButton() {
         if ($syncStatus === "local_newer") {
-            uploadLocalData($pullData);
+            uploadLocalData();
             showModal = false;
         } else {
             if (typeof window !== 'undefined' && cloudTime > 0) {

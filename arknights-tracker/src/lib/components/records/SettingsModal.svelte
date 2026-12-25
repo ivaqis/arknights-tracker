@@ -341,9 +341,7 @@
 
       if (allPullsToImport.length > 0 || manualPullsToImport.length > 0) {
         try {
-          const accountsData = JSON.parse(localStorage.getItem('ark_tracker_accounts') || '{}');
-          const currentAccount = Object.values(accountsData).find((a: any) => a?.selected) as any;
-          const serverId = currentAccount?.serverId || '3';
+          const serverId = $currentAccount?.serverId || '3';
 
           let totalAdded = 0;
           if (allPullsToImport.length > 0) {
@@ -453,7 +451,7 @@
         {$t("page.recordsSettings.settings")}
       </h2>
 
-      <div class="space-y-6 flex-1">
+      <div class="space-y-5 flex-1">
         <div>
           <h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2 font-sdk">
             Excel

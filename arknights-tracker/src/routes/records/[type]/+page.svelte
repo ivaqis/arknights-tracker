@@ -22,7 +22,7 @@
     import { formatDate } from "$lib/utils/dateUtils";
     import { getRarityColor, getWeaponBg } from "$lib/utils/colorUtils";
     import { openItemModal } from "$lib/stores/itemModal";
-    import { getWeaponCategory } from "$lib/utils/importUtils";
+    import { getWeaponCategory, isWeaponBanner } from "$lib/utils/importUtils";
     import { PullDateHelper } from "$lib/classes/pulls/PullDateHelper";
     import { onMount } from "svelte";
 
@@ -423,8 +423,7 @@
         let rateUpCounters: Record<string, number> = {};
         let rateUpObtained: Record<string, boolean> = {};
 
-        const isWeapon =
-            bannerType.includes("weap") || bannerType.includes("wepon");
+        const isWeapon = isWeaponBanner(bannerType);
         const isJoint = bannerType.includes("joint");
         const hardPityLimit = isWeapon ? 80 : 120;
 
@@ -444,13 +443,19 @@
 
             if (typeof p.isFree === "boolean") {
                 isFree = p.isFree;
-            } else {
+            } else if (!isWeapon && banner) {
+                const c = bannerCounts[bid];
                 if (
-                    banner &&
-                    banner.type === "special" &&
-                    !isWeapon &&
-                    bannerCounts[bid] >= 30 &&
-                    bannerCounts[bid] < 40
+                    (banner.type === "special" || banner.type === "joint") &&
+                    c >= 30 &&
+                    c < 40
+                ) {
+                    isFree = true;
+                } else if (
+                    banner.type === "rerun" &&
+                    ((c >= 30 && c < 40) ||
+                        (c >= 60 && c < 70) ||
+                        (c >= 90 && c < 100))
                 ) {
                     isFree = true;
                 }
