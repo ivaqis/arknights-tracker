@@ -15,7 +15,8 @@
     import CommandPalette from "$lib/components/search/CommandPalette.svelte";
     import { closeSearchModal, openSearchModal, toggleSearchModal } from "$lib/stores/searchModal";
     import { activeBannerModalData, closeBannerModal } from "$lib/stores/bannerModal";
-    import { beforeNavigate } from "$app/navigation";
+    import { afterNavigate, beforeNavigate } from "$app/navigation";
+    import { trackNavigation } from "$lib/utils/linkUtils";
     import { closeItemModal } from "$lib/stores/itemModal";
     import { isI18nReady, t } from "$lib/i18n";
     import { addNotification, hasProfileBackground, isPageLoading } from "$lib/stores";
@@ -103,6 +104,8 @@
     });
 
     let lastPathname = "";
+    afterNavigate(trackNavigation);
+
     beforeNavigate((nav) => {
         if (nav.to && nav.from && nav.to.url.pathname !== nav.from.url.pathname) {
             closeItemModal();

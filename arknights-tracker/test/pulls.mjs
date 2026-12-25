@@ -242,6 +242,53 @@ export async function verifyPulls(vite) {
     const rerunWpnWithPity = PullPityCalculator.calculate(rerunWpnPulls, "rerun_wpn_wulfa", "3");
     assert.equal(rerunWpnWithPity.some((p) => p.isFree), false);
 
+    const { collectMilestoneTokens } = await vite.ssrLoadModule("/src/lib/utils/importUtils.ts");
+    const kayPulls = Array.from({ length: 490 }, (_, i) => ({
+        id: `kay_${i}`,
+        time: new Date(new Date("2026-11-26T10:00:00Z").getTime() + i * 1000),
+        name: "Akekuri",
+        rarity: 4,
+        bannerId: "special",
+        rawPoolId: "special_1_7_1",
+        seqId: i + 1
+    }));
+    const kayWithPity = PullPityCalculator.calculate(kayPulls, "special", "3");
+    const kayTokens = collectMilestoneTokens(kayWithPity, { bannerType: "special", serverId: "3" });
+    assert.equal(kayTokens.length, 2);
+    assert.equal(kayTokens[0].charId, "kay");
+    assert.equal(kayTokens[0].tokenItemId, `item_charpotentialup_${characters.kay.gameId}`);
+    assert.equal(kayTokens[0].milestoneCount, 240);
+    assert.equal(kayTokens[1].milestoneCount, 480);
+
+    const rerun270 = Array.from({ length: 270 }, (_, i) => ({
+        id: `ry_${i}`,
+        time: new Date(new Date("2026-09-25T10:00:00Z").getTime() + i * 1000),
+        name: "Akekuri",
+        rarity: 4,
+        bannerId: "rerun",
+        rawPoolId: "rerun_chr_yvonne",
+        seqId: i + 1
+    }));
+    const rerun270WithPity = PullPityCalculator.calculate(rerun270, "rerun", "3");
+    const rerunTokens = collectMilestoneTokens(rerun270WithPity, { bannerType: "rerun", serverId: "3" });
+    assert.equal(rerunTokens.length, 1);
+    assert.equal(rerunTokens[0].charId, "yvonne");
+    assert.equal(rerunTokens[0].tokenItemId, `item_charpotentialup_${characters.yvonne.gameId}`);
+    assert.equal(rerunTokens[0].milestoneCount, 240);
+    assert.equal(collectMilestoneTokens(kayWithPity, { bannerType: "standard", serverId: "3" }).length, 0);
+
+    const baseTs = new Date("2026-11-26T10:00:00Z").getTime();
+    const batchShiftedPulls = [
+        ...Array.from({ length: 10 }, (_, i) => ({ id: `bs_b1_${i}`, time: new Date(baseTs), name: "Akekuri", rarity: 4, bannerId: "special", rawPoolId: "special_1_7_1", seqId: i + 1 })),
+        ...Array.from({ length: 10 }, (_, i) => ({ id: `bs_b2_${i}`, time: new Date(baseTs + 10000), name: "Akekuri", rarity: 4, bannerId: "special", rawPoolId: "special_1_7_1", seqId: 11 + i })),
+        ...Array.from({ length: 10 }, (_, i) => ({ id: `bs_b3_${i}`, time: new Date(baseTs + 20000), name: "Akekuri", rarity: 4, bannerId: "special", rawPoolId: "special_1_7_1", seqId: 21 + i })),
+        { id: "bs_single", time: new Date(baseTs + 30000), name: "Akekuri", rarity: 4, bannerId: "special", rawPoolId: "special_1_7_1", seqId: 31, isFree: true },
+        ...Array.from({ length: 10 }, (_, i) => ({ id: `bs_free_${i}`, time: new Date(baseTs + 40000), name: "Akekuri", rarity: 4, bannerId: "special", rawPoolId: "special_1_7_1", seqId: 32 + i, isFree: i < 9 }))
+    ];
+    const healed = PullPityCalculator.calculate(batchShiftedPulls, "special", "3");
+    assert.equal(healed[30].isFree, false);
+    assert.equal(healed.slice(31, 41).every((p) => p.isFree === true), true);
+
     return { checkedPulls: withPity.length + doubleRateUp.length };
 }
 

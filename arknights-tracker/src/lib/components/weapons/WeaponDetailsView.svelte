@@ -18,6 +18,7 @@
     import { copyTableToClipboard, formatNumberForSelection as formatNumForSelection } from "$lib/utils/clipboardUtils";
     import { loadLocaleItem } from "$lib/utils/localeLoader";
     import { getImagePath } from "$lib/utils/imageUtils";
+    import { goBackOr } from "$lib/utils/linkUtils";
     import { essences } from "$lib/data/items/essences";
     import { locations } from "$lib/data/locations";
     import { enemies, enemyVariantMap } from "$lib/data/enemies";
@@ -731,7 +732,7 @@
                 <Button
                     variant="roundSmall"
                     color="white"
-                    onClick={() => history.back()}
+                    onClick={() => goBackOr("/weapons")}
                 >
                     <Icon name="arrowLeft" class="w-5 h-5" />
                 </Button>
@@ -1383,13 +1384,13 @@
                     >
                         {$t("stats.essenceLocations")} (3/3)
                     </h2>
-                    <button
-                        on:click={() => goto(`/essences?weapons=${id}`)}
+                    <a
+                        href="/essences?weapons={id}"
                         class="text-[11px] font-bold text-secondary hover:text-[#FACC15] dark:hover:text-[#FACC15] transition-colors flex items-center gap-1 group mr-2 cursor-pointer"
                     >
                         <span>{$t("stats.goToEssences")}</span>
                         <span>→</span>
-                    </button>
+                    </a>
                 </div>
 
                 <div class="flex flex-col gap-3 pt-1">

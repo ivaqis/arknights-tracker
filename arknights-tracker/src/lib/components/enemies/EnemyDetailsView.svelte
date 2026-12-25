@@ -8,6 +8,7 @@
     import { copyTableToClipboard, formatNumberForSelection as formatNumForSelection } from "$lib/utils/clipboardUtils";
     import { loadLocaleItem } from "$lib/utils/localeLoader";
     import { getImagePath } from "$lib/utils/imageUtils";
+    import { goBackOr } from "$lib/utils/linkUtils";
     import { replaceState } from "$app/navigation";
 
     import Icon from "$lib/components/Icon.svelte";
@@ -228,7 +229,7 @@
 <div class="{showBackButton ? 'min-h-screen md:px-8 md:py-3' : 'md:px-1 md:py-1 pb-10'} font-sans transition-colors">
     {#if showBackButton}
         <div class="w-full max-w-[1500px] mx-auto mb-6">
-            <Button variant="roundSmall" color="white" onClick={() => history.back()}>
+            <Button variant="roundSmall" color="white" onClick={() => goBackOr("/enemies")}>
                 <Icon name="arrowLeft" class="w-5 h-5" />
             </Button>
         </div>

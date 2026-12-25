@@ -6,6 +6,24 @@ import type { BannerStatsResult, MileageData, PullRecord } from "$lib/classes/pu
 import { PullDateHelper } from "$lib/classes/pulls/PullDateHelper";
 import { PullNameCanonicalizer } from "$lib/classes/pulls/PullNameCanonicalizer";
 import { PullParser } from "$lib/classes/pulls/PullParser";
+import { PullPityCalculator } from "$lib/classes/pulls/PullPityCalculator";
+
+export interface MilestoneTokenAward {
+    charId: string;
+    charName: string;
+    tokenItemId: string;
+    bannerId: string;
+    milestoneCount: number;
+    time: any;
+    seqId: number;
+}
+
+export interface MilestoneTokenOptions {
+    bannerType?: string;
+    forcedBanner?: BannerData | null;
+    serverId?: string | null;
+    resolveBanner?: (pull: any) => BannerData | null | undefined;
+}
 
 export class PullStatsCalculator {
     private readonly _pulls: PullRecord[];
@@ -32,7 +50,7 @@ export class PullStatsCalculator {
     private readonly _bannerRateUpObtained: Record<string, boolean> = {};
 
     private constructor(pulls: PullRecord[], bannerId: string, accountServerId: string | null = null) {
-        this._pulls = [...pulls].sort((a, b) => new Date(a.time).getTime() - new Date(b.time).getTime());
+        this._pulls = [...pulls].sort((a, b) => PullDateHelper.sortPulls(a, b));
         this._bannerId = bannerId;
         this._serverId = accountServerId;
         this._isWeaponType = PullParser.isWeaponBanner(bannerId);
@@ -44,14 +62,75 @@ export class PullStatsCalculator {
         return calculator.execute();
     }
 
+    public static collectMilestoneTokens(
+        pulls: any[],
+        options: MilestoneTokenOptions = {}
+    ): MilestoneTokenAward[] {
+        if (!Array.isArray(pulls) || pulls.length === 0) return [];
+        const { bannerType, forcedBanner = null, serverId = null, resolveBanner } = options;
+
+        if (bannerType && bannerType !== "special" && bannerType !== "rerun") {
+            return [];
+        }
+        if (forcedBanner && forcedBanner.type !== "special" && forcedBanner.type !== "rerun") {
+            return [];
+        }
+
+        const sorted = [...pulls].sort((a, b) => PullDateHelper.sortPulls(a, b));
+        const nonFreeCounts: Record<string, number> = {};
+        const awards: MilestoneTokenAward[] = [];
+
+        for (const pull of sorted) {
+            if (pull.isFree === true || String(pull.isFree) === "true") continue;
+
+            let banner: BannerData | null | undefined = forcedBanner;
+            if (!banner && resolveBanner) {
+                banner = resolveBanner(pull);
+            }
+            if (!banner) {
+                const rawId = pull.rawPoolId || pull.bannerId;
+                if (rawId && !PullDateHelper.isGenericBannerId(rawId)) {
+                    banner = banners.find((b) => b.id === rawId);
+                }
+                if (!banner && pull.time) {
+                    banner = PullDateHelper.findBannerConfigByTime(pull.time, rawId, serverId);
+                }
+            }
+
+            if (!banner || (banner.type !== "special" && banner.type !== "rerun")) continue;
+            if (bannerType && banner.type !== bannerType) continue;
+
+            const charId = banner.featured6?.[0];
+            if (!charId) continue;
+
+            nonFreeCounts[banner.id] = (nonFreeCounts[banner.id] || 0) + 1;
+            if (nonFreeCounts[banner.id] % 240 === 0) {
+                const charData = characters[charId];
+                if (!charData?.gameId) continue;
+                awards.push({
+                    charId,
+                    charName: charData.name || charId,
+                    tokenItemId: `item_charpotentialup_${charData.gameId}`,
+                    bannerId: banner.id,
+                    milestoneCount: nonFreeCounts[banner.id],
+                    time: pull.time,
+                    seqId: (Number(pull.seqId) || 0) + 0.5
+                });
+            }
+        }
+
+        return awards;
+    }
+
     private execute(): BannerStatsResult {
         const viewBanner = this.resolveViewBanner();
         this.initMileageBounds(viewBanner);
 
         const hardPityLimit = (this._isWeaponType || this._isJointType) ? 80 : 120;
+        const freeFlags = PullPityCalculator.resolveFreeFlags(this._pulls, this._bannerId, this._serverId);
 
-        for (const pull of this._pulls) {
-            this.processPull(pull, viewBanner, hardPityLimit);
+        for (let i = 0; i < this._pulls.length; i++) {
+            this.processPull(this._pulls[i], viewBanner, hardPityLimit, freeFlags[i]);
         }
 
         return this.buildResult(viewBanner);
@@ -96,12 +175,11 @@ export class PullStatsCalculator {
         this._mileageEnd = endDate ? endDate.getTime() : Infinity;
     }
 
-    private processPull(pull: PullRecord, viewBanner: BannerData | undefined, hardPityLimit: number): void {
+    private processPull(pull: PullRecord, viewBanner: BannerData | undefined, hardPityLimit: number, isFree: boolean): void {
         const uniqueKey = PullDateHelper.getDistinctBannerId(pull, this._serverId);
         this._bannerSpecificCounts[uniqueKey] = (this._bannerSpecificCounts[uniqueKey] || 0);
         this._rateUpCounters[uniqueKey] = (this._rateUpCounters[uniqueKey] || 0);
 
-        const isFree = this.isPullFree(pull, uniqueKey);
         this._bannerSpecificCounts[uniqueKey]++;
 
         if (isFree) {

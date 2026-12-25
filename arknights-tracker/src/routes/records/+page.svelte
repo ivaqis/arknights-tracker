@@ -124,14 +124,6 @@
 
   let isSettingsOpen = false;
 
-  function openImport() {
-    goto("/records/import");
-  }
-
-  function openGlobal() {
-    goto("/records/global");
-  }
-
   function getBanner(id: string) {
     return homeBanners.find((b) => b.id === id);
   }
@@ -460,7 +452,7 @@
       <div class="w-full md:w-auto">
         <Button
           variant="yellow"
-          onClick={openImport}
+          href="/records/import"
           className="w-full justify-center"
         >
           <div slot="icon">
@@ -475,7 +467,7 @@
       <div class="w-full md:w-auto">
         <Button
           variant="black2"
-          onClick={openGlobal}
+          href="/records/global"
           className="w-full justify-center"
         >
           <div slot="icon">

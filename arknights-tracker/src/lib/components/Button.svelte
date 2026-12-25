@@ -2,6 +2,8 @@
   import Icon from "$lib/components/Icon.svelte";
 
   export let href = "";
+  export let target = "";
+  export let rel = "";
   export let onClick = () => {};
   export let variant = "black";
   export let color = "gray";
@@ -53,6 +55,8 @@
 {#if href}
   <a
     {href}
+    target={target || undefined}
+    rel={rel || (target === "_blank" ? "noopener noreferrer" : undefined)}
     on:click={disabled ? (e) => e.preventDefault() : onClick}
     class="{buttonClasses} {disabled ? 'opacity-40 pointer-events-none cursor-not-allowed' : ''}"
   >
@@ -65,8 +69,8 @@
     {:else if variant === "black2"}
       <div class="btn-black absolute inset-0 bg-[#3A3A3A] hover:bg-[#484848] transition-colors duration-200 z-0"></div>
       <div class="btn-black-bar absolute left-0 top-0 bottom-0 w-1.5 bg-[#888888] hover:bg-[#B0B0B0] transition-colors duration-200 z-20"></div>
-      <div class="absolute top-0 right-0 h-full w-full z-0 pointer-events-none mix-blend-overlay dark:opacity-[0.25]">
-        <Icon name="buttonTopo" class="w-full h-full min-h-[53px] text-[#D1D1D1]" />
+      <div class="absolute top-0 right-0 h-full aspect-[135/53] z-0 pointer-events-none mask-linear-fade mix-blend-overlay dark:opacity-[0.25]">
+        <Icon name="buttonTopo" class="w-full h-full text-[#D1D1D1]" />
       </div>
     {:else if variant === "black"}
       <div class="btn-black absolute inset-0 bg-[#3A3A3A] hover:bg-[#484848] transition-colors duration-200 z-0"></div>
@@ -132,8 +136,8 @@
     {:else if variant === "black2"}
       <div class="btn-black absolute inset-0 bg-[#3A3A3A] hover:bg-[#484848] transition-colors duration-200 z-0"></div>
       <div class="btn-black-bar absolute left-0 top-0 bottom-0 w-1.5 bg-[#888888] hover:bg-[#B0B0B0] transition-colors duration-200 z-20"></div>
-      <div class="absolute top-0 right-0 h-full w-full z-0 pointer-events-none mix-blend-overlay dark:opacity-[0.25]">
-        <Icon name="buttonTopo" class="w-full h-full min-h-[53px] text-[#D1D1D1]" />
+      <div class="absolute top-0 right-0 h-full aspect-[135/53] z-0 pointer-events-none mask-linear-fade mix-blend-overlay dark:opacity-[0.25]">
+        <Icon name="buttonTopo" class="w-full h-full text-[#D1D1D1]" />
       </div>
     {:else if variant === "black"}
       <div class="btn-black absolute inset-0 bg-[#3A3A3A] hover:bg-[#484848] transition-colors duration-200 z-0"></div>

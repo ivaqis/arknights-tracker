@@ -4,6 +4,8 @@
     import { weapons } from "$lib/data/weapons";
     import { currentUiLocale, normalizeLocale } from "$lib/stores/locale";
     import { getWeaponBg } from "$lib/utils/colorUtils";
+    import { collectMilestoneTokens } from "$lib/utils/importUtils";
+    import { openItemModal } from "$lib/stores/itemModal";
     
     import Icon from "$lib/components/Icon.svelte";
     import Tooltip from "$lib/components/Tooltip.svelte";
@@ -33,10 +35,13 @@
 
     $: total = stats.total || 0;
     $: spent = (billableCount * 500).toLocaleString(normalizeLocale($currentUiLocale));
-    $: count6 = stats.count6 || 0;
+    $: freeCount6 = isWeaponBanner ? 0 : pulls.filter((p) => p.isFree && p.rarity === 6).length;
+    $: count6 = (stats.count6 || 0) + freeCount6;
     $: count5 = stats.count5 || 0;
-    $: percent6 = stats.percent6 || "0.00";
+    $: percent6 = total > 0 ? ((count6 / total) * 100).toFixed(2) : (stats.percent6 || "0.00");
     $: percent5 = stats.percent5 || "0.00";
+    $: freePercent6 = count6 > 0 ? ((freeCount6 / count6) * 100).toFixed(1) : "0.0";
+    $: showFreeStats = !isWeaponBanner && freeCount6 > 0;
     $: avg6 = stats.avg6 || "0.0";
     $: avg5 = stats.avg5 || "0.0";
     $: avg6Max = isWeaponBanner || isNewPlayer ? 40 : 80;
@@ -71,26 +76,53 @@
         return acc;
     }, {});
 
-    $: icons = pulls
-        .filter((p) => p.rarity === 6)
-        .sort((a, b) => new Date(a.time).getTime() - new Date(b.time).getTime())
-        .map((p, index) => {
-            const lookupKey = normalize(p.name);
-            const itemData = lookupMap[lookupKey];
-            const itemId = itemData?.id || normalize(p.name);
-            const isWeaponItem = itemData
-                ? !!weapons[itemData.id]
-                : isWeaponBanner;
+    $: icons = (() => {
+        const pullIcons = pulls
+            .filter((p) => p.rarity === 6)
+            .map((p) => {
+                const lookupKey = normalize(p.name);
+                const itemData = lookupMap[lookupKey];
+                const itemId = itemData?.id || normalize(p.name);
+                const isWeaponItem = itemData
+                    ? !!weapons[itemData.id]
+                    : isWeaponBanner;
 
-            return {
-                id: itemId,
-                pity: typeof p.pity === "number" ? p.pity : "?",
-                name: p.name,
-                isWeapon: isWeaponItem,
-                isFree: p.isFree,
-                isGuaranteed: p.isGuaranteed || p.status === "guaranteed"
-            };
+                return {
+                    id: itemId,
+                    pity: typeof p.pity === "number" ? p.pity : "?",
+                    name: p.name,
+                    isWeapon: isWeaponItem,
+                    isFree: p.isFree,
+                    isGuaranteed: p.isGuaranteed || p.status === "guaranteed",
+                    isToken: false,
+                    tokenItemId: "",
+                    milestoneCount: 0,
+                    timeMs: new Date(p.time).getTime(),
+                    seqId: Number(p.seqId) || 0,
+                };
+            });
+
+        const tokenIcons = isSpecial && banner
+            ? collectMilestoneTokens(pulls, { forcedBanner: banner }).map((award) => ({
+                id: award.charId,
+                pity: 0,
+                name: award.charName,
+                isWeapon: false,
+                isFree: false,
+                isGuaranteed: false,
+                isToken: true,
+                tokenItemId: award.tokenItemId,
+                milestoneCount: award.milestoneCount,
+                timeMs: new Date(award.time).getTime(),
+                seqId: award.seqId,
+            }))
+            : [];
+
+        return [...pullIcons, ...tokenIcons].sort((a, b) => {
+            if (a.timeMs !== b.timeMs) return a.timeMs - b.timeMs;
+            return a.seqId - b.seqId;
         });
+    })();
 
     function getPityColor(pity: any, isWeapon: boolean) {
         if (!pity || pity === "?") return "#21272C";
@@ -220,6 +252,21 @@
                         <div class="text-right"></div>
                     </div>
                 {/if}
+
+                {#if showFreeStats && row.label === "6"}
+                    <div class="grid grid-cols-4 text-sm items-center py-1">
+                        <div class="text-primary text-xs pl-6">
+                            FREE
+                        </div>
+                        <div class="text-right font-nums text-primary">
+                            {freeCount6}/{count6}
+                        </div>
+                        <div class="text-right text-secondary font-nums">
+                            {freePercent6}%
+                        </div>
+                        <div class="text-right"></div>
+                    </div>
+                {/if}
             </div>
         {/each}
     </div>
@@ -245,15 +292,16 @@
                 {#each icons as icon}
                     <div class="relative inline-flex">
                         <Tooltip
-                            text={$t(
-                                icon.isWeapon
-                                    ? `weaponsList.${icon.id}`
-                                    : `characters.${icon.id}`,
-                            ) !== (icon.isWeapon ? `weaponsList.${icon.id}` : `characters.${icon.id}`)
-                                ? $t(icon.isWeapon ? `weaponsList.${icon.id}` : `characters.${icon.id}`)
-                                : icon.name}
+                            text={icon.isToken
+                                ? `${$t(`itemNames.${icon.tokenItemId}`)} (${icon.milestoneCount})`
+                                : $t(icon.isWeapon ? `weaponsList.${icon.id}` : `characters.${icon.id}`)}
                         >
+                            <!-- svelte-ignore a11y-no-noninteractive-element-to-interactive-role -->
                             <div
+                                role="button"
+                                tabindex="0"
+                                on:click={() => icon.isToken && openItemModal(icon.tokenItemId)}
+                                on:keydown={(e) => (e.key === "Enter" || e.key === " ") && icon.isToken && openItemModal(icon.tokenItemId)}
                                 class="relative w-12 h-12 rounded-full cursor-pointer shadow-sm hover:scale-110 transition-transform"
                             >
                                 <div
@@ -272,7 +320,19 @@
                                     />
                                 </div>
 
-                                {#if icon.isFree}
+                                {#if icon.isToken}
+                                    <div
+                                        class="absolute -bottom-3 -right-6 w-11 h-11 z-20 pointer-events-none flex items-center justify-center filter drop-shadow-[0_2px_3px_rgba(0,0,0,0.75)]"
+                                    >
+                                        <Image
+                                            id={icon.tokenItemId}
+                                            variant="item-icon"
+                                            size="100%"
+                                            alt={icon.name}
+                                            className="w-full h-full object-contain"
+                                        />
+                                    </div>
+                                {:else if icon.isFree}
                                     <div
                                         class="absolute -bottom-1 -right-1 bg-green-500 text-white font-bold rounded px-1 shadow-md z-20 pointer-events-none"
                                         style="font-size: 0.65rem; min-width: 1.7rem; line-height: 1.2rem; text-align: center;"

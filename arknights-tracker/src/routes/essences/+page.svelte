@@ -1497,12 +1497,8 @@
                                     <Button
                                         variant="roundSmall"
                                         color="gray"
-                                        onClick={() => {
-                                            const mapUrl =
-                                                locData.url || locData.URL;
-                                            if (mapUrl)
-                                                window.open(mapUrl, "_blank");
-                                        }}
+                                        href={locData.url || locData.URL || ""}
+                                        target="_blank"
                                     >
                                         <span class="flex items-center gap-2">
                                             {$t("essencesPage.openInMap")}

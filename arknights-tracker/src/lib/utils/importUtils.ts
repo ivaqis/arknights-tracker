@@ -3,10 +3,11 @@ import { PullNameCanonicalizer } from "$lib/classes/pulls/PullNameCanonicalizer"
 import { PullParser } from "$lib/classes/pulls/PullParser";
 import { PullMerger, type MergePullsReport } from "$lib/classes/pulls/PullMerger";
 import { PullPityCalculator } from "$lib/classes/pulls/PullPityCalculator";
-import { PullStatsCalculator } from "$lib/classes/pulls/PullStatsCalculator";
+import { PullStatsCalculator, type MilestoneTokenAward, type MilestoneTokenOptions } from "$lib/classes/pulls/PullStatsCalculator";
 import { PullLcsMatcher } from "$lib/classes/pulls/PullLcsMatcher";
 
 export { AccountMismatchError } from "$lib/classes/pulls/PullLcsMatcher";
+export type { MilestoneTokenAward, MilestoneTokenOptions } from "$lib/classes/pulls/PullStatsCalculator";
 
 export function canonicalizeName(rawName: string | null | undefined): string {
     return PullNameCanonicalizer.canonicalize(rawName);
@@ -71,5 +72,12 @@ export function validateAccountConsistency(
     isRecoveryEnabled = false
 ): void {
     PullLcsMatcher.validateConsistency(existingPulls, newPulls, isRecoveryEnabled);
+}
+
+export function collectMilestoneTokens(
+    pulls: any[],
+    options: MilestoneTokenOptions = {}
+): MilestoneTokenAward[] {
+    return PullStatsCalculator.collectMilestoneTokens(pulls, options);
 }
 
