@@ -50,7 +50,11 @@
     "cloud_text1": "O Goyfield.moe oferece a opção de vincular sua conta do Google para criar backups na nuvem dos seus tiros. Seu nome de usuário e endereço de e-mail são exibidos exclusivamente na interface de configurações e não são compartilhados com terceiros.",
     "cloud_text2": "Ao contrário do armazenamento local, ao usar esse recurso, seus dados de tiros são armazenados com segurança em nosso banco de dados em nuvem (Firebase). Você pode sair da sua conta a qualquer momento em Configurações.",
     "close": "Fechar",
-    "cloud_text3": "Com a integração dos perfis e tabelas de classificação do Goyfield, armazenamos o nome de exibição do seu perfil, o ID do avatar WebP, os UIDs de jogo associados e os registros de conclusão de eventos de crise. O envio de imagens personalizadas é limitado a 10 por mês e é verificado para proteger outros usuários de conteúdo inadequado. Em caso de violação de política, uma advertência é registrada e a imagem é armazenada apenas no cache local do seu navegador."
+    "cloud_text3": "Com a integração dos perfis e tabelas de classificação do Goyfield, armazenamos o nome de exibição do seu perfil, o ID do avatar WebP, os UIDs de jogo associados e os registros de conclusão de eventos de crise. O envio de imagens personalizadas é limitado a 10 por mês e é verificado para proteger outros usuários de conteúdo inadequado. Em caso de violação de política, uma advertência é registrada e a imagem é armazenada apenas no cache local do seu navegador.",
+    "profile_title": "Perfis e classificações",
+    "profile_text1": "Criar e gerenciar um perfil requer login com o Google. As solicitações ao nosso servidor são autenticadas usando um token de ID do Firebase. Os dados do seu perfil — incluindo nome de exibição, ID do avatar WebP, plano de fundo selecionado, operadores favoritos, configurações de privacidade (ocultar perfil, classificações ou UID), dados sincronizados da conta do jogo (UID, operadores, recordes de desafios e eventos) e estatísticas de pulls vinculadas — são armazenados em nosso banco de dados.",
+    "profile_text2": "Os tokens temporários do jogo usados para sincronizar sua conta são enviados ao servidor apenas para buscar dados da API oficial do jogo e não são armazenados em nosso servidor (tokens salvos permanecem apenas no localStorage do seu navegador). Os apelidos de perfil são verificados contra linguagem inadequada, e os avatares personalizados enviados (até 30 por mês) são analisados automaticamente quanto a conteúdo inadequado (NSFW).",
+    "profile_text3": "Você também pode anexar links de vídeos do YouTube aos seus recordes de desafios e eventos. Esses links são armazenados em nosso banco de dados para exibição no seu perfil e nas classificações, e você pode atualizá-los ou excluí-los — assim como desvincular suas contas do jogo — a qualquer momento."
   },
   "sidebar": {
     "home": "Início",
@@ -94,6 +98,7 @@
       "lucky2575": "Ganhou 25:75",
       "luckyTitle": "Sorte",
       "lucky6": "Sorte",
+      "lucky6RateUp": "Sorte Rate-Up",
       "lucky5": "Sorte",
       "luckyTopPercent": "Top {n}%",
       "luckyLowPercent": "Inferior {n}%",
@@ -106,6 +111,8 @@
         "wonDesc": "Uma taxa de vitória maior e mais 50:50 vencidos é melhor",
         "luck": "Sorte",
         "luckDesc": "Uma média de pity mais baixa é melhor",
+        "luckRateUp": "Sorte Rate-Up",
+        "luckRateUpDesc": "Menor média de pulls por 6{star} em destaque é melhor",
         "basedOn": "Baseado em {n} jogadores"
       }
     },

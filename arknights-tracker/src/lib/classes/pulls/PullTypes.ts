@@ -38,6 +38,7 @@ export interface BannerStatsResult {
     hasReceivedRateUp: boolean;
     count6: number;
     count5: number;
+    rateUp6: number;
     avg6: string;
     avg5: string;
     percent6: string;

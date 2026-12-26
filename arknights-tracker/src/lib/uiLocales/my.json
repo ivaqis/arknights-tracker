@@ -17,7 +17,11 @@
     "cloud_text1": "Goyfield.moe menyediakan pilihan untuk memautkan akaun Google anda untuk membuat sandaran awan bagi data tarikan anda. Nama pengguna dan alamat e-mel anda dipaparkan semata-mata dalam antara muka tetapan dan tidak dikongsi dengan pihak ketiga.",
     "cloud_text2": "Tidak seperti storan tempatan, apabila menggunakan ciri ini, data tarikan anda disimpan dengan selamat dalam pangkalan data awan kami (Firebase). Anda boleh log keluar daripada akaun anda pada bila-bila masa melalui Tetapan.",
     "close": "Tutup",
-    "cloud_text3": "Dengan penyepaduan Profil dan Papan Pendahulu Goyfield, kami menyimpan nama paparan profil anda, ID avatar WebP, UID permainan yang berkaitan dan rekod penyelesaian acara krisis. Muat naik imej tersuai dihadkan kepada 10 sebulan dan diimbas untuk melindungi pengguna lain daripada kandungan yang tidak sesuai. Sekiranya berlaku pelanggaran dasar, amaran akan direkodkan dan imej hanya disimpan dalam cache setempat pelayar anda."
+    "cloud_text3": "Dengan penyepaduan Profil dan Papan Pendahulu Goyfield, kami menyimpan nama paparan profil anda, ID avatar WebP, UID permainan yang berkaitan dan rekod penyelesaian acara krisis. Muat naik imej tersuai dihadkan kepada 10 sebulan dan diimbas untuk melindungi pengguna lain daripada kandungan yang tidak sesuai. Sekiranya berlaku pelanggaran dasar, amaran akan direkodkan dan imej hanya disimpan dalam cache setempat pelayar anda.",
+    "profile_title": "Profil & Papan Pendahulu",
+    "profile_text1": "Mencipta dan mengurus profil memerlukan log masuk Google. Permintaan ke pelayan kami disahkan menggunakan token ID Firebase. Data profil anda — termasuk nama paparan, ID avatar WebP, latar belakang pilihan, pengendali kegemaran, tetapan privasi (menyembunyikan profil, papan pendahulu atau UID), butiran akaun permainan yang disegerakkan (UID, pengendali, rekod cabaran dan acara) serta statistik tarikan yang dipautkan — disimpan dalam pangkalan data kami.",
+    "profile_text2": "Token permainan sementara yang digunakan untuk menyegerakkan akaun hanya dihantar ke pelayan untuk mengambil data daripada API rasmi permainan dan tidak disimpan di pelayan kami (token yang disimpan hanya kekal dalam localStorage pelayar anda). Nama panggilan profil disemak daripada bahasa tidak sesuai, dan avatar tersuai yang dimuat naik (sehingga 30 sebulan) diimbas secara automatik untuk kandungan tidak sesuai (NSFW).",
+    "profile_text3": "Anda juga boleh melampirkan pautan video YouTube pada rekod cabaran dan acara anda. Pautan video ini disimpan dalam pangkalan data kami untuk dipaparkan pada profil dan papan pendahulu, dan anda boleh mengemas kini atau memadamkannya — serta menyahpaut akaun permainan — pada bila-bila masa."
   },
   "maintenance_title": "Penyelenggaraan",
   "maintenance_desc": "Kerja teknikal untuk mengemas kini tapak web sedang dijalankan. Sila semak semula sebentar lagi!",
@@ -61,6 +65,7 @@
       "lucky2575": "Menang 25:75",
       "luckyTitle": "Tuah",
       "lucky6": "Tuah",
+      "lucky6RateUp": "Tuah Rate-Up",
       "lucky5": "Tuah",
       "luckyTopPercent": "Teratas {n}%",
       "luckyLowPercent": "Terbawah {n}%",
@@ -73,6 +78,8 @@
         "wonDesc": "Kadar kemenangan yang lebih tinggi dan lebih banyak kemenangan 50:50 adalah lebih baik",
         "luck": "Tuah",
         "luckDesc": "Purata pity yang lebih rendah adalah lebih baik",
+        "luckRateUp": "Tuah Rate-Up",
+        "luckRateUpDesc": "Purata tarikan yang lebih rendah bagi setiap 6{star} rate-up adalah lebih baik",
         "basedOn": "Berdasarkan {n} pemain"
       }
     },

@@ -34,6 +34,7 @@ export class PullStatsCalculator {
 
     private _count6 = 0;
     private _count5 = 0;
+    private _rateUp6 = 0;
     private _sumPity6 = 0;
     private _sumPity5 = 0;
     private _won5050 = 0;
@@ -183,6 +184,12 @@ export class PullStatsCalculator {
         this._bannerSpecificCounts[uniqueKey]++;
 
         if (isFree) {
+            if (pull.rarity === 6) {
+                const itemName = PullNameCanonicalizer.normalize(pull.name);
+                if (this.checkIfFeatured(itemName, uniqueKey, viewBanner, pull.time, pull.rawPoolId)) {
+                    this._rateUp6++;
+                }
+            }
             return;
         }
 
@@ -240,6 +247,7 @@ export class PullStatsCalculator {
         const isFeatured = this.checkIfFeatured(itemName, uniqueKey, viewBanner, pull.time, pull.rawPoolId);
 
         if (isFeatured) {
+            this._rateUp6++;
             if (!isHardPityTriggered) {
                 this._won5050++;
                 this._total5050++;
@@ -355,6 +363,7 @@ export class PullStatsCalculator {
             hasReceivedRateUp: this._hasReceivedRateUp,
             count6: this._count6,
             count5: this._count5,
+            rateUp6: this._rateUp6,
             avg6: this._count6 ? (this._sumPity6 / this._count6).toFixed(1) : "0.0",
             avg5: this._count5 ? (this._sumPity5 / this._count5).toFixed(1) : "0.0",
             percent6: total ? ((this._count6 / total) * 100).toFixed(2) : "0.00",

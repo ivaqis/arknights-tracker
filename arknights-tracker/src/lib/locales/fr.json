@@ -50,7 +50,11 @@
     "cloud_text1": "Goyfield.moe offre la possibilité de lier votre compte Google pour créer des sauvegardes cloud de vos tirages. Votre nom d'utilisateur et votre adresse e-mail sont affichés uniquement dans l'interface des paramètres et ne sont pas partagés avec des tiers.",
     "cloud_text2": "Contrairement au stockage local, lors de l'utilisation de cette fonctionnalité, vos données de tirages sont stockées en toute sécurité dans notre base de données cloud (Firebase). Vous pouvez vous déconnecter de votre compte à tout moment via les Paramètres.",
     "close": "Fermer",
-    "cloud_text3": "Avec l'intégration des profils et classements Goyfield, nous stockons le nom d'affichage de votre profil, l'identifiant de l'avatar WebP, les UID de jeu associés et les records de réussite des événements de crise. Les téléversements d'images personnalisées sont limités à 10 par mois et sont analysés pour protéger les autres utilisateurs des contenus inappropriés. En cas de violation des règles, un avertissement est enregistré et l'image n'est stockée que dans le cache local de votre navigateur."
+    "cloud_text3": "Avec l'intégration des profils et classements Goyfield, nous stockons le nom d'affichage de votre profil, l'identifiant de l'avatar WebP, les UID de jeu associés et les records de réussite des événements de crise. Les téléversements d'images personnalisées sont limités à 10 par mois et sont analysés pour protéger les autres utilisateurs des contenus inappropriés. En cas de violation des règles, un avertissement est enregistré et l'image n'est stockée que dans le cache local de votre navigateur.",
+    "profile_title": "Profils et classements",
+    "profile_text1": "La création et la gestion d'un profil nécessitent une connexion avec Google. Les requêtes vers notre serveur sont authentifiées à l'aide d'un jeton d'identification Firebase. Vos données de profil — nom affiché, identifiant d'avatar WebP, arrière-plan sélectionné, opérateurs favoris, paramètres de confidentialité (masquage du profil, du classement ou de l'UID), données de compte de jeu synchronisées (UID, opérateurs, records de défis et d'événements) et statistiques de tirages liées — sont stockées dans notre base de données.",
+    "profile_text2": "Les jetons de jeu temporaires utilisés pour synchroniser votre compte sont envoyés au serveur uniquement pour récupérer les données depuis l'API officielle du jeu et ne sont pas conservés sur notre serveur (les jetons enregistrés restent uniquement dans le localStorage de votre navigateur). Les pseudos de profil sont vérifiés contre les termes inappropriés, et les avatars personnalisés importés (jusqu'à 30 par mois) sont analysés automatiquement pour détecter tout contenu inapproprié (NSFW).",
+    "profile_text3": "Vous pouvez également associer des liens vidéo YouTube à vos records de défis et d'événements. Ces liens sont enregistrés dans notre base de données afin de les afficher sur votre profil et dans les classements ; vous pouvez les modifier ou les supprimer — ainsi que dissocier vos comptes de jeu — à tout moment."
   },
   "sidebar": {
     "home": "Accueil",
@@ -94,6 +98,7 @@
       "lucky2575": "25:75 Gagné",
       "luckyTitle": "Chance",
       "lucky6": "Chance",
+      "lucky6RateUp": "Chance Rate-Up",
       "lucky5": "Chance",
       "luckyTopPercent": "Top {n}%",
       "luckyLowPercent": "Bottom {n}%",
@@ -106,6 +111,8 @@
         "wonDesc": "Un taux de victoire plus élevé et plus de 50:50 gagnés sont préférables",
         "luck": "Chance",
         "luckDesc": "Une pity moyenne plus basse est préférable",
+        "luckRateUp": "Chance Rate-Up",
+        "luckRateUpDesc": "Moins de tirages en moyenne par 6{star} en vedette, c'est mieux",
         "basedOn": "Basé sur {n} joueurs"
       }
     },

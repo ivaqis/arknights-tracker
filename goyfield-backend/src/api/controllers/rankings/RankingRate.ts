@@ -26,6 +26,8 @@ export class RankingRate extends Controller<
     private readonly _won5050: number | null;
     private readonly _total5Pulls: number;
     private readonly _total6Pulls: number;
+    private readonly _rateUpPulls: number | undefined;
+    private readonly _rateUp6Pulls: number | undefined;
     private readonly _countMe: boolean;
 
     public constructor(req: e.Request<{}, ResponseBody<RankingRateResponse>, undefined, RankingRateQuery>, res: e.Response<ResponseBody<RankingRateResponse>>) {
@@ -37,6 +39,8 @@ export class RankingRate extends Controller<
         this._won5050 = req.query.won5050 === undefined ? null : parseInt(req.query.won5050);
         this._total5Pulls = parseInt(req.query.total5Pulls);
         this._total6Pulls = parseInt(req.query.total6Pulls);
+        this._rateUpPulls = req.query.rateUpPulls === undefined ? undefined : parseInt(req.query.rateUpPulls);
+        this._rateUp6Pulls = req.query.rateUp6Pulls === undefined ? undefined : parseInt(req.query.rateUp6Pulls);
         this._countMe = req.query.countMe === "true"
     }
 
@@ -60,10 +64,27 @@ export class RankingRate extends Controller<
             this.message = "total6Pulls must be less or equal to totalPulls";
         }
 
+        if (this._rateUpPulls !== undefined && this._rateUp6Pulls !== undefined && this._rateUp6Pulls > this._rateUpPulls) {
+            this.status = 400;
+            this.message = "rateUp6Pulls must be less or equal to rateUpPulls";
+
+            return;
+        }
+
         const searcher = new PullProfileSearcher(this._database);
 
         const stats: EventBannerTypeStatEntity | BannerTypeStatEntity | null = this._bannerType === null || DbBannerType.isEvent(this._bannerType)
-            ? await searcher.getEventBannerTypeStats(this._bannerType, this._totalPulls, this._total5050!, this._won5050!, this._total6Pulls, this._total5Pulls, this._countMe)
+            ? await searcher.getEventBannerTypeStats(
+                this._bannerType,
+                this._totalPulls,
+                this._total5050!,
+                this._won5050!,
+                this._total6Pulls,
+                this._total5Pulls,
+                this._countMe,
+                this._rateUpPulls,
+                this._rateUp6Pulls
+            )
             : await searcher.getBannerTypeStats(this._bannerType, this._totalPulls, this._total6Pulls, this._total5Pulls, this._countMe);
 
         this.status = 200;

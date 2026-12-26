@@ -50,7 +50,11 @@
     "cloud_text1": "Goyfield.moe menyediakan opsi untuk menautkan akun Google Anda untuk membuat cadangan cloud data tarikan Anda. Nama pengguna dan alamat email Anda ditampilkan semata-mata dalam antarmuka pengaturan dan tidak dibagikan kepada pihak ketiga.",
     "cloud_text2": "Berbeda dengan penyimpanan lokal, saat menggunakan fitur ini, data tarikan Anda disimpan dengan aman di database cloud kami (Firebase). Anda dapat keluar dari akun kapan saja melalui Pengaturan.",
     "close": "Tutup",
-    "cloud_text3": "Dengan integrasi Profil dan Papan Peringkat Goyfield, kami menyimpan nama tampilan profil Anda, ID avatar WebP, UID game terkait, dan catatan penyelesaian event krisis. Unggahan gambar kustom dibatasi 10 per bulan dan dipindai untuk melindungi pengguna lain dari konten yang tidak pantas. Jika terjadi pelanggaran kebijakan, peringatan akan dicatat dan gambar hanya disimpan di cache lokal browser Anda."
+    "cloud_text3": "Dengan integrasi Profil dan Papan Peringkat Goyfield, kami menyimpan nama tampilan profil Anda, ID avatar WebP, UID game terkait, dan catatan penyelesaian event krisis. Unggahan gambar kustom dibatasi 10 per bulan dan dipindai untuk melindungi pengguna lain dari konten yang tidak pantas. Jika terjadi pelanggaran kebijakan, peringatan akan dicatat dan gambar hanya disimpan di cache lokal browser Anda.",
+    "profile_title": "Profil & Papan Peringkat",
+    "profile_text1": "Membuat dan mengelola profil memerlukan masuk dengan Google. Permintaan ke server kami diautentikasi menggunakan token ID Firebase. Data profil Anda — termasuk nama tampilan, ID avatar WebP, latar belakang pilihan, operator favorit, pengaturan privasi (menyembunyikan profil, papan peringkat, atau UID), data akun game yang disinkronkan (UID, operator, rekor tantangan dan event), serta statistik pull yang ditautkan — disimpan di basis data kami.",
+    "profile_text2": "Token game sementara yang digunakan untuk menyinkronkan akun hanya dikirim ke server untuk mengambil data dari API resmi game dan tidak disimpan di server kami (token yang disimpan hanya berada di localStorage browser Anda). Nama panggilan profil diperiksa terhadap kata-kata tidak pantas, dan avatar kustom yang diunggah (hingga 30 per bulan) dipindai secara otomatis untuk konten tidak pantas (NSFW).",
+    "profile_text3": "Anda juga dapat menautkan tautan video YouTube ke rekor tantangan dan event Anda. Tautan video ini disimpan di basis data kami untuk ditampilkan di profil dan papan peringkat, dan Anda dapat memperbarui atau menghapusnya — serta melepas tautan akun game — kapan saja."
   },
   "sidebar": {
     "home": "Beranda",
@@ -94,6 +98,7 @@
       "lucky2575": "Menang 25:75",
       "luckyTitle": "Keberuntungan",
       "lucky6": "Keberuntungan",
+      "lucky6RateUp": "Keberuntungan Rate-Up",
       "lucky5": "Keberuntungan",
       "luckyTopPercent": "{n}% Teratas",
       "luckyLowPercent": "{n}% Terbawah",
@@ -106,6 +111,8 @@
         "wonDesc": "Tingkat kemenangan yang lebih tinggi dan jumlah kemenangan 50:50 yang lebih banyak itu lebih baik",
         "luck": "Keberuntungan",
         "luckDesc": "Rata-rata pity yang lebih rendah itu lebih baik",
+        "luckRateUp": "Keberuntungan Rate-Up",
+        "luckRateUpDesc": "Rata-rata pull lebih rendah per 6{star} rate-up lebih baik",
         "basedOn": "Berdasarkan {n} pemain"
       }
     },

@@ -103,6 +103,7 @@
       "lucky2575": "Won 25:75",
       "luckyTitle": "Luck",
       "lucky6": "Luck",
+      "lucky6RateUp": "Rate-up Luck",
       "lucky5": "Luck",
       "luckyTopPercent": "Top {n}%",
       "luckyLowPercent": "Bottom {n}%",
@@ -115,6 +116,8 @@
         "wonDesc": "Higher win rate and the more 50:50 wins is better",
         "luck": "Luck",
         "luckDesc": "Lower average pity is better",
+        "luckRateUp": "Rate-up Luck",
+        "luckRateUpDesc": "Lower average pulls per rate-up 6{star} is better",
         "basedOn": "Based on {n} players"
       }
     },

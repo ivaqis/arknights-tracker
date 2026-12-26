@@ -42,6 +42,12 @@
         return statsObj[activeTab] || statsObj.stats?.[activeTab] || null;
     })();
 
+    const isRateUpKey = (key: string) => {
+        if (key === "special" || key === "rerun") return true;
+        const wCat = getWeaponCategory(key);
+        return wCat === "weap-special" || wCat === "weap-standard" || wCat === "weapon_rerun";
+    };
+
     $: localStats = (() => {
         if (activeTab === "total") {
             let total = 0;
@@ -51,11 +57,14 @@
             let sumPity5 = 0;
             let total5050 = 0;
             let won5050 = 0;
+            let rateUpPulls = 0;
+            let rateUp6 = 0;
 
             for (const key of Object.keys($pullData || {})) {
                 const store = $pullData[key];
                 if (!store) continue;
-                const count = store.pulls?.length || 0;
+                const pullsList = store.pulls || [];
+                const count = pullsList.length;
                 const st = store.stats || {};
                 total += count;
                 count5 += (st.count5 || 0);
@@ -68,6 +77,10 @@
                 }
                 total5050 += (st.winRate?.total || 0);
                 won5050 += (st.winRate?.won || 0);
+                if (isRateUpKey(key)) {
+                    rateUpPulls += count;
+                    rateUp6 += (st.rateUp6 || 0);
+                }
             }
 
             return {
@@ -78,7 +91,10 @@
                 avg5: count5 > 0 ? (sumPity5 / count5).toFixed(1) : "0.0",
                 total5050,
                 won5050,
-                winRate: total5050 > 0 ? ((won5050 / total5050) * 100).toFixed(1) : "0.0"
+                winRate: total5050 > 0 ? ((won5050 / total5050) * 100).toFixed(1) : "0.0",
+                rateUpPulls,
+                rateUp6,
+                avg6RateUp: rateUp6 > 0 ? (rateUpPulls / rateUp6).toFixed(1) : "0.0"
             };
         }
 
@@ -90,12 +106,14 @@
             let sumPity5 = 0;
             let total5050 = 0;
             let won5050 = 0;
+            let rateUp6 = 0;
 
             for (const key of Object.keys($pullData || {})) {
                 if (getWeaponCategory(key) !== activeTab) continue;
                 const store = $pullData[key];
                 if (!store) continue;
-                const count = store.pulls?.length || 0;
+                const pullsList = store.pulls || [];
+                const count = pullsList.length;
                 const st = store.stats || {};
                 total += count;
                 count5 += (st.count5 || 0);
@@ -108,6 +126,7 @@
                 }
                 total5050 += (st.winRate?.total || 0);
                 won5050 += (st.winRate?.won || 0);
+                rateUp6 += (st.rateUp6 || 0);
             }
 
             return {
@@ -118,13 +137,19 @@
                 avg5: count5 > 0 ? (sumPity5 / count5).toFixed(1) : "0.0",
                 total5050,
                 won5050,
-                winRate: total5050 > 0 ? ((won5050 / total5050) * 100).toFixed(1) : "0.0"
+                winRate: total5050 > 0 ? ((won5050 / total5050) * 100).toFixed(1) : "0.0",
+                rateUpPulls: total,
+                rateUp6,
+                avg6RateUp: rateUp6 > 0 ? (total / rateUp6).toFixed(1) : "0.0"
             };
         }
 
         const store = $pullData?.[activeTab] || { pulls: [], stats: {} };
         const st = store.stats || {};
         const pulls = store.pulls || [];
+        const hasRateUp = activeTab === "special" || activeTab === "rerun";
+        const rateUpPulls = hasRateUp ? pulls.length : 0;
+        const rateUp6 = hasRateUp ? (st.rateUp6 || 0) : 0;
         return {
             total: pulls.length,
             count5: st.count5 || 0,
@@ -133,7 +158,10 @@
             avg5: st.avg5 || "0.0",
             total5050: st.winRate?.total || 0,
             won5050: st.winRate?.won || 0,
-            winRate: st.winRate?.percent !== undefined ? st.winRate.percent : "0.0"
+            winRate: st.winRate?.percent !== undefined ? st.winRate.percent : "0.0",
+            rateUpPulls,
+            rateUp6,
+            avg6RateUp: rateUp6 > 0 ? (rateUpPulls / rateUp6).toFixed(1) : "0.0"
         };
     })();
 
@@ -146,7 +174,7 @@
         serverData = currentProfileStat;
     } else if (browser && activeTab) {
         const queryType = activeTab === "total" ? "all" : activeTab;
-        const fetchKey = `${queryType}_${localStats.total}_${localStats.count6}_${localStats.count5}_${localStats.total5050}_${localStats.won5050}`;
+        const fetchKey = `${queryType}_${localStats.total}_${localStats.count6}_${localStats.count5}_${localStats.total5050}_${localStats.won5050}_${localStats.rateUpPulls}_${localStats.rateUp6}`;
         if (fetchKey !== lastFetchKey) {
             lastFetchKey = fetchKey;
             loadRankings(queryType, localStats);
@@ -170,6 +198,10 @@
             if (isEvent) {
                 params.total5050 = stats.total5050 ?? 0;
                 params.won5050 = Math.min(stats.won5050 ?? 0, params.total5050);
+                if (bannerType !== "joint") {
+                    params.rateUpPulls = stats.rateUpPulls ?? 0;
+                    params.rateUp6Pulls = Math.min(stats.rateUp6 ?? 0, params.rateUpPulls);
+                }
             }
             const res = await fetchRankingRate(params);
             serverData = res;
@@ -189,12 +221,15 @@
 
     $: rankTotal = parseRating(serverData?.totalPulls?.rating ?? serverData?.rankTotal);
     $: rankLuck6 = parseRating(serverData?.luck6?.rating ?? serverData?.rankLuck6);
+    $: rankLuck6RateUp = parseRating(serverData?.luck6RateUp?.rating ?? serverData?.rankLuck6RateUp);
     $: rank5050 = parseRating(serverData?.luck5050?.rating ?? serverData?.rank5050);
     $: rankLuck5 = parseRating(serverData?.luck5?.rating ?? serverData?.rankLuck5);
     $: totalUsers = serverData?.totalUsers || 0;
+    $: rateUpDescParts = $t("page.rating.info.luckRateUpDesc").split("{star}");
 
     $: displayTotal = serverData?.totalPulls?.count ?? serverData?.myStats?.total ?? (isProfile || profileStats !== undefined ? 0 : localStats.total);
     $: displayAvg6 = serverData?.luck6?.avg ?? serverData?.myStats?.avg6 ?? (isProfile || profileStats !== undefined ? "0.0" : localStats.avg6);
+    $: displayAvg6RateUp = serverData?.luck6RateUp?.avg ?? (isProfile || profileStats !== undefined ? "0.0" : localStats.avg6RateUp);
     $: displayAvg5 = serverData?.luck5?.avg ?? serverData?.myStats?.avg5 ?? (isProfile || profileStats !== undefined ? "0.0" : localStats.avg5);
     $: displayWinRate = serverData?.luck5050?.winRate !== undefined && serverData?.luck5050?.winRate !== null
         ? (serverData.luck5050.winRate * 100).toFixed(1)
@@ -271,6 +306,22 @@
                     </div>
                     <div class="text-[10px] text-gray-400 dark:text-[#777] leading-tight">
                         {$t("page.rating.info.luckDesc")}
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <div class="font-bold text-xs text-primary flex items-center gap-1">
+                        {$t("page.rating.info.luckRateUp")} 6
+                        <Icon
+                            class="w-3 h-3"
+                            name="star"
+                        />
+                    </div>
+                    <div class="font-mono text-[10px] text-gray-500 dark:text-[#999] my-0.5">
+                        AvgRateUp = Pulls / RateUp6
+                    </div>
+                    <div class="text-[10px] text-gray-400 dark:text-[#777] leading-tight">
+                        {rateUpDescParts[0]}<Icon class="w-2.5 h-2.5 inline-block align-[-1px]" name="star" />{rateUpDescParts[1] ?? ""}
                     </div>
                 </div>
 
@@ -419,6 +470,48 @@
                 {/if}
             </div>
         </div>
+
+        {#if activeTab !== 'standard' && activeTab !== 'new-player' && activeTab !== 'joint'}
+            <div class="flex justify-between items-center border-b {hideBorders ? 'border-gray-100/20 dark:border-[#444444]/30' : 'border-line-subtle'} pb-4 h-[72px]">
+                <div class="flex flex-col justify-center">
+                    <div class="font-medium text-primary flex items-center gap-1">
+                        {$t("page.rating.lucky6RateUp")} 6
+                        <Icon
+                            class="w-4 h-4"
+                            name="star"
+                        />
+                    </div>
+                    {#if rankLuck6RateUp !== null}
+                        <div class="text-xs text-muted mt-1">
+                            {#if rankLuck6RateUp < 50}
+                                {$t("page.rating.luckyLessLuckierThan", { n: getComparisonValue(rankLuck6RateUp) })}
+                            {:else}
+                                {$t("page.rating.luckyLuckierThan", { n: getComparisonValue(rankLuck6RateUp) })}
+                            {/if}
+                        </div>
+                    {/if}
+                </div>
+                <div class="text-right flex flex-col justify-center h-full">
+                    {#if rankLuck6RateUp !== null}
+                        <div class="text-2xl font-black dark:text-[#D97D48] text-[#D97D48] font-nums whitespace-nowrap">
+                            {$t(getRankLabel(rankLuck6RateUp))} {getRankValue(rankLuck6RateUp)}%
+                        </div>
+                        <div class="text-sm font-semibold text-[#D97D48] dark:text-[#D97D48]">
+                            {formatVal(displayAvg6RateUp)}
+                            <span class="text-[#D97D48] dark:text-[#D97D48] font-semibold">{$t("page.rating.avg")}</span>
+                        </div>
+                    {:else}
+                        <div class="flex items-center gap-2 opacity-50 justify-end">
+                            <span class="text-sm font-medium text-secondary">{$t("page.rating.noData")}</span>
+                            <Icon
+                                name="noData"
+                                class="w-4 h-4 text-[#A0A0A0]"
+                            />
+                        </div>
+                    {/if}
+                </div>
+            </div>
+        {/if}
 
         <div class="flex justify-between items-center {showTabs ? 'border-b pb-4 h-[72px]' : ' h-[62px]'} {hideBorders ? 'border-gray-100/20 dark:border-[#444444]/30' : 'border-line-subtle'}">
             <div class="flex flex-col justify-center">

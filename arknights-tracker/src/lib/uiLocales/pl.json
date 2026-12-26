@@ -17,7 +17,11 @@
     "cloud_text1": "Goyfield.moe oferuje opcję powiązania konta Google w celu tworzenia kopii zapasowych danych losowań w chmurze. Twoja nazwa użytkownika i adres e-mail są wyświetlane wyłącznie w interfejsie ustawień i nie są udostępniane osobom trzecim.",
     "cloud_text2": "W przeciwieństwie do pamięci lokalnej, podczas korzystania z tej funkcji dane losowań są bezpiecznie przechowywane w naszej bazie danych w chmurze (Firebase). W każdej chwili możesz wylogować się z konta w Ustawieniach.",
     "close": "Zamknij",
-    "cloud_text3": "Wraz z integracją profili i tabel wyników Goyfield przechowujemy wyświetlaną nazwę Twojego profilu, identyfikator awatara WebP, powiązane identyfikatory UID gry oraz zapisy ukończenia wydarzeń kryzysowych. Przesyłanie niestandardowych obrazów jest ograniczone do 10 miesięcznie i jest skanowane w celu ochrony innych użytkowników przed nieodpowiednimi treściami. W przypadku naruszenia zasad rejestrowane jest ostrzeżenie, a obraz jest przechowywany wyłącznie w lokalnej pamięci podręcznej przeglądarki."
+    "cloud_text3": "Wraz z integracją profili i tabel wyników Goyfield przechowujemy wyświetlaną nazwę Twojego profilu, identyfikator awatara WebP, powiązane identyfikatory UID gry oraz zapisy ukończenia wydarzeń kryzysowych. Przesyłanie niestandardowych obrazów jest ograniczone do 10 miesięcznie i jest skanowane w celu ochrony innych użytkowników przed nieodpowiednimi treściami. W przypadku naruszenia zasad rejestrowane jest ostrzeżenie, a obraz jest przechowywany wyłącznie w lokalnej pamięci podręcznej przeglądarki.",
+    "profile_title": "Profile i rankingi",
+    "profile_text1": "Tworzenie i zarządzanie profilem wymaga zalogowania się przez Google. Żądania do naszego serwera są uwierzytelniane za pomocą tokena Firebase ID. Dane profilu — w tym nazwa wyświetlana, ID awatara WebP, wybrane tło, ulubieni operatorzy, ustawienia prywatności (ukrywanie profilu, wpisów w rankingu lub UID), zsynchronizowane dane konta gry (UID, operatorzy, rekordy wyzwań i wydarzeń) oraz powiązane statystyki losowań — są przechowywane w naszej bazie danych.",
+    "profile_text2": "Tymczasowe tokeny gry używane do synchronizacji konta są wysyłane na serwer wyłącznie w celu pobrania danych z oficjalnego API gry i nie są zapisywane na serwerze (zapisane tokeny pozostają wyłącznie w localStorage Twojej przeglądarki). Nicki profili są sprawdzane pod kątem nieodpowiedniego języka, a przesyłane własne awatary (do 30 miesięcznie) są automatycznie skanowane pod kątem treści nieodpowiednich (NSFW).",
+    "profile_text3": "Możesz także przypisywać linki do filmów YouTube do swoich rekordów wyzwań i wydarzeń. Linki te są zapisywane w naszej bazie danych, aby wyświetlać je w profilu i rankingach — możesz je w dowolnym momencie zmienić, usunąć lub odłączyć konta gry."
   },
   "maintenance_title": "Przerwa techniczna",
   "maintenance_desc": "Obecnie trwają prace techniczne mające na celu aktualizację strony. Wróć tu nieco później!",
@@ -61,6 +65,7 @@
       "lucky2575": "Wygrane 25:75",
       "luckyTitle": "Szczęście",
       "lucky6": "Szczęście",
+      "lucky6RateUp": "Szczęście Rate-Up",
       "lucky5": "Szczęście",
       "luckyTopPercent": "Top {n}%",
       "luckyLowPercent": "Dolne {n}%",
@@ -73,6 +78,8 @@
         "wonDesc": "Im wyższy wskaźnik wygranych i więcej zwycięstw 50:50, tym lepiej",
         "luck": "Szczęście",
         "luckDesc": "Im niższe średnie pity, tym lepiej",
+        "luckRateUp": "Szczęście Rate-Up",
+        "luckRateUpDesc": "Niższa średnia liczba losowań na 6{star} z banera jest lepsza",
         "basedOn": "Na podstawie {n} graczy"
       }
     },

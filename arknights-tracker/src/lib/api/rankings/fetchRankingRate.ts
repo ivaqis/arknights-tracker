@@ -7,6 +7,8 @@ export interface RankingRateParams {
     total6Pulls: number;
     total5050?: number | null;
     won5050?: number | null;
+    rateUpPulls?: number | null;
+    rateUp6Pulls?: number | null;
     countMe?: boolean;
 }
 
@@ -22,6 +24,12 @@ export async function fetchRankingRate(params: RankingRateParams): Promise<any |
         }
         if (params.won5050 !== undefined && params.won5050 !== null) {
             searchParams.set("won5050", String(params.won5050));
+        }
+        if (params.rateUpPulls !== undefined && params.rateUpPulls !== null) {
+            searchParams.set("rateUpPulls", String(params.rateUpPulls));
+        }
+        if (params.rateUp6Pulls !== undefined && params.rateUp6Pulls !== null) {
+            searchParams.set("rateUp6Pulls", String(params.rateUp6Pulls));
         }
         searchParams.set("countMe", params.countMe !== undefined ? String(params.countMe) : "true");
 

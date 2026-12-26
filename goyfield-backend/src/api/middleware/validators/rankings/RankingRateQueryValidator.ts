@@ -20,6 +20,8 @@ export class RankingRateQueryValidator extends Validator<RankingRateQuery> {
             this.get5050Rule(),
             this.getTotal5PullsRule(),
             this.getTotal6PullsRule(),
+            this.getRateUpPullsRule(),
+            this.getRateUp6PullsRule(),
             this.getCountMeRule()
         ];
     }
@@ -81,6 +83,24 @@ export class RankingRateQueryValidator extends Validator<RankingRateQuery> {
             item => typeof item.total6Pulls === "string"
                 && this.NUMBER_REGEX.test(item.total6Pulls),
             "total6Pulls must be a number"
+        );
+    }
+
+    private static getRateUpPullsRule(): ValidationRule<RankingRateQuery> {
+        return new ValidationRule(
+            item => typeof item.rateUpPulls === "string"
+                && this.NUMBER_REGEX.test(item.rateUpPulls)
+                || item.rateUpPulls === undefined,
+            "rateUpPulls must be a number or undefined"
+        );
+    }
+
+    private static getRateUp6PullsRule(): ValidationRule<RankingRateQuery> {
+        return new ValidationRule(
+            item => typeof item.rateUp6Pulls === "string"
+                && this.NUMBER_REGEX.test(item.rateUp6Pulls)
+                || item.rateUp6Pulls === undefined,
+            "rateUp6Pulls must be a number or undefined"
         );
     }
 

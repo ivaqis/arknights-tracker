@@ -6,4 +6,8 @@ export interface EventBannerTypeStatEntity extends BannerTypeStatEntity {
         winRate: number;
         rating: ExcludeRange;
     } | null;
+    luck6RateUp?: {
+        avg: number;
+        rating: ExcludeRange;
+    } | null;
 }

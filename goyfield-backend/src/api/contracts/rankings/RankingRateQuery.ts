@@ -8,5 +8,7 @@ export interface RankingRateQuery {
     total6Pulls: string;
     total5050?: string;
     won5050?: string;
+    rateUpPulls?: string;
+    rateUp6Pulls?: string;
     countMe: BooleanString;
 }

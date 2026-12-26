@@ -50,7 +50,11 @@
     "cloud_text1": "Goyfield.moe offre l'opzione di collegare il tuo account Google per creare backup in cloud dei tuoi pull. Il tuo nome utente e l'indirizzo email vengono visualizzati esclusivamente nell'interfaccia delle impostazioni e non vengono condivisi con terze parti.",
     "cloud_text2": "A differenza dell'archiviazione locale, utilizzando questa funzione i dati dei tuoi pull sono archiviati in modo sicuro nel nostro database cloud (Firebase). Puoi disconnetterti dal tuo account in qualsiasi momento tramite le Impostazioni.",
     "close": "Chiudi",
-    "cloud_text3": "Con l'integrazione dei profili e delle classifiche di Goyfield, memorizziamo il nome visualizzato del tuo profilo, l'ID dell'avatar WebP, gli UID di gioco associati e i record di completamento degli eventi di crisi. I caricamenti di immagini personalizzate sono limitati a 10 al mese e vengono scansionati per proteggere gli altri utenti da contenuti inappropriati. In caso di violazione delle norme, viene registrato un avvertimento e l'immagine viene memorizzata solo nella cache locale del browser."
+    "cloud_text3": "Con l'integrazione dei profili e delle classifiche di Goyfield, memorizziamo il nome visualizzato del tuo profilo, l'ID dell'avatar WebP, gli UID di gioco associati e i record di completamento degli eventi di crisi. I caricamenti di immagini personalizzate sono limitati a 10 al mese e vengono scansionati per proteggere gli altri utenti da contenuti inappropriati. In caso di violazione delle norme, viene registrato un avvertimento e l'immagine viene memorizzata solo nella cache locale del browser.",
+    "profile_title": "Profili e classifiche",
+    "profile_text1": "La creazione e la gestione di un profilo richiedono l'accesso con Google. Le richieste al nostro server vengono autenticate tramite un token ID Firebase. I dati del tuo profilo — inclusi nome visualizzato, ID avatar WebP, sfondo selezionato, operatori preferiti, impostazioni sulla privacy (nascondere profilo, classifica o UID), dati dell'account di gioco sincronizzati (UID, operatori, record di sfide ed eventi) e statistiche delle estrazioni collegate — sono salvati nel nostro database.",
+    "profile_text2": "I token temporanei di gioco usati per sincronizzare l'account vengono inviati al server solo per recuperare i dati dall'API ufficiale del gioco e non vengono salvati sul nostro server (i token salvati restano solo nel localStorage del browser). I nickname del profilo vengono controllati per evitare linguaggio inappropriato, e gli avatar personalizzati caricati (fino a 30 al mese) vengono analizzati automaticamente per contenuti inappropriati (NSFW).",
+    "profile_text3": "Puoi anche collegare link a video YouTube ai tuoi record di sfide ed eventi. Questi link vengono salvati nel nostro database per mostrarli nel profilo e nelle classifiche, e puoi aggiornarli o eliminarli — così come scollegare gli account di gioco — in qualsiasi momento."
   },
   "sidebar": {
     "home": "Home",
@@ -94,6 +98,7 @@
       "lucky2575": "Vinto 25:75",
       "luckyTitle": "Fortuna",
       "lucky6": "Fortuna",
+      "lucky6RateUp": "Fortuna Rate-Up",
       "lucky5": "Fortuna",
       "luckyTopPercent": "Top {n}%",
       "luckyLowPercent": "Bottom {n}%",
@@ -106,6 +111,8 @@
         "wonDesc": "Un tasso di vittoria più alto e più 50:50 vinti indicano un risultato migliore",
         "luck": "Fortuna",
         "luckDesc": "Una media pity più bassa indica un risultato migliore",
+        "luckRateUp": "Fortuna Rate-Up",
+        "luckRateUpDesc": "Una media inferiore di estrazioni per 6{star} rate-up è migliore",
         "basedOn": "Basato su {n} giocatori"
       }
     },

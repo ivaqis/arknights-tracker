@@ -147,7 +147,9 @@ export class UserBannerStatsRepository extends Repository {
                                 total6Count: number,
                                 total5Count: number,
                                 total5050Count: number,
-                                won5050Count: number
+                                won5050Count: number,
+                                rateUpPulls: number = 0,
+                                rateUp6Count: number = 0
     ): Promise<{
         totalUsers: number;
         gteTotalPulls: number;
@@ -158,9 +160,12 @@ export class UserBannerStatsRepository extends Repository {
         lteLuck5Ratio: number;
         total5050Users: number;
         gteWin5050Ratio: number;
-        lteWin5050Ratio: number
+        lteWin5050Ratio: number;
+        totalRateUpUsers: number;
+        gteLuck6RateUpRatio: number;
+        lteLuck6RateUpRatio: number;
     }> {
-        return this._userBannerStatsTable.getRatingStats(bannerType, totalPulls, total6Count, total5Count, total5050Count, won5050Count);
+        return this._userBannerStatsTable.getRatingStats(bannerType, totalPulls, total6Count, total5Count, total5050Count, won5050Count, rateUpPulls, rateUp6Count);
     }
 
     public async getGlobalBannerStats(bannerId: string): Promise<GlobalBannerStats> {

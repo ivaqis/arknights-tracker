@@ -50,7 +50,11 @@
     "cloud_text1": "Goyfield.moe cung cấp tùy chọn liên kết tài khoản Google của bạn để tạo các bản sao lưu đám mây cho dữ liệu lượt quay của bạn. Tên người dùng và địa chỉ email của bạn chỉ được hiển thị trong giao diện cài đặt và không được chia sẻ với bên thứ ba.",
     "cloud_text2": "Khác với lưu trữ cục bộ, khi sử dụng tính năng này, dữ liệu lượt quay của bạn được lưu trữ bảo mật trong cơ sở dữ liệu đám mây của chúng tôi (Firebase). Bạn có thể đăng xuất khỏi tài khoản của mình bất kỳ lúc nào thông qua mục Cài đặt.",
     "close": "Đóng",
-    "cloud_text3": "Với việc tích hợp Hồ sơ và Bảng xếp hạng Goyfield, chúng tôi lưu trữ tên hiển thị hồ sơ, ID hình đại diện WebP, UID trò chơi liên kết và bản ghi vượt ải sự kiện khủng hoảng của bạn. Tải lên hình ảnh tùy chỉnh bị giới hạn 10 lần mỗi tháng và được quét để bảo vệ người dùng khác khỏi nội dung không phù hợp. Trong trường hợp vi phạm chính sách, một cảnh cáo sẽ được ghi lại và hình ảnh chỉ được lưu trong bộ nhớ cache cục bộ của trình duyệt."
+    "cloud_text3": "Với việc tích hợp Hồ sơ và Bảng xếp hạng Goyfield, chúng tôi lưu trữ tên hiển thị hồ sơ, ID hình đại diện WebP, UID trò chơi liên kết và bản ghi vượt ải sự kiện khủng hoảng của bạn. Tải lên hình ảnh tùy chỉnh bị giới hạn 10 lần mỗi tháng và được quét để bảo vệ người dùng khác khỏi nội dung không phù hợp. Trong trường hợp vi phạm chính sách, một cảnh cáo sẽ được ghi lại và hình ảnh chỉ được lưu trong bộ nhớ cache cục bộ của trình duyệt.",
+    "profile_title": "Hồ sơ & Bảng xếp hạng",
+    "profile_text1": "Việc tạo và quản lý hồ sơ yêu cầu đăng nhập bằng Google. Các yêu cầu tới máy chủ của chúng tôi được xác thực bằng mã thông báo Firebase ID. Dữ liệu hồ sơ của bạn — bao gồm tên hiển thị, ID ảnh đại diện WebP, hình nền đã chọn, đặc vụ yêu thích, cài đặt quyền riêng tư (ẩn hồ sơ, bảng xếp hạng hoặc UID), dữ liệu tài khoản trò chơi đã đồng bộ (UID, đặc vụ, kỷ lục thử thách và sự kiện) và thống kê lượt quay đã liên kết — được lưu trữ trong cơ sở dữ liệu của chúng tôi.",
+    "profile_text2": "Mã thông báo trò chơi tạm thời dùng để đồng bộ tài khoản chỉ được gửi đến máy chủ để lấy dữ liệu từ API chính thức của trò chơi và không được lưu trên máy chủ (mã đã lưu chỉ nằm trong localStorage của trình duyệt). Tên hồ sơ được kiểm tra ngôn từ không phù hợp và ảnh đại diện tùy chỉnh tải lên (tối đa 30 lần/tháng) được quét tự động để phát hiện nội dung không phù hợp (NSFW).",
+    "profile_text3": "Bạn cũng có thể đính kèm liên kết video YouTube vào các kỷ lục thử thách và sự kiện của mình. Các liên kết video này được lưu trong cơ sở dữ liệu để hiển thị trên hồ sơ và bảng xếp hạng, và bạn có thể cập nhật, xóa chúng hoặc hủy liên kết tài khoản trò chơi bất kỳ lúc nào."
   },
   "maintenance_title": "Bảo trì",
   "maintenance_desc": "Hiện tại đang có công tác kỹ thuật để cập nhật trang web. Vui lòng quay lại sau một chút!",
@@ -94,6 +98,7 @@
       "lucky2575": "Thắng 25:75",
       "luckyTitle": "May mắn",
       "lucky6": "May mắn",
+      "lucky6RateUp": "May mắn Rate-Up",
       "lucky5": "May mắn",
       "luckyTopPercent": "Top {n}%",
       "luckyLowPercent": "Top dưới {n}%",
@@ -106,6 +111,8 @@
         "wonDesc": "Tỷ lệ thắng càng cao và thắng 50:50 càng nhiều thì càng tốt",
         "luck": "May mắn",
         "luckDesc": "Số lần quay trung bình để ra vàng (pity) càng thấp càng tốt",
+        "luckRateUp": "May mắn Rate-Up",
+        "luckRateUpDesc": "Số lượt quay trung bình cho mỗi 6{star} rate-up càng thấp càng tốt",
         "basedOn": "Dựa trên {n} người chơi"
       }
     },

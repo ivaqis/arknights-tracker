@@ -69,14 +69,16 @@ export class PullProfileSearcher {
         const weaponRerun = await this._database.userBannerStats.getBannerTypeStats(profileId, DbBannerType.WEAPON_RERUN);
 
         const all = PullProfileSearcher.sumBannerTypeStats(beginner, standard, special, joint, rerun, weaponStandard, weaponSpecial, weaponRerun);
+        const eventRateUp = PullProfileSearcher.sumBannerTypeStats(special, rerun, weaponStandard, weaponSpecial, weaponRerun);
+        const rateUpCount = (s: { total6: number; total5050: number; won5050: number }) => Math.max(0, s.total6 - s.total5050 + s.won5050);
 
-        const allStats = await this.getEventBannerTypeStats(null, all.unfreePulls + all.freePulls, all.total5050, all.won5050, all.total6, all.total5);
-        const specialStats = await this.getEventBannerTypeStats(DbBannerType.CHAR_SPECIAL, special.unfreePulls + special.freePulls, special.total5050, special.won5050, special.total6, special.total5);
-        const jointStats = await this.getEventBannerTypeStats(DbBannerType.CHAR_JOINT, joint.unfreePulls + joint.freePulls, joint.total5050, joint.won5050, joint.total6, joint.total5);
-        const rerunStats = await this.getEventBannerTypeStats(DbBannerType.CHAR_RERUN, rerun.unfreePulls + rerun.freePulls, rerun.total5050, rerun.won5050, rerun.total6, rerun.total5);
-        const weaponSpecialStats = await this.getEventBannerTypeStats(DbBannerType.WEAPON_SPECIAL, weaponSpecial.unfreePulls, weaponSpecial.total5050, weaponSpecial.won5050, weaponSpecial.total6, weaponSpecial.total5);
-        const weaponStandardStats = await this.getEventBannerTypeStats(DbBannerType.WEAPON_STANDARD, weaponStandard.unfreePulls, weaponStandard.total5050, weaponStandard.won5050, weaponStandard.total6, weaponStandard.total5);
-        const weaponRerunStats = await this.getEventBannerTypeStats(DbBannerType.WEAPON_RERUN, weaponRerun.unfreePulls, weaponRerun.total5050, weaponRerun.won5050, weaponRerun.total6, weaponRerun.total5);
+        const allStats = await this.getEventBannerTypeStats(null, all.unfreePulls + all.freePulls, all.total5050, all.won5050, all.total6, all.total5, false, eventRateUp.unfreePulls + eventRateUp.freePulls, rateUpCount(eventRateUp));
+        const specialStats = await this.getEventBannerTypeStats(DbBannerType.CHAR_SPECIAL, special.unfreePulls + special.freePulls, special.total5050, special.won5050, special.total6, special.total5, false, special.unfreePulls + special.freePulls, rateUpCount(special));
+        const jointStats = await this.getEventBannerTypeStats(DbBannerType.CHAR_JOINT, joint.unfreePulls + joint.freePulls, joint.total5050, joint.won5050, joint.total6, joint.total5, false, 0, 0);
+        const rerunStats = await this.getEventBannerTypeStats(DbBannerType.CHAR_RERUN, rerun.unfreePulls + rerun.freePulls, rerun.total5050, rerun.won5050, rerun.total6, rerun.total5, false, rerun.unfreePulls + rerun.freePulls, rateUpCount(rerun));
+        const weaponSpecialStats = await this.getEventBannerTypeStats(DbBannerType.WEAPON_SPECIAL, weaponSpecial.unfreePulls, weaponSpecial.total5050, weaponSpecial.won5050, weaponSpecial.total6, weaponSpecial.total5, false, weaponSpecial.unfreePulls, rateUpCount(weaponSpecial));
+        const weaponStandardStats = await this.getEventBannerTypeStats(DbBannerType.WEAPON_STANDARD, weaponStandard.unfreePulls, weaponStandard.total5050, weaponStandard.won5050, weaponStandard.total6, weaponStandard.total5, false, weaponStandard.unfreePulls, rateUpCount(weaponStandard));
+        const weaponRerunStats = await this.getEventBannerTypeStats(DbBannerType.WEAPON_RERUN, weaponRerun.unfreePulls, weaponRerun.total5050, weaponRerun.won5050, weaponRerun.total6, weaponRerun.total5, false, weaponRerun.unfreePulls, rateUpCount(weaponRerun));
 
         const beginnerStats = await this.getBannerTypeStats(DbBannerType.CHAR_BEGINNER, beginner.unfreePulls, beginner.total6, beginner.total5);
         const standardStats = await this.getBannerTypeStats(DbBannerType.CHAR_STANDARD, standard.unfreePulls, standard.total6, standard.total5);
@@ -144,15 +146,32 @@ export class PullProfileSearcher {
                                          won5050: number,
                                          total6: number,
                                          total5: number,
-                                         countMe: boolean = false
+                                         countMe: boolean = false,
+                                         rateUpPulls?: number,
+                                         rateUp6?: number
     ): Promise<EventBannerTypeStatEntity | null> {
         if (totalPulls === 0) {
             return null;
         }
 
         const winRate5050 = total5050 > 0 ? won5050 / total5050 : null;
+        const effectiveRateUpPulls = rateUpPulls !== undefined
+            ? rateUpPulls
+            : (bannerType !== null && bannerType !== DbBannerType.CHAR_JOINT ? totalPulls : 0);
+        const effectiveRateUp6 = rateUp6 !== undefined
+            ? rateUp6
+            : (bannerType !== null && bannerType !== DbBannerType.CHAR_JOINT ? Math.max(0, total6 - total5050 + won5050) : 0);
 
-        const ratingStats = await this._database.userBannerStats.getRatingStats(bannerType, totalPulls, total6, total5, total5050, won5050);
+        const ratingStats = await this._database.userBannerStats.getRatingStats(
+            bannerType,
+            totalPulls,
+            total6,
+            total5,
+            total5050,
+            won5050,
+            effectiveRateUpPulls,
+            effectiveRateUp6
+        );
 
         let allUsers = ratingStats.totalUsers;
         if (countMe) {
@@ -164,10 +183,18 @@ export class PullProfileSearcher {
             all5050users++;
         }
 
+        let allRateUpUsers = ratingStats.totalRateUpUsers;
+        if (countMe && effectiveRateUpPulls > 0) {
+            allRateUpUsers++;
+        }
+
         const pullsRating = PullProfileSearcher.getRating(allUsers, ratingStats.gteTotalPulls, ratingStats.lteTotalPulls);
         const luck6Rating = PullProfileSearcher.getRating(allUsers, ratingStats.gteLuck6Ratio, ratingStats.lteLuck6Ratio);
         const luck5Rating = PullProfileSearcher.getRating(allUsers, ratingStats.gteLuck5Ratio, ratingStats.lteLuck5Ratio);
         const win5050Rating = PullProfileSearcher.getRating(all5050users, ratingStats.gteWin5050Ratio, ratingStats.lteWin5050Ratio);
+        const luck6RateUpRating = allRateUpUsers > 0
+            ? PullProfileSearcher.getRating(allRateUpUsers, ratingStats.gteLuck6RateUpRatio, ratingStats.lteLuck6RateUpRatio)
+            : null;
 
         return {
             totalPulls: {
@@ -179,6 +206,12 @@ export class PullProfileSearcher {
                 : {
                     avg: totalPulls / total6,
                     rating: luck6Rating
+                },
+            luck6RateUp: (effectiveRateUpPulls === 0 || effectiveRateUp6 === 0 || !luck6RateUpRating)
+                ? null
+                : {
+                    avg: effectiveRateUpPulls / effectiveRateUp6,
+                    rating: luck6RateUpRating
                 },
             luck5: total5 === 0
                 ? null

@@ -17,7 +17,11 @@
     "cloud_text1": "Goyfield.moe tarjoaa mahdollisuuden yhdistää Google-tilisi luodaksesi pilvivarmuuskopioita vetotiedoistasi. Käyttäjätunnuksesi ja sähköpostiosoitteesi näkyvät ainoastaan asetusliittymässä, eikä niitä jaeta kolmansille osapuolille.",
     "cloud_text2": "Toisin kuin paikallinen tallennus, tätä ominaisuutta käytettäessä vetotietosi tallennetaan turvallisesti pilvitietokantaamme (Firebase). Voit kirjautua ulos tililtäsi milloin tahansa Asetusten kautta.",
     "close": "Sulje",
-    "cloud_text3": "Goyfield-profiilien ja tulostaulukoiden integroinnin myötä tallennamme profiilisi näyttönimen, WebP-avatarin tunnuksen, liitetyt peli-UID:t ja kriisitapahtumien läpäisyennätykset. Mukautettujen kuvien lataus on rajoitettu 10 kuukaudessa ja ne skannataan muiden käyttäjien suojelemiseksi sopimattomalta sisällöltä. Käytäntörikkomuksen sattuessa kirjataan varoitus ja kuva tallennetaan vain selaimesi paikalliseen välimuistiin."
+    "cloud_text3": "Goyfield-profiilien ja tulostaulukoiden integroinnin myötä tallennamme profiilisi näyttönimen, WebP-avatarin tunnuksen, liitetyt peli-UID:t ja kriisitapahtumien läpäisyennätykset. Mukautettujen kuvien lataus on rajoitettu 10 kuukaudessa ja ne skannataan muiden käyttäjien suojelemiseksi sopimattomalta sisällöltä. Käytäntörikkomuksen sattuessa kirjataan varoitus ja kuva tallennetaan vain selaimesi paikalliseen välimuistiin.",
+    "profile_title": "Profiilit ja tulostaulut",
+    "profile_text1": "Profiilin luominen ja hallinta edellyttää Google-kirjautumista. Palvelimellemme lähetettävät pyynnöt todennetaan Firebase ID -tunnuksella. Profiilitietosi — kuten näyttönimi, WebP-avatarin tunnus, valittu tausta, suosikkioperaattorit, yksityisyysasetukset (profiilin, tulostaulujen tai UID:n piilottaminen), synkronoidut pelitilin tiedot (UID, operaattorit, haaste- ja tapahtumaennätykset) sekä linkitetyt vetotilastot — tallennetaan tietokantaamme.",
+    "profile_text2": "Tilin synkronointiin käytettävät väliaikaiset pelitunnukset lähetetään palvelimelle vain tietojen hakemiseksi pelin virallisesta API:sta, eikä niitä tallenneta palvelimellemme (tallennetut tunnukset säilyvät vain selaimesi localStorage-muistissa). Profiilinimet tarkistetaan sopimattoman kielenkäytön varalta, ja ladatut omat avatarit (enintään 30 kuukaudessa) skannataan automaattisesti sopimattoman (NSFW) sisällön varalta.",
+    "profile_text3": "Voit myös liittää YouTube-videolinkkejä haaste- ja tapahtumaennätyksiisi. Videolinkit tallennetaan tietokantaamme näytettäväksi profiilissasi ja tulostauluissa, ja voit muokata tai poistaa niitä — sekä poistaa pelitilien linkityksen — milloin tahansa."
   },
   "maintenance_title": "Huolto",
   "maintenance_desc": "Sivuston päivitystä varten tehdään parhaillaan teknisiä huoltotöitä. Tarkista tilanne hetken kuluttua uudelleen!",
@@ -61,6 +65,7 @@
       "lucky2575": "Voitettu 25:75",
       "luckyTitle": "Onni",
       "lucky6": "Onni",
+      "lucky6RateUp": "Rate-up-onni",
       "lucky5": "Onni",
       "luckyTopPercent": "Parhaat {n}%",
       "luckyLowPercent": "Alimmat {n}%",
@@ -73,6 +78,8 @@
         "wonDesc": "Korkeampi voittoprosentti ja enemmän 50:50-voittoja on parempi",
         "luck": "Onni",
         "luckDesc": "Mitä alhaisempi keskimääräinen pity on, sitä parempi",
+        "luckRateUp": "Rate-up-onni",
+        "luckRateUpDesc": "Pienempi vetojen keskiarvo per rate-up 6{star} on parempi",
         "basedOn": "Perustuu {n} pelaajaan"
       }
     },

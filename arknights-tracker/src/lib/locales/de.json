@@ -50,7 +50,11 @@
     "cloud_text1": "Goyfield.moe bietet die Möglichkeit, Ihr Google-Konto zu verknüpfen, um Cloud-Backups Ihrer Pull-Daten zu erstellen. Ihr Benutzername und Ihre E-Mail-Adresse werden nur in den Einstellungen angezeigt und nicht an Dritte weitergegeben.",
     "cloud_text2": "Im Gegensatz zum lokalen Speicher werden Ihre Pull-Daten bei Verwendung dieser Funktion sicher in unserer Cloud-Datenbank (Firebase) gespeichert. Sie können sich jederzeit über die Einstellungen von Ihrem Konto abmelden.",
     "close": "Schließen",
-    "cloud_text3": "Mit der Integration von Goyfield-Profilen und Bestenlisten speichern wir deinen Profilanzeigenamen, deine WebP-Avatar-ID, verknüpfte Spiel-UIDs und Abschlussaufzeichnungen von Krisenereignissen. Benutzerdefinierte Bild-Uploads sind auf 10 pro Monat begrenzt und werden gescannt, um andere Benutzer vor unangemessenen Inhalten zu schützen. Bei einem Richtlinienverstoß wird eine Verwarnung erfasst und das Bild wird nur im lokalen Cache deines Browsers gespeichert."
+    "cloud_text3": "Mit der Integration von Goyfield-Profilen und Bestenlisten speichern wir deinen Profilanzeigenamen, deine WebP-Avatar-ID, verknüpfte Spiel-UIDs und Abschlussaufzeichnungen von Krisenereignissen. Benutzerdefinierte Bild-Uploads sind auf 10 pro Monat begrenzt und werden gescannt, um andere Benutzer vor unangemessenen Inhalten zu schützen. Bei einem Richtlinienverstoß wird eine Verwarnung erfasst und das Bild wird nur im lokalen Cache deines Browsers gespeichert.",
+    "profile_title": "Profile & Bestenlisten",
+    "profile_text1": "Für das Erstellen und Verwalten eines Profils ist die Anmeldung mit Google erforderlich. Anfragen an unseren Server werden über ein Firebase-ID-Token authentifiziert. Deine Profildaten — einschließlich Anzeigename, WebP-Avatar-ID, gewähltem Hintergrund, Lieblingsoperatoren, Datenschutzeinstellungen (Ausblenden von Profil, Bestenlisten-Einträgen oder UID), synchronisierten Spielkontodaten (UID, Operatoren, Herausforderungs- und Event-Rekorde) sowie verknüpfter Ziehungsstatistik — werden in unserer Datenbank gespeichert.",
+    "profile_text2": "Temporäre Spiel-Tokens für die Kontosynchronisierung werden ausschließlich zum Abrufen der Daten über die offizielle Spiel-API an den Server gesendet und dort nicht gespeichert (gespeicherte Tokens verbleiben nur im localStorage deines Browsers). Profilnamen werden auf unangemessene Sprache geprüft, und hochgeladene eigene Avatare (bis zu 30 pro Monat) werden automatisch auf unangemessene (NSFW-)Inhalte überprüft.",
+    "profile_text3": "Du kannst zudem YouTube-Videolinks an deine Herausforderungs- und Event-Rekorde anhängen. Diese Videolinks werden in unserer Datenbank gespeichert, um sie in deinem Profil und in den Bestenlisten anzuzeigen, und du kannst sie — ebenso wie verknüpfte Spielkonten — jederzeit aktualisieren oder löschen."
   },
   "sidebar": {
     "home": "Home",
@@ -94,6 +98,7 @@
       "lucky2575": "25:75 Gewonnen",
       "luckyTitle": "Glück",
       "lucky6": "Glück",
+      "lucky6RateUp": "Rate-Up-Glück",
       "lucky5": "Glück",
       "luckyTopPercent": "Top {n}%",
       "luckyLowPercent": "Untere {n}%",
@@ -106,6 +111,8 @@
         "wonDesc": "Eine höhere Gewinnrate und mehr gewonnene 50:50-Ziehungen sind besser",
         "luck": "Glück",
         "luckDesc": "Ein niedrigerer Durchschnitt bis zum Pity ist besser",
+        "luckRateUp": "Rate-Up-Glück",
+        "luckRateUpDesc": "Weniger durchschnittliche Ziehungen pro Rate-Up 6{star} sind besser",
         "basedOn": "Basierend auf {n} Spielern"
       }
     },
