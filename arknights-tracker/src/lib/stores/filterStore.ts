@@ -9,6 +9,7 @@ import { FilterSelectorMany } from "$lib/classes/filters/FilterSelectorMany";
 import { GroupedFilterSelector } from "$lib/classes/filters/GroupedFilterSelector";
 import { GroupedFilterSelectorMany } from "$lib/classes/filters/GroupedFilterSelectorMany";
 import { EquipableItemConditionType } from "$lib/classes/gameData/items/equipable/EquipableItemConditionType";
+import type { IItem } from "$lib/classes/gameData/items/IItem";
 import { ItemGroup } from "$lib/classes/gameData/items/ItemGroup";
 import { ItemMaterial } from "$lib/classes/gameData/items/ItemMaterial";
 import { ItemType } from "$lib/classes/gameData/items/ItemType";
@@ -659,32 +660,22 @@ export function getDefaultAllItemsSortParams(): AllItemsSortParams {
         sortFieldOrder: [
             "rarity",
             "version",
-            "itemGroups",
             "localeName"
         ],
         sortFieldParams: {
             rarity: [6, 5, 4, 3, 2, 1],
             version: [...allItemVersions],
-            itemGroups: [
-                ItemGroup.USABLE,
-                ItemGroup.PRODUCT,
-                ItemGroup.FACILITY,
-                ItemGroup.NATURE,
-                ItemGroup.GATHERABLE,
-                ItemGroup.DEVICE,
-                ItemGroup.NURTURANCE,
-                ItemGroup.OTHER
-            ],
             localeName: LocaleOrder.A_Z
         }
     };
 }
 
-export function getAllItemsFilters(itemVersionMap: Map<string, string>): AllItemsFilters {
+export function getAllItemsFilters(
+    getItemType: (item: IItem) => string
+): AllItemsFilters {
     return {
         rarity: new FilterSelector(get(allItemsSortParams).sortFieldParams.rarity, item => item.rarity),
-        version: new FilterSelector(get(allItemsSortParams).sortFieldParams.version, item => itemVersionMap.get(item.gameId) ?? allItemVersions[allItemVersions.length - 1]),
-        itemGroups: new FilterSelector(get(allItemsSortParams).sortFieldParams.itemGroups, item => item.groupId)
+        type: new FilterSelector([], getItemType)
     };
 }
 

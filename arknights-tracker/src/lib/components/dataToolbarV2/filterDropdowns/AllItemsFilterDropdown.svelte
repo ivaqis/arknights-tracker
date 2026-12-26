@@ -37,32 +37,14 @@
 
         <GroupTitle
             asButton={true}
-            onClick={() => filters.version.toggleAll()}
+            onClick={() => filters.type.toggleAll()}
         >
-            {$t("systemNames.version")}
+            {$t("sort.type")}
         </GroupTitle>
 
         <ParamSelector
-            selector={filters.version}
+            selector={filters.type}
             paramBox={TextParamBox}
-            getLocaleFn={(param) => `v${param}`}
-        />
-
-    </div>
-
-    <div class="flex flex-col items-start gap-2">
-
-        <GroupTitle
-            asButton={true}
-            onClick={() => filters.itemGroups.toggleAll()}
-        >
-            {$t("sort.itemGroup")}
-        </GroupTitle>
-
-        <ParamSelector
-            selector={filters.itemGroups}
-            paramBox={TextParamBox}
-            getLocaleFn={(param) => $t(`sort.itemGroups.${param}`)}
         />
 
     </div>

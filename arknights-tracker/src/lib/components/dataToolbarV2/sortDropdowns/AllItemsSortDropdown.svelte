@@ -18,8 +18,6 @@
                 return $t("sort.rarity");
             case "version":
                 return $t("systemNames.version");
-            case "itemGroups":
-                return $t("sort.itemGroup");
             case "localeName":
                 return $t("sort.localeNameTitle");
         }
@@ -54,14 +52,6 @@
                 paramBox={TextParamBox}
                 getLocaleFunc={(version) => `v${version}`}
                 bind:paramList={sortParams.sortFieldParams.version}
-            />
-
-        {:else if openedSortField === "itemGroups"}
-
-            <DraggableParamList
-                paramBox={TextParamBox}
-                getLocaleFunc={(group) => $t(`sort.itemGroups.${group}`)}
-                bind:paramList={sortParams.sortFieldParams.itemGroups}
             />
 
         {:else if openedSortField === "localeName"}

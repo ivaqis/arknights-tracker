@@ -62,7 +62,8 @@
         });
     }
 
-    const allItemsFilters: AllItemsFilters = getAllItemsFilters(itemVersionMap);
+    const itemTypeResolver: { fn: (item: IItem) => string } = { fn: () => "" };
+    const allItemsFilters: AllItemsFilters = getAllItemsFilters(item => itemTypeResolver.fn(item));
 </script>
 
 <script lang="ts">
@@ -144,8 +145,7 @@
     const fallbackVersion = allItemVersions[allItemVersions.length - 1] ?? "1.0";
 
     const rarityFilter = allItemsFilters.rarity;
-    const versionFilter = allItemsFilters.version;
-    const groupFilter = allItemsFilters.itemGroups;
+    const itemTypeFilter = allItemsFilters.type;
 
     const nameFilter: ISearchFilter<IItem> = new SearchFilter(item => $t(item.i18nKey));
     const idFilter: ISearchFilter<IItem> = new SearchFilter(item => item.gameId);
@@ -161,8 +161,7 @@
     const filterChain: IReactiveFilterChain<IItem> = new ReactiveFilterChain()
         .and(searchChain)
         .and(rarityFilter)
-        .and(versionFilter)
-        .and(groupFilter);
+        .and(itemTypeFilter);
 
     $: {
         searchChain.beginManual();
@@ -178,15 +177,22 @@
         filterChain.beginManual();
 
         rarityFilter.paramList = $allItemsSortParams.sortFieldParams.rarity;
-        versionFilter.paramList = $allItemsSortParams.sortFieldParams.version;
-        groupFilter.paramList = $allItemsSortParams.sortFieldParams.itemGroups;
 
         filterChain.endManual();
     }
 
+    $: {
+        const locale = normalizeLocale($currentLocale);
+        const localeData = itemsLocaleData;
+        itemTypeResolver.fn = (item: IItem) => getItemCategory(item, localeData);
+        const types = Array.from(
+            new Set(allItemsList.map(item => getItemCategory(item, localeData)))
+        ).sort((a, b) => a.localeCompare(b, locale));
+        itemTypeFilter.paramList = types;
+    }
+
     const rarityComparator: IFieldValueComparator<IItem, Rarity> = new FieldValueComparator(item => item.rarity);
     const versionComparator: IFieldValueComparator<IItem, string> = new FieldValueComparator(item => itemVersionMap.get(item.gameId) ?? fallbackVersion);
-    const groupComparator: IFieldValueComparator<IItem, ItemGroup> = new FieldValueComparator(item => item.groupId);
     const nameComparator: ILocaleComparator<IItem> = new LocaleComparator(item => $t(item.i18nKey), normalizeLocale($currentLocale));
 
     const comparatorChain = new ReactiveNamedComparatorChain<IItem, AllItemsSortField>(getComparator);
@@ -197,7 +203,6 @@
         comparatorChain.setOrderAliased($allItemsSortParams.sortFieldOrder);
         rarityComparator.setValueOrder($allItemsSortParams.sortFieldParams.rarity);
         versionComparator.setValueOrder($allItemsSortParams.sortFieldParams.version);
-        groupComparator.setValueOrder($allItemsSortParams.sortFieldParams.itemGroups);
         nameComparator.order = $allItemsSortParams.sortFieldParams.localeName;
 
         comparatorChain.endManual();
@@ -211,8 +216,6 @@
                 return rarityComparator;
             case "version":
                 return versionComparator;
-            case "itemGroups":
-                return groupComparator;
             case "localeName":
                 return nameComparator;
         }
@@ -247,8 +250,7 @@
         filterChain.beginManual();
 
         rarityFilter.clear();
-        versionFilter.clear();
-        groupFilter.clear();
+        itemTypeFilter.clear();
 
         filterChain.endManual();
     }
@@ -286,17 +288,19 @@
     let isFilterActive = false;
 
     $: isFilterActive = !$rarityFilter.isEmpty
-        || !$versionFilter.isEmpty
-        || !$groupFilter.isEmpty;
+        || !$itemTypeFilter.isEmpty;
 
     const groupOptions: readonly AllItemsGroupOption[] = [
         "inherit_sort",
         "type",
         "rarity",
         "version",
-        "itemGroups",
         "localeName"
     ];
+
+    $: if (!groupOptions.includes($allItemsGroupOption)) {
+        $allItemsGroupOption = "type";
+    }
 
     function getGroupOptionTitle(option: AllItemsGroupOption): string {
         switch (option) {
@@ -304,8 +308,6 @@
                 return $t("sort.type");
             case "version":
                 return $t("systemNames.version");
-            case "itemGroups":
-                return $t("sort.itemGroup");
             case "localeName":
                 return $t("sort.localeNameTitle");
             default:
@@ -317,19 +319,19 @@
 
     $: if ($allItemsGroupOption === "inherit_sort") {
         groupField = $allItemsSortParams.sortFieldOrder[0];
-    } else {
+    } else if (groupOptions.includes($allItemsGroupOption)) {
         groupField = $allItemsGroupOption;
+    } else {
+        groupField = "type";
     }
 
     const groupRarityComparator: IFieldValueComparator<NamedGroupEntry<IItem, Rarity>, Rarity> = new FieldValueComparator(entry => entry.key);
     const groupVersionComparator: IFieldValueComparator<NamedGroupEntry<IItem, string>, string> = new FieldValueComparator(entry => entry.key);
-    const groupGroupComparator: IFieldValueComparator<NamedGroupEntry<IItem, ItemGroup>, ItemGroup> = new FieldValueComparator(entry => entry.key);
     const groupNameComparator: ILocaleComparator<NamedGroupEntry<IItem, string>> = new LocaleComparator(entry => entry.key, normalizeLocale($currentLocale));
 
     $: {
         groupRarityComparator.setValueOrder($allItemsSortParams.sortFieldParams.rarity);
         groupVersionComparator.setValueOrder($allItemsSortParams.sortFieldParams.version);
-        groupGroupComparator.setValueOrder($allItemsSortParams.sortFieldParams.itemGroups);
         groupNameComparator.order = $allItemsSortParams.sortFieldParams.localeName;
     }
 
@@ -356,8 +358,6 @@
                 return groupPreservingOrderAndName(items, item => item.rarity, key => String(key));
             case "version":
                 return groupPreservingOrderAndName(items, item => itemVersionMap.get(item.gameId) ?? fallbackVersion, key => `v${key}`);
-            case "itemGroups":
-                return groupPreservingOrderAndName(items, item => item.groupId, key => $t(`sort.itemGroups.${key}`));
             case "localeName":
                 return groupPreservingOrderAndName(items, item => ($t(item.i18nKey).at(0) ?? "#").toUpperCase(), key => key);
         }
@@ -380,9 +380,6 @@
             case "version":
                 return groupPreservingOrderAndName(items, item => itemVersionMap.get(item.gameId) ?? fallbackVersion, key => `v${key}`)
                     .sort((a, b) => $groupVersionComparator.compare(a, b) * reverseMultiplier);
-            case "itemGroups":
-                return groupPreservingOrderAndName(items, item => item.groupId, key => $t(`sort.itemGroups.${key}`))
-                    .sort((a, b) => $groupGroupComparator.compare(a, b) * reverseMultiplier);
             case "localeName":
                 return groupPreservingOrderAndName(items, item => ($t(item.i18nKey).at(0) ?? "#").toUpperCase(), key => key)
                     .sort((a, b) => $groupNameComparator.compare(a, b) * reverseMultiplier);

@@ -1,17 +1,15 @@
 import type { LocaleOrder } from "$lib/classes/comparators/LocaleOrder";
 import type { IFilterSelector } from "$lib/classes/filters/IFilterSelector";
 import type { IItem } from "$lib/classes/gameData/items/IItem";
-import type { ItemGroup } from "$lib/classes/gameData/items/ItemGroup";
 import type { Rarity } from "$lib/classes/Rarity";
 
-export type AllItemsSortField = "rarity" | "version" | "itemGroups" | "localeName";
+export type AllItemsSortField = "rarity" | "version" | "localeName";
 
-export type AllItemsFilterGroup = "rarity" | "version" | "itemGroups";
+export type AllItemsFilterGroup = "rarity" | "version";
 
 export interface AllItemsSortParamMap {
     rarity: Rarity[];
     version: string[];
-    itemGroups: ItemGroup[];
     localeName: LocaleOrder;
 }
 
@@ -22,8 +20,7 @@ export interface AllItemsSortParams {
 
 export interface AllItemsFilters {
     rarity: IFilterSelector<IItem, Rarity>;
-    version: IFilterSelector<IItem, string>;
-    itemGroups: IFilterSelector<IItem, ItemGroup>;
+    type: IFilterSelector<IItem, string>;
 }
 
 export type AllItemsGroupField = AllItemsSortField | "type";
