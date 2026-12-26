@@ -1,4 +1,6 @@
+import { get } from "svelte/store";
 import { normalizeLocale } from "$lib/stores/locale";
+import { timeFormat, type TimeFormat } from "$lib/stores/settings";
 
 type DateInput = string | number | Date | null;
 
@@ -6,6 +8,7 @@ export interface DateFormatConfig extends Intl.DateTimeFormatOptions {
     locale?: string;
     serverId?: string;
     showServerTime?: boolean;
+    timeFormat?: TimeFormat;
 }
 
 export function getServerTimeZone(serverId: string = "3"): string {
@@ -93,12 +96,20 @@ export function formatDate(
     }
     if (Number.isNaN(d.getTime())) return "";
     const loc = normalizeLocale(merged.locale);
-    const { locale: _, serverId, showServerTime, ...intlOptions } = merged;
+    const { locale: _, serverId, showServerTime, timeFormat: explicitTimeFormat, ...intlOptions } = merged;
     const finalOptions: Intl.DateTimeFormatOptions = {
         month: "short",
         day: "numeric",
         ...intlOptions
     };
+    if (finalOptions.hour !== undefined && finalOptions.hour12 === undefined && finalOptions.hourCycle === undefined) {
+        const fmt = explicitTimeFormat ?? get(timeFormat);
+        if (fmt === "24") {
+            finalOptions.hourCycle = "h23";
+        } else if (fmt === "12") {
+            finalOptions.hourCycle = "h12";
+        }
+    }
     if (showServerTime) {
         finalOptions.timeZone = getServerTimeZone(serverId);
     }

@@ -631,6 +631,10 @@
     "preferredSkillMode": "Ensisijainen näyttötila taistelutaidoille",
     "preferredSkillModeList": "Luettelo",
     "preferredSkillModeTable": "Taulukko",
+    "timeFormat": "Aikamuoto",
+    "timeFormatAuto": "Automaattinen (kielen mukaan)",
+    "timeFormat24": "24 tunnin (20:00)",
+    "timeFormat12": "12 tunnin (08:00 PM)",
     "splitEquipmentView": "Näytä varusteiden, aseiden ja vihollisten tiedot jaetulla näytöllä",
     "cache": {
       "title": "Välimuisti",

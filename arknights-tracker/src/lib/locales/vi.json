@@ -951,6 +951,10 @@
     "preferredSkillMode": "Chế độ hiển thị ưa thích cho kỹ năng chiến đấu",
     "preferredSkillModeList": "Danh sách",
     "preferredSkillModeTable": "Bảng",
+    "timeFormat": "Định dạng giờ",
+    "timeFormatAuto": "Tự động (theo ngôn ngữ)",
+    "timeFormat24": "24 giờ (20:00)",
+    "timeFormat12": "12 giờ (08:00 PM)",
     "splitEquipmentView": "Hiển thị chi tiết trang bị, vũ khí và kẻ địch trên màn hình chia nhỏ",
     "cache": {
       "title": "Bộ nhớ đệm",

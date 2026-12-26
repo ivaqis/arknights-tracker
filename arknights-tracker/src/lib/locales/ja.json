@@ -912,6 +912,10 @@
     "toggleCtrlForZoom": "Ctrlキーを押したままズーム",
     "preferredSkillModeList": "リスト",
     "preferredSkillModeTable": "テーブル",
+    "timeFormat": "時刻形式",
+    "timeFormatAuto": "自動（言語に合わせる）",
+    "timeFormat24": "24時間制 (20:00)",
+    "timeFormat12": "12時間制 (08:00 PM)",
     "splitEquipmentView": "装備・武器・敵の詳細を分割画面で表示する",
     "cache": {
       "title": "キャッシュ",

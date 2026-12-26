@@ -631,6 +631,10 @@
     "preferredSkillMode": "وضع العرض المفضل لمهارات القتال",
     "preferredSkillModeList": "قائمة",
     "preferredSkillModeTable": "جدول",
+    "timeFormat": "تنسيق الوقت",
+    "timeFormatAuto": "تلقائي (حسب اللغة)",
+    "timeFormat24": "24 ساعة (20:00)",
+    "timeFormat12": "12 ساعة (08:00 PM)",
     "splitEquipmentView": "عرض تفاصيل العتاد والأسلحة والأعداء على الشاشة المقسمة",
     "cache": {
       "title": "ذاكرة التخزين المؤقت",

@@ -912,6 +912,10 @@
     "preferredSkillMode": "Mode d'affichage préféré pour les compétences de combat",
     "preferredSkillModeList": "Liste",
     "preferredSkillModeTable": "Tableau",
+    "timeFormat": "Format de l'heure",
+    "timeFormatAuto": "Automatique (selon la langue)",
+    "timeFormat24": "24 heures (20:00)",
+    "timeFormat12": "12 heures (08:00 PM)",
     "splitEquipmentView": "Afficher les détails de l'équipement, des armes et des ennemis sur l'écran partagé",
     "cache": {
       "title": "Cache",

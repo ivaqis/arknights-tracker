@@ -912,6 +912,10 @@
     "toggleCtrlForZoom": "กด Ctrl ค้างไว้เพื่อซูม",
     "preferredSkillModeList": "รายการ",
     "preferredSkillModeTable": "ตาราง",
+    "timeFormat": "รูปแบบเวลา",
+    "timeFormatAuto": "อัตโนมัติ (ตามภาษา)",
+    "timeFormat24": "24 ชั่วโมง (20:00)",
+    "timeFormat12": "12 ชั่วโมง (08:00 PM)",
     "splitEquipmentView": "แสดงรายละเอียดอุปกรณ์ อาวุธ และศัตรูบนหน้าจอแยก",
     "cache": {
       "title": "แคช",

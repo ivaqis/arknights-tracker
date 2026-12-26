@@ -951,6 +951,10 @@
     "preferredSkillMode": "戰鬥技能的首選顯示模式",
     "preferredSkillModeList": "列表",
     "preferredSkillModeTable": "表格",
+    "timeFormat": "時間格式",
+    "timeFormatAuto": "自動（依語言）",
+    "timeFormat24": "24小時制 (20:00)",
+    "timeFormat12": "12小時制 (08:00 PM)",
     "splitEquipmentView": "在分割畫面上顯示裝備、武器與敵人詳情",
     "cache": {
       "title": "快取",

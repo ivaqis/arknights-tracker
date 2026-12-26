@@ -631,6 +631,10 @@
     "preferredSkillMode": "Жауынгерлік дағдыларды көрсетудің қалаулы режимі",
     "preferredSkillModeList": "Тізім",
     "preferredSkillModeTable": "Кесте",
+    "timeFormat": "Уақыт форматы",
+    "timeFormatAuto": "Авто (тіл бойынша)",
+    "timeFormat24": "24 сағаттық (20:00)",
+    "timeFormat12": "12 сағаттық (08:00 PM)",
     "splitEquipmentView": "Жабдық, қару және жау мәліметтерін экранның екінші бөлігінде көрсету",
     "cache": {
       "title": "Кэш",

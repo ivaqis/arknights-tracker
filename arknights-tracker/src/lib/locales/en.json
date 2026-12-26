@@ -1088,6 +1088,10 @@
     "preferredSkillMode": "Preferred display mode for combat skills",
     "preferredSkillModeList": "List",
     "preferredSkillModeTable": "Table",
+    "timeFormat": "Time format",
+    "timeFormatAuto": "Auto (by language)",
+    "timeFormat24": "24-hour (20:00)",
+    "timeFormat12": "12-hour (08:00 PM)",
     "cache": {
       "title": "Cache",
       "desc": "Cache details and clearing",

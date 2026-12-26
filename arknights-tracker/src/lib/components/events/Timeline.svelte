@@ -314,6 +314,73 @@
     $: currentTimeX = getPositionX(now, selectedTimezone);
     $: currentTimeData = formatCurrentTime(now, selectedTimezone);
 
+    $: versionMarkers = (() => {
+        const _tz = selectedTimezone;
+        const _offset = serverOffset;
+        const isAsia = currentServerId === "2";
+        const VERSION_LINE_OFFSET_MS = 2.5 * 60 * 60 * 1000;
+        const vMap = new Map<string, Date>();
+
+        for (const b of banners) {
+            if (
+                !b.version ||
+                b.id === "standard_01" ||
+                b.id === "new_player_01" ||
+                b.id.startsWith("weaponbox_constant_")
+            ) {
+                continue;
+            }
+            const startStr = isAsia && b.startTimeAsia ? b.startTimeAsia : b.startTime;
+            const parsed = parseServerDate(startStr);
+            if (!parsed) continue;
+            const prev = vMap.get(String(b.version));
+            if (!prev || parsed.getTime() < prev.getTime()) {
+                vMap.set(String(b.version), parsed);
+            }
+        }
+
+        const sorted = Array.from(vMap.entries()).sort(
+            (a, b) => a[1].getTime() - b[1].getTime(),
+        );
+
+        const latestVersion = sorted[sorted.length - 1]?.[0];
+        if (latestVersion) {
+            const passEvent = rawEvents.find(
+                (e) =>
+                    String(e.version) === latestVersion &&
+                    String(e.type || "").toLowerCase() === "protopass",
+            );
+            const endStr = passEvent
+                ? isAsia && passEvent.endTimeAsia
+                    ? passEvent.endTimeAsia
+                    : passEvent.endTime
+                : null;
+            const passEnd = parseServerDate(endStr);
+            if (passEnd) {
+                const nextVersion =
+                    latestVersion === "1.7"
+                        ? "2.0"
+                        : (() => {
+                              const [maj, min] = latestVersion.split(".").map(Number);
+                              return Number.isFinite(maj) && Number.isFinite(min)
+                                  ? `${maj}.${min + 1}`
+                                  : null;
+                          })();
+                if (nextVersion && !vMap.has(nextVersion)) {
+                    const maintMs = (isAsia ? 7 : 5) * 60 * 60 * 1000;
+                    sorted.push([nextVersion, new Date(passEnd.getTime() + maintMs)]);
+                }
+            }
+        }
+
+        return sorted
+            .map(([version, date]) => ({
+                version,
+                x: getPositionX(new Date(date.getTime() - VERSION_LINE_OFFSET_MS), _tz),
+            }))
+            .filter((v) => v.x >= 0 && v.x <= totalWidth);
+    })();
+
     function formatCurrentTime(date: Date, timezoneKey: string) {
         let adjustedDate = date;
 
@@ -661,7 +728,7 @@
                 class="overflow-hidden flex flex-col relative"
             >
                 <div class="relative" style="width: {totalWidth}px">
-                    <div class="flex h-10 border-b border-gray-600/30 dark:border-line-dim">
+                    <div class="flex h-10 border-b border-gray-600/30 dark:border-line-dim relative">
                         {#each months as month}
                             <div
                                 class="flex items-center border-l border-gray-600/50 dark:border-line-dim first:border-0 relative"
@@ -676,9 +743,28 @@
                                 </span>
                             </div>
                         {/each}
+
+                        {#each versionMarkers as vm}
+                            <div
+                                class="absolute top-0 bottom-0 z-[26] pointer-events-none flex items-center -translate-x-1/2"
+                                style="left: {vm.x}px;"
+                            >
+                                <span
+                                    class="text-[11px] font-bold text-gray-200 dark:text-gray-300 leading-none px-1.5 py-0.5 rounded bg-[#323A42] dark:bg-[#2C2C2C] border border-white/15 whitespace-nowrap shadow-sm"
+                                >
+                                    {vm.version}
+                                </span>
+                            </div>
+                        {/each}
                     </div>
+                    {#each versionMarkers as vm}
+                        <div
+                            class="absolute top-5 bottom-0 w-px bg-gray-400/50 dark:bg-white/25 z-[25] pointer-events-none -translate-x-1/2"
+                            style="left: {vm.x}px;"
+                        ></div>
+                    {/each}
                     <div
-                        class="absolute top-0 left-0 h-10 z-20 flex items-center pointer-events-none"
+                        class="absolute top-0 left-0 h-10 z-30 flex items-center pointer-events-none"
                     >
                         <div
                             class="relative pointer-events-auto"
@@ -697,7 +783,7 @@
                         </div>
                     </div>
 
-                    <div class="flex h-8 text-gray-400 text-xs">
+                    <div class="relative z-20 flex h-8 text-gray-400 text-xs">
                         {#each days as day}
                             <div
                                 class="relative flex-shrink-0"
@@ -738,6 +824,13 @@
                     ></div>
                 {/each}
             </div>
+
+            {#each versionMarkers as vm}
+                <div
+                    class="absolute top-5 bottom-0 w-px bg-gray-400/50 dark:bg-white/25 z-[25] pointer-events-none -translate-x-1/2"
+                    style="left: {vm.x}px;"
+                ></div>
+            {/each}
 
             <div
                 class="absolute top-0 bottom-0 w-[4px] bg-[#FACC15] z-30 mt-1 pointer-events-none transform -translate-x-1/2"

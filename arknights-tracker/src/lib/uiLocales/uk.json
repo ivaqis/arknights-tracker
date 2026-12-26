@@ -631,6 +631,10 @@
     "preferredSkillMode": "Бажаний режим відображення бойових навичок",
     "preferredSkillModeList": "Список",
     "preferredSkillModeTable": "Таблиця",
+    "timeFormat": "Формат часу",
+    "timeFormatAuto": "Авто (за мовою)",
+    "timeFormat24": "24-годинний (20:00)",
+    "timeFormat12": "12-годинний (08:00 PM)",
     "splitEquipmentView": "Відображати деталі спорядження, зброї та ворогів на другій частині екрана",
     "cache": {
       "title": "Кеш",

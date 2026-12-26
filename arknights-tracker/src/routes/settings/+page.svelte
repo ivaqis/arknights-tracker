@@ -16,7 +16,7 @@
     import { addNotification } from "$lib/stores/notifications";
     import { manualPotentials } from "$lib/stores/potentials";
     import { pullData } from "$lib/stores/pulls";
-    import { disableDarkening, preferredSkillMode, splitEquipmentView } from "$lib/stores/settings";
+    import { disableDarkening, preferredSkillMode, splitEquipmentView, timeFormat, type TimeFormat } from "$lib/stores/settings";
     import { isDarkMode, isOledMode } from "$lib/stores/theme";
     import { weaponEssences } from "$lib/stores/weaponEssences";
     import { onDestroy, onMount } from "svelte";
@@ -101,6 +101,16 @@
         { value: "list", label: $t("settings.preferredSkillModeList") },
         { value: "table", label: $t("settings.preferredSkillModeTable") }
     ];
+
+    $: timeFormatOptions = [
+        { value: "auto", label: $t("settings.timeFormatAuto") },
+        { value: "24", label: $t("settings.timeFormat24") },
+        { value: "12", label: $t("settings.timeFormat12") }
+    ];
+
+    function handleTimeFormatChange(e: CustomEvent<TimeFormat>) {
+        timeFormat.set(e.detail);
+    }
 
     let showServerTime = false;
     let isInitialized = false;
@@ -1017,6 +1027,20 @@
                     options={skillModeOptions}
                     value={$preferredSkillMode}
                     on:change={handleSkillModeChange}
+                    variant="black"
+                />
+            </div>
+        </div>
+
+        <div class="mt-4 flex flex-col items-start gap-2">
+            <span class="text-sm font-bold text-primary">
+                {$t("settings.timeFormat")}
+            </span>
+            <div class="w-80">
+                <Select
+                    options={timeFormatOptions}
+                    value={$timeFormat}
+                    on:change={handleTimeFormatChange}
                     variant="black"
                 />
             </div>

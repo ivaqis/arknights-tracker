@@ -951,6 +951,10 @@
     "preferredSkillMode": "战斗技能的首选显示模式",
     "preferredSkillModeList": "列表",
     "preferredSkillModeTable": "表格",
+    "timeFormat": "时间格式",
+    "timeFormatAuto": "自动（跟随语言）",
+    "timeFormat24": "24小时制 (20:00)",
+    "timeFormat12": "12小时制 (08:00 PM)",
     "splitEquipmentView": "在分屏上显示装备、武器和敌人详情",
     "cache": {
       "title": "缓存",

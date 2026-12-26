@@ -912,6 +912,10 @@
     "toggleCtrlForZoom": "Ctrl을 누른 상태로 확대/축소",
     "preferredSkillModeList": "목록",
     "preferredSkillModeTable": "표",
+    "timeFormat": "시간 형식",
+    "timeFormatAuto": "자동 (언어 기준)",
+    "timeFormat24": "24시간제 (20:00)",
+    "timeFormat12": "12시간제 (08:00 PM)",
     "splitEquipmentView": "분할 화면에 장비, 무기 및 적 세부 정보 표시",
     "cache": {
       "title": "캐시",

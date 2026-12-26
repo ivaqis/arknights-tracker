@@ -912,6 +912,10 @@
     "toggleCtrlForZoom": "Segure Ctrl para dar zoom",
     "preferredSkillModeList": "Lista",
     "preferredSkillModeTable": "Tabela",
+    "timeFormat": "Formato de hora",
+    "timeFormatAuto": "Automático (por idioma)",
+    "timeFormat24": "24 horas (20:00)",
+    "timeFormat12": "12 horas (08:00 PM)",
     "splitEquipmentView": "Mostrar detalhes de equipamentos, armas e inimigos na tela dividida",
     "cache": {
       "title": "Cache",

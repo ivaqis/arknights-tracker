@@ -1092,6 +1092,10 @@
     "preferredSkillMode": "Предпочитаемый режим отображения боевых навыков",
     "preferredSkillModeList": "Список",
     "preferredSkillModeTable": "Таблица",
+    "timeFormat": "Формат времени",
+    "timeFormatAuto": "Авто (по языку)",
+    "timeFormat24": "24-часовой (20:00)",
+    "timeFormat12": "12-часовой (08:00 PM)",
     "cache": {
       "title": "Кэш",
       "desc": "Детализация кэша и его очистка",

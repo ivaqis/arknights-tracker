@@ -631,6 +631,10 @@
     "preferredSkillMode": "საბრძოლო უნარების ჩვენების სასურველი რეჟიმი",
     "preferredSkillModeList": "სია",
     "preferredSkillModeTable": "ცხრილი",
+    "timeFormat": "დროის ფორმატი",
+    "timeFormatAuto": "ავტომატური (ენის მიხედვით)",
+    "timeFormat24": "24-საათიანი (20:00)",
+    "timeFormat12": "12-საათიანი (08:00 PM)",
     "splitEquipmentView": "აღჭურვილობის, იარაღისა და მტრების დეტალების გაყოფილ ეკრანზე ჩვენება",
     "cache": {
       "title": "ქეში",
