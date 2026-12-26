@@ -331,6 +331,7 @@ export const enemies: Record<string, EnemyData> = {
     "maxResilience": 65,
     "zeroPoiseSuperArmor": 20,
     "attackValueAgainstTower": 10,
+    "breakingAttackedAtbObtain": 35,
     "variants": [
       {
         "id": "eny_0007_mimicw_activityspecial_01",
@@ -983,7 +984,8 @@ export const enemies: Record<string, EnemyData> = {
     "initialSuperArmor": 20,
     "maxResilience": 65,
     "zeroPoiseSuperArmor": 20,
-    "attackValueAgainstTower": 10
+    "attackValueAgainstTower": 10,
+    "breakingAttackedAtbObtain": 35
   },
   "eny_0007_mimicw_endrpg_elite": {
     "id": "eny_0007_mimicw_endrpg_elite",
@@ -1005,7 +1007,8 @@ export const enemies: Record<string, EnemyData> = {
     "initialSuperArmor": 20,
     "maxResilience": 65,
     "zeroPoiseSuperArmor": 20,
-    "attackValueAgainstTower": 10
+    "attackValueAgainstTower": 10,
+    "breakingAttackedAtbObtain": 35
   },
   "eny_0018_lbtough": {
     "id": "eny_0018_lbtough",
@@ -1337,6 +1340,10 @@ export const enemies: Record<string, EnemyData> = {
     "maxResilience": 65,
     "zeroPoiseSuperArmor": 30,
     "attackValueAgainstTower": 20,
+    "breakingAttackedAtbObtain": 50,
+    "poiseKnotPctList": [
+      0.5
+    ],
     "variants": [
       {
         "id": "eny_0018_lbtough_001",
@@ -4174,7 +4181,11 @@ export const enemies: Record<string, EnemyData> = {
     "initialSuperArmor": 30,
     "maxResilience": 65,
     "zeroPoiseSuperArmor": 30,
-    "attackValueAgainstTower": 20
+    "attackValueAgainstTower": 20,
+    "breakingAttackedAtbObtain": 50,
+    "poiseKnotPctList": [
+      0.5
+    ]
   },
   "eny_0018_lbtough_endrpg_elite": {
     "id": "eny_0018_lbtough_endrpg_elite",
@@ -4196,7 +4207,11 @@ export const enemies: Record<string, EnemyData> = {
     "initialSuperArmor": 30,
     "maxResilience": 65,
     "zeroPoiseSuperArmor": 30,
-    "attackValueAgainstTower": 20
+    "attackValueAgainstTower": 20,
+    "breakingAttackedAtbObtain": 50,
+    "poiseKnotPctList": [
+      0.5
+    ]
   },
   "eny_0018_lbtough_tower013": {
     "id": "eny_0018_lbtough_tower013",
@@ -4521,7 +4536,8 @@ export const enemies: Record<string, EnemyData> = {
     "initialSuperArmor": 30,
     "maxResilience": 65,
     "zeroPoiseSuperArmor": 30,
-    "attackValueAgainstTower": 20
+    "attackValueAgainstTower": 20,
+    "breakingAttackedAtbObtain": 50
   },
   "eny_0018_lbtough_train02": {
     "id": "eny_0018_lbtough_train02",
@@ -4846,7 +4862,12 @@ export const enemies: Record<string, EnemyData> = {
     "initialSuperArmor": 30,
     "maxResilience": 65,
     "zeroPoiseSuperArmor": 30,
-    "attackValueAgainstTower": 20
+    "attackValueAgainstTower": 20,
+    "breakingAttackedAtbObtain": 50,
+    "poiseKnotPctList": [
+      0.33000001311302185,
+      0.6600000262260437
+    ]
   },
   "eny_0021_agmelee": {
     "id": "eny_0021_agmelee",
@@ -5182,6 +5203,7 @@ export const enemies: Record<string, EnemyData> = {
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
     "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 25,
     "variants": [
       {
         "id": "eny_0021_agmelee_agdisk",
@@ -7093,7 +7115,8 @@ export const enemies: Record<string, EnemyData> = {
     "pushedBackCoefficient": 1,
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
-    "resilienceRecoverInterval": 1
+    "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 25
   },
   "eny_0021_agmelee_prolog2": {
     "id": "eny_0021_agmelee_prolog2",
@@ -7422,7 +7445,8 @@ export const enemies: Record<string, EnemyData> = {
     "pushedBackCoefficient": 1,
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
-    "resilienceRecoverInterval": 1
+    "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 25
   },
   "eny_0023_aghornb": {
     "id": "eny_0023_aghornb",
@@ -7755,6 +7779,7 @@ export const enemies: Record<string, EnemyData> = {
     "zeroPoiseSuperArmor": 20,
     "attackValueAgainstTower": 20,
     "pushedBackCoefficient": 0.30000001192092896,
+    "breakingAttackedAtbObtain": 35,
     "variants": [
       {
         "id": "eny_0023_aghornb_001",
@@ -9681,7 +9706,8 @@ export const enemies: Record<string, EnemyData> = {
     "maxResilience": 65,
     "zeroPoiseSuperArmor": 20,
     "attackValueAgainstTower": 20,
-    "pushedBackCoefficient": 0.30000001192092896
+    "pushedBackCoefficient": 0.30000001192092896,
+    "breakingAttackedAtbObtain": 35
   },
   "eny_0025_agrange": {
     "id": "eny_0025_agrange",
@@ -10015,6 +10041,7 @@ export const enemies: Record<string, EnemyData> = {
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
     "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 25,
     "variants": [
       {
         "id": "eny_0025_agrange_agdisk",
@@ -10697,7 +10724,8 @@ export const enemies: Record<string, EnemyData> = {
     "pushedBackCoefficient": 1,
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
-    "resilienceRecoverInterval": 1
+    "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 25
   },
   "eny_0027_agscorp": {
     "id": "eny_0027_agscorp",
@@ -11030,6 +11058,7 @@ export const enemies: Record<string, EnemyData> = {
     "zeroPoiseSuperArmor": 20,
     "attackValueAgainstTower": 20,
     "pushedBackCoefficient": 0.30000001192092896,
+    "breakingAttackedAtbObtain": 35,
     "variants": [
       {
         "id": "eny_0027_agscorp_agtrinit",
@@ -12311,7 +12340,8 @@ export const enemies: Record<string, EnemyData> = {
     "maxResilience": 65,
     "zeroPoiseSuperArmor": 20,
     "attackValueAgainstTower": 20,
-    "pushedBackCoefficient": 0.30000001192092896
+    "pushedBackCoefficient": 0.30000001192092896,
+    "breakingAttackedAtbObtain": 35
   },
   "eny_0029_lbmob": {
     "id": "eny_0029_lbmob",
@@ -12647,6 +12677,7 @@ export const enemies: Record<string, EnemyData> = {
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
     "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 25,
     "variants": [
       {
         "id": "eny_0029_lbmob_bomb",
@@ -13008,7 +13039,8 @@ export const enemies: Record<string, EnemyData> = {
     "pushedBackCoefficient": 1,
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
-    "resilienceRecoverInterval": 1
+    "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 25
   },
   "eny_0033_lbhunt": {
     "id": "eny_0033_lbhunt",
@@ -13342,6 +13374,7 @@ export const enemies: Record<string, EnemyData> = {
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
     "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 25,
     "variants": [
       {
         "id": "eny_0033_lbhunt_bomb",
@@ -13709,7 +13742,8 @@ export const enemies: Record<string, EnemyData> = {
     "pushedBackCoefficient": 1,
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
-    "resilienceRecoverInterval": 1
+    "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 25
   },
   "eny_0039_agcanno": {
     "id": "eny_0039_agcanno",
@@ -14038,6 +14072,10 @@ export const enemies: Record<string, EnemyData> = {
     "maxResilience": 65,
     "zeroPoiseSuperArmor": 30,
     "attackValueAgainstTower": 20,
+    "breakingAttackedAtbObtain": 50,
+    "poiseKnotPctList": [
+      0.5
+    ],
     "variants": [
       {
         "id": "eny_0039_agcanno_dung01",
@@ -14375,6 +14413,10 @@ export const enemies: Record<string, EnemyData> = {
     "initialSuperArmor": 30,
     "maxResilience": 65,
     "zeroPoiseSuperArmor": 30,
+    "breakingAttackedAtbObtain": 100,
+    "poiseKnotPctList": [
+      0.5
+    ],
     "variants": [
       {
         "id": "eny_0045_agtrinit_dung_coin",
@@ -15330,7 +15372,8 @@ export const enemies: Record<string, EnemyData> = {
     "EtherDamageTakenScalar": 1,
     "initialSuperArmor": 30,
     "maxResilience": 65,
-    "zeroPoiseSuperArmor": 30
+    "zeroPoiseSuperArmor": 30,
+    "breakingAttackedAtbObtain": 100
   },
   "eny_0046_lbshamman": {
     "id": "eny_0046_lbshamman",
@@ -15663,6 +15706,7 @@ export const enemies: Record<string, EnemyData> = {
     "zeroPoiseSuperArmor": 20,
     "attackValueAgainstTower": 20,
     "pushedBackCoefficient": 0.30000001192092896,
+    "breakingAttackedAtbObtain": 35,
     "variants": [
       {
         "id": "eny_0046_lbshamman_bomb",
@@ -17279,7 +17323,8 @@ export const enemies: Record<string, EnemyData> = {
     "maxResilience": 65,
     "zeroPoiseSuperArmor": 20,
     "attackValueAgainstTower": 20,
-    "pushedBackCoefficient": 0.30000001192092896
+    "pushedBackCoefficient": 0.30000001192092896,
+    "breakingAttackedAtbObtain": 35
   },
   "eny_0047_firebat": {
     "id": "eny_0047_firebat",
@@ -17612,6 +17657,7 @@ export const enemies: Record<string, EnemyData> = {
     "zeroPoiseSuperArmor": 20,
     "attackValueAgainstTower": 20,
     "pushedBackCoefficient": 0.30000001192092896,
+    "breakingAttackedAtbObtain": 35,
     "variants": [
       {
         "id": "eny_0047_firebat_dungeon",
@@ -18581,7 +18627,8 @@ export const enemies: Record<string, EnemyData> = {
     "maxResilience": 65,
     "zeroPoiseSuperArmor": 20,
     "attackValueAgainstTower": 20,
-    "pushedBackCoefficient": 0.30000001192092896
+    "pushedBackCoefficient": 0.30000001192092896,
+    "breakingAttackedAtbObtain": 35
   },
   "eny_0048_hvybow": {
     "id": "eny_0048_hvybow",
@@ -18914,6 +18961,10 @@ export const enemies: Record<string, EnemyData> = {
     "zeroPoiseSuperArmor": 30,
     "attackValueAgainstTower": 20,
     "pushedBackCoefficient": 0.30000001192092896,
+    "breakingAttackedAtbObtain": 50,
+    "poiseKnotPctList": [
+      0.5
+    ],
     "variants": [
       {
         "id": "eny_0048_hvybow_bomb",
@@ -20206,6 +20257,7 @@ export const enemies: Record<string, EnemyData> = {
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
     "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 25,
     "variants": [
       {
         "id": "eny_0049_rogue_dungeon",
@@ -20546,6 +20598,7 @@ export const enemies: Record<string, EnemyData> = {
     "maxResilience": 65,
     "attackValueAgainstTower": 10,
     "pushedBackCoefficient": 1,
+    "breakingAttackedAtbObtain": 25,
     "variants": [
       {
         "id": "eny_0050_hound_bomb",
@@ -20911,6 +20964,10 @@ export const enemies: Record<string, EnemyData> = {
     "initialSuperArmor": 30,
     "maxResilience": 65,
     "zeroPoiseSuperArmor": 30,
+    "breakingAttackedAtbObtain": 100,
+    "poiseKnotPctList": [
+      0.5
+    ],
     "variants": [
       {
         "id": "eny_0051_rodin_dummy",
@@ -21553,7 +21610,12 @@ export const enemies: Record<string, EnemyData> = {
     "EtherDamageTakenScalar": 1,
     "initialSuperArmor": 30,
     "maxResilience": 65,
-    "zeroPoiseSuperArmor": 30
+    "zeroPoiseSuperArmor": 30,
+    "breakingAttackedAtbObtain": 100,
+    "poiseKnotPctList": [
+      0.33000001311302185,
+      0.6600000262260437
+    ]
   },
   "eny_0053_hsmob": {
     "id": "eny_0053_hsmob",
@@ -21889,6 +21951,7 @@ export const enemies: Record<string, EnemyData> = {
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
     "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 25,
     "variants": [
       {
         "id": "eny_0053_hsmob_chrdg",
@@ -21929,7 +21992,8 @@ export const enemies: Record<string, EnemyData> = {
     "pushedBackCoefficient": 1,
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
-    "resilienceRecoverInterval": 1
+    "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 25
   },
   "eny_0054_hsmino": {
     "id": "eny_0054_hsmino",
@@ -22261,6 +22325,10 @@ export const enemies: Record<string, EnemyData> = {
     "maxResilience": 65,
     "zeroPoiseSuperArmor": 30,
     "attackValueAgainstTower": 20,
+    "breakingAttackedAtbObtain": 50,
+    "poiseKnotPctList": [
+      0.5
+    ],
     "variants": [
       {
         "id": "eny_0054_hsmino_chrdg",
@@ -23544,7 +23612,8 @@ export const enemies: Record<string, EnemyData> = {
     "initialSuperArmor": 30,
     "maxResilience": 65,
     "zeroPoiseSuperArmor": 30,
-    "attackValueAgainstTower": 20
+    "attackValueAgainstTower": 20,
+    "breakingAttackedAtbObtain": 50
   },
   "eny_0054_hsmino_hdg007": {
     "id": "eny_0054_hsmino_hdg007",
@@ -23869,7 +23938,11 @@ export const enemies: Record<string, EnemyData> = {
     "initialSuperArmor": 30,
     "maxResilience": 65,
     "zeroPoiseSuperArmor": 30,
-    "attackValueAgainstTower": 20
+    "attackValueAgainstTower": 20,
+    "breakingAttackedAtbObtain": 50,
+    "poiseKnotPctList": [
+      0.5
+    ]
   },
   "eny_0054_hsmino_tower013": {
     "id": "eny_0054_hsmino_tower013",
@@ -24194,7 +24267,8 @@ export const enemies: Record<string, EnemyData> = {
     "initialSuperArmor": 30,
     "maxResilience": 65,
     "zeroPoiseSuperArmor": 30,
-    "attackValueAgainstTower": 20
+    "attackValueAgainstTower": 20,
+    "breakingAttackedAtbObtain": 50
   },
   "eny_0055_hscrane": {
     "id": "eny_0055_hscrane",
@@ -24532,6 +24606,7 @@ export const enemies: Record<string, EnemyData> = {
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
     "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 35,
     "variants": [
       {
         "id": "eny_0055_hscrane_clone",
@@ -25510,7 +25585,8 @@ export const enemies: Record<string, EnemyData> = {
     "pushedBackCoefficient": 1,
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
-    "resilienceRecoverInterval": 1
+    "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 35
   },
   "eny_0057_dog": {
     "id": "eny_0057_dog",
@@ -25839,7 +25915,8 @@ export const enemies: Record<string, EnemyData> = {
     "EtherDamageTakenScalar": 1,
     "maxResilience": 65,
     "attackValueAgainstTower": 5,
-    "pushedBackCoefficient": 1
+    "pushedBackCoefficient": 1,
+    "breakingAttackedAtbObtain": 25
   },
   "eny_0058_agdisk": {
     "id": "eny_0058_agdisk",
@@ -26171,6 +26248,10 @@ export const enemies: Record<string, EnemyData> = {
     "maxResilience": 65,
     "zeroPoiseSuperArmor": 30,
     "attackValueAgainstTower": 20,
+    "breakingAttackedAtbObtain": 50,
+    "poiseKnotPctList": [
+      0.5
+    ],
     "variants": [
       {
         "id": "eny_0058_agdisk_dungeon",
@@ -26820,7 +26901,11 @@ export const enemies: Record<string, EnemyData> = {
     "initialSuperArmor": 30,
     "maxResilience": 65,
     "zeroPoiseSuperArmor": 30,
-    "attackValueAgainstTower": 20
+    "attackValueAgainstTower": 20,
+    "breakingAttackedAtbObtain": 50,
+    "poiseKnotPctList": [
+      0.5
+    ]
   },
   "eny_0059_erhound": {
     "id": "eny_0059_erhound",
@@ -27151,6 +27236,7 @@ export const enemies: Record<string, EnemyData> = {
     "maxResilience": 65,
     "attackValueAgainstTower": 10,
     "pushedBackCoefficient": 1,
+    "breakingAttackedAtbObtain": 25,
     "variants": [
       {
         "id": "eny_0059_erhound_dungeon",
@@ -27492,6 +27578,7 @@ export const enemies: Record<string, EnemyData> = {
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
     "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 25,
     "variants": [
       {
         "id": "eny_0060_lbmad_dungeon",
@@ -27824,7 +27911,8 @@ export const enemies: Record<string, EnemyData> = {
     "EtherDamageTakenScalar": 1,
     "initialSuperArmor": 30,
     "maxResilience": 65,
-    "zeroPoiseSuperArmor": 30
+    "zeroPoiseSuperArmor": 30,
+    "breakingAttackedAtbObtain": 100
   },
   "eny_0062_paletent": {
     "id": "eny_0062_paletent",
@@ -28151,6 +28239,7 @@ export const enemies: Record<string, EnemyData> = {
     "initialSuperArmor": 30,
     "maxResilience": 65,
     "zeroPoiseSuperArmor": 30,
+    "breakingAttackedAtbObtain": 100,
     "variants": [
       {
         "id": "eny_0062_paletent_melee",
@@ -28496,6 +28585,7 @@ export const enemies: Record<string, EnemyData> = {
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
     "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 25,
     "variants": [
       {
         "id": "eny_0063_agmelee2_001",
@@ -28839,6 +28929,7 @@ export const enemies: Record<string, EnemyData> = {
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
     "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 25,
     "variants": [
       {
         "id": "eny_0064_agrange2_001",
@@ -29489,7 +29580,8 @@ export const enemies: Record<string, EnemyData> = {
     "pushedBackCoefficient": 1,
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
-    "resilienceRecoverInterval": 1
+    "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 25
   },
   "eny_0066_lbhunt2": {
     "id": "eny_0066_lbhunt2",
@@ -29823,6 +29915,7 @@ export const enemies: Record<string, EnemyData> = {
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
     "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 25,
     "variants": [
       {
         "id": "eny_0066_lbhunt2_hdg005",
@@ -30464,7 +30557,8 @@ export const enemies: Record<string, EnemyData> = {
     "EtherDamageTakenScalar": 1,
     "maxResilience": 65,
     "attackValueAgainstTower": 10,
-    "pushedBackCoefficient": 1
+    "pushedBackCoefficient": 1,
+    "breakingAttackedAtbObtain": 25
   },
   "eny_0068_lbtough2": {
     "id": "eny_0068_lbtough2",
@@ -30796,6 +30890,10 @@ export const enemies: Record<string, EnemyData> = {
     "maxResilience": 65,
     "zeroPoiseSuperArmor": 30,
     "attackValueAgainstTower": 20,
+    "breakingAttackedAtbObtain": 50,
+    "poiseKnotPctList": [
+      0.5
+    ],
     "variants": [
       {
         "id": "eny_0068_lbtough2_wolfgd_dg01",
@@ -31137,7 +31235,8 @@ export const enemies: Record<string, EnemyData> = {
     "maxResilience": 65,
     "zeroPoiseSuperArmor": 30,
     "attackValueAgainstTower": 20,
-    "pushedBackCoefficient": 0.30000001192092896
+    "pushedBackCoefficient": 0.30000001192092896,
+    "breakingAttackedAtbObtain": 35
   },
   "eny_0070_agscorp2": {
     "id": "eny_0070_agscorp2",
@@ -31470,6 +31569,7 @@ export const enemies: Record<string, EnemyData> = {
     "zeroPoiseSuperArmor": 30,
     "attackValueAgainstTower": 20,
     "pushedBackCoefficient": 0.30000001192092896,
+    "breakingAttackedAtbObtain": 35,
     "variants": [
       {
         "id": "eny_0070_agscorp2_hard",
@@ -31502,7 +31602,8 @@ export const enemies: Record<string, EnemyData> = {
     "maxResilience": 65,
     "zeroPoiseSuperArmor": 30,
     "attackValueAgainstTower": 20,
-    "pushedBackCoefficient": 0.30000001192092896
+    "pushedBackCoefficient": 0.30000001192092896,
+    "breakingAttackedAtbObtain": 35
   },
   "eny_0071_sandb": {
     "id": "eny_0071_sandb",
@@ -31835,6 +31936,10 @@ export const enemies: Record<string, EnemyData> = {
     "zeroPoiseSuperArmor": 30,
     "attackValueAgainstTower": 20,
     "pushedBackCoefficient": 0.30000001192092896,
+    "breakingAttackedAtbObtain": 50,
+    "poiseKnotPctList": [
+      0.5
+    ],
     "variants": [
       {
         "id": "eny_0071_sandb_NoAssault",
@@ -31875,7 +31980,11 @@ export const enemies: Record<string, EnemyData> = {
     "maxResilience": 65,
     "zeroPoiseSuperArmor": 30,
     "attackValueAgainstTower": 20,
-    "pushedBackCoefficient": 0.30000001192092896
+    "pushedBackCoefficient": 0.30000001192092896,
+    "breakingAttackedAtbObtain": 50,
+    "poiseKnotPctList": [
+      0.5
+    ]
   },
   "eny_0071_sandb_activityspecial_02": {
     "id": "eny_0071_sandb_activityspecial_02",
@@ -31898,7 +32007,8 @@ export const enemies: Record<string, EnemyData> = {
     "maxResilience": 65,
     "zeroPoiseSuperArmor": 30,
     "attackValueAgainstTower": 20,
-    "pushedBackCoefficient": 0.30000001192092896
+    "pushedBackCoefficient": 0.30000001192092896,
+    "breakingAttackedAtbObtain": 50
   },
   "eny_0072_slimeml": {
     "id": "eny_0072_slimeml",
@@ -32234,6 +32344,7 @@ export const enemies: Record<string, EnemyData> = {
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
     "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 25,
     "variants": [
       {
         "id": "eny_0072_slimeml_Fragile",
@@ -32277,7 +32388,8 @@ export const enemies: Record<string, EnemyData> = {
     "pushedBackCoefficient": 1,
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
-    "resilienceRecoverInterval": 1
+    "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 25
   },
   "eny_0073_slimerg": {
     "id": "eny_0073_slimerg",
@@ -32613,6 +32725,7 @@ export const enemies: Record<string, EnemyData> = {
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
     "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 25,
     "variants": [
       {
         "id": "eny_0073_slimerg_activityspecial_01",
@@ -32660,7 +32773,8 @@ export const enemies: Record<string, EnemyData> = {
     "pushedBackCoefficient": 1,
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
-    "resilienceRecoverInterval": 1
+    "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 25
   },
   "eny_0073_slimerg_activityspecial_02": {
     "id": "eny_0073_slimerg_activityspecial_02",
@@ -32683,7 +32797,8 @@ export const enemies: Record<string, EnemyData> = {
     "attackValueAgainstTower": 10,
     "superArmorWhenResilienceZero": 5,
     "pushedBackCoefficient": 1,
-    "resilienceFullRecoverTime": 3
+    "resilienceFullRecoverTime": 3,
+    "breakingAttackedAtbObtain": 25
   },
   "eny_0074_lbshield": {
     "id": "eny_0074_lbshield",
@@ -33019,6 +33134,7 @@ export const enemies: Record<string, EnemyData> = {
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
     "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 25,
     "variants": [
       {
         "id": "eny_0074_lbshield_race006",
@@ -33364,6 +33480,10 @@ export const enemies: Record<string, EnemyData> = {
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
     "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 50,
+    "poiseKnotPctList": [
+      0.5
+    ],
     "variants": [
       {
         "id": "eny_0075_lbroshan_dung_coin",
@@ -33715,6 +33835,7 @@ export const enemies: Record<string, EnemyData> = {
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
     "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 25,
     "variants": [
       {
         "id": "eny_0076_agfly_agdisk",
@@ -34370,6 +34491,10 @@ export const enemies: Record<string, EnemyData> = {
     "maxResilience": 65,
     "zeroPoiseSuperArmor": 30,
     "attackValueAgainstTower": 20,
+    "breakingAttackedAtbObtain": 50,
+    "poiseKnotPctList": [
+      0.5
+    ],
     "variants": [
       {
         "id": "eny_0077_agshield_hdg003",
@@ -34703,6 +34828,7 @@ export const enemies: Record<string, EnemyData> = {
     "initialSuperArmor": 30,
     "maxResilience": 65,
     "zeroPoiseSuperArmor": 30,
+    "breakingAttackedAtbObtain": 100,
     "variants": [
       {
         "id": "eny_0078_nefarp1_hdg035",
@@ -35036,6 +35162,7 @@ export const enemies: Record<string, EnemyData> = {
     "initialSuperArmor": 30,
     "maxResilience": 65,
     "zeroPoiseSuperArmor": 30,
+    "breakingAttackedAtbObtain": 100,
     "variants": [
       {
         "id": "eny_0079_nefarp2_hdg035",
@@ -35367,7 +35494,8 @@ export const enemies: Record<string, EnemyData> = {
     "EtherDamageTakenScalar": 1,
     "initialSuperArmor": 30,
     "maxResilience": 65,
-    "zeroPoiseSuperArmor": 30
+    "zeroPoiseSuperArmor": 30,
+    "breakingAttackedAtbObtain": 100
   },
   "eny_0081_ruanyi": {
     "id": "eny_0081_ruanyi",
@@ -35694,7 +35822,13 @@ export const enemies: Record<string, EnemyData> = {
     "EtherDamageTakenScalar": 1,
     "initialSuperArmor": 30,
     "maxResilience": 65,
-    "zeroPoiseSuperArmor": 30
+    "zeroPoiseSuperArmor": 30,
+    "breakingAttackedAtbObtain": 100,
+    "poiseKnotPctList": [
+      0.25,
+      0.5,
+      0.75
+    ]
   },
   "eny_0082_hsbear": {
     "id": "eny_0082_hsbear",
@@ -36027,6 +36161,7 @@ export const enemies: Record<string, EnemyData> = {
     "zeroPoiseSuperArmor": 30,
     "attackValueAgainstTower": 20,
     "pushedBackCoefficient": 0.30000001192092896,
+    "breakingAttackedAtbObtain": 50,
     "variants": [
       {
         "id": "eny_0082_hsbear_hdg018",
@@ -36985,7 +37120,8 @@ export const enemies: Record<string, EnemyData> = {
     "maxResilience": 65,
     "zeroPoiseSuperArmor": 30,
     "attackValueAgainstTower": 20,
-    "pushedBackCoefficient": 0.30000001192092896
+    "pushedBackCoefficient": 0.30000001192092896,
+    "breakingAttackedAtbObtain": 50
   },
   "eny_0082_hsbear_race007": {
     "id": "eny_0082_hsbear_race007",
@@ -37311,7 +37447,8 @@ export const enemies: Record<string, EnemyData> = {
     "maxResilience": 65,
     "zeroPoiseSuperArmor": 30,
     "attackValueAgainstTower": 20,
-    "pushedBackCoefficient": 0.30000001192092896
+    "pushedBackCoefficient": 0.30000001192092896,
+    "breakingAttackedAtbObtain": 50
   },
   "eny_0083_hstiger": {
     "id": "eny_0083_hstiger",
@@ -37644,6 +37781,7 @@ export const enemies: Record<string, EnemyData> = {
     "zeroPoiseSuperArmor": 30,
     "attackValueAgainstTower": 20,
     "pushedBackCoefficient": 0.30000001192092896,
+    "breakingAttackedAtbObtain": 50,
     "variants": [
       {
         "id": "eny_0083_hstiger_CapitalDefense",
@@ -37987,6 +38125,7 @@ export const enemies: Record<string, EnemyData> = {
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
     "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 25,
     "variants": [
       {
         "id": "eny_0084_hshunt_mifu",
@@ -38334,6 +38473,7 @@ export const enemies: Record<string, EnemyData> = {
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
     "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 35,
     "variants": [
       {
         "id": "eny_0085_hsrogue_hard_phantom",
@@ -38985,7 +39125,8 @@ export const enemies: Record<string, EnemyData> = {
     "pushedBackCoefficient": 1,
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
-    "resilienceRecoverInterval": 1
+    "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 35
   },
   "eny_0085_hsrogue_hard_phantom": {
     "id": "eny_0085_hsrogue_hard_phantom",
@@ -39013,7 +39154,8 @@ export const enemies: Record<string, EnemyData> = {
     "pushedBackCoefficient": 1,
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
-    "resilienceRecoverInterval": 1
+    "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 35
   },
   "eny_0086_rpsword": {
     "id": "eny_0086_rpsword",
@@ -39337,6 +39479,7 @@ export const enemies: Record<string, EnemyData> = {
     "initialSuperArmor": 30,
     "maxResilience": 65,
     "zeroPoiseSuperArmor": 30,
+    "breakingAttackedAtbObtain": 100,
     "variants": [
       {
         "id": "eny_0086_rpsword_special",
@@ -39984,6 +40127,7 @@ export const enemies: Record<string, EnemyData> = {
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
     "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 25,
     "variants": [
       {
         "id": "eny_0087_wgslime_cardefend",
@@ -40642,7 +40786,8 @@ export const enemies: Record<string, EnemyData> = {
     "pushedBackCoefficient": 1,
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
-    "resilienceRecoverInterval": 1
+    "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 25
   },
   "eny_0088_wgthorns": {
     "id": "eny_0088_wgthorns",
@@ -40976,6 +41121,7 @@ export const enemies: Record<string, EnemyData> = {
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
     "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 25,
     "variants": [
       {
         "id": "eny_0088_wgthorns_cardefend",
@@ -41631,7 +41777,8 @@ export const enemies: Record<string, EnemyData> = {
     "pushedBackCoefficient": 1,
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
-    "resilienceRecoverInterval": 1
+    "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 25
   },
   "eny_0089_wgreflec": {
     "id": "eny_0089_wgreflec",
@@ -41967,6 +42114,7 @@ export const enemies: Record<string, EnemyData> = {
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
     "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 25,
     "variants": [
       {
         "id": "eny_0089_wgreflec_cardefend",
@@ -42631,7 +42779,8 @@ export const enemies: Record<string, EnemyData> = {
     "pushedBackCoefficient": 1,
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
-    "resilienceRecoverInterval": 1
+    "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 25
   },
   "eny_0090_wgabyss": {
     "id": "eny_0090_wgabyss",
@@ -42964,6 +43113,10 @@ export const enemies: Record<string, EnemyData> = {
     "zeroPoiseSuperArmor": 30,
     "attackValueAgainstTower": 50,
     "pushedBackCoefficient": 0.30000001192092896,
+    "breakingAttackedAtbObtain": 50,
+    "poiseKnotPctList": [
+      0.5
+    ],
     "variants": [
       {
         "id": "eny_0090_wgabyss_cardefend",
@@ -43624,7 +43777,8 @@ export const enemies: Record<string, EnemyData> = {
     "maxResilience": 65,
     "zeroPoiseSuperArmor": 30,
     "attackValueAgainstTower": 50,
-    "pushedBackCoefficient": 0.30000001192092896
+    "pushedBackCoefficient": 0.30000001192092896,
+    "breakingAttackedAtbObtain": 50
   },
   "eny_0091_wgshoal": {
     "id": "eny_0091_wgshoal",
@@ -43957,6 +44111,10 @@ export const enemies: Record<string, EnemyData> = {
     "zeroPoiseSuperArmor": 30,
     "attackValueAgainstTower": 20,
     "pushedBackCoefficient": 0.30000001192092896,
+    "breakingAttackedAtbObtain": 50,
+    "poiseKnotPctList": [
+      0.5
+    ],
     "variants": [
       {
         "id": "eny_0091_wgshoal_cardefend",
@@ -44314,6 +44472,7 @@ export const enemies: Record<string, EnemyData> = {
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
     "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 25,
     "variants": [
       {
         "id": "eny_0092_slbomb_activityspecial_01",
@@ -44369,7 +44528,8 @@ export const enemies: Record<string, EnemyData> = {
     "pushedBackCoefficient": 1,
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
-    "resilienceRecoverInterval": 1
+    "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 25
   },
   "eny_0093_hshog": {
     "id": "eny_0093_hshog",
@@ -44705,6 +44865,7 @@ export const enemies: Record<string, EnemyData> = {
     "pushedBackCoefficient": 0.30000001192092896,
     "resilienceFullRecoverTime": 3,
     "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 35,
     "variants": [
       {
         "id": "eny_0093_hshog_capitaldefense",
@@ -45374,7 +45535,8 @@ export const enemies: Record<string, EnemyData> = {
     "superArmorWhenResilienceZero": 5,
     "pushedBackCoefficient": 0.30000001192092896,
     "resilienceFullRecoverTime": 3,
-    "resilienceRecoverInterval": 1
+    "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 35
   },
   "eny_0094_hsfly": {
     "id": "eny_0094_hsfly",
@@ -45708,6 +45870,7 @@ export const enemies: Record<string, EnemyData> = {
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
     "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 25,
     "variants": [
       {
         "id": "eny_0094_hsfly_capitaldefense",
@@ -46053,6 +46216,7 @@ export const enemies: Record<string, EnemyData> = {
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
     "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 25,
     "variants": [
       {
         "id": "eny_0095_ethillu_CapitalDefense",
@@ -46418,6 +46582,7 @@ export const enemies: Record<string, EnemyData> = {
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
     "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 25,
     "variants": [
       {
         "id": "eny_0096_hsmob2_race002",
@@ -46755,6 +46920,10 @@ export const enemies: Record<string, EnemyData> = {
     "maxResilience": 65,
     "zeroPoiseSuperArmor": 30,
     "attackValueAgainstTower": 20,
+    "breakingAttackedAtbObtain": 50,
+    "poiseKnotPctList": [
+      0.5
+    ],
     "variants": [
       {
         "id": "eny_0097_hsmino2_cc",
@@ -47399,6 +47568,10 @@ export const enemies: Record<string, EnemyData> = {
     "zeroPoiseSuperArmor": 30,
     "attackValueAgainstTower": 20,
     "pushedBackCoefficient": 0.30000001192092896,
+    "breakingAttackedAtbObtain": 50,
+    "poiseKnotPctList": [
+      0.5
+    ],
     "variants": [
       {
         "id": "eny_0098_sandb2_race007",
@@ -47740,7 +47913,8 @@ export const enemies: Record<string, EnemyData> = {
     "pushedBackCoefficient": 1,
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
-    "resilienceRecoverInterval": 1
+    "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 25
   },
   "eny_0100_slimerg2": {
     "id": "eny_0100_slimerg2",
@@ -48075,6 +48249,7 @@ export const enemies: Record<string, EnemyData> = {
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
     "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 25,
     "variants": [
       {
         "id": "eny_0100_slimerg2_activityspecial_02",
@@ -48413,7 +48588,8 @@ export const enemies: Record<string, EnemyData> = {
     "pushedBackCoefficient": 1,
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
-    "resilienceRecoverInterval": 1
+    "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 25
   },
   "eny_0102_hstiger2": {
     "id": "eny_0102_hstiger2",
@@ -48746,6 +48922,7 @@ export const enemies: Record<string, EnemyData> = {
     "zeroPoiseSuperArmor": 30,
     "attackValueAgainstTower": 20,
     "pushedBackCoefficient": 0.30000001192092896,
+    "breakingAttackedAtbObtain": 50,
     "variants": [
       {
         "id": "eny_0102_hstiger2_hdg021",
@@ -49388,7 +49565,8 @@ export const enemies: Record<string, EnemyData> = {
     "maxResilience": 65,
     "zeroPoiseSuperArmor": 30,
     "attackValueAgainstTower": 20,
-    "pushedBackCoefficient": 0.30000001192092896
+    "pushedBackCoefficient": 0.30000001192092896,
+    "breakingAttackedAtbObtain": 50
   },
   "eny_0103_hshunt2": {
     "id": "eny_0103_hshunt2",
@@ -49721,7 +49899,8 @@ export const enemies: Record<string, EnemyData> = {
     "pushedBackCoefficient": 1,
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
-    "resilienceRecoverInterval": 1
+    "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 25
   },
   "eny_0104_hsrogue2": {
     "id": "eny_0104_hsrogue2",
@@ -50059,6 +50238,7 @@ export const enemies: Record<string, EnemyData> = {
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
     "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 35,
     "variants": [
       {
         "id": "eny_0085_hsrogue_hard",
@@ -50715,6 +50895,7 @@ export const enemies: Record<string, EnemyData> = {
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
     "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 25,
     "variants": [
       {
         "id": "eny_0105_wgslime2_cardefend",
@@ -51369,7 +51550,8 @@ export const enemies: Record<string, EnemyData> = {
     "pushedBackCoefficient": 1,
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
-    "resilienceRecoverInterval": 1
+    "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 25
   },
   "eny_0106_wgthorns2": {
     "id": "eny_0106_wgthorns2",
@@ -51703,6 +51885,7 @@ export const enemies: Record<string, EnemyData> = {
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
     "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 25,
     "variants": [
       {
         "id": "eny_0106_wgthorns2_cardefend",
@@ -52045,6 +52228,10 @@ export const enemies: Record<string, EnemyData> = {
     "zeroPoiseSuperArmor": 30,
     "attackValueAgainstTower": 20,
     "pushedBackCoefficient": 0.30000001192092896,
+    "breakingAttackedAtbObtain": 50,
+    "poiseKnotPctList": [
+      0.5
+    ],
     "variants": [
       {
         "id": "eny_0107_wgshoal2_hdg020",
@@ -52691,7 +52878,11 @@ export const enemies: Record<string, EnemyData> = {
     "maxResilience": 65,
     "zeroPoiseSuperArmor": 30,
     "attackValueAgainstTower": 20,
-    "pushedBackCoefficient": 0.30000001192092896
+    "pushedBackCoefficient": 0.30000001192092896,
+    "breakingAttackedAtbObtain": 50,
+    "poiseKnotPctList": [
+      0.5
+    ]
   },
   "eny_0108_slbomb2": {
     "id": "eny_0108_slbomb2",
@@ -53028,6 +53219,7 @@ export const enemies: Record<string, EnemyData> = {
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
     "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 25,
     "variants": [
       {
         "id": "eny_0108_slbomb2_hdg014",
@@ -53678,7 +53870,8 @@ export const enemies: Record<string, EnemyData> = {
     "pushedBackCoefficient": 1,
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
-    "resilienceRecoverInterval": 1
+    "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 25
   },
   "eny_0108_slbomb2_hs005": {
     "id": "eny_0108_slbomb2_hs005",
@@ -53705,7 +53898,8 @@ export const enemies: Record<string, EnemyData> = {
     "pushedBackCoefficient": 1,
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
-    "resilienceRecoverInterval": 1
+    "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 25
   },
   "eny_0109_hshog2": {
     "id": "eny_0109_hshog2",
@@ -54041,6 +54235,7 @@ export const enemies: Record<string, EnemyData> = {
     "pushedBackCoefficient": 0.30000001192092896,
     "resilienceFullRecoverTime": 3,
     "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 35,
     "variants": [
       {
         "id": "eny_0109_hshog2_hdg",
@@ -54690,7 +54885,8 @@ export const enemies: Record<string, EnemyData> = {
     "superArmorWhenResilienceZero": 5,
     "pushedBackCoefficient": 0.30000001192092896,
     "resilienceFullRecoverTime": 3,
-    "resilienceRecoverInterval": 1
+    "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 35
   },
   "eny_0112_jzmonk": {
     "id": "eny_0112_jzmonk",
@@ -55026,6 +55222,7 @@ export const enemies: Record<string, EnemyData> = {
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
     "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 25,
     "variants": [
       {
         "id": "eny_0112_jzmonk_cc",
@@ -55380,6 +55577,7 @@ export const enemies: Record<string, EnemyData> = {
     "zeroPoiseSuperArmor": 30,
     "attackValueAgainstTower": 20,
     "pushedBackCoefficient": 0.30000001192092896,
+    "breakingAttackedAtbObtain": 50,
     "variants": [
       {
         "id": "eny_0113_jzogre_cc",
@@ -56342,7 +56540,8 @@ export const enemies: Record<string, EnemyData> = {
     "maxResilience": 65,
     "zeroPoiseSuperArmor": 30,
     "attackValueAgainstTower": 20,
-    "pushedBackCoefficient": 0.30000001192092896
+    "pushedBackCoefficient": 0.30000001192092896,
+    "breakingAttackedAtbObtain": 50
   },
   "eny_0114_jzmking": {
     "id": "eny_0114_jzmking",
@@ -56671,6 +56870,10 @@ export const enemies: Record<string, EnemyData> = {
     "maxResilience": 65,
     "zeroPoiseSuperArmor": 30,
     "attackValueAgainstTower": 20,
+    "breakingAttackedAtbObtain": 50,
+    "poiseKnotPctList": [
+      0.5
+    ],
     "variants": [
       {
         "id": "eny_0114_jzmking_hdg024",
@@ -57320,7 +57523,11 @@ export const enemies: Record<string, EnemyData> = {
     "initialSuperArmor": 30,
     "maxResilience": 65,
     "zeroPoiseSuperArmor": 30,
-    "attackValueAgainstTower": 20
+    "attackValueAgainstTower": 20,
+    "breakingAttackedAtbObtain": 50,
+    "poiseKnotPctList": [
+      0.5
+    ]
   },
   "eny_0115_nefarcore": {
     "id": "eny_0115_nefarcore",
@@ -57644,6 +57851,7 @@ export const enemies: Record<string, EnemyData> = {
     "initialSuperArmor": 30,
     "maxResilience": 65,
     "zeroPoiseSuperArmor": 30,
+    "breakingAttackedAtbObtain": 100,
     "variants": [
       {
         "id": "eny_0115_nefarcore_born2",
@@ -58319,6 +58527,7 @@ export const enemies: Record<string, EnemyData> = {
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
     "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 25,
     "variants": [
       {
         "id": "eny_0117_klhound_cardefend",
@@ -58692,6 +58901,7 @@ export const enemies: Record<string, EnemyData> = {
     "pushedBackCoefficient": 0.30000001192092896,
     "resilienceFullRecoverTime": 3,
     "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 35,
     "variants": [
       {
         "id": "eny_0118_klhog_cardefend",
@@ -59066,6 +59276,7 @@ export const enemies: Record<string, EnemyData> = {
     "zeroPoiseSuperArmor": 30,
     "attackValueAgainstTower": 20,
     "pushedBackCoefficient": 0.30000001192092896,
+    "breakingAttackedAtbObtain": 50,
     "variants": [
       {
         "id": "eny_0119_kltiger_hdg026",
@@ -59408,6 +59619,10 @@ export const enemies: Record<string, EnemyData> = {
     "zeroPoiseSuperArmor": 30,
     "attackValueAgainstTower": 20,
     "pushedBackCoefficient": 0.30000001192092896,
+    "breakingAttackedAtbObtain": 50,
+    "poiseKnotPctList": [
+      0.5
+    ],
     "variants": [
       {
         "id": "eny_0120_klbear_cc",
@@ -60059,7 +60274,8 @@ export const enemies: Record<string, EnemyData> = {
     "maxResilience": 65,
     "zeroPoiseSuperArmor": 30,
     "attackValueAgainstTower": 20,
-    "pushedBackCoefficient": 0.30000001192092896
+    "pushedBackCoefficient": 0.30000001192092896,
+    "breakingAttackedAtbObtain": 50
   },
   "eny_0121_klbud": {
     "id": "eny_0121_klbud",
@@ -60395,6 +60611,7 @@ export const enemies: Record<string, EnemyData> = {
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
     "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 25,
     "variants": [
       {
         "id": "eny_0121_klbud_avoidcombat",
@@ -60756,6 +60973,7 @@ export const enemies: Record<string, EnemyData> = {
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
     "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 25,
     "variants": [
       {
         "id": "eny_0122_kltdbud_e11m6",
@@ -61413,7 +61631,8 @@ export const enemies: Record<string, EnemyData> = {
     "pushedBackCoefficient": 1,
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
-    "resilienceRecoverInterval": 1
+    "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 25
   },
   "eny_0123_klcap": {
     "id": "eny_0123_klcap",
@@ -61746,6 +61965,10 @@ export const enemies: Record<string, EnemyData> = {
     "zeroPoiseSuperArmor": 30,
     "attackValueAgainstTower": 20,
     "pushedBackCoefficient": 0.30000001192092896,
+    "breakingAttackedAtbObtain": 50,
+    "poiseKnotPctList": [
+      0.5
+    ],
     "variants": [
       {
         "id": "eny_0123_klcap_avoidcombat",
@@ -62396,7 +62619,8 @@ export const enemies: Record<string, EnemyData> = {
     "maxResilience": 65,
     "zeroPoiseSuperArmor": 30,
     "attackValueAgainstTower": 20,
-    "pushedBackCoefficient": 0.30000001192092896
+    "pushedBackCoefficient": 0.30000001192092896,
+    "breakingAttackedAtbObtain": 50
   },
   "eny_0124_kltdcap": {
     "id": "eny_0124_kltdcap",
@@ -62729,6 +62953,10 @@ export const enemies: Record<string, EnemyData> = {
     "zeroPoiseSuperArmor": 30,
     "attackValueAgainstTower": 20,
     "pushedBackCoefficient": 0.30000001192092896,
+    "breakingAttackedAtbObtain": 50,
+    "poiseKnotPctList": [
+      0.5
+    ],
     "variants": [
       {
         "id": "eny_0124_kltdcap_cc",
@@ -63081,7 +63309,11 @@ export const enemies: Record<string, EnemyData> = {
     "EtherDamageTakenScalar": 1,
     "initialSuperArmor": 30,
     "maxResilience": 65,
-    "zeroPoiseSuperArmor": 30
+    "zeroPoiseSuperArmor": 30,
+    "breakingAttackedAtbObtain": 100,
+    "poiseKnotPctList": [
+      0.5
+    ]
   },
   "eny_0127_bigents": {
     "id": "eny_0127_bigents",
@@ -63410,6 +63642,10 @@ export const enemies: Record<string, EnemyData> = {
     "maxResilience": 65,
     "zeroPoiseSuperArmor": 30,
     "attackValueAgainstTower": 20,
+    "breakingAttackedAtbObtain": 50,
+    "poiseKnotPctList": [
+      0.5
+    ],
     "variants": [
       {
         "id": "eny_0127_bigents_hdg032",
@@ -64362,7 +64598,8 @@ export const enemies: Record<string, EnemyData> = {
     "initialSuperArmor": 30,
     "maxResilience": 65,
     "zeroPoiseSuperArmor": 30,
-    "attackValueAgainstTower": 20
+    "attackValueAgainstTower": 20,
+    "breakingAttackedAtbObtain": 50
   },
   "eny_0128_babyents": {
     "id": "eny_0128_babyents",
@@ -64695,6 +64932,7 @@ export const enemies: Record<string, EnemyData> = {
     "zeroPoiseSuperArmor": 20,
     "attackValueAgainstTower": 20,
     "pushedBackCoefficient": 0.30000001192092896,
+    "breakingAttackedAtbObtain": 35,
     "variants": [
       {
         "id": "eny_0128_babyents_bigspawn",
@@ -65961,7 +66199,8 @@ export const enemies: Record<string, EnemyData> = {
     "maxResilience": 65,
     "zeroPoiseSuperArmor": 20,
     "attackValueAgainstTower": 20,
-    "pushedBackCoefficient": 0.30000001192092896
+    "pushedBackCoefficient": 0.30000001192092896,
+    "breakingAttackedAtbObtain": 35
   },
   "eny_0129_slwood": {
     "id": "eny_0129_slwood",
@@ -66297,6 +66536,7 @@ export const enemies: Record<string, EnemyData> = {
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
     "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 25,
     "variants": [
       {
         "id": "eny_0129_slwood_first",
@@ -66642,6 +66882,7 @@ export const enemies: Record<string, EnemyData> = {
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
     "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 25,
     "variants": [
       {
         "id": "eny_0130_inkbiter_tower021",
@@ -66983,6 +67224,7 @@ export const enemies: Record<string, EnemyData> = {
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
     "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 25,
     "variants": [
       {
         "id": "eny_0131_inkscroll_tower021",
@@ -67324,6 +67566,7 @@ export const enemies: Record<string, EnemyData> = {
     "pushedBackCoefficient": 0.30000001192092896,
     "resilienceFullRecoverTime": 3,
     "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 35,
     "variants": [
       {
         "id": "eny_0132_inkkirin_tower021",
@@ -67661,6 +67904,10 @@ export const enemies: Record<string, EnemyData> = {
     "maxResilience": 65,
     "zeroPoiseSuperArmor": 30,
     "attackValueAgainstTower": 20,
+    "breakingAttackedAtbObtain": 50,
+    "poiseKnotPctList": [
+      0.5
+    ],
     "variants": [
       {
         "id": "eny_0133_inklion_tower022",
@@ -68300,7 +68547,11 @@ export const enemies: Record<string, EnemyData> = {
     "EtherDamageTakenScalar": 1,
     "initialSuperArmor": 30,
     "maxResilience": 65,
-    "zeroPoiseSuperArmor": 30
+    "zeroPoiseSuperArmor": 30,
+    "breakingAttackedAtbObtain": 100,
+    "poiseKnotPctList": [
+      0.5
+    ]
   },
   "eny_0135_inklong": {
     "id": "eny_0135_inklong",
@@ -68622,7 +68873,11 @@ export const enemies: Record<string, EnemyData> = {
     "CrystDamageTakenScalar": 1,
     "NaturalDamageTakenScalar": 1,
     "EtherDamageTakenScalar": 1,
-    "maxResilience": 65
+    "maxResilience": 65,
+    "breakingAttackedAtbObtain": 100,
+    "poiseKnotPctList": [
+      0.5
+    ]
   },
   "eny_0136_inkfeng": {
     "id": "eny_0136_inkfeng",
@@ -68944,7 +69199,11 @@ export const enemies: Record<string, EnemyData> = {
     "CrystDamageTakenScalar": 1,
     "NaturalDamageTakenScalar": 1,
     "EtherDamageTakenScalar": 1,
-    "maxResilience": 65
+    "maxResilience": 65,
+    "breakingAttackedAtbObtain": 100,
+    "poiseKnotPctList": [
+      0.5
+    ]
   },
   "eny_0158_mushbug": {
     "id": "eny_0158_mushbug",
@@ -69281,7 +69540,8 @@ export const enemies: Record<string, EnemyData> = {
     "pushedBackCoefficient": 1,
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
-    "resilienceRecoverInterval": 1
+    "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 35
   },
   "eny_0159_mushman": {
     "id": "eny_0159_mushman",
@@ -69616,7 +69876,11 @@ export const enemies: Record<string, EnemyData> = {
     "pushedBackCoefficient": 0.30000001192092896,
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
-    "resilienceRecoverInterval": 1
+    "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 50,
+    "poiseKnotPctList": [
+      0.5
+    ]
   },
   "eny_0160_mushro": {
     "id": "eny_0160_mushro",
@@ -69952,6 +70216,10 @@ export const enemies: Record<string, EnemyData> = {
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
     "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 50,
+    "poiseKnotPctList": [
+      0.5
+    ],
     "variants": [
       {
         "id": "eny_0160_mushro_c40m3",
@@ -70292,7 +70560,8 @@ export const enemies: Record<string, EnemyData> = {
     "pushedBackCoefficient": 1,
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
-    "resilienceRecoverInterval": 1
+    "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 25
   },
   "eny_0178_lbmad2": {
     "id": "eny_0178_lbmad2",
@@ -70624,7 +70893,8 @@ export const enemies: Record<string, EnemyData> = {
     "pushedBackCoefficient": 1,
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
-    "resilienceRecoverInterval": 1
+    "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 25
   },
   "eny_0179_wgthorns3": {
     "id": "eny_0179_wgthorns3",
@@ -70954,7 +71224,8 @@ export const enemies: Record<string, EnemyData> = {
     "pushedBackCoefficient": 1,
     "resilienceFullRecoverTime": 3,
     "resilienceRecover": 100,
-    "resilienceRecoverInterval": 1
+    "resilienceRecoverInterval": 1,
+    "breakingAttackedAtbObtain": 25
   }
 };
 

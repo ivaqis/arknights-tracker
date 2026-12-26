@@ -362,7 +362,7 @@
 
                                 <div class="flex flex-col">
 
-                                    <span class="text-xs text-gray-500 dark:text-[#A0A0A0] font-bold uppercase">
+                                    <span class="text-sm text-gray-500 dark:text-[#A0A0A0] font-bold">
                                         {node.key}
                                     </span>
 

@@ -17,6 +17,7 @@ export interface EnemyData {
     finisherATKMultiplier?: number;
     AttackRange?: number;
     weight?: number;
+    CriticalRate?: number;
     CriticalDamageIncrease?: number;
     BaseEnergy?: number;
     PhysicalDamageTakenScalar?: number;
@@ -29,6 +30,9 @@ export interface EnemyData {
     maxResilience?: number;
     zeroPoiseSuperArmor?: number;
     attackValueAgainstTower?: number;
+    breakingAttackedAtbObtain?: number;
+    poiseKnotPctList?: number[];
+    aoiRadius?: number;
     variants?: { postfix: string; [key: string]: unknown }[];
     superArmorWhenResilienceZero?: number;
     resilienceDecreaseWhenHurt?: number;

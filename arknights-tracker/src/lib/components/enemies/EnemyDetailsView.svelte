@@ -140,20 +140,33 @@
         if (percent < 70) return "text-orange-500 dark:text-orange-400";
         return "text-amber-500 dark:text-amber-300";
     }
+    $: statVal = (field: string, fallback = 0) => (activeStatData as any)[field] ?? (enemyData as any)[field] ?? fallback;
+    $: poiseKnots = (activeStatData.poiseKnotPctList ?? enemyData.poiseKnotPctList) as number[] | undefined;
     $: advancedStats = [
-        { key: "Stagger HP", val: activeStatData.staggerHP ?? enemyData.staggerHP },
-        { key: "Stagger Rec.", val: activeStatData.staggerRecovery ?? enemyData.staggerRecovery },
-        { key: "Finisher ATK Mult.", val: activeStatData.finisherATKMultiplier ?? enemyData.finisherATKMultiplier },
-        { key: "Attack Range", val: activeStatData.AttackRange ?? enemyData.AttackRange },
-        { key: "Weight", val: activeStatData.weight ?? enemyData.weight },
-        { key: "Crit DMG Inc.", val: activeStatData.CriticalDamageIncrease ?? enemyData.CriticalDamageIncrease },
-        { key: "Base Energy", val: activeStatData.BaseEnergy ?? enemyData.BaseEnergy },
-        { key: "Init. Super Armor", val: activeStatData.initialSuperArmor ?? enemyData.initialSuperArmor },
-        { key: "Max Resilience", val: activeStatData.maxResilience ?? enemyData.maxResilience },
-        { key: "Zero Poise Armor", val: activeStatData.zeroPoiseSuperArmor ?? enemyData.zeroPoiseSuperArmor },
-        { key: "ATK vs Tower", val: activeStatData.attackValueAgainstTower ?? enemyData.attackValueAgainstTower },
-        { key: "Pushback Coeff.", val: activeStatData.pushedBackCoefficient ?? enemyData.pushedBackCoefficient }
-    ].filter(s => s.val !== undefined);
+        { key: "stats.enemyProps.staggerHP", val: statVal("staggerHP") },
+        { key: "stats.enemyProps.staggerRecovery", val: statVal("staggerRecovery") },
+        { key: "stats.enemyProps.finisherATKMultiplier", val: statVal("finisherATKMultiplier") },
+        { key: "stats.enemyProps.attackRange", val: statVal("AttackRange") },
+        { key: "stats.enemyProps.weight", val: statVal("weight") },
+        { key: "stats.enemyProps.criticalDamage", val: statVal("CriticalDamageIncrease") },
+        ...((activeStatData.BaseEnergy ?? enemyData.BaseEnergy) !== undefined
+            ? [{ key: "stats.enemyProps.baseEnergy", val: activeStatData.BaseEnergy ?? enemyData.BaseEnergy }]
+            : []),
+        { key: "stats.enemyProps.initialSuperArmor", val: statVal("initialSuperArmor") },
+        { key: "stats.enemyProps.maxResilience", val: statVal("maxResilience") },
+        { key: "stats.enemyProps.zeroPoiseSuperArmor", val: statVal("zeroPoiseSuperArmor") },
+        { key: "stats.enemyProps.attackValueAgainstTower", val: statVal("attackValueAgainstTower") },
+        { key: "stats.enemyProps.pushedBackCoefficient", val: statVal("pushedBackCoefficient") },
+        { key: "stats.enemyProps.superArmorWhenResilienceZero", val: statVal("superArmorWhenResilienceZero") },
+        { key: "stats.enemyProps.poiseThresholds", val: poiseKnots && poiseKnots.length > 0 ? poiseKnots.join(" / ") : "—" },
+        { key: "stats.enemyProps.breakingAttackedAtbObtain", val: statVal("breakingAttackedAtbObtain") },
+        { key: "stats.enemyProps.resilienceDecreaseWhenHurt", val: statVal("resilienceDecreaseWhenHurt") },
+        { key: "stats.enemyProps.resilienceFullRecoverTime", val: statVal("resilienceFullRecoverTime") },
+        { key: "stats.enemyProps.resilienceRecover", val: statVal("resilienceRecover") },
+        { key: "stats.enemyProps.resilienceRecoverInterval", val: statVal("resilienceRecoverInterval") },
+        { key: "stats.enemyProps.criticalRate", val: statVal("CriticalRate") },
+        { key: "stats.enemyProps.aoiRadius", val: statVal("aoiRadius") }
+    ];
     
     let shiftPressed = false;
     let targetLevel = level;
@@ -498,12 +511,12 @@
             <div class="bg-surface-alt p-6 rounded-3xl border border-line flex flex-col gap-6 transition-colors">
                 <div>
                     <h2 class="text-2xl font-bold text-primary font-sdk border-b border-line-subtle pb-3 mb-4">
-                        {tOrFallback("stats.properties", "Properties")}
+                        {$t("stats.properties")}
                     </h2>
                     <div class="grid grid-cols-2 md:grid-cols-3 gap-y-4 gap-x-6">
                         {#each advancedStats as stat}
                             <div class="flex flex-col">
-                                <span class="text-xs text-gray-500 dark:text-[#A0A0A0] font-bold uppercase">{stat.key}</span>
+                                <span class="text-sm text-gray-500 dark:text-[#A0A0A0] font-bold">{$t(stat.key)}</span>
                                 <span class="text-lg font-bold text-primary truncate">{stat.val}</span>
                             </div>
                         {/each}
