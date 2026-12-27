@@ -91,7 +91,6 @@
     let isInputError = false;
     let selectedFileName = "";
     let lastParsedPulls: any = null;
-    let toolsDevJsonInput = "";
     let endfieldTrackerJsonInput = "";
     let isDeleteModalOpen = false;
     let tokenToDeleteIndex: number | null = null;
@@ -675,7 +674,6 @@
         previewReport = null;
         importedServerId = null;
         errorMsg = "";
-        toolsDevJsonInput = "";
         endfieldTrackerJsonInput = "";
     }
 
@@ -715,8 +713,9 @@
         if (msg === "ENDMIN_DECOMPRESS_ERROR") return $t("import.endmin_decompress_error");
         if (msg === "ENDMIN_NO_PROFILES_ERROR") return $t("import.endmin_no_profiles_error");
         if (msg === "ENDMIN_NO_PULLS_ERROR") return $t("import.endmin_no_pulls_error");
-        if (msg === "TOOLSDEV_EMPTY_ERROR") return $t("import.endmin_no_pulls_error");
-        if (msg === "TOOLSDEV_PARSE_ERROR") return $t("import.error_format");
+        if (msg === "TOOLSDEV_EMPTY_ERROR") return platform === "toolsdev" ? $t("import.trackmypulls_no_pulls_error") : $t("import.endmin_no_pulls_error");
+        if (msg === "TOOLSDEV_PARSE_ERROR") return platform === "toolsdev" ? $t("import.toolsdev_parse_error") : $t("import.error_format");
+        if (platform === "toolsdev") return $t("import.toolsdev_parse_error");
         if (platform === "endfieldtracker") return $t("import.error_format");
         if (platform === "protorig") return $t("import.protorig_parse_error");
         if (platform === "trackmypulls") return $t("import.trackmypulls_parse_error");
@@ -743,6 +742,8 @@
                     lastParsedPulls = PullParser.parseProtorigBackup(fileContent);
                 } else if (platformTab === "trackmypulls") {
                     lastParsedPulls = PullParser.parseTrackMyPullsBackup(fileContent);
+                } else if (platformTab === "toolsdev") {
+                    lastParsedPulls = PullParser.parseToolsDevJson(fileContent);
                 } else {
                     lastParsedPulls = PullParser.parseEndminBackup(fileContent);
                 }
@@ -757,36 +758,13 @@
         reader.onerror = () => {
             errorMsg = platformTab === "protorig"
                 ? $t("import.protorig_parse_error")
-                : platformTab === "trackmypulls"
+                : platformTab === "trackmypulls" || platformTab === "toolsdev"
                 ? $t("import.trackmypulls_read_error")
                 : $t("import.endmin_read_error");
             isLoading = false;
         };
 
         reader.readAsText(file);
-    }
-
-    async function handleToolsDevImport() {
-        errorMsg = "";
-        isInputError = false;
-        if (!toolsDevJsonInput.trim()) {
-            errorMsg = $t("import.error_empty");
-            isInputError = true;
-            return;
-        }
-
-        isLoading = true;
-        previewReport = null;
-        pendingData = null;
-
-        try {
-            lastParsedPulls = PullParser.parseToolsDevJson(toolsDevJsonInput);
-        } catch (err) {
-            console.error("Error processing endfieldtools.dev data:", err);
-            errorMsg = mapFileImportError(err, "toolsdev");
-        } finally {
-            isLoading = false;
-        }
     }
 
     async function handleEndfieldTrackerImport() {
@@ -963,21 +941,21 @@
                     inputId="endmin-file-input"
                     on:select={(e) => processFile(e.detail)}
                 />
-            {:else if platformTab === 'toolsdev' || platformTab === 'endfieldtracker'}
+            {:else if platformTab === 'toolsdev'}
+                <FileDropzone
+                    accept=".json"
+                    {selectedFileName}
+                    filesLabel={$t("import.toolsdev_files_label")}
+                    inputId="toolsdev-file-input"
+                    on:select={(e) => processFile(e.detail)}
+                />
+            {:else if platformTab === 'endfieldtracker'}
                 <div class="max-w-4xl mb-6 relative flex flex-col gap-3">
-                    {#if platformTab === 'toolsdev'}
-                        <textarea
-                            bind:value={toolsDevJsonInput}
-                            placeholder={$t("import.toolsdev_placeholder")}
-                            class="w-full min-h-[160px] p-3 mb-3 bg-surface-input border border-line focus:border-[#FFE145] focus:dark:border-[#FFE145] rounded-lg text-sm outline-none text-primary transition-colors font-mono resize-y"
-                        ></textarea>
-                    {:else}
-                        <textarea
-                            bind:value={endfieldTrackerJsonInput}
-                            placeholder={$t("import.toolsdev_placeholder")}
-                            class="w-full min-h-[160px] p-3 mb-3 bg-surface-input border border-line focus:border-[#FFE145] focus:dark:border-[#FFE145] rounded-lg text-sm outline-none text-primary transition-colors font-mono resize-y"
-                        ></textarea>
-                    {/if}
+                    <textarea
+                        bind:value={endfieldTrackerJsonInput}
+                        placeholder={$t("import.endfieldtracker_placeholder")}
+                        class="w-full min-h-[160px] p-3 mb-3 bg-surface-input border border-line focus:border-[#FFE145] focus:dark:border-[#FFE145] rounded-lg text-sm outline-none text-primary transition-colors font-mono resize-y"
+                    ></textarea>
                     <div
                         class="w-fit {isLoading
                             ? 'opacity-60 pointer-events-none cursor-not-allowed'
@@ -986,10 +964,7 @@
                         <Button
                             variant="yellow"
                             onClick={() => {
-                                if (!isLoading) {
-                                    if (platformTab === 'toolsdev') handleToolsDevImport();
-                                    else handleEndfieldTrackerImport();
-                                }
+                                if (!isLoading) handleEndfieldTrackerImport();
                             }}
                             disabled={isLoading}
                         >

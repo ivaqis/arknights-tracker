@@ -1,8 +1,6 @@
 import { characters } from "$lib/data/characters";
 import { equipment } from "$lib/data/items/equipment";
 import { getImagePath } from "$lib/utils/imageUtils";
-import ruEquip from "$lib/locales/ru/equipment.json";
-import enEquip from "$lib/locales/en/equipment.json";
 import { interpolateBlackboard } from "./blackboardUtils";
 import {
     getSvelteCharId,
@@ -170,19 +168,22 @@ export function getWeaponTerms(wpn: any): number[] {
 
 export function getStaticEquipId(equipData: any, equipmentNames: Record<string, any> = {}): string | null {
     if (!equipData) return null;
+    const rawId = equipData.id || equipData.templateId || "";
+    const equipMap = equipment as Record<string, any>;
+    if (rawId) {
+        if (equipMap[rawId]) return rawId;
+        if (!rawId.startsWith("item_")) {
+            const prepended = `item_${rawId}`;
+            if (equipMap[prepended]) return prepended;
+        }
+    }
+
     const nameToMatch = equipData.name;
-    if (!nameToMatch) return null;
+    if (nameToMatch) {
+        const matched = Object.keys(equipmentNames).find(key => equipmentNames[key]?.name === nameToMatch);
+        if (matched) return matched;
+    }
 
-    let matched = Object.keys(equipmentNames).find(key => equipmentNames[key]?.name === nameToMatch);
-    if (matched) return matched;
-
-    matched = Object.keys(ruEquip).find(key => (ruEquip as Record<string, any>)[key]?.name === nameToMatch);
-    if (matched) return matched;
-
-    matched = Object.keys(enEquip).find(key => (enEquip as Record<string, any>)[key]?.name === nameToMatch);
-    if (matched) return matched;
-
-    if ((equipment as Record<string, any>)[equipData.id]) return equipData.id;
     return null;
 }
 

@@ -6,7 +6,7 @@
     import { getRankTagStyle } from "$lib/utils/colorUtils";
     import { getImagePath } from "$lib/utils/imageUtils";
     import { formatContractDescription, normalizeContractTagId } from "$lib/utils/richText";
-    import { equipment } from "$lib/data/items/equipment";
+    import { getStaticEquipId as resolveStaticEquipId } from "$lib/utils/profileUtils";
     import { user } from "$lib/stores/cloudStore";
     import { addNotification } from "$lib/stores/notifications";
     import { deleteContractVideo } from "$lib/api/leaderboard/videoApi";
@@ -19,8 +19,6 @@
     import Button from "$lib/components/Button.svelte";
     import ConfirmationModal from "$lib/components/modals/ConfirmationModal.svelte";
     import ContractVideoModal from "$lib/components/modals/ContractVideoModal.svelte";
-    import ruEquip from "$lib/locales/ru/equipment.json";
-    import enEquip from "$lib/locales/en/equipment.json";
 
     export let contract: any = null;
     export let chars: any[] | null = null;
@@ -80,26 +78,7 @@
     }
 
     function getStaticEquipId(equipData: any) {
-        if (!equipData) return "";
-        const nameToMatch = equipData.name;
-        if (nameToMatch) {
-            let matched = Object.keys(equipmentNames).find(key => equipmentNames[key]?.name === nameToMatch);
-            if (matched) return matched;
-
-            matched = Object.keys(ruEquip).find(key => (ruEquip as Record<string, any>)[key]?.name === nameToMatch);
-            if (matched) return matched;
-
-            matched = Object.keys(enEquip).find(key => (enEquip as Record<string, any>)[key]?.name === nameToMatch);
-            if (matched) return matched;
-        }
-
-        const rawId = equipData.id || equipData.templateId || "";
-        if (equipment[rawId]) return rawId;
-        if (rawId && !rawId.startsWith("item_")) {
-            const prepended = "item_" + rawId;
-            if (equipment[prepended]) return prepended;
-        }
-        return rawId;
+        return resolveStaticEquipId(equipData, equipmentNames) || equipData?.id || equipData?.templateId || "";
     }
 
     let equipmentNames: Record<string, any> = {};

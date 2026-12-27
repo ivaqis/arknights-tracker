@@ -8,7 +8,6 @@
         powerShellScript2,
         powerShellScript3,
         browserBookmarklet,
-        toolsdevBookmarklet,
         endfieldtrackerBookmarklet
     } from "$lib/config/importScripts";
 
@@ -205,25 +204,12 @@
         </div>
 
         {#each [
-            { text: platformTab === "endfieldtracker"
-                ? (typeof $t("import.toolsdev_step1") === "string"
-                    ? $t("import.toolsdev_step1").replace(/https:\/\/endfieldtools\.dev/g, "https://endfieldtracker.com").replace(/endfieldtools\.dev/g, "endfieldtracker.com")
-                    : "Go to https://endfieldtracker.com")
-                : $t(`import.${platformTab}_step1`)
-            },
+            { text: $t(`import.${platformTab}_step1`) },
             {
-                text: platformTab === "endfieldtracker"
-                    ? $t("import.toolsdev_step2")
-                    : $t(`import.${platformTab}_step2`),
-                code: platformTab === "toolsdev"
-                    ? toolsdevBookmarklet
-                    : (platformTab === "endfieldtracker" ? endfieldtrackerBookmarklet : null)
+                text: $t(`import.${platformTab}_step2`),
+                code: platformTab === "endfieldtracker" ? endfieldtrackerBookmarklet : null
             },
-            {
-                text: platformTab === "endfieldtracker"
-                    ? $t("import.toolsdev_step3")
-                    : $t(`import.${platformTab}_step3`)
-            }
+            { text: $t(`import.${platformTab}_step3`) }
         ] as step, i}
             <div
                 class="relative border-l-2 pl-10 {i === 2 ? 'border-transparent pb-4' : 'border-gray-200 dark:border-[#FDFD1F]/50 pb-6'}"

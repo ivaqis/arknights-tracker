@@ -120,13 +120,13 @@ export class PullParser {
 
     public static normalizeThirdPartyPull(item: any): PullRecord {
         const itemId = item.charId || item.weaponId || item.itemId || item.item_id || "";
-        const defaultName = item.charName || item.weaponName || item.itemName || itemId;
-        const defaultType = item.recordType || (itemId.startsWith("wpn_") ? "weapon" : "character");
+        const defaultName = item.charName || item.weaponName || item.itemName || item.name || itemId;
+        const defaultType = item.recordType || item.type || (itemId.startsWith("wpn_") ? "weapon" : "character");
         const { name, type, rarity } = this.resolveItemInfo(itemId, defaultType, item.rarity, defaultName);
 
         const seqId = Number(item.seqId || item.sequence_id || item.sequence || 0);
         const dateObj = PullDateHelper.parseTimestamp(item.gachaTs || item.timestamp || item.ts || item.time);
-        const rawBannerId = item.poolId || item.cardPoolType || "standard";
+        const rawBannerId = item.poolId || item.bannerId || item.cardPoolType || "standard";
         const internalId = this.getInternalBannerType(rawBannerId);
 
         return {
@@ -214,7 +214,7 @@ export class PullParser {
             throw new Error("TOOLSDEV_PARSE_ERROR");
         }
 
-        const records = parsedData?.data?.records;
+        const records = Array.isArray(parsedData) ? parsedData : parsedData?.data?.records;
         if (!Array.isArray(records) || records.length === 0) {
             throw new Error("TOOLSDEV_EMPTY_ERROR");
         }

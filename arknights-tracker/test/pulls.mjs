@@ -120,6 +120,44 @@ export async function verifyPulls(vite) {
     assert.equal(PullParser.isWeaponBanner("rerun_wpn_yvonne"), true);
     assert.equal(PullParser.isWeaponBanner("special"), false);
 
+    const toolsDevExport = JSON.stringify([
+        {
+            source: "imported",
+            seqId: "899",
+            type: "character",
+            name: "Fluorite",
+            itemId: "chr_0022_bounda",
+            banner: "Winter Hunt",
+            bannerId: "special_1_5_1",
+            rarity: 4,
+            time: "2026-09-02T18:37:49.275Z",
+            isFree: false
+        },
+        {
+            source: "imported",
+            seqId: "330",
+            type: "weapon",
+            name: "Quencher",
+            itemId: "wpn_claym_0009",
+            banner: "Crimson Hued Issue",
+            bannerId: "weponbox_1_3_2",
+            rarity: 4,
+            time: "2026-08-08T19:30:24.355Z",
+            isFree: true
+        }
+    ]);
+    const parsedToolsDev = PullParser.parseToolsDevJson(toolsDevExport);
+    assert.equal(parsedToolsDev.length, 2);
+    assert.equal(parsedToolsDev[0].type, "weapon");
+    assert.equal(parsedToolsDev[0].bannerId, "weponbox_1_3_2");
+    assert.equal(parsedToolsDev[0].rawPoolId, "weponbox_1_3_2");
+    assert.equal(parsedToolsDev[0].seqId, 330);
+    assert.equal(parsedToolsDev[0].isFree, true);
+    assert.equal(parsedToolsDev[1].type, "character");
+    assert.equal(parsedToolsDev[1].bannerId, "special");
+    assert.equal(parsedToolsDev[1].rawPoolId, "special_1_5_1");
+    assert.equal(parsedToolsDev[1].seqId, 899);
+
     const {
         computeDraftRowMetrics,
         computeManualDraftDiff,

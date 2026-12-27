@@ -6,6 +6,4 @@ export const powerShellScript3 = `Set-ExecutionPolicy Bypass -Scope Process -For
 
 export const browserBookmarklet = `javascript:(async()=>{try{const raw=localStorage.getItem("ONE_ACCOUNT_ROLE_META");const data=raw?JSON.parse(raw):null;const token=data&&data.token;if(!token)throw new Error("Token not found. Please log in and refresh the page.");await navigator.clipboard.writeText(token);alert("Success! Token copied to clipboard.");}catch(e){alert("Error: "+e.message);}})();`;
 
-export const toolsdevBookmarklet = `javascript:(async()=>{try{let e=localStorage.getItem("headhunt_user_data_v2");if(!e)throw new Error("Data not found.");await navigator.clipboard.writeText(e),alert("Success! Data copied to clipboard.")}catch(e){alert("Error: "+e.message)}})();`;
-
 export const endfieldtrackerBookmarklet = `javascript:(async()=>{try{let e=localStorage.getItem("trackerImport:v1");if(!e)throw new Error("Data not found.");await navigator.clipboard.writeText(e),alert("Success! Data copied to clipboard.")}catch(e){alert("Error: "+e.message)}})();`;
