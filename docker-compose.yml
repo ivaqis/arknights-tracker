@@ -34,7 +34,7 @@ services:
         max-file: "3"
 
   backend:
-    image: ghcr.io/ivaqis/goyfield-backend:latest
+    image: ${BACKEND_IMAGE:-ghcr.io/ivaqis/goyfield-backend:latest}
     build:
       context: ./goyfield-backend
     container_name: goyfield-backend
@@ -83,7 +83,7 @@ services:
         max-file: "3"
 
   frontend:
-    image: ghcr.io/ivaqis/goyfield-frontend:latest
+    image: ${FRONTEND_IMAGE:-ghcr.io/ivaqis/goyfield-frontend:latest}
     build:
       context: ./arknights-tracker
     container_name: goyfield-frontend

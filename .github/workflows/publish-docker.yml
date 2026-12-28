@@ -11,6 +11,7 @@ on:
 permissions:
   contents: read
   packages: write
+  id-token: write
 
 jobs:
   build-and-push:
@@ -27,6 +28,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+
+      - name: Install Cosign
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab
 
       - name: Set up Buildx
         uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f
@@ -55,6 +59,7 @@ jobs:
             type=raw,value=latest,enable={{is_default_branch}}
 
       - name: Build and push
+        id: build
         uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8
         with:
           context: ${{ matrix.context }}
@@ -65,11 +70,55 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
+      - name: Sign image with Cosign
+        env:
+          IMAGE_NAME: ghcr.io/${{ github.repository_owner }}/${{ matrix.image }}
+          DIGEST: ${{ steps.build.outputs.digest }}
+        run: |
+          IMAGE_REF="$(echo "${IMAGE_NAME}" | tr '[:upper:]' '[:lower:]')@${DIGEST}"
+          cosign sign --yes "${IMAGE_REF}"
+          echo "${IMAGE_REF}" > image-ref.txt
+
+      - name: Upload image digest
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: image-ref-${{ matrix.image }}
+          path: image-ref.txt
+          retention-days: 1
+
   deploy:
     needs: build-and-push
     runs-on: ubuntu-latest
     if: github.ref == 'refs/heads/main'
+    concurrency:
+      group: deploy-main
+      cancel-in-progress: false
     steps:
+      - name: Download backend digest
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: image-ref-goyfield-backend
+          path: digests/backend
+
+      - name: Download frontend digest
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: image-ref-goyfield-frontend
+          path: digests/frontend
+
+      - name: Load image references
+        run: |
+          BACKEND_IMAGE="$(tr -d '\r\n' < digests/backend/image-ref.txt)"
+          FRONTEND_IMAGE="$(tr -d '\r\n' < digests/frontend/image-ref.txt)"
+          for ref in "$BACKEND_IMAGE" "$FRONTEND_IMAGE"; do
+            if ! [[ "$ref" =~ ^ghcr\.io/[a-z0-9._/-]+@sha256:[a-f0-9]{64}$ ]]; then
+              echo "Invalid image ref: $ref"
+              exit 1
+            fi
+          done
+          echo "BACKEND_IMAGE=${BACKEND_IMAGE}" >> "$GITHUB_ENV"
+          echo "FRONTEND_IMAGE=${FRONTEND_IMAGE}" >> "$GITHUB_ENV"
+
       - name: Deploy to VPS via SSH
         uses: appleboy/ssh-action@7eaf76671a0d7eec5d98ee897acda4f968735a17
         with:
@@ -77,5 +126,6 @@ jobs:
           username: ${{ secrets.SSH_USER }}
           key: ${{ secrets.SSH_KEY }}
           port: ${{ secrets.SSH_PORT || 22 }}
+          envs: BACKEND_IMAGE,FRONTEND_IMAGE
           script: |
-            /var/www/app/deploy.sh
+            /var/www/app/deploy.sh "$BACKEND_IMAGE" "$FRONTEND_IMAGE"
