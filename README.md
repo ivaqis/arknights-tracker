@@ -25,6 +25,22 @@ A pull tracker and database for Arknights: Endfield.
 
 The backend API endpoints, parameters, and responses are documented in [`goyfield-backend/API.md`](goyfield-backend/API.md).
 
+## External Domains & Services
+
+**Frontend (browser requests, restricted by CSP in [`arknights-tracker/src/hooks.server.ts`](arknights-tracker/src/hooks.server.ts)):**
+- `goyfield.moe`, `*.goyfield.moe` (plus `PUBLIC_API_BASE` / `PUBLIC_AUDIO_BASE`): backend API, user uploads, and audio files
+- `fonts.googleapis.com`, `fonts.gstatic.com`: fonts for CJK, Thai, Arabic, and Georgian locales
+- `goyfield-73.firebaseapp.com`, `*.googleapis.com`, `*.gstatic.com`, `accounts.google.com`, `apis.google.com`, `*.googleusercontent.com`: Google Sign-In, Firestore cloud sync, and account avatars
+- `www.googletagmanager.com`, `*.google-analytics.com`, `*.analytics.google.com`: Google Analytics (only after accepting cookies)
+- `cdn.opendfieldmap.org`: interactive map previews
+- `*.skport.com`: game profile images and icons from SKPort
+- `www.youtube.com`, `www.youtube-nocookie.com`, `i.ytimg.com`: embedded videos and thumbnails
+
+**Backend (outbound requests from the server):**
+- `ef-webview.gryphline.com`, plus `GRYPHLINE_AUTH_URL` and `SKPORT_BASE_DOMAIN` from `.env`: gacha history and game profile sync
+- `www.googleapis.com`, `securetoken.google.com`, `www.youtube.com`: Firebase token verification and YouTube video info
+- `api.sightengine.com`, `api.thehive.ai`: NSFW checks for uploaded images
+
 ---
 
 # Installing locally
