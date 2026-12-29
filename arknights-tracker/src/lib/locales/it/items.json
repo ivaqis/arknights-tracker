@@ -10467,6 +10467,13 @@
     "decoDesc": "Un adesivo di \"Metal Scar scatenata\". Indossalo e diventa Monarca di Metal Scar.",
     "obtainWays": []
   },
+  "item_shot_sticker_channel_v2d0_2": {
+    "name": "Adesivo: Carta trasparente 1° anniversario",
+    "type": "Adesivo fotografico",
+    "desc": "Un adesivo decorativo da applicare a una fotografia. Si può utilizzare nella modalità fotocamera.",
+    "decoDesc": "Un adesivo ottenuto dalla \"Festa del 1° anniversario\". Su Talos-II c'era sempre qualcuno al tuo fianco.",
+    "obtainWays": []
+  },
   "item_shot_sticker_giftpack_1": {
     "name": "Adesivo: soppressore",
     "type": "Adesivo fotografico",

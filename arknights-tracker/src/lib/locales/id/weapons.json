@@ -1631,5 +1631,81 @@
         "description": "Saat memasuki pertarungan, seluruh tim akan mendapatkan buff <@ba.key>Dream Striving</> yang akan memberikan DMG Dealt <@ba.vup>+{dmg_up:0.0%}</>, Intensitas Arts <@ba.vup>+{phy_spell_up:0}</>, dan DEF <@ba.vup>+{def_up:0.0%}</> kepada tim selama {duration:0} dtk. Saat <@ba.key>Dream Striving</> berakhir, si pemakai akan memulihkan HP seluruh tim sebesar <@ba.heal>{hp_up_c:0}</>.\n<@ba.info>Efek yang namanya sama tidak bisa ditumpuk.</>"
       }
     ]
+  },
+  "shockingArc": {
+    "name": "Shocking Arc",
+    "description": "",
+    "decoDesc": "",
+    "skills": [
+      {
+        "name": "Will [L]",
+        "description": "Will <@ba.vup>+{will}</>"
+      },
+      {
+        "name": "Efisiensi ULT [L]",
+        "description": "Efisiensi Perolehan Ultimate <@ba.vup>+{usgs:0.0%}</>"
+      },
+      {
+        "name": "Flow: Ionizing Sirocco",
+        "description": ""
+      }
+    ]
+  },
+  "radiantLight": {
+    "name": "Radiant Light",
+    "description": "",
+    "decoDesc": "",
+    "skills": [
+      {
+        "name": "Agility [L]",
+        "description": "Agility <@ba.vup>+{agi}</>"
+      },
+      {
+        "name": "Efisiensi ULT [L]",
+        "description": "Efisiensi Perolehan Ultimate <@ba.vup>+{usgs:0.0%}</>"
+      },
+      {
+        "name": "Flow: Only Bloodbath",
+        "description": ""
+      }
+    ]
+  },
+  "sanguineMeridian": {
+    "name": "Sanguine Meridian",
+    "description": "",
+    "decoDesc": "",
+    "skills": [
+      {
+        "name": "Intellect [L]",
+        "description": "Intellect <@ba.vup>+{wisd}</>"
+      },
+      {
+        "name": "ATK [L]",
+        "description": "ATK <@ba.vup>+{atk:0.0%}</>"
+      },
+      {
+        "name": "Suppression: Pulse of Life",
+        "description": ""
+      }
+    ]
+  },
+  "candleLight": {
+    "name": "Candle Light",
+    "description": "",
+    "decoDesc": "",
+    "skills": [
+      {
+        "name": "Intellect [L]",
+        "description": "Intellect <@ba.vup>+{wisd}</>"
+      },
+      {
+        "name": "Heat DMG [L]",
+        "description": "Heat DMG Dealt <@ba.vup>+{firedam:0.0%}</>"
+      },
+      {
+        "name": "Tidak Diketahui",
+        "description": ""
+      }
+    ]
   }
 }

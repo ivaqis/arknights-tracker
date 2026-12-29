@@ -1631,5 +1631,81 @@
         "description": "При вступлении в бой вся команда получает усиление <@ba.key>Путь к мечте</>, которое увеличивает наносимый УРН на <@ba.vup>{dmg_up:0.0%}</>, силу искусств на <@ba.vup>{phy_spell_up:0}</> и ЗЩТ на <@ba.vup>{def_up:0.0%}</> на {duration:0} сек. Когда <@ba.key>Путь к мечте</> перестает действовать, владелец восстанавливает <@ba.heal>{hp_up_c:0}</> ОЗ всей команде.\n<@ba.info>Одноименные эффекты не суммируются.</>"
       }
     ]
+  },
+  "shockingArc": {
+    "name": "Шоковая дуга",
+    "description": "",
+    "decoDesc": "",
+    "skills": [
+      {
+        "name": "Воля [бол.]",
+        "description": "Воля <@ba.vup>+{will}</>"
+      },
+      {
+        "name": "Накопление суперэнергии [бол.]",
+        "description": "Скорость накопления суперэнергии <@ba.vup>+{usgs:0.0%}</>"
+      },
+      {
+        "name": "Поток: ионизирующий сирокко",
+        "description": ""
+      }
+    ]
+  },
+  "radiantLight": {
+    "name": "Сияющий свет",
+    "description": "",
+    "decoDesc": "",
+    "skills": [
+      {
+        "name": "Ловкость [бол.]",
+        "description": "Ловкость <@ba.vup>+{agi}</>"
+      },
+      {
+        "name": "Накопление суперэнергии [бол.]",
+        "description": "Скорость накопления суперэнергии <@ba.vup>+{usgs:0.0%}</>"
+      },
+      {
+        "name": "Поток: лишь кровавая баня",
+        "description": ""
+      }
+    ]
+  },
+  "sanguineMeridian": {
+    "name": "Кровавый меридиан",
+    "description": "",
+    "decoDesc": "",
+    "skills": [
+      {
+        "name": "Интеллект [бол.]",
+        "description": "Интеллект <@ba.vup>+{wisd}</>"
+      },
+      {
+        "name": "АТК [бол.]",
+        "description": "АТК <@ba.vup>+{atk:0.0%}</>"
+      },
+      {
+        "name": "Подавление: пульс жизни",
+        "description": ""
+      }
+    ]
+  },
+  "candleLight": {
+    "name": "Свет свечи",
+    "description": "",
+    "decoDesc": "",
+    "skills": [
+      {
+        "name": "Интеллект [бол.]",
+        "description": "Интеллект <@ba.vup>+{wisd}</>"
+      },
+      {
+        "name": "Тепловой УРН [бол.]",
+        "description": "Наносимый тепловой УРН <@ba.vup>+{firedam:0.0%}</>"
+      },
+      {
+        "name": "Неизвестно",
+        "description": ""
+      }
+    ]
   }
 }

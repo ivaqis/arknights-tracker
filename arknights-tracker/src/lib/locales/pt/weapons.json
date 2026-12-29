@@ -1631,5 +1631,81 @@
         "description": "Ao entrar em batalha, a equipe inteira ganha o benefício <@ba.key>Sonhe Lutando</> que concede DNO Causado <@ba.vup>+ {dmg_up:0.0%}</>, Intensidade das Artes <@ba.vup>+ {phy_spell_up:0}</> e DEF <@ba.vup>+ {def_up:0.0%}</> por {duration:0} s. Quando <@ba.key>Sonhe Lutando</> termina, o portador restaura <@ba.heal>{hp_up_c:0}</> PV para a equipe inteira.\n<@ba.info>Efeitos com o mesmo nome não podem se acumular.</>"
       }
     ]
+  },
+  "shockingArc": {
+    "name": "Arco Chocante",
+    "description": "",
+    "decoDesc": "",
+    "skills": [
+      {
+        "name": "Vontade [G]",
+        "description": "Vontade <@ba.vup>+ {will}</>"
+      },
+      {
+        "name": "Eficiência SUP [G]",
+        "description": "Eficiência de Ganho Supremo <@ba.vup>+ {usgs:0.0%}</>"
+      },
+      {
+        "name": "Fluxo: Siroco Ionizante",
+        "description": ""
+      }
+    ]
+  },
+  "radiantLight": {
+    "name": "Luz Radiante",
+    "description": "",
+    "decoDesc": "",
+    "skills": [
+      {
+        "name": "Agilidade [G]",
+        "description": "Agilidade <@ba.vup>+ {agi}</>"
+      },
+      {
+        "name": "Eficiência SUP [G]",
+        "description": "Eficiência de Ganho Supremo <@ba.vup>+ {usgs:0.0%}</>"
+      },
+      {
+        "name": "Fluxo: Apenas um Banho de Sangue",
+        "description": ""
+      }
+    ]
+  },
+  "sanguineMeridian": {
+    "name": "Meridiano Sanguíneo",
+    "description": "",
+    "decoDesc": "",
+    "skills": [
+      {
+        "name": "Inteligência [G]",
+        "description": "Inteligência <@ba.vup>+ {wisd}</>"
+      },
+      {
+        "name": "ATQ [G]",
+        "description": "ATQ <@ba.vup>+ {atk:0.0%}</>"
+      },
+      {
+        "name": "Supressão: Pulso da Vida",
+        "description": ""
+      }
+    ]
+  },
+  "candleLight": {
+    "name": "Luz de Velas",
+    "description": "",
+    "decoDesc": "",
+    "skills": [
+      {
+        "name": "Inteligência [G]",
+        "description": "Inteligência <@ba.vup>+ {wisd}</>"
+      },
+      {
+        "name": "DNO Térmico [G]",
+        "description": "DNO Térmico Causado <@ba.vup>+ {firedam:0.0%}</>"
+      },
+      {
+        "name": "Desconhecido",
+        "description": ""
+      }
+    ]
   }
 }

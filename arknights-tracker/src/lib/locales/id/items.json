@@ -10467,6 +10467,13 @@
     "decoDesc": "Stiker dari “Metal Gahar Menggila”. Kenakan ini, dan jadilah Penguasa Metal Gahar.",
     "obtainWays": []
   },
+  "item_shot_sticker_channel_v2d0_2": {
+    "name": "Stiker: Kartu Transparan Hari Jadi ke-1",
+    "type": "Stiker Foto",
+    "desc": "Stiker hiasan yang bisa ditempelkan pada foto. Bisa digunakan pada fitur Kamera.",
+    "decoDesc": "Stiker yang diperoleh dari “Perayaan Hari Jadi ke-1”. Setiap langkahmu di Talos-II tak pernah kautempuh sendirian.",
+    "obtainWays": []
+  },
   "item_shot_sticker_giftpack_1": {
     "name": "Stiker: Supresor",
     "type": "Stiker Foto",

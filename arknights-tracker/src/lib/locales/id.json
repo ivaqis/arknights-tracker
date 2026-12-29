@@ -1128,7 +1128,9 @@
     "si": "Si",
     "argentFlow": "Argent Flow",
     "mimino": "Mimino",
-    "kay": "Kay"
+    "kay": "Kay",
+    "warfarin": "Warfarin",
+    "namtch": "Namtch"
   },
   "weaponsList": {
     "custom_weapon": "Senjata Kustom",
@@ -1218,7 +1220,11 @@
     "lunarCalling": "Lunar Calling",
     "sweetDeal": "Sweet Deal",
     "raidComet": "Raid Comet",
-    "starOfTomorrow": "Star of Tomorrow"
+    "starOfTomorrow": "Star of Tomorrow",
+    "shockingArc": "Shocking Arc",
+    "radiantLight": "Radiant Light",
+    "sanguineMeridian": "Sanguine Meridian",
+    "candleLight": "Candle Light"
   },
   "cookies": {
     "title": "Kami menggunakan cookie",
@@ -3620,7 +3626,8 @@
     "item_activity_cardgame_token_1": "Kertas Wortel",
     "item_cardgame_gold_1": "Witchgeld",
     "item_charpotentialup_chr_0039_mimino": "Token Mimino",
-    "item_user_avatar_chr_0039_mimino": "Mimino"
+    "item_user_avatar_chr_0039_mimino": "Mimino",
+    "item_shot_sticker_channel_v2d0_2": "Stiker: Kartu Transparan Hari Jadi ke-1"
   },
   "buildingNames": {
     "component_mc_1": "Unit Pengepas",

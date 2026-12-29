@@ -1631,5 +1631,81 @@
         "description": "팀이 전투에 진입하면 팀 전체가 <@ba.key>동경</>을 획득합니다. 주는 피해 <@ba.vup>+{dmg_up:0.0%}</>, 오리지늄 아츠 강도 <@ba.vup>+{phy_spell_up:0}</>, 방어력 <@ba.vup>+{def_up:0.0%}</>, {duration:0}초 동안 지속. <@ba.key>동경</> 종료 시, 장착자가 팀 전체에게 생명력 <@ba.heal>{hp_up_c:0}</>포인트를 회복시킵니다.\n<@ba.info>같은 이름의 효과는 중첩되지 않습니다.</>"
       }
     ]
+  },
+  "shockingArc": {
+    "name": "벼락",
+    "description": "",
+    "decoDesc": "",
+    "skills": [
+      {
+        "name": "의지 증가 · 대",
+        "description": "의지 <@ba.vup>+{will}</>"
+      },
+      {
+        "name": "궁극기 충전 효율 증가 · 대",
+        "description": "궁극기 충전 효율 <@ba.vup>+{usgs:0.0%}</>"
+      },
+      {
+        "name": "흐름 · 우레의 열풍",
+        "description": ""
+      }
+    ]
+  },
+  "radiantLight": {
+    "name": "찬란한 빛",
+    "description": "",
+    "decoDesc": "",
+    "skills": [
+      {
+        "name": "민첩 증가 · 대",
+        "description": "민첩 <@ba.vup>+{agi}</>"
+      },
+      {
+        "name": "궁극기 충전 효율 증가 · 대",
+        "description": "궁극기 충전 효율 <@ba.vup>+{usgs:0.0%}</>"
+      },
+      {
+        "name": "흐름 · 오직 혈투뿐",
+        "description": ""
+      }
+    ]
+  },
+  "sanguineMeridian": {
+    "name": "붉은색의 이정표",
+    "description": "",
+    "decoDesc": "",
+    "skills": [
+      {
+        "name": "지능 증가 · 대",
+        "description": "지능 <@ba.vup>+{wisd}</>"
+      },
+      {
+        "name": "공격력 증가 · 대",
+        "description": "공격력 <@ba.vup>+{atk:0.0%}</>"
+      },
+      {
+        "name": "억제 · 생명의 맥동",
+        "description": ""
+      }
+    ]
+  },
+  "candleLight": {
+    "name": "촛불",
+    "description": "",
+    "decoDesc": "",
+    "skills": [
+      {
+        "name": "지능 증가 · 대",
+        "description": "지능 <@ba.vup>+{wisd}</>"
+      },
+      {
+        "name": "열기 피해 증가 · 대",
+        "description": "열기 피해 <@ba.vup>+{firedam:0.0%}</>"
+      },
+      {
+        "name": "알 수 없음",
+        "description": ""
+      }
+    ]
   }
 }

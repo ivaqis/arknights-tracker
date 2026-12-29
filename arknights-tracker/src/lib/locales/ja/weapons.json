@@ -1631,5 +1631,81 @@
         "description": "チームが戦闘に入るとき、チーム全員が<@ba.key>憧憬</>を獲得し、{duration:0}秒間与えるダメージ<@ba.vup>+{dmg_up:0.0%}</>、アーツ強度<@ba.vup>+{phy_spell_up:0}</>、防御力<@ba.vup>+{def_up:0.0%}</>\n<@ba.key>憧憬</>終了時、自身がチーム全員のHPを<@ba.heal>{hp_up_c:0}</>回復する\n<@ba.info>同名効果は重ね掛け不可</>"
       }
     ]
+  },
+  "shockingArc": {
+    "name": "アークショック",
+    "description": "",
+    "decoDesc": "",
+    "skills": [
+      {
+        "name": "意志UP・大",
+        "description": "意志<@ba.vup>+{will}</>"
+      },
+      {
+        "name": "必殺技効率UP・大",
+        "description": "必殺チャージの回復効率<@ba.vup>+{usgs:0.0%}</>"
+      },
+      {
+        "name": "流回・雷鳴烈風",
+        "description": ""
+      }
+    ]
+  },
+  "radiantLight": {
+    "name": "光輝",
+    "description": "",
+    "decoDesc": "",
+    "skills": [
+      {
+        "name": "敏捷UP・大",
+        "description": "敏捷<@ba.vup>+{agi}</>"
+      },
+      {
+        "name": "必殺技効率UP・大",
+        "description": "必殺チャージの回復効率<@ba.vup>+{usgs:0.0%}</>"
+      },
+      {
+        "name": "流回・果てなき血戦",
+        "description": ""
+      }
+    ]
+  },
+  "sanguineMeridian": {
+    "name": "スカーレット・メリディアン",
+    "description": "",
+    "decoDesc": "",
+    "skills": [
+      {
+        "name": "知性UP・大",
+        "description": "知性<@ba.vup>+{wisd}</>"
+      },
+      {
+        "name": "攻撃力UP・大",
+        "description": "攻撃力<@ba.vup>+{atk:0.0%}</>"
+      },
+      {
+        "name": "圧制・生命の鼓動",
+        "description": ""
+      }
+    ]
+  },
+  "candleLight": {
+    "name": "燭光",
+    "description": "",
+    "decoDesc": "",
+    "skills": [
+      {
+        "name": "知性UP・大",
+        "description": "知性<@ba.vup>+{wisd}</>"
+      },
+      {
+        "name": "灼熱ダメージUP・大",
+        "description": "灼熱ダメージ<@ba.vup>+{firedam:0.0%}</>"
+      },
+      {
+        "name": "未知",
+        "description": ""
+      }
+    ]
   }
 }

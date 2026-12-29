@@ -1128,7 +1128,9 @@
     "si": "Si",
     "argentFlow": "Flux d'argent",
     "mimino": "Mimino",
-    "kay": "Kay"
+    "kay": "Kay",
+    "warfarin": "Warfarin",
+    "namtch": "Namtch"
   },
   "weaponsList": {
     "custom_weapon": "Arme personnalisée",
@@ -1218,7 +1220,11 @@
     "lunarCalling": "Appel lunaire",
     "sweetDeal": "Offre alléchante",
     "raidComet": "Comète d'assaut",
-    "starOfTomorrow": "Étoile de demain"
+    "starOfTomorrow": "Étoile de demain",
+    "shockingArc": "Arc foudroyant",
+    "radiantLight": "Lumière rayonnante",
+    "sanguineMeridian": "Méridien sanguin",
+    "candleLight": "Lueur de bougie"
   },
   "cookies": {
     "title": "Nous utilisons des cookies",
@@ -3620,7 +3626,8 @@
     "item_activity_cardgame_token_1": "Espèces de Carotte",
     "item_cardgame_gold_1": "Witchgeld",
     "item_charpotentialup_chr_0039_mimino": "Jeton de Mimino",
-    "item_user_avatar_chr_0039_mimino": "Mimino"
+    "item_user_avatar_chr_0039_mimino": "Mimino",
+    "item_shot_sticker_channel_v2d0_2": "Autocollant : carte transparente du 1er anniversaire"
   },
   "buildingNames": {
     "component_mc_1": "Unité d'ajustage",

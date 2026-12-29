@@ -1128,7 +1128,9 @@
     "si": "사",
     "argentFlow": "명하",
     "mimino": "미미노",
-    "kay": "케르"
+    "kay": "케르",
+    "warfarin": "와파린",
+    "namtch": "남치"
   },
   "weaponsList": {
     "custom_weapon": "커스텀 무기",
@@ -1218,7 +1220,11 @@
     "lunarCalling": "환월",
     "sweetDeal": "달콤한 거래",
     "raidComet": "유성 돌격",
-    "starOfTomorrow": "떠오르는 별"
+    "starOfTomorrow": "떠오르는 별",
+    "shockingArc": "벼락",
+    "radiantLight": "찬란한 빛",
+    "sanguineMeridian": "붉은색의 이정표",
+    "candleLight": "촛불"
   },
   "cookies": {
     "title": "쿠키 사용 안내",
@@ -3620,7 +3626,8 @@
     "item_activity_cardgame_token_1": "당근 돈다발",
     "item_cardgame_gold_1": "주술 금괴",
     "item_charpotentialup_chr_0039_mimino": "미미노의 증표",
-    "item_user_avatar_chr_0039_mimino": "미미노"
+    "item_user_avatar_chr_0039_mimino": "미미노",
+    "item_shot_sticker_channel_v2d0_2": "스티커 · 1주년 기념 투명 포토 카드"
   },
   "buildingNames": {
     "component_mc_1": "부품 가공기",

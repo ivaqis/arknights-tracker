@@ -1631,5 +1631,81 @@
         "description": "When entering battle, the entire team gains the <@ba.key>Dream Striving</> buff that grants DMG Dealt <@ba.vup>+{dmg_up:0.0%}</>, Arts Intensity <@ba.vup>+{phy_spell_up:0}</>, and DEF <@ba.vup>+{def_up:0.0%}</> for {duration:0}s. When <@ba.key>Dream Striving</> ends, the wielder restores the entire team for <@ba.heal>{hp_up_c:0}</> HP.\n<@ba.info>Effects of the same name cannot stack.</>"
       }
     ]
+  },
+  "shockingArc": {
+    "name": "Shocking Arc",
+    "description": "",
+    "decoDesc": "",
+    "skills": [
+      {
+        "name": "Will [L]",
+        "description": "Will <@ba.vup>+{will}</>"
+      },
+      {
+        "name": "ULT Efficiency [L]",
+        "description": "Ultimate Gain Efficiency <@ba.vup>+{usgs:0.0%}</>"
+      },
+      {
+        "name": "Flow: Ionizing Sirocco",
+        "description": ""
+      }
+    ]
+  },
+  "radiantLight": {
+    "name": "Radiant Light",
+    "description": "",
+    "decoDesc": "",
+    "skills": [
+      {
+        "name": "Agility [L]",
+        "description": "Agility <@ba.vup>+{agi}</>"
+      },
+      {
+        "name": "ULT Efficiency [L]",
+        "description": "Ultimate Gain Efficiency <@ba.vup>+{usgs:0.0%}</>"
+      },
+      {
+        "name": "Flow: Only Bloodbath",
+        "description": ""
+      }
+    ]
+  },
+  "sanguineMeridian": {
+    "name": "Sanguine Meridian",
+    "description": "",
+    "decoDesc": "",
+    "skills": [
+      {
+        "name": "Intellect [L]",
+        "description": "Intellect <@ba.vup>+{wisd}</>"
+      },
+      {
+        "name": "ATK [L]",
+        "description": "ATK <@ba.vup>+{atk:0.0%}</>"
+      },
+      {
+        "name": "Suppression: Pulse of Life",
+        "description": ""
+      }
+    ]
+  },
+  "candleLight": {
+    "name": "Candle Light",
+    "description": "",
+    "decoDesc": "",
+    "skills": [
+      {
+        "name": "Intellect [L]",
+        "description": "Intellect <@ba.vup>+{wisd}</>"
+      },
+      {
+        "name": "Heat DMG [L]",
+        "description": "Heat DMG Dealt <@ba.vup>+{firedam:0.0%}</>"
+      },
+      {
+        "name": "Unknown",
+        "description": ""
+      }
+    ]
   }
 }

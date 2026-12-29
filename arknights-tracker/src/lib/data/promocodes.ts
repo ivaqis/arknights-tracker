@@ -114,5 +114,16 @@ export const promocodes: PromocodeData[] = [
         condition: null,
         endTime: "2027-01-03 18:59:00",
         url: ""
+    },
+    {
+        code: "ENDFIELDV2",
+        rewards: [
+            { id: "item_gold", count: 107000 },
+            { id: "item_shot_sticker_channel_v2d0_2", count: 1 }
+        ],
+        startTime: "2026-12-29 11:15:00",
+        condition: null,
+        endTime: "2027-01-06 17:00:00",
+        url: ""
     }
 ];

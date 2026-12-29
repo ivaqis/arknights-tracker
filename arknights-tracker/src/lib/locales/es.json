@@ -1129,7 +1129,9 @@
     "si": "Si",
     "argentFlow": "Argent Flow",
     "mimino": "Mimino",
-    "kay": "Kay"
+    "kay": "Kay",
+    "warfarin": "Warfarin",
+    "namtch": "Namtch"
   },
   "weaponsList": {
     "custom_weapon": "Arma personalizada",
@@ -1219,7 +1221,11 @@
     "lunarCalling": "Llamado lunar",
     "sweetDeal": "Oferta dulce",
     "raidComet": "Cometa de incursión",
-    "starOfTomorrow": "Estrella del mañana"
+    "starOfTomorrow": "Estrella del mañana",
+    "shockingArc": "Arco electrizante",
+    "radiantLight": "Luz radiante",
+    "sanguineMeridian": "Meridiano sanguíneo",
+    "candleLight": "Luz de vela"
   },
   "cookies": {
     "title": "Usamos cookies",
@@ -3621,7 +3627,8 @@
     "item_activity_cardgame_token_1": "Billete Zanahoria",
     "item_cardgame_gold_1": "Witchgeld",
     "item_charpotentialup_chr_0039_mimino": "Ficha de Mimino",
-    "item_user_avatar_chr_0039_mimino": "Mimino"
+    "item_user_avatar_chr_0039_mimino": "Mimino",
+    "item_shot_sticker_channel_v2d0_2": "Calcomanía: Tarjeta transparente del primer aniversario"
   },
   "buildingNames": {
     "component_mc_1": "Unidad de ajuste",

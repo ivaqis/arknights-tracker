@@ -10473,6 +10473,13 @@
     "decoDesc": "Una calcomanía de “Cicatriz Metálica desatada”. Llévala y álzate como Señor de Cicatriz Metálica.",
     "obtainWays": []
   },
+  "item_shot_sticker_channel_v2d0_2": {
+    "name": "Calcomanía: Tarjeta transparente del primer aniversario",
+    "type": "Calcomanía fotográfica",
+    "desc": "Una calcomanía decorativa que puede aplicarse a una fotografía. Puede utilizarse en la función de la cámara.",
+    "decoDesc": "Una calcomanía obtenida en “Celebración de primer aniversario”. Nunca recorriste tus caminos en Talos-II en soledad.",
+    "obtainWays": []
+  },
   "item_shot_sticker_giftpack_1": {
     "name": "Calcomanía: Supresor",
     "type": "Calcomanía fotográfica",

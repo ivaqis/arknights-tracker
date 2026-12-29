@@ -1128,7 +1128,9 @@
     "si": "スー",
     "argentFlow": "ミンホ",
     "mimino": "ミミノ",
-    "kay": "ケーちゃん"
+    "kay": "ケーちゃん",
+    "warfarin": "ワルファリン",
+    "namtch": "ナンチー"
   },
   "weaponsList": {
     "custom_weapon": "カスタム武器",
@@ -1218,7 +1220,11 @@
     "lunarCalling": "問月",
     "sweetDeal": "スウィートディール",
     "raidComet": "アサルトメテオ",
-    "starOfTomorrow": "ライジングスター"
+    "starOfTomorrow": "ライジングスター",
+    "shockingArc": "アークショック",
+    "radiantLight": "光輝",
+    "sanguineMeridian": "スカーレット・メリディアン",
+    "candleLight": "燭光"
   },
   "cookies": {
     "title": "クッキーを使用しています",
@@ -3620,7 +3626,8 @@
     "item_activity_cardgame_token_1": "キャロット幣",
     "item_cardgame_gold_1": "巫術コイン",
     "item_charpotentialup_chr_0039_mimino": "ミミノの印",
-    "item_user_avatar_chr_0039_mimino": "ミミノ"
+    "item_user_avatar_chr_0039_mimino": "ミミノ",
+    "item_shot_sticker_channel_v2d0_2": "ステッカー・1周年クリアカード"
   },
   "buildingNames": {
     "component_mc_1": "組立機",

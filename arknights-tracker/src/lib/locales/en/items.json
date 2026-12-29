@@ -10467,6 +10467,13 @@
     "decoDesc": "A sticker from \"Metal Scar Unleashed\". Wear this, and rise as Lord of Metal Scar.",
     "obtainWays": []
   },
+  "item_shot_sticker_channel_v2d0_2": {
+    "name": "Sticker: 1st Anniversary Transparent Card",
+    "type": "Photograph Sticker",
+    "desc": "A decorative sticker that can be applied to a photograph. Can be used in the Camera feature.",
+    "decoDesc": "A sticker acquired from \"1st Anniversary Celebration\". Your paths through Talos-II were never walked alone.",
+    "obtainWays": []
+  },
   "item_shot_sticker_giftpack_1": {
     "name": "Sticker: Suppressor",
     "type": "Photograph Sticker",

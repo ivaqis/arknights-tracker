@@ -10467,6 +10467,13 @@
     "decoDesc": "Ein in „Metal Scar legt los“ erhaltener Sticker. Trage ihn und steige als Lord Metal Scar wieder auf.",
     "obtainWays": []
   },
+  "item_shot_sticker_channel_v2d0_2": {
+    "name": "Sticker: Transparente Karte zum 1. Jubiläum",
+    "type": "Fotosticker",
+    "desc": "Ein dekorativer Sticker, der auf ein Foto angewendet werden kann. Kann in der Kamerafunktion verwendet werden.",
+    "decoDesc": "Ein aus „1. Große Jubiläumsfeier“ erhaltener Sticker. Du hast deinen Weg auf Talos-II nie allein beschritten.",
+    "obtainWays": []
+  },
   "item_shot_sticker_giftpack_1": {
     "name": "Sticker: Suppressor",
     "type": "Fotosticker",

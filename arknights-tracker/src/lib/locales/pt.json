@@ -1128,7 +1128,9 @@
     "si": "Si",
     "argentFlow": "Argent Flow",
     "mimino": "Mimino",
-    "kay": "Kay"
+    "kay": "Kay",
+    "warfarin": "Warfarin",
+    "namtch": "Namtch"
   },
   "weaponsList": {
     "custom_weapon": "Arma Personalizada",
@@ -1218,7 +1220,11 @@
     "lunarCalling": "Chamado Lunar",
     "sweetDeal": "Doce Negócio",
     "raidComet": "Cometa Feroz",
-    "starOfTomorrow": "Estrela do Amanhã"
+    "starOfTomorrow": "Estrela do Amanhã",
+    "shockingArc": "Arco Chocante",
+    "radiantLight": "Luz Radiante",
+    "sanguineMeridian": "Meridiano Sanguíneo",
+    "candleLight": "Luz de Velas"
   },
   "cookies": {
     "title": "Usamos cookies",
@@ -3620,7 +3626,8 @@
     "item_activity_cardgame_token_1": "Pagapel Cenoura",
     "item_cardgame_gold_1": "Ouro de Bruxa",
     "item_charpotentialup_chr_0039_mimino": "Símbolo de Mimino",
-    "item_user_avatar_chr_0039_mimino": "Mimino"
+    "item_user_avatar_chr_0039_mimino": "Mimino",
+    "item_shot_sticker_channel_v2d0_2": "Adesivo: Cartão Transparente de 1º Aniversário"
   },
   "buildingNames": {
     "component_mc_1": "Unidade de Montagem",

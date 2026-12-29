@@ -1631,5 +1631,81 @@
         "description": "เมื่อ​เข้าสู่​การต่อสู้​ ทั้งที​ม​จะ​ได้รับ​บัฟ​ <@ba.key>​ไล่ตาม​ความฝัน​</> ซึ่ง​มอบ​ DMG ที่​สร้าง​ <@ba.vup>+{dmg_up:0.0%}</>, ความ​เข้มข้น​ของ​เวท​ <@ba.vup>+{phy_spell_up:0}</> และ​ DEF <@ba.vup>+{def_up:0.0%}</> เป็นเวลา​ {duration:0} วินาที​ เมื่อ​บัฟ​ <@ba.key>​ไล่ตาม​ความฝัน​</> สิ้นสุดลง​ ผู้​สวมใส่​จะ​ฟื้นฟู​ HP ให้​ทั้งที​ม​ <@ba.heal>{hp_up_c:0}</> หน่วย​\n<@ba.info>​เอฟเฟกต์​ชื่อ​เดียวกัน​ไม่​สามารถ​ส​แ​ต็​ก​กัน​ได้​</>"
       }
     ]
+  },
+  "shockingArc": {
+    "name": "ช็อก​กิง​อาร์ค",
+    "description": "",
+    "decoDesc": "",
+    "skills": [
+      {
+        "name": "ความมุ่งมั่น​ [L]",
+        "description": "ความมุ่งมั่น​ <@ba.vup>+{will}</>"
+      },
+      {
+        "name": "ประสิทธิภาพ​อัล​ติ​เมท​ [L]",
+        "description": "ประสิทธิภาพ​การ​เพิ่มค่า​อัล​ติ​เมท​ <@ba.vup>+{usgs:0.0%}</>"
+      },
+      {
+        "name": "ไหล​ลื่น​: ลม​ร้อน​ประจุ​สายฟ้า",
+        "description": ""
+      }
+    ]
+  },
+  "radiantLight": {
+    "name": "เรเดียน​ต์​ไลต์",
+    "description": "",
+    "decoDesc": "",
+    "skills": [
+      {
+        "name": "ความคล่องแคล่ว​ [L]",
+        "description": "ความคล่องแคล่ว​ <@ba.vup>+{agi}</>"
+      },
+      {
+        "name": "ประสิทธิภาพ​อัล​ติ​เมท​ [L]",
+        "description": "ประสิทธิภาพ​การ​เพิ่มค่า​อัล​ติ​เมท​ <@ba.vup>+{usgs:0.0%}</>"
+      },
+      {
+        "name": "ไหล​ลื่น​: มี​เพียง​การนองเลือด",
+        "description": ""
+      }
+    ]
+  },
+  "sanguineMeridian": {
+    "name": "เมอ​ริ​เดียน​สี​เลือด",
+    "description": "",
+    "decoDesc": "",
+    "skills": [
+      {
+        "name": "สติปัญญา​ [L]",
+        "description": "สติปัญญา​ <@ba.vup>+{wisd}</>"
+      },
+      {
+        "name": "ATK [L]",
+        "description": "ATK <@ba.vup>+{atk:0.0%}</>"
+      },
+      {
+        "name": "ปราบปราม​: ชีพจร​แห่ง​ชีวิต",
+        "description": ""
+      }
+    ]
+  },
+  "candleLight": {
+    "name": "แคน​เดิล​ไลต์",
+    "description": "",
+    "decoDesc": "",
+    "skills": [
+      {
+        "name": "สติปัญญา​ [L]",
+        "description": "สติปัญญา​ <@ba.vup>+{wisd}</>"
+      },
+      {
+        "name": "DMG ความร้อน​ [L]",
+        "description": "สร้าง​ DMG ความร้อน​ <@ba.vup>+{firedam:0.0%}</>"
+      },
+      {
+        "name": "ไม่รู้​จัก",
+        "description": ""
+      }
+    ]
   }
 }

@@ -1631,5 +1631,81 @@
         "description": "All'inizio della battaglia, l'intera squadra ottiene il potenziamento <@ba.key>Slancio verso il sogno</>, che conferisce <@ba.vup>+{dmg_up:0.0%}</> di danni inflitti, <@ba.vup>+{phy_spell_up:0}</> di intensità delle Arti e <@ba.vup>+{def_up:0.0%}</> di DIF per {duration:0} s. Quando <@ba.key>Slancio verso il sogno</> termina, l'attaccante restituisce <@ba.heal>{hp_up_c:0}</> PS all'intera squadra.\n<@ba.info>Gli effetti dello stesso tipo non si accumulano.</>"
       }
     ]
+  },
+  "shockingArc": {
+    "name": "Arco scioccante",
+    "description": "",
+    "decoDesc": "",
+    "skills": [
+      {
+        "name": "Volontà [L]",
+        "description": "Volontà <@ba.vup>+{will}</>"
+      },
+      {
+        "name": "Velocità SUP [L]",
+        "description": "Velocità di incremento dell'energia suprema <@ba.vup>+{usgs:0.0%}</>"
+      },
+      {
+        "name": "Flusso: Scirocco ionizzante",
+        "description": ""
+      }
+    ]
+  },
+  "radiantLight": {
+    "name": "Luce radiosa",
+    "description": "",
+    "decoDesc": "",
+    "skills": [
+      {
+        "name": "Agilità [L]",
+        "description": "Agilità <@ba.vup>+{agi}</>"
+      },
+      {
+        "name": "Velocità SUP [L]",
+        "description": "Velocità di incremento dell'energia suprema <@ba.vup>+{usgs:0.0%}</>"
+      },
+      {
+        "name": "Flusso: Solo bagno di sangue",
+        "description": ""
+      }
+    ]
+  },
+  "sanguineMeridian": {
+    "name": "Meridiano scarlatto",
+    "description": "",
+    "decoDesc": "",
+    "skills": [
+      {
+        "name": "Intelletto [L]",
+        "description": "Intelletto <@ba.vup>+{wisd}</>"
+      },
+      {
+        "name": "ATT [L]",
+        "description": "ATT <@ba.vup>+{atk:0.0%}</>"
+      },
+      {
+        "name": "Soppressione: Battito vitale",
+        "description": ""
+      }
+    ]
+  },
+  "candleLight": {
+    "name": "Lume di candela",
+    "description": "",
+    "decoDesc": "",
+    "skills": [
+      {
+        "name": "Intelletto [L]",
+        "description": "Intelletto <@ba.vup>+{wisd}</>"
+      },
+      {
+        "name": "Danni da fuoco [L]",
+        "description": "Danni da fuoco inflitti <@ba.vup>+{firedam:0.0%}</>"
+      },
+      {
+        "name": "Sconosciuta",
+        "description": ""
+      }
+    ]
   }
 }

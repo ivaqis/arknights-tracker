@@ -10467,6 +10467,13 @@
     "decoDesc": "Um adesivo de \"Metal Scar Sem Limites\". Use-o e ascenda como o Senhor da Metal Scar.",
     "obtainWays": []
   },
+  "item_shot_sticker_channel_v2d0_2": {
+    "name": "Adesivo: Cartão Transparente de 1º Aniversário",
+    "type": "Adesivo de Fotografia",
+    "desc": "Um adesivo decorativo que pode ser aplicado a uma fotografia. Pode ser usado no recurso de Câmera.",
+    "decoDesc": "Um adesivo obtido na \"1ª Comemoração de Aniversário\". Seus caminhos em Talos-II nunca foram percorridos sozinhos.",
+    "obtainWays": []
+  },
   "item_shot_sticker_giftpack_1": {
     "name": "Adesivo: Supressor",
     "type": "Adesivo de Fotografia",

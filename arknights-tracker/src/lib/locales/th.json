@@ -1128,7 +1128,9 @@
     "si": "ซือ",
     "argentFlow": "อาร์​เจน​ท์​ โฟลว์",
     "mimino": "มิ​มิ​โน",
-    "kay": "เค​ย์"
+    "kay": "เค​ย์",
+    "warfarin": "วอร์​ฟา​ริน",
+    "namtch": "แนม​ท์​ชิ"
   },
   "weaponsList": {
     "custom_weapon": "อาวุธแบบกำหนดเอง",
@@ -1218,7 +1220,11 @@
     "lunarCalling": "จันทรา​เรียกขาน",
     "sweetDeal": "ข้อเสนอ​สุด​คุ้ม",
     "raidComet": "ดาวหาง​จู่โจม",
-    "starOfTomorrow": "ดาว​แห่ง​วันพรุ่งนี้"
+    "starOfTomorrow": "ดาว​แห่ง​วันพรุ่งนี้",
+    "shockingArc": "ช็อก​กิง​อาร์ค",
+    "radiantLight": "เรเดียน​ต์​ไลต์",
+    "sanguineMeridian": "เมอ​ริ​เดียน​สี​เลือด",
+    "candleLight": "แคน​เดิล​ไลต์"
   },
   "cookies": {
     "title": "เราใช้คุกกี้",
@@ -3620,7 +3626,8 @@
     "item_activity_cardgame_token_1": "แบงก์​แครอท",
     "item_cardgame_gold_1": "วิท​ช์​เกล​ด์",
     "item_charpotentialup_chr_0039_mimino": "โท​เคน​ของ​มิ​มิ​โน",
-    "item_user_avatar_chr_0039_mimino": "มิ​มิ​โน"
+    "item_user_avatar_chr_0039_mimino": "มิ​มิ​โน",
+    "item_shot_sticker_channel_v2d0_2": "สติกเกอร์​: การ์ด​ใส​ฉลอง​ครบรอบ​ 1 ปี"
   },
   "buildingNames": {
     "component_mc_1": "ยู​นิต​พิมพ์​แบบ",

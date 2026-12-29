@@ -1631,5 +1631,81 @@
         "description": "Al entrar en batalla, todo el equipo obtiene la mejora <@ba.key>Lucha por un sueño</>, que otorga DAÑ infligido <@ba.vup>+{dmg_up:0.0%}</>, Intensidad de artes <@ba.vup>+{phy_spell_up:0}</> y DEF <@ba.vup>+{def_up:0.0%}</> durante {duration:0}s. Cuando termina <@ba.key>Lucha por un sueño</>, el portador restaura <@ba.heal>{hp_up_c:0}</> PV a todo el equipo.\n<@ba.info>Los efectos con el mismo nombre no se pueden acumular.</>"
       }
     ]
+  },
+  "shockingArc": {
+    "name": "Arco electrizante",
+    "description": "",
+    "decoDesc": "",
+    "skills": [
+      {
+        "name": "Voluntad [G]",
+        "description": "Voluntad <@ba.vup>+{will}</>"
+      },
+      {
+        "name": "Eficiencia MÁX. [G]",
+        "description": "Eficiencia de ganancia máxima <@ba.vup>+{usgs:0.0%}</>"
+      },
+      {
+        "name": "Flujo: Siroco ionizante",
+        "description": ""
+      }
+    ]
+  },
+  "radiantLight": {
+    "name": "Luz radiante",
+    "description": "",
+    "decoDesc": "",
+    "skills": [
+      {
+        "name": "Agilidad [G]",
+        "description": "Agilidad <@ba.vup>+{agi}</>"
+      },
+      {
+        "name": "Eficiencia MÁX. [G]",
+        "description": "Eficiencia de ganancia máxima <@ba.vup>+{usgs:0.0%}</>"
+      },
+      {
+        "name": "Flujo: Solo un baño de sangre",
+        "description": ""
+      }
+    ]
+  },
+  "sanguineMeridian": {
+    "name": "Meridiano sanguíneo",
+    "description": "",
+    "decoDesc": "",
+    "skills": [
+      {
+        "name": "Intelecto [G]",
+        "description": "Intelecto <@ba.vup>+{wisd}</>"
+      },
+      {
+        "name": "ATQ [G]",
+        "description": "ATQ <@ba.vup>+{atk:0.0%}</>"
+      },
+      {
+        "name": "Supresión: Pulso vital",
+        "description": ""
+      }
+    ]
+  },
+  "candleLight": {
+    "name": "Luz de vela",
+    "description": "",
+    "decoDesc": "",
+    "skills": [
+      {
+        "name": "Intelecto [G]",
+        "description": "Intelecto <@ba.vup>+{wisd}</>"
+      },
+      {
+        "name": "DAÑ por calor [G]",
+        "description": "DAÑ por calor infligido <@ba.vup>+{firedam:0.0%}</>"
+      },
+      {
+        "name": "Desconocido",
+        "description": ""
+      }
+    ]
   }
 }

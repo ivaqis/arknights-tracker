@@ -1039,5 +1039,93 @@ export const weapons: Record<string, WeaponData> = {
       "attr_physpell",
       "force"
     ]
+  },
+  "shockingArc": {
+    "id": "shockingArc",
+    "gameId": "wpn_pistol_0014",
+    "name": "Shocking Arc",
+    "rarity": 6,
+    "weapon": "handcannon",
+    "skills": [
+      "attr_will",
+      "attr_usp",
+      "tacafter"
+    ],
+    "materials": [
+      "item_weapon_break_low",
+      "item_plant_spcstone_1_1",
+      "item_plant_spcstone_1_2",
+      "item_weapon_break_high",
+      "item_plant_spcstone_1_3",
+      "item_plant_spcstone_2_2",
+      "item_char_skill_specialize_1"
+    ],
+    "isForesight": true
+  },
+  "radiantLight": {
+    "id": "radiantLight",
+    "gameId": "wpn_pistol_0015",
+    "name": "Radiant Light",
+    "rarity": 6,
+    "weapon": "handcannon",
+    "skills": [
+      "attr_agi",
+      "attr_usp",
+      "tacafter"
+    ],
+    "materials": [
+      "item_weapon_break_low",
+      "item_plant_spcstone_1_1",
+      "item_plant_spcstone_1_2",
+      "item_weapon_break_high",
+      "item_plant_spcstone_1_3",
+      "item_plant_spcstone_2_3",
+      "item_char_skill_specialize_6"
+    ],
+    "isForesight": true
+  },
+  "sanguineMeridian": {
+    "id": "sanguineMeridian",
+    "gameId": "wpn_sword_0027",
+    "name": "Sanguine Meridian",
+    "rarity": 6,
+    "weapon": "sword",
+    "skills": [
+      "attr_wisd",
+      "attr_atk",
+      "tactic"
+    ],
+    "materials": [
+      "item_weapon_break_low",
+      "item_plant_spcstone_1_1",
+      "item_plant_spcstone_1_2",
+      "item_weapon_break_high",
+      "item_plant_spcstone_1_3",
+      "item_plant_spcstone_2_3",
+      "item_char_skill_specialize_6"
+    ],
+    "isForesight": true
+  },
+  "candleLight": {
+    "id": "candleLight",
+    "gameId": "wpn_sword_0028",
+    "name": "Candle Light",
+    "rarity": 6,
+    "weapon": "sword",
+    "skills": [
+      "attr_wisd",
+      "attr_firedam",
+      "consume"
+    ],
+    "materials": [
+      "item_weapon_break_low",
+      "item_plant_spcstone_1_1",
+      "item_plant_spcstone_1_2",
+      "item_weapon_break_high",
+      "item_plant_spcstone_1_3",
+      "item_plant_spcstone_2_1",
+      "item_char_skill_specialize_5"
+    ],
+    "isForesight": true
   }
 };

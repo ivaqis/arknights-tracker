@@ -1167,7 +1167,9 @@
     "si": "祀",
     "argentFlow": "明河",
     "mimino": "米米諾",
-    "kay": "小刻"
+    "kay": "小刻",
+    "warfarin": "華法琳",
+    "namtch": "南契"
   },
   "weaponsList": {
     "custom_weapon": "自訂武器",
@@ -1257,7 +1259,11 @@
     "lunarCalling": "喚月",
     "sweetDeal": "甜美交易",
     "raidComet": "突擊流星",
-    "starOfTomorrow": "明日之星"
+    "starOfTomorrow": "明日之星",
+    "shockingArc": "驚雷",
+    "radiantLight": "輝光",
+    "sanguineMeridian": "赤紅道標",
+    "candleLight": "燭光"
   },
   "cookies": {
     "title": "我們使用 Cookie",
@@ -3659,7 +3665,8 @@
     "item_activity_cardgame_token_1": "蘿蔔大鈔",
     "item_cardgame_gold_1": "巫術金塊",
     "item_charpotentialup_chr_0039_mimino": "米米諾的信物",
-    "item_user_avatar_chr_0039_mimino": "米米諾"
+    "item_user_avatar_chr_0039_mimino": "米米諾",
+    "item_shot_sticker_channel_v2d0_2": "貼紙·一週年紀念透卡"
   },
   "buildingNames": {
     "component_mc_1": "配件機",

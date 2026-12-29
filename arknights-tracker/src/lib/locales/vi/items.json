@@ -10467,6 +10467,13 @@
     "decoDesc": "Một nhãn dán từ \"Metal Scar Bùng Nổ\". Đội nó lên và trở thành Chúa Tể Metal Scar.",
     "obtainWays": []
   },
+  "item_shot_sticker_channel_v2d0_2": {
+    "name": "Nhãn Dán: Thẻ Trong Suốt Kỷ Niệm 1 Năm",
+    "type": "Nhãn Dán Ảnh",
+    "desc": "Nhãn dán trang trí có thể dán lên ảnh. Có thể sử dụng trong tính năng Camera.",
+    "decoDesc": "Một nhãn dán nhận được từ sự kiện \"Lễ Kỷ Niệm 1 Năm\". Trên mọi nẻo đường Ngài đã đi qua tại Talos-II, luôn có những người đồng hành bên cạnh.",
+    "obtainWays": []
+  },
   "item_shot_sticker_giftpack_1": {
     "name": "Nhãn dán: Bộ Áp Chế",
     "type": "Nhãn Dán Ảnh",

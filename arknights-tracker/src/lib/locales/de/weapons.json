@@ -1631,5 +1631,81 @@
         "description": "Zu Kampfbeginn erhält das gesamte Team den Buff <@ba.key>Traumstreben</>. Dieser gewährt {duration:0} Sek. lang <@ba.vup>+{dmg_up:0.0%}</> Verursachter SDN, <@ba.vup>+{phy_spell_up:0}</> Technik-Intensität und <@ba.vup>+{def_up:0.0%}</> VERT. Wenn <@ba.key>Traumstreben</> endet, stellt der Anwender <@ba.heal>{hp_up_c:0}</> LP für das gesamte Team wieder her.\n<@ba.info>Effekte desselben Namens sind nicht kumulierbar.</>"
       }
     ]
+  },
+  "shockingArc": {
+    "name": "Schock-Arcus",
+    "description": "",
+    "decoDesc": "",
+    "skills": [
+      {
+        "name": "Wille [L]",
+        "description": "Wille <@ba.vup>+{will}</>."
+      },
+      {
+        "name": "ULT-Effizienz [L]",
+        "description": "Ultimative Effizienzsteigerung <@ba.vup>+{usgs:0.0%}</>."
+      },
+      {
+        "name": "Strömung: Ionisierender Scirocco",
+        "description": ""
+      }
+    ]
+  },
+  "radiantLight": {
+    "name": "Strahlendes Licht",
+    "description": "",
+    "decoDesc": "",
+    "skills": [
+      {
+        "name": "Beweglichkeit [L]",
+        "description": "Beweglichkeit <@ba.vup>+{agi}</>."
+      },
+      {
+        "name": "ULT-Effizienz [L]",
+        "description": "Ultimative Effizienzsteigerung <@ba.vup>+{usgs:0.0%}</>."
+      },
+      {
+        "name": "Strömung: Nur Blutbad",
+        "description": ""
+      }
+    ]
+  },
+  "sanguineMeridian": {
+    "name": "Blutmeridian",
+    "description": "",
+    "decoDesc": "",
+    "skills": [
+      {
+        "name": "Intellekt [L]",
+        "description": "Intellekt <@ba.vup>+{wisd}</>."
+      },
+      {
+        "name": "ANG [L]",
+        "description": "ANG <@ba.vup>+{atk:0.0%}</>"
+      },
+      {
+        "name": "Unterdrückung: Puls des Lebens",
+        "description": ""
+      }
+    ]
+  },
+  "candleLight": {
+    "name": "Kerzenschein",
+    "description": "",
+    "decoDesc": "",
+    "skills": [
+      {
+        "name": "Intellekt [L]",
+        "description": "Intellekt <@ba.vup>+{wisd}</>."
+      },
+      {
+        "name": "Hitze-SDN [L]",
+        "description": "Verursachter Hitze-SDN <@ba.vup>+{firedam:0.0%}</>."
+      },
+      {
+        "name": "Unbekannt",
+        "description": ""
+      }
+    ]
   }
 }

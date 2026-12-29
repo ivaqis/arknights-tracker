@@ -1128,7 +1128,9 @@
     "si": "Si",
     "argentFlow": "Flusso argentato",
     "mimino": "Mimino",
-    "kay": "Kay"
+    "kay": "Kay",
+    "warfarin": "Warfarin",
+    "namtch": "Namtch"
   },
   "weaponsList": {
     "custom_weapon": "Arma Personalizzata",
@@ -1218,7 +1220,11 @@
     "lunarCalling": "Richiamo lunare",
     "sweetDeal": "Dolce affare",
     "raidComet": "Cometa d'assalto",
-    "starOfTomorrow": "Stella del domani"
+    "starOfTomorrow": "Stella del domani",
+    "shockingArc": "Arco scioccante",
+    "radiantLight": "Luce radiosa",
+    "sanguineMeridian": "Meridiano scarlatto",
+    "candleLight": "Lume di candela"
   },
   "cookies": {
     "title": "Utilizziamo i cookie",
@@ -3620,7 +3626,8 @@
     "item_activity_cardgame_token_1": "Bancarota",
     "item_cardgame_gold_1": "Stregororia",
     "item_charpotentialup_chr_0039_mimino": "Gettone di Mimino",
-    "item_user_avatar_chr_0039_mimino": "Mimino"
+    "item_user_avatar_chr_0039_mimino": "Mimino",
+    "item_shot_sticker_channel_v2d0_2": "Adesivo: Carta trasparente 1° anniversario"
   },
   "buildingNames": {
     "component_mc_1": "Unità di adattamento",

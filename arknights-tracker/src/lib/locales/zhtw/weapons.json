@@ -1631,5 +1631,81 @@
         "description": "當隊伍進入戰鬥時，全隊獲得<@ba.key>憧憬</>，造成的傷害<@ba.vup>+{dmg_up:0.0%}</>，源石技藝強度<@ba.vup>+{phy_spell_up:0}</>，防禦力<@ba.vup>+{def_up:0.0%}</>，持續{duration:0}秒；<@ba.key>憧憬</>結束時，裝備者為全隊回復<@ba.heal>{hp_up_c:0}</>點生命值。\n<@ba.info>同名效果無法疊加。</>"
       }
     ]
+  },
+  "shockingArc": {
+    "name": "驚雷",
+    "description": "",
+    "decoDesc": "",
+    "skills": [
+      {
+        "name": "意志提升·大",
+        "description": "意志<@ba.vup>+{will}</>"
+      },
+      {
+        "name": "終結技蓄能效率提升·大",
+        "description": "終結技蓄能效率<@ba.vup>+{usgs:0.0%}</>"
+      },
+      {
+        "name": "流轉·驚雷烈風",
+        "description": ""
+      }
+    ]
+  },
+  "radiantLight": {
+    "name": "輝光",
+    "description": "",
+    "decoDesc": "",
+    "skills": [
+      {
+        "name": "敏捷提升·大",
+        "description": "敏捷<@ba.vup>+{agi}</>"
+      },
+      {
+        "name": "終結技蓄能效率提升·大",
+        "description": "終結技蓄能效率<@ba.vup>+{usgs:0.0%}</>"
+      },
+      {
+        "name": "流轉·唯有浴血",
+        "description": ""
+      }
+    ]
+  },
+  "sanguineMeridian": {
+    "name": "赤紅道標",
+    "description": "",
+    "decoDesc": "",
+    "skills": [
+      {
+        "name": "智識提升·大",
+        "description": "智識<@ba.vup>+{wisd}</>"
+      },
+      {
+        "name": "攻擊提升·大",
+        "description": "攻擊力<@ba.vup>+{atk:0.0%}</>"
+      },
+      {
+        "name": "壓制·命脈湧動",
+        "description": ""
+      }
+    ]
+  },
+  "candleLight": {
+    "name": "燭光",
+    "description": "",
+    "decoDesc": "",
+    "skills": [
+      {
+        "name": "智識提升·大",
+        "description": "智識<@ba.vup>+{wisd}</>"
+      },
+      {
+        "name": "灼熱傷害提升·大",
+        "description": "灼熱傷害<@ba.vup>+{firedam:0.0%}</>"
+      },
+      {
+        "name": "未知",
+        "description": ""
+      }
+    ]
   }
 }

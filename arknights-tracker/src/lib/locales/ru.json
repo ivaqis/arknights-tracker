@@ -1331,7 +1331,9 @@
     "si": "Си",
     "argentFlow": "Серебристый Поток",
     "mimino": "Мимино",
-    "kay": "Кей"
+    "kay": "Кей",
+    "warfarin": "Варфарин",
+    "namtch": "Намч"
   },
   "weaponsList": {
     "custom_weapon": "Кастомное оружие",
@@ -1421,7 +1423,11 @@
     "lunarCalling": "Зов луны",
     "sweetDeal": "Приятная сделка",
     "raidComet": "Штурмовая комета",
-    "starOfTomorrow": "Звезда завтрашнего дня"
+    "starOfTomorrow": "Звезда завтрашнего дня",
+    "shockingArc": "Шоковая дуга",
+    "radiantLight": "Сияющий свет",
+    "sanguineMeridian": "Кровавый меридиан",
+    "candleLight": "Свет свечи"
   },
   "cookies": {
     "title": "Мы используем куки",
@@ -3825,7 +3831,8 @@
     "item_activity_cardgame_token_1": "Моркокупюра",
     "item_cardgame_gold_1": "Колдозлато",
     "item_charpotentialup_chr_0039_mimino": "Жетон Мимино",
-    "item_user_avatar_chr_0039_mimino": "Мимино"
+    "item_user_avatar_chr_0039_mimino": "Мимино",
+    "item_shot_sticker_channel_v2d0_2": "Стикер «Прозрачная карточка 1-й годовщины»"
   },
   "buildingNames": {
     "component_mc_1": "Модуль штамповки",

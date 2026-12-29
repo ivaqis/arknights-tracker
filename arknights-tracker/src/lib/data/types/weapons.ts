@@ -5,4 +5,6 @@ export interface WeaponData {
     readonly rarity: number;
     readonly weapon: string;
     readonly skills: readonly string[];
+    readonly materials?: readonly string[];
+    readonly isForesight?: boolean;
 }

@@ -1128,7 +1128,9 @@
     "si": "Si",
     "argentFlow": "Silberfluss",
     "mimino": "Mimino",
-    "kay": "Kay"
+    "kay": "Kay",
+    "warfarin": "Warfarin",
+    "namtch": "Namtch"
   },
   "weaponsList": {
     "custom_weapon": "Benutzerdefinierte Waffe",
@@ -1218,7 +1220,11 @@
     "lunarCalling": "Mondruf",
     "sweetDeal": "Süßer Deal",
     "raidComet": "Überfall-Komet",
-    "starOfTomorrow": "Stern von morgen"
+    "starOfTomorrow": "Stern von morgen",
+    "shockingArc": "Schock-Arcus",
+    "radiantLight": "Strahlendes Licht",
+    "sanguineMeridian": "Blutmeridian",
+    "candleLight": "Kerzenschein"
   },
   "cookies": {
     "title": "Wir verwenden Cookies",
@@ -3620,7 +3626,8 @@
     "item_activity_cardgame_token_1": "Karottenscheyn",
     "item_cardgame_gold_1": "Hexengeld",
     "item_charpotentialup_chr_0039_mimino": "Miminos Token",
-    "item_user_avatar_chr_0039_mimino": "Mimino"
+    "item_user_avatar_chr_0039_mimino": "Mimino",
+    "item_shot_sticker_channel_v2d0_2": "Sticker: Transparente Karte zum 1. Jubiläum"
   },
   "buildingNames": {
     "component_mc_1": "Einpasseinheit",

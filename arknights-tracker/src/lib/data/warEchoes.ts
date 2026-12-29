@@ -716,7 +716,7 @@ export const warEchoesSeasons: WarEchoesSeason[] = [
         "id": "5",
         "name": "Season of Phantasia",
         "startTime": "2026-10-15 06:00:00",
-        "startTimeAsia": "2026-10-15 11:00:00",
+        "startTimeAsia": "2026-10-14 17:00:00",
         "endTime": "2026-11-05 12:00:00",
         "weeks": [
             {

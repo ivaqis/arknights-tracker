@@ -10467,6 +10467,13 @@
     "decoDesc": "Un autocollant de « Metal Scar déchaîné » : avec lui, devenez Monarque suprême de Metal Scar.",
     "obtainWays": []
   },
+  "item_shot_sticker_channel_v2d0_2": {
+    "name": "Autocollant : carte transparente du 1er anniversaire",
+    "type": "Autocollant photo",
+    "desc": "Un autocollant décoratif pouvant être apposé sur une photographie. Peut être utilisé dans le mode Photo.",
+    "decoDesc": "Un autocollant obtenu lors de la « Célébration du 1er anniversaire ». Vous n'avez jamais arpenté les chemins de Talos-II en solitaire.",
+    "obtainWays": []
+  },
   "item_shot_sticker_giftpack_1": {
     "name": "Autocollant : suppresseur",
     "type": "Autocollant photo",

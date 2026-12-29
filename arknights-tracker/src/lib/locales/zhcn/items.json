@@ -10467,6 +10467,13 @@
     "decoDesc": "自“豪放铁痕”中获得的贴纸。从现在起，你是铁痕的领袖。",
     "obtainWays": []
   },
+  "item_shot_sticker_channel_v2d0_2": {
+    "name": "贴纸·一周年纪念透卡 ",
+    "type": "拍照贴纸",
+    "desc": "贴在照片上的装饰贴纸，可以在拍照功能中使用。",
+    "decoDesc": "自\"一周年庆典\"中获得的贴纸。在塔卫二上走过的每一段路，都有人与您并肩。",
+    "obtainWays": []
+  },
   "item_shot_sticker_giftpack_1": {
     "name": "贴纸·抑制器",
     "type": "拍照贴纸",

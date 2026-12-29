@@ -1631,5 +1631,81 @@
         "description": "Khi vào trận, toàn đội nhận hiệu ứng tăng cường <@ba.key>Theo Đuổi Giấc Mơ</>, ST Gây Ra <@ba.vup>+{dmg_up:0.0%}</>, Công Phép <@ba.vup>+{phy_spell_up:0}</> và Thủ <@ba.vup>+{def_up:0.0%}</> trong {duration:0} giây. Khi <@ba.key>Theo Đuổi Giấc Mơ</> kết thúc, người thi triển hồi lại <@ba.heal>{hp_up_c:0}</> HP cho toàn đội.\n<@ba.info>Hiệu ứng cùng tên không cộng dồn.</>"
       }
     ]
+  },
+  "shockingArc": {
+    "name": "Lôi Hồ Quang",
+    "description": "",
+    "decoDesc": "",
+    "skills": [
+      {
+        "name": "Ý Chí [Lớn]",
+        "description": "Ý Chí <@ba.vup>+{will}</>"
+      },
+      {
+        "name": "Hiệu Quả Nhận TK [Lớn]",
+        "description": "Hiệu Quả Nhận Tuyệt Kỹ <@ba.vup>+{usgs:0.0%}</>"
+      },
+      {
+        "name": "Uyển Chuyển: Nhiệt Phong Ion Hóa",
+        "description": ""
+      }
+    ]
+  },
+  "radiantLight": {
+    "name": "Hào Quang Rực Rỡ",
+    "description": "",
+    "decoDesc": "",
+    "skills": [
+      {
+        "name": "Nhanh Nhẹn [Lớn]",
+        "description": "Nhanh Nhẹn <@ba.vup>+{agi}</>"
+      },
+      {
+        "name": "Hiệu Quả Nhận TK [Lớn]",
+        "description": "Hiệu Quả Nhận Tuyệt Kỹ <@ba.vup>+{usgs:0.0%}</>"
+      },
+      {
+        "name": "Uyển Chuyển: Chỉ Có Huyết Chiến",
+        "description": ""
+      }
+    ]
+  },
+  "sanguineMeridian": {
+    "name": "Huyết Mạch",
+    "description": "",
+    "decoDesc": "",
+    "skills": [
+      {
+        "name": "Trí Tuệ [Lớn]",
+        "description": "Trí Tuệ <@ba.vup>+{wisd}</>"
+      },
+      {
+        "name": "Tấn Công [Lớn]",
+        "description": "Tấn Công <@ba.vup>+{atk:0.0%}</>"
+      },
+      {
+        "name": "Áp Chế: Mạch Sống",
+        "description": ""
+      }
+    ]
+  },
+  "candleLight": {
+    "name": "Ánh Nến",
+    "description": "",
+    "decoDesc": "",
+    "skills": [
+      {
+        "name": "Trí Tuệ [Lớn]",
+        "description": "Trí Tuệ <@ba.vup>+{wisd}</>"
+      },
+      {
+        "name": "ST Nhiệt [Lớn]",
+        "description": "ST Nhiệt Gây Ra <@ba.vup>+{firedam:0.0%}</>"
+      },
+      {
+        "name": "Không Xác Định",
+        "description": ""
+      }
+    ]
   }
 }

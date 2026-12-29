@@ -8,5 +8,6 @@ export interface CharacterData {
     birthDate: string;
     gameId: string;
     apiId: string | null;
+    readonly materials?: readonly string[];
     readonly isForesight?: boolean;
 }

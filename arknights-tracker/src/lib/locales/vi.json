@@ -1167,7 +1167,9 @@
     "si": "Si",
     "argentFlow": "Argent Flow",
     "mimino": "Mimino",
-    "kay": "Kay"
+    "kay": "Kay",
+    "warfarin": "Warfarin",
+    "namtch": "Namtch"
   },
   "weaponsList": {
     "custom_weapon": "Vũ Khí Tùy Chỉnh",
@@ -1257,7 +1259,11 @@
     "lunarCalling": "Lời Gọi Trăng",
     "sweetDeal": "Thương Vụ Ngọt Ngào",
     "raidComet": "Sao Chổi Đột Kích",
-    "starOfTomorrow": "Ngôi Sao Ngày Mai"
+    "starOfTomorrow": "Ngôi Sao Ngày Mai",
+    "shockingArc": "Lôi Hồ Quang",
+    "radiantLight": "Hào Quang Rực Rỡ",
+    "sanguineMeridian": "Huyết Mạch",
+    "candleLight": "Ánh Nến"
   },
   "cookies": {
     "title": "Chúng tôi sử dụng cookie",
@@ -3659,7 +3665,8 @@
     "item_activity_cardgame_token_1": "Tiền Giấy Cà Rốt",
     "item_cardgame_gold_1": "Phù Tệ",
     "item_charpotentialup_chr_0039_mimino": "Tín Vật của Mimino",
-    "item_user_avatar_chr_0039_mimino": "Mimino"
+    "item_user_avatar_chr_0039_mimino": "Mimino",
+    "item_shot_sticker_channel_v2d0_2": "Nhãn Dán: Thẻ Trong Suốt Kỷ Niệm 1 Năm"
   },
   "buildingNames": {
     "component_mc_1": "Máy Lắp Ráp",
