@@ -1038,11 +1038,11 @@
                                 </Tooltip>
 
                                 <img
-                                    src={d.info?.base?.avatarUrl || (d.info?.chars?.[0]?.charData?.avatarSqUrl) || "/images/operators/icons/endministrator1.png"}
+                                    src={d.info?.base?.avatarUrl || (d.info?.chars?.[0]?.charData?.avatarSqUrl) || "/images/operators/icons/endministrator1.webp"}
                                     alt="Roster Leader"
                                     referrerpolicy="no-referrer"
                                     class="w-12 h-12 rounded bg-white/10 border border-white/20 object-cover shrink-0"
-                                    on:error={(e) => { (e.currentTarget as HTMLImageElement).src = '/images/operators/icons/endministrator1.png'; }}
+                                    on:error={(e) => { (e.currentTarget as HTMLImageElement).src = '/images/operators/icons/endministrator1.webp'; }}
                                 />
                                 <div class="flex-1 min-w-0 flex flex-col gap-0.5">
                                     <div class="flex items-center gap-1.5">

@@ -1428,7 +1428,7 @@
                                                 class="block w-full h-full overflow-hidden transition-all cursor-pointer rounded-[inherit]"
                                             >
                                                 <img
-                                                    src={`/images/enemies/${baseEnemyId}.png`}
+                                                    src={`/images/enemies/${baseEnemyId}.webp`}
                                                     alt={$t(`enemies.${baseEnemyId}`)}
                                                     class="w-full h-full object-cover"
                                                     on:error={(e) => { (e.currentTarget as HTMLImageElement).src = "/images/boss_placeholder.png"; }}

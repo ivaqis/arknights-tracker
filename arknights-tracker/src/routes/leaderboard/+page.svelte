@@ -1235,7 +1235,7 @@
                                 on:error={(e) => {
                                     const img = e.currentTarget as HTMLImageElement;
                                     if (!img.src.includes('dung_high_difficulty_s6_01')) {
-                                        img.src = '/images/umbralMonument/cover/dung_high_difficulty_s6_01.png';
+                                        img.src = '/images/umbralMonument/cover/dung_high_difficulty_s6_01.webp';
                                     }
                                 }}
                             />

@@ -88,7 +88,7 @@ export async function verifyStoragesAndAssets(vite) {
 
     for (const [charId, files] of Object.entries(characterStickers)) {
         for (const file of files) {
-            assert.ok(fs.existsSync(`static/images/stickers/${file}`), `Missing sticker ${file} for ${charId}`);
+            assert.ok(existsImageUrl(getImagePath(file, "sticker")), `Missing sticker ${file} for ${charId}`);
         }
     }
 

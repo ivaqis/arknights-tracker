@@ -308,8 +308,8 @@
     $: previewArtUrl = (() => {
         if (!itemId) return "";
         if (isProfileTheme) return `/images/profileThemes/${itemId}.webp`;
-        if (isPortrait) return `/images/portraits/${itemId}.png`;
-        if (isPhotoSticker) return `/images/photoStickers/${itemId}.png`;
+        if (isPortrait) return `/images/portraits/${itemId}.webp`;
+        if (isPhotoSticker) return `/images/photoStickers/${itemId}.webp`;
         return "";
     })();
 

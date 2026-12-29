@@ -251,7 +251,7 @@ export function getImagePath(idOrName: IdInput, variant: string = 'operator-icon
 
     switch (variant) {
         case 'operator-splash':
-            return `/images/operators/splash/${withExt(name)}`;
+            return `/images/operators/splash/${withExt(name, 'webp')}`;
         
         case 'game-item':
         case 'item-game':
@@ -282,25 +282,25 @@ export function getImagePath(idOrName: IdInput, variant: string = 'operator-icon
             return `/images/umbralMonument/cover/${withExt(name, 'webp')}`;
 
         case 'skill-icon':
-            return `/images/operators/skills/${withExt(resolveSkillIconName(name))}`;
+            return `/images/operators/skills/${withExt(resolveSkillIconName(name), 'webp')}`;
 
         case 'operator-preview':
         case 'preview':
-            return `/images/operators/preview/${withExt(resolvePreviewName(name))}`;
+            return `/images/operators/preview/${withExt(resolvePreviewName(name), 'webp')}`;
 
         case 'weapon-icon':
-            return `/images/weapons/${withExt(resolveWeaponName(name))}`;
+            return `/images/weapons/${withExt(resolveWeaponName(name), 'webp')}`;
 
         case 'weapons-big':
-            return `/images/weaponsBig/${withExt(resolveWeaponName(name))}`;
+            return `/images/weaponsBig/${withExt(resolveWeaponName(name), 'webp')}`;
 
         case 'enemy-icon': {
             const mappedName = (enemyVariantMap as Record<string, any>)[name]?.baseId || name;
-            return `/images/enemies/${withExt(mappedName)}`;
+            return `/images/enemies/${withExt(mappedName, 'webp')}`;
         }
 
         case 'equipment':
-            return `/images/equipment/${withExt(name)}`;
+            return `/images/equipment/${withExt(name, 'webp')}`;
 
         case 'suit-logo-w':
             return `/images/suitLogoW/${withExt(name, 'webp')}`;
@@ -309,13 +309,13 @@ export function getImagePath(idOrName: IdInput, variant: string = 'operator-icon
             return `/images/suitLogoD/${withExt(name, 'webp')}`;
 
         case 'attribute-icon':
-            return `/images/operators/attributes/${withExt(name)}`;
+            return `/images/operators/attributes/${withExt(name, 'webp')}`;
             
         case 'fac-skill':
-            return `/images/operators/facSkills/${withExt(name)}`;
+            return `/images/operators/facSkills/${withExt(name, 'webp')}`;
 
         case 'operator-art':
-            return `/images/operators/arts/${withExt(resolveArtName(name), 'png')}`;
+            return `/images/operators/arts/${withExt(resolveArtName(name), 'webp')}`;
 
         case 'operator-art-lq':
             return `/images/operators/artsLQ/${withExt(resolveArtName(name), 'webp')}`;
@@ -335,41 +335,41 @@ export function getImagePath(idOrName: IdInput, variant: string = 'operator-icon
 
         case 'item-tips':
         case 'item-obtain':
-            return `/images/itemTips/${withExt(name)}`;
+            return `/images/itemTips/${withExt(name, 'webp')}`;
 
         case 'operator-battle-icon':
         case 'charbattleicon':
-            return `/images/operators/charbattleicon/${withExt(resolveBattleIconName(name))}`;
+            return `/images/operators/charbattleicon/${withExt(resolveBattleIconName(name), 'webp')}`;
 
         case 'operator-bark-icon':
         case 'aibarkcharicon':
-            return `/images/operators/aibarkcharicon/${withExt(resolveBarkIconName(name))}`;
+            return `/images/operators/aibarkcharicon/${withExt(resolveBarkIconName(name), 'webp')}`;
 
         case 'operator-gacha':
         case 'chargacha':
-            return `/images/operators/chargacha/${withExt(resolveCharGameId(name))}`;
+            return `/images/operators/chargacha/${withExt(resolveCharGameId(name), 'webp')}`;
 
         case 'operator-head-icon':
         case 'charhorheadicon':
-            return `/images/operators/charhorheadicon/${withExt(resolveCharGameId(name))}`;
+            return `/images/operators/charhorheadicon/${withExt(resolveCharGameId(name), 'webp')}`;
 
         case 'operator-info-bg':
         case 'charinfo':
-            return `/images/operators/charinfo/${withExt(resolveCharInfoName(name))}`;
+            return `/images/operators/charinfo/${withExt(resolveCharInfoName(name), 'webp')}`;
 
         case 'operator-gacha-shadow':
         case 'gachashadow':
-            return `/images/operators/gachashadow/${withExt(resolveCharGameId(name))}`;
+            return `/images/operators/gachashadow/${withExt(resolveCharGameId(name), 'webp')}`;
 
         case 'operator-chapter-icon':
         case 'chaptchariconnew': {
             const mapped = CHAPTER_ICON_MAP[name] || CHAPTER_ICON_MAP[(characters as Record<string, any>)[name]?.gameId] || name;
-            return `/images/operators/chaptchariconnew/${withExt(mapped)}`;
+            return `/images/operators/chaptchariconnew/${withExt(mapped, 'webp')}`;
         }
 
         case 'operator-reception-room':
         case 'receptionroom':
-            return `/images/operators/receptionroom/${withExt(resolveReceptionPosterName(name))}`;
+            return `/images/operators/receptionroom/${withExt(resolveReceptionPosterName(name), 'webp')}`;
 
         case 'war-echoes':
         case 'seasontower':
@@ -380,11 +380,11 @@ export function getImagePath(idOrName: IdInput, variant: string = 'operator-icon
             return `/images/umbralMonument/themes/${withExt(name, 'webp')}`;
 
         case 'sticker':
-            return `/images/stickers/${withExt(name)}`;
+            return `/images/stickers/${withExt(name, 'webp')}`;
 
         case 'operator-icon':
         default:
-            return `/images/operators/icons/${withExt(name)}`;
+            return `/images/operators/icons/${withExt(name, 'webp')}`;
     }
 }
 
