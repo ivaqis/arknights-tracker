@@ -2690,5 +2690,44 @@ export const rawEvents: GenericEventData[] = [
         type: "inGame",
         iconPosition: 50,
         version: "1.7"
+    },
+    {
+        id: "ev15-v1.7",
+        title: "events.anniversaryMonthlyPass",
+        name: "Anniversary Monthly Pass",
+        startTime: "2026-12-27 04:00:00",
+        endTime: "2027-02-01 04:00:00",
+        icon: "ev15-v1.7.webp",
+        url: "",
+        color: "#F78A22",
+        layer: 11,
+        type: "inGame",
+        iconPosition: 30,
+        version: "1.7",
+        rewards: [
+            { id: "item_diamond", count: 6000 },
+            { id: "ap_supply_lt_n", count: 30 },
+            { id: "item_bp_double_reward", count: 120 },
+        ]
+    },
+    {
+        id: "ev16-v1.7",
+        title: "events.pallidAnomalySignIn",
+        name: "Pallid Anomaly Sign-In",
+        startTime: "2026-12-31 12:00:00",
+        endTime: "2027-01-06 17:00:00",
+        endTimeAsia: "2027-01-07 06:00:00",
+        icon: "ev16-v1.7.webp",
+        url: "",
+        color: "#4b4b4b",
+        layer: 0,
+        type: "signIn",
+        iconPosition: 50,
+        version: "1.7",
+        rewards: [
+            { day: 1, items: [{ id: "item_ticketgacha_standard_single", count: 1 }, { id: "item_gold", count: 5000 }] },
+            { day: 2, items: [{ id: "item_ticketgacha_standard_single", count: 1 }, { id: "item_gold", count: 5000 }] },
+            { day: 3, items: [{ id: "item_diamond", count: 500 }, { id: "item_gold", count: 5000 }] },
+        ]
     }
 ];
