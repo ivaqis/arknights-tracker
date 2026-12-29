@@ -558,10 +558,10 @@
                 {#each ratingTabs as tab}
                     <Button
                         variant="roundSmall"
-                        color={activeTab === tab.id ? "black" : "gray"}
-                        className={
-              (activeTab === tab.id ? "shadow-md " : "opacity-70 hover:opacity-100 ")
-            }
+                        color={activeTab === tab.id ? "yellow" : "gray"}
+                        className={activeTab === tab.id
+                            ? "shadow-sm !bg-[#FFE145]/15 dark:!bg-[#FFE145]/10"
+                            : "opacity-70 hover:opacity-100"}
                         onClick={() => (activeTab = tab.id)}
                     >
                         {$t(tab.i18nKey)}
