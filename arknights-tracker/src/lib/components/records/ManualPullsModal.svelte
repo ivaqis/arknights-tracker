@@ -2,7 +2,6 @@
     import { createEventDispatcher, onDestroy } from "svelte";
     import { flip } from "svelte/animate";
     import { fade, scale } from "svelte/transition";
-    import { DraggableList } from "$lib/classes/dragndrop/DraggableList";
     import Button from "$lib/components/Button.svelte";
     import Icon from "$lib/components/Icon.svelte";
     import Image from "$lib/components/Image.svelte";
@@ -65,9 +64,12 @@
     let itemSearchQuery = "";
     let itemPickerPos = { top: 0, left: 0 };
 
-    let rowDragList = new DraggableList<string>([]);
     let draggedRowUid: string | null = null;
-    let hoveredRowUid: string | null = null;
+    let dropInsertIndex: number | null = null;
+    let scrollContainerEl: HTMLDivElement | undefined;
+    let rowsListEl: HTMLDivElement | undefined;
+    let autoScrollRafId: number | null = null;
+    let lastPointerY = 0;
 
     let showSaveConfirm = false;
     let showDiscardConfirm = false;
@@ -81,6 +83,7 @@
         initFromStore();
         initializedForOpen = true;
     } else if (!isOpen && initializedForOpen) {
+        stopAutoScroll();
         initializedForOpen = false;
         showBannerDropdown = false;
         openPickerUid = null;
@@ -98,6 +101,7 @@
     }
 
     onDestroy(() => {
+        stopAutoScroll();
         if (typeof document !== "undefined") {
             document.body.classList.remove("overflow-hidden");
             document.body.classList.remove("cursor-grabbing");
@@ -201,7 +205,6 @@
     $: activeBanner = getBannerById(activeBannerId);
     $: isActiveWeaponBanner = isWeaponBannerData(activeBanner);
     $: activeDrafts = activeBannerId ? (draftByBanner[activeBannerId] || []) : [];
-    $: rowDragList.itemList = activeDrafts.map((r) => r.uid);
     $: activeMetrics = computeDraftRowMetrics(activeDrafts, activeBanner?.type);
     $: diff = computeManualDraftDiff(initialByBanner, draftByBanner, serverId);
     $: hasInvalidDates = (() => {
@@ -429,55 +432,103 @@
         showBannerDropdown = false;
     }
 
-    function startRowDrag(uid: string) {
+    function stopAutoScroll() {
+        if (autoScrollRafId !== null && typeof cancelAnimationFrame !== "undefined") {
+            cancelAnimationFrame(autoScrollRafId);
+        }
+        autoScrollRafId = null;
+    }
+
+    function updateDropInsertIndex(clientY: number) {
+        if (!draggedRowUid || !activeBannerId || !rowsListEl) return;
+        const slots = rowsListEl.querySelectorAll<HTMLElement>("[data-row-slot]");
+        if (slots.length === 0) {
+            dropInsertIndex = null;
+            return;
+        }
+
+        const pointerY = clientY - rowsListEl.getBoundingClientRect().top;
+        let insertIdx = slots.length;
+
+        for (let i = 0; i < slots.length; i++) {
+            const mid = slots[i].offsetTop + slots[i].offsetHeight / 2;
+            if (pointerY < mid) {
+                insertIdx = i;
+                break;
+            }
+        }
+
+        dropInsertIndex = insertIdx;
+    }
+
+    function autoScrollStep() {
+        if (!draggedRowUid || !scrollContainerEl) {
+            autoScrollRafId = null;
+            return;
+        }
+        const rect = scrollContainerEl.getBoundingClientRect();
+        const edge = 56;
+        const maxSpeed = 14;
+        let delta = 0;
+
+        if (lastPointerY < rect.top + edge) {
+            const ratio = Math.min(1, (rect.top + edge - lastPointerY) / edge);
+            delta = -Math.max(2, Math.round(maxSpeed * ratio));
+        } else if (lastPointerY > rect.bottom - edge) {
+            const ratio = Math.min(1, (lastPointerY - (rect.bottom - edge)) / edge);
+            delta = Math.max(2, Math.round(maxSpeed * ratio));
+        }
+
+        if (delta !== 0) {
+            const prev = scrollContainerEl.scrollTop;
+            scrollContainerEl.scrollTop += delta;
+            if (scrollContainerEl.scrollTop !== prev) {
+                const clampedY = Math.min(Math.max(lastPointerY, rect.top + 8), rect.bottom - 8);
+                updateDropInsertIndex(clampedY);
+            }
+        }
+
+        autoScrollRafId = requestAnimationFrame(autoScrollStep);
+    }
+
+    function startRowDrag(uid: string, e: PointerEvent) {
         openPickerUid = null;
         showBannerDropdown = false;
-        rowDragList.itemList = activeDrafts.map((r) => r.uid);
-        rowDragList.startDrag(uid);
-        draggedRowUid = rowDragList.draggedItemId;
-        hoveredRowUid = null;
+        lastPointerY = e.clientY;
+        draggedRowUid = uid;
+        updateDropInsertIndex(e.clientY);
         if (typeof document !== "undefined") {
             document.body.classList.add("cursor-grabbing");
         }
-    }
-
-    function applyRowOrderFromDragList() {
-        if (!activeBannerId) return;
-        const byUid = new Map((draftByBanner[activeBannerId] || []).map((r) => [r.uid, r]));
-        const reordered = rowDragList.itemList
-            .map((id) => byUid.get(id))
-            .filter((r): r is ManualDraftPull => Boolean(r));
-        draftByBanner = { ...draftByBanner, [activeBannerId]: reordered };
+        if (autoScrollRafId === null && typeof requestAnimationFrame !== "undefined") {
+            autoScrollRafId = requestAnimationFrame(autoScrollStep);
+        }
     }
 
     function handleWindowPointerMove(e: PointerEvent) {
-        if (!rowDragList.draggedItemId) return;
-        const el = document.elementFromPoint(e.clientX, e.clientY);
-        const rowEl = el?.closest<HTMLElement>("[data-pull-uid]");
-        const targetUid = rowEl?.dataset.pullUid ?? null;
-
-        if (targetUid === hoveredRowUid) return;
-
-        if (hoveredRowUid) {
-            rowDragList.onLeave(hoveredRowUid);
-        }
-        if (targetUid) {
-            const modified = rowDragList.onEnter(targetUid);
-            if (modified) {
-                applyRowOrderFromDragList();
-            }
-        }
-        hoveredRowUid = targetUid;
+        if (!draggedRowUid) return;
+        lastPointerY = e.clientY;
+        updateDropInsertIndex(e.clientY);
     }
 
     function handleWindowPointerUp() {
-        if (!rowDragList.draggedItemId) return;
-        if (hoveredRowUid) {
-            rowDragList.onLeave(hoveredRowUid);
-            hoveredRowUid = null;
+        if (!draggedRowUid) return;
+        stopAutoScroll();
+        if (activeBannerId && dropInsertIndex !== null) {
+            const list = draftByBanner[activeBannerId] || [];
+            const fromIdx = list.findIndex((r) => r.uid === draggedRowUid);
+            if (fromIdx !== -1) {
+                const toIdx = dropInsertIndex > fromIdx ? dropInsertIndex - 1 : dropInsertIndex;
+                if (toIdx !== fromIdx) {
+                    const next = [...list];
+                    const [moved] = next.splice(fromIdx, 1);
+                    next.splice(toIdx, 0, moved);
+                    draftByBanner = { ...draftByBanner, [activeBannerId]: next };
+                }
+            }
         }
-        rowDragList.endDrag();
         draggedRowUid = null;
+        dropInsertIndex = null;
         if (typeof document !== "undefined") {
             document.body.classList.remove("cursor-grabbing");
         }
@@ -567,6 +618,7 @@
     on:keydown={handleKeydown}
     on:pointermove={handleWindowPointerMove}
     on:pointerup={handleWindowPointerUp}
+    on:pointercancel={handleWindowPointerUp}
 />
 
 {#if isOpen}
@@ -739,6 +791,7 @@
             </div>
 
             <div
+                bind:this={scrollContainerEl}
                 class="flex-1 overflow-auto px-4 sm:px-6 pb-4 custom-scrollbar"
                 on:scroll={() => { if (openPickerUid) openPickerUid = null; }}
             >
@@ -757,8 +810,11 @@
                             <div></div>
                         </div>
 
-                        <div class="relative py-1">
-                            <div class="flex items-center h-4 -my-1 group/ins">
+                        <div bind:this={rowsListEl} class="relative py-1">
+                            {#if draggedRowUid && dropInsertIndex === 0}
+                                <div class="h-0.5 rounded-full bg-[#FFE145] shadow-[0_0_8px_rgba(255,225,69,0.65)] pointer-events-none"></div>
+                            {/if}
+                            <div class="flex items-center h-4 -my-1 group/ins transition-opacity {draggedRowUid ? 'opacity-0 pointer-events-none' : ''}">
                                 <button
                                     type="button"
                                     title={$t("page.recordsSettings.manualImport.addPull")}
@@ -789,18 +845,18 @@
                                 {#each activeDrafts as row, index (row.uid)}
                                     {@const metric = activeMetrics[index]}
                                     {@const dateOutOfRange = isManualDateOutOfBannerRange(row.manualDate, activeBanner, serverId)}
-                                    <div animate:flip={{ duration: 100 }}>
+                                    <div data-row-slot={row.uid} animate:flip={{ duration: 140 }}>
                                         <div
                                             data-pull-uid={row.uid}
-                                            class="grid grid-cols-[28px_48px_minmax(150px,190px)_52px_minmax(215px,1fr)_36px] items-center gap-2 px-1 py-1.5 rounded-lg transition-colors {draggedRowUid === row.uid
-                                                ? 'bg-surface-hover/80 ring-1 ring-[#f9b90c]/50'
-                                                : 'hover:bg-surface-hover/40'}"
+                                            class="grid grid-cols-[28px_48px_minmax(150px,190px)_52px_minmax(215px,1fr)_36px] items-center gap-2 px-1 py-1.5 rounded-lg transition-all {draggedRowUid === row.uid
+                                                ? 'bg-surface-hover/60 ring-1 ring-[#f9b90c]/60 opacity-45'
+                                                : draggedRowUid ? '' : 'hover:bg-surface-hover/40'}"
                                         >
                                             <div
                                                 role="button"
                                                 tabindex="-1"
                                                 class="flex items-center justify-center cursor-grab active:cursor-grabbing touch-none select-none"
-                                                on:pointerdown|preventDefault|stopPropagation={() => startRowDrag(row.uid)}
+                                                on:pointerdown|preventDefault|stopPropagation={(e) => startRowDrag(row.uid, e)}
                                             >
                                                 <Icon
                                                     name="dragDots"
@@ -930,7 +986,7 @@
                                         </div>
                                     </div>
 
-                                        <div class="flex items-center h-4 -my-1 group/ins">
+                                        <div class="flex items-center h-4 -my-1 group/ins transition-opacity {draggedRowUid ? 'opacity-0 pointer-events-none' : ''}">
                                             <button
                                                 type="button"
                                                 title={$t("page.recordsSettings.manualImport.addPull")}
@@ -943,6 +999,9 @@
                                             </button>
                                             <div class="flex-1 h-px bg-transparent group-hover/ins:bg-line-dim transition-colors ml-1"></div>
                                         </div>
+                                        {#if draggedRowUid && dropInsertIndex === index + 1}
+                                            <div class="h-0.5 rounded-full bg-[#FFE145] shadow-[0_0_8px_rgba(255,225,69,0.65)] pointer-events-none"></div>
+                                        {/if}
                                     </div>
                                 {/each}
                             {/if}
