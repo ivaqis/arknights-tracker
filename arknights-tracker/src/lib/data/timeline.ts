@@ -2719,7 +2719,7 @@ export const rawEvents: GenericEventData[] = [
         endTimeAsia: "2027-01-07 06:00:00",
         icon: "ev16-v1.7.webp",
         url: "",
-        color: "#4b4b4b",
+        color: "#93f2efff",
         layer: 0,
         type: "signIn",
         iconPosition: 50,
