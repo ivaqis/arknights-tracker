@@ -409,7 +409,7 @@
     "featuredCharacters": "Operator Unggulan",
     "new": "New",
     "version": "Versi",
-    "latest": "Terbaru",
+    "latest": "Versi terbaru",
     "weapons": "Senjata",
     "operators": "Operator",
     "versions": "Versi",
@@ -636,7 +636,8 @@
     "echoesOfWarSeasonOfScattering": "Musim Penyebaran",
     "pallidAnomalySignIn": "Sign In Anomali Pucat",
     "anniversaryMonthlyPass": "Tiket Akses Bulanan Ulang Tahun",
-    "warfarinsWorkday": "Hari Kerja Warfarin"
+    "warfarinsWorkday": "Hari Kerja Warfarin",
+    "newVersionGuide": "Panduan Versi Baru"
   },
   "mouths": {
     "january": "Januari",

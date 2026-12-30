@@ -412,7 +412,7 @@
     "featuredCharacters": "Đặc vụ tiêu biểu",
     "new": "New",
     "version": "Phiên bản",
-    "latest": "Mới nhất",
+    "latest": "Phiên bản mới nhất",
     "weapons": "Vũ khí",
     "operators": "Toán tử",
     "versions": "Phiên bản",
@@ -639,7 +639,8 @@
     "echoesOfWarSeasonOfScattering": "Mùa Phân Tán",
     "pallidAnomalySignIn": "Điểm Danh Dị Biến Nhợt Nhạt",
     "anniversaryMonthlyPass": "Thẻ Tháng Kỷ Niệm",
-    "warfarinsWorkday": "Ngày Làm Việc Của Warfarin"
+    "warfarinsWorkday": "Ngày Làm Việc Của Warfarin",
+    "newVersionGuide": "Hướng Dẫn Phiên Bản Mới"
   },
   "mouths": {
     "january": "Tháng 1",

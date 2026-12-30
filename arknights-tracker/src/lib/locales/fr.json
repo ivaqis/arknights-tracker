@@ -409,7 +409,7 @@
     "featuredCharacters": "Opérateurs en vedette",
     "new": "New",
     "version": "Version",
-    "latest": "Dernière",
+    "latest": "Dernière version",
     "weapons": "Armes",
     "operators": "Opérateurs",
     "versions": "Versions",
@@ -636,7 +636,8 @@
     "echoesOfWarSeasonOfScattering": "Saison de la dispersion",
     "pallidAnomalySignIn": "Connexion d'Anomalie pâle",
     "anniversaryMonthlyPass": "Pass mensuel anniversaire",
-    "warfarinsWorkday": "Une journée de travail avec Warfarin"
+    "warfarinsWorkday": "Une journée de travail avec Warfarin",
+    "newVersionGuide": "Guide de la nouvelle version"
   },
   "mouths": {
     "january": "Janvier",

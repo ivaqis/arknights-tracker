@@ -412,7 +412,7 @@
     "featuredCharacters": "UP干员",
     "new": "新增",
     "version": "版本",
-    "latest": "最新",
+    "latest": "最新版本",
     "weapons": "武器",
     "operators": "干员",
     "versions": "版本",
@@ -639,7 +639,8 @@
     "echoesOfWarSeasonOfScattering": "游离赛季",
     "pallidAnomalySignIn": "苍白异动签到",
     "anniversaryMonthlyPass": "周年庆典月卡",
-    "warfarinsWorkday": "华法琳的工作日"
+    "warfarinsWorkday": "华法琳的工作日",
+    "newVersionGuide": "新版本导览"
   },
   "mouths": {
     "january": "一月",

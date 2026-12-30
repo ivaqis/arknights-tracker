@@ -15,10 +15,10 @@ export const smartTeams: SmartTeamsData = {
       "lifeng"
     ],
     [
-      "typhoeus",
-      "kay",
-      "gilberta",
-      "liino"
+      "endministrator1",
+      "chenQianyu",
+      "lifeng",
+      "pogranichnik"
     ],
     [
       "lastRite",
@@ -27,22 +27,16 @@ export const smartTeams: SmartTeamsData = {
       "gilberta"
     ],
     [
-      "endministrator1",
-      "chenQianyu",
+      "pogranichnik",
       "lifeng",
-      "pogranichnik"
-    ],
-    [
-      "typhoeus",
-      "arcane",
-      "kay",
-      "gilberta"
+      "chenQianyu",
+      "daPan"
     ],
     [
       "mifu",
-      "chenQianyu",
-      "pogranichnik",
-      "ember"
+      "rossi",
+      "perlica",
+      "gilberta"
     ],
     [
       "si",
@@ -51,10 +45,28 @@ export const smartTeams: SmartTeamsData = {
       "perlica"
     ],
     [
-      "typhoeus",
-      "arcane",
-      "kay",
-      "xaihi"
+      "mifu",
+      "chenQianyu",
+      "pogranichnik",
+      "ardelia"
+    ],
+    [
+      "endministrator1",
+      "chenQianyu",
+      "mimino",
+      "pogranichnik"
+    ],
+    [
+      "mifu",
+      "chenQianyu",
+      "mimino",
+      "pogranichnik"
+    ],
+    [
+      "rossi",
+      "si",
+      "gilberta",
+      "perlica"
     ],
     [
       "endministrator1",
@@ -63,62 +75,44 @@ export const smartTeams: SmartTeamsData = {
       "ember"
     ],
     [
-      "mifu",
-      "chenQianyu",
-      "pogranichnik",
-      "endministrator1"
-    ],
-    [
-      "pogranichnik",
-      "lifeng",
-      "chenQianyu",
-      "daPan"
-    ],
-    [
       "endministrator1",
-      "pogranichnik",
       "lifeng",
+      "chenQianyu",
       "ardelia"
     ],
     [
       "mifu",
       "chenQianyu",
       "pogranichnik",
-      "ardelia"
+      "ember"
     ],
     [
-      "typhoeus",
-      "arcane",
+      "rossi",
+      "tangtang",
       "gilberta",
-      "ardelia"
+      "perlica"
+    ],
+    [
+      "mifu",
+      "rossi",
+      "camille",
+      "pogranichnik"
+    ],
+    [
+      "rossi",
+      "endministrator1",
+      "perlica",
+      "gilberta"
     ],
     [
       "endministrator1",
-      "lifeng",
       "chenQianyu",
+      "pogranichnik",
       "ardelia"
-    ],
-    [
-      "zhuangfy",
-      "perlica",
-      "arclight",
-      "gilberta"
-    ],
-    [
-      "typhoeus",
-      "arcane",
-      "perlica",
-      "gilberta"
     ]
   ],
   "monuments": {
     "indie_hard033": [
-      [
-        "lastRite",
-        "si",
-        "tangtang",
-        "xaihi"
-      ],
       [
         "endministrator1",
         "chenQianyu",
@@ -126,10 +120,16 @@ export const smartTeams: SmartTeamsData = {
         "ember"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "liino"
+        "rossi",
+        "tangtang",
+        "gilberta",
+        "perlica"
+      ],
+      [
+        "lastRite",
+        "si",
+        "tangtang",
+        "xaihi"
       ],
       [
         "endministrator1",
@@ -159,7 +159,55 @@ export const smartTeams: SmartTeamsData = {
         "mifu",
         "chenQianyu",
         "pogranichnik",
+        "lifeng"
+      ],
+      [
+        "rossi",
+        "si",
+        "gilberta",
+        "perlica"
+      ],
+      [
+        "mifu",
+        "rossi",
+        "perlica",
+        "gilberta"
+      ],
+      [
+        "camille",
+        "rossi",
+        "si",
+        "gilberta"
+      ],
+      [
+        "typhoeus",
+        "perlica",
+        "gilberta",
+        "liino"
+      ],
+      [
+        "endministrator1",
+        "perlica",
+        "chenQianyu",
         "ardelia"
+      ],
+      [
+        "mifu",
+        "chenQianyu",
+        "pogranichnik",
+        "ardelia"
+      ],
+      [
+        "typhoeus",
+        "arcane",
+        "perlica",
+        "gilberta"
+      ],
+      [
+        "mifu",
+        "rossi",
+        "camille",
+        "pogranichnik"
       ],
       [
         "typhoeus",
@@ -168,84 +216,66 @@ export const smartTeams: SmartTeamsData = {
         "purrchena"
       ],
       [
-        "endministrator1",
-        "perlica",
-        "chenQianyu",
-        "ardelia"
-      ],
-      [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "lifeng"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "perlica",
-        "gilberta"
-      ],
-      [
-        "typhoeus",
-        "perlica",
-        "gilberta",
-        "liino"
-      ],
-      [
         "si",
         "lastRite",
         "tangtang",
         "arcane"
-      ],
-      [
-        "lastRite",
-        "tangtang",
-        "xaihi",
-        "arcane"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "perlica",
-        "purrchena"
-      ],
-      [
-        "arcane",
-        "tangtang",
-        "xaihi",
-        "gilberta"
-      ],
-      [
-        "si",
-        "arcane",
-        "tangtang",
-        "xaihi"
       ]
     ],
     "indie_hard030": [
       [
+        "endministrator1",
+        "chenQianyu",
+        "pogranichnik",
+        "ember"
+      ],
+      [
+        "rossi",
+        "tangtang",
+        "gilberta",
+        "perlica"
+      ],
+      [
+        "mifu",
+        "chenQianyu",
+        "lifeng",
+        "ember"
+      ],
+      [
         "lastRite",
         "si",
         "tangtang",
         "xaihi"
       ],
       [
+        "mifu",
+        "chenQianyu",
+        "pogranichnik",
+        "ember"
+      ],
+      [
         "typhoeus",
         "arcane",
+        "gilberta",
+        "ardelia"
+      ],
+      [
+        "mifu",
+        "rossi",
         "perlica",
         "gilberta"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "gilberta"
+        "rossi",
+        "si",
+        "gilberta",
+        "perlica"
       ],
       [
-        "endministrator1",
-        "chenQianyu",
-        "pogranichnik",
-        "ember"
+        "typhoeus",
+        "arcane",
+        "perlica",
+        "gilberta"
       ],
       [
         "si",
@@ -255,27 +285,33 @@ export const smartTeams: SmartTeamsData = {
       ],
       [
         "typhoeus",
-        "arcane",
-        "kay",
-        "liino"
-      ],
-      [
-        "typhoeus",
-        "arcane",
+        "perlica",
         "gilberta",
-        "ardelia"
-      ],
-      [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "ember"
+        "liino"
       ],
       [
         "endministrator1",
         "chenQianyu",
         "pogranichnik",
         "ardelia"
+      ],
+      [
+        "typhoeus",
+        "arcane",
+        "perlica",
+        "ardelia"
+      ],
+      [
+        "rossi",
+        "camille",
+        "perlica",
+        "gilberta"
+      ],
+      [
+        "mifu",
+        "rossi",
+        "camille",
+        "gilberta"
       ],
       [
         "typhoeus",
@@ -284,56 +320,32 @@ export const smartTeams: SmartTeamsData = {
         "liino"
       ],
       [
-        "mifu",
-        "chenQianyu",
-        "lifeng",
-        "ember"
+        "camille",
+        "rossi",
+        "si",
+        "gilberta"
       ],
       [
         "endministrator1",
         "chenQianyu",
         "lifeng",
         "pogranichnik"
-      ],
-      [
-        "typhoeus",
-        "perlica",
-        "gilberta",
-        "liino"
-      ],
-      [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "ardelia"
-      ],
-      [
-        "arcane",
-        "tangtang",
-        "xaihi",
-        "gilberta"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "perlica",
-        "purrchena"
-      ],
-      [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "lifeng"
-      ],
-      [
-        "si",
-        "lastRite",
-        "tangtang",
-        "arcane"
       ]
     ],
     "indie_hard031": [
       [
+        "endministrator1",
+        "chenQianyu",
+        "lifeng",
+        "pogranichnik"
+      ],
+      [
+        "mifu",
+        "chenQianyu",
+        "pogranichnik",
+        "lifeng"
+      ],
+      [
         "lastRite",
         "si",
         "tangtang",
@@ -346,46 +358,22 @@ export const smartTeams: SmartTeamsData = {
         "ember"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "gilberta"
-      ],
-      [
         "endministrator1",
         "chenQianyu",
         "pogranichnik",
         "ember"
       ],
       [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "lifeng"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "liino"
-      ],
-      [
-        "endministrator1",
-        "chenQianyu",
-        "lifeng",
-        "pogranichnik"
-      ],
-      [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "ember"
-      ],
-      [
-        "si",
-        "lastRite",
+        "rossi",
         "tangtang",
-        "arcane"
+        "gilberta",
+        "perlica"
+      ],
+      [
+        "mifu",
+        "chenQianyu",
+        "pogranichnik",
+        "ember"
       ],
       [
         "endministrator1",
@@ -394,15 +382,39 @@ export const smartTeams: SmartTeamsData = {
         "ardelia"
       ],
       [
+        "rossi",
+        "si",
+        "gilberta",
+        "perlica"
+      ],
+      [
+        "mifu",
+        "rossi",
+        "perlica",
+        "gilberta"
+      ],
+      [
+        "typhoeus",
+        "arcane",
+        "perlica",
+        "gilberta"
+      ],
+      [
+        "si",
+        "lastRite",
+        "tangtang",
+        "arcane"
+      ],
+      [
         "mifu",
         "chenQianyu",
         "lifeng",
         "ember"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "perlica",
+        "camille",
+        "rossi",
+        "si",
         "gilberta"
       ],
       [
@@ -412,96 +424,10 @@ export const smartTeams: SmartTeamsData = {
         "liino"
       ],
       [
-        "lastRite",
-        "tangtang",
-        "xaihi",
-        "arcane"
-      ],
-      [
-        "argentFlow",
-        "endministrator1",
-        "chenQianyu",
+        "mifu",
+        "rossi",
+        "camille",
         "pogranichnik"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "perlica",
-        "ardelia"
-      ],
-      [
-        "lastRite",
-        "si",
-        "arcane",
-        "xaihi"
-      ],
-      [
-        "arcane",
-        "tangtang",
-        "xaihi",
-        "gilberta"
-      ]
-    ],
-    "indie_hard032": [
-      [
-        "lastRite",
-        "si",
-        "tangtang",
-        "xaihi"
-      ],
-      [
-        "si",
-        "lastRite",
-        "xaihi",
-        "perlica"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "gilberta"
-      ],
-      [
-        "si",
-        "lastRite",
-        "tangtang",
-        "arcane"
-      ],
-      [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "ember"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "xaihi"
-      ],
-      [
-        "endministrator1",
-        "chenQianyu",
-        "pogranichnik",
-        "ember"
-      ],
-      [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "lifeng"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "liino"
-      ],
-      [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "ardelia"
       ],
       [
         "typhoeus",
@@ -510,15 +436,95 @@ export const smartTeams: SmartTeamsData = {
         "liino"
       ],
       [
+        "lastRite",
+        "si",
+        "arcane",
+        "xaihi"
+      ]
+    ],
+    "indie_hard032": [
+      [
+        "si",
+        "lastRite",
+        "xaihi",
+        "perlica"
+      ],
+      [
+        "lastRite",
+        "si",
+        "tangtang",
+        "xaihi"
+      ],
+      [
+        "endministrator1",
+        "chenQianyu",
+        "pogranichnik",
+        "ember"
+      ],
+      [
+        "mifu",
+        "chenQianyu",
+        "pogranichnik",
+        "ember"
+      ],
+      [
+        "si",
+        "lastRite",
+        "tangtang",
+        "arcane"
+      ],
+      [
+        "rossi",
+        "tangtang",
+        "gilberta",
+        "perlica"
+      ],
+      [
+        "mifu",
+        "chenQianyu",
+        "pogranichnik",
+        "lifeng"
+      ],
+      [
+        "endministrator1",
+        "chenQianyu",
+        "pogranichnik",
+        "ardelia"
+      ],
+      [
+        "rossi",
+        "si",
+        "gilberta",
+        "perlica"
+      ],
+      [
+        "mifu",
+        "rossi",
+        "perlica",
+        "gilberta"
+      ],
+      [
         "endministrator1",
         "chenQianyu",
         "lifeng",
         "pogranichnik"
       ],
       [
-        "endministrator1",
+        "typhoeus",
+        "purrchena",
+        "perlica",
+        "liino"
+      ],
+      [
+        "mifu",
         "chenQianyu",
         "pogranichnik",
+        "ardelia"
+      ],
+      [
+        "endministrator1",
+        "perlica",
+        "chenQianyu",
         "ardelia"
       ],
       [
@@ -528,28 +534,22 @@ export const smartTeams: SmartTeamsData = {
         "liino"
       ],
       [
-        "lastRite",
-        "tangtang",
-        "xaihi",
-        "arcane"
+        "mifu",
+        "rossi",
+        "camille",
+        "pogranichnik"
       ],
       [
-        "endministrator1",
-        "perlica",
-        "chenQianyu",
-        "ardelia"
+        "camille",
+        "rossi",
+        "si",
+        "gilberta"
       ],
       [
         "typhoeus",
         "arcane",
-        "perlica",
-        "gilberta"
-      ],
-      [
-        "lastRite",
-        "si",
-        "arcane",
-        "xaihi"
+        "liino",
+        "ardelia"
       ]
     ],
     "indie_hard029": [
@@ -560,28 +560,16 @@ export const smartTeams: SmartTeamsData = {
         "ardelia"
       ],
       [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "ember"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "liino"
-      ],
-      [
         "endministrator1",
         "chenQianyu",
         "pogranichnik",
         "ember"
       ],
       [
-        "lastRite",
-        "tangtang",
-        "xaihi",
-        "ardelia"
+        "mifu",
+        "chenQianyu",
+        "pogranichnik",
+        "ember"
       ],
       [
         "mifu",
@@ -596,22 +584,22 @@ export const smartTeams: SmartTeamsData = {
         "snowshine"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "ardelia",
-        "purrchena"
+        "endministrator1",
+        "chenQianyu",
+        "lifeng",
+        "pogranichnik"
       ],
       [
         "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "endministrator1"
+        "rossi",
+        "camille",
+        "ember"
       ],
       [
         "lastRite",
-        "si",
         "tangtang",
-        "xaihi"
+        "xaihi",
+        "ardelia"
       ],
       [
         "typhoeus",
@@ -620,28 +608,10 @@ export const smartTeams: SmartTeamsData = {
         "liino"
       ],
       [
-        "endministrator1",
-        "chenQianyu",
-        "lifeng",
-        "pogranichnik"
-      ],
-      [
-        "endministrator1",
-        "chenQianyu",
-        "pogranichnik",
-        "ardelia"
-      ],
-      [
         "lastRite",
         "tangtang",
         "xaihi",
         "gilberta"
-      ],
-      [
-        "typhoeus",
-        "perlica",
-        "gilberta",
-        "liino"
       ],
       [
         "mifu",
@@ -650,16 +620,46 @@ export const smartTeams: SmartTeamsData = {
         "lifeng"
       ],
       [
+        "typhoeus",
+        "arcane",
+        "perlica",
+        "ardelia"
+      ],
+      [
+        "mifu",
+        "chenQianyu",
+        "pogranichnik",
+        "endministrator1"
+      ],
+      [
+        "typhoeus",
+        "arcane",
+        "gilberta",
+        "ardelia"
+      ],
+      [
         "lastRite",
         "tangtang",
         "xaihi",
         "perlica"
       ],
       [
+        "lastRite",
+        "si",
+        "tangtang",
+        "xaihi"
+      ],
+      [
+        "endministrator1",
+        "chenQianyu",
+        "pogranichnik",
+        "ardelia"
+      ],
+      [
         "typhoeus",
-        "arcane",
         "perlica",
-        "purrchena"
+        "gilberta",
+        "liino"
       ]
     ],
     "indie_hard026": [
@@ -670,19 +670,13 @@ export const smartTeams: SmartTeamsData = {
         "snowshine"
       ],
       [
-        "mifu",
+        "endministrator1",
         "chenQianyu",
         "pogranichnik",
         "ember"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "liino"
-      ],
-      [
-        "endministrator1",
+        "mifu",
         "chenQianyu",
         "pogranichnik",
         "ember"
@@ -700,34 +694,34 @@ export const smartTeams: SmartTeamsData = {
         "ember"
       ],
       [
+        "typhoeus",
+        "arcane",
+        "gilberta",
+        "ardelia"
+      ],
+      [
+        "mifu",
+        "rossi",
+        "camille",
+        "ember"
+      ],
+      [
         "endministrator1",
         "chenQianyu",
-        "pogranichnik",
-        "ardelia"
+        "lifeng",
+        "pogranichnik"
+      ],
+      [
+        "rossi",
+        "tangtang",
+        "gilberta",
+        "perlica"
       ],
       [
         "mifu",
         "chenQianyu",
         "pogranichnik",
         "lifeng"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "ardelia",
-        "purrchena"
-      ],
-      [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "endministrator1"
-      ],
-      [
-        "lastRite",
-        "tangtang",
-        "xaihi",
-        "arcane"
       ],
       [
         "typhoeus",
@@ -736,43 +730,55 @@ export const smartTeams: SmartTeamsData = {
         "liino"
       ],
       [
-        "endministrator1",
-        "chenQianyu",
-        "lifeng",
-        "pogranichnik"
+        "lastRite",
+        "tangtang",
+        "xaihi",
+        "arcane"
       ],
       [
         "mifu",
+        "chenQianyu",
+        "pogranichnik",
+        "endministrator1"
+      ],
+      [
+        "endministrator1",
         "chenQianyu",
         "pogranichnik",
         "ardelia"
       ],
       [
         "typhoeus",
-        "arcane",
-        "fluorite",
-        "purrchena"
+        "perlica",
+        "gilberta",
+        "liino"
+      ],
+      [
+        "mifu",
+        "rossi",
+        "camille",
+        "pogranichnik"
       ],
       [
         "typhoeus",
         "arcane",
-        "perlica",
+        "ardelia",
         "purrchena"
       ],
       [
-        "laevatain",
-        "camille",
-        "wulfgard",
-        "ember"
-      ],
-      [
-        "lastRite",
-        "si",
-        "arcane",
-        "xaihi"
+        "rossi",
+        "endministrator1",
+        "perlica",
+        "gilberta"
       ]
     ],
     "indie_hard028": [
+      [
+        "rossi",
+        "tangtang",
+        "gilberta",
+        "perlica"
+      ],
       [
         "lastRite",
         "tangtang",
@@ -780,15 +786,15 @@ export const smartTeams: SmartTeamsData = {
         "gilberta"
       ],
       [
-        "endministrator1",
+        "mifu",
+        "rossi",
         "perlica",
-        "chenQianyu",
         "gilberta"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "kay",
+        "rossi",
+        "endministrator1",
+        "perlica",
         "gilberta"
       ],
       [
@@ -798,16 +804,22 @@ export const smartTeams: SmartTeamsData = {
         "xaihi"
       ],
       [
-        "endministrator1",
-        "chenQianyu",
-        "pogranichnik",
+        "mifu",
+        "rossi",
+        "camille",
+        "pogranichnik"
+      ],
+      [
+        "rossi",
+        "camille",
+        "perlica",
         "gilberta"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "liino"
+        "endministrator1",
+        "perlica",
+        "chenQianyu",
+        "gilberta"
       ],
       [
         "mifu",
@@ -819,7 +831,13 @@ export const smartTeams: SmartTeamsData = {
         "endministrator1",
         "chenQianyu",
         "pogranichnik",
-        "ember"
+        "gilberta"
+      ],
+      [
+        "mifu",
+        "rossi",
+        "camille",
+        "gilberta"
       ],
       [
         "typhoeus",
@@ -828,9 +846,21 @@ export const smartTeams: SmartTeamsData = {
         "gilberta"
       ],
       [
+        "endministrator1",
+        "chenQianyu",
+        "pogranichnik",
+        "ember"
+      ],
+      [
         "mifu",
         "chenQianyu",
         "pogranichnik",
+        "ember"
+      ],
+      [
+        "typhoeus",
+        "arcane",
+        "xaihi",
         "gilberta"
       ],
       [
@@ -840,28 +870,30 @@ export const smartTeams: SmartTeamsData = {
         "pogranichnik"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "perlica",
-        "ardelia"
-      ],
-      [
         "mifu",
         "chenQianyu",
         "pogranichnik",
-        "ardelia"
+        "gilberta"
+      ],
+      [
+        "lastRite",
+        "tangtang",
+        "xaihi",
+        "arcane"
+      ]
+    ],
+    "indie_hard027": [
+      [
+        "lastRite",
+        "si",
+        "tangtang",
+        "xaihi"
       ],
       [
         "typhoeus",
-        "arcane",
+        "purrchena",
         "perlica",
-        "purrchena"
-      ],
-      [
-        "si",
-        "lastRite",
-        "tangtang",
-        "arcane"
+        "liino"
       ],
       [
         "mifu",
@@ -869,20 +901,6 @@ export const smartTeams: SmartTeamsData = {
         "pogranichnik",
         "ember"
       ],
-      [
-        "laevatain",
-        "si",
-        "camille",
-        "wulfgard"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "xaihi",
-        "gilberta"
-      ]
-    ],
-    "indie_hard027": [
       [
         "lastRite",
         "tangtang",
@@ -896,28 +914,10 @@ export const smartTeams: SmartTeamsData = {
         "liino"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "gilberta"
-      ],
-      [
-        "lastRite",
-        "si",
-        "tangtang",
-        "xaihi"
-      ],
-      [
         "mifu",
         "chenQianyu",
         "pogranichnik",
-        "ember"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "liino"
+        "lifeng"
       ],
       [
         "tangtang",
@@ -929,31 +929,19 @@ export const smartTeams: SmartTeamsData = {
         "endministrator1",
         "chenQianyu",
         "pogranichnik",
-        "ardelia"
-      ],
-      [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "lifeng"
-      ],
-      [
-        "typhoeus",
-        "purrchena",
-        "perlica",
-        "liino"
-      ],
-      [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "ardelia"
-      ],
-      [
-        "endministrator1",
-        "chenQianyu",
-        "pogranichnik",
         "ember"
+      ],
+      [
+        "rossi",
+        "tangtang",
+        "gilberta",
+        "perlica"
+      ],
+      [
+        "mifu",
+        "rossi",
+        "camille",
+        "pogranichnik"
       ],
       [
         "endministrator1",
@@ -962,10 +950,22 @@ export const smartTeams: SmartTeamsData = {
         "pogranichnik"
       ],
       [
-        "mifu",
+        "rossi",
+        "endministrator1",
+        "perlica",
+        "gilberta"
+      ],
+      [
+        "endministrator1",
         "chenQianyu",
-        "lifeng",
-        "ember"
+        "pogranichnik",
+        "ardelia"
+      ],
+      [
+        "mifu",
+        "rossi",
+        "perlica",
+        "gilberta"
       ],
       [
         "typhoeus",
@@ -974,31 +974,25 @@ export const smartTeams: SmartTeamsData = {
         "purrchena"
       ],
       [
+        "mifu",
+        "rossi",
+        "camille",
+        "ember"
+      ],
+      [
+        "rossi",
+        "camille",
+        "perlica",
+        "gilberta"
+      ],
+      [
         "typhoeus",
         "arcane",
         "perlica",
         "liino"
-      ],
-      [
-        "zhuangfy",
-        "perlica",
-        "arclight",
-        "liino"
-      ],
-      [
-        "lastRite",
-        "tangtang",
-        "xaihi",
-        "arcane"
       ]
     ],
     "indie_hard025": [
-      [
-        "typhoeus",
-        "fluorite",
-        "purrchena",
-        "ardelia"
-      ],
       [
         "lastRite",
         "si",
@@ -1006,12 +1000,6 @@ export const smartTeams: SmartTeamsData = {
         "xaihi"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "gilberta"
-      ],
-      [
         "endministrator1",
         "chenQianyu",
         "pogranichnik",
@@ -1022,30 +1010,6 @@ export const smartTeams: SmartTeamsData = {
         "chenQianyu",
         "pogranichnik",
         "ember"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "liino"
-      ],
-      [
-        "endministrator1",
-        "chenQianyu",
-        "pogranichnik",
-        "ardelia"
-      ],
-      [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "lifeng"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "gilberta",
-        "ardelia"
       ],
       [
         "endministrator1",
@@ -1054,10 +1018,22 @@ export const smartTeams: SmartTeamsData = {
         "pogranichnik"
       ],
       [
+        "mifu",
+        "chenQianyu",
+        "pogranichnik",
+        "lifeng"
+      ],
+      [
+        "rossi",
+        "tangtang",
+        "gilberta",
+        "perlica"
+      ],
+      [
         "typhoeus",
         "arcane",
-        "perlica",
-        "gilberta"
+        "gilberta",
+        "ardelia"
       ],
       [
         "si",
@@ -1066,22 +1042,10 @@ export const smartTeams: SmartTeamsData = {
         "arcane"
       ],
       [
-        "typhoeus",
-        "perlica",
-        "gilberta",
-        "liino"
-      ],
-      [
         "lastRite",
         "tangtang",
         "xaihi",
         "arcane"
-      ],
-      [
-        "argentFlow",
-        "endministrator1",
-        "chenQianyu",
-        "pogranichnik"
       ],
       [
         "typhoeus",
@@ -1100,6 +1064,42 @@ export const smartTeams: SmartTeamsData = {
         "perlica",
         "arclight",
         "gilberta"
+      ],
+      [
+        "typhoeus",
+        "arcane",
+        "perlica",
+        "gilberta"
+      ],
+      [
+        "argentFlow",
+        "endministrator1",
+        "chenQianyu",
+        "pogranichnik"
+      ],
+      [
+        "zhuangfy",
+        "perlica",
+        "arclight",
+        "ardelia"
+      ],
+      [
+        "typhoeus",
+        "arcane",
+        "xaihi",
+        "gilberta"
+      ],
+      [
+        "arcane",
+        "tangtang",
+        "xaihi",
+        "gilberta"
+      ],
+      [
+        "laevatain",
+        "camille",
+        "wulfgard",
+        "ardelia"
       ]
     ],
     "indie_hard022": [
@@ -1110,16 +1110,10 @@ export const smartTeams: SmartTeamsData = {
         "xaihi"
       ],
       [
-        "typhoeus",
-        "arcane",
+        "rossi",
+        "tangtang",
         "gilberta",
-        "ardelia"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "gilberta"
+        "perlica"
       ],
       [
         "si",
@@ -1130,19 +1124,7 @@ export const smartTeams: SmartTeamsData = {
       [
         "typhoeus",
         "arcane",
-        "perlica",
-        "gilberta"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "liino"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "fluorite",
+        "gilberta",
         "ardelia"
       ],
       [
@@ -1159,27 +1141,9 @@ export const smartTeams: SmartTeamsData = {
       ],
       [
         "typhoeus",
-        "purrchena",
+        "arcane",
         "perlica",
-        "liino"
-      ],
-      [
-        "lastRite",
-        "si",
-        "arcane",
-        "xaihi"
-      ],
-      [
-        "arcane",
-        "tangtang",
-        "xaihi",
         "gilberta"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "perlica",
-        "ardelia"
       ],
       [
         "laevatain",
@@ -1188,16 +1152,28 @@ export const smartTeams: SmartTeamsData = {
         "ardelia"
       ],
       [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "ember"
+        "lastRite",
+        "si",
+        "arcane",
+        "xaihi"
       ],
       [
         "typhoeus",
         "arcane",
         "xaihi",
         "gilberta"
+      ],
+      [
+        "mifu",
+        "chenQianyu",
+        "pogranichnik",
+        "ember"
+      ],
+      [
+        "laevatain",
+        "si",
+        "wulfgard",
+        "ardelia"
       ],
       [
         "laevatain",
@@ -1206,90 +1182,10 @@ export const smartTeams: SmartTeamsData = {
         "gilberta"
       ],
       [
-        "arcane",
-        "tangtang",
-        "xaihi",
-        "akekuri"
-      ]
-    ],
-    "indie_hard023": [
-      [
-        "lastRite",
-        "si",
-        "tangtang",
-        "xaihi"
-      ],
-      [
-        "endministrator1",
-        "chenQianyu",
-        "pogranichnik",
-        "ember"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "gilberta"
-      ],
-      [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "ember"
-      ],
-      [
-        "endministrator1",
-        "chenQianyu",
-        "lifeng",
-        "pogranichnik"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "xaihi"
-      ],
-      [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "lifeng"
-      ],
-      [
-        "si",
-        "lastRite",
-        "tangtang",
-        "arcane"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "liino"
-      ],
-      [
-        "typhoeus",
-        "arcane",
+        "zhuangfy",
         "perlica",
+        "arclight",
         "gilberta"
-      ],
-      [
-        "lastRite",
-        "tangtang",
-        "xaihi",
-        "arcane"
-      ],
-      [
-        "argentFlow",
-        "endministrator1",
-        "chenQianyu",
-        "pogranichnik"
-      ],
-      [
-        "typhoeus",
-        "perlica",
-        "gilberta",
-        "liino"
       ],
       [
         "arcane",
@@ -1301,33 +1197,7 @@ export const smartTeams: SmartTeamsData = {
         "zhuangfy",
         "perlica",
         "arclight",
-        "gilberta"
-      ],
-      [
-        "typhoeus",
-        "purrchena",
-        "perlica",
-        "liino"
-      ],
-      [
-        "lastRite",
-        "si",
-        "arcane",
-        "xaihi"
-      ],
-      [
-        "argentFlow",
-        "mifu",
-        "chenQianyu",
-        "pogranichnik"
-      ]
-    ],
-    "indie_hard024": [
-      [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "ember"
+        "ardelia"
       ],
       [
         "endministrator1",
@@ -1338,8 +1208,132 @@ export const smartTeams: SmartTeamsData = {
       [
         "typhoeus",
         "arcane",
-        "kay",
+        "perlica",
+        "liino"
+      ]
+    ],
+    "indie_hard023": [
+      [
+        "endministrator1",
+        "chenQianyu",
+        "pogranichnik",
+        "ember"
+      ],
+      [
+        "lastRite",
+        "si",
+        "tangtang",
+        "xaihi"
+      ],
+      [
+        "mifu",
+        "chenQianyu",
+        "pogranichnik",
+        "ember"
+      ],
+      [
+        "endministrator1",
+        "chenQianyu",
+        "lifeng",
+        "pogranichnik"
+      ],
+      [
+        "mifu",
+        "chenQianyu",
+        "pogranichnik",
+        "lifeng"
+      ],
+      [
+        "rossi",
+        "tangtang",
+        "gilberta",
+        "perlica"
+      ],
+      [
+        "mifu",
+        "rossi",
+        "camille",
+        "pogranichnik"
+      ],
+      [
+        "si",
+        "lastRite",
+        "tangtang",
+        "arcane"
+      ],
+      [
+        "typhoeus",
+        "perlica",
+        "gilberta",
+        "liino"
+      ],
+      [
+        "typhoeus",
+        "arcane",
+        "perlica",
+        "ardelia"
+      ],
+      [
+        "lastRite",
+        "si",
+        "arcane",
+        "xaihi"
+      ],
+      [
+        "zhuangfy",
+        "perlica",
+        "arclight",
         "gilberta"
+      ],
+      [
+        "typhoeus",
+        "arcane",
+        "gilberta",
+        "ardelia"
+      ],
+      [
+        "lastRite",
+        "tangtang",
+        "xaihi",
+        "arcane"
+      ],
+      [
+        "arcane",
+        "tangtang",
+        "xaihi",
+        "gilberta"
+      ],
+      [
+        "typhoeus",
+        "purrchena",
+        "perlica",
+        "liino"
+      ],
+      [
+        "argentFlow",
+        "endministrator1",
+        "chenQianyu",
+        "pogranichnik"
+      ],
+      [
+        "si",
+        "arcane",
+        "tangtang",
+        "xaihi"
+      ]
+    ],
+    "indie_hard024": [
+      [
+        "endministrator1",
+        "chenQianyu",
+        "pogranichnik",
+        "ember"
+      ],
+      [
+        "mifu",
+        "chenQianyu",
+        "pogranichnik",
+        "ember"
       ],
       [
         "lastRite",
@@ -1354,9 +1348,15 @@ export const smartTeams: SmartTeamsData = {
         "pogranichnik"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "kay",
+        "mifu",
+        "chenQianyu",
+        "mimino",
+        "pogranichnik"
+      ],
+      [
+        "si",
+        "lastRite",
+        "xaihi",
         "perlica"
       ],
       [
@@ -1366,16 +1366,34 @@ export const smartTeams: SmartTeamsData = {
         "lifeng"
       ],
       [
-        "estella",
-        "alesh",
+        "endministrator1",
         "chenQianyu",
-        "endministrator1"
+        "pogranichnik",
+        "ardelia"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "xaihi"
+        "rossi",
+        "tangtang",
+        "gilberta",
+        "perlica"
+      ],
+      [
+        "mifu",
+        "rossi",
+        "si",
+        "pogranichnik"
+      ],
+      [
+        "endministrator1",
+        "chenQianyu",
+        "mimino",
+        "pogranichnik"
+      ],
+      [
+        "rossi",
+        "si",
+        "gilberta",
+        "perlica"
       ],
       [
         "mifu",
@@ -1390,22 +1408,16 @@ export const smartTeams: SmartTeamsData = {
         "arcane"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "perlica",
+        "camille",
+        "rossi",
+        "si",
         "gilberta"
       ],
       [
-        "endministrator1",
-        "chenQianyu",
-        "pogranichnik",
-        "ardelia"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "ardelia",
-        "purrchena"
+        "mifu",
+        "rossi",
+        "camille",
+        "pogranichnik"
       ],
       [
         "argentFlow",
@@ -1414,22 +1426,10 @@ export const smartTeams: SmartTeamsData = {
         "pogranichnik"
       ],
       [
-        "argentFlow",
-        "endministrator1",
-        "chenQianyu",
-        "pogranichnik"
-      ],
-      [
-        "typhoeus",
-        "purrchena",
-        "perlica",
-        "liino"
-      ],
-      [
-        "lastRite",
-        "tangtang",
-        "xaihi",
-        "arcane"
+        "mimino",
+        "si",
+        "rossi",
+        "mifu"
       ]
     ],
     "indie_hard019": [
@@ -1442,18 +1442,6 @@ export const smartTeams: SmartTeamsData = {
       [
         "endministrator1",
         "chenQianyu",
-        "lifeng",
-        "pogranichnik"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "gilberta"
-      ],
-      [
-        "endministrator1",
-        "chenQianyu",
         "pogranichnik",
         "ember"
       ],
@@ -1464,10 +1452,10 @@ export const smartTeams: SmartTeamsData = {
         "lifeng"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "liino"
+        "endministrator1",
+        "chenQianyu",
+        "lifeng",
+        "pogranichnik"
       ],
       [
         "si",
@@ -1476,39 +1464,9 @@ export const smartTeams: SmartTeamsData = {
         "arcane"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "gilberta",
-        "ardelia"
-      ],
-      [
         "zhuangfy",
         "perlica",
         "arclight",
-        "gilberta"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "perlica",
-        "gilberta"
-      ],
-      [
-        "argentFlow",
-        "endministrator1",
-        "chenQianyu",
-        "pogranichnik"
-      ],
-      [
-        "lastRite",
-        "si",
-        "arcane",
-        "xaihi"
-      ],
-      [
-        "yvonne",
-        "tangtang",
-        "xaihi",
         "gilberta"
       ],
       [
@@ -1518,10 +1476,52 @@ export const smartTeams: SmartTeamsData = {
         "ardelia"
       ],
       [
+        "yvonne",
+        "tangtang",
+        "xaihi",
+        "gilberta"
+      ],
+      [
+        "lastRite",
+        "si",
+        "arcane",
+        "xaihi"
+      ],
+      [
+        "argentFlow",
+        "endministrator1",
+        "chenQianyu",
+        "pogranichnik"
+      ],
+      [
+        "typhoeus",
+        "arcane",
+        "perlica",
+        "gilberta"
+      ],
+      [
         "zhuangfy",
         "perlica",
         "arclight",
         "ardelia"
+      ],
+      [
+        "laevatain",
+        "wulfgard",
+        "akekuri",
+        "gilberta"
+      ],
+      [
+        "yvonne",
+        "si",
+        "tangtang",
+        "xaihi"
+      ],
+      [
+        "argentFlow",
+        "mifu",
+        "chenQianyu",
+        "pogranichnik"
       ],
       [
         "laevatain",
@@ -1530,16 +1530,16 @@ export const smartTeams: SmartTeamsData = {
         "ardelia"
       ],
       [
+        "si",
         "arcane",
         "tangtang",
-        "xaihi",
-        "gilberta"
+        "xaihi"
       ],
       [
-        "yvonne",
-        "si",
-        "tangtang",
-        "xaihi"
+        "typhoeus",
+        "arcane",
+        "perlica",
+        "liino"
       ]
     ],
     "indie_hard020": [
@@ -1556,10 +1556,10 @@ export const smartTeams: SmartTeamsData = {
         "ember"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "gilberta"
+        "mifu",
+        "chenQianyu",
+        "pogranichnik",
+        "ember"
       ],
       [
         "endministrator1",
@@ -1571,19 +1571,19 @@ export const smartTeams: SmartTeamsData = {
         "mifu",
         "chenQianyu",
         "pogranichnik",
-        "ember"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "liino"
-      ],
-      [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
         "lifeng"
+      ],
+      [
+        "rossi",
+        "tangtang",
+        "gilberta",
+        "perlica"
+      ],
+      [
+        "si",
+        "lastRite",
+        "tangtang",
+        "arcane"
       ],
       [
         "typhoeus",
@@ -1592,10 +1592,10 @@ export const smartTeams: SmartTeamsData = {
         "ardelia"
       ],
       [
-        "si",
         "lastRite",
-        "tangtang",
-        "arcane"
+        "si",
+        "arcane",
+        "xaihi"
       ],
       [
         "typhoeus",
@@ -1608,36 +1608,6 @@ export const smartTeams: SmartTeamsData = {
         "endministrator1",
         "chenQianyu",
         "pogranichnik"
-      ],
-      [
-        "lastRite",
-        "tangtang",
-        "xaihi",
-        "arcane"
-      ],
-      [
-        "typhoeus",
-        "purrchena",
-        "perlica",
-        "liino"
-      ],
-      [
-        "lastRite",
-        "si",
-        "arcane",
-        "xaihi"
-      ],
-      [
-        "arcane",
-        "tangtang",
-        "xaihi",
-        "gilberta"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "xaihi",
-        "gilberta"
       ],
       [
         "zhuangfy",
@@ -1650,6 +1620,36 @@ export const smartTeams: SmartTeamsData = {
         "camille",
         "wulfgard",
         "ardelia"
+      ],
+      [
+        "zhuangfy",
+        "perlica",
+        "arclight",
+        "ardelia"
+      ],
+      [
+        "yvonne",
+        "tangtang",
+        "xaihi",
+        "gilberta"
+      ],
+      [
+        "argentFlow",
+        "mifu",
+        "chenQianyu",
+        "pogranichnik"
+      ],
+      [
+        "arcane",
+        "tangtang",
+        "xaihi",
+        "gilberta"
+      ],
+      [
+        "laevatain",
+        "si",
+        "wulfgard",
+        "ardelia"
       ]
     ],
     "indie_hard016": [
@@ -1660,34 +1660,16 @@ export const smartTeams: SmartTeamsData = {
         "pogranichnik"
       ],
       [
-        "lastRite",
-        "si",
-        "tangtang",
-        "xaihi"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "gilberta"
-      ],
-      [
-        "endministrator1",
-        "chenQianyu",
-        "pogranichnik",
-        "ardelia"
-      ],
-      [
         "mifu",
         "chenQianyu",
         "pogranichnik",
         "lifeng"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "ardelia"
+        "lastRite",
+        "si",
+        "tangtang",
+        "xaihi"
       ],
       [
         "endministrator1",
@@ -1702,22 +1684,46 @@ export const smartTeams: SmartTeamsData = {
         "ember"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "xaihi"
+        "rossi",
+        "tangtang",
+        "gilberta",
+        "perlica"
+      ],
+      [
+        "endministrator1",
+        "chenQianyu",
+        "pogranichnik",
+        "ardelia"
       ],
       [
         "mifu",
+        "rossi",
+        "camille",
+        "pogranichnik"
+      ],
+      [
+        "rossi",
+        "si",
+        "gilberta",
+        "perlica"
+      ],
+      [
+        "endministrator1",
         "chenQianyu",
-        "lifeng",
-        "ember"
+        "mimino",
+        "pogranichnik"
       ],
       [
         "si",
         "lastRite",
         "tangtang",
         "arcane"
+      ],
+      [
+        "zhuangfy",
+        "perlica",
+        "arclight",
+        "gilberta"
       ],
       [
         "argentFlow",
@@ -1726,10 +1732,16 @@ export const smartTeams: SmartTeamsData = {
         "pogranichnik"
       ],
       [
+        "typhoeus",
+        "arcane",
+        "xaihi",
+        "gilberta"
+      ],
+      [
         "zhuangfy",
         "perlica",
         "arclight",
-        "gilberta"
+        "ardelia"
       ],
       [
         "typhoeus",
@@ -1739,21 +1751,9 @@ export const smartTeams: SmartTeamsData = {
       ],
       [
         "lastRite",
-        "tangtang",
-        "xaihi",
-        "arcane"
-      ],
-      [
-        "zhuangfy",
-        "perlica",
-        "arclight",
-        "ardelia"
-      ],
-      [
-        "typhoeus",
+        "si",
         "arcane",
-        "perlica",
-        "ardelia"
+        "xaihi"
       ],
       [
         "argentFlow",
@@ -1776,10 +1776,10 @@ export const smartTeams: SmartTeamsData = {
         "pogranichnik"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "gilberta"
+        "mifu",
+        "chenQianyu",
+        "pogranichnik",
+        "lifeng"
       ],
       [
         "endministrator1",
@@ -1791,31 +1791,31 @@ export const smartTeams: SmartTeamsData = {
         "mifu",
         "chenQianyu",
         "pogranichnik",
-        "lifeng"
+        "ember"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "liino"
+        "rossi",
+        "si",
+        "gilberta",
+        "perlica"
+      ],
+      [
+        "endministrator1",
+        "chenQianyu",
+        "mimino",
+        "pogranichnik"
       ],
       [
         "mifu",
         "chenQianyu",
-        "pogranichnik",
-        "ember"
+        "mimino",
+        "pogranichnik"
       ],
       [
         "si",
         "lastRite",
         "tangtang",
         "arcane"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "gilberta",
-        "ardelia"
       ],
       [
         "lastRite",
@@ -1842,12 +1842,6 @@ export const smartTeams: SmartTeamsData = {
         "arcane"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "perlica",
-        "ardelia"
-      ],
-      [
         "argentFlow",
         "mifu",
         "chenQianyu",
@@ -1855,9 +1849,9 @@ export const smartTeams: SmartTeamsData = {
       ],
       [
         "typhoeus",
-        "purrchena",
-        "perlica",
-        "liino"
+        "arcane",
+        "xaihi",
+        "gilberta"
       ],
       [
         "zhuangfy",
@@ -1870,15 +1864,15 @@ export const smartTeams: SmartTeamsData = {
         "tangtang",
         "xaihi",
         "gilberta"
+      ],
+      [
+        "si",
+        "arcane",
+        "tangtang",
+        "xaihi"
       ]
     ],
     "indie_hard017": [
-      [
-        "lastRite",
-        "si",
-        "tangtang",
-        "xaihi"
-      ],
       [
         "endministrator1",
         "chenQianyu",
@@ -1886,10 +1880,10 @@ export const smartTeams: SmartTeamsData = {
         "ember"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "gilberta"
+        "lastRite",
+        "si",
+        "tangtang",
+        "xaihi"
       ],
       [
         "mifu",
@@ -1898,16 +1892,16 @@ export const smartTeams: SmartTeamsData = {
         "ember"
       ],
       [
+        "rossi",
+        "tangtang",
+        "gilberta",
+        "perlica"
+      ],
+      [
         "endministrator1",
         "chenQianyu",
         "lifeng",
         "pogranichnik"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "liino"
       ],
       [
         "mifu",
@@ -1917,26 +1911,32 @@ export const smartTeams: SmartTeamsData = {
       ],
       [
         "typhoeus",
-        "purrchena",
-        "perlica",
-        "liino"
-      ],
-      [
-        "lastRite",
-        "tangtang",
-        "xaihi",
-        "arcane"
-      ],
-      [
-        "typhoeus",
         "arcane",
         "gilberta",
         "ardelia"
       ],
       [
+        "lastRite",
         "si",
+        "arcane",
+        "xaihi"
+      ],
+      [
+        "arcane",
+        "tangtang",
+        "xaihi",
+        "gilberta"
+      ],
+      [
+        "typhoeus",
+        "arcane",
+        "perlica",
+        "gilberta"
+      ],
+      [
         "lastRite",
         "tangtang",
+        "xaihi",
         "arcane"
       ],
       [
@@ -1946,40 +1946,40 @@ export const smartTeams: SmartTeamsData = {
         "pogranichnik"
       ],
       [
-        "typhoeus",
-        "arcane",
+        "zhuangfy",
         "perlica",
+        "arclight",
         "gilberta"
       ],
       [
-        "arcane",
+        "si",
+        "lastRite",
+        "tangtang",
+        "arcane"
+      ],
+      [
+        "yvonne",
         "tangtang",
         "xaihi",
         "gilberta"
       ],
       [
-        "rossi",
-        "tangtang",
-        "gilberta",
-        "perlica"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "perlica",
+        "laevatain",
+        "camille",
+        "wulfgard",
         "ardelia"
       ],
       [
-        "lastRite",
-        "si",
-        "arcane",
-        "xaihi"
-      ],
-      [
         "si",
         "arcane",
         "tangtang",
         "xaihi"
+      ],
+      [
+        "argentFlow",
+        "mifu",
+        "chenQianyu",
+        "pogranichnik"
       ]
     ],
     "indie_hard018": [
@@ -1990,33 +1990,15 @@ export const smartTeams: SmartTeamsData = {
         "ember"
       ],
       [
-        "lastRite",
-        "si",
-        "tangtang",
-        "xaihi"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "gilberta"
-      ],
-      [
-        "ember",
-        "alesh",
-        "chenQianyu",
-        "endministrator1"
-      ],
-      [
         "mifu",
         "chenQianyu",
         "pogranichnik",
         "ember"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "kay",
+        "lastRite",
+        "si",
+        "tangtang",
         "xaihi"
       ],
       [
@@ -2032,10 +2014,10 @@ export const smartTeams: SmartTeamsData = {
         "lifeng"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "si"
+        "rossi",
+        "tangtang",
+        "gilberta",
+        "perlica"
       ],
       [
         "endministrator1",
@@ -2046,14 +2028,32 @@ export const smartTeams: SmartTeamsData = {
       [
         "mifu",
         "chenQianyu",
-        "pogranichnik",
-        "ardelia"
+        "mimino",
+        "pogranichnik"
       ],
       [
-        "argentFlow",
-        "mifu",
+        "rossi",
+        "si",
+        "gilberta",
+        "perlica"
+      ],
+      [
         "chenQianyu",
-        "pogranichnik"
+        "endministrator1",
+        "alesh",
+        "ember"
+      ],
+      [
+        "mifu",
+        "rossi",
+        "perlica",
+        "gilberta"
+      ],
+      [
+        "rossi",
+        "endministrator1",
+        "perlica",
+        "gilberta"
       ],
       [
         "estella",
@@ -2062,34 +2062,34 @@ export const smartTeams: SmartTeamsData = {
         "endministrator1"
       ],
       [
-        "si",
-        "lastRite",
-        "tangtang",
-        "arcane"
+        "mifu",
+        "rossi",
+        "camille",
+        "pogranichnik"
       ],
       [
         "argentFlow",
-        "endministrator1",
+        "mifu",
         "chenQianyu",
         "pogranichnik"
       ],
       [
-        "lastRite",
-        "tangtang",
-        "xaihi",
-        "arcane"
-      ],
-      [
-        "typhoeus",
-        "purrchena",
-        "perlica",
-        "liino"
+        "endministrator1",
+        "chenQianyu",
+        "mimino",
+        "pogranichnik"
       ],
       [
         "mifu",
-        "argentFlow",
-        "pogranichnik",
-        "ember"
+        "rossi",
+        "si",
+        "pogranichnik"
+      ],
+      [
+        "si",
+        "rossi",
+        "gilberta",
+        "wulfgard"
       ]
     ],
     "indie_hard013": [
@@ -2106,40 +2106,16 @@ export const smartTeams: SmartTeamsData = {
         "ember"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "gilberta"
-      ],
-      [
-        "endministrator1",
-        "chenQianyu",
-        "lifeng",
-        "pogranichnik"
-      ],
-      [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "ember"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "liino"
-      ],
-      [
         "mifu",
         "chenQianyu",
         "pogranichnik",
         "lifeng"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "gilberta",
-        "ardelia"
+        "endministrator1",
+        "chenQianyu",
+        "lifeng",
+        "pogranichnik"
       ],
       [
         "si",
@@ -2150,8 +2126,14 @@ export const smartTeams: SmartTeamsData = {
       [
         "typhoeus",
         "arcane",
-        "perlica",
-        "gilberta"
+        "gilberta",
+        "ardelia"
+      ],
+      [
+        "laevatain",
+        "wulfgard",
+        "akekuri",
+        "ardelia"
       ],
       [
         "argentFlow",
@@ -2161,21 +2143,15 @@ export const smartTeams: SmartTeamsData = {
       ],
       [
         "lastRite",
+        "si",
+        "arcane",
+        "xaihi"
+      ],
+      [
+        "yvonne",
         "tangtang",
         "xaihi",
-        "arcane"
-      ],
-      [
-        "laevatain",
-        "wulfgard",
-        "akekuri",
-        "ardelia"
-      ],
-      [
-        "typhoeus",
-        "purrchena",
-        "perlica",
-        "liino"
+        "gilberta"
       ],
       [
         "zhuangfy",
@@ -2185,9 +2161,15 @@ export const smartTeams: SmartTeamsData = {
       ],
       [
         "lastRite",
-        "si",
+        "tangtang",
+        "xaihi",
+        "arcane"
+      ],
+      [
+        "typhoeus",
         "arcane",
-        "xaihi"
+        "perlica",
+        "gilberta"
       ],
       [
         "laevatain",
@@ -2196,10 +2178,28 @@ export const smartTeams: SmartTeamsData = {
         "gilberta"
       ],
       [
+        "argentFlow",
+        "mifu",
+        "chenQianyu",
+        "pogranichnik"
+      ],
+      [
+        "laevatain",
+        "camille",
+        "wulfgard",
+        "ardelia"
+      ],
+      [
         "arcane",
         "tangtang",
         "xaihi",
         "gilberta"
+      ],
+      [
+        "yvonne",
+        "si",
+        "tangtang",
+        "xaihi"
       ]
     ],
     "indie_hard014": [
@@ -2216,28 +2216,16 @@ export const smartTeams: SmartTeamsData = {
         "ember"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "gilberta"
-      ],
-      [
-        "endministrator1",
-        "chenQianyu",
-        "lifeng",
-        "pogranichnik"
-      ],
-      [
         "mifu",
         "chenQianyu",
         "pogranichnik",
         "lifeng"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "liino"
+        "endministrator1",
+        "chenQianyu",
+        "lifeng",
+        "pogranichnik"
       ],
       [
         "si",
@@ -2252,16 +2240,16 @@ export const smartTeams: SmartTeamsData = {
         "ardelia"
       ],
       [
-        "argentFlow",
-        "endministrator1",
-        "chenQianyu",
-        "pogranichnik"
-      ],
-      [
         "typhoeus",
         "purrchena",
         "perlica",
         "liino"
+      ],
+      [
+        "argentFlow",
+        "endministrator1",
+        "chenQianyu",
+        "pogranichnik"
       ],
       [
         "lastRite",
@@ -2270,7 +2258,13 @@ export const smartTeams: SmartTeamsData = {
         "xaihi"
       ],
       [
-        "arcane",
+        "laevatain",
+        "wulfgard",
+        "akekuri",
+        "ardelia"
+      ],
+      [
+        "yvonne",
         "tangtang",
         "xaihi",
         "gilberta"
@@ -2282,16 +2276,22 @@ export const smartTeams: SmartTeamsData = {
         "gilberta"
       ],
       [
-        "yvonne",
-        "tangtang",
-        "xaihi",
+        "zhuangfy",
+        "perlica",
+        "arclight",
         "gilberta"
       ],
       [
         "laevatain",
         "wulfgard",
         "akekuri",
-        "ardelia"
+        "gilberta"
+      ],
+      [
+        "arcane",
+        "tangtang",
+        "xaihi",
+        "gilberta"
       ],
       [
         "laevatain",
@@ -2300,16 +2300,16 @@ export const smartTeams: SmartTeamsData = {
         "ardelia"
       ],
       [
-        "zhuangfy",
-        "perlica",
-        "arclight",
-        "gilberta"
-      ],
-      [
         "argentFlow",
         "mifu",
         "chenQianyu",
         "pogranichnik"
+      ],
+      [
+        "yvonne",
+        "si",
+        "tangtang",
+        "xaihi"
       ]
     ],
     "indie_hard010": [
@@ -2326,34 +2326,28 @@ export const smartTeams: SmartTeamsData = {
         "perlica"
       ],
       [
+        "rossi",
+        "tangtang",
+        "gilberta",
+        "perlica"
+      ],
+      [
+        "rossi",
+        "si",
+        "gilberta",
+        "perlica"
+      ],
+      [
         "typhoeus",
         "arcane",
-        "kay",
-        "gilberta"
+        "gilberta",
+        "ardelia"
       ],
       [
         "si",
         "lastRite",
         "tangtang",
         "arcane"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "perlica",
-        "gilberta"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "liino"
-      ],
-      [
-        "typhoeus",
-        "perlica",
-        "gilberta",
-        "liino"
       ],
       [
         "endministrator1",
@@ -2362,16 +2356,10 @@ export const smartTeams: SmartTeamsData = {
         "pogranichnik"
       ],
       [
-        "lastRite",
-        "tangtang",
-        "xaihi",
-        "arcane"
-      ],
-      [
         "typhoeus",
         "arcane",
         "perlica",
-        "ardelia"
+        "gilberta"
       ],
       [
         "lastRite",
@@ -2380,22 +2368,34 @@ export const smartTeams: SmartTeamsData = {
         "xaihi"
       ],
       [
-        "laevatain",
-        "camille",
-        "wulfgard",
+        "typhoeus",
+        "purrchena",
+        "perlica",
+        "liino"
+      ],
+      [
+        "zhuangfy",
+        "perlica",
+        "arclight",
+        "gilberta"
+      ],
+      [
+        "lastRite",
+        "tangtang",
+        "xaihi",
+        "arcane"
+      ],
+      [
+        "endministrator1",
+        "chenQianyu",
+        "pogranichnik",
         "ardelia"
       ],
       [
         "typhoeus",
         "arcane",
-        "fluorite",
-        "ardelia"
-      ],
-      [
-        "laevatain",
-        "si",
-        "wulfgard",
-        "akekuri"
+        "xaihi",
+        "gilberta"
       ],
       [
         "mifu",
@@ -2404,14 +2404,14 @@ export const smartTeams: SmartTeamsData = {
         "lifeng"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "gilberta",
-        "ardelia"
+        "endministrator1",
+        "chenQianyu",
+        "pogranichnik",
+        "ember"
       ],
       [
         "laevatain",
-        "si",
+        "camille",
         "wulfgard",
         "ardelia"
       ],
@@ -2436,10 +2436,10 @@ export const smartTeams: SmartTeamsData = {
         "pogranichnik"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "gilberta"
+        "mifu",
+        "chenQianyu",
+        "mimino",
+        "pogranichnik"
       ],
       [
         "endministrator1",
@@ -2454,45 +2454,15 @@ export const smartTeams: SmartTeamsData = {
         "lifeng"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "xaihi"
-      ],
-      [
-        "endministrator1",
-        "chenQianyu",
-        "pogranichnik",
-        "ardelia"
-      ],
-      [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "endministrator1"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "liino"
-      ],
-      [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "ardelia"
-      ],
-      [
-        "estella",
-        "alesh",
-        "chenQianyu",
-        "endministrator1"
-      ],
-      [
-        "estella",
+        "rossi",
         "si",
+        "gilberta",
+        "perlica"
+      ],
+      [
+        "estella",
         "alesh",
+        "chenQianyu",
         "endministrator1"
       ],
       [
@@ -2508,9 +2478,9 @@ export const smartTeams: SmartTeamsData = {
         "arcane"
       ],
       [
-        "argentFlow",
-        "mifu",
+        "endministrator1",
         "chenQianyu",
+        "mimino",
         "pogranichnik"
       ],
       [
@@ -2520,16 +2490,46 @@ export const smartTeams: SmartTeamsData = {
         "alesh"
       ],
       [
-        "lastRite",
-        "si",
-        "arcane",
-        "xaihi"
+        "rossi",
+        "camille",
+        "perlica",
+        "gilberta"
       ],
       [
-        "argentFlow",
-        "endministrator1",
+        "mifu",
         "chenQianyu",
+        "pogranichnik",
+        "ardelia"
+      ],
+      [
+        "endministrator1",
+        "mimino",
+        "estella",
+        "alesh"
+      ],
+      [
+        "estella",
+        "si",
+        "alesh",
+        "endministrator1"
+      ],
+      [
+        "mifu",
+        "rossi",
+        "perlica",
+        "gilberta"
+      ],
+      [
+        "endministrator1",
+        "rossi",
+        "camille",
         "pogranichnik"
+      ],
+      [
+        "camille",
+        "rossi",
+        "si",
+        "gilberta"
       ]
     ],
     "indie_hard012": [
@@ -2546,28 +2546,16 @@ export const smartTeams: SmartTeamsData = {
         "ember"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "gilberta"
-      ],
-      [
-        "endministrator1",
-        "chenQianyu",
-        "lifeng",
-        "pogranichnik"
-      ],
-      [
         "mifu",
         "chenQianyu",
         "pogranichnik",
         "ember"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "liino"
+        "endministrator1",
+        "chenQianyu",
+        "lifeng",
+        "pogranichnik"
       ],
       [
         "mifu",
@@ -2594,10 +2582,10 @@ export const smartTeams: SmartTeamsData = {
         "pogranichnik"
       ],
       [
-        "typhoeus",
-        "purrchena",
-        "perlica",
-        "liino"
+        "lastRite",
+        "si",
+        "arcane",
+        "xaihi"
       ],
       [
         "zhuangfy",
@@ -2618,16 +2606,22 @@ export const smartTeams: SmartTeamsData = {
         "arcane"
       ],
       [
+        "laevatain",
+        "wulfgard",
+        "akekuri",
+        "ardelia"
+      ],
+      [
+        "yvonne",
+        "tangtang",
+        "xaihi",
+        "gilberta"
+      ],
+      [
         "argentFlow",
         "mifu",
         "chenQianyu",
         "pogranichnik"
-      ],
-      [
-        "lastRite",
-        "si",
-        "arcane",
-        "xaihi"
       ],
       [
         "typhoeus",
@@ -2636,10 +2630,16 @@ export const smartTeams: SmartTeamsData = {
         "gilberta"
       ],
       [
-        "laevatain",
-        "camille",
-        "wulfgard",
-        "ardelia"
+        "arcane",
+        "tangtang",
+        "xaihi",
+        "gilberta"
+      ],
+      [
+        "yvonne",
+        "si",
+        "tangtang",
+        "xaihi"
       ]
     ],
     "indie_hard011": [
@@ -2656,12 +2656,6 @@ export const smartTeams: SmartTeamsData = {
         "ember"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "gilberta"
-      ],
-      [
         "mifu",
         "chenQianyu",
         "pogranichnik",
@@ -2674,33 +2668,75 @@ export const smartTeams: SmartTeamsData = {
         "pogranichnik"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "xaihi"
-      ],
-      [
-        "si",
-        "lastRite",
-        "tangtang",
-        "arcane"
-      ],
-      [
         "mifu",
         "chenQianyu",
         "pogranichnik",
         "lifeng"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "liino"
+        "rossi",
+        "tangtang",
+        "gilberta",
+        "perlica"
+      ],
+      [
+        "mifu",
+        "chenQianyu",
+        "mimino",
+        "pogranichnik"
+      ],
+      [
+        "si",
+        "lastRite",
+        "tangtang",
+        "arcane"
+      ],
+      [
+        "rossi",
+        "si",
+        "gilberta",
+        "perlica"
+      ],
+      [
+        "mifu",
+        "rossi",
+        "camille",
+        "pogranichnik"
+      ],
+      [
+        "endministrator1",
+        "chenQianyu",
+        "mimino",
+        "pogranichnik"
+      ],
+      [
+        "camille",
+        "rossi",
+        "si",
+        "gilberta"
       ],
       [
         "typhoeus",
-        "perlica",
+        "arcane",
         "gilberta",
+        "ardelia"
+      ],
+      [
+        "lastRite",
+        "si",
+        "arcane",
+        "xaihi"
+      ],
+      [
+        "zhuangfy",
+        "perlica",
+        "arclight",
+        "gilberta"
+      ],
+      [
+        "typhoeus",
+        "purrchena",
+        "perlica",
         "liino"
       ],
       [
@@ -2710,46 +2746,10 @@ export const smartTeams: SmartTeamsData = {
         "arcane"
       ],
       [
-        "arcane",
-        "tangtang",
-        "xaihi",
-        "gilberta"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "gilberta",
-        "ardelia"
-      ],
-      [
-        "zhuangfy",
-        "perlica",
-        "arclight",
-        "gilberta"
-      ],
-      [
         "argentFlow",
-        "endministrator1",
+        "mifu",
         "chenQianyu",
         "pogranichnik"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "perlica",
-        "gilberta"
-      ],
-      [
-        "zhuangfy",
-        "perlica",
-        "arclight",
-        "ardelia"
-      ],
-      [
-        "lastRite",
-        "si",
-        "arcane",
-        "xaihi"
       ]
     ],
     "indie_hard008": [
@@ -2766,10 +2766,10 @@ export const smartTeams: SmartTeamsData = {
         "ember"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "gilberta"
+        "mifu",
+        "chenQianyu",
+        "pogranichnik",
+        "ember"
       ],
       [
         "endministrator1",
@@ -2781,19 +2781,7 @@ export const smartTeams: SmartTeamsData = {
         "mifu",
         "chenQianyu",
         "pogranichnik",
-        "ember"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "liino"
-      ],
-      [
-        "endministrator1",
-        "chenQianyu",
-        "pogranichnik",
-        "ardelia"
+        "lifeng"
       ],
       [
         "avywenna",
@@ -2802,15 +2790,9 @@ export const smartTeams: SmartTeamsData = {
         "gilberta"
       ],
       [
-        "mifu",
+        "endministrator1",
         "chenQianyu",
         "pogranichnik",
-        "lifeng"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "gilberta",
         "ardelia"
       ],
       [
@@ -2818,6 +2800,12 @@ export const smartTeams: SmartTeamsData = {
         "lastRite",
         "tangtang",
         "arcane"
+      ],
+      [
+        "typhoeus",
+        "arcane",
+        "gilberta",
+        "ardelia"
       ],
       [
         "argentFlow",
@@ -2833,15 +2821,9 @@ export const smartTeams: SmartTeamsData = {
       ],
       [
         "lastRite",
-        "tangtang",
-        "xaihi",
-        "arcane"
-      ],
-      [
+        "si",
         "arcane",
-        "tangtang",
-        "xaihi",
-        "gilberta"
+        "xaihi"
       ],
       [
         "typhoeus",
@@ -2850,16 +2832,34 @@ export const smartTeams: SmartTeamsData = {
         "gilberta"
       ],
       [
-        "lastRite",
-        "si",
+        "laevatain",
+        "wulfgard",
+        "akekuri",
+        "ardelia"
+      ],
+      [
         "arcane",
-        "xaihi"
+        "tangtang",
+        "xaihi",
+        "gilberta"
       ],
       [
         "laevatain",
         "camille",
         "wulfgard",
         "ardelia"
+      ],
+      [
+        "zhuangfy",
+        "perlica",
+        "arclight",
+        "gilberta"
+      ],
+      [
+        "argentFlow",
+        "mifu",
+        "chenQianyu",
+        "pogranichnik"
       ]
     ],
     "indie_hard009": [
@@ -2876,10 +2876,10 @@ export const smartTeams: SmartTeamsData = {
         "ember"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "gilberta"
+        "mifu",
+        "chenQianyu",
+        "pogranichnik",
+        "ember"
       ],
       [
         "endministrator1",
@@ -2891,31 +2891,7 @@ export const smartTeams: SmartTeamsData = {
         "mifu",
         "chenQianyu",
         "pogranichnik",
-        "ember"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "liino"
-      ],
-      [
-        "endministrator1",
-        "chenQianyu",
-        "pogranichnik",
-        "ardelia"
-      ],
-      [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
         "lifeng"
-      ],
-      [
-        "si",
-        "lastRite",
-        "tangtang",
-        "arcane"
       ],
       [
         "typhoeus",
@@ -2924,40 +2900,22 @@ export const smartTeams: SmartTeamsData = {
         "ardelia"
       ],
       [
+        "endministrator1",
+        "chenQianyu",
+        "pogranichnik",
+        "ardelia"
+      ],
+      [
+        "si",
+        "lastRite",
+        "tangtang",
+        "arcane"
+      ],
+      [
         "argentFlow",
         "endministrator1",
         "chenQianyu",
         "pogranichnik"
-      ],
-      [
-        "lastRite",
-        "tangtang",
-        "xaihi",
-        "arcane"
-      ],
-      [
-        "typhoeus",
-        "purrchena",
-        "perlica",
-        "liino"
-      ],
-      [
-        "yvonne",
-        "tangtang",
-        "xaihi",
-        "gilberta"
-      ],
-      [
-        "arcane",
-        "tangtang",
-        "xaihi",
-        "gilberta"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "perlica",
-        "gilberta"
       ],
       [
         "lastRite",
@@ -2966,10 +2924,52 @@ export const smartTeams: SmartTeamsData = {
         "xaihi"
       ],
       [
+        "typhoeus",
+        "arcane",
+        "perlica",
+        "gilberta"
+      ],
+      [
+        "arcane",
+        "tangtang",
+        "xaihi",
+        "gilberta"
+      ],
+      [
+        "yvonne",
+        "tangtang",
+        "xaihi",
+        "gilberta"
+      ],
+      [
+        "lastRite",
+        "tangtang",
+        "xaihi",
+        "arcane"
+      ],
+      [
         "argentFlow",
         "mifu",
         "chenQianyu",
         "pogranichnik"
+      ],
+      [
+        "yvonne",
+        "si",
+        "tangtang",
+        "xaihi"
+      ],
+      [
+        "zhuangfy",
+        "perlica",
+        "arclight",
+        "gilberta"
+      ],
+      [
+        "si",
+        "arcane",
+        "tangtang",
+        "xaihi"
       ]
     ],
     "indie_hard007": [
@@ -2980,22 +2980,22 @@ export const smartTeams: SmartTeamsData = {
         "xaihi"
       ],
       [
+        "rossi",
+        "si",
+        "gilberta",
+        "perlica"
+      ],
+      [
         "endministrator1",
         "chenQianyu",
         "pogranichnik",
         "ember"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "gilberta"
-      ],
-      [
         "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "ember"
+        "rossi",
+        "camille",
+        "pogranichnik"
       ],
       [
         "si",
@@ -3004,15 +3004,21 @@ export const smartTeams: SmartTeamsData = {
         "arcane"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "liino"
+        "endministrator1",
+        "chenQianyu",
+        "lifeng",
+        "pogranichnik"
+      ],
+      [
+        "mifu",
+        "chenQianyu",
+        "pogranichnik",
+        "ember"
       ],
       [
         "endministrator1",
-        "perlica",
         "chenQianyu",
+        "pogranichnik",
         "ardelia"
       ],
       [
@@ -3028,16 +3034,16 @@ export const smartTeams: SmartTeamsData = {
         "lifeng"
       ],
       [
-        "endministrator1",
-        "chenQianyu",
-        "lifeng",
-        "pogranichnik"
+        "lastRite",
+        "si",
+        "arcane",
+        "xaihi"
       ],
       [
         "typhoeus",
-        "purrchena",
+        "arcane",
         "perlica",
-        "liino"
+        "gilberta"
       ],
       [
         "lastRite",
@@ -3049,24 +3055,12 @@ export const smartTeams: SmartTeamsData = {
         "typhoeus",
         "arcane",
         "xaihi",
-        "ardelia"
-      ],
-      [
-        "lastRite",
-        "si",
-        "arcane",
-        "xaihi"
-      ],
-      [
-        "arcane",
-        "tangtang",
-        "xaihi",
         "gilberta"
       ],
       [
-        "typhoeus",
-        "arcane",
+        "zhuangfy",
         "perlica",
+        "arclight",
         "gilberta"
       ],
       [
@@ -3076,10 +3070,16 @@ export const smartTeams: SmartTeamsData = {
         "pogranichnik"
       ],
       [
-        "zhuangfy",
-        "perlica",
-        "arclight",
+        "arcane",
+        "tangtang",
+        "xaihi",
         "gilberta"
+      ],
+      [
+        "si",
+        "arcane",
+        "tangtang",
+        "xaihi"
       ]
     ],
     "indie_hard002": [
@@ -3096,34 +3096,16 @@ export const smartTeams: SmartTeamsData = {
         "perlica"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "gilberta"
-      ],
-      [
-        "lastRite",
-        "si",
-        "tangtang",
-        "xaihi"
-      ],
-      [
         "endministrator1",
         "chenQianyu",
         "pogranichnik",
         "ardelia"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "liino"
-      ],
-      [
         "lastRite",
+        "si",
         "tangtang",
-        "gilberta",
-        "perlica"
+        "xaihi"
       ],
       [
         "endministrator1",
@@ -3138,6 +3120,12 @@ export const smartTeams: SmartTeamsData = {
         "lifeng"
       ],
       [
+        "lastRite",
+        "perlica",
+        "tangtang",
+        "gilberta"
+      ],
+      [
         "endministrator1",
         "chenQianyu",
         "lifeng",
@@ -3150,22 +3138,16 @@ export const smartTeams: SmartTeamsData = {
         "ember"
       ],
       [
-        "si",
-        "lastRite",
-        "tangtang",
-        "arcane"
-      ],
-      [
         "endministrator1",
         "perlica",
         "chenQianyu",
         "ardelia"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "gilberta",
-        "ardelia"
+        "si",
+        "lastRite",
+        "tangtang",
+        "arcane"
       ],
       [
         "argentFlow",
@@ -3175,21 +3157,39 @@ export const smartTeams: SmartTeamsData = {
       ],
       [
         "typhoeus",
-        "purrchena",
-        "perlica",
-        "liino"
+        "arcane",
+        "gilberta",
+        "ardelia"
       ],
       [
         "lastRite",
-        "tangtang",
-        "xaihi",
-        "arcane"
+        "si",
+        "arcane",
+        "xaihi"
+      ],
+      [
+        "laevatain",
+        "wulfgard",
+        "akekuri",
+        "ardelia"
+      ],
+      [
+        "typhoeus",
+        "arcane",
+        "perlica",
+        "gilberta"
       ],
       [
         "zhuangfy",
         "perlica",
         "arclight",
         "gilberta"
+      ],
+      [
+        "laevatain",
+        "camille",
+        "wulfgard",
+        "ardelia"
       ]
     ],
     "indie_hard001": [
@@ -3206,34 +3206,16 @@ export const smartTeams: SmartTeamsData = {
         "pogranichnik"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "gilberta"
-      ],
-      [
-        "endministrator1",
-        "chenQianyu",
-        "pogranichnik",
-        "ardelia"
-      ],
-      [
         "si",
         "lastRite",
         "xaihi",
         "perlica"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "liino"
-      ],
-      [
         "endministrator1",
         "chenQianyu",
         "pogranichnik",
-        "ember"
+        "ardelia"
       ],
       [
         "mifu",
@@ -3248,10 +3230,22 @@ export const smartTeams: SmartTeamsData = {
         "arcane"
       ],
       [
+        "endministrator1",
+        "chenQianyu",
+        "pogranichnik",
+        "ember"
+      ],
+      [
         "mifu",
         "chenQianyu",
         "pogranichnik",
         "ember"
+      ],
+      [
+        "argentFlow",
+        "endministrator1",
+        "chenQianyu",
+        "pogranichnik"
       ],
       [
         "typhoeus",
@@ -3260,8 +3254,14 @@ export const smartTeams: SmartTeamsData = {
         "ardelia"
       ],
       [
+        "lastRite",
+        "si",
+        "arcane",
+        "xaihi"
+      ],
+      [
         "argentFlow",
-        "endministrator1",
+        "mifu",
         "chenQianyu",
         "pogranichnik"
       ],
@@ -3278,9 +3278,9 @@ export const smartTeams: SmartTeamsData = {
         "arcane"
       ],
       [
-        "arcane",
-        "tangtang",
-        "xaihi",
+        "zhuangfy",
+        "perlica",
+        "arclight",
         "gilberta"
       ],
       [
@@ -3293,13 +3293,13 @@ export const smartTeams: SmartTeamsData = {
         "lastRite",
         "si",
         "arcane",
-        "xaihi"
+        "snowshine"
       ],
       [
-        "argentFlow",
-        "mifu",
-        "chenQianyu",
-        "pogranichnik"
+        "zhuangfy",
+        "perlica",
+        "arclight",
+        "ardelia"
       ]
     ],
     "indie_hard003": [
@@ -3316,16 +3316,16 @@ export const smartTeams: SmartTeamsData = {
         "pogranichnik"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "gilberta"
+        "si",
+        "lastRite",
+        "xaihi",
+        "fluorite"
       ],
       [
         "endministrator1",
         "chenQianyu",
         "pogranichnik",
-        "ardelia"
+        "ember"
       ],
       [
         "si",
@@ -3334,34 +3334,16 @@ export const smartTeams: SmartTeamsData = {
         "perlica"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "xaihi"
-      ],
-      [
-        "endministrator1",
-        "chenQianyu",
-        "pogranichnik",
-        "ember"
-      ],
-      [
         "mifu",
         "chenQianyu",
         "pogranichnik",
         "lifeng"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "liino"
-      ],
-      [
-        "si",
-        "lastRite",
-        "xaihi",
-        "fluorite"
+        "endministrator1",
+        "chenQianyu",
+        "pogranichnik",
+        "ardelia"
       ],
       [
         "mifu",
@@ -3370,22 +3352,52 @@ export const smartTeams: SmartTeamsData = {
         "ember"
       ],
       [
+        "rossi",
+        "si",
+        "gilberta",
+        "perlica"
+      ],
+      [
+        "endministrator1",
+        "chenQianyu",
+        "mimino",
+        "pogranichnik"
+      ],
+      [
+        "mifu",
+        "chenQianyu",
+        "mimino",
+        "pogranichnik"
+      ],
+      [
+        "rossi",
+        "camille",
+        "perlica",
+        "gilberta"
+      ],
+      [
         "endministrator1",
         "perlica",
         "chenQianyu",
         "ardelia"
       ],
       [
+        "mifu",
+        "rossi",
+        "camille",
+        "pogranichnik"
+      ],
+      [
+        "camille",
+        "rossi",
+        "si",
+        "gilberta"
+      ],
+      [
         "si",
         "lastRite",
         "tangtang",
         "arcane"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "gilberta",
-        "ardelia"
       ],
       [
         "lastRite",
@@ -3394,22 +3406,10 @@ export const smartTeams: SmartTeamsData = {
         "xaihi"
       ],
       [
-        "argentFlow",
-        "endministrator1",
-        "chenQianyu",
-        "pogranichnik"
-      ],
-      [
         "typhoeus",
-        "purrchena",
-        "perlica",
-        "liino"
-      ],
-      [
-        "lastRite",
-        "tangtang",
-        "xaihi",
-        "arcane"
+        "arcane",
+        "gilberta",
+        "ardelia"
       ]
     ],
     "indie_hard006": [
@@ -3420,34 +3420,22 @@ export const smartTeams: SmartTeamsData = {
         "xaihi"
       ],
       [
-        "si",
-        "lastRite",
-        "xaihi",
-        "perlica"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "gilberta"
-      ],
-      [
         "endministrator1",
         "chenQianyu",
         "pogranichnik",
         "ember"
       ],
       [
+        "si",
+        "lastRite",
+        "xaihi",
+        "perlica"
+      ],
+      [
         "mifu",
         "chenQianyu",
         "pogranichnik",
         "ember"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "liino"
       ],
       [
         "endministrator1",
@@ -3462,16 +3450,40 @@ export const smartTeams: SmartTeamsData = {
         "fluorite"
       ],
       [
+        "endministrator1",
+        "perlica",
+        "chenQianyu",
+        "ardelia"
+      ],
+      [
         "typhoeus",
         "arcane",
         "gilberta",
         "ardelia"
       ],
       [
+        "mifu",
+        "chenQianyu",
+        "pogranichnik",
+        "lifeng"
+      ],
+      [
         "endministrator1",
-        "perlica",
+        "lifeng",
         "chenQianyu",
         "ardelia"
+      ],
+      [
+        "typhoeus",
+        "arcane",
+        "perlica",
+        "ardelia"
+      ],
+      [
+        "lastRite",
+        "si",
+        "arcane",
+        "xaihi"
       ],
       [
         "typhoeus",
@@ -3480,46 +3492,34 @@ export const smartTeams: SmartTeamsData = {
         "liino"
       ],
       [
-        "si",
-        "lastRite",
-        "tangtang",
-        "arcane"
-      ],
-      [
-        "endministrator1",
-        "lifeng",
-        "chenQianyu",
-        "ardelia"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "fluorite",
-        "ardelia"
-      ],
-      [
-        "lastRite",
-        "tangtang",
-        "xaihi",
-        "arcane"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "xaihi",
-        "ardelia"
-      ],
-      [
         "endministrator1",
         "chenQianyu",
         "lifeng",
         "pogranichnik"
       ],
       [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "lifeng"
+        "lastRite",
+        "tangtang",
+        "xaihi",
+        "arcane"
+      ],
+      [
+        "typhoeus",
+        "arcane",
+        "perlica",
+        "gilberta"
+      ],
+      [
+        "laevatain",
+        "wulfgard",
+        "akekuri",
+        "ardelia"
+      ],
+      [
+        "si",
+        "lastRite",
+        "tangtang",
+        "arcane"
       ]
     ],
     "indie_hard005": [
@@ -3536,12 +3536,6 @@ export const smartTeams: SmartTeamsData = {
         "ember"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "gilberta"
-      ],
-      [
         "mifu",
         "chenQianyu",
         "pogranichnik",
@@ -3554,22 +3548,10 @@ export const smartTeams: SmartTeamsData = {
         "ardelia"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "liino"
-      ],
-      [
-        "endministrator1",
-        "perlica",
+        "mifu",
         "chenQianyu",
-        "ardelia"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "gilberta",
-        "ardelia"
+        "pogranichnik",
+        "lifeng"
       ],
       [
         "si",
@@ -3584,34 +3566,10 @@ export const smartTeams: SmartTeamsData = {
         "pogranichnik"
       ],
       [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "lifeng"
-      ],
-      [
         "typhoeus",
         "arcane",
-        "perlica",
-        "gilberta"
-      ],
-      [
-        "typhoeus",
-        "purrchena",
-        "perlica",
-        "liino"
-      ],
-      [
-        "lastRite",
-        "tangtang",
-        "xaihi",
-        "arcane"
-      ],
-      [
-        "arcane",
-        "tangtang",
-        "xaihi",
-        "gilberta"
+        "gilberta",
+        "ardelia"
       ],
       [
         "lastRite",
@@ -3620,16 +3578,58 @@ export const smartTeams: SmartTeamsData = {
         "xaihi"
       ],
       [
+        "endministrator1",
+        "perlica",
+        "chenQianyu",
+        "ardelia"
+      ],
+      [
+        "typhoeus",
+        "purrchena",
+        "perlica",
+        "liino"
+      ],
+      [
+        "zhuangfy",
+        "perlica",
+        "arclight",
+        "gilberta"
+      ],
+      [
         "typhoeus",
         "arcane",
-        "xaihi",
+        "perlica",
         "gilberta"
+      ],
+      [
+        "zhuangfy",
+        "perlica",
+        "arclight",
+        "ardelia"
       ],
       [
         "argentFlow",
         "endministrator1",
         "chenQianyu",
         "pogranichnik"
+      ],
+      [
+        "laevatain",
+        "camille",
+        "wulfgard",
+        "ardelia"
+      ],
+      [
+        "arcane",
+        "tangtang",
+        "xaihi",
+        "gilberta"
+      ],
+      [
+        "yvonne",
+        "si",
+        "tangtang",
+        "xaihi"
       ]
     ],
     "indie_hard004": [
@@ -3646,12 +3646,6 @@ export const smartTeams: SmartTeamsData = {
         "ember"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "gilberta"
-      ],
-      [
         "si",
         "lastRite",
         "xaihi",
@@ -3664,10 +3658,16 @@ export const smartTeams: SmartTeamsData = {
         "ardelia"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "liino"
+        "mifu",
+        "chenQianyu",
+        "pogranichnik",
+        "ember"
+      ],
+      [
+        "si",
+        "lastRite",
+        "tangtang",
+        "arcane"
       ],
       [
         "endministrator1",
@@ -3679,13 +3679,13 @@ export const smartTeams: SmartTeamsData = {
         "mifu",
         "chenQianyu",
         "pogranichnik",
-        "ember"
+        "lifeng"
       ],
       [
-        "si",
-        "lastRite",
-        "tangtang",
-        "arcane"
+        "typhoeus",
+        "arcane",
+        "gilberta",
+        "ardelia"
       ],
       [
         "estella",
@@ -3695,15 +3695,21 @@ export const smartTeams: SmartTeamsData = {
       ],
       [
         "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "lifeng"
+        "rossi",
+        "camille",
+        "pogranichnik"
       ],
       [
-        "typhoeus",
+        "lastRite",
+        "si",
         "arcane",
-        "gilberta",
-        "ardelia"
+        "xaihi"
+      ],
+      [
+        "endministrator1",
+        "chenQianyu",
+        "mimino",
+        "pogranichnik"
       ],
       [
         "typhoeus",
@@ -3712,12 +3718,6 @@ export const smartTeams: SmartTeamsData = {
         "liino"
       ],
       [
-        "lastRite",
-        "si",
-        "arcane",
-        "xaihi"
-      ],
-      [
         "argentFlow",
         "endministrator1",
         "chenQianyu",
@@ -3736,81 +3736,15 @@ export const smartTeams: SmartTeamsData = {
         "gilberta"
       ],
       [
-        "arcane",
-        "tangtang",
-        "xaihi",
+        "zhuangfy",
+        "perlica",
+        "arclight",
         "gilberta"
       ]
     ]
   },
   "warEchoes": {
-    "indie_battletower022": [
-      [
-        "si",
-        "lastRite",
-        "tangtang",
-        "arcane"
-      ],
-      [
-        "argentFlow",
-        "mifu",
-        "chenQianyu",
-        "pogranichnik"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "gilberta"
-      ],
-      [
-        "lastRite",
-        "si",
-        "tangtang",
-        "xaihi"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "perlica",
-        "gilberta"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "perlica"
-      ],
-      [
-        "typhoeus",
-        "kay",
-        "gilberta",
-        "liino"
-      ],
-      [
-        "lastRite",
-        "si",
-        "arcane",
-        "xaihi"
-      ],
-      [
-        "argentFlow",
-        "endministrator1",
-        "chenQianyu",
-        "pogranichnik"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "ardelia"
-      ],
-      [
-        "lastRite",
-        "tangtang",
-        "xaihi",
-        "arcane"
-      ],
+    "indie_battletower002": [
       [
         "zhuangfy",
         "perlica",
@@ -3818,50 +3752,6 @@ export const smartTeams: SmartTeamsData = {
         "gilberta"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "purrchena"
-      ],
-      [
-        "mifu",
-        "chenQianyu",
-        "pogranichnik",
-        "lifeng"
-      ],
-      [
-        "zhuangfy",
-        "perlica",
-        "arclight",
-        "liino"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "si"
-      ],
-      [
-        "mifu",
-        "rossi",
-        "si",
-        "pogranichnik"
-      ],
-      [
-        "endministrator1",
-        "chenQianyu",
-        "lifeng",
-        "pogranichnik"
-      ]
-    ],
-    "indie_battletower023": [
-      [
-        "si",
-        "lastRite",
-        "tangtang",
-        "arcane"
-      ],
-      [
         "lastRite",
         "si",
         "tangtang",
@@ -3870,38 +3760,8 @@ export const smartTeams: SmartTeamsData = {
       [
         "typhoeus",
         "arcane",
-        "kay",
-        "gilberta"
-      ],
-      [
-        "typhoeus",
-        "arcane",
         "perlica",
         "gilberta"
-      ],
-      [
-        "argentFlow",
-        "mifu",
-        "chenQianyu",
-        "pogranichnik"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "perlica"
-      ],
-      [
-        "typhoeus",
-        "kay",
-        "gilberta",
-        "liino"
-      ],
-      [
-        "lastRite",
-        "si",
-        "arcane",
-        "xaihi"
       ],
       [
         "laevatain",
@@ -3910,82 +3770,94 @@ export const smartTeams: SmartTeamsData = {
         "wulfgard"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "ardelia"
+        "si",
+        "lastRite",
+        "tangtang",
+        "arcane"
+      ],
+      [
+        "mifu",
+        "chenQianyu",
+        "pogranichnik",
+        "lifeng"
       ],
       [
         "laevatain",
         "si",
         "camille",
-        "arcane"
+        "gilberta"
       ],
       [
-        "argentFlow",
         "endministrator1",
         "chenQianyu",
+        "lifeng",
         "pogranichnik"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "purrchena"
       ],
       [
         "zhuangfy",
         "perlica",
         "arclight",
-        "gilberta"
-      ],
-      [
-        "si",
-        "arcane",
-        "tangtang",
-        "xaihi"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "si"
-      ],
-      [
-        "si",
-        "arcane",
-        "tangtang",
-        "gilberta"
+        "liino"
       ],
       [
         "laevatain",
         "camille",
         "si",
         "ardelia"
-      ]
-    ],
-    "indie_battletower019": [
-      [
-        "si",
-        "lastRite",
-        "tangtang",
-        "arcane"
       ],
       [
-        "argentFlow",
         "mifu",
-        "chenQianyu",
-        "pogranichnik"
-      ],
-      [
-        "typhoeus",
-        "arcane",
-        "kay",
+        "rossi",
+        "perlica",
         "gilberta"
       ],
       [
         "lastRite",
         "si",
+        "arcane",
+        "xaihi"
+      ],
+      [
+        "mifu",
+        "rossi",
+        "camille",
+        "pogranichnik"
+      ],
+      [
+        "zhuangfy",
+        "perlica",
+        "arclight",
+        "avywenna"
+      ],
+      [
+        "laevatain",
+        "si",
+        "camille",
+        "arcane"
+      ],
+      [
+        "mifu",
+        "chenQianyu",
+        "pogranichnik",
+        "ember"
+      ],
+      [
+        "rossi",
+        "tangtang",
+        "gilberta",
+        "perlica"
+      ],
+      [
+        "typhoeus",
+        "perlica",
+        "gilberta",
+        "liino"
+      ]
+    ],
+    "indie_battletower004": [
+      [
+        "lastRite",
+        "si",
         "tangtang",
         "xaihi"
       ],
@@ -3996,22 +3868,40 @@ export const smartTeams: SmartTeamsData = {
         "lifeng"
       ],
       [
-        "typhoeus",
-        "arcane",
-        "kay",
-        "liino"
+        "si",
+        "lastRite",
+        "xaihi",
+        "perlica"
       ],
       [
-        "argentFlow",
-        "endministrator1",
+        "mifu",
         "chenQianyu",
-        "pogranichnik"
+        "pogranichnik",
+        "endministrator1"
       ],
       [
         "endministrator1",
         "chenQianyu",
         "lifeng",
         "pogranichnik"
+      ],
+      [
+        "si",
+        "lastRite",
+        "tangtang",
+        "arcane"
+      ],
+      [
+        "mifu",
+        "rossi",
+        "camille",
+        "pogranichnik"
+      ],
+      [
+        "si",
+        "lastRite",
+        "xaihi",
+        "fluorite"
       ],
       [
         "lastRite",
@@ -4021,15 +3911,9 @@ export const smartTeams: SmartTeamsData = {
       ],
       [
         "mifu",
+        "rossi",
         "chenQianyu",
-        "pogranichnik",
-        "ember"
-      ],
-      [
-        "lastRite",
-        "tangtang",
-        "xaihi",
-        "arcane"
+        "pogranichnik"
       ],
       [
         "endministrator1",
@@ -4038,16 +3922,22 @@ export const smartTeams: SmartTeamsData = {
         "ember"
       ],
       [
+        "camille",
+        "rossi",
         "mifu",
-        "argentFlow",
-        "lifeng",
-        "pogranichnik"
+        "si"
       ],
       [
-        "argentFlow",
-        "chenQianyu",
         "mifu",
-        "lifeng"
+        "rossi",
+        "perlica",
+        "gilberta"
+      ],
+      [
+        "camille",
+        "rossi",
+        "si",
+        "endministrator1"
       ],
       [
         "typhoeus",
@@ -4062,16 +3952,126 @@ export const smartTeams: SmartTeamsData = {
         "pogranichnik"
       ],
       [
-        "argentFlow",
+        "rossi",
+        "si",
+        "gilberta",
+        "perlica"
+      ],
+      [
+        "typhoeus",
+        "arcane",
+        "si",
+        "gilberta"
+      ]
+    ],
+    "indie_battletower003": [
+      [
+        "mifu",
+        "chenQianyu",
+        "pogranichnik",
+        "lifeng"
+      ],
+      [
         "endministrator1",
+        "chenQianyu",
         "lifeng",
         "pogranichnik"
+      ],
+      [
+        "lastRite",
+        "si",
+        "tangtang",
+        "xaihi"
+      ],
+      [
+        "mifu",
+        "chenQianyu",
+        "pogranichnik",
+        "endministrator1"
+      ],
+      [
+        "endministrator1",
+        "chenQianyu",
+        "pogranichnik",
+        "ember"
+      ],
+      [
+        "camille",
+        "rossi",
+        "mifu",
+        "si"
+      ],
+      [
+        "mifu",
+        "rossi",
+        "chenQianyu",
+        "pogranichnik"
+      ],
+      [
+        "si",
+        "lastRite",
+        "xaihi",
+        "perlica"
+      ],
+      [
+        "endministrator1",
+        "chenQianyu",
+        "pogranichnik",
+        "ardelia"
+      ],
+      [
+        "mifu",
+        "rossi",
+        "si",
+        "pogranichnik"
+      ],
+      [
+        "si",
+        "lastRite",
+        "tangtang",
+        "arcane"
+      ],
+      [
+        "camille",
+        "rossi",
+        "si",
+        "gilberta"
+      ],
+      [
+        "mifu",
+        "chenQianyu",
+        "pogranichnik",
+        "ember"
+      ],
+      [
+        "rossi",
+        "si",
+        "gilberta",
+        "perlica"
       ],
       [
         "typhoeus",
         "arcane",
         "perlica",
-        "liino"
+        "gilberta"
+      ],
+      [
+        "mifu",
+        "rossi",
+        "camille",
+        "pogranichnik"
+      ],
+      [
+        "camille",
+        "rossi",
+        "si",
+        "endministrator1"
+      ],
+      [
+        "lastRite",
+        "si",
+        "arcane",
+        "xaihi"
       ]
     ]
   }

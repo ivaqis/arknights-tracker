@@ -2593,8 +2593,8 @@ export const rawEvents: GenericEventData[] = [
     },
     {
         id: "ev18-v1.7",
-        title: "events.warfarinsWorkday",
-        name: "Warfarin's Workday",
+        title: "events.newVersionGuide",
+        name: "New Version Guide",
         startTime: "2026-12-29 00:00:00",
         endTime: "2027-01-06 17:00:00",
         endTimeAsia: "2027-01-07 06:00:00",
@@ -2740,8 +2740,8 @@ export const rawEvents: GenericEventData[] = [
     },
     {
         id: "ev9-v2.0",
-        title: "events.protocolPassShroomWorld",
-        name: "Protocol Pass: Shroom World",
+        title: "events.",
+        name: "Protocol Pass: Far Frontiers",
         startTime: "2027-01-06 22:00:00",
         startTimeAsia: "2027-01-07 11:00:00",
         endTime: "2027-02-18 17:00:00",

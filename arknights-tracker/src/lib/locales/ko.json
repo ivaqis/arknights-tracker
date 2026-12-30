@@ -409,7 +409,7 @@
     "featuredCharacters": "픽업 오퍼레이터",
     "new": "새로 추가",
     "version": "버전",
-    "latest": "최신",
+    "latest": "최신 버전",
     "weapons": "무기",
     "operators": "오퍼레이터",
     "versions": "버전",
@@ -636,7 +636,8 @@
     "echoesOfWarSeasonOfScattering": "유영의 회상",
     "pallidAnomalySignIn": "창백의 이상 현상 출석 체크",
     "anniversaryMonthlyPass": "기념의 축제 월정액",
-    "warfarinsWorkday": "와파린의 하루"
+    "warfarinsWorkday": "와파린의 하루",
+    "newVersionGuide": "신규 버전 가이드"
   },
   "mouths": {
     "january": "1월",

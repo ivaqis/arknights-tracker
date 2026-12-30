@@ -409,7 +409,7 @@
     "featuredCharacters": "Aktions-Operator",
     "new": "New",
     "version": "Version",
-    "latest": "Neueste",
+    "latest": "Neueste Version",
     "weapons": "Waffen",
     "operators": "Operatoren",
     "versions": "Versionen",
@@ -636,7 +636,8 @@
     "echoesOfWarSeasonOfScattering": "Saison der Zerstreuung",
     "pallidAnomalySignIn": "„Bleiche Anomalie“-Anmeldung",
     "anniversaryMonthlyPass": "Jubiläums-Monatspass",
-    "warfarinsWorkday": "Warfarins Arbeitstag"
+    "warfarinsWorkday": "Warfarins Arbeitstag",
+    "newVersionGuide": "Neuer Versionsleitfaden"
   },
   "mouths": {
     "january": "Januar",

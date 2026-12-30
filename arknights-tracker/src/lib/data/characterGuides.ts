@@ -58,6 +58,10 @@ export const characterGuides: Record<string, CharacterGuideData> = {
               3
             ],
             [
+              "Str",
+              3
+            ],
+            [
               "UltimateSpGainScalar",
               3
             ]
@@ -303,6 +307,10 @@ export const characterGuides: Record<string, CharacterGuideData> = {
               3
             ],
             [
+              "Str",
+              3
+            ],
+            [
               "UltimateSpGainScalar",
               3
             ]
@@ -460,16 +468,82 @@ export const characterGuides: Record<string, CharacterGuideData> = {
         ]
       },
       {
-        "id": "sunderedPrince",
-        "lvl": 80,
+        "id": "khravengger",
+        "lvl": 90,
         "terms": [
           "attr_str",
-          "attr_crirate",
-          "smash"
+          "attr_atk",
+          "burst"
         ]
       }
     ],
     "equips": [
+      {
+        "body": {
+          "id": "item_equip_t4_suit_atk02_body_05",
+          "t": [
+            [
+              "Wisd",
+              3
+            ],
+            [
+              "Str",
+              3
+            ],
+            [
+              "ComboSkillEfficiency",
+              3
+            ]
+          ]
+        },
+        "arm": {
+          "id": "item_equip_t4_suit_atk02_hand_03",
+          "t": [
+            [
+              "Wisd",
+              3
+            ],
+            [
+              "Str",
+              3
+            ],
+            [
+              "ComboSkillEfficiency",
+              3
+            ]
+          ]
+        },
+        "acc1": {
+          "id": "item_equip_t4_parts_wuling01_edc_03",
+          "t": [
+            [
+              "Wisd",
+              3
+            ],
+            [
+              "UltimateSpGainScalar",
+              3
+            ]
+          ]
+        },
+        "acc2": {
+          "id": "item_equip_t4_suit_atk02_edc_06",
+          "t": [
+            [
+              "Wisd",
+              3
+            ],
+            [
+              "Str",
+              3
+            ],
+            [
+              "ComboSkillEfficiency",
+              3
+            ]
+          ]
+        }
+      },
       {
         "body": {
           "id": "item_equip_t4_suit_atk02_body_05",
@@ -535,72 +609,6 @@ export const characterGuides: Record<string, CharacterGuideData> = {
             ],
             [
               "Main",
-              3
-            ]
-          ]
-        }
-      },
-      {
-        "body": {
-          "id": "item_equip_t4_suit_atk02_body_05",
-          "t": [
-            [
-              "Wisd",
-              3
-            ],
-            [
-              "Str",
-              3
-            ],
-            [
-              "ComboSkillEfficiency",
-              3
-            ]
-          ]
-        },
-        "arm": {
-          "id": "item_equip_t4_suit_atk02_hand_03",
-          "t": [
-            [
-              "Wisd",
-              3
-            ],
-            [
-              "Str",
-              3
-            ],
-            [
-              "ComboSkillEfficiency",
-              3
-            ]
-          ]
-        },
-        "acc1": {
-          "id": "item_equip_t4_parts_wuling01_edc_03",
-          "t": [
-            [
-              "Wisd",
-              3
-            ],
-            [
-              "UltimateSpGainScalar",
-              3
-            ]
-          ]
-        },
-        "acc2": {
-          "id": "item_equip_t4_suit_atk02_edc_06",
-          "t": [
-            [
-              "Wisd",
-              3
-            ],
-            [
-              "Str",
-              3
-            ],
-            [
-              "ComboSkillEfficiency",
               3
             ]
           ]
@@ -1039,7 +1047,7 @@ export const characterGuides: Record<string, CharacterGuideData> = {
           ]
         },
         "acc2": {
-          "id": "item_equip_t4_suit_usp02_edc_05",
+          "id": "item_equip_t4_suit_usp02_edc_03",
           "t": [
             [
               "Will",
@@ -1093,7 +1101,7 @@ export const characterGuides: Record<string, CharacterGuideData> = {
           ]
         },
         "acc2": {
-          "id": "item_equip_t4_suit_usp02_edc_03",
+          "id": "item_equip_t4_suit_usp02_edc_05",
           "t": [
             [
               "Will",
@@ -1241,7 +1249,7 @@ export const characterGuides: Record<string, CharacterGuideData> = {
             ],
             [
               "Will",
-              2
+              3
             ],
             [
               "FireAndNaturalDamageIncrease",
@@ -1422,6 +1430,10 @@ export const characterGuides: Record<string, CharacterGuideData> = {
           "id": "item_equip_t4_suit_atb01_hand_03",
           "t": [
             [
+              "Wisd",
+              3
+            ],
+            [
               "Agi",
               3
             ],
@@ -1486,7 +1498,15 @@ export const characterGuides: Record<string, CharacterGuideData> = {
             ]
           ]
         },
-        "acc2": "item_equip_t4_suit_atb01_edc_06"
+        "acc2": {
+          "id": "item_equip_t4_suit_atb01_edc_06",
+          "t": [
+            [
+              "Sub",
+              3
+            ]
+          ]
+        }
       }
     ]
   },
@@ -2171,18 +2191,14 @@ export const characterGuides: Record<string, CharacterGuideData> = {
           ]
         },
         "acc1": {
-          "id": "item_equip_t4_suit_criti01_edc_06",
+          "id": "item_equip_t4_suit_atk02_edc_02",
           "t": [
             [
               "Agi",
               3
             ],
             [
-              "Wisd",
-              3
-            ],
-            [
-              "CriticalRate",
+              "UltimateSkillEfficiency",
               3
             ]
           ]
@@ -2463,12 +2479,12 @@ export const characterGuides: Record<string, CharacterGuideData> = {
         ]
       },
       {
-        "id": "oblivion",
-        "lvl": 90,
+        "id": "chivalricVirtues",
+        "lvl": 80,
         "terms": [
-          "attr_wisd",
-          "attr_magicdam",
-          "ult"
+          "attr_will",
+          "attr_hp",
+          "heal"
         ]
       }
     ],
@@ -2480,6 +2496,14 @@ export const characterGuides: Record<string, CharacterGuideData> = {
           "id": "item_equip_t4_suit_combo_cd01_edc_03",
           "t": [
             [
+              "Wisd",
+              3
+            ],
+            [
+              "Will",
+              3
+            ],
+            [
               "OriginiumArts",
               3
             ]
@@ -2488,6 +2512,14 @@ export const characterGuides: Record<string, CharacterGuideData> = {
         "acc2": {
           "id": "item_equip_t4_suit_combo_cd01_edc_03",
           "t": [
+            [
+              "Wisd",
+              3
+            ],
+            [
+              "Will",
+              3
+            ],
             [
               "OriginiumArts",
               3
@@ -2502,26 +2534,10 @@ export const characterGuides: Record<string, CharacterGuideData> = {
         "acc2": "item_equip_t4_suit_usp02_edc_03"
       },
       {
-        "body": "item_equip_t4_suit_combo_cd01_body_02",
-        "arm": "item_equip_t4_suit_fire_natr01_hand_01",
-        "acc1": {
-          "id": "item_equip_t4_suit_combo_cd01_edc_03",
-          "t": [
-            [
-              "OriginiumArts",
-              3
-            ]
-          ]
-        },
-        "acc2": {
-          "id": "item_equip_t4_suit_combo_cd01_edc_03",
-          "t": [
-            [
-              "OriginiumArts",
-              3
-            ]
-          ]
-        }
+        "body": "item_equip_t4_suit_attri01_body_04",
+        "arm": "item_equip_t4_suit_usp02_hand_02",
+        "acc1": "item_equip_t4_suit_usp02_edc_03",
+        "acc2": "item_equip_t4_suit_usp02_edc_03"
       }
     ]
   },
@@ -2537,21 +2553,21 @@ export const characterGuides: Record<string, CharacterGuideData> = {
         ]
       },
       {
-        "id": "exemplar",
-        "lvl": 90,
-        "terms": [
-          "attr_main",
-          "attr_atk",
-          "tactic"
-        ]
-      },
-      {
         "id": "thunderberge",
         "lvl": 90,
         "terms": [
           "attr_str",
           "attr_hp",
           "heal"
+        ]
+      },
+      {
+        "id": "exemplar",
+        "lvl": 90,
+        "terms": [
+          "attr_main",
+          "attr_atk",
+          "tactic"
         ]
       }
     ],
@@ -2821,6 +2837,10 @@ export const characterGuides: Record<string, CharacterGuideData> = {
               3
             ],
             [
+              "Str",
+              3
+            ],
+            [
               "OriginiumArts",
               3
             ]
@@ -2862,6 +2882,10 @@ export const characterGuides: Record<string, CharacterGuideData> = {
               3
             ],
             [
+              "Str",
+              3
+            ],
+            [
               "OriginiumArts",
               3
             ]
@@ -2872,6 +2896,10 @@ export const characterGuides: Record<string, CharacterGuideData> = {
           "t": [
             [
               "Agi",
+              3
+            ],
+            [
+              "Str",
               3
             ],
             [
@@ -3011,13 +3039,15 @@ export const characterGuides: Record<string, CharacterGuideData> = {
     ],
     "equips": [
       {
+        "body": "item_equip_t4_suit_phy01_body_01",
+        "arm": "item_equip_t4_suit_usp02_hand_03",
+        "acc1": "item_equip_t4_suit_phy01_edc_01",
+        "acc2": "item_equip_t4_suit_phy01_edc_01"
+      },
+      {
         "body": {
           "id": "item_equip_t4_suit_usp02_body_03",
           "t": [
-            [
-              "Will",
-              3
-            ],
             [
               "UltimateSpGainScalar",
               3
@@ -3027,10 +3057,6 @@ export const characterGuides: Record<string, CharacterGuideData> = {
         "arm": {
           "id": "item_equip_t4_suit_usp02_hand_03",
           "t": [
-            [
-              "Will",
-              3
-            ],
             [
               "UltimateSpGainScalar",
               3
@@ -3042,10 +3068,6 @@ export const characterGuides: Record<string, CharacterGuideData> = {
           "t": [
             [
               "Will",
-              3
-            ],
-            [
-              "Wisd",
               3
             ],
             [
@@ -3062,10 +3084,6 @@ export const characterGuides: Record<string, CharacterGuideData> = {
               3
             ],
             [
-              "Wisd",
-              3
-            ],
-            [
               "UltimateSpGainScalar",
               3
             ]
@@ -3073,7 +3091,15 @@ export const characterGuides: Record<string, CharacterGuideData> = {
         }
       },
       {
-        "body": "item_equip_t4_suit_usp02_body_01",
+        "body": {
+          "id": "item_equip_t4_parts_wuling01_body_02",
+          "t": [
+            [
+              "UltimateSpGainScalar",
+              3
+            ]
+          ]
+        },
         "arm": {
           "id": "item_equip_t4_suit_usp02_hand_02",
           "t": [
@@ -3087,10 +3113,6 @@ export const characterGuides: Record<string, CharacterGuideData> = {
           "id": "item_equip_t4_suit_usp02_edc_03",
           "t": [
             [
-              "Will",
-              3
-            ],
-            [
               "UltimateSpGainScalar",
               3
             ]
@@ -3100,53 +3122,7 @@ export const characterGuides: Record<string, CharacterGuideData> = {
           "id": "item_equip_t4_suit_usp02_edc_03",
           "t": [
             [
-              "Will",
-              3
-            ],
-            [
               "UltimateSpGainScalar",
-              3
-            ]
-          ]
-        }
-      },
-      {
-        "body": {
-          "id": "item_equip_t4_suit_phy01_body_01",
-          "t": [
-            [
-              "UltimateSpGainScalar",
-              3
-            ]
-          ]
-        },
-        "arm": {
-          "id": "item_equip_t4_suit_usp02_hand_03",
-          "t": [
-            [
-              "Will",
-              3
-            ],
-            [
-              "UltimateSpGainScalar",
-              3
-            ]
-          ]
-        },
-        "acc1": {
-          "id": "item_equip_t4_suit_phy01_edc_01",
-          "t": [
-            [
-              "OriginiumArts",
-              3
-            ]
-          ]
-        },
-        "acc2": {
-          "id": "item_equip_t4_suit_phy01_edc_01",
-          "t": [
-            [
-              "OriginiumArts",
               3
             ]
           ]
@@ -3311,6 +3287,10 @@ export const characterGuides: Record<string, CharacterGuideData> = {
           "t": [
             [
               "Wisd",
+              3
+            ],
+            [
+              "Will",
               3
             ],
             [
@@ -3827,6 +3807,10 @@ export const characterGuides: Record<string, CharacterGuideData> = {
           "id": "item_equip_t4_suit_atb01_body_07",
           "t": [
             [
+              "Will",
+              3
+            ],
+            [
               "UltimateSpGainScalar",
               3
             ]
@@ -3865,6 +3849,10 @@ export const characterGuides: Record<string, CharacterGuideData> = {
           "id": "item_equip_t4_suit_atb01_body_07",
           "t": [
             [
+              "Will",
+              3
+            ],
+            [
               "UltimateSpGainScalar",
               3
             ]
@@ -3908,7 +3896,7 @@ export const characterGuides: Record<string, CharacterGuideData> = {
       },
       {
         "body": {
-          "id": "item_equip_t4_suit_atb01_body_05",
+          "id": "item_equip_t4_suit_atb01_body_07",
           "t": [
             [
               "UltimateSpGainScalar",
@@ -3917,7 +3905,7 @@ export const characterGuides: Record<string, CharacterGuideData> = {
           ]
         },
         "arm": {
-          "id": "item_equip_t4_suit_atb01_hand_03",
+          "id": "item_equip_t4_suit_atb01_hand_05",
           "t": [
             [
               "UltimateSpGainScalar",
@@ -3925,12 +3913,20 @@ export const characterGuides: Record<string, CharacterGuideData> = {
             ]
           ]
         },
-        "acc1": "item_equip_t4_suit_atb01_edc_05",
-        "acc2": {
-          "id": "item_equip_t4_suit_usp02_edc_05",
+        "acc1": {
+          "id": "item_equip_t4_parts_wuling02_edc_02",
           "t": [
             [
               "UltimateSpGainScalar",
+              3
+            ]
+          ]
+        },
+        "acc2": {
+          "id": "item_equip_t4_suit_atb01_edc_08",
+          "t": [
+            [
+              "OriginiumArts",
               3
             ]
           ]
@@ -4176,6 +4172,15 @@ export const characterGuides: Record<string, CharacterGuideData> = {
   "mimino": {
     "weapons": [
       {
+        "id": "starOfTomorrow",
+        "lvl": 90,
+        "terms": [
+          "attr_str",
+          "attr_usp",
+          "force"
+        ]
+      },
+      {
         "id": "rationalFarewell",
         "lvl": 80,
         "terms": [
@@ -4185,21 +4190,12 @@ export const characterGuides: Record<string, CharacterGuideData> = {
         ]
       },
       {
-        "id": "clannibal",
-        "lvl": 80,
-        "terms": [
-          "attr_main",
-          "attr_magicdam",
-          "magabn"
-        ]
-      },
-      {
-        "id": "wedge",
+        "id": "homeLonging",
         "lvl": 90,
         "terms": [
-          "attr_main",
-          "attr_crirate",
-          "magabn"
+          "attr_agi",
+          "attr_icedam",
+          "tactic"
         ]
       }
     ],
@@ -4259,30 +4255,50 @@ export const characterGuides: Record<string, CharacterGuideData> = {
         }
       },
       {
-        "body": "item_equip_t4_suit_usp02_body_03",
-        "arm": "item_equip_t4_suit_usp02_hand_06",
-        "acc1": {
-          "id": "item_equip_t4_suit_usp02_edc_04",
+        "body": {
+          "id": "item_equip_t4_suit_usp02_body_03",
           "t": [
             [
               "Will",
               3
             ],
             [
-              "Sub",
+              "UltimateSpGainScalar",
+              3
+            ]
+          ]
+        },
+        "arm": {
+          "id": "item_equip_t4_suit_usp02_hand_06",
+          "t": [
+            [
+              "Will",
+              3
+            ],
+            [
+              "UltimateSpGainScalar",
+              3
+            ]
+          ]
+        },
+        "acc1": {
+          "id": "item_equip_t4_suit_pulse_cryst01_edc_04",
+          "t": [
+            [
+              "Will",
+              3
+            ],
+            [
+              "UltimateSpGainScalar",
               3
             ]
           ]
         },
         "acc2": {
-          "id": "item_equip_t4_suit_usp02_edc_04",
+          "id": "item_equip_t4_suit_usp02_edc_06",
           "t": [
             [
-              "Will",
-              3
-            ],
-            [
-              "Sub",
+              "UltimateSpGainScalar",
               3
             ]
           ]
@@ -4361,63 +4377,31 @@ export const characterGuides: Record<string, CharacterGuideData> = {
         ]
       },
       {
-        "id": "gloriousMemory",
-        "lvl": 90,
+        "id": "thermiteCutter",
+        "lvl": 60,
         "terms": [
-          "attr_agi",
-          "attr_crirate",
-          "ult"
+          "attr_will",
+          "attr_atk",
+          "tacafter"
         ]
       }
     ],
     "equips": [
       {
-        "body": "item_equip_t4_parts_wuling02_body_01",
-        "arm": {
-          "id": "item_equip_t4_suit_heal01_hand_01",
-          "t": [
-            [
-              "Str",
-              3
-            ],
-            [
-              "Will",
-              3
-            ],
-            [
-              "UltimateSpGainScalar",
-              3
-            ]
-          ]
-        },
-        "acc1": "item_equip_t4_suit_combo_cd01_edc_02",
-        "acc2": "item_equip_t4_suit_combo_cd01_edc_02"
+        "body": "item_equip_t4_suit_usp02_body_03",
+        "arm": "item_equip_t4_suit_heal01_hand_01",
+        "acc1": "item_equip_t4_suit_usp02_edc_06",
+        "acc2": "item_equip_t4_suit_usp02_edc_06"
+      },
+      {
+        "body": "item_equip_t4_suit_heal01_body_01",
+        "arm": "item_equip_t4_suit_heal01_hand_01",
+        "acc1": "item_equip_t4_suit_heal01_edc_04",
+        "acc2": "item_equip_t4_suit_usp02_edc_06"
       },
       {
         "body": "item_equip_t4_suit_phy01_body_01",
         "arm": "item_equip_t4_suit_usp02_hand_01",
-        "acc1": {
-          "id": "item_equip_t4_suit_usp02_edc_06",
-          "t": [
-            [
-              "UltimateSpGainScalar",
-              3
-            ]
-          ]
-        },
-        "acc2": {
-          "id": "item_equip_t4_suit_usp02_edc_06",
-          "t": [
-            [
-              "UltimateSpGainScalar",
-              3
-            ]
-          ]
-        }
-      },
-      {
-        "body": "item_equip_t4_suit_usp02_body_03",
-        "arm": "item_equip_t4_suit_heal01_hand_02",
         "acc1": "item_equip_t4_suit_usp02_edc_06",
         "acc2": "item_equip_t4_suit_usp02_edc_06"
       }
@@ -4427,20 +4411,11 @@ export const characterGuides: Record<string, CharacterGuideData> = {
     "weapons": [
       {
         "id": "thermiteCutter",
-        "lvl": 80,
+        "lvl": 90,
         "terms": [
           "attr_will",
           "attr_atk",
           "tacafter"
-        ]
-      },
-      {
-        "id": "fortmaker",
-        "lvl": 60,
-        "terms": [
-          "attr_wisd",
-          "attr_usp",
-          "spirit"
         ]
       },
       {
@@ -4450,6 +4425,15 @@ export const characterGuides: Record<string, CharacterGuideData> = {
           "attr_str",
           "attr_icedam",
           "tactic"
+        ]
+      },
+      {
+        "id": "fortmaker",
+        "lvl": 80,
+        "terms": [
+          "attr_wisd",
+          "attr_usp",
+          "spirit"
         ]
       }
     ],
@@ -4461,9 +4445,49 @@ export const characterGuides: Record<string, CharacterGuideData> = {
         "acc2": "item_equip_t4_suit_atb01_edc_06"
       },
       {
-        "body": "item_equip_t4_parts_wuling01_body_02",
-        "arm": "item_equip_t4_suit_atb01_hand_03",
-        "acc1": "item_equip_t4_suit_atb01_edc_06",
+        "body": {
+          "id": "item_equip_t4_parts_wuling01_body_02",
+          "t": [
+            [
+              "Wisd",
+              3
+            ],
+            [
+              "UltimateSpGainScalar",
+              3
+            ]
+          ]
+        },
+        "arm": {
+          "id": "item_equip_t4_suit_atb01_hand_03",
+          "t": [
+            [
+              "Wisd",
+              3
+            ],
+            [
+              "Agi",
+              3
+            ],
+            [
+              "UltimateSpGainScalar",
+              3
+            ]
+          ]
+        },
+        "acc1": {
+          "id": "item_equip_t4_suit_atb01_edc_04",
+          "t": [
+            [
+              "Agi",
+              3
+            ],
+            [
+              "Sub",
+              3
+            ]
+          ]
+        },
         "acc2": "item_equip_t4_suit_atb01_edc_06"
       },
       {
@@ -4616,10 +4640,6 @@ export const characterGuides: Record<string, CharacterGuideData> = {
               3
             ],
             [
-              "Wisd",
-              3
-            ],
-            [
               "Main",
               3
             ]
@@ -4713,6 +4733,10 @@ export const characterGuides: Record<string, CharacterGuideData> = {
         "arm": {
           "id": "item_equip_t4_parts_wuling02_hand_02",
           "t": [
+            [
+              "Will",
+              3
+            ],
             [
               "NormalSkillEfficiency",
               3
@@ -5065,8 +5089,32 @@ export const characterGuides: Record<string, CharacterGuideData> = {
         }
       },
       {
-        "body": "item_equip_t4_parts_wuling02_body_01",
-        "arm": "item_equip_t4_suit_phy01_hand_03",
+        "body": {
+          "id": "item_equip_t4_parts_wuling02_body_01",
+          "t": [
+            [
+              "Str",
+              3
+            ],
+            [
+              "OriginiumArts",
+              3
+            ]
+          ]
+        },
+        "arm": {
+          "id": "item_equip_t4_suit_phy01_hand_03",
+          "t": [
+            [
+              "Str",
+              3
+            ],
+            [
+              "OriginiumArts",
+              3
+            ]
+          ]
+        },
         "acc1": {
           "id": "item_equip_t4_suit_phy01_edc_01",
           "t": [
@@ -5087,10 +5135,66 @@ export const characterGuides: Record<string, CharacterGuideData> = {
         }
       },
       {
-        "body": "item_equip_t4_parts_wuling02_body_01",
-        "arm": "item_equip_t4_suit_crush_fracture_hand_01",
-        "acc1": "item_equip_t4_suit_crush_fracture_edc_01",
-        "acc2": "item_equip_t4_suit_crush_fracture_edc_01"
+        "body": {
+          "id": "item_equip_t4_suit_poise01_body_01",
+          "t": [
+            [
+              "Str",
+              3
+            ],
+            [
+              "Will",
+              3
+            ],
+            [
+              "AttrDamageToBrokenUnitIncrease",
+              3
+            ]
+          ]
+        },
+        "arm": {
+          "id": "item_equip_t4_suit_fire_natr01_hand_01",
+          "t": [
+            [
+              "Str",
+              3
+            ],
+            [
+              "Will",
+              3
+            ],
+            [
+              "OriginiumArts",
+              3
+            ]
+          ]
+        },
+        "acc1": {
+          "id": "item_equip_t4_suit_poise01_edc_02",
+          "t": [
+            [
+              "Str",
+              3
+            ],
+            [
+              "OriginiumArts",
+              3
+            ]
+          ]
+        },
+        "acc2": {
+          "id": "item_equip_t4_suit_poise01_edc_02",
+          "t": [
+            [
+              "Str",
+              3
+            ],
+            [
+              "OriginiumArts",
+              3
+            ]
+          ]
+        }
       }
     ]
   },
@@ -5270,12 +5374,12 @@ export const characterGuides: Record<string, CharacterGuideData> = {
         ]
       },
       {
-        "id": "seekerOfDarkLung",
-        "lvl": 80,
+        "id": "sunderedPrince",
+        "lvl": 90,
         "terms": [
           "attr_str",
-          "attr_usp",
-          "burst"
+          "attr_crirate",
+          "smash"
         ]
       }
     ],
@@ -5385,50 +5489,14 @@ export const characterGuides: Record<string, CharacterGuideData> = {
           "id": "item_equip_t4_parts_wuling02_body_02",
           "t": [
             [
-              "Will",
-              3
-            ],
-            [
               "HealOutputIncrease",
               3
             ]
           ]
         },
-        "arm": {
-          "id": "item_equip_t4_suit_heal01_hand_02",
-          "t": [
-            [
-              "HealOutputIncrease",
-              3
-            ]
-          ]
-        },
-        "acc1": {
-          "id": "item_equip_t4_suit_heal01_edc_04",
-          "t": [
-            [
-              "Will",
-              3
-            ],
-            [
-              "HealOutputIncrease",
-              3
-            ]
-          ]
-        },
-        "acc2": {
-          "id": "item_equip_t4_suit_heal01_edc_04",
-          "t": [
-            [
-              "Will",
-              3
-            ],
-            [
-              "HealOutputIncrease",
-              3
-            ]
-          ]
-        }
+        "arm": "item_equip_t4_suit_heal01_hand_02",
+        "acc1": "item_equip_t4_suit_heal01_edc_04",
+        "acc2": "item_equip_t4_suit_heal01_edc_04"
       }
     ]
   },
@@ -5642,6 +5710,10 @@ export const characterGuides: Record<string, CharacterGuideData> = {
           "id": "item_equip_t4_suit_usp02_edc_04",
           "t": [
             [
+              "Will",
+              3
+            ],
+            [
               "Sub",
               3
             ]
@@ -5780,7 +5852,7 @@ export const characterGuides: Record<string, CharacterGuideData> = {
       },
       {
         "id": "fortmaker",
-        "lvl": 60,
+        "lvl": 80,
         "terms": [
           "attr_wisd",
           "attr_usp",
@@ -5792,7 +5864,15 @@ export const characterGuides: Record<string, CharacterGuideData> = {
       {
         "body": "item_equip_t4_suit_atb01_body_05",
         "arm": "item_equip_t4_suit_atb01_hand_03",
-        "acc1": "item_equip_t4_parts_wuling01_edc_03",
+        "acc1": {
+          "id": "item_equip_t4_parts_wuling01_edc_03",
+          "t": [
+            [
+              "UltimateSpGainScalar",
+              3
+            ]
+          ]
+        },
         "acc2": "item_equip_t4_suit_atb01_edc_06"
       },
       {
@@ -5827,7 +5907,7 @@ export const characterGuides: Record<string, CharacterGuideData> = {
       },
       {
         "body": "item_equip_t4_suit_atb01_body_04",
-        "arm": "item_equip_t4_suit_usp02_hand_01",
+        "arm": "item_equip_t4_suit_usp02_hand_02",
         "acc1": "item_equip_t4_suit_atb01_edc_04",
         "acc2": "item_equip_t4_suit_atb01_edc_04"
       }
@@ -5846,7 +5926,7 @@ export const characterGuides: Record<string, CharacterGuideData> = {
       },
       {
         "id": "objArtsIdentifier",
-        "lvl": 80,
+        "lvl": 60,
         "terms": [
           "attr_wisd",
           "attr_physpell",
@@ -5854,40 +5934,34 @@ export const characterGuides: Record<string, CharacterGuideData> = {
         ]
       },
       {
-        "id": "stanzaOfMemorials",
-        "lvl": 80,
+        "id": "junctionPoint",
+        "lvl": 90,
         "terms": [
           "attr_wisd",
-          "attr_atk",
-          "ult"
+          "attr_usp",
+          "keyword"
         ]
       }
     ],
     "equips": [
       {
-        "body": "item_equip_t4_suit_burst01_body_01",
-        "arm": "item_equip_t4_suit_usp02_hand_01",
-        "acc1": "item_equip_t4_suit_usp02_edc_01",
-        "acc2": "item_equip_t4_suit_usp02_edc_01"
-      },
-      {
-        "body": "item_equip_t4_parts_wuling01_body_02",
-        "arm": "item_equip_t4_suit_usp02_hand_01",
-        "acc1": "item_equip_t4_suit_usp02_edc_01",
-        "acc2": "item_equip_t4_suit_usp02_edc_01"
+        "body": "item_equip_t4_suit_combo_cd01_body_01",
+        "arm": "item_equip_t4_suit_combo_cd01_hand_02",
+        "acc1": "item_equip_t4_parts_wuling01_edc_03",
+        "acc2": "item_equip_t4_suit_combo_cd01_edc_03"
       },
       {
         "body": {
-          "id": "item_equip_t4_suit_usp02_body_05",
+          "id": "item_equip_t4_suit_combo_cd01_body_02",
           "t": [
             [
-              "UltimateSpGainScalar",
+              "OriginiumArts",
               3
             ]
           ]
         },
         "arm": {
-          "id": "item_equip_t4_suit_usp02_hand_01",
+          "id": "item_equip_t4_suit_combo_cd01_hand_02",
           "t": [
             [
               "UltimateSpGainScalar",
@@ -5904,15 +5978,37 @@ export const characterGuides: Record<string, CharacterGuideData> = {
             ]
           ]
         },
-        "acc2": {
-          "id": "item_equip_t4_suit_usp02_edc_01",
+        "acc2": "item_equip_t4_suit_combo_cd01_edc_03"
+      },
+      {
+        "body": {
+          "id": "item_equip_t4_suit_atb01_body_05",
           "t": [
             [
               "UltimateSpGainScalar",
               3
             ]
           ]
-        }
+        },
+        "arm": {
+          "id": "item_equip_t4_suit_atb01_hand_03",
+          "t": [
+            [
+              "UltimateSpGainScalar",
+              3
+            ]
+          ]
+        },
+        "acc1": {
+          "id": "item_equip_t4_parts_wuling01_edc_03",
+          "t": [
+            [
+              "UltimateSpGainScalar",
+              3
+            ]
+          ]
+        },
+        "acc2": "item_equip_t4_suit_atb01_edc_02"
       }
     ]
   },
@@ -5942,7 +6038,7 @@ export const characterGuides: Record<string, CharacterGuideData> = {
       },
       {
         "id": "chimericJustice",
-        "lvl": 60,
+        "lvl": 80,
         "terms": [
           "attr_str",
           "attr_usp",
@@ -5953,47 +6049,73 @@ export const characterGuides: Record<string, CharacterGuideData> = {
     "equips": [
       {
         "body": {
-          "id": "item_equip_t4_suit_phy01_body_04",
+          "id": "item_equip_t4_suit_phy01_body_01",
           "t": [
+            [
+              "Str",
+              3
+            ],
             [
               "Will",
               3
             ]
           ]
         },
+        "arm": {
+          "id": "item_equip_t4_suit_phy01_hand_03",
+          "t": [
+            [
+              "Str",
+              3
+            ],
+            [
+              "Will",
+              3
+            ],
+            [
+              "OriginiumArts",
+              3
+            ]
+          ]
+        },
+        "acc1": {
+          "id": "item_equip_t4_suit_heal01_edc_03",
+          "t": [
+            [
+              "Will",
+              3
+            ],
+            [
+              "Wisd",
+              3
+            ],
+            [
+              "Main",
+              3
+            ]
+          ]
+        },
+        "acc2": "item_equip_t4_suit_phy01_edc_02"
+      },
+      {
+        "body": "item_equip_t4_suit_phy01_body_04",
         "arm": "item_equip_t4_suit_phy01_hand_03",
         "acc1": "item_equip_t4_suit_heal01_edc_03",
         "acc2": "item_equip_t4_suit_phy01_edc_02"
       },
       {
         "body": {
-          "id": "item_equip_t4_suit_atk02_body_04",
+          "id": "item_equip_t4_suit_usp02_body_03",
           "t": [
             [
-              "Will",
-              3
-            ],
-            [
-              "Str",
-              3
-            ],
-            [
-              "AllSkillDamageIncrease",
+              "UltimateSpGainScalar",
               3
             ]
           ]
         },
         "arm": {
-          "id": "item_equip_t4_suit_heal01_hand_01",
+          "id": "item_equip_t4_suit_usp02_hand_03",
           "t": [
-            [
-              "Str",
-              3
-            ],
-            [
-              "Will",
-              3
-            ],
             [
               "UltimateSpGainScalar",
               3
@@ -6001,44 +6123,14 @@ export const characterGuides: Record<string, CharacterGuideData> = {
           ]
         },
         "acc1": {
-          "id": "item_equip_t4_suit_atk02_edc_01",
+          "id": "item_equip_t4_parts_wuling01_edc_03",
           "t": [
             [
-              "Str",
-              3
-            ],
-            [
-              "Will",
-              3
-            ],
-            [
-              "PhysicalDamageIncrease",
+              "UltimateSpGainScalar",
               3
             ]
           ]
         },
-        "acc2": {
-          "id": "item_equip_t4_suit_atk02_edc_01",
-          "t": [
-            [
-              "Str",
-              3
-            ],
-            [
-              "Will",
-              3
-            ],
-            [
-              "PhysicalDamageIncrease",
-              3
-            ]
-          ]
-        }
-      },
-      {
-        "body": "item_equip_t4_suit_usp02_body_03",
-        "arm": "item_equip_t4_suit_usp02_hand_03",
-        "acc1": "item_equip_t4_parts_wuling01_edc_03",
         "acc2": {
           "id": "item_equip_t4_suit_usp02_edc_03",
           "t": [
@@ -6072,11 +6164,11 @@ export const characterGuides: Record<string, CharacterGuideData> = {
         ]
       },
       {
-        "id": "navigator",
-        "lvl": 90,
+        "id": "opusTheLiving",
+        "lvl": 80,
         "terms": [
-          "attr_wisd",
-          "attr_icedam",
+          "attr_agi",
+          "attr_magicdam",
           "magabn"
         ]
       }
