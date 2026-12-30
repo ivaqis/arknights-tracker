@@ -16,7 +16,6 @@ export interface IGameEvent<T extends GameEventType = GameEventType> extends IDa
     get url(): string | null;
     get officialUrl(): string | null;
     get color(): string;
-    get layer(): number;
     get version(): string;
     get isPermanent(): boolean;
 }

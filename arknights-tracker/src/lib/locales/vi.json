@@ -412,6 +412,7 @@
     "featuredCharacters": "Đặc vụ tiêu biểu",
     "new": "New",
     "version": "Phiên bản",
+    "latest": "Mới nhất",
     "weapons": "Vũ khí",
     "operators": "Toán tử",
     "versions": "Phiên bản",
@@ -637,7 +638,8 @@
     "echoesOfWarSeasonOfWariness": "Mùa Cảnh Giác",
     "echoesOfWarSeasonOfScattering": "Mùa Phân Tán",
     "pallidAnomalySignIn": "Điểm Danh Dị Biến Nhợt Nhạt",
-    "anniversaryMonthlyPass": "Thẻ Tháng Kỷ Niệm"
+    "anniversaryMonthlyPass": "Thẻ Tháng Kỷ Niệm",
+    "warfarinsWorkday": "Ngày Làm Việc Của Warfarin"
   },
   "mouths": {
     "january": "Tháng 1",

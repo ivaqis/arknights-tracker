@@ -3,12 +3,14 @@ import { verifyDataIntegrity } from "./data-integrity.mjs";
 import { verifyStoragesAndAssets } from "./storages-and-assets.mjs";
 import { verifyPulls } from "./pulls.mjs";
 import { verifyMathAndRotations } from "./math-and-rotations.mjs";
+import { verifyTimelineLayout } from "./timeline-layout.mjs";
 
 const suites = [
     { name: "data-integrity", fn: verifyDataIntegrity },
     { name: "storages-and-assets", fn: verifyStoragesAndAssets },
     { name: "pulls", fn: verifyPulls },
-    { name: "math-and-rotations", fn: verifyMathAndRotations }
+    { name: "math-and-rotations", fn: verifyMathAndRotations },
+    { name: "timeline-layout", fn: verifyTimelineLayout }
 ];
 
 const vite = await createServer({

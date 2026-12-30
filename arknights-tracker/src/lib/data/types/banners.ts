@@ -16,7 +16,6 @@ export interface BannerData {
     readonly miniIcon: string;
     readonly url: string;
     readonly officialUrl?: string;
-    readonly layer: number | null;
     readonly color: string;
     readonly iconPosition: number;
     readonly showOnMain: boolean;

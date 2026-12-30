@@ -409,6 +409,7 @@
     "featuredCharacters": "Operatori in evidenza",
     "new": "New",
     "version": "Versione",
+    "latest": "Ultima",
     "weapons": "Armi",
     "operators": "Operatori",
     "versions": "Versioni",
@@ -634,7 +635,8 @@
     "echoesOfWarSeasonOfWariness": "Stagione della cautela",
     "echoesOfWarSeasonOfScattering": "Stagione della dispersione",
     "pallidAnomalySignIn": "Accesso: Anomalia pallida",
-    "anniversaryMonthlyPass": "Pass mensile dell'anniversario"
+    "anniversaryMonthlyPass": "Pass mensile dell'anniversario",
+    "warfarinsWorkday": "Giornata lavorativa di Warfarin"
   },
   "mouths": {
     "january": "Gennaio",

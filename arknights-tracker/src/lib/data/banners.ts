@@ -18,7 +18,6 @@ export const banners: readonly BannerData[] = [
     icon: "basic-headhunting.webp",
     miniIcon: "basic-headhunting.webp",
     url: "https://x.com/AKEndfield/status/2012150342780121133?s=20",
-    layer: null,
     color: "#CCCCCC",
     iconPosition: 50,
     showOnMain: false
@@ -38,7 +37,6 @@ export const banners: readonly BannerData[] = [
     icon: "new-horizons-headhunting.webp",
     miniIcon: "new-horizons-headhunting.webp",
     url: "https://x.com/AKEndfield/status/2012150342780121133?s=20",
-    layer: null,
     color: "#00CC99",
     iconPosition: 50,
     showOnMain: false
@@ -58,7 +56,6 @@ export const banners: readonly BannerData[] = [
     miniIcon: "special_1_0_1.webp",
     url: "https://x.com/AKEndfield/status/2012151008873582825?s=20",
     officialUrl: "https://endfield.gryphline.com/en-us/news/3847",
-    layer: 12,
     color: "#ff4d00",
     iconPosition: 25,
     showOnMain: true
@@ -78,7 +75,6 @@ export const banners: readonly BannerData[] = [
     miniIcon: "special_1_0_3.webp",
     url: "https://x.com/AKEndfield/status/2012151008873582825?s=20",
     officialUrl: "https://endfield.gryphline.com/en-us/news/7028",
-    layer: 12,
     color: "rgb(177, 63, 18)",
     iconPosition: 26,
     showOnMain: true
@@ -99,7 +95,6 @@ export const banners: readonly BannerData[] = [
     miniIcon: "special_1_0_2.webp",
     url: "https://x.com/AKEndfield/status/2012151008873582825?s=20",
     officialUrl: "https://endfield.gryphline.com/en-us/news/9572",
-    layer: 12,
     color: "#FF33CC",
     iconPosition: 35,
     showOnMain: true
@@ -120,7 +115,6 @@ export const banners: readonly BannerData[] = [
     miniIcon: "weponbox_1_0_1.webp",
     url: "https://x.com/AKEndfield/status/2013838974239023147",
     officialUrl: "https://endfield.gryphline.com/en-us/news/5216",
-    layer: 11,
     color: "#e44e25",
     iconPosition: 50,
     showOnMain: true
@@ -139,7 +133,6 @@ export const banners: readonly BannerData[] = [
     icon: "weaponbox_constant_1.webp",
     miniIcon: "weaponbox_constant_1.webp",
     url: "",
-    layer: 7,
     color: "#e44e25",
     iconPosition: 50,
     showOnMain: false
@@ -158,7 +151,6 @@ export const banners: readonly BannerData[] = [
     icon: "weaponbox_constant_2.webp",
     miniIcon: "weaponbox_constant_2.webp",
     url: "",
-    layer: 7,
     color: "#e44e25",
     iconPosition: 50,
     showOnMain: false
@@ -177,7 +169,6 @@ export const banners: readonly BannerData[] = [
     icon: "weaponbox_constant_3.webp",
     miniIcon: "weaponbox_constant_3.webp",
     url: "",
-    layer: 7,
     color: "#e44e25",
     iconPosition: 50,
     showOnMain: false
@@ -196,7 +187,6 @@ export const banners: readonly BannerData[] = [
     icon: "weaponbox_constant_4.webp",
     miniIcon: "weaponbox_constant_4.webp",
     url: "",
-    layer: 7,
     color: "#e44e25",
     iconPosition: 50,
     showOnMain: false
@@ -215,7 +205,6 @@ export const banners: readonly BannerData[] = [
     icon: "weaponbox_constant_5.webp",
     miniIcon: "weaponbox_constant_5.webp",
     url: "",
-    layer: 7,
     color: "#e44e25",
     iconPosition: 50,
     showOnMain: false
@@ -235,7 +224,6 @@ export const banners: readonly BannerData[] = [
     miniIcon: "weponbox_1_0_3.webp",
     url: "",
     officialUrl: "https://endfield.gryphline.com/en-us/news/0754",
-    layer: 14,
     color: "#858585",
     iconPosition: 50,
     showOnMain: true
@@ -256,7 +244,6 @@ export const banners: readonly BannerData[] = [
     miniIcon: "weponbox_1_0_2.webp",
     url: "",
     officialUrl: "https://endfield.gryphline.com/en-us/news/8909",
-    layer: 15,
     color: "#b336a2",
     iconPosition: 50,
     showOnMain: true
@@ -278,7 +265,6 @@ export const banners: readonly BannerData[] = [
     miniIcon: "special_1_1_1.webp",
     url: "https://x.com/AKEndfield/status/2028077803002909018?s=20",
     officialUrl: "https://endfield.gryphline.com/en-us/news/1338",
-    layer: 10,
     color: "#0173D0",
     iconPosition: 40,
     showOnMain: true
@@ -300,7 +286,6 @@ export const banners: readonly BannerData[] = [
     miniIcon: "special_1_1_2.webp",
     url: "https://x.com/AKEndfield/status/2028077803002909018?s=20",
     officialUrl: "https://endfield.gryphline.com/en-us/news/3843",
-    layer: 10,
     color: "#B30E1F",
     iconPosition: 34,
     showOnMain: true
@@ -321,7 +306,6 @@ export const banners: readonly BannerData[] = [
     miniIcon: "weponbox_1_1_1.webp",
     url: "https://x.com/AKEndfield/status/2028077803002909018?s=20",
     officialUrl: "https://endfield.gryphline.com/en-us/news/5213",
-    layer: 11,
     color: "#78A048",
     iconPosition: 60,
     showOnMain: true
@@ -341,7 +325,6 @@ export const banners: readonly BannerData[] = [
     miniIcon: "weponbox_1_1_2.webp",
     url: "https://x.com/AKEndfield/status/2028077803002909018?s=20",
     officialUrl: "https://endfield.gryphline.com/en-us/news/2660",
-    layer: 14,
     color: "#701C1C",
     iconPosition: 60,
     showOnMain: true
@@ -362,7 +345,6 @@ export const banners: readonly BannerData[] = [
     miniIcon: "special_1_2_1.webp",
     url: "https://x.com/AKEndfield/status/2044626838954397842?s=20",
     officialUrl: "https://endfield.gryphline.com/en-us/news/9579",
-    layer: 10,
     color: "#14a939",
     iconPosition: 32,
     showOnMain: true
@@ -384,7 +366,6 @@ export const banners: readonly BannerData[] = [
     miniIcon: "weponbox_1_2_1.webp",
     url: "https://x.com/AKEndfield/status/2044634388877701136?s=20",
     officialUrl: "https://endfield.gryphline.com/en-us/news/5212",
-    layer: 15,
     color: "#80de55",
     iconPosition: 50,
     showOnMain: true
@@ -405,7 +386,6 @@ export const banners: readonly BannerData[] = [
     miniIcon: "joint_1_2_2.webp",
     url: "https://x.com/AKEndfield/status/2054411316333269122?s=20",
     officialUrl: "https://endfield.gryphline.com/en-us/news/7024",
-    layer: 9,
     color: "#FB4B22",
     iconPosition: 30,
     showOnMain: true
@@ -426,7 +406,6 @@ export const banners: readonly BannerData[] = [
     miniIcon: "weponbox_1_2_2.webp",
     url: "https://x.com/AKEndfield/status/2054418860548440207?s=20",
     officialUrl: "https://endfield.gryphline.com/en-us/news/2669",
-    layer: 12,
     color: "#e44e25",
     iconPosition: 44,
     showOnMain: true
@@ -447,7 +426,6 @@ export const banners: readonly BannerData[] = [
     miniIcon: "weponbox_1_2_3.webp",
     url: "https://x.com/AKEndfield/status/2054420119087153373?s=20",
     officialUrl: "https://endfield.gryphline.com/en-us/news/5210",
-    layer: 13,
     color: "#858585",
     iconPosition: 40,
     showOnMain: true
@@ -468,7 +446,6 @@ export const banners: readonly BannerData[] = [
     miniIcon: "special_1_3_1.webp",
     url: "https://x.com/AKEndfield/status/2062021461179543912?s=20",
     officialUrl: "https://endfield.gryphline.com/en-us/news/0759",
-    layer: 12,
     color: "#ED185B",
     iconPosition: 40,
     showOnMain: true
@@ -489,7 +466,6 @@ export const banners: readonly BannerData[] = [
     miniIcon: "special_1_3_2.webp",
     url: "https://x.com/AKEndfield/status/2069993993581297698?s=20",
     officialUrl: "https://endfield.gryphline.com/en-us/news/6175",
-    layer: 12,
     color: "#D3012D",
     iconPosition: 33,
     showOnMain: true
@@ -510,7 +486,6 @@ export const banners: readonly BannerData[] = [
     miniIcon: "weponbox_1_3_1.webp",
     url: "https://x.com/AKEndfield/status/2062025231225483603?s=20",
     officialUrl: "https://endfield.gryphline.com/en-us/news/4492",
-    layer: 13,
     color: "#B24A6F",
     iconPosition: 40,
     showOnMain: true
@@ -531,7 +506,6 @@ export const banners: readonly BannerData[] = [
     miniIcon: "weponbox_1_3_2.webp",
     url: "https://x.com/AKEndfield/status/2069997764076085726?s=20",
     officialUrl: "https://endfield.gryphline.com/en-us/news/1321",
-    layer: 14,
     color: "#A61C1C",
     iconPosition: 60,
     showOnMain: true
@@ -552,7 +526,6 @@ export const banners: readonly BannerData[] = [
     miniIcon: "special_1_4_1.webp",
     url: "https://x.com/AKEndfield/status/2077332356847776179?s=20",
     officialUrl: "https://endfield.gryphline.com/en-us/news/2656",
-    layer: 12,
     color: "#30DFCF",
     iconPosition: 30,
     showOnMain: true
@@ -573,7 +546,6 @@ export const banners: readonly BannerData[] = [
     miniIcon: "weponbox_1_4_1.webp",
     url: "https://x.com/AKEndfield/status/2077339893186064678?s=20",
     officialUrl: "https://endfield.gryphline.com/en-us/news/6174",
-    layer: 15,
     color: "#6A9CB7",
     iconPosition: 50,
     showOnMain: true
@@ -594,7 +566,6 @@ export const banners: readonly BannerData[] = [
     miniIcon: "special_1_4_2.webp",
     url: "https://x.com/AKEndfield/status/2086029663323709811?s=20",
     officialUrl: "https://endfield.gryphline.com/en-us/news/3831",
-    layer: 12,
     color: "#AB3EF1",
     iconPosition: 32,
     showOnMain: true
@@ -614,7 +585,6 @@ export const banners: readonly BannerData[] = [
     miniIcon: "weponbox_1_4_2.webp",
     url: "https://x.com/AKEndfield/status/2086037202228617570?s=20",
     officialUrl: "https://endfield.gryphline.com/en-us/news/9564",
-    layer: 13,
     color: "#885BC5",
     iconPosition: 54,
     showOnMain: true
@@ -635,7 +605,6 @@ export const banners: readonly BannerData[] = [
     miniIcon: "special_1_5_1.webp",
     url: "https://x.com/AKEndfield/status/2094636370589315142?s=20",
     officialUrl: "https://endfield.gryphline.com/en-us/news/6172",
-    layer: 12,
     color: "#8968D2",
     iconPosition: 27,
     showOnMain: true
@@ -657,7 +626,6 @@ export const banners: readonly BannerData[] = [
     miniIcon: "weponbox_1_5_1.webp",
     url: "https://x.com/AKEndfield/status/2094643914502529396?s=20",
     officialUrl: "https://endfield.gryphline.com/en-us/news/4480",
-    layer: 14,
     color: "#5158C0",
     iconPosition: 48,
     showOnMain: true
@@ -678,7 +646,6 @@ export const banners: readonly BannerData[] = [
     miniIcon: "rerun_chr_yvonne.webp",
     url: "https://x.com/AKEndfield/status/2102699502314369447?s=20",
     officialUrl: "https://endfield.gryphline.com/en-us/news/3839",
-    layer: 10,
     color: "#FD5682",
     iconPosition: 28,
     showOnMain: true
@@ -699,7 +666,6 @@ export const banners: readonly BannerData[] = [
     miniIcon: "rerun_wpn_yvonne.webp",
     url: "https://x.com/AKEndfield/status/2102699502314369447?s=20",
     officialUrl: "https://endfield.gryphline.com/en-us/news/3839",
-    layer: 11,
     color: "#6C2358",
     iconPosition: 52,
     showOnMain: true
@@ -720,7 +686,6 @@ export const banners: readonly BannerData[] = [
     miniIcon: "special_1_6_1.webp",
     url: "https://x.com/AKEndfield/status/2110309644233224462?s=20",
     officialUrl: "https://endfield.gryphline.com/en-us/news/4489",
-    layer: 11,
     color: "#CAFEBC",
     iconPosition: 27,
     showOnMain: true
@@ -741,7 +706,6 @@ export const banners: readonly BannerData[] = [
     miniIcon: "special_1_6_2.webp",
     url: "https://x.com/AKEndfield/status/2117919799162638765?a=C3MMxc-Cmk3fNkfYG1o&s=20",
     officialUrl: "https://endfield.gryphline.com/news/7012",
-    layer: 11,
     color: "#F7EC73",
     iconPosition: 27,
     showOnMain: true
@@ -761,7 +725,6 @@ export const banners: readonly BannerData[] = [
     miniIcon: "rerun_chr_tangtang.webp",
     url: "https://x.com/AKEndfield/status/2115383084493451436?a=RmWAkNPBdY3lo5Ru2e8&s=20",
     officialUrl: "https://endfield.gryphline.com/news/6179",
-    layer: 10,
     color: "#0173D0",
     iconPosition: 28,
     showOnMain: true
@@ -781,7 +744,6 @@ export const banners: readonly BannerData[] = [
     miniIcon: "rerun_wpn_tangtang.webp",
     url: "https://x.com/AKEndfield/status/2115383084493451436?a=RmWAkNPBdY3lo5Ru2e8&s=20",
     officialUrl: "https://endfield.gryphline.com/news/6179",
-    layer: 15,
     color: "#78A048",
     iconPosition: 40,
     showOnMain: true
@@ -802,7 +764,6 @@ export const banners: readonly BannerData[] = [
     miniIcon: "weaponbox_1_6_1.webp",
     url: "https://x.com/AKEndfield/status/2110317190012662177?s=20",
     officialUrl: "https://endfield.gryphline.com/en-us/news/2652",
-    layer: 12,
     color: "#57AD62",
     iconPosition: 48,
     showOnMain: true
@@ -822,7 +783,6 @@ export const banners: readonly BannerData[] = [
     miniIcon: "weaponbox_1_6_2.webp",
     url: "https://x.com/AKEndfield/status/2117927334477004889?a=KJIoyOwg1CCRetvaQew&s=20",
     officialUrl: "https://endfield.gryphline.com/news/7012",
-    layer: 13,
     color: "#232A70",
     iconPosition: 48,
     showOnMain: true
@@ -843,7 +803,6 @@ export const banners: readonly BannerData[] = [
     miniIcon: "special_1_7_1.webp",
     url: "https://x.com/AKEndfield/status/2125076944568123667?a=S7e1NM52Jwc63MhJJUg&s=20",
     officialUrl: "https://endfield.gryphline.com/news/5204",
-    layer: 11,
     color: "#FED14E",
     iconPosition: 37,
     showOnMain: true
@@ -865,7 +824,6 @@ export const banners: readonly BannerData[] = [
     miniIcon: "weaponbox_1_7_1.webp",
     url: "https://x.com/AKEndfield/status/2125076944568123667?a=S7e1NM52Jwc63MhJJUg&s=20",
     officialUrl: "https://endfield.gryphline.com/news/5204",
-    layer: 14,
     color: "#FC8918",
     iconPosition: 48,
     showOnMain: true
@@ -886,7 +844,6 @@ export const banners: readonly BannerData[] = [
     miniIcon: "rerun_chr_aglina.webp",
     url: "https://x.com/AKEndfield/status/2125092047153672687?a=QWJKVkbPD8QgOmS4cNA&s=20",
     officialUrl: "https://endfield.gryphline.com/news/8992",
-    layer: 10,
     color: "rgb(177, 63, 18)",
     iconPosition: 37,
     showOnMain: true
@@ -907,7 +864,6 @@ export const banners: readonly BannerData[] = [
     miniIcon: "rerun_wpn_aglina.webp",
     url: "https://x.com/AKEndfield/status/2125092047153672687?a=QWJKVkbPD8QgOmS4cNA&s=20",
     officialUrl: "https://endfield.gryphline.com/news/8992",
-    layer: 15,
     color: "#858585",
     iconPosition: 50,
     showOnMain: true
@@ -928,7 +884,6 @@ export const banners: readonly BannerData[] = [
     miniIcon: "rerun_chr_wulfa.webp",
     url: "https://x.com/AKEndfield/status/2132415304504352957?s=20",
     officialUrl: "https://endfield.gryphline.com/news/0733",
-    layer: 10,
     color: "#B30E1F",
     iconPosition: 36,
     showOnMain: true
@@ -949,8 +904,125 @@ export const banners: readonly BannerData[] = [
     miniIcon: "rerun_wpn_wulfa.webp",
     url: "https://x.com/AKEndfield/status/2132415304504352957?s=20",
     officialUrl: "https://endfield.gryphline.com/news/0733",
-    layer: 15,
     color: "#701C1C",
+    iconPosition: 50,
+    showOnMain: true
+  },
+  {
+    id: "special_2_0_1",
+    name: "Blood of Rhodes Island",
+    type: "special",
+    startTime: "2027-01-06 22:00:00",
+    startTimeAsia: "2027-01-07 11:00:00",
+    endTime: "2027-01-28 11:59:59",
+    version: "2.0",
+    featured6: ["warfarin"],
+    featured5: [],
+    isServerTime: true,
+    timezone: "UTC+8",
+    icon: "special_2_0_1.webp",
+    miniIcon: "special_2_0_1.webp",
+    url: "",
+    officialUrl: "",
+    color: "#F72A2E",
+    iconPosition: 37,
+    showOnMain: true
+  },
+  {
+    id: "special_2_0_2",
+    name: "Sign the Goldtassels",
+    type: "special",
+    startTime: "2027-01-28 12:00:00",
+    endTime: "2027-02-18 17:00:00",
+    endTimeAsia: "2027-02-19 04:00:00",
+    version: "2.0",
+    featured6: ["namtch"],
+    featured5: [],
+    isServerTime: true,
+    timezone: "UTC+8",
+    icon: "special_2_0_2.webp",
+    miniIcon: "special_2_0_2.webp",
+    url: "",
+    officialUrl: "",
+    color: "#E7D25B",
+    iconPosition: 37,
+    showOnMain: true
+  },
+  {
+    id: "weaponbox_2_0_1",
+    name: "Sanguine Meridian",
+    type: "weapon",
+    startTime: "2027-01-06 22:00:00",
+    startTimeAsia: "2027-01-07 11:00:00",
+    endTime: "2027-03-11 11:59:59",
+    version: "2.0",
+    featured6: ["sanguineMeridian"],
+    featured5: [],
+    isServerTime: true,
+    timezone: "UTC+8",
+    icon: "weaponbox_2_0_1.webp",
+    miniIcon: "weaponbox_2_0_1.webp",
+    url: "",
+    officialUrl: "",
+    color: "#C1241D",
+    iconPosition: 37,
+    showOnMain: true
+  },
+  {
+    id: "weaponbox_2_0_2",
+    name: "Shocking Arc",
+    type: "weapon",
+    startTime: "2027-01-28 12:00:00",
+    endTime: "2027-04-01 17:00:00",
+    endTimeAsia: "2027-04-02 04:00:00",
+    version: "2.0",
+    featured6: ["shockingArc"],
+    featured5: [],
+    isServerTime: true,
+    timezone: "UTC+8",
+    icon: "weaponbox_2_0_2.webp",
+    miniIcon: "weaponbox_2_0_2.webp",
+    url: "",
+    officialUrl: "",
+    color: "#EAA500",
+    iconPosition: 37,
+    showOnMain: true
+  },
+  {
+    id: "rerun_chr_zhuangfy",
+    name: "Precious Scarlet",
+    type: "rerun",
+    startTime: "2027-01-22 12:00:00",
+    endTime: "2027-02-12 11:59:59",
+    version: "2.0",
+    featured6: ["zhuangfy"],
+    featured5: [],
+    isServerTime: true,
+    timezone: "UTC+8",
+    icon: "rerun_chr_zhuangfy.webp",
+    miniIcon: "rerun_chr_zhuangfy.webp",
+    url: "",
+    officialUrl: "",
+    color: "#14a939",
+    iconPosition: 36,
+    showOnMain: true
+  },
+  {
+    id: "rerun_wpn_zhuangfy",
+    name: "Scarlet Claws Issue",
+    type: "weapon_rerun",
+    startTime: "2027-01-22 12:00:00",
+    endTime: "2027-02-12 11:59:59",
+    version: "2.0",
+    featured6: ["loneBarge"],
+    featured5: [],
+    isServerTime: true,
+    timezone: "UTC+8",
+    icon: "rerun_wpn_zhuangfy.webp",
+    miniIcon: "rerun_wpn_zhuangfy.webp",
+    url: "",
+    officialUrl: "",
+    color: "#80de55",
     iconPosition: 50,
     showOnMain: true
   }

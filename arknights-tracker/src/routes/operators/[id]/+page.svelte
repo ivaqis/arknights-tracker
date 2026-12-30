@@ -77,6 +77,82 @@
     let charDetails: any = {};
 
     $: extraArts = data?.extraArts ?? getCharacterExtraArts(char);
+    $: operatorSkins = (data?.skins ?? []) as Array<{ id: string; name: string; url: string; filename: string }>;
+    $: primaryArtCards = (() => {
+        const cards: Array<{
+            key: string;
+            order: number;
+            aspectClass: string;
+            badgeText: string;
+            title: string;
+            description: string;
+            author: string;
+            clickTarget: string;
+            downloadSrc: string;
+            downloadFilename: string;
+            imageId?: string;
+            imageVariant?: string;
+            rawSrc?: string;
+        }> = [];
+
+        if (charLocale?.arts) {
+            for (const [artKey, artData] of artEntries) {
+                const realKey = artKey === "potential6" ? "potential5" : artKey;
+                const fullKey = `${id}_${realKey}`;
+                cards.push({
+                    key: fullKey,
+                    order: cards.length,
+                    aspectClass: "aspect-[16/9]",
+                    badgeText: `${$t("menu.potentials")} ${realKey.replace("potential", "")}`,
+                    title: artData.name,
+                    description: artData.description || "",
+                    author: artData.author || "",
+                    clickTarget: fullKey,
+                    downloadSrc: getImagePath(fullKey, "operator-art"),
+                    downloadFilename: fullKey,
+                    imageId: fullKey,
+                    imageVariant: "operator-art",
+                });
+            }
+        }
+
+        if (charLocale?.arts || isForesight || operatorSkins.length > 0) {
+            cards.push({
+                key: `splash_${id}`,
+                order: cards.length,
+                aspectClass: "aspect-[4/3]",
+                badgeText: "Splash",
+                title: "Splash Art",
+                description: "",
+                author: "Official",
+                clickTarget: `splash_${id}`,
+                downloadSrc: getImagePath(id, "operator-splash"),
+                downloadFilename: `${id}_splash`,
+                imageId: id,
+                imageVariant: "operator-splash",
+            });
+        }
+
+        for (const skin of operatorSkins) {
+            cards.push({
+                key: `skin_${skin.id}`,
+                order: cards.length,
+                aspectClass: "aspect-[4/3]",
+                badgeText: skin.name,
+                title: skin.name,
+                description: "",
+                author: "Official",
+                clickTarget: skin.url,
+                downloadSrc: skin.url,
+                downloadFilename: skin.filename,
+                rawSrc: skin.url,
+            });
+        }
+
+        return cards;
+    })();
+    $: leftPrimaryArtCards = primaryArtCards.filter((_, idx) => idx % 2 === 0);
+    $: rightPrimaryArtCards = primaryArtCards.filter((_, idx) => idx % 2 === 1);
     $: sortedForesightMaterials = (char?.materials || [])
         .slice()
         .sort((a: string, b: string) => (items[b]?.rarity || 1) - (items[a]?.rarity || 1));
@@ -2296,173 +2372,104 @@
                                     {$t("menu.artwork")}
                                 </h2>
 
-                                {#if charLocale?.arts || isForesight}
+                                {#if primaryArtCards.length > 0}
                                     <div
-                                        class="grid grid-cols-1 {isForesight
-                                            ? ''
-                                            : 'md:grid-cols-2'} gap-6 w-full items-start justify-items-start 2xl:justify-items-end"
+                                        class="flex flex-col gap-6 {primaryArtCards.length > 1
+                                            ? 'md:grid md:grid-cols-2 md:items-start'
+                                            : ''} w-full"
                                     >
-                                        {#if charLocale?.arts}
-                                            {#each artEntries as [artKey, artData]}
-                                            {@const realKey =
-                                                artKey === "potential6"
-                                                    ? "potential5"
-                                                    : artKey}
-
-                                            <div
-                                                class="w-full bg-surface/90 backdrop-blur-md group flex flex-col shadow-xl rounded-2xl overflow-hidden border border-white/50 transition-all dark:border-line"
-                                            >
-                                                <div
-                                                    role="button"
-                                                    tabindex="0"
-                                                    class="relative w-full aspect-[16/9] bg-gradient-to-br from-[#3A3A3A] to-[#1A1A1A] flex flex-col items-center justify-center overflow-hidden cursor-zoom-in outline-none focus:ring-4 focus:ring-gray-300"
-                                                    on:click={() =>
-                                                        (selectedArtId = `${id}_${realKey}`)}
-                                                    on:keydown={(e) =>
-                                                        (e.key === "Enter" ||
-                                                            e.key === " ") &&
-                                                        (selectedArtId = `${id}_${realKey}`)}
-                                                >
-                                                    <Image
-                                                        id={`${id}_${realKey}`}
-                                                        variant="operator-art"
-                                                        className="w-full h-full object-cover"
-                                                        alt={artData.name}
-                                                    />
-
-                                                    <div
-                                                        class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-500 pointer-events-none"
-                                                    ></div>
-
-                                                    <div
-                                                        class="absolute top-3 left-3 bg-black/60 backdrop-blur text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow-sm z-10 pointer-events-none"
-                                                    >
-                                                        {$t("menu.potentials")} {realKey.replace(
-                                                            "potential",
-                                                            "",
-                                                        )}
-                                                    </div>
-
-                                                    <ImageActionButtons
-                                                        src={getImagePath(
-                                                            `${id}_${realKey}`,
-                                                            "operator-art",
-                                                        )}
-                                                        filename={`${id}_${realKey}`}
-                                                        className="absolute top-3 right-3 z-20"
-                                                    />
-                                                </div>
-
-                                                <div
-                                                    class="flex flex-col p-5 h-full dark:border-line"
-                                                >
-                                                    <div
-                                                        class="flex justify-between items-start gap-4 mb-3"
-                                                    >
-                                                        <h3
-                                                            class="font-bold text-xl text-primary leading-tight line-clamp-2"
-                                                        >
-                                                            {artData.name}
-                                                        </h3>
-                                                    </div>
-                                                    <p
-                                                        class="text-primary text-sm leading-relaxed mb-4 flex-grow italic"
-                                                    >
-                                                        "{artData.description}"
-                                                    </p>
-                                                    <div
-                                                        class="flex items-center gap-2 mt-auto pt-3 border-t border-line-subtle"
-                                                    >
+                                        {#each [leftPrimaryArtCards, rightPrimaryArtCards] as colCards}
+                                            {#if colCards.length > 0}
+                                                <div class="contents md:flex md:flex-col md:gap-6">
+                                                    {#each colCards as card (card.key)}
                                                         <div
-                                                            class="w-6 h-6 rounded-full bg-gray-200 flex items-center justify-center text-muted shrink-0"
+                                                            style="order: {card.order};"
+                                                            class="w-full bg-surface/90 backdrop-blur-md group flex flex-col shadow-xl rounded-2xl overflow-hidden border border-white/50 transition-all dark:border-line"
                                                         >
-                                                            <Icon
-                                                                name="person"
-                                                                class="w-3 h-3"
-                                                            />
+                                                            <div
+                                                                role="button"
+                                                                tabindex="0"
+                                                                class="relative w-full {card.aspectClass} bg-gradient-to-br from-[#3A3A3A] to-[#1A1A1A] flex flex-col items-center justify-center overflow-hidden cursor-zoom-in outline-none focus:ring-4 focus:ring-gray-300"
+                                                                on:click={() =>
+                                                                    (selectedArtId = card.clickTarget)}
+                                                                on:keydown={(e) =>
+                                                                    (e.key === "Enter" ||
+                                                                        e.key === " ") &&
+                                                                    (selectedArtId = card.clickTarget)}
+                                                            >
+                                                                {#if card.rawSrc}
+                                                                    <img
+                                                                        src={card.rawSrc}
+                                                                        alt={card.title}
+                                                                        loading="lazy"
+                                                                        class="w-full h-full object-cover"
+                                                                    />
+                                                                {:else}
+                                                                    <Image
+                                                                        id={card.imageId}
+                                                                        variant={card.imageVariant}
+                                                                        className="w-full h-full object-cover"
+                                                                        alt={card.title}
+                                                                    />
+                                                                {/if}
+
+                                                                <div
+                                                                    class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-500 pointer-events-none"
+                                                                ></div>
+
+                                                                <div
+                                                                    class="absolute top-3 left-3 bg-black/60 backdrop-blur text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow-sm z-10 pointer-events-none"
+                                                                >
+                                                                    {card.badgeText}
+                                                                </div>
+
+                                                                <ImageActionButtons
+                                                                    src={card.downloadSrc}
+                                                                    filename={card.downloadFilename}
+                                                                    className="absolute top-3 right-3 z-20"
+                                                                />
+                                                            </div>
+
+                                                            <div
+                                                                class="flex flex-col p-5 h-full dark:border-line"
+                                                            >
+                                                                <div
+                                                                    class="flex justify-between items-start gap-4 mb-3"
+                                                                >
+                                                                    <h3
+                                                                        class="font-bold text-xl text-primary leading-tight line-clamp-2"
+                                                                    >
+                                                                        {card.title}
+                                                                    </h3>
+                                                                </div>
+                                                                <p
+                                                                    class="text-primary text-sm leading-relaxed mb-4 flex-grow italic"
+                                                                >
+                                                                    {#if card.description}"{card.description}"{/if}
+                                                                </p>
+                                                                <div
+                                                                    class="flex items-center gap-2 mt-auto pt-3 border-t border-line-subtle"
+                                                                >
+                                                                    <div
+                                                                        class="w-6 h-6 rounded-full bg-gray-200 flex items-center justify-center text-muted shrink-0"
+                                                                    >
+                                                                        <Icon
+                                                                            name="person"
+                                                                            class="w-3 h-3"
+                                                                        />
+                                                                    </div>
+                                                                    <span
+                                                                        class="text-xs font-bold text-secondary"
+                                                                    >
+                                                                        {card.author}
+                                                                    </span>
+                                                                </div>
+                                                            </div>
                                                         </div>
-                                                        <span
-                                                            class="text-xs font-bold text-secondary"
-                                                        >
-                                                            {artData.author}
-                                                        </span>
-                                                    </div>
+                                                    {/each}
                                                 </div>
-                                            </div>
-                                            {/each}
-                                        {/if}
-                                        <div
-                                            class="w-full bg-surface/90 backdrop-blur-md group flex flex-col shadow-xl rounded-2xl overflow-hidden border border-white/50 transition-all dark:border-line"
-                                        >
-                                            <div
-                                                role="button"
-                                                tabindex="0"
-                                                class="relative w-full aspect-[4/3] bg-gradient-to-br from-[#3A3A3A] to-[#1A1A1A] flex flex-col items-center justify-center overflow-hidden cursor-zoom-in outline-none focus:ring-4 focus:ring-gray-300"
-                                                on:click={() =>
-                                                    (selectedArtId = `splash_${id}`)}
-                                                on:keydown={(e) =>
-                                                    (e.key === "Enter" ||
-                                                        e.key === " ") &&
-                                                    (selectedArtId = `splash_${id}`)}
-                                            >
-                                                <Image
-                                                    id={id}
-                                                    variant="operator-splash"
-                                                    className="w-full h-full object-cover"
-                                                    alt="Splash Art"
-                                                />
-
-                                                <div
-                                                    class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-500 pointer-events-none"
-                                                ></div>
-
-                                                <div
-                                                    class="absolute top-3 left-3 bg-black/60 backdrop-blur text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow-sm z-10 pointer-events-none"
-                                                >
-                                                    Splash
-                                                </div>
-
-                                                <ImageActionButtons
-                                                    src={getImagePath(id, "operator-splash")}
-                                                    filename={`${id}_splash`}
-                                                    className="absolute top-3 right-3 z-20"
-                                                />
-                                            </div>
-
-                                            <div
-                                                class="flex flex-col p-5 h-full dark:border-line"
-                                            >
-                                                <div
-                                                    class="flex justify-between items-start gap-4 mb-3"
-                                                >
-                                                    <h3
-                                                        class="font-bold text-xl text-primary leading-tight line-clamp-2"
-                                                    >
-                                                        Splash Art
-                                                    </h3>
-                                                </div>
-                                                <p
-                                                    class="text-primary text-sm leading-relaxed mb-4 flex-grow italic"
-                                                ></p>
-                                                <div
-                                                    class="flex items-center gap-2 mt-auto pt-3 border-t border-line-subtle"
-                                                >
-                                                    <div
-                                                        class="w-6 h-6 rounded-full bg-gray-200 flex items-center justify-center text-muted shrink-0"
-                                                    >
-                                                        <Icon
-                                                            name="person"
-                                                            class="w-3 h-3"
-                                                        />
-                                                    </div>
-                                                    <span
-                                                        class="text-xs font-bold text-secondary"
-                                                    >
-                                                        Official
-                                                    </span>
-                                                </div>
-                                            </div>
-                                        </div>
+                                            {/if}
+                                        {/each}
                                     </div>
                                 {/if}
 

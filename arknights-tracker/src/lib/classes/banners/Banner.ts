@@ -32,7 +32,6 @@ export class Banner {
     private readonly _icon: string;
     private readonly _miniIcon: string;
     private readonly _url: string;
-    private readonly _layer: number | null;
     private readonly _color: string;
     private readonly _iconPosition: number;
     private readonly _showOnMain: boolean;
@@ -67,7 +66,6 @@ export class Banner {
         this._icon = data.icon;
         this._miniIcon = data.miniIcon;
         this._url = data.url;
-        this._layer = data.layer;
         this._color = data.color;
         this._iconPosition = data.iconPosition;
         this._showOnMain = data.showOnMain;
@@ -203,10 +201,6 @@ export class Banner {
 
     public get url(): string {
         return this._url;
-    }
-
-    public get layer(): number | null {
-        return this._layer;
     }
 
     public get color(): string {

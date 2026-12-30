@@ -426,6 +426,7 @@
     "noMaterialsNeeded": "Материалы не требуются",
     "new": "New",
     "version": "Версия",
+    "latest": "Последний",
     "weapons": "Оружие",
     "operators": "Оперативники",
     "versions": "Версий",
@@ -668,7 +669,8 @@
     "echoesOfWarSeasonOfWariness": "Сезон осмотрительности",
     "echoesOfWarSeasonOfScattering": "Сезон рассеивания",
     "pallidAnomalySignIn": "Вход «Бледная аномалия»",
-    "anniversaryMonthlyPass": "Юбилейный месячный пропуск"
+    "anniversaryMonthlyPass": "Юбилейный месячный пропуск",
+    "warfarinsWorkday": "Рабочий день Варфарин"
   },
   "mouths": {
     "january": "Январь",

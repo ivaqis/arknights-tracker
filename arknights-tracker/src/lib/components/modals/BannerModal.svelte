@@ -8,6 +8,7 @@
     import EventBadge from "$lib/components/events/EventBadge.svelte";
     import Icon from "$lib/components/Icon.svelte";
     import Image from "$lib/components/Image.svelte";
+    import ImageLightbox from "$lib/components/ImageLightbox.svelte";
     import ItemTags from "$lib/components/ItemTags.svelte";
     import BannerStats from "$lib/components/modals/BannerStats.svelte";
     import Modal from "$lib/components/modals/Modal.svelte";
@@ -44,6 +45,7 @@
     $: isAsia = currentServerId === "2";
 
     let showServerTime = false;
+    let isBannerZoomOpen = false;
 
     onMount(() => {
         if (typeof window !== "undefined") {
@@ -83,6 +85,7 @@
     }
 
     function close() {
+        isBannerZoomOpen = false;
         if (typeof window !== "undefined" && window.location.hash) {
             replaceState(window.location.pathname + window.location.search, {});
         }
@@ -129,6 +132,15 @@
         (typeof banner?.id === "string" && banner?.id.startsWith("ev"));
 
     $: imageVariant = isEvent ? "event-icon" : "banner-icon";
+    $: bannerImageId = banner?.icon || banner?.id || null;
+    $: bannerAlt = banner
+        ? (isEvent && banner.title
+            ? ($t(banner.title) !== banner.title ? $t(banner.title) : banner.name || banner.title)
+            : banner.name || banner.id || "")
+        : "";
+    $: if (!banner) {
+        isBannerZoomOpen = false;
+    }
 
     $: isWeaponBanner = (() => {
         if (!banner) return false;
@@ -601,23 +613,29 @@
                 <Icon name="close" class="w-5 h-5" />
             </button>
 
-            <div class="aspect-[32/9] w-full relative bg-gray-100">
+            <!-- svelte-ignore a11y_click_events_have_key_events -->
+            <!-- svelte-ignore a11y_no_static_element_interactions -->
+            <div
+                class="aspect-[32/9] w-full relative bg-gray-100 group {bannerImageId ? 'cursor-zoom-in' : ''}"
+                on:click={() => {
+                    if (bannerImageId) isBannerZoomOpen = true;
+                }}
+            >
                 <Image
                     item={banner}
                     interactive={true}
                     variant={imageVariant}
                     className="w-full h-full"
-                    alt={isEvent && banner.title
-                        ? $t(banner.title) !== banner.title
-                            ? $t(banner.title)
-                            : banner.name || banner.title
-                        : banner.name}
+                    alt={bannerAlt}
                     style="object-fit: cover;"
                 />
                 <div
                     class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent pointer-events-none"
                 ></div>
-                <div class="absolute bottom-0 left-0 right-0 p-5">
+                <div
+                    class="absolute bottom-0 left-0 right-0 p-5 cursor-auto"
+                    on:click|stopPropagation
+                >
                     <h3
                         class="text-white font-bold text-2xl leading-tight drop-shadow-lg mb-1"
                     >
@@ -1114,3 +1132,12 @@
             </div>
     </div>
 </Modal>
+
+<ImageLightbox
+    isOpen={isBannerZoomOpen && Boolean(banner && bannerImageId)}
+    imageId={bannerImageId}
+    imageVariant={imageVariant}
+    alt={bannerAlt}
+    filename={banner?.id || "banner"}
+    on:close={() => (isBannerZoomOpen = false)}
+/>

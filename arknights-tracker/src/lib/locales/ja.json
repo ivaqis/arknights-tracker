@@ -409,6 +409,7 @@
     "featuredCharacters": "ピックアップ",
     "new": "NEW",
     "version": "バージョン",
+    "latest": "最新",
     "weapons": "武器",
     "operators": "オペレーター",
     "versions": "バージョン",
@@ -634,7 +635,8 @@
     "echoesOfWarSeasonOfWariness": "警戒シーズン",
     "echoesOfWarSeasonOfScattering": "遊離シーズン",
     "pallidAnomalySignIn": "蒼白の異変スタンプ",
-    "anniversaryMonthlyPass": "周年祭月パス"
+    "anniversaryMonthlyPass": "周年祭月パス",
+    "warfarinsWorkday": "ワルファリンのお仕事"
   },
   "mouths": {
     "january": "1月",

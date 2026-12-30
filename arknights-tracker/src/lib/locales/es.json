@@ -409,6 +409,7 @@
     "noMaterialsNeeded": "No requiere materiales",
     "featuredCharacters": "Operadores destacados",
     "version": "Versión",
+    "latest": "Última",
     "new": "New",
     "weapons": "Armas",
     "operators": "Operadores",
@@ -635,7 +636,8 @@
     "echoesOfWarSeasonOfWariness": "Temporada de cautela",
     "echoesOfWarSeasonOfScattering": "Temporada de dispersión",
     "pallidAnomalySignIn": "Inicio de sesión de Anomalía pálida",
-    "anniversaryMonthlyPass": "Pase mensual de aniversario"
+    "anniversaryMonthlyPass": "Pase mensual de aniversario",
+    "warfarinsWorkday": "Día de trabajo de Warfarin"
   },
   "mouths": {
     "january": "Enero",

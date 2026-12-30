@@ -428,6 +428,7 @@
     "dayN": "Day {n}",
     "new": "New",
     "version": "Version",
+    "latest": "Latest",
     "weapons": "Weapons",
     "operators": "Operators",
     "versions": "Versions",
@@ -668,7 +669,8 @@
     "echoesOfWarSeasonOfWariness": "Season of Wariness",
     "echoesOfWarSeasonOfScattering": "Season of Scattering",
     "pallidAnomalySignIn": "Pallid Anomaly Sign-In",
-    "anniversaryMonthlyPass": "Anniversary Monthly Pass"
+    "anniversaryMonthlyPass": "Anniversary Monthly Pass",
+    "warfarinsWorkday": "Warfarin's Workday"
   },
   "mouths": {
     "january": "January",

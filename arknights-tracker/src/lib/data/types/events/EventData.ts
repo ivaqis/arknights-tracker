@@ -28,7 +28,6 @@ export interface EventData<T extends GameEventType> extends IData {
     readonly url?: string;
     readonly officialUrl?: string;
     readonly color: string;
-    readonly layer: number;
     readonly type: `${T}`;
     readonly iconPosition: number;
     readonly version: string;

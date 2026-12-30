@@ -409,6 +409,7 @@
     "featuredCharacters": "โอเปอเรเตอร์หน้าตู้",
     "new": "New",
     "version": "เวอร์ชัน",
+    "latest": "ล่าสุด",
     "weapons": "อาวุธ",
     "operators": "โอเปอเรเตอร์",
     "versions": "เวอร์ชัน",
@@ -634,7 +635,8 @@
     "echoesOfWarSeasonOfWariness": "ฤดูกาล​แห่ง​ความระแวดระวัง",
     "echoesOfWarSeasonOfScattering": "ฤดูกาล​แห่ง​ความ​แตก​ซ่าน",
     "pallidAnomalySignIn": "ลงชื่อ​เข้าสู่ระบบ​ความผิดปกติ​ไร้​สี",
-    "anniversaryMonthlyPass": "บัตร​ผ่าน​รายเดือน​วัน​ครบรอบ"
+    "anniversaryMonthlyPass": "บัตร​ผ่าน​รายเดือน​วัน​ครบรอบ",
+    "warfarinsWorkday": "วันทำงานของวอร์ฟาริน"
   },
   "mouths": {
     "january": "มกราคม",

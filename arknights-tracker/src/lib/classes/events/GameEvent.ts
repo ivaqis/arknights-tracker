@@ -55,10 +55,6 @@ export class GameEvent<T extends GameEventType> implements IGameEvent<T> {
         return this._eventData.id;
     }
 
-    public get layer(): number {
-        return this._eventData.layer;
-    }
-
     public get name(): string | null {
         return this._eventData.name || null;
     }

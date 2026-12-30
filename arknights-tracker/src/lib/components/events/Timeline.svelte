@@ -7,10 +7,12 @@
     import { rawEvents } from "$lib/data/timeline";
     import { t } from "$lib/i18n";
     import { currentUiLocale, normalizeLocale } from "$lib/stores/locale";
-    import { onDestroy, onMount } from "svelte";
+    import { assignTimelineLayers } from "$lib/utils/timelineLayout";
+    import { onDestroy, onMount, tick } from "svelte";
 
     export let lastVersion: string | null = null;
     export let currentVersion: string | null = null;
+    export let selectedVersion: string | null = null;
 
     let currentServerId = "3";
 
@@ -63,8 +65,12 @@
             return 0;
         });
 
+        const isSpecificVersion = Boolean(selectedVersion && selectedVersion !== "latest");
+
         let activeVersions: string[] = [];
-        if (lastVersion && currentVersion) {
+        if (isSpecificVersion) {
+            activeVersions = [String(selectedVersion)];
+        } else if (lastVersion && currentVersion) {
             activeVersions = [String(lastVersion), String(currentVersion)];
         } else {
             const len = allAvailableVersions.length;
@@ -79,11 +85,13 @@
         }
 
         const extendedVersionsForWeapons = [...activeVersions];
-        const earliestIdx = allAvailableVersions.indexOf(activeVersions[0]);
-        if (earliestIdx > 0) {
-            extendedVersionsForWeapons.push(
-                allAvailableVersions[earliestIdx - 1],
-            );
+        if (!isSpecificVersion) {
+            const earliestIdx = allAvailableVersions.indexOf(activeVersions[0]);
+            if (earliestIdx > 0) {
+                extendedVersionsForWeapons.push(
+                    allAvailableVersions[earliestIdx - 1],
+                );
+            }
         }
 
         const filterByVersion = (item: any) => {
@@ -163,7 +171,7 @@
         const currentTz = selectedTimezone;
         const maxGapMs = 2 * 60 * 60 * 1000;
         const groupedByLayer: Record<number, any[]> = {};
-        const tempEvents: any[] = allEvents.map((e) => ({
+        const tempEvents: any[] = assignTimelineLayers(allEvents).map((e) => ({
             ...e,
             connectLeft: false,
             connectRight: false,
@@ -171,7 +179,7 @@
 
         let maxL = 0;
         tempEvents.forEach((e) => {
-            const l = e.layer || 0;
+            const l = e.layer;
             if (l > maxL) maxL = l;
             if (!groupedByLayer[l]) groupedByLayer[l] = [];
             groupedByLayer[l].push(e);
@@ -187,13 +195,15 @@
                 const current = layerEvents[i];
                 const next = layerEvents[i + 1];
 
-                const diff = next.realStartTime - current.realEndTime;
+                if (!current.realEndTime || !next.realStartTime) continue;
+
+                const diff = next.realStartTime.getTime() - current.realEndTime.getTime();
 
                 if (diff >= 0 && diff <= maxGapMs) {
                     current.connectRight = true;
                     next.connectLeft = true;
 
-                    const posX = getPositionX(current.realEndTime, currentTz);
+                    const posX = getPositionX(current.realEndTime, currentTz, startDate);
 
                     lines.push({
                         left: posX,
@@ -246,34 +256,67 @@
     }
 
     let now = new Date();
+    const baseYear = now.getFullYear();
+    const baseMonth = now.getMonth();
     let timerInterval: ReturnType<typeof setInterval> | undefined;
 
-    const startDate = new Date(now.getFullYear(), now.getMonth() - 2, 1);
-    const endDate = new Date(now.getFullYear(), now.getMonth() + 3, 0);
+    $: ({ startDate, days, months, totalWidth } = (() => {
+        const defaultStart = new Date(baseYear, baseMonth - 2, 1);
+        const defaultEnd = new Date(baseYear, baseMonth + 3, 0);
+        const tzBufferMs = 24 * 60 * 60 * 1000;
+        const isSpecificVersion = Boolean(selectedVersion && selectedVersion !== "latest");
 
-    const days: Date[] = [];
-    const tempDate = new Date(startDate);
-    while (tempDate <= endDate) {
-        days.push(new Date(tempDate));
-        tempDate.setDate(tempDate.getDate() + 1);
-    }
+        let minTime = isSpecificVersion ? Infinity : defaultStart.getTime();
+        let maxTime = isSpecificVersion ? -Infinity : defaultEnd.getTime();
 
-    const months: Array<{ key: string; date: Date; daysCount: number }> = [];
-    days.forEach((day) => {
-        const key = `${day.getFullYear()}-${day.getMonth()}`;
-        const lastMonth = months[months.length - 1];
-        if (!lastMonth || lastMonth.key !== key) {
-            months.push({ key, date: day, daysCount: 1 });
-        } else {
-            lastMonth.daysCount++;
+        for (const e of allEvents) {
+            if (e.realStartTime) {
+                const t = e.realStartTime.getTime() - tzBufferMs;
+                if (t < minTime) minTime = t;
+            }
+            if (e.realEndTime) {
+                const t = e.realEndTime.getTime() + tzBufferMs;
+                if (t > maxTime) maxTime = t;
+            }
         }
-    });
 
-    const totalWidth = days.length * DAY_WIDTH;
+        if (!Number.isFinite(minTime)) minTime = defaultStart.getTime();
+        if (!Number.isFinite(maxTime)) maxTime = defaultEnd.getTime();
 
-    function getPositionX(dateInput: any, tz = selectedTimezone) {
+        const minDate = new Date(minTime);
+        const maxDate = new Date(maxTime);
+        const sDate = new Date(minDate.getFullYear(), minDate.getMonth(), 1);
+        const eDate = new Date(maxDate.getFullYear(), maxDate.getMonth() + 1, 0);
+
+        const dList: Date[] = [];
+        const cursor = new Date(sDate);
+        while (cursor <= eDate) {
+            dList.push(new Date(cursor));
+            cursor.setDate(cursor.getDate() + 1);
+        }
+
+        const mList: Array<{ key: string; date: Date; daysCount: number }> = [];
+        dList.forEach((day) => {
+            const key = `${day.getFullYear()}-${day.getMonth()}`;
+            const lastMonth = mList[mList.length - 1];
+            if (!lastMonth || lastMonth.key !== key) {
+                mList.push({ key, date: day, daysCount: 1 });
+            } else {
+                lastMonth.daysCount++;
+            }
+        });
+
+        return {
+            startDate: sDate,
+            days: dList,
+            months: mList,
+            totalWidth: dList.length * DAY_WIDTH,
+        };
+    })());
+
+    function getPositionX(dateInput: any, tz = selectedTimezone, origin = startDate) {
         const displayDate = convertTime(dateInput, tz);
-        const diffTime = displayDate.getTime() - startDate.getTime();
+        const diffTime = displayDate.getTime() - origin.getTime();
         return (diffTime / (1000 * 60 * 60 * 24)) * DAY_WIDTH;
     }
 
@@ -311,7 +354,7 @@
         return t("timer.starts_in_m", { m: Math.max(1, m) });
     }
 
-    $: currentTimeX = getPositionX(now, selectedTimezone);
+    $: currentTimeX = getPositionX(now, selectedTimezone, startDate);
     $: currentTimeData = formatCurrentTime(now, selectedTimezone);
 
     $: versionMarkers = (() => {
@@ -376,7 +419,7 @@
         return sorted
             .map(([version, date]) => ({
                 version,
-                x: getPositionX(new Date(date.getTime() - VERSION_LINE_OFFSET_MS), _tz),
+                x: getPositionX(new Date(date.getTime() - VERSION_LINE_OFFSET_MS), _tz, startDate),
             }))
             .filter((v) => v.x >= 0 && v.x <= totalWidth);
     })();
@@ -550,6 +593,36 @@
         requestAnimationFrame(smoothWheelScroll);
     }
 
+    let lastHandledVersion: string | null = selectedVersion;
+
+    function scrollToActivePosition(version: string | null) {
+        if (!bodyContainer) return;
+        let nextScrollLeft = 0;
+        if (version && version !== "latest") {
+            const earliest = allEvents.reduce<Date | null>((acc, e) => {
+                if (!e.realStartTime) return acc;
+                if (!acc || e.realStartTime.getTime() < acc.getTime()) return e.realStartTime;
+                return acc;
+            }, null);
+            nextScrollLeft = earliest
+                ? Math.max(0, getPositionX(earliest, selectedTimezone, startDate) - 60)
+                : 0;
+        } else {
+            nextScrollLeft = Math.max(0, currentTimeX - 300);
+        }
+        bodyContainer.scrollLeft = nextScrollLeft;
+        if (headerContainer) {
+            headerContainer.scrollLeft = bodyContainer.scrollLeft;
+        }
+        scrollLeft = bodyContainer.scrollLeft;
+    }
+
+    $: if (browser && bodyContainer && selectedVersion !== lastHandledVersion) {
+        lastHandledVersion = selectedVersion;
+        const targetVer = selectedVersion;
+        tick().then(() => scrollToActivePosition(targetVer));
+    }
+
     onMount(() => {
         if (browser) {
             currentServerId = localStorage.getItem("ark_server_id") || "3";
@@ -560,9 +633,7 @@
             }
 
             setTimeout(() => {
-                if (bodyContainer) {
-                    bodyContainer.scrollLeft = currentTimeX - 300;
-                }
+                scrollToActivePosition(selectedVersion);
             }, 100);
 
             setTimeout(() => {
@@ -860,11 +931,13 @@
 
                 {#each processedEvents as event}
                     {@const badge = getEventBadge(event)}
+                    {@const isPermEvent = Boolean(event.isPermanent || event.originalType === "inGamePermanent")}
+                    {@const showPermTail = isPermEvent && !event.connectRight}
 
                     <div
                         class="absolute group"
                         style="
-                            left: {getPositionX(event.realStartTime, selectedTimezone)}px;
+                            left: {getPositionX(event.realStartTime, selectedTimezone, startDate)}px;
                             width: {getWidth(event.realStartTime, event.realEndTime, selectedTimezone,)}px;
                             top: {event.layer * (ROW_HEIGHT + GAP_HEIGHT) + HEADER_HEIGHT_PX + EVENT_TOP_OFFSET}px; 
                             height: {ROW_HEIGHT}px;
@@ -876,8 +949,8 @@
                             <div
                                 class="absolute inset-0 overflow-hidden shadow-sm transition-all duration-300 outline outline-[2px] outline-transparent group-hover:[outline-color:var(--hover-outline-color)]
                                 {event.connectLeft ? 'rounded-l-none border-l-0' : 'rounded-l'} 
-                                {event.connectRight ? 'rounded-r-none border-r-0' : 'rounded-r'}"
-                                style="background-color: {event.color}; --hover-outline-color: color-mix(in srgb, {event.color}, white 20%); border-right: {event.connectRight ? 'none' : `4px solid ${event.color}`};">
+                                {event.connectRight || showPermTail ? 'rounded-r-none border-r-0' : 'rounded-r'}"
+                                style="background-color: {event.color}; --hover-outline-color: color-mix(in srgb, {event.color}, white 20%); border-right: {event.connectRight || showPermTail ? 'none' : `4px solid ${event.color}`};">
                                 <div
                                     class="absolute top-0 right-0 bottom-0 w-[250px] max-w-full z-0 transition-transform"
                                 >
@@ -963,6 +1036,22 @@
                             </div>
                         </button>
 
+                        {#if showPermTail}
+                            <div
+                                class="perm-tail absolute left-full top-0 bottom-0 w-6 pointer-events-none z-10 flex items-center justify-center"
+                                aria-hidden="true"
+                            >
+                                <div class="perm-tail-stripes absolute inset-0"></div>
+                                <svg
+                                    class="relative z-10 w-2 h-2.5 text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]"
+                                    viewBox="0 0 8 10"
+                                    fill="currentColor"
+                                >
+                                    <polygon points="0,0 8,5 0,10" />
+                                </svg>
+                            </div>
+                        {/if}
+
                         {#if now < event.realStartTime && getTimeUntilStart(event.realStartTime, $t)}
                             <div
                                 class="absolute right-1 top-1/2 -translate-y-1/2 z-30 pointer-events-none transition-opacity"
@@ -980,7 +1069,7 @@
                                     </span>
                                 </div>
                             </div>
-                        {:else if event.isPermanent}
+                        {:else if isPermEvent}
                             <div
                                 class="absolute right-1 top-1/2 -translate-y-1/2 z-30 pointer-events-none"
                             >
@@ -1056,5 +1145,28 @@
 
     .custom-scrollbar::-webkit-scrollbar-corner {
         background: transparent;
+    }
+
+    .perm-tail-stripes {
+        background: repeating-linear-gradient(
+            -45deg,
+            rgba(120, 128, 138, 0.58) 0px,
+            rgba(120, 128, 138, 0.58) 4px,
+            rgba(160, 168, 178, 0.34) 4px,
+            rgba(160, 168, 178, 0.34) 8px
+        );
+        -webkit-mask-image: linear-gradient(to right, black 0%, rgba(0, 0, 0, 0.85) 40%, transparent 100%);
+        mask-image: linear-gradient(to right, black 0%, rgba(0, 0, 0, 0.85) 40%, transparent 100%);
+    }
+
+    :global(.dark) .perm-tail-stripes,
+    :global(.oled) .perm-tail-stripes {
+        background: repeating-linear-gradient(
+            -45deg,
+            rgba(255, 255, 255, 0.24) 0px,
+            rgba(255, 255, 255, 0.24) 4px,
+            rgba(255, 255, 255, 0.1) 4px,
+            rgba(255, 255, 255, 0.1) 8px
+        );
     }
 </style>

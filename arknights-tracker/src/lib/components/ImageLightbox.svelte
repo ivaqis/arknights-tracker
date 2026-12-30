@@ -38,6 +38,8 @@
   let pinchStartMidY = 0;
   let suppressNextClick = false;
   let suppressTimer: ReturnType<typeof setTimeout> | null = null;
+  let backdropEl: HTMLDivElement | undefined;
+  let contentEl: HTMLDivElement | undefined;
 
   const activePointers = new Map<number, { x: number; y: number }>();
 
@@ -74,14 +76,48 @@
     }
   }
 
+  function clampPan(x: number, y: number, targetScale: number) {
+    if (targetScale <= 1 || !contentEl) {
+      return { x: 0, y: 0 };
+    }
+    const maxX = (contentEl.offsetWidth * (targetScale - 1)) / 2;
+    const maxY = (contentEl.offsetHeight * (targetScale - 1)) / 2;
+    return {
+      x: Math.min(maxX, Math.max(-maxX, x)),
+      y: Math.min(maxY, Math.max(-maxY, y))
+    };
+  }
+
   function handleWheel(e: WheelEvent) {
+    const prevScale = scale;
     const step = e.deltaY < 0 ? 0.25 : -0.25;
-    const next = Math.min(MAX_SCALE, Math.max(MIN_SCALE, +(scale + step).toFixed(2)));
-    scale = next;
-    if (scale === 1) {
+    const nextScale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, +(prevScale + step).toFixed(2)));
+    if (nextScale === prevScale) return;
+
+    if (nextScale <= 1) {
+      scale = 1;
       panX = 0;
       panY = 0;
+      return;
     }
+
+    const ratio = nextScale / prevScale;
+    let fx = 0;
+    let fy = 0;
+    if (backdropEl) {
+      const rect = backdropEl.getBoundingClientRect();
+      fx = e.clientX - (rect.left + rect.width / 2);
+      fy = e.clientY - (rect.top + rect.height / 2);
+    }
+
+    const clamped = clampPan(
+      fx - (fx - panX) * ratio,
+      fy - (fy - panY) * ratio,
+      nextScale
+    );
+    scale = nextScale;
+    panX = clamped.x;
+    panY = clamped.y;
   }
 
   function startPinch() {
@@ -126,14 +162,28 @@
       const dist = Math.hypot(p2.x - p1.x, p2.y - p1.y);
       const midX = (p1.x + p2.x) / 2;
       const midY = (p1.y + p2.y) / 2;
-      scale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, +(pinchStartScale * (dist / pinchStartDist)).toFixed(3)));
-      if (scale <= 1) {
+      const nextScale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, +(pinchStartScale * (dist / pinchStartDist)).toFixed(3)));
+      if (nextScale <= 1) {
         scale = 1;
         panX = 0;
         panY = 0;
       } else {
-        panX = panStartX + (midX - pinchStartMidX);
-        panY = panStartY + (midY - pinchStartMidY);
+        const ratio = nextScale / pinchStartScale;
+        let fx = 0;
+        let fy = 0;
+        if (backdropEl) {
+          const rect = backdropEl.getBoundingClientRect();
+          fx = pinchStartMidX - (rect.left + rect.width / 2);
+          fy = pinchStartMidY - (rect.top + rect.height / 2);
+        }
+        const clamped = clampPan(
+          fx - (fx - panStartX) * ratio + (midX - pinchStartMidX),
+          fy - (fy - panStartY) * ratio + (midY - pinchStartMidY),
+          nextScale
+        );
+        scale = nextScale;
+        panX = clamped.x;
+        panY = clamped.y;
       }
       suppressNextClick = true;
       return;
@@ -145,8 +195,9 @@
       if (Math.hypot(dx, dy) > 4) {
         suppressNextClick = true;
       }
-      panX = panStartX + dx;
-      panY = panStartY + dy;
+      const clamped = clampPan(panStartX + dx, panStartY + dy, scale);
+      panX = clamped.x;
+      panY = clamped.y;
     }
   }
 
@@ -213,6 +264,7 @@
   <!-- svelte-ignore a11y_click_events_have_key_events -->
   <!-- svelte-ignore a11y_no_static_element_interactions -->
   <div
+    bind:this={backdropEl}
     class="fixed inset-0 md:ml-[var(--sb-w)] z-[100020] bg-black/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-8 cursor-zoom-out outline-none overflow-hidden overscroll-none touch-none"
     transition:fade={{ duration: 150 }}
     on:click={handleBackdropClick}
@@ -246,6 +298,7 @@
     </div>
 
     <div
+      bind:this={contentEl}
       class="relative max-w-[92vw] max-h-[85vh] flex items-center justify-center {scale > 1 ? (isDragging ? 'cursor-grabbing' : 'cursor-grab') : 'cursor-default'} {isDragging || isPinching ? '' : 'transition-transform duration-150 ease-out'}"
       style="transform: translate({panX}px, {panY}px) scale({scale});"
       on:click|stopPropagation
