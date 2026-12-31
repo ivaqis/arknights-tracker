@@ -166,7 +166,22 @@
     "openXSource": "Hantaran Rasmi",
     "detailsXSource": "Lihat hantaran di x.com",
     "openWebEvent": "Acara Web",
-    "detailsWebEvent": "Pergi ke halaman acara"
+    "detailsWebEvent": "Pergi ke halaman acara",
+    "food": {
+      "tabs": {
+        "overview": "Gambaran keseluruhan",
+        "comparison": "Perbandingan"
+      },
+      "tactical": "Taktikal",
+      "recipe": "Resipi",
+      "openRecipe": "Buka Resipi",
+      "table": {
+        "name": "Nama",
+        "hasBuff": "Ada Kesan",
+        "y": "Ya",
+        "n": "Tidak"
+      }
+    }
   },
   "import": {
     "title": "Import Rekod Headhunting",
@@ -486,7 +501,10 @@
       "gatherable": "Boleh Dikumpul",
       "product": "Produk AIC",
       "usable": "Item Boleh Diguna",
-      "facility": "Pengeluaran"
+      "facility": "Pengeluaran",
+      "device": "Peranti Peribadi",
+      "nurturance": "Bahan Jarang",
+      "other": "Lain-lain"
     },
     "localeName": {
       "a-z": "A - Z",
@@ -503,7 +521,144 @@
     "localeNameTitle": "Nama",
     "targetType": "Jenis Sasaran",
     "equipCondTitle": "Jenis Syarat",
-    "buffTitle": "Kesan"
+    "buffTitle": "Kesan",
+    "itemSubGroups": {
+      "facility_battle": "Pertempuran",
+      "facility_crafter": "Pengeluaran",
+      "facility_miner": "Mesin Pelombong",
+      "facility_other": "Lain-lain",
+      "facility_powerStation": "Stesen Kuasa",
+      "facility_pump": "Pam",
+      "facility_soil": "Tanah Tanaman",
+      "gatherable_drop": "Jatuhan",
+      "gatherable_muck": "Baja",
+      "gatherable_plant": "Serangga",
+      "nature_flowerPlant": "Bunga",
+      "nature_grassPlant": "Rumput",
+      "nature_liquid": "Cecair",
+      "nature_ore": "Bijih",
+      "nature_soilPlant": "Tumbuhan Ladang",
+      "nature_wood": "Kayu",
+      "product_activityXiranite": "Xiranite Eksperimen",
+      "product_amethyst": "Ametis",
+      "product_battery": "Bateri",
+      "product_carbon": "Karbon",
+      "product_component": "Komponen",
+      "product_copper": "Cuprium",
+      "product_fullBottle": "Botol Penuh",
+      "product_iron": "Ferrium",
+      "product_liquid": "Cecair",
+      "product_muck": "Baja",
+      "product_originium": "Originium",
+      "product_powder": "Serbuk",
+      "product_xiranite": "Xiranite",
+      "usable_bomb": "Bom",
+      "usable_bottledProdFood": "Makanan",
+      "usable_other": "Lain-lain",
+      "usable_powder": "Serbuk"
+    },
+    "itemTypesTitle": "Jenis Item",
+    "itemMaterialsTitle": "Bahan",
+    "eventsTitle": "Acara",
+    "events": {
+      "nonEvent": "Bukan acara"
+    },
+    "itemTypes": {
+      "ore": "Bijih",
+      "liquid": "Cecair",
+      "plant": "Tumbuhan",
+      "plant_seed": "Benih",
+      "plant_special": "Tumbuhan Istimewa",
+      "wood": "Kayu",
+      "ingot": "Jongkong",
+      "powder": "Serbuk",
+      "compressed_powder": "Serbuk Mampat",
+      "part": "Bahagian",
+      "component": "Komponen",
+      "battery": "Bateri",
+      "bottle": "Botol",
+      "hulu": "Labu Air",
+      "tool": "Alat",
+      "muck": "Baja",
+      "full_bottle": "Botol Penuh",
+      "bomb": "Bom",
+      "hp_recovery": "Pemulihan HP",
+      "food": "Makanan",
+      "special_food": "Makanan Istimewa",
+      "insect": "Serangga",
+      "drop": "Jatuhan",
+      "miner": "Mesin Pelombong",
+      "pump": "Pam",
+      "crafter": "Pengeluaran",
+      "power": "Kuasa",
+      "soil": "Tanah Tanaman",
+      "battle": "Pertempuran",
+      "other": "Lain-lain",
+      "spcstone": "Mineral",
+      "mushroom": "Cendawan",
+      "crylplant": "Tumbuhan Kristal",
+      "gas": "Gas",
+      "jar": "Bekas",
+      "balloon_recycle": "Penyelamat Aero",
+      "xiranite_radar": "Pengimbas",
+      "xiranite_nexus": "Nexus",
+      "full_gas_jar": "Bekas Penuh",
+      "gas_miner": "Pengekstrak Gas",
+      "sanity": "Kewarasan",
+      "arrow_chip": "Cip",
+      "lung_box": "Cangkerang Chubby Lung",
+      "lung": "Chubby Lung",
+      "vaporizer": "Penyebar Gas",
+      "byproduct": "Hasil Sampingan",
+      "milk": "Susu",
+      "ingredient": "Ramuan",
+      "fodder": "Makanan Haiwan",
+      "drink": "Minuman"
+    },
+    "itemMaterials": {
+      "water": "Air",
+      "acid": "Asid",
+      "sewage": "Air Kumbahan",
+      "originium": "Originium",
+      "amethyst": "Ametis",
+      "iron": "Ferrium",
+      "originium_enr": "Origocrust",
+      "amethyst_enr": "Cryston",
+      "iron_enr": "Keluli",
+      "carbon": "Karbon",
+      "carbon_enr": "Karbon Stabil",
+      "xiranite": "Xiranite",
+      "xiranite_enr": "Xiranite Berat",
+      "copper": "Cuprium",
+      "copper_enr": "Hetonite",
+      "plant_flower_1": "Bunga Sobak",
+      "plant_flower_2": "Citrome",
+      "plant_flower_3": "Daun Pasir",
+      "plant_grass_1": "Jincao",
+      "plant_grass_2": "Yazhen",
+      "plant_flower_spc_1": "Firebuckle",
+      "plant_flower_spc_2": "Umbraline",
+      "plant_grass_spc_1": "Jincao Gebu",
+      "plant_grass_spc_2": "Yazhen Berduri",
+      "plant_bbflower_1": "Aketine",
+      "plant_sp_1": "Rai Mensiang",
+      "plant_sp_2": "Lada Masam",
+      "plant_sp_3": "Ginseng Jed Merah",
+      "plant_sp_4": "Beras Ambar",
+      "nonMaterial": "Tiada Bahan",
+      "inert": "Inergen",
+      "copper_xiranite": "Proto Cuprium",
+      "copper_poly": "Proto Xiran-Cuprium",
+      "bean_1": "Kacang Bulat",
+      "potato_1": "Ubi Leper",
+      "cabbage_1": "Kobis",
+      "canolaflower_1": "Bunga Minyak",
+      "mushroom_1": "Cendawan Enak",
+      "strawberry_1": "Beri Masam",
+      "sugarcane_1": "Tebu Rangup",
+      "tomato_1": "Matoberry",
+      "whitegourd_1": "Tembikai Putih"
+    }
   },
   "menu": {
     "about": "Tentang",
@@ -569,7 +724,8 @@
     "none": "Tiada Esen",
     "essence": "Esen",
     "addEssence": "Tambah Esen",
-    "usefulnessTooltip": "ဤစက်ပစ္စည်းသည် အဆင်ပြေသော တွဲဖက်မှုဖြစ်သည့် ဤအမျိုးအစား၏ ပစ္စည်းအရေအတွက်"
+    "usefulnessTooltip": "ဤစက်ပစ္စည်းသည် အဆင်ပြေသော တွဲဖက်မှုဖြစ်သည့် ဤအမျိုးအစား၏ ပစ္စည်းအရေအတွက်",
+    "effects": "Kesan"
   },
   "bioValues": {
     "Unknown": "Tidak Diketahui"
@@ -870,7 +1026,8 @@
       "availableFormulas": "Formula Tersedia",
       "availableFunctions": "Fungsi Tersedia",
       "resourceCollection": "Sumber Boleh Dikumpul",
-      "currentFormulas": "Formula Semasa"
+      "currentFormulas": "Formula Semasa",
+      "environment": "Persekitaran"
     },
     "craftSource": {
       "hub": "Teras-Automasi",
@@ -1145,5 +1302,352 @@
     "plan": "Pelan",
     "commonTeams": "Pasukan Popular",
     "noTeams": "Tiada pasukan ditemui untuk peringkat ini"
+  },
+  "buffNames": {
+    "buff_common_heal_potion_1": "Pemulihan HP",
+    "buff_common_heal_potion_2": "Pemulihan HP% + HP",
+    "buff_common_heal_moss_1": "Pemulihan HP/s",
+    "buff_common_heal_moss_2": "Pemulihan (HP% + HP)/s",
+    "buff_custom_revive_1": "Hidupkan semula",
+    "buff_common_ultsp_potion_1": "Pemulihan Tenaga Ultimate",
+    "buff_common_def_buff_potion_1": "Peningkatan DEF%",
+    "buff_common_def_buff_potion_2": "Peningkatan DEF",
+    "buff_common_def_buff_potion_3": "Pengurangan DEF%",
+    "buff_common_resis_up_potion_1": "Rintangan DMG",
+    "buff_common_dmg_up_potion_1": "Peningkatan DMG",
+    "buff_common_phydmg_up_potion_1": "Peningkatan DMG Fizikal",
+    "buff_common_mainattri_up_potion_1": "Peningkatan Semua Atribut",
+    "buff_common_atk_buff_potion_1": "Peningkatan ATK%",
+    "buff_common_atk_buff_potion_2": "Peningkatan ATK",
+    "buff_common_ctr_buff_potion_1": "Peningkatan Kadar Kritikal",
+    "buff_common_cdr_buff_potion_1": "Pengurangan CD Kemahiran Kombo",
+    "buff_common_usprt_buff_potion_1": "Peningkatan Kecekapan Tenaga Ult.",
+    "buff_common_healrt_buff_potion_1": "Peningkatan Rawatan Diberi",
+    "buff_common_healrt_buff_potion_2": "Peningkatan Rawatan Diterima",
+    "buff_common_dispel_potion": "Singkirkan Kesan & Reaksi Arts",
+    "buff_common_mushroom_buff_potion_1": "Buff rawak"
+  },
+  "buffs": {
+    "buff_common_heal_potion_1": {
+      "value": "Pemulihan HP Serta-merta"
+    },
+    "buff_common_heal_potion_2": {
+      "value": "Pemulihan HP Serta-merta",
+      "value2": "Pemulihan HP% Serta-merta"
+    },
+    "buff_common_heal_moss_1": {
+      "triggerheal": "Pemulihan HP/s",
+      "duration": "Tempoh"
+    },
+    "buff_common_heal_moss_2": {
+      "triggerheal": "Pemulihan HP/s",
+      "triggerheal2": "Pemulihan HP%/s",
+      "duration": "Tempoh"
+    },
+    "buff_custom_revive_1": {
+      "value": "Pemulihan HP% Serta-merta"
+    },
+    "buff_common_ultsp_potion_1": {
+      "value": "Pemulihan Tenaga Ultimate Serta-merta"
+    },
+    "buff_common_def_buff_potion_1": {
+      "value": "DEF%",
+      "duration": "Tempoh"
+    },
+    "buff_common_def_buff_potion_2": {
+      "value": "DEF",
+      "duration": "Tempoh"
+    },
+    "buff_common_def_buff_potion_3": {
+      "value": "DEF%",
+      "duration": "Tempoh"
+    },
+    "buff_common_resis_up_potion_1": {
+      "value": "Pengganda DMG Masuk",
+      "duration": "Tempoh"
+    },
+    "buff_common_dmg_up_potion_1": {
+      "value": "Semua DMG Diberi",
+      "duration": "Tempoh"
+    },
+    "buff_common_phydmg_up_potion_1": {
+      "value": "DMG Fizikal Diberi",
+      "duration": "Tempoh"
+    },
+    "buff_common_mainattri_up_potion_1": {
+      "value": "Semua Atribut",
+      "duration": "Tempoh"
+    },
+    "buff_common_atk_buff_potion_1": {
+      "value": "ATK%",
+      "duration": "Tempoh"
+    },
+    "buff_common_atk_buff_potion_2": {
+      "value": "ATK",
+      "duration": "Tempoh"
+    },
+    "buff_common_ctr_buff_potion_1": {
+      "value": "Kadar Kritikal",
+      "duration": "Tempoh"
+    },
+    "buff_common_cdr_buff_potion_1": {
+      "value": "Pengganda CD Kemahiran Kombo",
+      "duration": "Tempoh"
+    },
+    "buff_common_usprt_buff_potion_1": {
+      "value": "Kecekapan Tenaga Ultimate",
+      "duration": "Tempoh"
+    },
+    "buff_common_healrt_buff_potion_1": {
+      "value": "Rawatan Diberi",
+      "duration": "Tempoh"
+    },
+    "buff_common_healrt_buff_potion_2": {
+      "value": "Rawatan Diterima",
+      "duration": "Tempoh"
+    },
+    "buff_common_mushroom_buff_potion_1": {
+      "duration": "Tempoh"
+    }
+  },
+  "buffsShort": {
+    "buff_common_heal_potion_1": {
+      "value": "Pulih HP Serta-merta"
+    },
+    "buff_common_heal_potion_2": {
+      "value": "Pulih HP Serta-merta",
+      "value2": "Pulih HP% Serta-merta"
+    },
+    "buff_common_heal_moss_1": {
+      "triggerheal": "Pulih HP/s",
+      "duration": "Tempoh"
+    },
+    "buff_common_heal_moss_2": {
+      "triggerheal": "Pulih HP/s",
+      "triggerheal2": "Pulih HP%/s",
+      "duration": "Tempoh"
+    },
+    "buff_custom_revive_1": {
+      "value": "Pulih HP% Serta-merta"
+    },
+    "buff_common_ultsp_potion_1": {
+      "value": "Pulih Tenaga Ult."
+    },
+    "buff_common_def_buff_potion_1": {
+      "value": "DEF%",
+      "duration": "Tempoh"
+    },
+    "buff_common_def_buff_potion_2": {
+      "value": "DEF",
+      "duration": "Tempoh"
+    },
+    "buff_common_def_buff_potion_3": {
+      "value": "DEF%",
+      "duration": "Tempoh"
+    },
+    "buff_common_resis_up_potion_1": {
+      "value": "Pengganda DMG Masuk",
+      "duration": "Tempoh"
+    },
+    "buff_common_dmg_up_potion_1": {
+      "value": "Semua DMG Diberi",
+      "duration": "Tempoh"
+    },
+    "buff_common_phydmg_up_potion_1": {
+      "value": "DMG Fizikal Diberi",
+      "duration": "Tempoh"
+    },
+    "buff_common_mainattri_up_potion_1": {
+      "value": "Semua Atribut",
+      "duration": "Tempoh"
+    },
+    "buff_common_atk_buff_potion_1": {
+      "value": "ATK%",
+      "duration": "Tempoh"
+    },
+    "buff_common_atk_buff_potion_2": {
+      "value": "ATK",
+      "duration": "Tempoh"
+    },
+    "buff_common_ctr_buff_potion_1": {
+      "value": "Kadar Kritikal",
+      "duration": "Tempoh"
+    },
+    "buff_common_cdr_buff_potion_1": {
+      "value": "Pengganda CD Kombo",
+      "duration": "Tempoh"
+    },
+    "buff_common_usprt_buff_potion_1": {
+      "value": "Kecekapan Ult.",
+      "duration": "Tempoh"
+    },
+    "buff_common_healrt_buff_potion_1": {
+      "value": "Rawatan Diberi",
+      "duration": "Tempoh"
+    },
+    "buff_common_healrt_buff_potion_2": {
+      "value": "Rawatan Diterima",
+      "duration": "Tempoh"
+    },
+    "buff_common_mushroom_buff_potion_1": {
+      "duration": "Tempoh"
+    }
+  },
+  "buffValues": {
+    "buff_common_heal_potion_1": {
+      "value": "{value:0}"
+    },
+    "buff_common_heal_potion_2": {
+      "value": "{value:0}",
+      "value2": "{value2:0.##%}"
+    },
+    "buff_common_heal_moss_1": {
+      "triggerheal": "{triggerheal:0}",
+      "duration": "{duration:0} s"
+    },
+    "buff_common_heal_moss_2": {
+      "triggerheal": "{triggerheal:0}",
+      "triggerheal2": "{triggerheal2:0.##%}",
+      "duration": "{duration:0} s"
+    },
+    "buff_custom_revive_1": {
+      "value": "{value:0.##%}"
+    },
+    "buff_common_ultsp_potion_1": {
+      "value": "{value:0.##%}"
+    },
+    "buff_common_def_buff_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} s"
+    },
+    "buff_common_def_buff_potion_2": {
+      "value": "+{value:0}",
+      "duration": "{duration:0} s"
+    },
+    "buff_common_def_buff_potion_3": {
+      "value": "{value:0.##%}",
+      "duration": "{duration:0} s"
+    },
+    "buff_common_resis_up_potion_1": {
+      "value": "x{value:0.###}",
+      "duration": "{duration:0} s"
+    },
+    "buff_common_dmg_up_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} s"
+    },
+    "buff_common_phydmg_up_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} s"
+    },
+    "buff_common_mainattri_up_potion_1": {
+      "value": "+{value:0}",
+      "duration": "{duration:0} s"
+    },
+    "buff_common_atk_buff_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} s"
+    },
+    "buff_common_atk_buff_potion_2": {
+      "value": "+{value:0}",
+      "duration": "{duration:0} s"
+    },
+    "buff_common_ctr_buff_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} s"
+    },
+    "buff_common_cdr_buff_potion_1": {
+      "value": "x{value:0.###}",
+      "duration": "{duration:0} s"
+    },
+    "buff_common_usprt_buff_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} s"
+    },
+    "buff_common_healrt_buff_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} s"
+    },
+    "buff_common_healrt_buff_potion_2": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} s"
+    },
+    "buff_common_mushroom_buff_potion_1": {
+      "duration": "{duration:0} s"
+    }
+  },
+  "tacticalTitle": {
+    "condType": "Jenis Syarat",
+    "castTime": "Masa Penggunaan",
+    "castCount": "Bilangan Penggunaan",
+    "castToMainCount": "Penggunaan pada Operator Utama",
+    "castToMainCountShort": "Penggunaan pada Operator Utama",
+    "cooldown": "Masa Bertenang",
+    "recoverTime": "Masa Pemulihan",
+    "recoverUpperCount": "Bilangan Item Dipulihkan"
+  },
+  "tacticalValues": {
+    "castTime": "{value:0.##} s",
+    "castCount": "{value:0}",
+    "castToMainCount": "{value:0}",
+    "cooldown": "{value:0.##} s",
+    "recoverTime": "{value:0.##} s",
+    "recoverUpperCount": "{value:0}"
+  },
+  "tacticalZero": {
+    "castCount": "Tanpa had",
+    "castToMainCount": "Tanpa had",
+    "cooldown": "Tiada",
+    "recoverTime": "Tiada",
+    "recoverUpperCount": "0"
+  },
+  "tacticalCondType": {
+    "null": "Tiada",
+    "char_hp": "Peratusan HP Maks.",
+    "char_down": "Kematian Operator",
+    "arts_reaction": "Reaksi Arts pada Operator",
+    "ult_energy": "Peratusan Tenaga Ult. Maks.",
+    "damage": "DMG Diterima berbanding HP Maks."
+  },
+  "tacticalCondParam": {
+    "char_hp": {
+      "param1": "{param1:0.##%}",
+      "param2": {
+        "lt": "Kurang daripada"
+      }
+    },
+    "ult_energy": {
+      "param1": "{param1:0.##%}",
+      "param2": {
+        "lt": "Kurang daripada"
+      }
+    },
+    "damage": {
+      "param1": {
+        "any": "Sebarang"
+      },
+      "param2": "{param2:0.##%}"
+    }
+  },
+  "tacticalCondParamTitle": {
+    "char_hp": {
+      "param1": "% daripada HP Maks.",
+      "param2": "Parameter Syarat"
+    },
+    "ult_energy": {
+      "param1": "% daripada Tenaga Ult. Maks.",
+      "param2": "Parameter Syarat"
+    },
+    "damage": {
+      "param1": "Jenis Kerosakan",
+      "param2": "% daripada HP Maks."
+    }
+  },
+  "usableTitle": {
+    "targetType": "Jenis Sasaran"
+  },
+  "usableTargetTypes": {
+    "user": "Pengguna",
+    "team": "Pasukan"
   }
 }

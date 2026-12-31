@@ -166,7 +166,22 @@
     "openXSource": "المنشور الرسمي",
     "detailsXSource": "عرض المنشور على x.com",
     "openWebEvent": "حدث الويب",
-    "detailsWebEvent": "الانتقال إلى صفحة الحدث"
+    "detailsWebEvent": "الانتقال إلى صفحة الحدث",
+    "food": {
+      "tabs": {
+        "overview": "نظرة عامة",
+        "comparison": "مقارنة"
+      },
+      "tactical": "تكتيكي",
+      "recipe": "وصفة",
+      "openRecipe": "فتح الوصفة",
+      "table": {
+        "name": "الاسم",
+        "hasBuff": "له تأثير",
+        "y": "نعم",
+        "n": "لا"
+      }
+    }
   },
   "import": {
     "title": "استيراد سجلات البحث عن المواهب",
@@ -486,7 +501,10 @@
       "gatherable": "الموارد القابلة للجمع",
       "product": "منتجات AIC",
       "usable": "عناصر قابلة للاستخدام",
-      "facility": "الإنتاج"
+      "facility": "الإنتاج",
+      "device": "جهاز شخصي",
+      "nurturance": "مواد نادرة",
+      "other": "أخرى"
     },
     "localeName": {
       "a-z": "A - Z",
@@ -503,7 +521,144 @@
     "localeNameTitle": "الاسم",
     "targetType": "نوع الهدف",
     "equipCondTitle": "نوع الشرط",
-    "buffTitle": "تأثير"
+    "buffTitle": "تأثير",
+    "itemSubGroups": {
+      "facility_battle": "قتال",
+      "facility_crafter": "إنتاج",
+      "facility_miner": "آلة تعدين",
+      "facility_other": "أخرى",
+      "facility_powerStation": "محطة طاقة",
+      "facility_pump": "مضخة",
+      "facility_soil": "تربة زراعية",
+      "gatherable_drop": "غنيمة",
+      "gatherable_muck": "سماد",
+      "gatherable_plant": "حشرة",
+      "nature_flowerPlant": "زهرة",
+      "nature_grassPlant": "عشب",
+      "nature_liquid": "سائل",
+      "nature_ore": "خام",
+      "nature_soilPlant": "نبات زراعي",
+      "nature_wood": "خشب",
+      "product_activityXiranite": "زيرانايت تجريبي",
+      "product_amethyst": "جمشت",
+      "product_battery": "بطارية",
+      "product_carbon": "كربون",
+      "product_component": "مكوّن",
+      "product_copper": "كوبريوم",
+      "product_fullBottle": "زجاجة ممتلئة",
+      "product_iron": "فيريوم",
+      "product_liquid": "سائل",
+      "product_muck": "سماد",
+      "product_originium": "أوريجينيوم",
+      "product_powder": "مسحوق",
+      "product_xiranite": "زيرانايت",
+      "usable_bomb": "قنبلة",
+      "usable_bottledProdFood": "طعام",
+      "usable_other": "أخرى",
+      "usable_powder": "مسحوق"
+    },
+    "itemTypesTitle": "نوع العنصر",
+    "itemMaterialsTitle": "مادة",
+    "eventsTitle": "الفعاليات",
+    "events": {
+      "nonEvent": "غير مرتبط بحدث"
+    },
+    "itemTypes": {
+      "ore": "خام",
+      "liquid": "سائل",
+      "plant": "نبات",
+      "plant_seed": "بذرة",
+      "plant_special": "نبات خاص",
+      "wood": "خشب",
+      "ingot": "سبيكة",
+      "powder": "مسحوق",
+      "compressed_powder": "مسحوق مضغوط",
+      "part": "قطعة",
+      "component": "مكوّن",
+      "battery": "بطارية",
+      "bottle": "زجاجة",
+      "hulu": "قرعة",
+      "tool": "أداة",
+      "muck": "سماد",
+      "full_bottle": "زجاجة ممتلئة",
+      "bomb": "قنبلة",
+      "hp_recovery": "استعادة HP",
+      "food": "طعام",
+      "special_food": "طعام خاص",
+      "insect": "حشرة",
+      "drop": "غنيمة",
+      "miner": "آلة تعدين",
+      "pump": "مضخة",
+      "crafter": "إنتاج",
+      "power": "طاقة",
+      "soil": "تربة زراعية",
+      "battle": "قتال",
+      "other": "أخرى",
+      "spcstone": "معدن",
+      "mushroom": "فطر",
+      "crylplant": "نبات بلوري",
+      "gas": "غاز",
+      "jar": "حاوية",
+      "balloon_recycle": "منقذ جوي",
+      "xiranite_radar": "ماسح ضوئي",
+      "xiranite_nexus": "نيكسوس",
+      "full_gas_jar": "حاوية ممتلئة",
+      "gas_miner": "مستخرج الغاز",
+      "sanity": "عقلانية",
+      "arrow_chip": "شريحة",
+      "lung_box": "صدفة لونغ الممتلئ",
+      "lung": "لونغ الممتلئ",
+      "vaporizer": "موزع الغاز",
+      "byproduct": "منتج ثانوي",
+      "milk": "حليب",
+      "ingredient": "مكوّن",
+      "fodder": "علف",
+      "drink": "مشروب"
+    },
+    "itemMaterials": {
+      "water": "ماء",
+      "acid": "حمض",
+      "sewage": "مياه صرف",
+      "originium": "أوريجينيوم",
+      "amethyst": "جمشت",
+      "iron": "فيريوم",
+      "originium_enr": "قشرة أوريجو",
+      "amethyst_enr": "كريستون",
+      "iron_enr": "فولاذ",
+      "carbon": "كربون",
+      "carbon_enr": "كربون مستقر",
+      "xiranite": "زيرانايت",
+      "xiranite_enr": "زيرانايت ثقيل",
+      "copper": "كوبريوم",
+      "copper_enr": "هيتونايت",
+      "plant_flower_1": "زهرة الحنطة",
+      "plant_flower_2": "سيتروم",
+      "plant_flower_3": "ورق الرمل",
+      "plant_grass_1": "جينكاو",
+      "plant_grass_2": "ياجن",
+      "plant_flower_spc_1": "زهرة النار",
+      "plant_flower_spc_2": "أومبرالين",
+      "plant_grass_spc_1": "جينكاو منفوش",
+      "plant_grass_spc_2": "ياجن شائك",
+      "plant_bbflower_1": "أكيتين",
+      "plant_sp_1": "جاودار القصب",
+      "plant_sp_2": "فلفل لاذع",
+      "plant_sp_3": "جينسنغ اليشم الأحمر",
+      "plant_sp_4": "أرز العنبر",
+      "nonMaterial": "بدون مادة",
+      "inert": "إنيرجين",
+      "copper_xiranite": "بروتو كوبريوم",
+      "copper_poly": "بروتو زيران-كوبريوم",
+      "bean_1": "بازلاء كروية",
+      "potato_1": "درنة مسطحة",
+      "cabbage_1": "ملفوف",
+      "canolaflower_1": "بذور زيتية",
+      "mushroom_1": "فطر شهي",
+      "strawberry_1": "توت حامض",
+      "sugarcane_1": "قصب مقرمش",
+      "tomato_1": "توت الطماطم",
+      "whitegourd_1": "بطيخ أبيض"
+    }
   },
   "menu": {
     "about": "حول",
@@ -569,7 +724,8 @@
     "none": "بدون جوهر",
     "essence": "جوهر",
     "addEssence": "إضافة جوهر",
-    "usefulnessTooltip": "عدد العناصر من هذا النوع التي يعتبر هذا العتاد خيارًا جيدًا لها"
+    "usefulnessTooltip": "عدد العناصر من هذا النوع التي يعتبر هذا العتاد خيارًا جيدًا لها",
+    "effects": "التأثيرات"
   },
   "bioValues": {
     "Unknown": "غير معروف"
@@ -870,7 +1026,8 @@
       "availableFormulas": "الوصفات المتاحة",
       "availableFunctions": "الوظائف المتاحة",
       "resourceCollection": "الموارد القابلة للجمع",
-      "currentFormulas": "الوصفات الحالية"
+      "currentFormulas": "الوصفات الحالية",
+      "environment": "البيئة"
     },
     "craftSource": {
       "hub": "نواة الأتمتة",
@@ -1145,5 +1302,352 @@
     "plan": "خطة",
     "commonTeams": "الفرق الشائعة",
     "noTeams": "لم يتم العثور على فرق لهذه المرحلة"
+  },
+  "buffNames": {
+    "buff_common_heal_potion_1": "استعادة HP",
+    "buff_common_heal_potion_2": "استعادة HP% + HP",
+    "buff_common_heal_moss_1": "استعادة HP/ث",
+    "buff_common_heal_moss_2": "استعادة (HP% + HP)/ث",
+    "buff_custom_revive_1": "إنعاش",
+    "buff_common_ultsp_potion_1": "استعادة الطاقة القصوى",
+    "buff_common_def_buff_potion_1": "زيادة الدفاع%",
+    "buff_common_def_buff_potion_2": "زيادة الدفاع",
+    "buff_common_def_buff_potion_3": "تقليل الدفاع%",
+    "buff_common_resis_up_potion_1": "مقاومة الضرر",
+    "buff_common_dmg_up_potion_1": "زيادة الضرر",
+    "buff_common_phydmg_up_potion_1": "زيادة الضرر الجسدي",
+    "buff_common_mainattri_up_potion_1": "زيادة جميع الخصائص",
+    "buff_common_atk_buff_potion_1": "زيادة الهجوم%",
+    "buff_common_atk_buff_potion_2": "زيادة الهجوم",
+    "buff_common_ctr_buff_potion_1": "زيادة معدل الضربة الحرجة",
+    "buff_common_cdr_buff_potion_1": "تقليل تهدئة مهارة الكومبو",
+    "buff_common_usprt_buff_potion_1": "زيادة كفاءة شحن الطاقة القصوى",
+    "buff_common_healrt_buff_potion_1": "زيادة العلاج الصادر",
+    "buff_common_healrt_buff_potion_2": "زيادة العلاج المستلم",
+    "buff_common_dispel_potion": "إزالة إصابات وتفاعلات الفنون",
+    "buff_common_mushroom_buff_potion_1": "تعزيز عشوائي"
+  },
+  "buffs": {
+    "buff_common_heal_potion_1": {
+      "value": "استعادة فورية لـ HP"
+    },
+    "buff_common_heal_potion_2": {
+      "value": "استعادة فورية لـ HP",
+      "value2": "استعادة فورية لـ HP%"
+    },
+    "buff_common_heal_moss_1": {
+      "triggerheal": "استعادة HP/ث",
+      "duration": "المدة"
+    },
+    "buff_common_heal_moss_2": {
+      "triggerheal": "استعادة HP/ث",
+      "triggerheal2": "استعادة HP%/ث",
+      "duration": "المدة"
+    },
+    "buff_custom_revive_1": {
+      "value": "استعادة فورية لـ HP%"
+    },
+    "buff_common_ultsp_potion_1": {
+      "value": "استعادة فورية للطاقة القصوى"
+    },
+    "buff_common_def_buff_potion_1": {
+      "value": "الدفاع%",
+      "duration": "المدة"
+    },
+    "buff_common_def_buff_potion_2": {
+      "value": "الدفاع",
+      "duration": "المدة"
+    },
+    "buff_common_def_buff_potion_3": {
+      "value": "الدفاع%",
+      "duration": "المدة"
+    },
+    "buff_common_resis_up_potion_1": {
+      "value": "مضاعف الضرر الوارد",
+      "duration": "المدة"
+    },
+    "buff_common_dmg_up_potion_1": {
+      "value": "كل الضرر الناتج",
+      "duration": "المدة"
+    },
+    "buff_common_phydmg_up_potion_1": {
+      "value": "الضرر الجسدي الناتج",
+      "duration": "المدة"
+    },
+    "buff_common_mainattri_up_potion_1": {
+      "value": "جميع الخصائص",
+      "duration": "المدة"
+    },
+    "buff_common_atk_buff_potion_1": {
+      "value": "الهجوم%",
+      "duration": "المدة"
+    },
+    "buff_common_atk_buff_potion_2": {
+      "value": "الهجوم",
+      "duration": "المدة"
+    },
+    "buff_common_ctr_buff_potion_1": {
+      "value": "معدل الضربة الحرجة",
+      "duration": "المدة"
+    },
+    "buff_common_cdr_buff_potion_1": {
+      "value": "مضاعف تهدئة مهارة الكومبو",
+      "duration": "المدة"
+    },
+    "buff_common_usprt_buff_potion_1": {
+      "value": "كفاءة شحن الطاقة القصوى",
+      "duration": "المدة"
+    },
+    "buff_common_healrt_buff_potion_1": {
+      "value": "العلاج الصادر",
+      "duration": "المدة"
+    },
+    "buff_common_healrt_buff_potion_2": {
+      "value": "العلاج المستلم",
+      "duration": "المدة"
+    },
+    "buff_common_mushroom_buff_potion_1": {
+      "duration": "المدة"
+    }
+  },
+  "buffsShort": {
+    "buff_common_heal_potion_1": {
+      "value": "استعادة فورية HP"
+    },
+    "buff_common_heal_potion_2": {
+      "value": "استعادة فورية HP",
+      "value2": "استعادة فورية HP%"
+    },
+    "buff_common_heal_moss_1": {
+      "triggerheal": "استعادة HP/ث",
+      "duration": "المدة"
+    },
+    "buff_common_heal_moss_2": {
+      "triggerheal": "استعادة HP/ث",
+      "triggerheal2": "استعادة HP%/ث",
+      "duration": "المدة"
+    },
+    "buff_custom_revive_1": {
+      "value": "استعادة فورية HP%"
+    },
+    "buff_common_ultsp_potion_1": {
+      "value": "استعادة فورية للطاقة"
+    },
+    "buff_common_def_buff_potion_1": {
+      "value": "الدفاع%",
+      "duration": "المدة"
+    },
+    "buff_common_def_buff_potion_2": {
+      "value": "الدفاع",
+      "duration": "المدة"
+    },
+    "buff_common_def_buff_potion_3": {
+      "value": "الدفاع%",
+      "duration": "المدة"
+    },
+    "buff_common_resis_up_potion_1": {
+      "value": "مضاعف الضرر الوارد",
+      "duration": "المدة"
+    },
+    "buff_common_dmg_up_potion_1": {
+      "value": "كل الضرر الناتج",
+      "duration": "المدة"
+    },
+    "buff_common_phydmg_up_potion_1": {
+      "value": "الضرر الجسدي الناتج",
+      "duration": "المدة"
+    },
+    "buff_common_mainattri_up_potion_1": {
+      "value": "جميع الخصائص",
+      "duration": "المدة"
+    },
+    "buff_common_atk_buff_potion_1": {
+      "value": "الهجوم%",
+      "duration": "المدة"
+    },
+    "buff_common_atk_buff_potion_2": {
+      "value": "الهجوم",
+      "duration": "المدة"
+    },
+    "buff_common_ctr_buff_potion_1": {
+      "value": "معدل الضربة الحرجة",
+      "duration": "المدة"
+    },
+    "buff_common_cdr_buff_potion_1": {
+      "value": "مضاعف تهدئة الكومبو",
+      "duration": "المدة"
+    },
+    "buff_common_usprt_buff_potion_1": {
+      "value": "كفاءة الطاقة القصوى",
+      "duration": "المدة"
+    },
+    "buff_common_healrt_buff_potion_1": {
+      "value": "العلاج الصادر",
+      "duration": "المدة"
+    },
+    "buff_common_healrt_buff_potion_2": {
+      "value": "العلاج المستلم",
+      "duration": "المدة"
+    },
+    "buff_common_mushroom_buff_potion_1": {
+      "duration": "المدة"
+    }
+  },
+  "buffValues": {
+    "buff_common_heal_potion_1": {
+      "value": "{value:0}"
+    },
+    "buff_common_heal_potion_2": {
+      "value": "{value:0}",
+      "value2": "{value2:0.##%}"
+    },
+    "buff_common_heal_moss_1": {
+      "triggerheal": "{triggerheal:0}",
+      "duration": "{duration:0} ث"
+    },
+    "buff_common_heal_moss_2": {
+      "triggerheal": "{triggerheal:0}",
+      "triggerheal2": "{triggerheal2:0.##%}",
+      "duration": "{duration:0} ث"
+    },
+    "buff_custom_revive_1": {
+      "value": "{value:0.##%}"
+    },
+    "buff_common_ultsp_potion_1": {
+      "value": "{value:0.##%}"
+    },
+    "buff_common_def_buff_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} ث"
+    },
+    "buff_common_def_buff_potion_2": {
+      "value": "+{value:0}",
+      "duration": "{duration:0} ث"
+    },
+    "buff_common_def_buff_potion_3": {
+      "value": "{value:0.##%}",
+      "duration": "{duration:0} ث"
+    },
+    "buff_common_resis_up_potion_1": {
+      "value": "x{value:0.###}",
+      "duration": "{duration:0} ث"
+    },
+    "buff_common_dmg_up_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} ث"
+    },
+    "buff_common_phydmg_up_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} ث"
+    },
+    "buff_common_mainattri_up_potion_1": {
+      "value": "+{value:0}",
+      "duration": "{duration:0} ث"
+    },
+    "buff_common_atk_buff_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} ث"
+    },
+    "buff_common_atk_buff_potion_2": {
+      "value": "+{value:0}",
+      "duration": "{duration:0} ث"
+    },
+    "buff_common_ctr_buff_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} ث"
+    },
+    "buff_common_cdr_buff_potion_1": {
+      "value": "x{value:0.###}",
+      "duration": "{duration:0} ث"
+    },
+    "buff_common_usprt_buff_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} ث"
+    },
+    "buff_common_healrt_buff_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} ث"
+    },
+    "buff_common_healrt_buff_potion_2": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} ث"
+    },
+    "buff_common_mushroom_buff_potion_1": {
+      "duration": "{duration:0} ث"
+    }
+  },
+  "tacticalTitle": {
+    "condType": "نوع الشرط",
+    "castTime": "وقت الاستخدام",
+    "castCount": "عدد الاستخدامات",
+    "castToMainCount": "عدد الاستخدامات على العميل الرئيسي",
+    "castToMainCountShort": "عدد الاستخدامات على العميل الرئيسي",
+    "cooldown": "فترة التهدئة",
+    "recoverTime": "وقت الاستعادة",
+    "recoverUpperCount": "عدد العناصر المستعادة"
+  },
+  "tacticalValues": {
+    "castTime": "{value:0.##} ث",
+    "castCount": "{value:0}",
+    "castToMainCount": "{value:0}",
+    "cooldown": "{value:0.##} ث",
+    "recoverTime": "{value:0.##} ث",
+    "recoverUpperCount": "{value:0}"
+  },
+  "tacticalZero": {
+    "castCount": "غير محدود",
+    "castToMainCount": "غير محدود",
+    "cooldown": "لا يوجد",
+    "recoverTime": "لا يوجد",
+    "recoverUpperCount": "0"
+  },
+  "tacticalCondType": {
+    "null": "لا يوجد",
+    "char_hp": "نسبة الحد الأقصى لـ HP",
+    "char_down": "سقوط العميل",
+    "arts_reaction": "تفاعل فنون على العميل",
+    "ult_energy": "نسبة الحد الأقصى للطاقة القصوى",
+    "damage": "الضرر المتلقى من الحد الأقصى لـ HP"
+  },
+  "tacticalCondParam": {
+    "char_hp": {
+      "param1": "{param1:0.##%}",
+      "param2": {
+        "lt": "أقل من"
+      }
+    },
+    "ult_energy": {
+      "param1": "{param1:0.##%}",
+      "param2": {
+        "lt": "أقل من"
+      }
+    },
+    "damage": {
+      "param1": {
+        "any": "أي"
+      },
+      "param2": "{param2:0.##%}"
+    }
+  },
+  "tacticalCondParamTitle": {
+    "char_hp": {
+      "param1": "% من الحد الأقصى لـ HP",
+      "param2": "معامل الشرط"
+    },
+    "ult_energy": {
+      "param1": "% من الحد الأقصى للطاقة القصوى",
+      "param2": "معامل الشرط"
+    },
+    "damage": {
+      "param1": "نوع الضرر",
+      "param2": "% من الحد الأقصى لـ HP"
+    }
+  },
+  "usableTitle": {
+    "targetType": "نوع الهدف"
+  },
+  "usableTargetTypes": {
+    "user": "المستخدم",
+    "team": "الفريق"
   }
 }

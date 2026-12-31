@@ -203,9 +203,18 @@
     "detailsWebEvent": "前往活動頁面",
     "food": {
       "tabs": {
-        "overview": "總覽"
+        "overview": "總覽",
+        "comparison": "對比"
       },
-      "tactical": "戰術物品"
+      "tactical": "戰術物品",
+      "recipe": "配方",
+      "openRecipe": "開啟配方",
+      "table": {
+        "name": "名稱",
+        "hasBuff": "有效果",
+        "y": "是",
+        "n": "否"
+      }
     }
   },
   "bannerTypes": {
@@ -745,7 +754,8 @@
       "usable": "可用道具",
       "facility": "生產工具",
       "device": "隨身裝置",
-      "nurturance": "珍貴材料"
+      "nurturance": "珍貴材料",
+      "other": "其他"
     },
     "itemSubGroups": {
       "facility_battle": "戰鬥",
@@ -799,7 +809,109 @@
     "equipCondTitle": "條件類型",
     "buffTitle": "效果",
     "usageEffect": "使用效果",
-    "usable": "可使用"
+    "usable": "可使用",
+    "itemTypesTitle": "物品類型",
+    "itemMaterialsTitle": "材料",
+    "eventsTitle": "活動",
+    "events": {
+      "nonEvent": "非活動"
+    },
+    "itemTypes": {
+      "ore": "礦物",
+      "liquid": "液體",
+      "plant": "種植",
+      "plant_seed": "採種",
+      "plant_special": "稀有植物",
+      "wood": "原木",
+      "ingot": "金屬塊",
+      "powder": "粉末",
+      "compressed_powder": "緻密粉末",
+      "part": "零件",
+      "component": "元件",
+      "battery": "電池",
+      "bottle": "瓶子",
+      "hulu": "葫蘆",
+      "tool": "工具",
+      "muck": "肥料",
+      "full_bottle": "裝滿的瓶子",
+      "bomb": "爆炸物",
+      "hp_recovery": "生命值恢復",
+      "food": "食物",
+      "special_food": "特製食物",
+      "insect": "昆蟲",
+      "drop": "掉落物",
+      "miner": "採礦機",
+      "pump": "水泵",
+      "crafter": "生產",
+      "power": "電力供應",
+      "soil": "種植田",
+      "battle": "戰鬥",
+      "other": "其他",
+      "spcstone": "礦物",
+      "mushroom": "蘑菇",
+      "crylplant": "晶體植物",
+      "gas": "氣體",
+      "jar": "容器",
+      "balloon_recycle": "浮空回收裝置",
+      "xiranite_radar": "掃描儀",
+      "xiranite_nexus": "樞壤儀",
+      "full_gas_jar": "裝滿的容器",
+      "gas_miner": "氣體收集泵",
+      "sanity": "理智",
+      "arrow_chip": "晶片",
+      "lung_box": "龍泡泡殼",
+      "lung": "龍泡泡",
+      "vaporizer": "氣體擴散器",
+      "byproduct": "副產物",
+      "milk": "獸奶",
+      "ingredient": "食材",
+      "fodder": "飼料",
+      "drink": "飲品"
+    },
+    "itemMaterials": {
+      "water": "水",
+      "acid": "酸液",
+      "sewage": "汙水",
+      "originium": "源石",
+      "amethyst": "紫晶",
+      "iron": "藍鐵塊",
+      "originium_enr": "晶體外殼",
+      "amethyst_enr": "高晶",
+      "iron_enr": "鋼塊",
+      "carbon": "碳塊",
+      "carbon_enr": "穩定碳塊",
+      "xiranite": "息壤",
+      "xiranite_enr": "重息壤",
+      "copper": "赤銅塊",
+      "copper_enr": "赫銅塊",
+      "plant_flower_1": "蕎花",
+      "plant_flower_2": "柑實",
+      "plant_flower_3": "砂葉",
+      "plant_grass_1": "錦草",
+      "plant_grass_2": "芽針",
+      "plant_flower_spc_1": "映火蕎花",
+      "plant_flower_spc_2": "黯銀柑實",
+      "plant_grass_spc_1": "蓬茸錦草",
+      "plant_grass_spc_2": "荊刺芽針",
+      "plant_bbflower_1": "酮化灌木",
+      "plant_sp_1": "灰蘆麥",
+      "plant_sp_2": "苦葉椒",
+      "plant_sp_3": "瓊葉蔘",
+      "plant_sp_4": "金石稻",
+      "nonMaterial": "無材料",
+      "inert": "惰氣",
+      "copper_xiranite": "源質赤銅",
+      "copper_poly": "實驗息壤銅錠",
+      "bean_1": "球豆",
+      "potato_1": "平薯",
+      "cabbage_1": "青菜",
+      "canolaflower_1": "油菜花",
+      "mushroom_1": "多味菇",
+      "strawberry_1": "青葉莓",
+      "sugarcane_1": "脆蔗",
+      "tomato_1": "茄果",
+      "whitegourd_1": "白瓜"
+    }
   },
   "menu": {
     "about": "關於",
@@ -885,7 +997,8 @@
     "goToEssences": "前往基質",
     "essenceLocations": "基質位置",
     "recommendedOperators": "推薦幹員",
-    "costValue2": "技力消耗"
+    "costValue2": "技力消耗",
+    "effects": "效果"
   },
   "bioValues": {
     "Unknown": "未知"
@@ -3720,7 +3833,8 @@
       "availableFormulas": "可用配方",
       "availableFunctions": "可用功能",
       "resourceCollection": "可採集資源",
-      "currentFormulas": "當前配方"
+      "currentFormulas": "當前配方",
+      "environment": "環境"
     },
     "craftSource": {
       "hub": "協議核心",
@@ -4425,7 +4539,12 @@
     "selectCount": "請選擇：{count}"
   },
   "tacticalCondType": {
-    "null": "無環境"
+    "null": "無環境",
+    "char_hp": "最大生命值百分比",
+    "char_down": "幹員陣亡",
+    "arts_reaction": "幹員觸發法術異常",
+    "ult_energy": "最大終結技能量百分比",
+    "damage": "受到傷害占最大生命值"
   },
   "advancedSearch": "進階搜尋",
   "loadMore": "載入更多",
@@ -4441,5 +4560,344 @@
     "domainshop_channel_map02_1": "景玉谷調度員",
     "domainshop_channel_map02_2": "首墩調度員",
     "domainshop_channel_map02_3": "應龍關調度員"
+  },
+  "buffNames": {
+    "buff_common_heal_potion_1": "生命值恢復",
+    "buff_common_heal_potion_2": "生命值% + 生命值恢復",
+    "buff_common_heal_moss_1": "每秒生命值恢復",
+    "buff_common_heal_moss_2": "每秒(生命值% + 生命值)恢復",
+    "buff_custom_revive_1": "復甦",
+    "buff_common_ultsp_potion_1": "終結技能量恢復",
+    "buff_common_def_buff_potion_1": "防禦力%提升",
+    "buff_common_def_buff_potion_2": "防禦力提升",
+    "buff_common_def_buff_potion_3": "防禦力%降低",
+    "buff_common_resis_up_potion_1": "傷害減免",
+    "buff_common_dmg_up_potion_1": "傷害提升",
+    "buff_common_phydmg_up_potion_1": "物理傷害提升",
+    "buff_common_mainattri_up_potion_1": "全屬性提升",
+    "buff_common_atk_buff_potion_1": "攻擊力%提升",
+    "buff_common_atk_buff_potion_2": "攻擊力提升",
+    "buff_common_ctr_buff_potion_1": "暴擊率提升",
+    "buff_common_cdr_buff_potion_1": "連攜技冷卻縮減",
+    "buff_common_usprt_buff_potion_1": "終結技充能效率提升",
+    "buff_common_healrt_buff_potion_1": "治療效果提升",
+    "buff_common_healrt_buff_potion_2": "受治療效果提升",
+    "buff_common_dispel_potion": "解除法術附著與異常",
+    "buff_common_mushroom_buff_potion_1": "隨機增益"
+  },
+  "buffs": {
+    "buff_common_heal_potion_1": {
+      "value": "立即恢復生命值"
+    },
+    "buff_common_heal_potion_2": {
+      "value": "立即恢復生命值",
+      "value2": "立即恢復生命值%"
+    },
+    "buff_common_heal_moss_1": {
+      "triggerheal": "每秒恢復生命值",
+      "duration": "持續時間"
+    },
+    "buff_common_heal_moss_2": {
+      "triggerheal": "每秒恢復生命值",
+      "triggerheal2": "每秒恢復生命值%",
+      "duration": "持續時間"
+    },
+    "buff_custom_revive_1": {
+      "value": "立即恢復生命值%"
+    },
+    "buff_common_ultsp_potion_1": {
+      "value": "立即恢復終結技能量"
+    },
+    "buff_common_def_buff_potion_1": {
+      "value": "防禦力%",
+      "duration": "持續時間"
+    },
+    "buff_common_def_buff_potion_2": {
+      "value": "防禦力",
+      "duration": "持續時間"
+    },
+    "buff_common_def_buff_potion_3": {
+      "value": "防禦力%",
+      "duration": "持續時間"
+    },
+    "buff_common_resis_up_potion_1": {
+      "value": "受到傷害倍率",
+      "duration": "持續時間"
+    },
+    "buff_common_dmg_up_potion_1": {
+      "value": "造成傷害",
+      "duration": "持續時間"
+    },
+    "buff_common_phydmg_up_potion_1": {
+      "value": "造成物理傷害",
+      "duration": "持續時間"
+    },
+    "buff_common_mainattri_up_potion_1": {
+      "value": "全屬性",
+      "duration": "持續時間"
+    },
+    "buff_common_atk_buff_potion_1": {
+      "value": "攻擊力%",
+      "duration": "持續時間"
+    },
+    "buff_common_atk_buff_potion_2": {
+      "value": "攻擊力",
+      "duration": "持續時間"
+    },
+    "buff_common_ctr_buff_potion_1": {
+      "value": "暴擊率",
+      "duration": "持續時間"
+    },
+    "buff_common_cdr_buff_potion_1": {
+      "value": "連攜技冷卻倍率",
+      "duration": "持續時間"
+    },
+    "buff_common_usprt_buff_potion_1": {
+      "value": "終結技充能效率",
+      "duration": "持續時間"
+    },
+    "buff_common_healrt_buff_potion_1": {
+      "value": "治療效果",
+      "duration": "持續時間"
+    },
+    "buff_common_healrt_buff_potion_2": {
+      "value": "受治療效果",
+      "duration": "持續時間"
+    },
+    "buff_common_mushroom_buff_potion_1": {
+      "duration": "持續時間"
+    }
+  },
+  "buffsShort": {
+    "buff_common_heal_potion_1": {
+      "value": "立即恢復生命"
+    },
+    "buff_common_heal_potion_2": {
+      "value": "立即恢復生命",
+      "value2": "立即恢復生命%"
+    },
+    "buff_common_heal_moss_1": {
+      "triggerheal": "每秒恢復生命",
+      "duration": "持續時間"
+    },
+    "buff_common_heal_moss_2": {
+      "triggerheal": "每秒恢復生命",
+      "triggerheal2": "每秒恢復生命%",
+      "duration": "持續時間"
+    },
+    "buff_custom_revive_1": {
+      "value": "立即恢復生命%"
+    },
+    "buff_common_ultsp_potion_1": {
+      "value": "立即恢復終結技能量"
+    },
+    "buff_common_def_buff_potion_1": {
+      "value": "防禦力%",
+      "duration": "持續時間"
+    },
+    "buff_common_def_buff_potion_2": {
+      "value": "防禦力",
+      "duration": "持續時間"
+    },
+    "buff_common_def_buff_potion_3": {
+      "value": "防禦力%",
+      "duration": "持續時間"
+    },
+    "buff_common_resis_up_potion_1": {
+      "value": "受到傷害倍率",
+      "duration": "持續時間"
+    },
+    "buff_common_dmg_up_potion_1": {
+      "value": "造成傷害",
+      "duration": "持續時間"
+    },
+    "buff_common_phydmg_up_potion_1": {
+      "value": "造成物理傷害",
+      "duration": "持續時間"
+    },
+    "buff_common_mainattri_up_potion_1": {
+      "value": "全屬性",
+      "duration": "持續時間"
+    },
+    "buff_common_atk_buff_potion_1": {
+      "value": "攻擊力%",
+      "duration": "持續時間"
+    },
+    "buff_common_atk_buff_potion_2": {
+      "value": "攻擊力",
+      "duration": "持續時間"
+    },
+    "buff_common_ctr_buff_potion_1": {
+      "value": "暴擊率",
+      "duration": "持續時間"
+    },
+    "buff_common_cdr_buff_potion_1": {
+      "value": "連攜技冷卻倍率",
+      "duration": "持續時間"
+    },
+    "buff_common_usprt_buff_potion_1": {
+      "value": "終結技充能效率",
+      "duration": "持續時間"
+    },
+    "buff_common_healrt_buff_potion_1": {
+      "value": "治療效果",
+      "duration": "持續時間"
+    },
+    "buff_common_healrt_buff_potion_2": {
+      "value": "受治療效果",
+      "duration": "持續時間"
+    },
+    "buff_common_mushroom_buff_potion_1": {
+      "duration": "持續時間"
+    }
+  },
+  "buffValues": {
+    "buff_common_heal_potion_1": {
+      "value": "{value:0}"
+    },
+    "buff_common_heal_potion_2": {
+      "value": "{value:0}",
+      "value2": "{value2:0.##%}"
+    },
+    "buff_common_heal_moss_1": {
+      "triggerheal": "{triggerheal:0}",
+      "duration": "{duration:0} 秒"
+    },
+    "buff_common_heal_moss_2": {
+      "triggerheal": "{triggerheal:0}",
+      "triggerheal2": "{triggerheal2:0.##%}",
+      "duration": "{duration:0} 秒"
+    },
+    "buff_custom_revive_1": {
+      "value": "{value:0.##%}"
+    },
+    "buff_common_ultsp_potion_1": {
+      "value": "{value:0.##%}"
+    },
+    "buff_common_def_buff_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} 秒"
+    },
+    "buff_common_def_buff_potion_2": {
+      "value": "+{value:0}",
+      "duration": "{duration:0} 秒"
+    },
+    "buff_common_def_buff_potion_3": {
+      "value": "{value:0.##%}",
+      "duration": "{duration:0} 秒"
+    },
+    "buff_common_resis_up_potion_1": {
+      "value": "x{value:0.###}",
+      "duration": "{duration:0} 秒"
+    },
+    "buff_common_dmg_up_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} 秒"
+    },
+    "buff_common_phydmg_up_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} 秒"
+    },
+    "buff_common_mainattri_up_potion_1": {
+      "value": "+{value:0}",
+      "duration": "{duration:0} 秒"
+    },
+    "buff_common_atk_buff_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} 秒"
+    },
+    "buff_common_atk_buff_potion_2": {
+      "value": "+{value:0}",
+      "duration": "{duration:0} 秒"
+    },
+    "buff_common_ctr_buff_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} 秒"
+    },
+    "buff_common_cdr_buff_potion_1": {
+      "value": "x{value:0.###}",
+      "duration": "{duration:0} 秒"
+    },
+    "buff_common_usprt_buff_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} 秒"
+    },
+    "buff_common_healrt_buff_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} 秒"
+    },
+    "buff_common_healrt_buff_potion_2": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} 秒"
+    },
+    "buff_common_mushroom_buff_potion_1": {
+      "duration": "{duration:0} 秒"
+    }
+  },
+  "tacticalTitle": {
+    "condType": "條件類型",
+    "castTime": "使用時間",
+    "castCount": "使用次數",
+    "castToMainCount": "對主控幹員使用次數",
+    "castToMainCountShort": "對主控幹員使用次數",
+    "cooldown": "冷卻時間",
+    "recoverTime": "恢復時間",
+    "recoverUpperCount": "恢復物品數量"
+  },
+  "tacticalValues": {
+    "castTime": "{value:0.##} 秒",
+    "castCount": "{value:0}",
+    "castToMainCount": "{value:0}",
+    "cooldown": "{value:0.##} 秒",
+    "recoverTime": "{value:0.##} 秒",
+    "recoverUpperCount": "{value:0}"
+  },
+  "tacticalZero": {
+    "castCount": "無限制",
+    "castToMainCount": "無限制",
+    "cooldown": "無",
+    "recoverTime": "無",
+    "recoverUpperCount": "0"
+  },
+  "tacticalCondParam": {
+    "char_hp": {
+      "param1": "{param1:0.##%}",
+      "param2": {
+        "lt": "低於"
+      }
+    },
+    "ult_energy": {
+      "param1": "{param1:0.##%}",
+      "param2": {
+        "lt": "低於"
+      }
+    },
+    "damage": {
+      "param1": {
+        "any": "任意"
+      },
+      "param2": "{param2:0.##%}"
+    }
+  },
+  "tacticalCondParamTitle": {
+    "char_hp": {
+      "param1": "最大生命值%",
+      "param2": "條件參數"
+    },
+    "ult_energy": {
+      "param1": "最大終結技能量%",
+      "param2": "條件參數"
+    },
+    "damage": {
+      "param1": "傷害類型",
+      "param2": "最大生命值%"
+    }
+  },
+  "usableTitle": {
+    "targetType": "目標類型"
+  },
+  "usableTargetTypes": {
+    "user": "使用者",
+    "team": "全隊"
   }
 }

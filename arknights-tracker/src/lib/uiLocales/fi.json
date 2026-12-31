@@ -166,7 +166,22 @@
     "openXSource": "Virallinen julkaisu",
     "detailsXSource": "Katso julkaisu x.comissa",
     "openWebEvent": "Web-tapahtuma",
-    "detailsWebEvent": "Siirry tapahtumasivulle"
+    "detailsWebEvent": "Siirry tapahtumasivulle",
+    "food": {
+      "tabs": {
+        "overview": "Yleiskatsaus",
+        "comparison": "Vertailu"
+      },
+      "tactical": "Taktinen",
+      "recipe": "Resepti",
+      "openRecipe": "Avaa resepti",
+      "table": {
+        "name": "Nimi",
+        "hasBuff": "Vaikutus",
+        "y": "Kyllä",
+        "n": "Ei"
+      }
+    }
   },
   "import": {
     "title": "Tuo rekrytointihistoria",
@@ -486,7 +501,10 @@
       "gatherable": "Kerättävät",
       "product": "AIC-tuotteet",
       "usable": "Käytettävät esineet",
-      "facility": "Tuotanto"
+      "facility": "Tuotanto",
+      "device": "Henkilökohtainen laite",
+      "nurturance": "Harvinaiset materiaalit",
+      "other": "Muu"
     },
     "localeName": {
       "a-z": "A - Z",
@@ -503,7 +521,144 @@
     "localeNameTitle": "Nimi",
     "targetType": "Kohdetyyppi",
     "equipCondTitle": "Ehtotyyppi",
-    "buffTitle": "Vaikutus"
+    "buffTitle": "Vaikutus",
+    "itemSubGroups": {
+      "facility_battle": "Taistelu",
+      "facility_crafter": "Tuotanto",
+      "facility_miner": "Kaivoskone",
+      "facility_other": "Muu",
+      "facility_powerStation": "Voimalaitos",
+      "facility_pump": "Pumppu",
+      "facility_soil": "Viljelmä",
+      "gatherable_drop": "Pudotus",
+      "gatherable_muck": "Lannoite",
+      "gatherable_plant": "Hyönteinen",
+      "nature_flowerPlant": "Kukka",
+      "nature_grassPlant": "Ruoho",
+      "nature_liquid": "Neste",
+      "nature_ore": "Malmi",
+      "nature_soilPlant": "Viljelykasvi",
+      "nature_wood": "Puu",
+      "product_activityXiranite": "Kokeellinen xiraniitti",
+      "product_amethyst": "Ametisti",
+      "product_battery": "Akku",
+      "product_carbon": "Hiili",
+      "product_component": "Komponentti",
+      "product_copper": "Kuprium",
+      "product_fullBottle": "Täysi pullo",
+      "product_iron": "Ferrium",
+      "product_liquid": "Neste",
+      "product_muck": "Lannoite",
+      "product_originium": "Originium",
+      "product_powder": "Jauhe",
+      "product_xiranite": "Xiraniitti",
+      "usable_bomb": "Pommi",
+      "usable_bottledProdFood": "Ruoka",
+      "usable_other": "Muu",
+      "usable_powder": "Jauhe"
+    },
+    "itemTypesTitle": "Esineen tyyppi",
+    "itemMaterialsTitle": "Materiaali",
+    "eventsTitle": "Tapahtumat",
+    "events": {
+      "nonEvent": "Ei tapahtuma"
+    },
+    "itemTypes": {
+      "ore": "Malmi",
+      "liquid": "Neste",
+      "plant": "Kasvi",
+      "plant_seed": "Siemen",
+      "plant_special": "Erikoiskasvi",
+      "wood": "Puu",
+      "ingot": "Harkko",
+      "powder": "Jauhe",
+      "compressed_powder": "Puristettu jauhe",
+      "part": "Osa",
+      "component": "Komponentti",
+      "battery": "Akku",
+      "bottle": "Pullo",
+      "hulu": "Kurpitsa",
+      "tool": "Työkalu",
+      "muck": "Lannoite",
+      "full_bottle": "Täysi pullo",
+      "bomb": "Pommi",
+      "hp_recovery": "HP-palautus",
+      "food": "Ruoka",
+      "special_food": "Erikoisruoka",
+      "insect": "Hyönteinen",
+      "drop": "Pudotus",
+      "miner": "Kaivoskone",
+      "pump": "Pumppu",
+      "crafter": "Tuotanto",
+      "power": "Virta",
+      "soil": "Viljelmä",
+      "battle": "Taistelu",
+      "other": "Muu",
+      "spcstone": "Mineraali",
+      "mushroom": "Sieni",
+      "crylplant": "Kristallikasvi",
+      "gas": "Kaasu",
+      "jar": "Säiliö",
+      "balloon_recycle": "Ilmapelastaja",
+      "xiranite_radar": "Skanneri",
+      "xiranite_nexus": "Nexus",
+      "full_gas_jar": "Täysi säiliö",
+      "gas_miner": "Kaasunerotin",
+      "sanity": "Järki",
+      "arrow_chip": "Siru",
+      "lung_box": "Chubby Lung -kuori",
+      "lung": "Chubby Lung",
+      "vaporizer": "Kaasunlevitin",
+      "byproduct": "Sivutuote",
+      "milk": "Maito",
+      "ingredient": "Ainesosa",
+      "fodder": "Rehu",
+      "drink": "Juoma"
+    },
+    "itemMaterials": {
+      "water": "Vesi",
+      "acid": "Happo",
+      "sewage": "Jätevesi",
+      "originium": "Originium",
+      "amethyst": "Ametisti",
+      "iron": "Ferrium",
+      "originium_enr": "Origocrust",
+      "amethyst_enr": "Cryston",
+      "iron_enr": "Teräs",
+      "carbon": "Hiili",
+      "carbon_enr": "Stabiloitu hiili",
+      "xiranite": "Xiraniitti",
+      "xiranite_enr": "Raskas xiraniitti",
+      "copper": "Kuprium",
+      "copper_enr": "Hetoniitti",
+      "plant_flower_1": "Tattarikukka",
+      "plant_flower_2": "Sitromi",
+      "plant_flower_3": "Hiekkalehti",
+      "plant_grass_1": "Jincao",
+      "plant_grass_2": "Yazhen",
+      "plant_flower_spc_1": "Tulitattari",
+      "plant_flower_spc_2": "Umbraliini",
+      "plant_grass_spc_1": "Pörröinen jincao",
+      "plant_grass_spc_2": "Piikikäs yazhen",
+      "plant_bbflower_1": "Aketiini",
+      "plant_sp_1": "Ruokoruis",
+      "plant_sp_2": "Kirpeäpippuri",
+      "plant_sp_3": "Punajadeginseng",
+      "plant_sp_4": "Meripihkariisi",
+      "nonMaterial": "Ei materiaalia",
+      "inert": "Inergeeni",
+      "copper_xiranite": "Proto-kuprium",
+      "copper_poly": "Proto Xiran-Cuprium",
+      "bean_1": "Palloherne",
+      "potato_1": "Litteämukula",
+      "cabbage_1": "Kaali",
+      "canolaflower_1": "Öljykukka",
+      "mushroom_1": "Herkkusieni",
+      "strawberry_1": "Hapanmarja",
+      "sugarcane_1": "Rapsaruoko",
+      "tomato_1": "Tomaattimarja",
+      "whitegourd_1": "Valkomeloni"
+    }
   },
   "menu": {
     "about": "Tietoja",
@@ -569,7 +724,8 @@
     "none": "Ilman esanssia",
     "essence": "Esanssi",
     "addEssence": "Lisää esanssi",
-    "usefulnessTooltip": "Tämän tyypin esineiden määrä, joille tämä varuste on hyvä valinta"
+    "usefulnessTooltip": "Tämän tyypin esineiden määrä, joille tämä varuste on hyvä valinta",
+    "effects": "Vaikutukset"
   },
   "bioValues": {
     "Unknown": "Tuntematon"
@@ -870,7 +1026,8 @@
       "availableFormulas": "Saatavilla olevat reseptit",
       "availableFunctions": "Saatavilla olevat toiminnot",
       "resourceCollection": "Kerättävät resurssit",
-      "currentFormulas": "Nykyiset reseptit"
+      "currentFormulas": "Nykyiset reseptit",
+      "environment": "Ympäristö"
     },
     "craftSource": {
       "hub": "Automaatioydin",
@@ -1145,5 +1302,352 @@
     "plan": "Suunnitelma",
     "commonTeams": "Suositut tiimit",
     "noTeams": "Tälle tasolle ei löytynyt tiimejä"
+  },
+  "buffNames": {
+    "buff_common_heal_potion_1": "HP-palautus",
+    "buff_common_heal_potion_2": "HP% + HP palautus",
+    "buff_common_heal_moss_1": "HP/s palautus",
+    "buff_common_heal_moss_2": "(HP% + HP)/s palautus",
+    "buff_custom_revive_1": "Elvytys",
+    "buff_common_ultsp_potion_1": "Ultimaattienergian palautus",
+    "buff_common_def_buff_potion_1": "DEF% nousu",
+    "buff_common_def_buff_potion_2": "DEF nousu",
+    "buff_common_def_buff_potion_3": "DEF% lasku",
+    "buff_common_resis_up_potion_1": "Vahingonvastustus",
+    "buff_common_dmg_up_potion_1": "Vahingon nousu",
+    "buff_common_phydmg_up_potion_1": "Fyysisen vahingon nousu",
+    "buff_common_mainattri_up_potion_1": "Kaikkien ominaisuuksien nousu",
+    "buff_common_atk_buff_potion_1": "ATK% nousu",
+    "buff_common_atk_buff_potion_2": "ATK nousu",
+    "buff_common_ctr_buff_potion_1": "Kriittisen todennäköisyyden nousu",
+    "buff_common_cdr_buff_potion_1": "Kombotaito-latausajan lyhennys",
+    "buff_common_usprt_buff_potion_1": "Ultimaatin lataustehokkuuden nousu",
+    "buff_common_healrt_buff_potion_1": "Annetun parannuksen nousu",
+    "buff_common_healrt_buff_potion_2": "Saadun parannuksen nousu",
+    "buff_common_dispel_potion": "Poista Arts-vaikutukset ja -reaktiot",
+    "buff_common_mushroom_buff_potion_1": "Satunnainen tehoste"
+  },
+  "buffs": {
+    "buff_common_heal_potion_1": {
+      "value": "Välitön HP-palautus"
+    },
+    "buff_common_heal_potion_2": {
+      "value": "Välitön HP-palautus",
+      "value2": "Välitön HP%-palautus"
+    },
+    "buff_common_heal_moss_1": {
+      "triggerheal": "HP:n palautus/s",
+      "duration": "Kesto"
+    },
+    "buff_common_heal_moss_2": {
+      "triggerheal": "HP:n palautus/s",
+      "triggerheal2": "HP%:n palautus/s",
+      "duration": "Kesto"
+    },
+    "buff_custom_revive_1": {
+      "value": "Välitön HP%-palautus"
+    },
+    "buff_common_ultsp_potion_1": {
+      "value": "Välitön ultimaattienergian palautus"
+    },
+    "buff_common_def_buff_potion_1": {
+      "value": "DEF%",
+      "duration": "Kesto"
+    },
+    "buff_common_def_buff_potion_2": {
+      "value": "DEF",
+      "duration": "Kesto"
+    },
+    "buff_common_def_buff_potion_3": {
+      "value": "DEF%",
+      "duration": "Kesto"
+    },
+    "buff_common_resis_up_potion_1": {
+      "value": "Saadun vahingon kerroin",
+      "duration": "Kesto"
+    },
+    "buff_common_dmg_up_potion_1": {
+      "value": "Kaikki aiheutettu vahinko",
+      "duration": "Kesto"
+    },
+    "buff_common_phydmg_up_potion_1": {
+      "value": "Aiheutettu fyysinen vahinko",
+      "duration": "Kesto"
+    },
+    "buff_common_mainattri_up_potion_1": {
+      "value": "Kaikki ominaisuudet",
+      "duration": "Kesto"
+    },
+    "buff_common_atk_buff_potion_1": {
+      "value": "ATK%",
+      "duration": "Kesto"
+    },
+    "buff_common_atk_buff_potion_2": {
+      "value": "ATK",
+      "duration": "Kesto"
+    },
+    "buff_common_ctr_buff_potion_1": {
+      "value": "Kriittinen todennäköisyys",
+      "duration": "Kesto"
+    },
+    "buff_common_cdr_buff_potion_1": {
+      "value": "Kombotaito-latausajan kerroin",
+      "duration": "Kesto"
+    },
+    "buff_common_usprt_buff_potion_1": {
+      "value": "Ultimaatin lataustehokkuus",
+      "duration": "Kesto"
+    },
+    "buff_common_healrt_buff_potion_1": {
+      "value": "Annettu parannus",
+      "duration": "Kesto"
+    },
+    "buff_common_healrt_buff_potion_2": {
+      "value": "Saatu parannus",
+      "duration": "Kesto"
+    },
+    "buff_common_mushroom_buff_potion_1": {
+      "duration": "Kesto"
+    }
+  },
+  "buffsShort": {
+    "buff_common_heal_potion_1": {
+      "value": "Väl. HP-palautus"
+    },
+    "buff_common_heal_potion_2": {
+      "value": "Väl. HP-palautus",
+      "value2": "Väl. HP%-palautus"
+    },
+    "buff_common_heal_moss_1": {
+      "triggerheal": "Palautus HP/s",
+      "duration": "Kesto"
+    },
+    "buff_common_heal_moss_2": {
+      "triggerheal": "Palautus HP/s",
+      "triggerheal2": "Palautus HP%/s",
+      "duration": "Kesto"
+    },
+    "buff_custom_revive_1": {
+      "value": "Väl. HP%-palautus"
+    },
+    "buff_common_ultsp_potion_1": {
+      "value": "Väl. ult.-energia"
+    },
+    "buff_common_def_buff_potion_1": {
+      "value": "DEF%",
+      "duration": "Kesto"
+    },
+    "buff_common_def_buff_potion_2": {
+      "value": "DEF",
+      "duration": "Kesto"
+    },
+    "buff_common_def_buff_potion_3": {
+      "value": "DEF%",
+      "duration": "Kesto"
+    },
+    "buff_common_resis_up_potion_1": {
+      "value": "Saadun vah. kerroin",
+      "duration": "Kesto"
+    },
+    "buff_common_dmg_up_potion_1": {
+      "value": "Kaikki aiheutettu vahinko",
+      "duration": "Kesto"
+    },
+    "buff_common_phydmg_up_potion_1": {
+      "value": "Aiheutettu fyysinen vahinko",
+      "duration": "Kesto"
+    },
+    "buff_common_mainattri_up_potion_1": {
+      "value": "Kaikki ominaisuudet",
+      "duration": "Kesto"
+    },
+    "buff_common_atk_buff_potion_1": {
+      "value": "ATK%",
+      "duration": "Kesto"
+    },
+    "buff_common_atk_buff_potion_2": {
+      "value": "ATK",
+      "duration": "Kesto"
+    },
+    "buff_common_ctr_buff_potion_1": {
+      "value": "Kriittinen todennäköisyys",
+      "duration": "Kesto"
+    },
+    "buff_common_cdr_buff_potion_1": {
+      "value": "Kombo-AZ-kerroin",
+      "duration": "Kesto"
+    },
+    "buff_common_usprt_buff_potion_1": {
+      "value": "Ult.-latausteh.",
+      "duration": "Kesto"
+    },
+    "buff_common_healrt_buff_potion_1": {
+      "value": "Annettu parannus",
+      "duration": "Kesto"
+    },
+    "buff_common_healrt_buff_potion_2": {
+      "value": "Saatu parannus",
+      "duration": "Kesto"
+    },
+    "buff_common_mushroom_buff_potion_1": {
+      "duration": "Kesto"
+    }
+  },
+  "buffValues": {
+    "buff_common_heal_potion_1": {
+      "value": "{value:0}"
+    },
+    "buff_common_heal_potion_2": {
+      "value": "{value:0}",
+      "value2": "{value2:0.##%}"
+    },
+    "buff_common_heal_moss_1": {
+      "triggerheal": "{triggerheal:0}",
+      "duration": "{duration:0} s"
+    },
+    "buff_common_heal_moss_2": {
+      "triggerheal": "{triggerheal:0}",
+      "triggerheal2": "{triggerheal2:0.##%}",
+      "duration": "{duration:0} s"
+    },
+    "buff_custom_revive_1": {
+      "value": "{value:0.##%}"
+    },
+    "buff_common_ultsp_potion_1": {
+      "value": "{value:0.##%}"
+    },
+    "buff_common_def_buff_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} s"
+    },
+    "buff_common_def_buff_potion_2": {
+      "value": "+{value:0}",
+      "duration": "{duration:0} s"
+    },
+    "buff_common_def_buff_potion_3": {
+      "value": "{value:0.##%}",
+      "duration": "{duration:0} s"
+    },
+    "buff_common_resis_up_potion_1": {
+      "value": "x{value:0.###}",
+      "duration": "{duration:0} s"
+    },
+    "buff_common_dmg_up_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} s"
+    },
+    "buff_common_phydmg_up_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} s"
+    },
+    "buff_common_mainattri_up_potion_1": {
+      "value": "+{value:0}",
+      "duration": "{duration:0} s"
+    },
+    "buff_common_atk_buff_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} s"
+    },
+    "buff_common_atk_buff_potion_2": {
+      "value": "+{value:0}",
+      "duration": "{duration:0} s"
+    },
+    "buff_common_ctr_buff_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} s"
+    },
+    "buff_common_cdr_buff_potion_1": {
+      "value": "x{value:0.###}",
+      "duration": "{duration:0} s"
+    },
+    "buff_common_usprt_buff_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} s"
+    },
+    "buff_common_healrt_buff_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} s"
+    },
+    "buff_common_healrt_buff_potion_2": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} s"
+    },
+    "buff_common_mushroom_buff_potion_1": {
+      "duration": "{duration:0} s"
+    }
+  },
+  "tacticalTitle": {
+    "condType": "Ehtotyyppi",
+    "castTime": "Käyttöaika",
+    "castCount": "Käyttökerrat",
+    "castToMainCount": "Käytöt ohjatulle operaattorille",
+    "castToMainCountShort": "Käytöt ohjatulle operaattorille",
+    "cooldown": "Latausaika",
+    "recoverTime": "Palautumisaika",
+    "recoverUpperCount": "Palautettujen esineiden määrä"
+  },
+  "tacticalValues": {
+    "castTime": "{value:0.##} s",
+    "castCount": "{value:0}",
+    "castToMainCount": "{value:0}",
+    "cooldown": "{value:0.##} s",
+    "recoverTime": "{value:0.##} s",
+    "recoverUpperCount": "{value:0}"
+  },
+  "tacticalZero": {
+    "castCount": "Rajoittamaton",
+    "castToMainCount": "Rajoittamaton",
+    "cooldown": "Ei mitään",
+    "recoverTime": "Ei mitään",
+    "recoverUpperCount": "0"
+  },
+  "tacticalCondType": {
+    "null": "Ei mitään",
+    "char_hp": "Prosenttia maksimi-HP:stä",
+    "char_down": "Operaattorin kuolema",
+    "arts_reaction": "Arts-reaktio operaattorilla",
+    "ult_energy": "Prosenttia maksimi-ultimaattienergiasta",
+    "damage": "Saatu vahinko maksimi-HP:stä"
+  },
+  "tacticalCondParam": {
+    "char_hp": {
+      "param1": "{param1:0.##%}",
+      "param2": {
+        "lt": "Vähemmän kuin"
+      }
+    },
+    "ult_energy": {
+      "param1": "{param1:0.##%}",
+      "param2": {
+        "lt": "Vähemmän kuin"
+      }
+    },
+    "damage": {
+      "param1": {
+        "any": "Mikä tahansa"
+      },
+      "param2": "{param2:0.##%}"
+    }
+  },
+  "tacticalCondParamTitle": {
+    "char_hp": {
+      "param1": "% maksimi-HP:stä",
+      "param2": "Ehtoparametri"
+    },
+    "ult_energy": {
+      "param1": "% maksimi-ultimaattienergiasta",
+      "param2": "Ehtoparametri"
+    },
+    "damage": {
+      "param1": "Vahinkotyyppi",
+      "param2": "% maksimi-HP:stä"
+    }
+  },
+  "usableTitle": {
+    "targetType": "Kohdetyyppi"
+  },
+  "usableTargetTypes": {
+    "user": "Käyttäjä",
+    "team": "Tiimi"
   }
 }

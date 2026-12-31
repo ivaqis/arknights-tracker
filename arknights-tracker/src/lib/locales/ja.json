@@ -203,9 +203,18 @@
     "detailsWebEvent": "イベントページへ移動",
     "food": {
       "tabs": {
-        "overview": "一覧"
+        "overview": "一覧",
+        "comparison": "比較"
       },
-      "tactical": "戦闘補助"
+      "tactical": "戦闘補助",
+      "recipe": "レシピ",
+      "openRecipe": "レシピを開く",
+      "table": {
+        "name": "名前",
+        "hasBuff": "効果あり",
+        "y": "はい",
+        "n": "いいえ"
+      }
     }
   },
   "bannerTypes": {
@@ -741,7 +750,8 @@
       "usable": "消費アイテム",
       "facility": "工具",
       "device": "携帯アイテム",
-      "nurturance": "貴重素材"
+      "nurturance": "貴重素材",
+      "other": "その他"
     },
     "localeName": {
       "a-z": "A - Z",
@@ -760,7 +770,145 @@
     "equipCondTitle": "条件タイプ",
     "buffTitle": "効果",
     "usageEffect": "使用効果",
-    "usable": "使用可能"
+    "usable": "使用可能",
+    "itemGroup": "アイテムカテゴリ",
+    "itemSubGroups": {
+      "facility_battle": "戦闘",
+      "facility_crafter": "生産",
+      "facility_miner": "採掘機",
+      "facility_other": "その他",
+      "facility_powerStation": "発電所",
+      "facility_pump": "ポンプ",
+      "facility_soil": "栽培槽",
+      "gatherable_drop": "ドロップ",
+      "gatherable_muck": "肥料",
+      "gatherable_plant": "虫",
+      "nature_flowerPlant": "花",
+      "nature_grassPlant": "草",
+      "nature_liquid": "液体",
+      "nature_ore": "鉱物",
+      "nature_soilPlant": "栽培植物",
+      "nature_wood": "木材",
+      "product_activityXiranite": "実験用息壌",
+      "product_amethyst": "紫晶",
+      "product_battery": "バッテリー",
+      "product_carbon": "炭塊",
+      "product_component": "部品",
+      "product_copper": "赤銅塊",
+      "product_fullBottle": "液体入りボトル",
+      "product_iron": "青鉄塊",
+      "product_liquid": "液体",
+      "product_muck": "肥料",
+      "product_originium": "源石",
+      "product_powder": "粉末",
+      "product_xiranite": "息壌",
+      "usable_bomb": "爆発物",
+      "usable_bottledProdFood": "食品",
+      "usable_other": "その他",
+      "usable_powder": "粉末"
+    },
+    "itemTypesTitle": "アイテムタイプ",
+    "itemMaterialsTitle": "素材",
+    "eventsTitle": "イベント",
+    "events": {
+      "nonEvent": "イベント外"
+    },
+    "itemTypes": {
+      "ore": "鉱物",
+      "liquid": "液体",
+      "plant": "栽培",
+      "plant_seed": "採種",
+      "plant_special": "希少植物",
+      "wood": "木材",
+      "ingot": "インゴット",
+      "powder": "粉末",
+      "compressed_powder": "高密度粉末",
+      "part": "パーツ",
+      "component": "部品",
+      "battery": "バッテリー",
+      "bottle": "ボトル",
+      "hulu": "ひょうたん",
+      "tool": "ツール",
+      "muck": "肥料",
+      "full_bottle": "液体入りボトル",
+      "bomb": "爆発物",
+      "hp_recovery": "HP回復",
+      "food": "食品",
+      "special_food": "特製料理",
+      "insect": "昆虫",
+      "drop": "ドロップ",
+      "miner": "採掘機",
+      "pump": "ポンプ",
+      "crafter": "生産",
+      "power": "電力供給",
+      "soil": "栽培槽",
+      "battle": "戦闘",
+      "other": "その他",
+      "spcstone": "鉱物",
+      "mushroom": "キノコ",
+      "crylplant": "結晶植物",
+      "gas": "ガス",
+      "jar": "容器",
+      "balloon_recycle": "空中回収装置",
+      "xiranite_radar": "スキャナー",
+      "xiranite_nexus": "枢壌儀",
+      "full_gas_jar": "充填済み容器",
+      "gas_miner": "ガス収集ポンプ",
+      "sanity": "理性",
+      "arrow_chip": "チップ",
+      "lung_box": "龍泡泡の殻",
+      "lung": "龍泡泡",
+      "vaporizer": "ガス拡散装置",
+      "byproduct": "副産物",
+      "milk": "獣乳",
+      "ingredient": "食材",
+      "fodder": "飼料",
+      "drink": "飲み物"
+    },
+    "itemMaterials": {
+      "water": "水",
+      "acid": "酸",
+      "sewage": "汚水",
+      "originium": "源石",
+      "amethyst": "紫晶",
+      "iron": "青鉄塊",
+      "originium_enr": "結晶外殻",
+      "amethyst_enr": "高晶",
+      "iron_enr": "鋼",
+      "carbon": "炭塊",
+      "carbon_enr": "安定炭塊",
+      "xiranite": "息壌",
+      "xiranite_enr": "重息壌",
+      "copper": "赤銅塊",
+      "copper_enr": "緋銅塊",
+      "plant_flower_1": "蕎花",
+      "plant_flower_2": "シトローム",
+      "plant_flower_3": "サンドリーフ",
+      "plant_grass_1": "錦草",
+      "plant_grass_2": "芽針",
+      "plant_flower_spc_1": "火映蕎花",
+      "plant_flower_spc_2": "黒銀シトローム",
+      "plant_grass_spc_1": "毛羽錦草",
+      "plant_grass_spc_2": "茨芽針",
+      "plant_bbflower_1": "アケトン樹木",
+      "plant_sp_1": "灰麦",
+      "plant_sp_2": "苦葉椒",
+      "plant_sp_3": "玉葉人参",
+      "plant_sp_4": "金石稲",
+      "nonMaterial": "素材なし",
+      "inert": "不活性ガス",
+      "copper_xiranite": "プロト赤銅",
+      "copper_poly": "実験用息壌銅塊",
+      "bean_1": "丸豆",
+      "potato_1": "ひらいも",
+      "cabbage_1": "青野菜",
+      "canolaflower_1": "アブラナ",
+      "mushroom_1": "百味キノコ",
+      "strawberry_1": "サワーベリー",
+      "sugarcane_1": "シャキキビ",
+      "tomato_1": "トマベリー",
+      "whitegourd_1": "白瓜"
+    }
   },
   "menu": {
     "about": "概要",
@@ -846,7 +994,8 @@
     "goToEssences": "エッセンスへ移動",
     "essenceLocations": "エッセンスの場所",
     "recommendedOperators": "おすすめオペレーター",
-    "costValue2": "SP消費"
+    "costValue2": "SP消費",
+    "effects": "効果"
   },
   "bioValues": {
     "Unknown": "不明"
@@ -3681,7 +3830,8 @@
       "availableFormulas": "生産レシピ",
       "availableFunctions": "機能詳細",
       "resourceCollection": "採集可能",
-      "currentFormulas": "現在の配方"
+      "currentFormulas": "現在の配方",
+      "environment": "環境"
     },
     "craftSource": {
       "hub": "協約核心",
@@ -4386,7 +4536,12 @@
     "selectCount": "選択：{count}"
   },
   "tacticalCondType": {
-    "null": "なし"
+    "null": "なし",
+    "char_hp": "最大HPに対する割合",
+    "char_down": "オペレーター戦闘不能",
+    "arts_reaction": "オペレーターへのアーツ異常",
+    "ult_energy": "最大必殺チャージに対する割合",
+    "damage": "最大HPに対する被ダメージ"
   },
   "advancedSearch": "高度な検索",
   "loadMore": "さらに読み込む",
@@ -4402,5 +4557,344 @@
     "domainshop_channel_map02_1": "景玉谷取引担当",
     "domainshop_channel_map02_2": "首礎取引担当",
     "domainshop_channel_map02_3": "応龍関取引担当"
+  },
+  "buffNames": {
+    "buff_common_heal_potion_1": "HP回復",
+    "buff_common_heal_potion_2": "HP% + HP 回復",
+    "buff_common_heal_moss_1": "HP/秒 回復",
+    "buff_common_heal_moss_2": "(HP% + HP)/秒 回復",
+    "buff_custom_revive_1": "蘇生",
+    "buff_common_ultsp_potion_1": "必殺チャージ回復",
+    "buff_common_def_buff_potion_1": "防御力%UP",
+    "buff_common_def_buff_potion_2": "防御力UP",
+    "buff_common_def_buff_potion_3": "防御力%DOWN",
+    "buff_common_resis_up_potion_1": "被ダメージ軽減",
+    "buff_common_dmg_up_potion_1": "ダメージUP",
+    "buff_common_phydmg_up_potion_1": "物理ダメージUP",
+    "buff_common_mainattri_up_potion_1": "全能力値UP",
+    "buff_common_atk_buff_potion_1": "攻撃力%UP",
+    "buff_common_atk_buff_potion_2": "攻撃力UP",
+    "buff_common_ctr_buff_potion_1": "会心率UP",
+    "buff_common_cdr_buff_potion_1": "連携技クールタイム短縮",
+    "buff_common_usprt_buff_potion_1": "必殺チャージ効率UP",
+    "buff_common_healrt_buff_potion_1": "与える回復量UP",
+    "buff_common_healrt_buff_potion_2": "受ける回復量UP",
+    "buff_common_dispel_potion": "アーツ付着・異常解除",
+    "buff_common_mushroom_buff_potion_1": "ランダムバフ"
+  },
+  "buffs": {
+    "buff_common_heal_potion_1": {
+      "value": "即時HP回復"
+    },
+    "buff_common_heal_potion_2": {
+      "value": "即時HP回復",
+      "value2": "即時HP%回復"
+    },
+    "buff_common_heal_moss_1": {
+      "triggerheal": "HP回復/秒",
+      "duration": "持続時間"
+    },
+    "buff_common_heal_moss_2": {
+      "triggerheal": "HP回復/秒",
+      "triggerheal2": "HP%回復/秒",
+      "duration": "持続時間"
+    },
+    "buff_custom_revive_1": {
+      "value": "即時HP%回復"
+    },
+    "buff_common_ultsp_potion_1": {
+      "value": "即時必殺チャージ回復"
+    },
+    "buff_common_def_buff_potion_1": {
+      "value": "防御力%",
+      "duration": "持続時間"
+    },
+    "buff_common_def_buff_potion_2": {
+      "value": "防御力",
+      "duration": "持続時間"
+    },
+    "buff_common_def_buff_potion_3": {
+      "value": "防御力%",
+      "duration": "持続時間"
+    },
+    "buff_common_resis_up_potion_1": {
+      "value": "被ダメージ倍率",
+      "duration": "持続時間"
+    },
+    "buff_common_dmg_up_potion_1": {
+      "value": "与えるダメージ",
+      "duration": "持続時間"
+    },
+    "buff_common_phydmg_up_potion_1": {
+      "value": "与える物理ダメージ",
+      "duration": "持続時間"
+    },
+    "buff_common_mainattri_up_potion_1": {
+      "value": "全能力値",
+      "duration": "持続時間"
+    },
+    "buff_common_atk_buff_potion_1": {
+      "value": "攻撃力%",
+      "duration": "持続時間"
+    },
+    "buff_common_atk_buff_potion_2": {
+      "value": "攻撃力",
+      "duration": "持続時間"
+    },
+    "buff_common_ctr_buff_potion_1": {
+      "value": "会心率",
+      "duration": "持続時間"
+    },
+    "buff_common_cdr_buff_potion_1": {
+      "value": "連携技クールタイム倍率",
+      "duration": "持続時間"
+    },
+    "buff_common_usprt_buff_potion_1": {
+      "value": "必殺チャージ効率",
+      "duration": "持続時間"
+    },
+    "buff_common_healrt_buff_potion_1": {
+      "value": "与える回復量",
+      "duration": "持続時間"
+    },
+    "buff_common_healrt_buff_potion_2": {
+      "value": "受ける回復量",
+      "duration": "持続時間"
+    },
+    "buff_common_mushroom_buff_potion_1": {
+      "duration": "持続時間"
+    }
+  },
+  "buffsShort": {
+    "buff_common_heal_potion_1": {
+      "value": "即時HP回復"
+    },
+    "buff_common_heal_potion_2": {
+      "value": "即時HP回復",
+      "value2": "即時HP%回復"
+    },
+    "buff_common_heal_moss_1": {
+      "triggerheal": "HP回復/秒",
+      "duration": "持続時間"
+    },
+    "buff_common_heal_moss_2": {
+      "triggerheal": "HP回復/秒",
+      "triggerheal2": "HP%回復/秒",
+      "duration": "持続時間"
+    },
+    "buff_custom_revive_1": {
+      "value": "即時HP%回復"
+    },
+    "buff_common_ultsp_potion_1": {
+      "value": "即時必殺チャージ回復"
+    },
+    "buff_common_def_buff_potion_1": {
+      "value": "防御力%",
+      "duration": "持続時間"
+    },
+    "buff_common_def_buff_potion_2": {
+      "value": "防御力",
+      "duration": "持続時間"
+    },
+    "buff_common_def_buff_potion_3": {
+      "value": "防御力%",
+      "duration": "持続時間"
+    },
+    "buff_common_resis_up_potion_1": {
+      "value": "被ダメージ倍率",
+      "duration": "持続時間"
+    },
+    "buff_common_dmg_up_potion_1": {
+      "value": "与えるダメージ",
+      "duration": "持続時間"
+    },
+    "buff_common_phydmg_up_potion_1": {
+      "value": "与える物理ダメージ",
+      "duration": "持続時間"
+    },
+    "buff_common_mainattri_up_potion_1": {
+      "value": "全能力値",
+      "duration": "持続時間"
+    },
+    "buff_common_atk_buff_potion_1": {
+      "value": "攻撃力%",
+      "duration": "持続時間"
+    },
+    "buff_common_atk_buff_potion_2": {
+      "value": "攻撃力",
+      "duration": "持続時間"
+    },
+    "buff_common_ctr_buff_potion_1": {
+      "value": "会心率",
+      "duration": "持続時間"
+    },
+    "buff_common_cdr_buff_potion_1": {
+      "value": "連携技CT倍率",
+      "duration": "持続時間"
+    },
+    "buff_common_usprt_buff_potion_1": {
+      "value": "必殺チャージ効率",
+      "duration": "持続時間"
+    },
+    "buff_common_healrt_buff_potion_1": {
+      "value": "与える回復量",
+      "duration": "持続時間"
+    },
+    "buff_common_healrt_buff_potion_2": {
+      "value": "受ける回復量",
+      "duration": "持続時間"
+    },
+    "buff_common_mushroom_buff_potion_1": {
+      "duration": "持続時間"
+    }
+  },
+  "buffValues": {
+    "buff_common_heal_potion_1": {
+      "value": "{value:0}"
+    },
+    "buff_common_heal_potion_2": {
+      "value": "{value:0}",
+      "value2": "{value2:0.##%}"
+    },
+    "buff_common_heal_moss_1": {
+      "triggerheal": "{triggerheal:0}",
+      "duration": "{duration:0} 秒"
+    },
+    "buff_common_heal_moss_2": {
+      "triggerheal": "{triggerheal:0}",
+      "triggerheal2": "{triggerheal2:0.##%}",
+      "duration": "{duration:0} 秒"
+    },
+    "buff_custom_revive_1": {
+      "value": "{value:0.##%}"
+    },
+    "buff_common_ultsp_potion_1": {
+      "value": "{value:0.##%}"
+    },
+    "buff_common_def_buff_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} 秒"
+    },
+    "buff_common_def_buff_potion_2": {
+      "value": "+{value:0}",
+      "duration": "{duration:0} 秒"
+    },
+    "buff_common_def_buff_potion_3": {
+      "value": "{value:0.##%}",
+      "duration": "{duration:0} 秒"
+    },
+    "buff_common_resis_up_potion_1": {
+      "value": "x{value:0.###}",
+      "duration": "{duration:0} 秒"
+    },
+    "buff_common_dmg_up_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} 秒"
+    },
+    "buff_common_phydmg_up_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} 秒"
+    },
+    "buff_common_mainattri_up_potion_1": {
+      "value": "+{value:0}",
+      "duration": "{duration:0} 秒"
+    },
+    "buff_common_atk_buff_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} 秒"
+    },
+    "buff_common_atk_buff_potion_2": {
+      "value": "+{value:0}",
+      "duration": "{duration:0} 秒"
+    },
+    "buff_common_ctr_buff_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} 秒"
+    },
+    "buff_common_cdr_buff_potion_1": {
+      "value": "x{value:0.###}",
+      "duration": "{duration:0} 秒"
+    },
+    "buff_common_usprt_buff_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} 秒"
+    },
+    "buff_common_healrt_buff_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} 秒"
+    },
+    "buff_common_healrt_buff_potion_2": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} 秒"
+    },
+    "buff_common_mushroom_buff_potion_1": {
+      "duration": "{duration:0} 秒"
+    }
+  },
+  "tacticalTitle": {
+    "condType": "条件タイプ",
+    "castTime": "使用時間",
+    "castCount": "使用回数",
+    "castToMainCount": "操作中オペレーターへの使用回数",
+    "castToMainCountShort": "操作中オペレーターへの使用回数",
+    "cooldown": "クールタイム",
+    "recoverTime": "回復時間",
+    "recoverUpperCount": "回復アイテム数"
+  },
+  "tacticalValues": {
+    "castTime": "{value:0.##} 秒",
+    "castCount": "{value:0}",
+    "castToMainCount": "{value:0}",
+    "cooldown": "{value:0.##} 秒",
+    "recoverTime": "{value:0.##} 秒",
+    "recoverUpperCount": "{value:0}"
+  },
+  "tacticalZero": {
+    "castCount": "無制限",
+    "castToMainCount": "無制限",
+    "cooldown": "なし",
+    "recoverTime": "なし",
+    "recoverUpperCount": "0"
+  },
+  "tacticalCondParam": {
+    "char_hp": {
+      "param1": "{param1:0.##%}",
+      "param2": {
+        "lt": "未満"
+      }
+    },
+    "ult_energy": {
+      "param1": "{param1:0.##%}",
+      "param2": {
+        "lt": "未満"
+      }
+    },
+    "damage": {
+      "param1": {
+        "any": "任意"
+      },
+      "param2": "{param2:0.##%}"
+    }
+  },
+  "tacticalCondParamTitle": {
+    "char_hp": {
+      "param1": "最大HPの%",
+      "param2": "条件パラメータ"
+    },
+    "ult_energy": {
+      "param1": "最大必殺チャージの%",
+      "param2": "条件パラメータ"
+    },
+    "damage": {
+      "param1": "ダメージタイプ",
+      "param2": "最大HPの%"
+    }
+  },
+  "usableTitle": {
+    "targetType": "対象タイプ"
+  },
+  "usableTargetTypes": {
+    "user": "使用者",
+    "team": "チーム"
   }
 }

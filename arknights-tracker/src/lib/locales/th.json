@@ -203,9 +203,18 @@
     "detailsWebEvent": "ไปยังหน้ากิจกรรม",
     "food": {
       "tabs": {
-        "overview": "ภาพรวม"
+        "overview": "ภาพรวม",
+        "comparison": "เปรียบเทียบ"
       },
-      "tactical": "อุปกรณ์​ยุทธวิธี"
+      "tactical": "อุปกรณ์​ยุทธวิธี",
+      "recipe": "สูตร",
+      "openRecipe": "เปิดสูตร",
+      "table": {
+        "name": "ชื่อ",
+        "hasBuff": "มีเอฟเฟกต์",
+        "y": "ใช่",
+        "n": "ไม่"
+      }
     }
   },
   "bannerTypes": {
@@ -741,7 +750,8 @@
       "usable": "ไอ​เทม​ที่​สามารถ​ใช้ได้",
       "facility": "การผลิต",
       "device": "อุปกรณ์​ส่วนตัว",
-      "nurturance": "แร่​หายาก"
+      "nurturance": "แร่​หายาก",
+      "other": "อื่นๆ"
     },
     "localeName": {
       "a-z": "A - Z",
@@ -760,7 +770,145 @@
     "equipCondTitle": "ประเภทเงื่อนไข",
     "buffTitle": "ผลลัพธ์",
     "usageEffect": "เอฟเฟกต์​การ​ใช้",
-    "usable": "ใช้ได้"
+    "usable": "ใช้ได้",
+    "itemGroup": "หมวดหมู่ไอเทม",
+    "itemSubGroups": {
+      "facility_battle": "การต่อสู้",
+      "facility_crafter": "การผลิต",
+      "facility_miner": "เครื่องขุดเจาะ",
+      "facility_other": "อื่นๆ",
+      "facility_powerStation": "โรงไฟฟ้า",
+      "facility_pump": "ปั๊ม",
+      "facility_soil": "แปลงปลูก",
+      "gatherable_drop": "ดรอป",
+      "gatherable_muck": "ปุ๋ย",
+      "gatherable_plant": "แมลง",
+      "nature_flowerPlant": "ดอกไม้",
+      "nature_grassPlant": "หญ้า",
+      "nature_liquid": "ของเหลว",
+      "nature_ore": "แร่",
+      "nature_soilPlant": "พืชเพาะปลูก",
+      "nature_wood": "ไม้",
+      "product_activityXiranite": "ไซราไนต์ทดลอง",
+      "product_amethyst": "อเมทิสต์",
+      "product_battery": "แบตเตอรี่",
+      "product_carbon": "คาร์บอน",
+      "product_component": "ส่วนประกอบ",
+      "product_copper": "คูเพรียม",
+      "product_fullBottle": "ขวดที่บรรจุแล้ว",
+      "product_iron": "เฟอร์เรียม",
+      "product_liquid": "ของเหลว",
+      "product_muck": "ปุ๋ย",
+      "product_originium": "ออริจิเนียม",
+      "product_powder": "ผง",
+      "product_xiranite": "ไซราไนต์",
+      "usable_bomb": "ระเบิด",
+      "usable_bottledProdFood": "อาหาร",
+      "usable_other": "อื่นๆ",
+      "usable_powder": "ผง"
+    },
+    "itemTypesTitle": "ประเภทไอเทม",
+    "itemMaterialsTitle": "วัสดุ",
+    "eventsTitle": "อีเวนต์",
+    "events": {
+      "nonEvent": "ไม่ใช่อีเวนต์"
+    },
+    "itemTypes": {
+      "ore": "แร่",
+      "liquid": "ของเหลว",
+      "plant": "ปลูก",
+      "plant_seed": "เมล็ด",
+      "plant_special": "พืชพิเศษ",
+      "wood": "ไม้",
+      "ingot": "แท่งโลหะ",
+      "powder": "ผง",
+      "compressed_powder": "ผงอัดแน่น",
+      "part": "ชิ้นส่วน",
+      "component": "ส่วนประกอบ",
+      "battery": "แบตเตอรี่",
+      "bottle": "ขวด",
+      "hulu": "น้ำเต้า",
+      "tool": "เครื่องมือ",
+      "muck": "ปุ๋ย",
+      "full_bottle": "ขวดที่บรรจุแล้ว",
+      "bomb": "ระเบิด",
+      "hp_recovery": "ฟื้นฟู HP",
+      "food": "อาหาร",
+      "special_food": "อาหารพิเศษ",
+      "insect": "แมลง",
+      "drop": "ดรอป",
+      "miner": "เครื่องขุดเจาะ",
+      "pump": "ปั๊ม",
+      "crafter": "การผลิต",
+      "power": "พลังงาน",
+      "soil": "แปลงปลูก",
+      "battle": "การต่อสู้",
+      "other": "อื่นๆ",
+      "spcstone": "แร่ธาตุ",
+      "mushroom": "เห็ด",
+      "crylplant": "พืชคริสตัล",
+      "gas": "ก๊าซ",
+      "jar": "ภาชนะ",
+      "balloon_recycle": "เครื่องกู้ซากทางอากาศ",
+      "xiranite_radar": "เครื่องสแกน",
+      "xiranite_nexus": "เน็กซัส",
+      "full_gas_jar": "ภาชนะที่บรรจุแล้ว",
+      "gas_miner": "เครื่องสกัดก๊าซ",
+      "sanity": "ค่าสติ",
+      "arrow_chip": "ชิป",
+      "lung_box": "เปลือกมังกรอ้วน",
+      "lung": "มังกรอ้วน",
+      "vaporizer": "เครื่องกระจายแก๊ส",
+      "byproduct": "ผลพลอยได้",
+      "milk": "นม",
+      "ingredient": "วัตถุดิบ",
+      "fodder": "อาหารสัตว์",
+      "drink": "เครื่องดื่ม"
+    },
+    "itemMaterials": {
+      "water": "น้ำ",
+      "acid": "กรด",
+      "sewage": "น้ำเสีย",
+      "originium": "ออริจิเนียม",
+      "amethyst": "อเมทิสต์",
+      "iron": "เฟอร์เรียม",
+      "originium_enr": "ออริโกครัส",
+      "amethyst_enr": "คริสตัน",
+      "iron_enr": "เหล็กกล้า",
+      "carbon": "คาร์บอน",
+      "carbon_enr": "คาร์บอนเสถียร",
+      "xiranite": "ไซราไนต์",
+      "xiranite_enr": "ซีเรนไนต์หนัก",
+      "copper": "คูเพรียม",
+      "copper_enr": "เฮโทไนต์",
+      "plant_flower_1": "ดอกบัควีท",
+      "plant_flower_2": "ส้มซิโตรม",
+      "plant_flower_3": "แซนด์ลีฟ",
+      "plant_grass_1": "ดอกหญ้าไหม",
+      "plant_grass_2": "หน่อเข็ม",
+      "plant_flower_spc_1": "ไฟร์บัคเคิล",
+      "plant_flower_spc_2": "ส้มอัมบราลีน",
+      "plant_grass_spc_1": "หญ้าไหมฟู",
+      "plant_grass_spc_2": "หน่อเข็มหนาม",
+      "plant_bbflower_1": "อะเคไทน์",
+      "plant_sp_1": "ข้าวไรย์กก",
+      "plant_sp_2": "พริกเปรี้ยว",
+      "plant_sp_3": "โสมหยกแดง",
+      "plant_sp_4": "ข้าวสีอำพัน",
+      "nonMaterial": "ไม่มีวัสดุ",
+      "inert": "อินเนอร์เจน",
+      "copper_xiranite": "โปรโตคูเพรียม",
+      "copper_poly": "โปรโตซีราน-คูเพรียม",
+      "bean_1": "บอลพี",
+      "potato_1": "ปิงทูเบอร์",
+      "cabbage_1": "กะหล่ำปลี",
+      "canolaflower_1": "ออยล์ซีด",
+      "mushroom_1": "เรลิชรูม",
+      "strawberry_1": "ซาวร์เบอร์รี่",
+      "sugarcane_1": "ครันช์เคน",
+      "tomato_1": "มาโตเบอร์รี่",
+      "whitegourd_1": "ไวท์เมลอน"
+    }
   },
   "menu": {
     "about": "เกี่ยวกับ",
@@ -846,7 +994,8 @@
     "goToEssences": "ไปยังเอสเซนส์",
     "essenceLocations": "ตำแหน่งเอสเซนส์",
     "recommendedOperators": "โอเปอเรเตอร์ที่แนะนำ",
-    "costValue2": "SP ที่​ใช้"
+    "costValue2": "SP ที่​ใช้",
+    "effects": "เอฟเฟกต์"
   },
   "bioValues": {
     "Unknown": "ไม่ทราบ"
@@ -3681,7 +3830,8 @@
       "availableFormulas": "สูตร​ที่​ใช้งาน​ได้",
       "availableFunctions": "ฟังก์ชัน​ที่​ใช้งาน​ได้",
       "resourceCollection": "ทรัพยากร​ที่เก็บ​ได้",
-      "currentFormulas": "สูตรปัจจุบัน"
+      "currentFormulas": "สูตรปัจจุบัน",
+      "environment": "สภาพแวดล้อม"
     },
     "craftSource": {
       "hub": "แกน​หลัก​อัตโนมัติ",
@@ -4386,7 +4536,12 @@
     "selectCount": "เลือก: {count}"
   },
   "tacticalCondType": {
-    "null": "ไม่มี"
+    "null": "ไม่มี",
+    "char_hp": "เปอร์เซ็นต์ของ HP สูงสุด",
+    "char_down": "โอเปอเรเตอร์หมดสติ",
+    "arts_reaction": "ปฏิกิริยาเวทบนโอเปอเรเตอร์",
+    "ult_energy": "เปอร์เซ็นต์ของพลังงานอัลติเมทสูงสุด",
+    "damage": "DMG ที่ได้รับต่อ HP สูงสุด"
   },
   "advancedSearch": "การค้นหาขั้นสูง",
   "loadMore": "โหลดเพิ่มเติม",
@@ -4402,5 +4557,344 @@
     "domainshop_channel_map02_1": "ผู้​กระจาย​สินค้า​หุบเขา​จิง​หยู",
     "domainshop_channel_map02_2": "ผู้​กระจาย​สินค้า​ใน​หิน​นำทาง",
     "domainshop_channel_map02_3": "ผู้​กระจาย​สินค้า​ทางผ่าน​ห​ยิง​หลง"
+  },
+  "buffNames": {
+    "buff_common_heal_potion_1": "ฟื้นฟู HP",
+    "buff_common_heal_potion_2": "ฟื้นฟู HP% + HP",
+    "buff_common_heal_moss_1": "ฟื้นฟู HP/วิ",
+    "buff_common_heal_moss_2": "ฟื้นฟู (HP% + HP)/วิ",
+    "buff_custom_revive_1": "คืนชีพ",
+    "buff_common_ultsp_potion_1": "ฟื้นฟูพลังงานอัลติเมท",
+    "buff_common_def_buff_potion_1": "เพิ่ม DEF%",
+    "buff_common_def_buff_potion_2": "เพิ่ม DEF",
+    "buff_common_def_buff_potion_3": "ลด DEF%",
+    "buff_common_resis_up_potion_1": "ต้านทาน DMG",
+    "buff_common_dmg_up_potion_1": "เพิ่ม DMG",
+    "buff_common_phydmg_up_potion_1": "เพิ่ม DMG กายภาพ",
+    "buff_common_mainattri_up_potion_1": "เพิ่มค่าสถานะทั้งหมด",
+    "buff_common_atk_buff_potion_1": "เพิ่ม ATK%",
+    "buff_common_atk_buff_potion_2": "เพิ่ม ATK",
+    "buff_common_ctr_buff_potion_1": "เพิ่มอัตราคริติคอล",
+    "buff_common_cdr_buff_potion_1": "ลดคูลดาวน์ทักษะคอมโบ",
+    "buff_common_usprt_buff_potion_1": "เพิ่มประสิทธิภาพฟื้นฟูพลังงานอัลติเมท",
+    "buff_common_healrt_buff_potion_1": "เพิ่มผลการรักษา",
+    "buff_common_healrt_buff_potion_2": "เพิ่มการรักษาที่ได้รับ",
+    "buff_common_dispel_potion": "ล้างสถานะและปฏิกิริยาเวท",
+    "buff_common_mushroom_buff_potion_1": "บัฟสุ่ม"
+  },
+  "buffs": {
+    "buff_common_heal_potion_1": {
+      "value": "ฟื้นฟู HP ทันที"
+    },
+    "buff_common_heal_potion_2": {
+      "value": "ฟื้นฟู HP ทันที",
+      "value2": "ฟื้นฟู HP% ทันที"
+    },
+    "buff_common_heal_moss_1": {
+      "triggerheal": "ฟื้นฟู HP/วิ",
+      "duration": "ระยะเวลา"
+    },
+    "buff_common_heal_moss_2": {
+      "triggerheal": "ฟื้นฟู HP/วิ",
+      "triggerheal2": "ฟื้นฟู HP%/วิ",
+      "duration": "ระยะเวลา"
+    },
+    "buff_custom_revive_1": {
+      "value": "ฟื้นฟู HP% ทันที"
+    },
+    "buff_common_ultsp_potion_1": {
+      "value": "ฟื้นฟูพลังงานอัลติเมททันที"
+    },
+    "buff_common_def_buff_potion_1": {
+      "value": "DEF%",
+      "duration": "ระยะเวลา"
+    },
+    "buff_common_def_buff_potion_2": {
+      "value": "DEF",
+      "duration": "ระยะเวลา"
+    },
+    "buff_common_def_buff_potion_3": {
+      "value": "DEF%",
+      "duration": "ระยะเวลา"
+    },
+    "buff_common_resis_up_potion_1": {
+      "value": "ตัวคูณ DMG ที่ได้รับ",
+      "duration": "ระยะเวลา"
+    },
+    "buff_common_dmg_up_potion_1": {
+      "value": "DMG ที่สร้างทั้งหมด",
+      "duration": "ระยะเวลา"
+    },
+    "buff_common_phydmg_up_potion_1": {
+      "value": "DMG กายภาพที่สร้าง",
+      "duration": "ระยะเวลา"
+    },
+    "buff_common_mainattri_up_potion_1": {
+      "value": "ค่าสถานะทั้งหมด",
+      "duration": "ระยะเวลา"
+    },
+    "buff_common_atk_buff_potion_1": {
+      "value": "ATK%",
+      "duration": "ระยะเวลา"
+    },
+    "buff_common_atk_buff_potion_2": {
+      "value": "ATK",
+      "duration": "ระยะเวลา"
+    },
+    "buff_common_ctr_buff_potion_1": {
+      "value": "อัตราคริติคอล",
+      "duration": "ระยะเวลา"
+    },
+    "buff_common_cdr_buff_potion_1": {
+      "value": "ตัวคูณคูลดาวน์ทักษะคอมโบ",
+      "duration": "ระยะเวลา"
+    },
+    "buff_common_usprt_buff_potion_1": {
+      "value": "ประสิทธิภาพการฟื้นฟูพลังงานอัลติเมท",
+      "duration": "ระยะเวลา"
+    },
+    "buff_common_healrt_buff_potion_1": {
+      "value": "ผลการรักษา",
+      "duration": "ระยะเวลา"
+    },
+    "buff_common_healrt_buff_potion_2": {
+      "value": "การรักษาที่ได้รับ",
+      "duration": "ระยะเวลา"
+    },
+    "buff_common_mushroom_buff_potion_1": {
+      "duration": "ระยะเวลา"
+    }
+  },
+  "buffsShort": {
+    "buff_common_heal_potion_1": {
+      "value": "ฟื้นฟู HP ทันที"
+    },
+    "buff_common_heal_potion_2": {
+      "value": "ฟื้นฟู HP ทันที",
+      "value2": "ฟื้นฟู HP% ทันที"
+    },
+    "buff_common_heal_moss_1": {
+      "triggerheal": "ฟื้นฟู HP/วิ",
+      "duration": "ระยะเวลา"
+    },
+    "buff_common_heal_moss_2": {
+      "triggerheal": "ฟื้นฟู HP/วิ",
+      "triggerheal2": "ฟื้นฟู HP%/วิ",
+      "duration": "ระยะเวลา"
+    },
+    "buff_custom_revive_1": {
+      "value": "ฟื้นฟู HP% ทันที"
+    },
+    "buff_common_ultsp_potion_1": {
+      "value": "ฟื้นฟูพลังงานอัลติทันที"
+    },
+    "buff_common_def_buff_potion_1": {
+      "value": "DEF%",
+      "duration": "ระยะเวลา"
+    },
+    "buff_common_def_buff_potion_2": {
+      "value": "DEF",
+      "duration": "ระยะเวลา"
+    },
+    "buff_common_def_buff_potion_3": {
+      "value": "DEF%",
+      "duration": "ระยะเวลา"
+    },
+    "buff_common_resis_up_potion_1": {
+      "value": "ตัวคูณ DMG รับ",
+      "duration": "ระยะเวลา"
+    },
+    "buff_common_dmg_up_potion_1": {
+      "value": "DMG ที่สร้างทั้งหมด",
+      "duration": "ระยะเวลา"
+    },
+    "buff_common_phydmg_up_potion_1": {
+      "value": "DMG กายภาพที่สร้าง",
+      "duration": "ระยะเวลา"
+    },
+    "buff_common_mainattri_up_potion_1": {
+      "value": "ค่าสถานะทั้งหมด",
+      "duration": "ระยะเวลา"
+    },
+    "buff_common_atk_buff_potion_1": {
+      "value": "ATK%",
+      "duration": "ระยะเวลา"
+    },
+    "buff_common_atk_buff_potion_2": {
+      "value": "ATK",
+      "duration": "ระยะเวลา"
+    },
+    "buff_common_ctr_buff_potion_1": {
+      "value": "อัตราคริติคอล",
+      "duration": "ระยะเวลา"
+    },
+    "buff_common_cdr_buff_potion_1": {
+      "value": "ตัวคูณ CD คอมโบ",
+      "duration": "ระยะเวลา"
+    },
+    "buff_common_usprt_buff_potion_1": {
+      "value": "ประสิท. พลังงานอัลติ",
+      "duration": "ระยะเวลา"
+    },
+    "buff_common_healrt_buff_potion_1": {
+      "value": "ผลการรักษา",
+      "duration": "ระยะเวลา"
+    },
+    "buff_common_healrt_buff_potion_2": {
+      "value": "การรักษาที่ได้รับ",
+      "duration": "ระยะเวลา"
+    },
+    "buff_common_mushroom_buff_potion_1": {
+      "duration": "ระยะเวลา"
+    }
+  },
+  "buffValues": {
+    "buff_common_heal_potion_1": {
+      "value": "{value:0}"
+    },
+    "buff_common_heal_potion_2": {
+      "value": "{value:0}",
+      "value2": "{value2:0.##%}"
+    },
+    "buff_common_heal_moss_1": {
+      "triggerheal": "{triggerheal:0}",
+      "duration": "{duration:0} วิ"
+    },
+    "buff_common_heal_moss_2": {
+      "triggerheal": "{triggerheal:0}",
+      "triggerheal2": "{triggerheal2:0.##%}",
+      "duration": "{duration:0} วิ"
+    },
+    "buff_custom_revive_1": {
+      "value": "{value:0.##%}"
+    },
+    "buff_common_ultsp_potion_1": {
+      "value": "{value:0.##%}"
+    },
+    "buff_common_def_buff_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} วิ"
+    },
+    "buff_common_def_buff_potion_2": {
+      "value": "+{value:0}",
+      "duration": "{duration:0} วิ"
+    },
+    "buff_common_def_buff_potion_3": {
+      "value": "{value:0.##%}",
+      "duration": "{duration:0} วิ"
+    },
+    "buff_common_resis_up_potion_1": {
+      "value": "x{value:0.###}",
+      "duration": "{duration:0} วิ"
+    },
+    "buff_common_dmg_up_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} วิ"
+    },
+    "buff_common_phydmg_up_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} วิ"
+    },
+    "buff_common_mainattri_up_potion_1": {
+      "value": "+{value:0}",
+      "duration": "{duration:0} วิ"
+    },
+    "buff_common_atk_buff_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} วิ"
+    },
+    "buff_common_atk_buff_potion_2": {
+      "value": "+{value:0}",
+      "duration": "{duration:0} วิ"
+    },
+    "buff_common_ctr_buff_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} วิ"
+    },
+    "buff_common_cdr_buff_potion_1": {
+      "value": "x{value:0.###}",
+      "duration": "{duration:0} วิ"
+    },
+    "buff_common_usprt_buff_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} วิ"
+    },
+    "buff_common_healrt_buff_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} วิ"
+    },
+    "buff_common_healrt_buff_potion_2": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} วิ"
+    },
+    "buff_common_mushroom_buff_potion_1": {
+      "duration": "{duration:0} วิ"
+    }
+  },
+  "tacticalTitle": {
+    "condType": "ประเภทเงื่อนไข",
+    "castTime": "เวลาที่ใช้",
+    "castCount": "จำนวนครั้งที่ใช้",
+    "castToMainCount": "จำนวนครั้งที่ใช้กับโอเปอเรเตอร์ที่ควบคุม",
+    "castToMainCountShort": "จำนวนครั้งที่ใช้กับโอเปอเรเตอร์ที่ควบคุม",
+    "cooldown": "คูลดาวน์",
+    "recoverTime": "เวลาฟื้นฟู",
+    "recoverUpperCount": "จำนวนไอเทมที่ฟื้นฟู"
+  },
+  "tacticalValues": {
+    "castTime": "{value:0.##} วิ",
+    "castCount": "{value:0}",
+    "castToMainCount": "{value:0}",
+    "cooldown": "{value:0.##} วิ",
+    "recoverTime": "{value:0.##} วิ",
+    "recoverUpperCount": "{value:0}"
+  },
+  "tacticalZero": {
+    "castCount": "ไม่จำกัด",
+    "castToMainCount": "ไม่จำกัด",
+    "cooldown": "ไม่มี",
+    "recoverTime": "ไม่มี",
+    "recoverUpperCount": "0"
+  },
+  "tacticalCondParam": {
+    "char_hp": {
+      "param1": "{param1:0.##%}",
+      "param2": {
+        "lt": "น้อยกว่า"
+      }
+    },
+    "ult_energy": {
+      "param1": "{param1:0.##%}",
+      "param2": {
+        "lt": "น้อยกว่า"
+      }
+    },
+    "damage": {
+      "param1": {
+        "any": "ใดก็ได้"
+      },
+      "param2": "{param2:0.##%}"
+    }
+  },
+  "tacticalCondParamTitle": {
+    "char_hp": {
+      "param1": "% ของ HP สูงสุด",
+      "param2": "พารามิเตอร์เงื่อนไข"
+    },
+    "ult_energy": {
+      "param1": "% ของพลังงานอัลติเมทสูงสุด",
+      "param2": "พารามิเตอร์เงื่อนไข"
+    },
+    "damage": {
+      "param1": "ประเภทความเสียหาย",
+      "param2": "% ของ HP สูงสุด"
+    }
+  },
+  "usableTitle": {
+    "targetType": "ประเภทเป้าหมาย"
+  },
+  "usableTargetTypes": {
+    "user": "ผู้ใช้",
+    "team": "ทีม"
   }
 }

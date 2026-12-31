@@ -166,7 +166,22 @@
     "openXSource": "Ресми жазба",
     "detailsXSource": "x.com-да жазбаны көру",
     "openWebEvent": "Веб-оқиға",
-    "detailsWebEvent": "Оқиға бетіне өту"
+    "detailsWebEvent": "Оқиға бетіне өту",
+    "food": {
+      "tabs": {
+        "overview": "Шолу",
+        "comparison": "Салыстыру"
+      },
+      "tactical": "Тактикалық",
+      "recipe": "Рецепт",
+      "openRecipe": "Рецептті ашу",
+      "table": {
+        "name": "Атауы",
+        "hasBuff": "Әсері бар",
+        "y": "Иә",
+        "n": "Жоқ"
+      }
+    }
   },
   "import": {
     "title": "Жалдау тарихын импорттау",
@@ -486,7 +501,10 @@
       "gatherable": "Жиналатын ресурстар",
       "product": "AIC өнімдері",
       "usable": "Пайдаланылатын заттар",
-      "facility": "Өндіріс"
+      "facility": "Өндіріс",
+      "device": "Жеке құрылғы",
+      "nurturance": "Сирек материалдар",
+      "other": "Басқа"
     },
     "localeName": {
       "a-z": "А - Я",
@@ -503,7 +521,144 @@
     "localeNameTitle": "Атауы",
     "targetType": "Нысана түрі",
     "equipCondTitle": "Шарт түрі",
-    "buffTitle": "Әсері"
+    "buffTitle": "Әсері",
+    "itemSubGroups": {
+      "facility_battle": "Шайқас",
+      "facility_crafter": "Өндіріс",
+      "facility_miner": "Өндіру қондырғысы",
+      "facility_other": "Басқа",
+      "facility_powerStation": "Электр станциясы",
+      "facility_pump": "Сорғы",
+      "facility_soil": "Плантация",
+      "gatherable_drop": "Олжа",
+      "gatherable_muck": "Тыңайтқыш",
+      "gatherable_plant": "Қоңыз",
+      "nature_flowerPlant": "Гүл",
+      "nature_grassPlant": "Шөп",
+      "nature_liquid": "Сұйықтық",
+      "nature_ore": "Кен",
+      "nature_soilPlant": "Плантация өсімдігі",
+      "nature_wood": "Ағаш",
+      "product_activityXiranite": "Эксперименттік ксиранит",
+      "product_amethyst": "Аметист",
+      "product_battery": "Батарея",
+      "product_carbon": "Көміртек",
+      "product_component": "Компонент",
+      "product_copper": "Куприй",
+      "product_fullBottle": "Толтырылған бөтелке",
+      "product_iron": "Феррий",
+      "product_liquid": "Сұйықтық",
+      "product_muck": "Тыңайтқыш",
+      "product_originium": "Ориджиний",
+      "product_powder": "Ұнтақ",
+      "product_xiranite": "Ксиранит",
+      "usable_bomb": "Жарылғыш",
+      "usable_bottledProdFood": "Тағам",
+      "usable_other": "Басқа",
+      "usable_powder": "Ұнтақ"
+    },
+    "itemTypesTitle": "Зат түрі",
+    "itemMaterialsTitle": "Материал",
+    "eventsTitle": "Оқиғалар",
+    "events": {
+      "nonEvent": "Оқиғадан тыс"
+    },
+    "itemTypes": {
+      "ore": "Кен",
+      "liquid": "Сұйықтық",
+      "plant": "Өсімдік",
+      "plant_seed": "Тұқым",
+      "plant_special": "Сирек өсімдік",
+      "wood": "Ағаш",
+      "ingot": "Құйма",
+      "powder": "Ұнтақ",
+      "compressed_powder": "Сығымдалған ұнтақ",
+      "part": "Бөлшек",
+      "component": "Компонент",
+      "battery": "Батарея",
+      "bottle": "Бөтелке",
+      "hulu": "Құты",
+      "tool": "Құрал",
+      "muck": "Тыңайтқыш",
+      "full_bottle": "Толтырылған бөтелке",
+      "bomb": "Жарылғыш",
+      "hp_recovery": "ӨК қалпына келтіру",
+      "food": "Тағам",
+      "special_food": "Арнайы тағам",
+      "insect": "Жәндік",
+      "drop": "Олжа",
+      "miner": "Өндіру қондырғысы",
+      "pump": "Сорғы",
+      "crafter": "Өндіріс",
+      "power": "Энергия",
+      "soil": "Плантация",
+      "battle": "Шайқас",
+      "other": "Басқа",
+      "spcstone": "Минерал",
+      "mushroom": "Саңырауқұлақ",
+      "crylplant": "Кристалды өсімдік",
+      "gas": "Газ",
+      "jar": "Контейнер",
+      "balloon_recycle": "Аэроэвакуатор",
+      "xiranite_radar": "Сканер",
+      "xiranite_nexus": "Нексус",
+      "full_gas_jar": "Толтырылған контейнер",
+      "gas_miner": "Газ экстракторы",
+      "sanity": "Ақыл-ой",
+      "arrow_chip": "Чип",
+      "lung_box": "Томпиған лун сауыты",
+      "lung": "Томпиған лун",
+      "vaporizer": "Газ таратқыш",
+      "byproduct": "Қосалқы өнім",
+      "milk": "Сүт",
+      "ingredient": "Ингредиент",
+      "fodder": "Жем",
+      "drink": "Сусын"
+    },
+    "itemMaterials": {
+      "water": "Су",
+      "acid": "Қышқыл",
+      "sewage": "Ағынды су",
+      "originium": "Ориджиний",
+      "amethyst": "Аметист",
+      "iron": "Феррий",
+      "originium_enr": "Ориджеода",
+      "amethyst_enr": "Кристон",
+      "iron_enr": "Болат",
+      "carbon": "Көміртек",
+      "carbon_enr": "Тұрақтандырылған көміртек",
+      "xiranite": "Ксиранит",
+      "xiranite_enr": "Ауыр ксиранит",
+      "copper": "Куприй",
+      "copper_enr": "Гетонит",
+      "plant_flower_1": "Қарақұмық гүлі",
+      "plant_flower_2": "Цитром",
+      "plant_flower_3": "Құмжапырақ",
+      "plant_grass_1": "Цзиньцао",
+      "plant_grass_2": "Ячжэнь",
+      "plant_flower_spc_1": "Отқарақұмық",
+      "plant_flower_spc_2": "Умбралин",
+      "plant_grass_spc_1": "Үлпілдек цзиньцао",
+      "plant_grass_spc_2": "Тікенекті ячжэнь",
+      "plant_bbflower_1": "Акетин",
+      "plant_sp_1": "Қамыс қарабидайы",
+      "plant_sp_2": "Ащы бұрыш",
+      "plant_sp_3": "Нефрит женьшень",
+      "plant_sp_4": "Кәріптас күріші",
+      "nonMaterial": "Материалсыз",
+      "inert": "Инерген",
+      "copper_xiranite": "Протокуприй",
+      "copper_poly": "Протоксиранокуприй",
+      "bean_1": "Домалақ бұршақ",
+      "potato_1": "Жалпақ түйнек",
+      "cabbage_1": "Орамжапырақ",
+      "canolaflower_1": "Майгүл",
+      "mushroom_1": "Дәмді саңырауқұлақ",
+      "strawberry_1": "Қышқыл жидек",
+      "sugarcane_1": "Қытырлақ қамыс",
+      "tomato_1": "Томатинка",
+      "whitegourd_1": "Аққауын"
+    }
   },
   "menu": {
     "about": "Кейіпкер туралы",
@@ -569,7 +724,8 @@
     "none": "Эссенциясыз",
     "essence": "Эссенция",
     "addEssence": "Эссенция қосу",
-    "usefulnessTooltip": "Бұл жабдық жақсы сәйкестік болатын осы типтегі заттардың саны"
+    "usefulnessTooltip": "Бұл жабдық жақсы сәйкестік болатын осы типтегі заттардың саны",
+    "effects": "Әсерлер"
   },
   "bioValues": {
     "Unknown": "Белгісіз"
@@ -870,7 +1026,8 @@
       "availableFormulas": "Қолжетімді рецепттер",
       "availableFunctions": "Қолжетімді функциялар",
       "resourceCollection": "Жиналатын ресурстар",
-      "currentFormulas": "Ағымдағы рецепттер"
+      "currentFormulas": "Ағымдағы рецепттер",
+      "environment": "Орта"
     },
     "craftSource": {
       "hub": "Автоматтандыру ядросы",
@@ -1145,5 +1302,352 @@
     "plan": "Жоспар",
     "commonTeams": "Танымал командалар",
     "noTeams": "Бұл кезеңге командалар табылмады"
+  },
+  "buffNames": {
+    "buff_common_heal_potion_1": "ӨК қалпына келтіру",
+    "buff_common_heal_potion_2": "ӨК% + ӨК қалпына келтіру",
+    "buff_common_heal_moss_1": "ӨК/с қалпына келтіру",
+    "buff_common_heal_moss_2": "(ӨК% + ӨК)/с қалпына келтіру",
+    "buff_custom_revive_1": "Тірілту",
+    "buff_common_ultsp_potion_1": "Суперэнергияны қалпына келтіру",
+    "buff_common_def_buff_potion_1": "ҚОРҒ% арттыру",
+    "buff_common_def_buff_potion_2": "ҚОРҒ арттыру",
+    "buff_common_def_buff_potion_3": "ҚОРҒ% азайту",
+    "buff_common_resis_up_potion_1": "Кіріс зиянды азайту",
+    "buff_common_dmg_up_potion_1": "Зиянды арттыру",
+    "buff_common_phydmg_up_potion_1": "Физ. зиянды арттыру",
+    "buff_common_mainattri_up_potion_1": "Барлық сипаттамаларды арттыру",
+    "buff_common_atk_buff_potion_1": "ШАБ% арттыру",
+    "buff_common_atk_buff_potion_2": "ШАБ арттыру",
+    "buff_common_ctr_buff_potion_1": "Крит. мүмкіндікті арттыру",
+    "buff_common_cdr_buff_potion_1": "Комбо дағды қайта жүктелуін азайту",
+    "buff_common_usprt_buff_potion_1": "Суперэнергия жинау тиімділігін арттыру",
+    "buff_common_healrt_buff_potion_1": "Шығыс емдеуді арттыру",
+    "buff_common_healrt_buff_potion_2": "Алынатын емдеуді арттыру",
+    "buff_common_dispel_potion": "Өнер әсерлері мен реакцияларын алып тастау",
+    "buff_common_mushroom_buff_potion_1": "Кездейсоқ күшейту"
+  },
+  "buffs": {
+    "buff_common_heal_potion_1": {
+      "value": "Лезде ӨК қалпына келтіру"
+    },
+    "buff_common_heal_potion_2": {
+      "value": "Лезде ӨК қалпына келтіру",
+      "value2": "Лезде ӨК% қалпына келтіру"
+    },
+    "buff_common_heal_moss_1": {
+      "triggerheal": "ӨК қалпына келтіру/с",
+      "duration": "Ұзақтығы"
+    },
+    "buff_common_heal_moss_2": {
+      "triggerheal": "ӨК қалпына келтіру/с",
+      "triggerheal2": "ӨК% қалпына келтіру/с",
+      "duration": "Ұзақтығы"
+    },
+    "buff_custom_revive_1": {
+      "value": "Лезде ӨК% қалпына келтіру"
+    },
+    "buff_common_ultsp_potion_1": {
+      "value": "Суперэнергияны лезде қалпына келтіру"
+    },
+    "buff_common_def_buff_potion_1": {
+      "value": "ҚОРҒ%",
+      "duration": "Ұзақтығы"
+    },
+    "buff_common_def_buff_potion_2": {
+      "value": "ҚОРҒ",
+      "duration": "Ұзақтығы"
+    },
+    "buff_common_def_buff_potion_3": {
+      "value": "ҚОРҒ%",
+      "duration": "Ұзақтығы"
+    },
+    "buff_common_resis_up_potion_1": {
+      "value": "Кіріс зиян көбейткіші",
+      "duration": "Ұзақтығы"
+    },
+    "buff_common_dmg_up_potion_1": {
+      "value": "Келтірілетін зиян",
+      "duration": "Ұзақтығы"
+    },
+    "buff_common_phydmg_up_potion_1": {
+      "value": "Келтірілетін физ. зиян",
+      "duration": "Ұзақтығы"
+    },
+    "buff_common_mainattri_up_potion_1": {
+      "value": "Барлық сипаттамалар",
+      "duration": "Ұзақтығы"
+    },
+    "buff_common_atk_buff_potion_1": {
+      "value": "ШАБ%",
+      "duration": "Ұзақтығы"
+    },
+    "buff_common_atk_buff_potion_2": {
+      "value": "ШАБ",
+      "duration": "Ұзақтығы"
+    },
+    "buff_common_ctr_buff_potion_1": {
+      "value": "Крит. мүмкіндік",
+      "duration": "Ұзақтығы"
+    },
+    "buff_common_cdr_buff_potion_1": {
+      "value": "Комбо дағды қайта жүктелу көбейткіші",
+      "duration": "Ұзақтығы"
+    },
+    "buff_common_usprt_buff_potion_1": {
+      "value": "Суперэнергия жинау тиімділігі",
+      "duration": "Ұзақтығы"
+    },
+    "buff_common_healrt_buff_potion_1": {
+      "value": "Шығыс емдеу",
+      "duration": "Ұзақтығы"
+    },
+    "buff_common_healrt_buff_potion_2": {
+      "value": "Алынатын емдеу",
+      "duration": "Ұзақтығы"
+    },
+    "buff_common_mushroom_buff_potion_1": {
+      "duration": "Ұзақтығы"
+    }
+  },
+  "buffsShort": {
+    "buff_common_heal_potion_1": {
+      "value": "Лезде ӨК қалп."
+    },
+    "buff_common_heal_potion_2": {
+      "value": "Лезде ӨК қалп.",
+      "value2": "Лезде ӨК% қалп."
+    },
+    "buff_common_heal_moss_1": {
+      "triggerheal": "Қалп. ӨК/с",
+      "duration": "Ұзақтығы"
+    },
+    "buff_common_heal_moss_2": {
+      "triggerheal": "Қалп. ӨК/с",
+      "triggerheal2": "Қалп. ӨК%/с",
+      "duration": "Ұзақтығы"
+    },
+    "buff_custom_revive_1": {
+      "value": "Лезде ӨК% қалп."
+    },
+    "buff_common_ultsp_potion_1": {
+      "value": "Лезде суперэнергия"
+    },
+    "buff_common_def_buff_potion_1": {
+      "value": "ҚОРҒ%",
+      "duration": "Ұзақтығы"
+    },
+    "buff_common_def_buff_potion_2": {
+      "value": "ҚОРҒ",
+      "duration": "Ұзақтығы"
+    },
+    "buff_common_def_buff_potion_3": {
+      "value": "ҚОРҒ%",
+      "duration": "Ұзақтығы"
+    },
+    "buff_common_resis_up_potion_1": {
+      "value": "Кіріс зиян көбейтк.",
+      "duration": "Ұзақтығы"
+    },
+    "buff_common_dmg_up_potion_1": {
+      "value": "Келтірілетін зиян",
+      "duration": "Ұзақтығы"
+    },
+    "buff_common_phydmg_up_potion_1": {
+      "value": "Келтірілетін физ. зиян",
+      "duration": "Ұзақтығы"
+    },
+    "buff_common_mainattri_up_potion_1": {
+      "value": "Барлық сипаттамалар",
+      "duration": "Ұзақтығы"
+    },
+    "buff_common_atk_buff_potion_1": {
+      "value": "ШАБ%",
+      "duration": "Ұзақтығы"
+    },
+    "buff_common_atk_buff_potion_2": {
+      "value": "ШАБ",
+      "duration": "Ұзақтығы"
+    },
+    "buff_common_ctr_buff_potion_1": {
+      "value": "Крит. мүмкіндік",
+      "duration": "Ұзақтығы"
+    },
+    "buff_common_cdr_buff_potion_1": {
+      "value": "Комбо қайта жүкт. көбейтк.",
+      "duration": "Ұзақтығы"
+    },
+    "buff_common_usprt_buff_potion_1": {
+      "value": "Суперэнергия тиімд.",
+      "duration": "Ұзақтығы"
+    },
+    "buff_common_healrt_buff_potion_1": {
+      "value": "Шығыс емдеу",
+      "duration": "Ұзақтығы"
+    },
+    "buff_common_healrt_buff_potion_2": {
+      "value": "Алынатын емдеу",
+      "duration": "Ұзақтығы"
+    },
+    "buff_common_mushroom_buff_potion_1": {
+      "duration": "Ұзақтығы"
+    }
+  },
+  "buffValues": {
+    "buff_common_heal_potion_1": {
+      "value": "{value:0}"
+    },
+    "buff_common_heal_potion_2": {
+      "value": "{value:0}",
+      "value2": "{value2:0.##%}"
+    },
+    "buff_common_heal_moss_1": {
+      "triggerheal": "{triggerheal:0}",
+      "duration": "{duration:0} с"
+    },
+    "buff_common_heal_moss_2": {
+      "triggerheal": "{triggerheal:0}",
+      "triggerheal2": "{triggerheal2:0.##%}",
+      "duration": "{duration:0} с"
+    },
+    "buff_custom_revive_1": {
+      "value": "{value:0.##%}"
+    },
+    "buff_common_ultsp_potion_1": {
+      "value": "{value:0.##%}"
+    },
+    "buff_common_def_buff_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} с"
+    },
+    "buff_common_def_buff_potion_2": {
+      "value": "+{value:0}",
+      "duration": "{duration:0} с"
+    },
+    "buff_common_def_buff_potion_3": {
+      "value": "{value:0.##%}",
+      "duration": "{duration:0} с"
+    },
+    "buff_common_resis_up_potion_1": {
+      "value": "x{value:0.###}",
+      "duration": "{duration:0} с"
+    },
+    "buff_common_dmg_up_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} с"
+    },
+    "buff_common_phydmg_up_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} с"
+    },
+    "buff_common_mainattri_up_potion_1": {
+      "value": "+{value:0}",
+      "duration": "{duration:0} с"
+    },
+    "buff_common_atk_buff_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} с"
+    },
+    "buff_common_atk_buff_potion_2": {
+      "value": "+{value:0}",
+      "duration": "{duration:0} с"
+    },
+    "buff_common_ctr_buff_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} с"
+    },
+    "buff_common_cdr_buff_potion_1": {
+      "value": "x{value:0.###}",
+      "duration": "{duration:0} с"
+    },
+    "buff_common_usprt_buff_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} с"
+    },
+    "buff_common_healrt_buff_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} с"
+    },
+    "buff_common_healrt_buff_potion_2": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} с"
+    },
+    "buff_common_mushroom_buff_potion_1": {
+      "duration": "{duration:0} с"
+    }
+  },
+  "tacticalTitle": {
+    "condType": "Шарт түрі",
+    "castTime": "Қолдану уақыты",
+    "castCount": "Қолдану саны",
+    "castToMainCount": "Басқарылатын оперативникке қолдану саны",
+    "castToMainCountShort": "Басқарылатын оперативникке қолдану саны",
+    "cooldown": "Қайта жүктелу",
+    "recoverTime": "Қалпына келу уақыты",
+    "recoverUpperCount": "Қалпына келтірілген заттар саны"
+  },
+  "tacticalValues": {
+    "castTime": "{value:0.##} с",
+    "castCount": "{value:0}",
+    "castToMainCount": "{value:0}",
+    "cooldown": "{value:0.##} с",
+    "recoverTime": "{value:0.##} с",
+    "recoverUpperCount": "{value:0}"
+  },
+  "tacticalZero": {
+    "castCount": "Шексіз",
+    "castToMainCount": "Шексіз",
+    "cooldown": "Жоқ",
+    "recoverTime": "Жоқ",
+    "recoverUpperCount": "0"
+  },
+  "tacticalCondType": {
+    "null": "Жоқ",
+    "char_hp": "Макс. ӨК пайызы",
+    "char_down": "Оперативниктің қазасы",
+    "arts_reaction": "Оперативникке өнер реакциясы",
+    "ult_energy": "Макс. суперэнергия пайызы",
+    "damage": "Макс. ӨК-ден алынған зиян"
+  },
+  "tacticalCondParam": {
+    "char_hp": {
+      "param1": "{param1:0.##%}",
+      "param2": {
+        "lt": "Аз"
+      }
+    },
+    "ult_energy": {
+      "param1": "{param1:0.##%}",
+      "param2": {
+        "lt": "Аз"
+      }
+    },
+    "damage": {
+      "param1": {
+        "any": "Кез келген"
+      },
+      "param2": "{param2:0.##%}"
+    }
+  },
+  "tacticalCondParamTitle": {
+    "char_hp": {
+      "param1": "Макс. ӨК %",
+      "param2": "Шарт параметрі"
+    },
+    "ult_energy": {
+      "param1": "Макс. суперэнергия %",
+      "param2": "Шарт параметрі"
+    },
+    "damage": {
+      "param1": "Зиян түрі",
+      "param2": "Макс. ӨК %"
+    }
+  },
+  "usableTitle": {
+    "targetType": "Нысана түрі"
+  },
+  "usableTargetTypes": {
+    "user": "Пайдаланушы",
+    "team": "Команда"
   }
 }

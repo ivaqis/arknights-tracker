@@ -166,7 +166,22 @@
     "openXSource": "ოფიციალური პოსტი",
     "detailsXSource": "პოსტის ნახვა x.com-ზე",
     "openWebEvent": "ვებ ღონისძიება",
-    "detailsWebEvent": "ღონისძიების გვერდზე გადასვლა"
+    "detailsWebEvent": "ღონისძიების გვერდზე გადასვლა",
+    "food": {
+      "tabs": {
+        "overview": "მიმოხილვა",
+        "comparison": "შედარება"
+      },
+      "tactical": "ტაქტიკური",
+      "recipe": "რეცეპტი",
+      "openRecipe": "რეცეპტის გახსნა",
+      "table": {
+        "name": "სახელი",
+        "hasBuff": "აქვს ეფექტი",
+        "y": "დიახ",
+        "n": "არა"
+      }
+    }
   },
   "import": {
     "title": "რეკრუტირების ისტორიის იმპორტი",
@@ -486,7 +501,10 @@
       "gatherable": "შეგროვებადი რესურსები",
       "product": "AIC პროდუქცია",
       "usable": "გამოსაყენებელი ნივთები",
-      "facility": "წარმოება"
+      "facility": "წარმოება",
+      "device": "პირადი მოწყობილობა",
+      "nurturance": "იშვიათი მასალები",
+      "other": "სხვა"
     },
     "localeName": {
       "a-z": "ა - ჰ",
@@ -503,7 +521,144 @@
     "localeNameTitle": "სახელი",
     "targetType": "სამიზნის ტიპი",
     "equipCondTitle": "პირობის ტიპი",
-    "buffTitle": "ეფექტი"
+    "buffTitle": "ეფექტი",
+    "itemSubGroups": {
+      "facility_battle": "ბრძოლა",
+      "facility_crafter": "წარმოება",
+      "facility_miner": "მაღაროს დანადგარი",
+      "facility_other": "სხვა",
+      "facility_powerStation": "ელექტროსადგური",
+      "facility_pump": "ტუმბო",
+      "facility_soil": "პლანტაცია",
+      "gatherable_drop": "დროპი",
+      "gatherable_muck": "სასუქი",
+      "gatherable_plant": "ხოჭო",
+      "nature_flowerPlant": "ყვავილი",
+      "nature_grassPlant": "ბალახი",
+      "nature_liquid": "სითხე",
+      "nature_ore": "მადანი",
+      "nature_soilPlant": "პლანტაციის მცენარე",
+      "nature_wood": "ხე",
+      "product_activityXiranite": "ექსპერიმენტული ქსირანიტი",
+      "product_amethyst": "ამეთვისტო",
+      "product_battery": "ბატარეა",
+      "product_carbon": "ნახშირბადი",
+      "product_component": "კომპონენტი",
+      "product_copper": "კუპრიუმი",
+      "product_fullBottle": "სავსე ბოთლი",
+      "product_iron": "ფერიუმი",
+      "product_liquid": "სითხე",
+      "product_muck": "სასუქი",
+      "product_originium": "ორიჯინიუმი",
+      "product_powder": "ფხვნილი",
+      "product_xiranite": "ქსირანიტი",
+      "usable_bomb": "ასაფეთქებელი",
+      "usable_bottledProdFood": "საკვები",
+      "usable_other": "სხვა",
+      "usable_powder": "ფხვნილი"
+    },
+    "itemTypesTitle": "ნივთის ტიპი",
+    "itemMaterialsTitle": "მასალა",
+    "eventsTitle": "ივენთები",
+    "events": {
+      "nonEvent": "არასაივენთო"
+    },
+    "itemTypes": {
+      "ore": "მადანი",
+      "liquid": "სითხე",
+      "plant": "მცენარე",
+      "plant_seed": "თესლი",
+      "plant_special": "იშვიათი მცენარე",
+      "wood": "ხე",
+      "ingot": "ზოდი",
+      "powder": "ფხვნილი",
+      "compressed_powder": "დაპრესილი ფხვნილი",
+      "part": "დეტალი",
+      "component": "კომპონენტი",
+      "battery": "ბატარეა",
+      "bottle": "ბოთლი",
+      "hulu": "მათარა",
+      "tool": "ინსტრუმენტი",
+      "muck": "სასუქი",
+      "full_bottle": "სავსე ბოთლი",
+      "bomb": "ასაფეთქებელი",
+      "hp_recovery": "HP-ის აღდგენა",
+      "food": "საკვები",
+      "special_food": "სპეც. საკვები",
+      "insect": "მწერი",
+      "drop": "დროპი",
+      "miner": "მაღაროს დანადგარი",
+      "pump": "ტუმბო",
+      "crafter": "წარმოება",
+      "power": "ენერგია",
+      "soil": "პლანტაცია",
+      "battle": "ბრძოლა",
+      "other": "სხვა",
+      "spcstone": "მინერალი",
+      "mushroom": "სოკო",
+      "crylplant": "კრისტალური მცენარე",
+      "gas": "გაზი",
+      "jar": "კონტეინერი",
+      "balloon_recycle": "აეროევაკუატორი",
+      "xiranite_radar": "სკანერი",
+      "xiranite_nexus": "ნექსუსი",
+      "full_gas_jar": "სავსე კონტეინერი",
+      "gas_miner": "გაზის ექსტრაქტორი",
+      "sanity": "საღი აზრი",
+      "arrow_chip": "ჩიპი",
+      "lung_box": "პუხლიკ-ლუნის ჯავშანი",
+      "lung": "პუხლიკ-ლუნი",
+      "vaporizer": "გაზის გამფანტველი",
+      "byproduct": "თანმდევი პროდუქტი",
+      "milk": "რძე",
+      "ingredient": "ინგრედიენტი",
+      "fodder": "საკვები",
+      "drink": "სასმელი"
+    },
+    "itemMaterials": {
+      "water": "წყალი",
+      "acid": "მჟავა",
+      "sewage": "ჩამდინარე წყალი",
+      "originium": "ორიჯინიუმი",
+      "amethyst": "ამეთვისტო",
+      "iron": "ფერიუმი",
+      "originium_enr": "ორიჯეოდა",
+      "amethyst_enr": "კრისტონი",
+      "iron_enr": "ფოლადი",
+      "carbon": "ნახშირბადი",
+      "carbon_enr": "სტაბილიზებული ნახშირბადი",
+      "xiranite": "ქსირანიტი",
+      "xiranite_enr": "მძიმე ქსირანიტი",
+      "copper": "კუპრიუმი",
+      "copper_enr": "ჰეტონიტი",
+      "plant_flower_1": "წიწიბურას ყვავილი",
+      "plant_flower_2": "ციტრომი",
+      "plant_flower_3": "ქვიშის ფოთოლი",
+      "plant_grass_1": "ჯინცაო",
+      "plant_grass_2": "იაჯენი",
+      "plant_flower_spc_1": "ცეცხლოვანი წიწიბურა",
+      "plant_flower_spc_2": "უმბრალინი",
+      "plant_grass_spc_1": "ფუმფულა ჯინცაო",
+      "plant_grass_spc_2": "ეკლიანი იაჯენი",
+      "plant_bbflower_1": "აკეტინი",
+      "plant_sp_1": "ლერწმის ჭვავი",
+      "plant_sp_2": "მწარე წიწაკა",
+      "plant_sp_3": "ნეფრიტის ჟენშენი",
+      "plant_sp_4": "ქარვის ბრინჯი",
+      "nonMaterial": "მასალის გარეშე",
+      "inert": "ინერგენი",
+      "copper_xiranite": "პროტოკუპრიუმი",
+      "copper_poly": "პროტოქსირანოკუპრიუმი",
+      "bean_1": "მრგვალი ლობიო",
+      "potato_1": "ბრტყელი ბოლქვი",
+      "cabbage_1": "კომბოსტო",
+      "canolaflower_1": "ზეთოვანი ყვავილი",
+      "mushroom_1": "გემრიელი სოკო",
+      "strawberry_1": "მჟავე კენკრა",
+      "sugarcane_1": "ხრაშუნა ლერწამი",
+      "tomato_1": "ტომატინკა",
+      "whitegourd_1": "თეთრი გოგრა"
+    }
   },
   "menu": {
     "about": "პერსონაჟის შესახებ",
@@ -569,7 +724,8 @@
     "none": "ესენციის გარეშე",
     "essence": "ესენცია",
     "addEssence": "ესენციის დამატება",
-    "usefulnessTooltip": "ამ ტიპის ნივთების რაოდენობა, რომლებისთვისაც ეს აღჭურვილობა კარგი კომბინაციაა"
+    "usefulnessTooltip": "ამ ტიპის ნივთების რაოდენობა, რომლებისთვისაც ეს აღჭურვილობა კარგი კომბინაციაა",
+    "effects": "ეფექტები"
   },
   "bioValues": {
     "Unknown": "უცნობია"
@@ -870,7 +1026,8 @@
       "availableFormulas": "ხელმისაწვდომი რეცეპტები",
       "availableFunctions": "ხელმისაწვდომი ფუნქციები",
       "resourceCollection": "შეგროვებადი რესურსები",
-      "currentFormulas": "მიმდინარე რეცეპტები"
+      "currentFormulas": "მიმდინარე რეცეპტები",
+      "environment": "გარემო"
     },
     "craftSource": {
       "hub": "ავტომატიზაციის ბირთვი",
@@ -1145,5 +1302,352 @@
     "plan": "გეგმა",
     "commonTeams": "პოპულარული გუნდები",
     "noTeams": "ამ ეტაპისთვის გუნდები არ მოიძებნა"
+  },
+  "buffNames": {
+    "buff_common_heal_potion_1": "HP-ის აღდგენა",
+    "buff_common_heal_potion_2": "HP% + HP აღდგენა",
+    "buff_common_heal_moss_1": "HP/წმ აღდგენა",
+    "buff_common_heal_moss_2": "(HP% + HP)/წმ აღდგენა",
+    "buff_custom_revive_1": "გაცოცხლება",
+    "buff_common_ultsp_potion_1": "ულტიმეიტის ენერგიის აღდგენა",
+    "buff_common_def_buff_potion_1": "დაცვა%-ის ზრდა",
+    "buff_common_def_buff_potion_2": "დაცვის ზრდა",
+    "buff_common_def_buff_potion_3": "დაცვა%-ის შემცირება",
+    "buff_common_resis_up_potion_1": "ზიანის შემცირება",
+    "buff_common_dmg_up_potion_1": "ზიანის ზრდა",
+    "buff_common_phydmg_up_potion_1": "ფიზ. ზიანის ზრდა",
+    "buff_common_mainattri_up_potion_1": "ყველა ატრიბუტის ზრდა",
+    "buff_common_atk_buff_potion_1": "შეტევა%-ის ზრდა",
+    "buff_common_atk_buff_potion_2": "შეტევის ზრდა",
+    "buff_common_ctr_buff_potion_1": "კრიტ. შანსის ზრდა",
+    "buff_common_cdr_buff_potion_1": "კომბო უნარის CD-ის შემცირება",
+    "buff_common_usprt_buff_potion_1": "ულტიმეიტის დამუხტვის ეფექტ. ზრდა",
+    "buff_common_healrt_buff_potion_1": "გამავალი მკურნალობის ზრდა",
+    "buff_common_healrt_buff_potion_2": "მიღებული მკურნალობის ზრდა",
+    "buff_common_dispel_potion": "ხელოვნების ეფექტებისა და რეაქციების მოხსნა",
+    "buff_common_mushroom_buff_potion_1": "შემთხვევითი გაძლიერება"
+  },
+  "buffs": {
+    "buff_common_heal_potion_1": {
+      "value": "მყისიერი HP აღდგენა"
+    },
+    "buff_common_heal_potion_2": {
+      "value": "მყისიერი HP აღდგენა",
+      "value2": "მყისიერი HP% აღდგენა"
+    },
+    "buff_common_heal_moss_1": {
+      "triggerheal": "HP-ის აღდგენა/წმ",
+      "duration": "ხანგრძლივობა"
+    },
+    "buff_common_heal_moss_2": {
+      "triggerheal": "HP-ის აღდგენა/წმ",
+      "triggerheal2": "HP%-ის აღდგენა/წმ",
+      "duration": "ხანგრძლივობა"
+    },
+    "buff_custom_revive_1": {
+      "value": "მყისიერი HP% აღდგენა"
+    },
+    "buff_common_ultsp_potion_1": {
+      "value": "ულტიმეიტის ენერგიის მყისიერი აღდგენა"
+    },
+    "buff_common_def_buff_potion_1": {
+      "value": "დაცვა%",
+      "duration": "ხანგრძლივობა"
+    },
+    "buff_common_def_buff_potion_2": {
+      "value": "დაცვა",
+      "duration": "ხანგრძლივობა"
+    },
+    "buff_common_def_buff_potion_3": {
+      "value": "დაცვა%",
+      "duration": "ხანგრძლივობა"
+    },
+    "buff_common_resis_up_potion_1": {
+      "value": "მიღებული ზიანის მამრავლი",
+      "duration": "ხანგრძლივობა"
+    },
+    "buff_common_dmg_up_potion_1": {
+      "value": "მიყენებული ზიანი",
+      "duration": "ხანგრძლივობა"
+    },
+    "buff_common_phydmg_up_potion_1": {
+      "value": "მიყენებული ფიზ. ზიანი",
+      "duration": "ხანგრძლივობა"
+    },
+    "buff_common_mainattri_up_potion_1": {
+      "value": "ყველა ატრიბუტი",
+      "duration": "ხანგრძლივობა"
+    },
+    "buff_common_atk_buff_potion_1": {
+      "value": "შეტევა%",
+      "duration": "ხანგრძლივობა"
+    },
+    "buff_common_atk_buff_potion_2": {
+      "value": "შეტევა",
+      "duration": "ხანგრძლივობა"
+    },
+    "buff_common_ctr_buff_potion_1": {
+      "value": "კრიტ. შანსი",
+      "duration": "ხანგრძლივობა"
+    },
+    "buff_common_cdr_buff_potion_1": {
+      "value": "კომბო უნარის CD-ის მამრავლი",
+      "duration": "ხანგრძლივობა"
+    },
+    "buff_common_usprt_buff_potion_1": {
+      "value": "ულტიმეიტის დამუხტვის ეფექტურობა",
+      "duration": "ხანგრძლივობა"
+    },
+    "buff_common_healrt_buff_potion_1": {
+      "value": "გამავალი მკურნალობა",
+      "duration": "ხანგრძლივობა"
+    },
+    "buff_common_healrt_buff_potion_2": {
+      "value": "მიღებული მკურნალობა",
+      "duration": "ხანგრძლივობა"
+    },
+    "buff_common_mushroom_buff_potion_1": {
+      "duration": "ხანგრძლივობა"
+    }
+  },
+  "buffsShort": {
+    "buff_common_heal_potion_1": {
+      "value": "მყის. HP აღდგ."
+    },
+    "buff_common_heal_potion_2": {
+      "value": "მყის. HP აღდგ.",
+      "value2": "მყის. HP% აღდგ."
+    },
+    "buff_common_heal_moss_1": {
+      "triggerheal": "აღდგ. HP/წმ",
+      "duration": "ხანგრძლივობა"
+    },
+    "buff_common_heal_moss_2": {
+      "triggerheal": "აღდგ. HP/წმ",
+      "triggerheal2": "აღდგ. HP%/წმ",
+      "duration": "ხანგრძლივობა"
+    },
+    "buff_custom_revive_1": {
+      "value": "მყის. HP% აღდგ."
+    },
+    "buff_common_ultsp_potion_1": {
+      "value": "მყის. ულტ. ენერგია"
+    },
+    "buff_common_def_buff_potion_1": {
+      "value": "დაცვა%",
+      "duration": "ხანგრძლივობა"
+    },
+    "buff_common_def_buff_potion_2": {
+      "value": "დაცვა",
+      "duration": "ხანგრძლივობა"
+    },
+    "buff_common_def_buff_potion_3": {
+      "value": "დაცვა%",
+      "duration": "ხანგრძლივობა"
+    },
+    "buff_common_resis_up_potion_1": {
+      "value": "მიღ. ზიანის მამრ.",
+      "duration": "ხანგრძლივობა"
+    },
+    "buff_common_dmg_up_potion_1": {
+      "value": "მიყენებული ზიანი",
+      "duration": "ხანგრძლივობა"
+    },
+    "buff_common_phydmg_up_potion_1": {
+      "value": "მიყენებული ფიზ. ზიანი",
+      "duration": "ხანგრძლივობა"
+    },
+    "buff_common_mainattri_up_potion_1": {
+      "value": "ყველა ატრიბუტი",
+      "duration": "ხანგრძლივობა"
+    },
+    "buff_common_atk_buff_potion_1": {
+      "value": "შეტევა%",
+      "duration": "ხანგრძლივობა"
+    },
+    "buff_common_atk_buff_potion_2": {
+      "value": "შეტევა",
+      "duration": "ხანგრძლივობა"
+    },
+    "buff_common_ctr_buff_potion_1": {
+      "value": "კრიტ. შანსი",
+      "duration": "ხანგრძლივობა"
+    },
+    "buff_common_cdr_buff_potion_1": {
+      "value": "კომბო CD მამრავლი",
+      "duration": "ხანგრძლივობა"
+    },
+    "buff_common_usprt_buff_potion_1": {
+      "value": "ულტ. ეფექტ.",
+      "duration": "ხანგრძლივობა"
+    },
+    "buff_common_healrt_buff_potion_1": {
+      "value": "გამავალი მკურნალობა",
+      "duration": "ხანგრძლივობა"
+    },
+    "buff_common_healrt_buff_potion_2": {
+      "value": "მიღებული მკურნალობა",
+      "duration": "ხანგრძლივობა"
+    },
+    "buff_common_mushroom_buff_potion_1": {
+      "duration": "ხანგრძლივობა"
+    }
+  },
+  "buffValues": {
+    "buff_common_heal_potion_1": {
+      "value": "{value:0}"
+    },
+    "buff_common_heal_potion_2": {
+      "value": "{value:0}",
+      "value2": "{value2:0.##%}"
+    },
+    "buff_common_heal_moss_1": {
+      "triggerheal": "{triggerheal:0}",
+      "duration": "{duration:0} წმ"
+    },
+    "buff_common_heal_moss_2": {
+      "triggerheal": "{triggerheal:0}",
+      "triggerheal2": "{triggerheal2:0.##%}",
+      "duration": "{duration:0} წმ"
+    },
+    "buff_custom_revive_1": {
+      "value": "{value:0.##%}"
+    },
+    "buff_common_ultsp_potion_1": {
+      "value": "{value:0.##%}"
+    },
+    "buff_common_def_buff_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} წმ"
+    },
+    "buff_common_def_buff_potion_2": {
+      "value": "+{value:0}",
+      "duration": "{duration:0} წმ"
+    },
+    "buff_common_def_buff_potion_3": {
+      "value": "{value:0.##%}",
+      "duration": "{duration:0} წმ"
+    },
+    "buff_common_resis_up_potion_1": {
+      "value": "x{value:0.###}",
+      "duration": "{duration:0} წმ"
+    },
+    "buff_common_dmg_up_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} წმ"
+    },
+    "buff_common_phydmg_up_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} წმ"
+    },
+    "buff_common_mainattri_up_potion_1": {
+      "value": "+{value:0}",
+      "duration": "{duration:0} წმ"
+    },
+    "buff_common_atk_buff_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} წმ"
+    },
+    "buff_common_atk_buff_potion_2": {
+      "value": "+{value:0}",
+      "duration": "{duration:0} წმ"
+    },
+    "buff_common_ctr_buff_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} წმ"
+    },
+    "buff_common_cdr_buff_potion_1": {
+      "value": "x{value:0.###}",
+      "duration": "{duration:0} წმ"
+    },
+    "buff_common_usprt_buff_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} წმ"
+    },
+    "buff_common_healrt_buff_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} წმ"
+    },
+    "buff_common_healrt_buff_potion_2": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} წმ"
+    },
+    "buff_common_mushroom_buff_potion_1": {
+      "duration": "{duration:0} წმ"
+    }
+  },
+  "tacticalTitle": {
+    "condType": "პირობის ტიპი",
+    "castTime": "გამოყენების დრო",
+    "castCount": "გამოყენების რაოდენობა",
+    "castToMainCount": "გამოყენება მართულ ოპერატორზე",
+    "castToMainCountShort": "გამოყენება მართულ ოპერატორზე",
+    "cooldown": "გადატენვა",
+    "recoverTime": "აღდგენის დრო",
+    "recoverUpperCount": "აღდგენილი ნივთების რაოდენობა"
+  },
+  "tacticalValues": {
+    "castTime": "{value:0.##} წმ",
+    "castCount": "{value:0}",
+    "castToMainCount": "{value:0}",
+    "cooldown": "{value:0.##} წმ",
+    "recoverTime": "{value:0.##} წმ",
+    "recoverUpperCount": "{value:0}"
+  },
+  "tacticalZero": {
+    "castCount": "შეუზღუდავი",
+    "castToMainCount": "შეუზღუდავი",
+    "cooldown": "არა",
+    "recoverTime": "არა",
+    "recoverUpperCount": "0"
+  },
+  "tacticalCondType": {
+    "null": "არა",
+    "char_hp": "მაქს. HP-ის პროცენტი",
+    "char_down": "ოპერატორის სიკვდილი",
+    "arts_reaction": "ხელოვნების რეაქცია ოპერატორზე",
+    "ult_energy": "მაქს. ულტიმეიტის ენერგიის პროცენტი",
+    "damage": "მიღებული ზიანი მაქს. HP-დან"
+  },
+  "tacticalCondParam": {
+    "char_hp": {
+      "param1": "{param1:0.##%}",
+      "param2": {
+        "lt": "ნაკლები ვიდრე"
+      }
+    },
+    "ult_energy": {
+      "param1": "{param1:0.##%}",
+      "param2": {
+        "lt": "ნაკლები ვიდრე"
+      }
+    },
+    "damage": {
+      "param1": {
+        "any": "ნებისმიერი"
+      },
+      "param2": "{param2:0.##%}"
+    }
+  },
+  "tacticalCondParamTitle": {
+    "char_hp": {
+      "param1": "მაქს. HP-ის %",
+      "param2": "პირობის პარამეტრი"
+    },
+    "ult_energy": {
+      "param1": "მაქს. ულტიმეიტის ენერგიის %",
+      "param2": "პირობის პარამეტრი"
+    },
+    "damage": {
+      "param1": "ზიანის ტიპი",
+      "param2": "მაქს. HP-ის %"
+    }
+  },
+  "usableTitle": {
+    "targetType": "სამიზნის ტიპი"
+  },
+  "usableTargetTypes": {
+    "user": "მომხმარებელი",
+    "team": "გუნდი"
   }
 }

@@ -203,9 +203,18 @@
     "detailsWebEvent": "Ir para a página do evento",
     "food": {
       "tabs": {
-        "overview": "Visão Geral"
+        "overview": "Visão Geral",
+        "comparison": "Comparação"
       },
-      "tactical": "Item Tático"
+      "tactical": "Item Tático",
+      "recipe": "Receita",
+      "openRecipe": "Abrir receita",
+      "table": {
+        "name": "Nome",
+        "hasBuff": "Tem efeito",
+        "y": "Sim",
+        "n": "Não"
+      }
     }
   },
   "bannerTypes": {
@@ -741,7 +750,8 @@
       "usable": "Itens Utilizáveis",
       "facility": "Produção",
       "device": "Dispositivo Pessoal",
-      "nurturance": "Materiais Raros"
+      "nurturance": "Materiais Raros",
+      "other": "Outros"
     },
     "localeName": {
       "a-z": "A - Z",
@@ -760,7 +770,145 @@
     "equipCondTitle": "Tipo de condição",
     "buffTitle": "Efeito",
     "usageEffect": "Efeito de Uso",
-    "usable": "Utilizável"
+    "usable": "Utilizável",
+    "itemGroup": "Categoria do Item",
+    "itemSubGroups": {
+      "facility_battle": "Combate",
+      "facility_crafter": "Produção",
+      "facility_miner": "Minerador",
+      "facility_other": "Outros",
+      "facility_powerStation": "Usina Elétrica",
+      "facility_pump": "Bomba",
+      "facility_soil": "Plantação",
+      "gatherable_drop": "Saque",
+      "gatherable_muck": "Adubo",
+      "gatherable_plant": "Inseto",
+      "nature_flowerPlant": "Flor",
+      "nature_grassPlant": "Grama",
+      "nature_liquid": "Líquido",
+      "nature_ore": "Minério",
+      "nature_soilPlant": "Planta de Cultivo",
+      "nature_wood": "Madeira",
+      "product_activityXiranite": "Xiranita Experimental",
+      "product_amethyst": "Ametista",
+      "product_battery": "Bateria",
+      "product_carbon": "Carbono",
+      "product_component": "Componente",
+      "product_copper": "Cuprium",
+      "product_fullBottle": "Garrafa Cheia",
+      "product_iron": "Ferrium",
+      "product_liquid": "Líquido",
+      "product_muck": "Fertilizante",
+      "product_originium": "Originium",
+      "product_powder": "Pó",
+      "product_xiranite": "Xiranita",
+      "usable_bomb": "Bomba",
+      "usable_bottledProdFood": "Alimentos",
+      "usable_other": "Outros",
+      "usable_powder": "Pó"
+    },
+    "itemTypesTitle": "Tipo do Item",
+    "itemMaterialsTitle": "Material",
+    "eventsTitle": "Eventos",
+    "events": {
+      "nonEvent": "Não-evento"
+    },
+    "itemTypes": {
+      "ore": "Minério",
+      "liquid": "Líquido",
+      "plant": "Plantar",
+      "plant_seed": "Semente",
+      "plant_special": "Planta Especial",
+      "wood": "Madeira",
+      "ingot": "Lingote",
+      "powder": "Pó",
+      "compressed_powder": "Pó Comprimido",
+      "part": "Peça",
+      "component": "Componente",
+      "battery": "Bateria",
+      "bottle": "Garrafa",
+      "hulu": "Cabaça",
+      "tool": "Ferramenta",
+      "muck": "Adubo",
+      "full_bottle": "Garrafa Cheia",
+      "bomb": "Bomba",
+      "hp_recovery": "Recuperação de PV",
+      "food": "Alimentos",
+      "special_food": "Comida Especial",
+      "insect": "Inseto",
+      "drop": "Saque",
+      "miner": "Minerador",
+      "pump": "Bomba",
+      "crafter": "Produção",
+      "power": "Energia",
+      "soil": "Plantação",
+      "battle": "Combate",
+      "other": "Outros",
+      "spcstone": "Mineral",
+      "mushroom": "Cogumelo",
+      "crylplant": "Planta de Cristal",
+      "gas": "Gás",
+      "jar": "Recipiente",
+      "balloon_recycle": "Aerorrecuperador",
+      "xiranite_radar": "Scanner",
+      "xiranite_nexus": "Nexus",
+      "full_gas_jar": "Recipiente Cheio",
+      "gas_miner": "Extrator de Gás",
+      "sanity": "Sanidade",
+      "arrow_chip": "Chip",
+      "lung_box": "Casca de Lung Fofinho",
+      "lung": "Lung Fofinho",
+      "vaporizer": "Dispersor de Gás",
+      "byproduct": "Subproduto",
+      "milk": "Leite",
+      "ingredient": "Ingrediente",
+      "fodder": "Ração",
+      "drink": "Bebida"
+    },
+    "itemMaterials": {
+      "water": "Água",
+      "acid": "Ácido",
+      "sewage": "Esgoto",
+      "originium": "Originium",
+      "amethyst": "Ametista",
+      "iron": "Ferrium",
+      "originium_enr": "Origocrosta",
+      "amethyst_enr": "Criston",
+      "iron_enr": "Aço",
+      "carbon": "Carbono",
+      "carbon_enr": "Carbono Estabilizado",
+      "xiranite": "Xiranita",
+      "xiranite_enr": "Xiranita Pesada",
+      "copper": "Cuprium",
+      "copper_enr": "Hetonita",
+      "plant_flower_1": "Flor de Cervina",
+      "plant_flower_2": "Citroma",
+      "plant_flower_3": "Folha Rugosa",
+      "plant_grass_1": "Capim-Seda",
+      "plant_grass_2": "Broto-Agulha",
+      "plant_flower_spc_1": "Cervina Vermelha",
+      "plant_flower_spc_2": "Umbralina",
+      "plant_grass_spc_1": "Capim-Seda Amaciado",
+      "plant_grass_spc_2": "Broto-Agulha Espinhoso",
+      "plant_bbflower_1": "Aketina",
+      "plant_sp_1": "Centeio de Junco",
+      "plant_sp_2": "Pimenta Azeda",
+      "plant_sp_3": "Ginseng Redjade",
+      "plant_sp_4": "Arroz Âmbar",
+      "nonMaterial": "Sem Material",
+      "inert": "Inergênio",
+      "copper_xiranite": "Proto Cuprium",
+      "copper_poly": "Xiran-Cuprium Proto",
+      "bean_1": "Ervilhota",
+      "potato_1": "Tuberpingo",
+      "cabbage_1": "Repolho",
+      "canolaflower_1": "Semente Oleaginosa",
+      "mushroom_1": "Conservamelo",
+      "strawberry_1": "Azedinha",
+      "sugarcane_1": "Cana Crocante",
+      "tomato_1": "Tomate Silvestre",
+      "whitegourd_1": "Melão Branco"
+    }
   },
   "menu": {
     "about": "Sobre",
@@ -846,7 +994,8 @@
     "goToEssences": "Ir para Essências",
     "essenceLocations": "Localizações das essências",
     "recommendedOperators": "Operadores recomendados",
-    "costValue2": "Custos de PH"
+    "costValue2": "Custos de PH",
+    "effects": "Efeitos"
   },
   "bioValues": {
     "Unknown": "Desconhecido"
@@ -3681,7 +3830,8 @@
       "availableFormulas": "Fórmulas Disponíveis",
       "availableFunctions": "Funções Disponíveis",
       "resourceCollection": "Recursos Coletáveis",
-      "currentFormulas": "Fórmulas atuais"
+      "currentFormulas": "Fórmulas atuais",
+      "environment": "Ambiente"
     },
     "craftSource": {
       "hub": "Núcleo de Automação",
@@ -4386,7 +4536,12 @@
     "selectCount": "Escolha: {count}"
   },
   "tacticalCondType": {
-    "null": "Nenhum"
+    "null": "Nenhum",
+    "char_hp": "Porcentagem do PV máx.",
+    "char_down": "Morte do Operador",
+    "arts_reaction": "Reação de Artes no Operador",
+    "ult_energy": "Porcentagem da Energia Suprema máx.",
+    "damage": "DNO Recebido em relação ao PV máx."
   },
   "advancedSearch": "Pesquisa avançada",
   "loadMore": "Carregar mais",
@@ -4402,5 +4557,344 @@
     "domainshop_channel_map02_1": "Redistribuidor do Vale de Jingyu",
     "domainshop_channel_map02_2": "Redistribuidor da Pedra de Marcação",
     "domainshop_channel_map02_3": "Redistribuidor da Passagem de Yinglung"
+  },
+  "buffNames": {
+    "buff_common_heal_potion_1": "Recuperação de PV",
+    "buff_common_heal_potion_2": "Recuperação de PV% + PV",
+    "buff_common_heal_moss_1": "Recuperação de PV/s",
+    "buff_common_heal_moss_2": "Recuperação de (PV% + PV)/s",
+    "buff_custom_revive_1": "Reviver",
+    "buff_common_ultsp_potion_1": "Rec. de Energia Suprema",
+    "buff_common_def_buff_potion_1": "Aumento de DEF%",
+    "buff_common_def_buff_potion_2": "Aumento de DEF",
+    "buff_common_def_buff_potion_3": "Redução de DEF%",
+    "buff_common_resis_up_potion_1": "Resistência a DNO",
+    "buff_common_dmg_up_potion_1": "Aumento de DNO",
+    "buff_common_phydmg_up_potion_1": "Aumento de DNO Físico",
+    "buff_common_mainattri_up_potion_1": "Aumento de Todos os Atributos",
+    "buff_common_atk_buff_potion_1": "Aumento de ATQ%",
+    "buff_common_atk_buff_potion_2": "Aumento de ATQ",
+    "buff_common_ctr_buff_potion_1": "Aumento de Taxa Crítica",
+    "buff_common_cdr_buff_potion_1": "Redução de TR de Combo",
+    "buff_common_usprt_buff_potion_1": "Aumento de Ef. Energia Suprema",
+    "buff_common_healrt_buff_potion_1": "Aumento de Tratamento Causado",
+    "buff_common_healrt_buff_potion_2": "Aumento de Tratamento Recebido",
+    "buff_common_dispel_potion": "Dissipar Inflições e Reações de Artes",
+    "buff_common_mushroom_buff_potion_1": "Bônus aleatório"
+  },
+  "buffs": {
+    "buff_common_heal_potion_1": {
+      "value": "Recuperação Instantânea de PV"
+    },
+    "buff_common_heal_potion_2": {
+      "value": "Recuperação Instantânea de PV",
+      "value2": "Recuperação Instantânea de PV%"
+    },
+    "buff_common_heal_moss_1": {
+      "triggerheal": "Recuperação de PV/s",
+      "duration": "Duração"
+    },
+    "buff_common_heal_moss_2": {
+      "triggerheal": "Recuperação de PV/s",
+      "triggerheal2": "Recuperação de PV%/s",
+      "duration": "Duração"
+    },
+    "buff_custom_revive_1": {
+      "value": "Recuperação Instantânea de PV%"
+    },
+    "buff_common_ultsp_potion_1": {
+      "value": "Recuperação Instantânea de Energia Suprema"
+    },
+    "buff_common_def_buff_potion_1": {
+      "value": "DEF%",
+      "duration": "Duração"
+    },
+    "buff_common_def_buff_potion_2": {
+      "value": "DEF",
+      "duration": "Duração"
+    },
+    "buff_common_def_buff_potion_3": {
+      "value": "DEF%",
+      "duration": "Duração"
+    },
+    "buff_common_resis_up_potion_1": {
+      "value": "Multiplicador de DNO Recebido",
+      "duration": "Duração"
+    },
+    "buff_common_dmg_up_potion_1": {
+      "value": "Todo DNO Causado",
+      "duration": "Duração"
+    },
+    "buff_common_phydmg_up_potion_1": {
+      "value": "DNO Físico Causado",
+      "duration": "Duração"
+    },
+    "buff_common_mainattri_up_potion_1": {
+      "value": "Todos os Atributos",
+      "duration": "Duração"
+    },
+    "buff_common_atk_buff_potion_1": {
+      "value": "ATQ%",
+      "duration": "Duração"
+    },
+    "buff_common_atk_buff_potion_2": {
+      "value": "ATQ",
+      "duration": "Duração"
+    },
+    "buff_common_ctr_buff_potion_1": {
+      "value": "Taxa de Críticos",
+      "duration": "Duração"
+    },
+    "buff_common_cdr_buff_potion_1": {
+      "value": "Multiplicador de TR de Combo",
+      "duration": "Duração"
+    },
+    "buff_common_usprt_buff_potion_1": {
+      "value": "Eficiência de Energia Suprema",
+      "duration": "Duração"
+    },
+    "buff_common_healrt_buff_potion_1": {
+      "value": "Tratamento Causado",
+      "duration": "Duração"
+    },
+    "buff_common_healrt_buff_potion_2": {
+      "value": "Tratamento Recebido",
+      "duration": "Duração"
+    },
+    "buff_common_mushroom_buff_potion_1": {
+      "duration": "Duração"
+    }
+  },
+  "buffsShort": {
+    "buff_common_heal_potion_1": {
+      "value": "Rec. Inst. PV"
+    },
+    "buff_common_heal_potion_2": {
+      "value": "Rec. Inst. PV",
+      "value2": "Rec. Inst. PV%"
+    },
+    "buff_common_heal_moss_1": {
+      "triggerheal": "Rec. PV/s",
+      "duration": "Duração"
+    },
+    "buff_common_heal_moss_2": {
+      "triggerheal": "Rec. PV/s",
+      "triggerheal2": "Rec. PV%/s",
+      "duration": "Duração"
+    },
+    "buff_custom_revive_1": {
+      "value": "Rec. Inst. PV%"
+    },
+    "buff_common_ultsp_potion_1": {
+      "value": "Rec. Inst. Energia Supr."
+    },
+    "buff_common_def_buff_potion_1": {
+      "value": "DEF%",
+      "duration": "Duração"
+    },
+    "buff_common_def_buff_potion_2": {
+      "value": "DEF",
+      "duration": "Duração"
+    },
+    "buff_common_def_buff_potion_3": {
+      "value": "DEF%",
+      "duration": "Duração"
+    },
+    "buff_common_resis_up_potion_1": {
+      "value": "Mult. DNO Recebido",
+      "duration": "Duração"
+    },
+    "buff_common_dmg_up_potion_1": {
+      "value": "Todo DNO Causado",
+      "duration": "Duração"
+    },
+    "buff_common_phydmg_up_potion_1": {
+      "value": "DNO Físico Causado",
+      "duration": "Duração"
+    },
+    "buff_common_mainattri_up_potion_1": {
+      "value": "Todos os Atributos",
+      "duration": "Duração"
+    },
+    "buff_common_atk_buff_potion_1": {
+      "value": "ATQ%",
+      "duration": "Duração"
+    },
+    "buff_common_atk_buff_potion_2": {
+      "value": "ATQ",
+      "duration": "Duração"
+    },
+    "buff_common_ctr_buff_potion_1": {
+      "value": "Taxa de Críticos",
+      "duration": "Duração"
+    },
+    "buff_common_cdr_buff_potion_1": {
+      "value": "Mult. TR Combo",
+      "duration": "Duração"
+    },
+    "buff_common_usprt_buff_potion_1": {
+      "value": "Ef. Energia Supr.",
+      "duration": "Duração"
+    },
+    "buff_common_healrt_buff_potion_1": {
+      "value": "Tratamento Causado",
+      "duration": "Duração"
+    },
+    "buff_common_healrt_buff_potion_2": {
+      "value": "Tratamento Recebido",
+      "duration": "Duração"
+    },
+    "buff_common_mushroom_buff_potion_1": {
+      "duration": "Duração"
+    }
+  },
+  "buffValues": {
+    "buff_common_heal_potion_1": {
+      "value": "{value:0}"
+    },
+    "buff_common_heal_potion_2": {
+      "value": "{value:0}",
+      "value2": "{value2:0.##%}"
+    },
+    "buff_common_heal_moss_1": {
+      "triggerheal": "{triggerheal:0}",
+      "duration": "{duration:0} s"
+    },
+    "buff_common_heal_moss_2": {
+      "triggerheal": "{triggerheal:0}",
+      "triggerheal2": "{triggerheal2:0.##%}",
+      "duration": "{duration:0} s"
+    },
+    "buff_custom_revive_1": {
+      "value": "{value:0.##%}"
+    },
+    "buff_common_ultsp_potion_1": {
+      "value": "{value:0.##%}"
+    },
+    "buff_common_def_buff_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} s"
+    },
+    "buff_common_def_buff_potion_2": {
+      "value": "+{value:0}",
+      "duration": "{duration:0} s"
+    },
+    "buff_common_def_buff_potion_3": {
+      "value": "{value:0.##%}",
+      "duration": "{duration:0} s"
+    },
+    "buff_common_resis_up_potion_1": {
+      "value": "x{value:0.###}",
+      "duration": "{duration:0} s"
+    },
+    "buff_common_dmg_up_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} s"
+    },
+    "buff_common_phydmg_up_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} s"
+    },
+    "buff_common_mainattri_up_potion_1": {
+      "value": "+{value:0}",
+      "duration": "{duration:0} s"
+    },
+    "buff_common_atk_buff_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} s"
+    },
+    "buff_common_atk_buff_potion_2": {
+      "value": "+{value:0}",
+      "duration": "{duration:0} s"
+    },
+    "buff_common_ctr_buff_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} s"
+    },
+    "buff_common_cdr_buff_potion_1": {
+      "value": "x{value:0.###}",
+      "duration": "{duration:0} s"
+    },
+    "buff_common_usprt_buff_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} s"
+    },
+    "buff_common_healrt_buff_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} s"
+    },
+    "buff_common_healrt_buff_potion_2": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} s"
+    },
+    "buff_common_mushroom_buff_potion_1": {
+      "duration": "{duration:0} s"
+    }
+  },
+  "tacticalTitle": {
+    "condType": "Tipo de Condição",
+    "castTime": "Tempo de Uso",
+    "castCount": "Quantidade de Usos",
+    "castToMainCount": "Usos no Operador Controlado",
+    "castToMainCountShort": "Usos no Operador Controlado",
+    "cooldown": "Tempo de Recarga",
+    "recoverTime": "Tempo de Recuperação",
+    "recoverUpperCount": "Itens Recuperados"
+  },
+  "tacticalValues": {
+    "castTime": "{value:0.##} s",
+    "castCount": "{value:0}",
+    "castToMainCount": "{value:0}",
+    "cooldown": "{value:0.##} s",
+    "recoverTime": "{value:0.##} s",
+    "recoverUpperCount": "{value:0}"
+  },
+  "tacticalZero": {
+    "castCount": "Ilimitado",
+    "castToMainCount": "Ilimitado",
+    "cooldown": "Nenhum",
+    "recoverTime": "Nenhum",
+    "recoverUpperCount": "0"
+  },
+  "tacticalCondParam": {
+    "char_hp": {
+      "param1": "{param1:0.##%}",
+      "param2": {
+        "lt": "Menor que"
+      }
+    },
+    "ult_energy": {
+      "param1": "{param1:0.##%}",
+      "param2": {
+        "lt": "Menor que"
+      }
+    },
+    "damage": {
+      "param1": {
+        "any": "Qualquer"
+      },
+      "param2": "{param2:0.##%}"
+    }
+  },
+  "tacticalCondParamTitle": {
+    "char_hp": {
+      "param1": "% do PV máx.",
+      "param2": "Parâmetro de Condição"
+    },
+    "ult_energy": {
+      "param1": "% da Energia Suprema máx.",
+      "param2": "Parâmetro de Condição"
+    },
+    "damage": {
+      "param1": "Tipo de Dano",
+      "param2": "% do PV máx."
+    }
+  },
+  "usableTitle": {
+    "targetType": "Tipo de Alvo"
+  },
+  "usableTargetTypes": {
+    "user": "Usuário",
+    "team": "Equipe"
   }
 }

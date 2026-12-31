@@ -166,7 +166,22 @@
     "openXSource": "Офіційний пост",
     "detailsXSource": "Переглянути публікацію в x.com",
     "openWebEvent": "Вебподія",
-    "detailsWebEvent": "Перейти на сторінку події"
+    "detailsWebEvent": "Перейти на сторінку події",
+    "food": {
+      "tabs": {
+        "overview": "Огляд",
+        "comparison": "Порівняння"
+      },
+      "tactical": "Провіант",
+      "recipe": "Рецепт",
+      "openRecipe": "Відкрити рецепт",
+      "table": {
+        "name": "Назва",
+        "hasBuff": "Має ефект",
+        "y": "Так",
+        "n": "Ні"
+      }
+    }
   },
   "import": {
     "title": "Імпорт історії пошуку талантів",
@@ -486,7 +501,10 @@
       "gatherable": "Збирані ресурси",
       "product": "Продукція AIC",
       "usable": "Витратні предмети",
-      "facility": "Виробництво"
+      "facility": "Виробництво",
+      "device": "Особистий пристрій",
+      "nurturance": "Рідкісні матеріали",
+      "other": "Інше"
     },
     "localeName": {
       "a-z": "А - Я",
@@ -503,7 +521,144 @@
     "localeNameTitle": "Назва",
     "targetType": "Тип цілі",
     "equipCondTitle": "Тип умови",
-    "buffTitle": "Ефект"
+    "buffTitle": "Ефект",
+    "itemSubGroups": {
+      "facility_battle": "Бій",
+      "facility_crafter": "Виробництво",
+      "facility_miner": "Видобувна установка",
+      "facility_other": "Інше",
+      "facility_powerStation": "Електростанція",
+      "facility_pump": "Насос",
+      "facility_soil": "Плантація",
+      "gatherable_drop": "Дроп",
+      "gatherable_muck": "Добриво",
+      "gatherable_plant": "Жук",
+      "nature_flowerPlant": "Квітка",
+      "nature_grassPlant": "Трава",
+      "nature_liquid": "Рідина",
+      "nature_ore": "Руда",
+      "nature_soilPlant": "Плантаційна рослина",
+      "nature_wood": "Деревина",
+      "product_activityXiranite": "Експериментальний ксираніт",
+      "product_amethyst": "Аметист",
+      "product_battery": "Батарея",
+      "product_carbon": "Вуглець",
+      "product_component": "Компонент",
+      "product_copper": "Куприй",
+      "product_fullBottle": "Наповнена пляшка",
+      "product_iron": "Ферій",
+      "product_liquid": "Рідина",
+      "product_muck": "Добриво",
+      "product_originium": "Ориджиній",
+      "product_powder": "Порошок",
+      "product_xiranite": "Ксираніт",
+      "usable_bomb": "Вибухівка",
+      "usable_bottledProdFood": "Їжа",
+      "usable_other": "Інше",
+      "usable_powder": "Порошок"
+    },
+    "itemTypesTitle": "Тип предмета",
+    "itemMaterialsTitle": "Матеріал",
+    "eventsTitle": "Події",
+    "events": {
+      "nonEvent": "Не подієвий"
+    },
+    "itemTypes": {
+      "ore": "Руда",
+      "liquid": "Рідина",
+      "plant": "Рослина",
+      "plant_seed": "Насіння",
+      "plant_special": "Рідкісна рослина",
+      "wood": "Деревина",
+      "ingot": "Злиток",
+      "powder": "Порошок",
+      "compressed_powder": "Спресований порошок",
+      "part": "Деталь",
+      "component": "Компонент",
+      "battery": "Батарея",
+      "bottle": "Пляшка",
+      "hulu": "Фляга",
+      "tool": "Інструмент",
+      "muck": "Добриво",
+      "full_bottle": "Наповнена пляшка",
+      "bomb": "Вибухівка",
+      "hp_recovery": "Відновлення ОЗ",
+      "food": "Їжа",
+      "special_food": "Спец. їжа",
+      "insect": "Комаха",
+      "drop": "Дроп",
+      "miner": "Видобувна установка",
+      "pump": "Насос",
+      "crafter": "Виробництво",
+      "power": "Енергія",
+      "soil": "Плантація",
+      "battle": "Бій",
+      "other": "Інше",
+      "spcstone": "Мінерал",
+      "mushroom": "Гриб",
+      "crylplant": "Кристальна рослина",
+      "gas": "Газ",
+      "jar": "Контейнер",
+      "balloon_recycle": "Аероевакуатор",
+      "xiranite_radar": "Сканер",
+      "xiranite_nexus": "Нексус",
+      "full_gas_jar": "Наповнений контейнер",
+      "gas_miner": "Газовий екстрактор",
+      "sanity": "Розум",
+      "arrow_chip": "Чип",
+      "lung_box": "Панцир пухлика-луна",
+      "lung": "Пухлик-лун",
+      "vaporizer": "Розсіювач газу",
+      "byproduct": "Побічний продукт",
+      "milk": "Молоко",
+      "ingredient": "Інгредієнт",
+      "fodder": "Корм",
+      "drink": "Напій"
+    },
+    "itemMaterials": {
+      "water": "Вода",
+      "acid": "Кислота",
+      "sewage": "Стічна вода",
+      "originium": "Ориджиній",
+      "amethyst": "Аметист",
+      "iron": "Ферій",
+      "originium_enr": "Ориджеода",
+      "amethyst_enr": "Кристон",
+      "iron_enr": "Сталь",
+      "carbon": "Вуглець",
+      "carbon_enr": "Стабілізований вуглець",
+      "xiranite": "Ксираніт",
+      "xiranite_enr": "Важкий ксираніт",
+      "copper": "Куприй",
+      "copper_enr": "Гетоніт",
+      "plant_flower_1": "Гречкоцвіт",
+      "plant_flower_2": "Цитром",
+      "plant_flower_3": "Пісколист",
+      "plant_grass_1": "Цзіньцао",
+      "plant_grass_2": "Ячжень",
+      "plant_flower_spc_1": "Вогнегреч",
+      "plant_flower_spc_2": "Умбралін",
+      "plant_grass_spc_1": "Пишний цзіньцао",
+      "plant_grass_spc_2": "Колючий ячжень",
+      "plant_bbflower_1": "Акетин",
+      "plant_sp_1": "Очеретяне жито",
+      "plant_sp_2": "Терпкий перець",
+      "plant_sp_3": "Нефритовий женьшень",
+      "plant_sp_4": "Бурштиновий рис",
+      "nonMaterial": "Без матеріалу",
+      "inert": "Інерген",
+      "copper_xiranite": "Протокуприй",
+      "copper_poly": "Протоксиранокуприй",
+      "bean_1": "Круглий біб",
+      "potato_1": "Плоска бульба",
+      "cabbage_1": "Капуста",
+      "canolaflower_1": "Олійноцвіт",
+      "mushroom_1": "Смакогриб",
+      "strawberry_1": "Кислиця",
+      "sugarcane_1": "Хрустник",
+      "tomato_1": "Томатинка",
+      "whitegourd_1": "Білогарбуз"
+    }
   },
   "menu": {
     "about": "Про персонажа",
@@ -569,7 +724,8 @@
     "none": "Без есенції",
     "essence": "Есенція",
     "addEssence": "Додати есенцію",
-    "usefulnessTooltip": "Кількість спорядження цього типу, для якого даний предмет є хорошим вибором"
+    "usefulnessTooltip": "Кількість спорядження цього типу, для якого даний предмет є хорошим вибором",
+    "effects": "Ефекти"
   },
   "bioValues": {
     "Unknown": "Невідомо"
@@ -870,7 +1026,8 @@
       "availableFormulas": "Доступні рецепти",
       "availableFunctions": "Доступні функції",
       "resourceCollection": "Збирані ресурси",
-      "currentFormulas": "Поточні рецепти"
+      "currentFormulas": "Поточні рецепти",
+      "environment": "Середовище"
     },
     "craftSource": {
       "hub": "Ядро автоматизації",
@@ -1145,5 +1302,352 @@
     "plan": "План",
     "commonTeams": "Популярні команди",
     "noTeams": "Команди для цього етапу не знайдено"
+  },
+  "buffNames": {
+    "buff_common_heal_potion_1": "Відновлення ОЗ",
+    "buff_common_heal_potion_2": "Відн. ОЗ% + ОЗ",
+    "buff_common_heal_moss_1": "Відн. ОЗ/с",
+    "buff_common_heal_moss_2": "Відн. (ОЗ% + ОЗ)/с",
+    "buff_custom_revive_1": "Відродження",
+    "buff_common_ultsp_potion_1": "Відн. суперенергії",
+    "buff_common_def_buff_potion_1": "Збільшення ЗХС%",
+    "buff_common_def_buff_potion_2": "Збільшення ЗХС",
+    "buff_common_def_buff_potion_3": "Зменшення ЗХС%",
+    "buff_common_resis_up_potion_1": "Зменшення вхідної шкоди",
+    "buff_common_dmg_up_potion_1": "Збільшення шкоди",
+    "buff_common_phydmg_up_potion_1": "Збільшення фіз. шкоди",
+    "buff_common_mainattri_up_potion_1": "Збільшення всіх характеристик",
+    "buff_common_atk_buff_potion_1": "Збільшення АТК%",
+    "buff_common_atk_buff_potion_2": "Збільшення АТК",
+    "buff_common_ctr_buff_potion_1": "Збільшення крит. шансу",
+    "buff_common_cdr_buff_potion_1": "Зменшення перезарядки комбонавичок",
+    "buff_common_usprt_buff_potion_1": "Збільшення відн. суперенергії",
+    "buff_common_healrt_buff_potion_1": "Збільшення вихідного лікування",
+    "buff_common_healrt_buff_potion_2": "Збільшення отримуваного лікування",
+    "buff_common_dispel_potion": "Зняття уражень і реакцій мистецтв",
+    "buff_common_mushroom_buff_potion_1": "Випадкове посилення"
+  },
+  "buffs": {
+    "buff_common_heal_potion_1": {
+      "value": "Миттєве відновлення ОЗ"
+    },
+    "buff_common_heal_potion_2": {
+      "value": "Миттєве відновлення ОЗ",
+      "value2": "Миттєве відновлення ОЗ%"
+    },
+    "buff_common_heal_moss_1": {
+      "triggerheal": "Відновлення ОЗ/с",
+      "duration": "Тривалість"
+    },
+    "buff_common_heal_moss_2": {
+      "triggerheal": "Відновлення ОЗ/с",
+      "triggerheal2": "Відновлення ОЗ%/с",
+      "duration": "Тривалість"
+    },
+    "buff_custom_revive_1": {
+      "value": "Миттєве відновлення ОЗ%"
+    },
+    "buff_common_ultsp_potion_1": {
+      "value": "Миттєве відновлення суперенергії"
+    },
+    "buff_common_def_buff_potion_1": {
+      "value": "ЗХС%",
+      "duration": "Тривалість"
+    },
+    "buff_common_def_buff_potion_2": {
+      "value": "ЗХС",
+      "duration": "Тривалість"
+    },
+    "buff_common_def_buff_potion_3": {
+      "value": "ЗХС%",
+      "duration": "Тривалість"
+    },
+    "buff_common_resis_up_potion_1": {
+      "value": "Множник вхідної шкоди",
+      "duration": "Тривалість"
+    },
+    "buff_common_dmg_up_potion_1": {
+      "value": "Завдавана шкода",
+      "duration": "Тривалість"
+    },
+    "buff_common_phydmg_up_potion_1": {
+      "value": "Завдавана фіз. шкода",
+      "duration": "Тривалість"
+    },
+    "buff_common_mainattri_up_potion_1": {
+      "value": "Усі характеристики",
+      "duration": "Тривалість"
+    },
+    "buff_common_atk_buff_potion_1": {
+      "value": "АТК%",
+      "duration": "Тривалість"
+    },
+    "buff_common_atk_buff_potion_2": {
+      "value": "АТК",
+      "duration": "Тривалість"
+    },
+    "buff_common_ctr_buff_potion_1": {
+      "value": "Шанс крит. удару",
+      "duration": "Тривалість"
+    },
+    "buff_common_cdr_buff_potion_1": {
+      "value": "Множник перезарядки комбонавички",
+      "duration": "Тривалість"
+    },
+    "buff_common_usprt_buff_potion_1": {
+      "value": "Ефект. відновлення суперенергії",
+      "duration": "Тривалість"
+    },
+    "buff_common_healrt_buff_potion_1": {
+      "value": "Вихідне лікування",
+      "duration": "Тривалість"
+    },
+    "buff_common_healrt_buff_potion_2": {
+      "value": "Отримуване лікування",
+      "duration": "Тривалість"
+    },
+    "buff_common_mushroom_buff_potion_1": {
+      "duration": "Тривалість"
+    }
+  },
+  "buffsShort": {
+    "buff_common_heal_potion_1": {
+      "value": "Митт. відн. ОЗ"
+    },
+    "buff_common_heal_potion_2": {
+      "value": "Митт. відн. ОЗ",
+      "value2": "Митт. відн. ОЗ%"
+    },
+    "buff_common_heal_moss_1": {
+      "triggerheal": "Відн. ОЗ/с",
+      "duration": "Тривалість"
+    },
+    "buff_common_heal_moss_2": {
+      "triggerheal": "Відн. ОЗ/с",
+      "triggerheal2": "Відн. ОЗ%/с",
+      "duration": "Тривалість"
+    },
+    "buff_custom_revive_1": {
+      "value": "Митт. відн. ОЗ%"
+    },
+    "buff_common_ultsp_potion_1": {
+      "value": "Митт. відн. суперенергії"
+    },
+    "buff_common_def_buff_potion_1": {
+      "value": "ЗХС%",
+      "duration": "Тривалість"
+    },
+    "buff_common_def_buff_potion_2": {
+      "value": "ЗХС",
+      "duration": "Тривалість"
+    },
+    "buff_common_def_buff_potion_3": {
+      "value": "ЗХС%",
+      "duration": "Тривалість"
+    },
+    "buff_common_resis_up_potion_1": {
+      "value": "Множ. вхідної шкоди",
+      "duration": "Тривалість"
+    },
+    "buff_common_dmg_up_potion_1": {
+      "value": "Завдавана шкода",
+      "duration": "Тривалість"
+    },
+    "buff_common_phydmg_up_potion_1": {
+      "value": "Завдавана фіз. шкода",
+      "duration": "Тривалість"
+    },
+    "buff_common_mainattri_up_potion_1": {
+      "value": "Усі характеристики",
+      "duration": "Тривалість"
+    },
+    "buff_common_atk_buff_potion_1": {
+      "value": "АТК%",
+      "duration": "Тривалість"
+    },
+    "buff_common_atk_buff_potion_2": {
+      "value": "АТК",
+      "duration": "Тривалість"
+    },
+    "buff_common_ctr_buff_potion_1": {
+      "value": "Шанс крит. удару",
+      "duration": "Тривалість"
+    },
+    "buff_common_cdr_buff_potion_1": {
+      "value": "Множ. перезарядки комбонавички",
+      "duration": "Тривалість"
+    },
+    "buff_common_usprt_buff_potion_1": {
+      "value": "Відн. суперенергії",
+      "duration": "Тривалість"
+    },
+    "buff_common_healrt_buff_potion_1": {
+      "value": "Вихідне лікування",
+      "duration": "Тривалість"
+    },
+    "buff_common_healrt_buff_potion_2": {
+      "value": "Отримуване лікування",
+      "duration": "Тривалість"
+    },
+    "buff_common_mushroom_buff_potion_1": {
+      "duration": "Тривалість"
+    }
+  },
+  "buffValues": {
+    "buff_common_heal_potion_1": {
+      "value": "{value:0}"
+    },
+    "buff_common_heal_potion_2": {
+      "value": "{value:0}",
+      "value2": "{value2:0.##%}"
+    },
+    "buff_common_heal_moss_1": {
+      "triggerheal": "{triggerheal:0}",
+      "duration": "{duration:0} с"
+    },
+    "buff_common_heal_moss_2": {
+      "triggerheal": "{triggerheal:0}",
+      "triggerheal2": "{triggerheal2:0.##%}",
+      "duration": "{duration:0} с"
+    },
+    "buff_custom_revive_1": {
+      "value": "{value:0.##%}"
+    },
+    "buff_common_ultsp_potion_1": {
+      "value": "{value:0.##%}"
+    },
+    "buff_common_def_buff_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} с"
+    },
+    "buff_common_def_buff_potion_2": {
+      "value": "+{value:0}",
+      "duration": "{duration:0} с"
+    },
+    "buff_common_def_buff_potion_3": {
+      "value": "{value:0.##%}",
+      "duration": "{duration:0} с"
+    },
+    "buff_common_resis_up_potion_1": {
+      "value": "x{value:0.###}",
+      "duration": "{duration:0} с"
+    },
+    "buff_common_dmg_up_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} с"
+    },
+    "buff_common_phydmg_up_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} с"
+    },
+    "buff_common_mainattri_up_potion_1": {
+      "value": "+{value:0}",
+      "duration": "{duration:0} с"
+    },
+    "buff_common_atk_buff_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} с"
+    },
+    "buff_common_atk_buff_potion_2": {
+      "value": "+{value:0}",
+      "duration": "{duration:0} с"
+    },
+    "buff_common_ctr_buff_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} с"
+    },
+    "buff_common_cdr_buff_potion_1": {
+      "value": "x{value:0.###}",
+      "duration": "{duration:0} с"
+    },
+    "buff_common_usprt_buff_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} с"
+    },
+    "buff_common_healrt_buff_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} с"
+    },
+    "buff_common_healrt_buff_potion_2": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} с"
+    },
+    "buff_common_mushroom_buff_potion_1": {
+      "duration": "{duration:0} с"
+    }
+  },
+  "tacticalTitle": {
+    "condType": "Тип умови",
+    "castTime": "Час використання",
+    "castCount": "К-сть використань",
+    "castToMainCount": "К-сть використань на керованому оперативнику",
+    "castToMainCountShort": "К-сть використань на керованому оперативнику",
+    "cooldown": "Перезарядка",
+    "recoverTime": "Час відновлення",
+    "recoverUpperCount": "К-сть відновлених предметів"
+  },
+  "tacticalValues": {
+    "castTime": "{value:0.##} с",
+    "castCount": "{value:0}",
+    "castToMainCount": "{value:0}",
+    "cooldown": "{value:0.##} с",
+    "recoverTime": "{value:0.##} с",
+    "recoverUpperCount": "{value:0}"
+  },
+  "tacticalZero": {
+    "castCount": "Необмежено",
+    "castToMainCount": "Необмежено",
+    "cooldown": "Немає",
+    "recoverTime": "Немає",
+    "recoverUpperCount": "0"
+  },
+  "tacticalCondType": {
+    "null": "Немає",
+    "char_hp": "Відсоток від макс. ОЗ",
+    "char_down": "Смерть оперативника",
+    "arts_reaction": "Накладення реакції мистецтв",
+    "ult_energy": "Відсоток від макс. суперенергії",
+    "damage": "Отримана шкода від макс. ОЗ"
+  },
+  "tacticalCondParam": {
+    "char_hp": {
+      "param1": "{param1:0.##%}",
+      "param2": {
+        "lt": "Менше ніж"
+      }
+    },
+    "ult_energy": {
+      "param1": "{param1:0.##%}",
+      "param2": {
+        "lt": "Менше ніж"
+      }
+    },
+    "damage": {
+      "param1": {
+        "any": "Будь-який"
+      },
+      "param2": "{param2:0.##%}"
+    }
+  },
+  "tacticalCondParamTitle": {
+    "char_hp": {
+      "param1": "% від макс. ОЗ",
+      "param2": "Параметр умови"
+    },
+    "ult_energy": {
+      "param1": "% від макс. суперенергії",
+      "param2": "Параметр умови"
+    },
+    "damage": {
+      "param1": "Тип шкоди",
+      "param2": "% від макс. ОЗ"
+    }
+  },
+  "usableTitle": {
+    "targetType": "Тип цілі"
+  },
+  "usableTargetTypes": {
+    "user": "Користувач",
+    "team": "Команда"
   }
 }

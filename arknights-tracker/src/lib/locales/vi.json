@@ -203,9 +203,18 @@
     "detailsWebEvent": "Đi đến trang sự kiện",
     "food": {
       "tabs": {
-        "overview": "Tổng quan"
+        "overview": "Tổng quan",
+        "comparison": "So sánh"
       },
-      "tactical": "Vật Phẩm Chiến Thuật"
+      "tactical": "Vật Phẩm Chiến Thuật",
+      "recipe": "Công thức",
+      "openRecipe": "Mở công thức",
+      "table": {
+        "name": "Tên",
+        "hasBuff": "Có hiệu ứng",
+        "y": "Có",
+        "n": "Không"
+      }
     }
   },
   "bannerTypes": {
@@ -745,7 +754,8 @@
       "usable": "Vật Phẩm Có Thể Dùng",
       "facility": "Sản xuất",
       "device": "Thiết Bị Cá Nhân",
-      "nurturance": "Vật Liệu Hiếm"
+      "nurturance": "Vật Liệu Hiếm",
+      "other": "Khác"
     },
     "itemSubGroups": {
       "facility_battle": "Chiến đấu",
@@ -799,7 +809,109 @@
     "equipCondTitle": "Loại điều kiện",
     "buffTitle": "Hiệu ứng",
     "usageEffect": "Hiệu Ứng Sử Dụng",
-    "usable": "Có thể dùng"
+    "usable": "Có thể dùng",
+    "itemTypesTitle": "Loại vật phẩm",
+    "itemMaterialsTitle": "Nguyên liệu",
+    "eventsTitle": "Sự kiện",
+    "events": {
+      "nonEvent": "Không phải sự kiện"
+    },
+    "itemTypes": {
+      "ore": "Quặng",
+      "liquid": "Chất lỏng",
+      "plant": "Cây trồng",
+      "plant_seed": "Hạt giống",
+      "plant_special": "Cây đặc biệt",
+      "wood": "Gỗ",
+      "ingot": "Thỏi",
+      "powder": "Bột",
+      "compressed_powder": "Bột nén",
+      "part": "Bộ phận",
+      "component": "Linh kiện",
+      "battery": "Pin",
+      "bottle": "Lọ",
+      "hulu": "Hồ lô",
+      "tool": "Công cụ",
+      "muck": "Phân bón",
+      "full_bottle": "Chai đầy",
+      "bomb": "Bom",
+      "hp_recovery": "Hồi HP",
+      "food": "Thực Phẩm",
+      "special_food": "Thức ăn đặc biệt",
+      "insect": "Côn trùng",
+      "drop": "Rơi ra",
+      "miner": "Máy khai thác",
+      "pump": "Máy bơm",
+      "crafter": "Sản xuất",
+      "power": "Điện",
+      "soil": "Đất trồng",
+      "battle": "Chiến đấu",
+      "other": "Khác",
+      "spcstone": "Khoáng sản",
+      "mushroom": "Nấm",
+      "crylplant": "Cây pha lê",
+      "gas": "Khí",
+      "jar": "Bình chứa",
+      "balloon_recycle": "Thiết Bị Thu Hồi Trên Không",
+      "xiranite_radar": "Máy quét",
+      "xiranite_nexus": "Trung Tâm",
+      "full_gas_jar": "Bình chứa đầy",
+      "gas_miner": "Máy Tách Khí",
+      "sanity": "Tỉnh Táo",
+      "arrow_chip": "Con Chíp",
+      "lung_box": "Vỏ Lung Béo",
+      "lung": "Lung Béo",
+      "vaporizer": "Máy phát tán khí",
+      "byproduct": "Phụ phẩm",
+      "milk": "Sữa",
+      "ingredient": "Nguyên liệu",
+      "fodder": "Thức ăn",
+      "drink": "Đồ Uống"
+    },
+    "itemMaterials": {
+      "water": "Nước",
+      "acid": "Axit",
+      "sewage": "Nước Thải",
+      "originium": "Originium",
+      "amethyst": "Thạch Anh Tím",
+      "iron": "Sắt",
+      "originium_enr": "Vỏ Originium",
+      "amethyst_enr": "Cryston",
+      "iron_enr": "Thép",
+      "carbon": "Carbon",
+      "carbon_enr": "Carbon Ổn Định",
+      "xiranite": "Xiranite",
+      "xiranite_enr": "Xiranite Nặng",
+      "copper": "Đồng",
+      "copper_enr": "Huyết Đồng",
+      "plant_flower_1": "Hoa Kiều Mạch",
+      "plant_flower_2": "Cam",
+      "plant_flower_3": "Lá Cát",
+      "plant_grass_1": "Cỏ Sao Lụa",
+      "plant_grass_2": "Mầm Lá Kim",
+      "plant_flower_spc_1": "Kiều Mạch Lửa",
+      "plant_flower_spc_2": "Cam Kim Ngân",
+      "plant_grass_spc_1": "Cỏ Sao Lụa Xù",
+      "plant_grass_spc_2": "Mầm Lá Kim Gai",
+      "plant_bbflower_1": "Diêm Thảo",
+      "plant_sp_1": "Hắc Mạch",
+      "plant_sp_2": "Ớt Chua",
+      "plant_sp_3": "Hồng Sâm",
+      "plant_sp_4": "Gạo Hổ Phách",
+      "nonMaterial": "Không nguyên liệu",
+      "inert": "Khí Trơ",
+      "copper_xiranite": "Proto Đồng",
+      "copper_poly": "Xiranite-Đồng Nguyên Mẫu",
+      "bean_1": "Đậu Bi",
+      "potato_1": "Khoai Dẹt",
+      "cabbage_1": "Bắp Cải",
+      "canolaflower_1": "Hạt Dầu",
+      "mushroom_1": "Nấm Ngàn Vị",
+      "strawberry_1": "Dâu Chua",
+      "sugarcane_1": "Mía Giòn",
+      "tomato_1": "Cà Mọng",
+      "whitegourd_1": "Bí Tuyết"
+    }
   },
   "menu": {
     "about": "Giới thiệu",
@@ -885,7 +997,8 @@
     "goToEssences": "Đi đến Tinh hoa",
     "essenceLocations": "Vị trí Tinh hoa",
     "recommendedOperators": "Toán thủ đề xuất",
-    "costValue2": "Điểm KN tiêu hao"
+    "costValue2": "Điểm KN tiêu hao",
+    "effects": "Hiệu ứng"
   },
   "bioValues": {
     "Unknown": "Không rõ"
@@ -3720,7 +3833,8 @@
       "availableFormulas": "Công Thức Có Sẵn",
       "availableFunctions": "Các Tính Năng Có Sẵn",
       "resourceCollection": "Tài Nguyên Có Thể Thu Thập",
-      "currentFormulas": "Công thức hiện tại"
+      "currentFormulas": "Công thức hiện tại",
+      "environment": "Môi Trường"
     },
     "craftSource": {
       "hub": "Lõi Tự Động Hóa",
@@ -4425,7 +4539,12 @@
     "selectCount": "Chọn: {count}"
   },
   "tacticalCondType": {
-    "null": "Không có"
+    "null": "Không có",
+    "char_hp": "Phần trăm HP tối đa",
+    "char_down": "Cán Viên gục ngã",
+    "arts_reaction": "Phản Ứng Thuật Pháp lên Cán Viên",
+    "ult_energy": "Phần trăm Năng lượng Tuyệt Kỹ tối đa",
+    "damage": "ST nhận vào theo HP tối đa"
   },
   "advancedSearch": "Tìm kiếm nâng cao",
   "loadMore": "Tải thêm",
@@ -4441,5 +4560,344 @@
     "domainshop_channel_map02_1": "Chuyên Gia Điều Phối Cảnh Ngọc Cốc",
     "domainshop_channel_map02_2": "Chuyên Gia Điều Phối Đá Ranh Giới",
     "domainshop_channel_map02_3": "Chuyên Gia Điều Phối Đèo Yinglung"
+  },
+  "buffNames": {
+    "buff_common_heal_potion_1": "Hồi HP",
+    "buff_common_heal_potion_2": "Hồi HP% + HP",
+    "buff_common_heal_moss_1": "Hồi HP/s",
+    "buff_common_heal_moss_2": "Hồi (HP% + HP)/s",
+    "buff_custom_revive_1": "Hồi Sinh",
+    "buff_common_ultsp_potion_1": "Hồi Năng Lượng Tuyệt Kỹ",
+    "buff_common_def_buff_potion_1": "Tăng Thủ%",
+    "buff_common_def_buff_potion_2": "Tăng Thủ",
+    "buff_common_def_buff_potion_3": "Giảm Thủ%",
+    "buff_common_resis_up_potion_1": "Giảm ST Nhận Vào",
+    "buff_common_dmg_up_potion_1": "Tăng Sát Thương",
+    "buff_common_phydmg_up_potion_1": "Tăng ST Vật Lý",
+    "buff_common_mainattri_up_potion_1": "Tăng Tất Cả Thuộc Tính",
+    "buff_common_atk_buff_potion_1": "Tăng Tấn Công%",
+    "buff_common_atk_buff_potion_2": "Tăng Tấn Công",
+    "buff_common_ctr_buff_potion_1": "Tăng Tỷ Lệ Bạo Kích",
+    "buff_common_cdr_buff_potion_1": "Giảm hồi chiêu KN Liên Hoàn",
+    "buff_common_usprt_buff_potion_1": "Tăng Hiệu Suất Nạp Tuyệt Kỹ",
+    "buff_common_healrt_buff_potion_1": "Tăng Hồi Phục Gây Ra",
+    "buff_common_healrt_buff_potion_2": "Tăng Hồi Phục Nhận Vào",
+    "buff_common_dispel_potion": "Xóa Nhiễm & Phản Ứng Thuật Pháp",
+    "buff_common_mushroom_buff_potion_1": "Buff ngẫu nhiên"
+  },
+  "buffs": {
+    "buff_common_heal_potion_1": {
+      "value": "Hồi HP Tức Thì"
+    },
+    "buff_common_heal_potion_2": {
+      "value": "Hồi HP Tức Thì",
+      "value2": "Hồi HP% Tức Thì"
+    },
+    "buff_common_heal_moss_1": {
+      "triggerheal": "Hồi HP/s",
+      "duration": "Hiệu Lực"
+    },
+    "buff_common_heal_moss_2": {
+      "triggerheal": "Hồi HP/s",
+      "triggerheal2": "Hồi HP%/s",
+      "duration": "Hiệu Lực"
+    },
+    "buff_custom_revive_1": {
+      "value": "Hồi HP% Tức Thì"
+    },
+    "buff_common_ultsp_potion_1": {
+      "value": "Hồi Năng Lượng Tuyệt Kỹ Tức Thì"
+    },
+    "buff_common_def_buff_potion_1": {
+      "value": "Thủ%",
+      "duration": "Hiệu Lực"
+    },
+    "buff_common_def_buff_potion_2": {
+      "value": "Thủ",
+      "duration": "Hiệu Lực"
+    },
+    "buff_common_def_buff_potion_3": {
+      "value": "Thủ%",
+      "duration": "Hiệu Lực"
+    },
+    "buff_common_resis_up_potion_1": {
+      "value": "Hệ số ST Nhận Vào",
+      "duration": "Hiệu Lực"
+    },
+    "buff_common_dmg_up_potion_1": {
+      "value": "Toàn Bộ ST Gây Ra",
+      "duration": "Hiệu Lực"
+    },
+    "buff_common_phydmg_up_potion_1": {
+      "value": "ST Vật Lý Gây Ra",
+      "duration": "Hiệu Lực"
+    },
+    "buff_common_mainattri_up_potion_1": {
+      "value": "Tất Cả Thuộc Tính",
+      "duration": "Hiệu Lực"
+    },
+    "buff_common_atk_buff_potion_1": {
+      "value": "Tấn Công%",
+      "duration": "Hiệu Lực"
+    },
+    "buff_common_atk_buff_potion_2": {
+      "value": "Tấn Công",
+      "duration": "Hiệu Lực"
+    },
+    "buff_common_ctr_buff_potion_1": {
+      "value": "Tỷ Lệ Bạo Kích",
+      "duration": "Hiệu Lực"
+    },
+    "buff_common_cdr_buff_potion_1": {
+      "value": "Hệ số hồi chiêu KN Liên Hoàn",
+      "duration": "Hiệu Lực"
+    },
+    "buff_common_usprt_buff_potion_1": {
+      "value": "Hiệu Suất Nạp Tuyệt Kỹ",
+      "duration": "Hiệu Lực"
+    },
+    "buff_common_healrt_buff_potion_1": {
+      "value": "Hồi Phục Gây Ra",
+      "duration": "Hiệu Lực"
+    },
+    "buff_common_healrt_buff_potion_2": {
+      "value": "Hồi Phục Nhận Vào",
+      "duration": "Hiệu Lực"
+    },
+    "buff_common_mushroom_buff_potion_1": {
+      "duration": "Hiệu Lực"
+    }
+  },
+  "buffsShort": {
+    "buff_common_heal_potion_1": {
+      "value": "Hồi HP tức thì"
+    },
+    "buff_common_heal_potion_2": {
+      "value": "Hồi HP tức thì",
+      "value2": "Hồi HP% tức thì"
+    },
+    "buff_common_heal_moss_1": {
+      "triggerheal": "Hồi HP/s",
+      "duration": "Hiệu Lực"
+    },
+    "buff_common_heal_moss_2": {
+      "triggerheal": "Hồi HP/s",
+      "triggerheal2": "Hồi HP%/s",
+      "duration": "Hiệu Lực"
+    },
+    "buff_custom_revive_1": {
+      "value": "Hồi HP% tức thì"
+    },
+    "buff_common_ultsp_potion_1": {
+      "value": "Hồi NL Tuyệt Kỹ tức thì"
+    },
+    "buff_common_def_buff_potion_1": {
+      "value": "Thủ%",
+      "duration": "Hiệu Lực"
+    },
+    "buff_common_def_buff_potion_2": {
+      "value": "Thủ",
+      "duration": "Hiệu Lực"
+    },
+    "buff_common_def_buff_potion_3": {
+      "value": "Thủ%",
+      "duration": "Hiệu Lực"
+    },
+    "buff_common_resis_up_potion_1": {
+      "value": "Hệ số ST nhận",
+      "duration": "Hiệu Lực"
+    },
+    "buff_common_dmg_up_potion_1": {
+      "value": "Toàn Bộ ST Gây Ra",
+      "duration": "Hiệu Lực"
+    },
+    "buff_common_phydmg_up_potion_1": {
+      "value": "ST Vật Lý Gây Ra",
+      "duration": "Hiệu Lực"
+    },
+    "buff_common_mainattri_up_potion_1": {
+      "value": "Tất Cả Thuộc Tính",
+      "duration": "Hiệu Lực"
+    },
+    "buff_common_atk_buff_potion_1": {
+      "value": "Tấn Công%",
+      "duration": "Hiệu Lực"
+    },
+    "buff_common_atk_buff_potion_2": {
+      "value": "Tấn Công",
+      "duration": "Hiệu Lực"
+    },
+    "buff_common_ctr_buff_potion_1": {
+      "value": "Tỷ Lệ Bạo Kích",
+      "duration": "Hiệu Lực"
+    },
+    "buff_common_cdr_buff_potion_1": {
+      "value": "Hệ số CD Liên Hoàn",
+      "duration": "Hiệu Lực"
+    },
+    "buff_common_usprt_buff_potion_1": {
+      "value": "Hiệu suất nạp TK",
+      "duration": "Hiệu Lực"
+    },
+    "buff_common_healrt_buff_potion_1": {
+      "value": "Hồi Phục Gây Ra",
+      "duration": "Hiệu Lực"
+    },
+    "buff_common_healrt_buff_potion_2": {
+      "value": "Hồi Phục Nhận Vào",
+      "duration": "Hiệu Lực"
+    },
+    "buff_common_mushroom_buff_potion_1": {
+      "duration": "Hiệu Lực"
+    }
+  },
+  "buffValues": {
+    "buff_common_heal_potion_1": {
+      "value": "{value:0}"
+    },
+    "buff_common_heal_potion_2": {
+      "value": "{value:0}",
+      "value2": "{value2:0.##%}"
+    },
+    "buff_common_heal_moss_1": {
+      "triggerheal": "{triggerheal:0}",
+      "duration": "{duration:0} s"
+    },
+    "buff_common_heal_moss_2": {
+      "triggerheal": "{triggerheal:0}",
+      "triggerheal2": "{triggerheal2:0.##%}",
+      "duration": "{duration:0} s"
+    },
+    "buff_custom_revive_1": {
+      "value": "{value:0.##%}"
+    },
+    "buff_common_ultsp_potion_1": {
+      "value": "{value:0.##%}"
+    },
+    "buff_common_def_buff_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} s"
+    },
+    "buff_common_def_buff_potion_2": {
+      "value": "+{value:0}",
+      "duration": "{duration:0} s"
+    },
+    "buff_common_def_buff_potion_3": {
+      "value": "{value:0.##%}",
+      "duration": "{duration:0} s"
+    },
+    "buff_common_resis_up_potion_1": {
+      "value": "x{value:0.###}",
+      "duration": "{duration:0} s"
+    },
+    "buff_common_dmg_up_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} s"
+    },
+    "buff_common_phydmg_up_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} s"
+    },
+    "buff_common_mainattri_up_potion_1": {
+      "value": "+{value:0}",
+      "duration": "{duration:0} s"
+    },
+    "buff_common_atk_buff_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} s"
+    },
+    "buff_common_atk_buff_potion_2": {
+      "value": "+{value:0}",
+      "duration": "{duration:0} s"
+    },
+    "buff_common_ctr_buff_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} s"
+    },
+    "buff_common_cdr_buff_potion_1": {
+      "value": "x{value:0.###}",
+      "duration": "{duration:0} s"
+    },
+    "buff_common_usprt_buff_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} s"
+    },
+    "buff_common_healrt_buff_potion_1": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} s"
+    },
+    "buff_common_healrt_buff_potion_2": {
+      "value": "+{value:0.##%}",
+      "duration": "{duration:0} s"
+    },
+    "buff_common_mushroom_buff_potion_1": {
+      "duration": "{duration:0} s"
+    }
+  },
+  "tacticalTitle": {
+    "condType": "Loại điều kiện",
+    "castTime": "Thời gian sử dụng",
+    "castCount": "Số lần sử dụng",
+    "castToMainCount": "Số lần dùng lên Cán Viên điều khiển",
+    "castToMainCountShort": "Số lần dùng lên Cán Viên điều khiển",
+    "cooldown": "Thời gian hồi chiêu",
+    "recoverTime": "Thời gian hồi phục",
+    "recoverUpperCount": "Số lượng vật phẩm hồi phục"
+  },
+  "tacticalValues": {
+    "castTime": "{value:0.##} s",
+    "castCount": "{value:0}",
+    "castToMainCount": "{value:0}",
+    "cooldown": "{value:0.##} s",
+    "recoverTime": "{value:0.##} s",
+    "recoverUpperCount": "{value:0}"
+  },
+  "tacticalZero": {
+    "castCount": "Không giới hạn",
+    "castToMainCount": "Không giới hạn",
+    "cooldown": "Không có",
+    "recoverTime": "Không có",
+    "recoverUpperCount": "0"
+  },
+  "tacticalCondParam": {
+    "char_hp": {
+      "param1": "{param1:0.##%}",
+      "param2": {
+        "lt": "Ít hơn"
+      }
+    },
+    "ult_energy": {
+      "param1": "{param1:0.##%}",
+      "param2": {
+        "lt": "Ít hơn"
+      }
+    },
+    "damage": {
+      "param1": {
+        "any": "Bất kỳ"
+      },
+      "param2": "{param2:0.##%}"
+    }
+  },
+  "tacticalCondParamTitle": {
+    "char_hp": {
+      "param1": "% HP tối đa",
+      "param2": "Tham số điều kiện"
+    },
+    "ult_energy": {
+      "param1": "% Năng lượng Tuyệt Kỹ tối đa",
+      "param2": "Tham số điều kiện"
+    },
+    "damage": {
+      "param1": "Loại sát thương",
+      "param2": "% HP tối đa"
+    }
+  },
+  "usableTitle": {
+    "targetType": "Loại mục tiêu"
+  },
+  "usableTargetTypes": {
+    "user": "Người dùng",
+    "team": "Đội"
   }
 }
