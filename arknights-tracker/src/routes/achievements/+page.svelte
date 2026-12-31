@@ -98,6 +98,7 @@
     let isManualScrolling = false;
     let manualScrollTimeout: ReturnType<typeof setTimeout> | null = null;
     let scrollRaf: number | null = null;
+    let animateRaf: number | null = null;
 
     function handleScroll() {
         if (isManualScrolling) return;
@@ -143,30 +144,62 @@
         });
     }
 
-    function animateScrollTo(targetY: number) {
+    function getClampedTargetY(el: HTMLElement): number {
+        const rawY = el.getBoundingClientRect().top + window.scrollY - 16;
+        const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        return Math.min(maxY, Math.max(0, rawY));
+    }
+
+    function animateScrollToElement(targetId: string) {
+        const initialEl = document.getElementById(targetId);
+        if (!initialEl) return;
+
         isManualScrolling = true;
         if (manualScrollTimeout) clearTimeout(manualScrollTimeout);
+        if (animateRaf) cancelAnimationFrame(animateRaf);
 
-        const startY = window.pageYOffset;
-        const diff = targetY - startY;
-        const duration = 200;
+        const startY = window.scrollY;
+        const duration = 260;
         let start: number | null = null;
 
+        function settle(remainingPasses: number) {
+            const el = document.getElementById(targetId);
+            if (el) {
+                const finalY = getClampedTargetY(el);
+                if (Math.abs(finalY - window.scrollY) > 4) {
+                    window.scrollTo(0, finalY);
+                    if (remainingPasses > 0) {
+                        animateRaf = requestAnimationFrame(() => settle(remainingPasses - 1));
+                        return;
+                    }
+                }
+            }
+            animateRaf = null;
+            manualScrollTimeout = setTimeout(() => {
+                isManualScrolling = false;
+            }, 100);
+        }
+
         function step(timestamp: number) {
+            const el = document.getElementById(targetId);
+            if (!el) {
+                animateRaf = null;
+                isManualScrolling = false;
+                return;
+            }
             if (!start) start = timestamp;
             const elapsed = timestamp - start;
             const progress = Math.min(elapsed / duration, 1);
             const ease = 1 - Math.pow(1 - progress, 3);
-            window.scrollTo(0, startY + diff * ease);
+            const liveTargetY = getClampedTargetY(el);
+            window.scrollTo(0, startY + (liveTargetY - startY) * ease);
             if (progress < 1) {
-                requestAnimationFrame(step);
+                animateRaf = requestAnimationFrame(step);
             } else {
-                manualScrollTimeout = setTimeout(() => {
-                    isManualScrolling = false;
-                }, 100);
+                animateRaf = requestAnimationFrame(() => settle(3));
             }
         }
-        requestAnimationFrame(step);
+        animateRaf = requestAnimationFrame(step);
     }
 
     function scrollToCategory(catId: string) {
@@ -178,22 +211,17 @@
             const foundCat = sortedCategories.find(c => c.id === catId);
             selectedGroupId = foundCat && foundCat.groupIds.length > 0 ? foundCat.groupIds[0] : '';
         }
-        const el = document.getElementById(catId);
-        if (!el) return;
-        const targetY = el.getBoundingClientRect().top + window.pageYOffset - 16;
-        animateScrollTo(targetY);
+        animateScrollToElement(catId);
     }
 
     function scrollToGroup(groupId: string, catId: string) {
         selectedCategoryId = catId;
         selectedGroupId = groupId;
-        const el = document.getElementById(groupId);
-        if (!el) {
+        if (!document.getElementById(groupId)) {
             scrollToCategory(catId);
             return;
         }
-        const targetY = el.getBoundingClientRect().top + window.pageYOffset - 16;
-        animateScrollTo(targetY);
+        animateScrollToElement(groupId);
     }
 
     let highlightedAchId: string | null = null;
@@ -292,6 +320,7 @@
             window.removeEventListener('resize', handleScroll);
             window.removeEventListener('focus-achievement', handleFocusEvent);
             if (scrollRaf) cancelAnimationFrame(scrollRaf);
+            if (animateRaf) cancelAnimationFrame(animateRaf);
             if (manualScrollTimeout) clearTimeout(manualScrollTimeout);
             if (highlightTimeout) clearTimeout(highlightTimeout);
         };
@@ -551,7 +580,7 @@
                                 <div
                                     id={group.groupId}
                                     class="scroll-mt-6 flex flex-col gap-3.5"
-                                    style="content-visibility: auto; contain-intrinsic-size: auto 320px;"
+                                    style="content-visibility: auto; contain-intrinsic-size: auto {Math.max(1, Math.ceil(group.list.length / 2)) * 185 + 48}px;"
                                 >
                                     {#if catSection.groups.length > 1}
                                         <h4 class="text-base md:text-lg font-bold text-secondary tracking-wide">

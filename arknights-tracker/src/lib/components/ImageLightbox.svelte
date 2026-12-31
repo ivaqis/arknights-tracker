@@ -299,8 +299,8 @@
 
     <div
       bind:this={contentEl}
-      class="relative max-w-[92vw] max-h-[85vh] flex items-center justify-center {scale > 1 ? (isDragging ? 'cursor-grabbing' : 'cursor-grab') : 'cursor-default'} {isDragging || isPinching ? '' : 'transition-transform duration-150 ease-out'}"
-      style="transform: translate({panX}px, {panY}px) scale({scale});"
+      class="relative max-w-[92vw] max-h-[85vh] flex items-center justify-center will-change-transform {scale > 1 ? (isDragging ? 'cursor-grabbing' : 'cursor-grab') : 'cursor-default'} {isDragging || isPinching ? '' : 'transition-transform duration-150 ease-out'}"
+      style="transform: translate3d({panX}px, {panY}px, 0) scale({scale});"
       on:click|stopPropagation
       on:dragstart|preventDefault
     >
@@ -309,10 +309,11 @@
           id={imageId}
           variant={imageVariant}
           {alt}
-          interactive={true}
+          interactive={false}
           width="auto"
           height="auto"
-          className="max-w-[92vw] max-h-[85vh] object-contain drop-shadow-2xl select-none {roundedFull ? 'rounded-full' : 'rounded-lg'}"
+          className="max-w-[92vw] max-h-[85vh] object-contain select-none {roundedFull ? 'rounded-full' : 'rounded-lg'}"
+          style="transform: none; backface-visibility: visible; image-rendering: auto;"
           loading="eager"
           priority={true}
         />
