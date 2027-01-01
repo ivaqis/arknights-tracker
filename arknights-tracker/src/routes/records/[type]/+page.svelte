@@ -18,7 +18,7 @@
     import { currentUiLocale, normalizeLocale } from "$lib/stores/locale";
     import { pullData } from "$lib/stores/pulls";
     import { isDarkMode } from "$lib/stores/theme";
-    import { splitEquipmentView } from "$lib/stores/settings";
+    import { splitEquipmentView, timeFormat } from "$lib/stores/settings";
     import { formatDate } from "$lib/utils/dateUtils";
     import { getRarityColor, getWeaponBg } from "$lib/utils/colorUtils";
     import { openItemModal } from "$lib/stores/itemModal";
@@ -197,6 +197,7 @@
     };
 
     const normalize = (str: string) => str?.toLowerCase().replace(/\s+/g, "") || "";
+    const bannerById = new Map(banners.map((b) => [b.id, b]));
     const itemMap = { ...characters, ...weapons };
     const lookupMap = Object.values(itemMap).reduce((acc: Record<string, any>, item: any) => {
         if (item.name) acc[normalize(item.name)] = item;
@@ -249,7 +250,7 @@
 
         const rawId = pull.rawPoolId || pull.bannerId;
         if (rawId && !PullDateHelper.isGenericBannerId(rawId)) {
-            const exactMatch = banners.find((b) => b.id === rawId);
+            const exactMatch = bannerById.get(rawId);
             if (exactMatch) return exactMatch;
         }
 
@@ -436,6 +437,8 @@
             const p = { ...pull };
             p.pullNumber = i + 1;
             const banner = getBannerForPull(p, bannerType);
+            p._banner = banner || null;
+            p._bannerId = banner ? banner.id : "other";
             const bid = banner
                 ? banner.id
                 : PullDateHelper.getDistinctBannerId(p, currentServerId);
@@ -568,7 +571,7 @@
             const awards = collectMilestoneTokens(processed, {
                 bannerType,
                 serverId: currentServerId,
-                resolveBanner: (p) => getBannerForPull(p, bannerType),
+                resolveBanner: (p) => p._banner,
             });
             if (awards.length > 0) {
                 const awardQueue = [...awards];
@@ -592,6 +595,8 @@
                             seqId: a.seqId,
                             rawPoolId: a.bannerId,
                             bannerId: a.bannerId,
+                            _banner: bannerById.get(a.bannerId) || null,
+                            _bannerId: a.bannerId || "other",
                             isFree: false,
                             isToken: true,
                             tokenItemId: a.tokenItemId,
@@ -654,9 +659,8 @@
     $: bannerOptions = (() => {
         const seenBanners = new Set();
         let hasOther = false;
-        rawPulls.forEach((p: any) => {
-            const b = getBannerForPull(p, bannerType);
-            if (b) seenBanners.add(b.id);
+        (tableData || []).forEach((row: any) => {
+            if (row._bannerId && row._bannerId !== "other") seenBanners.add(row._bannerId);
             else hasOther = true;
         });
 
@@ -671,7 +675,7 @@
             .filter(b => seenBanners.has(b.id))
             .sort((a, b) => new Date(b.startTime).getTime() - new Date(a.startTime).getTime())
             .map(b => {
-                const label = $t(`banners.${b.id}`) !== `banners.${b.id}` ? $t(`banners.${b.id}`) : b.name;
+                const label = getBannerLabel(b);
                 const startFormatted = formatBannerDate(b.startTime, $currentUiLocale);
                 const endFormatted = b.endTime ? formatBannerDate(b.endTime, $currentUiLocale) : $t("timer.permanent");
                 const subLabel = startFormatted && endFormatted ? `${startFormatted} - ${endFormatted}` : "";
@@ -700,10 +704,47 @@
 
         if (selectedBanners.length === 0) return true;
 
-        const currentBanner = getBannerForPull(row, bannerType);
-        const bid = currentBanner ? currentBanner.id : "other";
-        return selectedBanners.includes(bid);
+        return selectedBanners.includes(row._bannerId || "other");
     });
+
+    const CHUNK_SIZE = 80;
+    let visibleCount = CHUNK_SIZE;
+    let lastFilterSig = "";
+
+    $: filterSig = `${bannerType}|${selectedRarities.join(",")}|${selectedBanners.join(",")}`;
+    $: if (filterSig !== lastFilterSig) {
+        lastFilterSig = filterSig;
+        visibleCount = CHUNK_SIZE;
+    }
+
+    $: visibleTableData = (() => {
+        if (filteredTableData.length <= visibleCount) return filteredTableData;
+        let end = visibleCount;
+        while (end < filteredTableData.length && filteredTableData[end - 1]?.isBatch && !filteredTableData[end - 1]?.batchStart) {
+            end++;
+        }
+        return filteredTableData.slice(0, end);
+    })();
+
+    $: hasMoreRows = visibleTableData.length < filteredTableData.length;
+
+    function observeSentinel(node: HTMLElement) {
+        if (typeof IntersectionObserver === "undefined") return;
+        const observer = new IntersectionObserver(
+            (entries) => {
+                if (entries.some((e) => e.isIntersecting) && visibleCount < filteredTableData.length) {
+                    visibleCount = Math.min(filteredTableData.length, visibleCount + CHUNK_SIZE);
+                }
+            },
+            { rootMargin: "800px 0px" }
+        );
+        observer.observe(node);
+        return {
+            destroy() {
+                observer.disconnect();
+            }
+        };
+    }
 
     $: showBatches = selectedRarities.length === 3;
 
@@ -711,8 +752,15 @@
         .filter((b) => b.showOnHome)
         .sort((a, b) => a.order - b.order);
 
+    function getBannerLabel(banner: any) {
+        if (!banner) return "";
+        const key = `banners.${banner.id}`;
+        const translated = $t(key);
+        return translated !== key ? translated : banner.name;
+    }
+
     function getBannerImage(id: string) {
-        const b = banners.find((x) => x.id === id);
+        const b = bannerById.get(id);
         if (b && b.miniIcon) {
             return `/images/banners/miniIcon/${b.miniIcon}`;
         }
@@ -727,11 +775,49 @@
         return null;
     }
 
+    $: dateFormatters = (() => {
+        const loc = normalizeLocale($currentUiLocale);
+        const hourCycle = $timeFormat === "24" ? "h23" : $timeFormat === "12" ? "h12" : undefined;
+        try {
+            return {
+                short: new Intl.DateTimeFormat(loc, {
+                    day: "2-digit",
+                    month: "2-digit",
+                    year: "2-digit",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    ...(hourCycle ? { hourCycle } : {})
+                }),
+                full: new Intl.DateTimeFormat(loc, {
+                    day: "2-digit",
+                    month: "2-digit",
+                    year: "numeric",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    second: "2-digit",
+                    ...(hourCycle ? { hourCycle } : {})
+                })
+            };
+        } catch {
+            return null;
+        }
+    })();
+
     function formatDateShort(time: any, locale: string) {
+        if (!time) return "";
+        if (dateFormatters) {
+            const d = time instanceof Date ? time : new Date(typeof time === "string" && time.includes(" ") ? time.replace(" ", "T") : time);
+            if (!Number.isNaN(d.getTime())) return dateFormatters.short.format(d);
+        }
         return formatDate(time, { day: "2-digit", month: "2-digit", year: "2-digit", hour: "2-digit", minute: "2-digit" }, { locale });
     }
 
     function formatDateFull(time: any, locale: string) {
+        if (!time) return "";
+        if (dateFormatters) {
+            const d = time instanceof Date ? time : new Date(typeof time === "string" && time.includes(" ") ? time.replace(" ", "T") : time);
+            if (!Number.isNaN(d.getTime())) return dateFormatters.full.format(d);
+        }
         return formatDate(time, { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit" }, { locale });
     }
 
@@ -1015,9 +1101,8 @@
             </div>
             <div
                 class="w-full bg-surface rounded-xl shadow-sm border border-line-subtle overflow-hidden order-2 xl:order-1"
-                style="transform: translate3d(0, 0, 0); backface-visibility: hidden; -webkit-backface-visibility: hidden;"
             >
-                <div class="overflow-x-auto w-full" style="transform: translate3d(0, 0, 0); backface-visibility: hidden; -webkit-backface-visibility: hidden;">
+                <div class="overflow-x-auto w-full">
                     <div class="min-w-[340px] sm:min-w-[600px]">
                         <div
                             class="records-grid px-2 sm:px-4 py-2 sm:py-3 border-b border-line-subtle bg-surface-alt dark:bg-surface-hover text-xs sm:text-sm font-bold text-primary pl-4 sm:pl-6"
@@ -1066,11 +1151,8 @@
                                     </p>
                                 </div>
                             {:else}
-                                {#each filteredTableData as row, index}
-                                    {@const currentBanner = getBannerForPull(
-                                        row,
-                                        bannerType,
-                                    )}
+                                {#each visibleTableData as row, index (row.isToken ? `token_${row.seqId}_${row.tokenItemId}` : `${row.pullNumber}_${row.seqId ?? index}`)}
+                                    {@const currentBanner = row._banner}
 
                                     {@const itemData =
                                         lookupMap[normalize(row.name)]}
@@ -1092,7 +1174,7 @@
                                                 : `characters.${itemId}`,
                                         )}
 
-                                    <div class="relative group/row">
+                                    <div class="relative group/row pull-row">
                                         {#if showBatches && row.isBatch}
                                             {#if row.batchEnd}
                                                 <div
@@ -1286,9 +1368,7 @@
                                                         on:click={() =>
                                                             (selectedBanner =
                                                                 currentBanner)}
-                                                        title={$t(
-                                                            `banners.${currentBanner.id}`,
-                                                        ) || currentBanner.name}
+                                                        title={getBannerLabel(currentBanner)}
                                                     >
                                                         <img
                                                             src={getBannerImage(
@@ -1296,6 +1376,8 @@
                                                             ) ||
                                                                 "/images/banners/unknown.jpg"}
                                                             alt={currentBanner.name}
+                                                            loading="lazy"
+                                                            decoding="async"
                                                             class="h-full w-full object-cover transition-transform"
                                                             on:error={(e) =>
                                                                 ((e.currentTarget as HTMLImageElement).style.display =
@@ -1320,6 +1402,9 @@
                                         </div>
                                     </div>
                                 {/each}
+                                {#if hasMoreRows}
+                                    <div use:observeSentinel class="h-1 w-full"></div>
+                                {/if}
                             {/if}
                         </div>
                     </div>
@@ -1340,6 +1425,11 @@
         gap: 0.25rem;
         align-items: center;
         grid-template-columns: 28px 24px minmax(70px, 1fr) 32px 100px 50px;
+    }
+
+    .pull-row {
+        content-visibility: auto;
+        contain-intrinsic-size: auto 52px;
     }
 
     @media (min-width: 640px) {

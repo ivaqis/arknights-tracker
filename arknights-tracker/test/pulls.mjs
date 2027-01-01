@@ -61,6 +61,7 @@ export async function verifyPulls(vite) {
 
     assert.equal(kayPull.status, "won");
     assert.equal(kayPull.isGuaranteed, false);
+    assert.equal(kayPull.guaranteePity, 84);
     assert.equal(stats.guarantee120, 0);
     assert.equal(stats.hasReceivedRateUp, true);
 
@@ -87,8 +88,73 @@ export async function verifyPulls(vite) {
 
     PullStatsCalculator.calculate(doubleRateUp, "special", "3");
     assert.equal(doubleRateUp.find((p) => p.id === "d1_5").status, "won");
+    assert.equal(doubleRateUp.find((p) => p.id === "d1_5").guaranteePity, 6);
     assert.equal(doubleRateUp.find((p) => p.id === "d2_120").status, "won");
     assert.equal(doubleRateUp.find((p) => p.id === "d2_120").isGuaranteed, false);
+    assert.equal(doubleRateUp.find((p) => p.id === "d2_120").guaranteePity, undefined);
+
+    const weaponPulls = [
+        ...Array.from({ length: 40 }, (_, i) => ({
+            id: `w1_${i}`,
+            time: new Date("2026-01-23T10:00:00Z"),
+            name: i === 39 ? "Khravengger" : "Quencher",
+            rarity: i === 39 ? 6 : 4,
+            bannerId: "weponbox_1_0_1",
+            rawPoolId: "weponbox_1_0_1",
+            seqId: i + 1
+        })),
+        ...Array.from({ length: 40 }, (_, i) => ({
+            id: `w2_${i}`,
+            time: new Date("2026-01-24T10:00:00Z"),
+            name: i === 39 ? "Forgeborn Scathe" : "Quencher",
+            rarity: i === 39 ? 6 : 4,
+            bannerId: "weponbox_1_0_1",
+            rawPoolId: "weponbox_1_0_1",
+            seqId: 50 + i
+        })),
+        ...Array.from({ length: 80 }, (_, i) => ({
+            id: `w3_${i}`,
+            time: new Date("2026-01-25T10:00:00Z"),
+            name: i === 79 ? "Forgeborn Scathe" : "Quencher",
+            rarity: i === 79 ? 6 : 4,
+            bannerId: "weponbox_1_0_1",
+            rawPoolId: "weponbox_1_0_1",
+            seqId: 100 + i
+        }))
+    ];
+    PullStatsCalculator.calculate(weaponPulls, "weponbox_1_0_1", "3");
+    assert.equal(weaponPulls.find((p) => p.id === "w1_39").guaranteePity, 40);
+    assert.equal(weaponPulls.find((p) => p.id === "w2_39").guaranteePity, 80);
+    assert.equal(weaponPulls.find((p) => p.id === "w2_39").status, "guaranteed");
+    assert.equal(weaponPulls.find((p) => p.id === "w3_79").guaranteePity, undefined);
+    assert.equal(weaponPulls.find((p) => p.id === "w3_79").status, "won");
+
+    const constantWeaponPulls = Array.from({ length: 80 }, (_, i) => ({
+        id: `wc_${i}`,
+        time: new Date("2026-01-23T10:00:00Z"),
+        name: i === 79 ? "Khravengger" : "Quencher",
+        rarity: i === 79 ? 6 : 4,
+        bannerId: "weaponbox_constant_1",
+        rawPoolId: "weaponbox_constant_1",
+        seqId: i + 1
+    }));
+    PullStatsCalculator.calculate(constantWeaponPulls, "weaponbox_constant_1", "3");
+    assert.equal(constantWeaponPulls.find((p) => p.id === "wc_79").guaranteePity, undefined);
+    assert.equal(constantWeaponPulls.find((p) => p.id === "wc_79").status, "won");
+
+    const jointPulls = Array.from({ length: 80 }, (_, i) => ({
+        id: `j_${i}`,
+        time: new Date("2026-05-15T10:00:00Z"),
+        name: i === 79 ? "Laevatain" : "Akekuri",
+        rarity: i === 79 ? 6 : 4,
+        bannerId: "joint",
+        rawPoolId: "joint_1_2_2",
+        seqId: i + 1
+    }));
+    PullStatsCalculator.calculate(jointPulls, "joint", "3");
+    assert.equal(jointPulls.find((p) => p.id === "j_79").guaranteePity, undefined);
+    assert.equal(jointPulls.find((p) => p.id === "j_79").isGuaranteed, false);
+    assert.equal(jointPulls.find((p) => p.id === "j_79").status, "won");
 
     assert.equal(PullNameCanonicalizer.canonicalize("kay"), "Kay");
     assert.equal(PullNameCanonicalizer.canonicalize("Contingent Measure"), "Prominent Edge");

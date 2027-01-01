@@ -50,7 +50,7 @@
 
     onMount(() => {
         if (browser) {
-            fetch('/images/icons.svg?v=15')
+            fetch('/images/icons.svg?v=16')
                 .then(res => {
                     if (res.ok) return res.text();
                     throw new Error('Failed to load icons.svg');

@@ -187,12 +187,18 @@
     return Object.values(grouped);
   })();
 
-  $: maxMonthlyPulls = Math.max(...monthlyData.map(d => d.total), 10);
+  function getNiceChartMax(rawMax: number): number {
+    if (rawMax <= 10) return 10;
+    const step = rawMax <= 50 ? 10 : rawMax <= 200 ? 20 : rawMax <= 500 ? 50 : 100;
+    return Math.ceil(rawMax / step) * step;
+  }
+
+  $: maxMonthlyPulls = getNiceChartMax(Math.max(...monthlyData.map((d) => d.total), 0));
 
   function getSmoothLine(data: any[], key: string, maxY: number) {
     if (!data || data.length === 0) return "";
     if (data.length === 1) {
-      const y = 100 - (data[0][key]/maxY)*100;
+      const y = 100 - (data[0][key] / maxY) * 100;
       return `M 0,${y} L 100,${y}`;
     }
 
@@ -202,9 +208,10 @@
       return [x, y];
     });
 
+    const clampY = (val: number) => Math.min(100, Math.max(0, val));
     let d = `M ${points[0][0]},${points[0][1]}`;
     const tension = 7;
-    
+
     for (let i = 0; i < points.length - 1; i++) {
       const [x0, y0] = i > 0 ? points[i - 1] : points[0];
       const [x1, y1] = points[i];
@@ -212,37 +219,82 @@
       const [x3, y3] = i !== points.length - 2 ? points[i + 2] : points[i + 1];
 
       const cp1x = x1 + (x2 - x0) / tension;
-      const cp1y = y1 + (y2 - y0) / tension;
       const cp2x = x2 - (x3 - x1) / tension;
-      const cp2y = y2 - (y3 - y1) / tension;
+      const cp1y = y1 === y2 ? y1 : clampY(y1 + (y2 - y0) / tension);
+      const cp2y = y1 === y2 ? y2 : clampY(y2 - (y3 - y1) / tension);
 
       d += ` C ${cp1x},${cp1y} ${cp2x},${cp2y} ${x2},${y2}`;
     }
     return d;
   }
 
+  function formatAxisMonth(dateObj: Date, loc: string, includeYear: boolean) {
+    try {
+      const targetLoc = normalizeLocale(loc || "ru");
+      const raw = new Intl.DateTimeFormat(targetLoc, { month: "short" })
+        .format(dateObj)
+        .replace(/\.$/, "");
+      const month = raw.charAt(0).toUpperCase() + raw.slice(1);
+      if (!includeYear) return month;
+      const yy = String(dateObj.getFullYear()).slice(-2);
+      return `${month} '${yy}`;
+    } catch {
+      const mm = String(dateObj.getMonth() + 1).padStart(2, "0");
+      const yy = String(dateObj.getFullYear()).slice(-2);
+      return includeYear ? `${mm}.${yy}` : mm;
+    }
+  }
+
+  $: chartGridPositions = monthlyData.length > 1
+    ? monthlyData.map((_, i) => (i / (monthlyData.length - 1)) * 100).filter((pos) => pos > 0 && pos < 100)
+    : [];
+
   $: xAxisTicks = (() => {
+    const loc = $currentUiLocale || $currentLocale || "ru";
     const len = monthlyData.length;
     if (len === 0) return [];
-    if (len === 1) return [{ label: monthlyData[0].dateStr, pos: 0 }];
-    if (len <= 7) {
-      return monthlyData.map((d, i) => ({
-        label: d.dateStr,
-        pos: (i / (len - 1)) * 100
-      }));
+    if (len === 1) {
+      return [{
+        label: formatAxisMonth(monthlyData[0].dateObj, loc, true),
+        pos: 50
+      }];
     }
-    
-    const ticks = [];
-    const step = (len - 1) / 5;
-    for (let i = 0; i <= 5; i++) {
-      const idx = Math.round(i * step);
-      ticks.push({
-        label: monthlyData[idx].dateStr,
+
+    const indices: number[] = [];
+    if (len <= 8) {
+      for (let i = 0; i < len; i++) indices.push(i);
+    } else {
+      const step = Math.ceil((len - 1) / 6);
+      for (let i = 0; i < len; i += step) indices.push(i);
+      const lastIdx = indices[indices.length - 1];
+      if (lastIdx !== len - 1 && len - 1 - lastIdx >= Math.ceil(step * 0.6)) {
+        indices.push(len - 1);
+      }
+    }
+
+    let prevYear: number | null = null;
+    return indices.map((idx, posIdx) => {
+      const dateObj = monthlyData[idx].dateObj as Date;
+      const year = dateObj.getFullYear();
+      const includeYear = posIdx === 0 || (prevYear !== null && year !== prevYear);
+      prevYear = year;
+      return {
+        label: formatAxisMonth(dateObj, loc, includeYear),
         pos: (idx / (len - 1)) * 100
-      });
-    }
-    return ticks;
+      };
+    });
   })();
+
+  function updateChartHover(e: PointerEvent) {
+    const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
+    if (rect.width === 0 || monthlyData.length === 0) return;
+    if (monthlyData.length === 1) {
+      hoverIndex = 0;
+      return;
+    }
+    const x = (e.clientX - rect.left) / rect.width;
+    hoverIndex = Math.min(Math.max(0, Math.round(x * (monthlyData.length - 1))), monthlyData.length - 1);
+  }
 
   function formatTooltipMonth(dateObj: Date | null, loc: string) {
       if (!dateObj) return "";
@@ -258,7 +310,7 @@
   }
 
   let availableWidth = 0;
-  let windowWidth = 1200;
+  let windowWidth = typeof window !== "undefined" ? window.innerWidth : 1200;
 
   $: activeCols = (() => {
     if (typeof window === "undefined") return 3;
@@ -448,7 +500,7 @@
       {$t("page.title")}
     </h1>
 
-    <div class="flex flex-col md:flex-row gap-4 w-full xl:w-auto">
+    <div class="flex flex-col md:flex-row gap-2 md:gap-4 w-full xl:w-auto">
       <div class="w-full md:w-auto">
         <Button
           variant="yellow"
@@ -506,14 +558,14 @@
     </div>
   {:else}
     <div
-      class="grid gap-6 items-start w-full"
+      class="grid gap-3 md:gap-6 items-start w-full"
       style="grid-template-columns: repeat({activeCols}, minmax(0, 1fr)); max-width: calc(400px * {activeCols} + 1.5rem * ({activeCols} - 1));"
     >
       {#each columnsData as column}
-        <div class="flex flex-col gap-6 w-full" role="list">
+        <div class="flex flex-col gap-3 md:gap-6 w-full" role="list">
           {#each column as card (card.id)}
             <div
-              animate:flip={{ duration: 250 }}
+              animate:flip={{ duration: draggedCardId ? 250 : 0 }}
               role="listitem"
               draggable={$recordsEnableDragDrop}
               on:dragstart={(e) => handleDragStart(e, card.id)}
@@ -557,10 +609,8 @@
                         <div class="absolute w-full border-t border-dashed border-line opacity-50" style="top: 50%;"></div>
                         <div class="absolute w-full border-t border-dashed border-line opacity-50" style="top: 100%;"></div>
                         
-                        {#each xAxisTicks as tick}
-                          {#if tick.pos > 0 && tick.pos < 100}
-                            <div class="absolute h-full border-l border-dashed border-line opacity-50" style="left: {tick.pos}%;"></div>
-                          {/if}
+                        {#each chartGridPositions as pos}
+                          <div class="absolute h-full border-l border-dashed border-line opacity-40" style="left: {pos}%;"></div>
                         {/each}
                       </div>
 
@@ -589,20 +639,16 @@
                         <path d={getSmoothLine(monthlyData, 'six', maxMonthlyPulls)} fill="none" stroke="#D0926E" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" />
                       </svg>
 
-                      <div class="absolute top-0 left-0 w-full h-[calc(100%-20px)] z-20 cursor-default"
+                      <div class="absolute top-0 left-0 w-full h-[calc(100%-20px)] z-20 cursor-default touch-pan-y"
                            role="application"
-                           on:mousemove={(e) => {
-                             const rect = e.currentTarget.getBoundingClientRect();
-                             if (rect.width === 0) return;
-                             const x = (e.clientX - rect.left) / rect.width;
-                             hoverIndex = Math.min(Math.max(0, Math.round(x * (monthlyData.length - 1))), monthlyData.length - 1);
-                           }}
-                           on:mouseleave={() => hoverIndex = -1}>
+                           on:pointerdown={updateChartHover}
+                           on:pointermove={updateChartHover}
+                           on:pointerleave={() => hoverIndex = -1}>
                       </div>
 
                       {#if hoverIndex !== -1 && monthlyData[hoverIndex]}
                         {@const point = monthlyData[hoverIndex]}
-                        {@const leftPos = (hoverIndex / (monthlyData.length - 1)) * 100}
+                        {@const leftPos = monthlyData.length > 1 ? (hoverIndex / (monthlyData.length - 1)) * 100 : 50}
                         
                         <div class="absolute top-0 left-0 z-30 pointer-events-none w-full h-[calc(100%-20px)]">
                           <div class="absolute top-0 bottom-0 w-px bg-gray-300 dark:bg-[#666] border-r border-dashed border-gray-400 dark:border-[#888]" style="left: {leftPos}%;"></div>

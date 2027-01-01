@@ -127,7 +127,7 @@ export class PullStatsCalculator {
         const viewBanner = this.resolveViewBanner();
         this.initMileageBounds(viewBanner);
 
-        const hardPityLimit = (this._isWeaponType || this._isJointType) ? 80 : 120;
+        const hardPityLimit = this._isWeaponType ? 80 : 120;
         const freeFlags = PullPityCalculator.resolveFreeFlags(this._pulls, this._bannerId, this._serverId);
 
         for (let i = 0; i < this._pulls.length; i++) {
@@ -184,6 +184,7 @@ export class PullStatsCalculator {
         this._bannerSpecificCounts[uniqueKey]++;
 
         if (isFree) {
+            delete pull.guaranteePity;
             if (pull.rarity === 6) {
                 const itemName = PullNameCanonicalizer.normalize(pull.name);
                 if (this.checkIfFeatured(itemName, uniqueKey, viewBanner, pull.time, pull.rawPoolId)) {
@@ -193,7 +194,9 @@ export class PullStatsCalculator {
             return;
         }
 
+        const hasRateUpGuarantee = this.hasRateUpGuaranteeFor(uniqueKey);
         const isHardPityTriggered =
+            hasRateUpGuarantee &&
             !this._bannerRateUpObtained[uniqueKey] &&
             this._rateUpCounters[uniqueKey] >= hardPityLimit - 1;
         this._rateUpCounters[uniqueKey]++;
@@ -202,27 +205,13 @@ export class PullStatsCalculator {
         this.updateMileageProgress(pullTime);
 
         if (pull.rarity === 6) {
-            this.handle6Star(pull, uniqueKey, viewBanner, pullTime, isHardPityTriggered);
+            this.handle6Star(pull, uniqueKey, viewBanner, pullTime, isHardPityTriggered, hasRateUpGuarantee);
         } else if (pull.rarity === 5) {
             this.handle5Star();
         } else {
             this._currentPity6++;
             this._currentPity5++;
         }
-    }
-
-    private isPullFree(pull: PullRecord, uniqueKey: string): boolean {
-        if (typeof pull.isFree === "boolean") {
-            return pull.isFree;
-        }
-        const count = this._bannerSpecificCounts[uniqueKey];
-        if ((this._bannerId.includes("special") && !this._isWeaponType) || this._isJointType) {
-            return count >= 30 && count < 40;
-        }
-        if (this._bannerId.includes("rerun") && !this._isWeaponType) {
-            return (count >= 30 && count < 40) || (count >= 60 && count < 70) || (count >= 90 && count < 100);
-        }
-        return false;
     }
 
     private updateMileageProgress(pullTime: number): void {
@@ -233,15 +222,29 @@ export class PullStatsCalculator {
         }
     }
 
+    private hasRateUpGuaranteeFor(uniqueKey: string): boolean {
+        if (this._isWeaponType) {
+            return !this._bannerId.includes("constant") && !uniqueKey.includes("constant");
+        }
+        return this._bannerId.includes("special") || this._bannerId.includes("rerun");
+    }
+
     private handle6Star(
         pull: PullRecord,
         uniqueKey: string,
         viewBanner: BannerData | undefined,
         pullTime: number,
-        isHardPityTriggered: boolean
+        isHardPityTriggered: boolean,
+        hasRateUpGuarantee: boolean
     ): void {
         this._count6++;
         this._sumPity6 += this._currentPity6 + 1;
+
+        if (hasRateUpGuarantee && !this._bannerRateUpObtained[uniqueKey]) {
+            pull.guaranteePity = this._rateUpCounters[uniqueKey];
+        } else {
+            delete pull.guaranteePity;
+        }
 
         const itemName = PullNameCanonicalizer.normalize(pull.name);
         const isFeatured = this.checkIfFeatured(itemName, uniqueKey, viewBanner, pull.time, pull.rawPoolId);
@@ -258,7 +261,7 @@ export class PullStatsCalculator {
                 pull.isGuaranteed = true;
             }
 
-            if (!this._isWeaponType && !this._isJointType) {
+            if (hasRateUpGuarantee) {
                 this._bannerRateUpObtained[uniqueKey] = true;
             }
             this._rateUpCounters[uniqueKey] = 0;

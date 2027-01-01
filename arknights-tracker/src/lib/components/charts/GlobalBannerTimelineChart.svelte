@@ -3,12 +3,12 @@
         GlobalTimelineGenericData
     } from "$lib/api/globalBannerStats/contracts/timeline/GlobalTimelineGenericData";
     import { ChartLine } from "$lib/classes/charts/ChartLine";
+    import ChartRangeNavigator from "$lib/components/charts/ChartRangeNavigator.svelte";
     import Icon from "$lib/components/Icon.svelte";
     import { t } from "$lib/i18n";
     import { currentLocale, currentUiLocale } from "$lib/stores/locale";
     import { getMap } from "$lib/utils/collectionUtils";
     import { getDateFromISOString, getISODate, formatRate } from "$lib/utils/textUtils";
-    import { onMount } from "svelte";
     import { slide } from "svelte/transition";
 
     export let values: GlobalTimelineGenericData[];
@@ -130,9 +130,6 @@
 
     $: miniSmoothPath = miniLine?.getSvgPath(40, 100, 4) ?? null;
 
-    $: leftPct = totalDays > 1 ? (rangeStartIndex / (totalDays - 1)) * 100 : 0;
-    $: rightPct = totalDays > 1 ? (rangeEndIndex / (totalDays - 1)) * 100 : 100;
-
     $: displayedAxisDates = getDynamicAxisDates(visibleValues, effectiveLocale, 5);
     $: navigatorDates = getDynamicAxisDates(allTimelineData, effectiveLocale, 4);
 
@@ -217,12 +214,6 @@
         hoveredIndex = Math.min(Math.max(0, idx), visibleValues.length - 1);
     }
 
-    let navTrackEl: HTMLDivElement | null = null;
-    let dragMode: "left" | "right" | "move" | null = null;
-    let dragStartX: number = 0;
-    let dragStartStartIndex: number = 0;
-    let dragStartEndIndex: number = 0;
-
     function updateActivePresetState(): void {
         if (totalDays > 0 && rangeStartIndex === 0 && rangeEndIndex === totalDays - 1) {
             activePresetId = "max";
@@ -230,106 +221,6 @@
             activePresetId = "";
         }
     }
-
-    function startDrag(mode: "left" | "right" | "move", e: MouseEvent | TouchEvent): void {
-        e.preventDefault();
-        e.stopPropagation();
-        dragMode = mode;
-        const clientX = "touches" in e ? e.touches[0].clientX : e.clientX;
-        dragStartX = clientX;
-        dragStartStartIndex = rangeStartIndex;
-        dragStartEndIndex = rangeEndIndex;
-        updateActivePresetState();
-    }
-
-    function onWindowPointerMove(e: MouseEvent | TouchEvent): void {
-        if (!dragMode || !navTrackEl || totalDays <= 1) return;
-
-        const clientX = "touches" in e ? e.touches[0].clientX : e.clientX;
-        const rect = navTrackEl.getBoundingClientRect();
-        if (rect.width === 0) return;
-
-        const deltaPx = clientX - dragStartX;
-        const deltaFraction = deltaPx / rect.width;
-        const deltaIndices = Math.round(deltaFraction * (totalDays - 1));
-
-        if (dragMode === "left") {
-            const newStart = Math.max(0, Math.min(dragStartStartIndex + deltaIndices, rangeEndIndex - 1));
-            rangeStartIndex = newStart;
-        } else if (dragMode === "right") {
-            const newEnd = Math.min(totalDays - 1, Math.max(dragStartEndIndex + deltaIndices, rangeStartIndex + 1));
-            rangeEndIndex = newEnd;
-        } else if (dragMode === "move") {
-            const windowLen = dragStartEndIndex - dragStartStartIndex;
-            let newStart = dragStartStartIndex + deltaIndices;
-            let newEnd = dragStartEndIndex + deltaIndices;
-
-            if (newStart < 0) {
-                newStart = 0;
-                newEnd = windowLen;
-            } else if (newEnd > totalDays - 1) {
-                newEnd = totalDays - 1;
-                newStart = Math.max(0, totalDays - 1 - windowLen);
-            }
-
-            rangeStartIndex = newStart;
-            rangeEndIndex = newEnd;
-        }
-
-        updateActivePresetState();
-    }
-
-    function onWindowPointerUp(): void {
-        if (dragMode) {
-            updateActivePresetState();
-            dragMode = null;
-        }
-    }
-
-    function onTrackClick(e: MouseEvent): void {
-        if (dragMode || !navTrackEl || totalDays <= 1) return;
-        const rect = navTrackEl.getBoundingClientRect();
-        if (rect.width === 0) return;
-
-        const clickX = e.clientX - rect.left;
-        const clickPct = (clickX / rect.width) * 100;
-
-        if (clickPct < leftPct || clickPct > rightPct) {
-            const windowLen = rangeEndIndex - rangeStartIndex;
-            const targetCenterIdx = Math.round((clickX / rect.width) * (totalDays - 1));
-            let newStart = Math.round(targetCenterIdx - windowLen / 2);
-            let newEnd = newStart + windowLen;
-
-            if (newStart < 0) {
-                newStart = 0;
-                newEnd = Math.min(totalDays - 1, windowLen);
-            } else if (newEnd > totalDays - 1) {
-                newEnd = totalDays - 1;
-                newStart = Math.max(0, totalDays - 1 - windowLen);
-            }
-
-            rangeStartIndex = newStart;
-            rangeEndIndex = newEnd;
-            updateActivePresetState();
-        }
-    }
-
-    onMount(() => {
-        const handleMove = (e: MouseEvent | TouchEvent) => onWindowPointerMove(e);
-        const handleUp = () => onWindowPointerUp();
-
-        window.addEventListener("mousemove", handleMove);
-        window.addEventListener("mouseup", handleUp);
-        window.addEventListener("touchmove", handleMove, { passive: false });
-        window.addEventListener("touchend", handleUp);
-
-        return () => {
-            window.removeEventListener("mousemove", handleMove);
-            window.removeEventListener("mouseup", handleUp);
-            window.removeEventListener("touchmove", handleMove);
-            window.removeEventListener("touchend", handleUp);
-        };
-    });
 
     function getLocalizedPullsTitle(count: number): string {
         const loc = $currentLocale || "ru";
@@ -532,105 +423,35 @@
         {/if}
     </div>
 
-    {#if allTimelineData.length > 2}
-        <div class="flex flex-col gap-1 pt-1">
-            <div
-                bind:this={navTrackEl}
-                class="w-full h-11 border border-line relative overflow-hidden bg-transparent cursor-default"
-                on:click={onTrackClick}
-                on:keydown={(e) => {
-                    if (e.key === "ArrowLeft") {
-                        rangeStartIndex = Math.max(0, rangeStartIndex - 1);
-                        rangeEndIndex = Math.max(rangeStartIndex + 1, rangeEndIndex - 1);
-                        updateActivePresetState();
-                    } else if (e.key === "ArrowRight") {
-                        rangeEndIndex = Math.min(totalDays - 1, rangeEndIndex + 1);
-                        rangeStartIndex = Math.min(rangeEndIndex - 1, rangeStartIndex + 1);
-                        updateActivePresetState();
-                    }
-                }}
-                role="slider"
-                tabindex="0"
-                aria-label="Timeline range navigator"
-                aria-valuenow={rangeStartIndex}
-                aria-valuemin={0}
-                aria-valuemax={totalDays - 1}
-            >
-                {#if miniSmoothPath}
-                    <svg
-                        viewBox="0 0 100 40"
-                        preserveAspectRatio="none"
-                        class="absolute inset-0 w-full h-full block opacity-40 pointer-events-none"
-                    >
-                        <path
-                            d="{miniSmoothPath} V 40 H 0 Z"
-                            fill="#FACC15"
-                            fill-opacity="0.25"
-                            stroke="none"
-                        />
-                        <path
-                            d={miniSmoothPath}
-                            fill="none"
-                            stroke="#FACC15"
-                            stroke-width="1.5"
-                            vector-effect="non-scaling-stroke"
-                        />
-                    </svg>
-                {/if}
-
-                <div
-                    class="absolute top-0 bottom-0 bg-[#FACC15]/15 dark:bg-[#54a5ff]/15 cursor-default"
-                    style="left: calc({leftPct}% - {leftPct * 0.12}px); width: calc({rightPct - leftPct}% + {(leftPct - rightPct) * 0.12 + 12}px);"
-                    on:mousedown={(e) => startDrag("move", e)}
-                    on:touchstart={(e) => startDrag("move", e)}
-                    role="button"
-                    tabindex="0"
-                    aria-label="Drag selection window"
-                ></div>
-
-                <div
-                    class="absolute top-0 bottom-0 w-3 flex items-center justify-center bg-[#FACC15] dark:bg-[#3884d8] border border-white/40 dark:border-black/30 z-20 shadow-md cursor-ew-resize"
-                    style="left: calc({leftPct}% - {leftPct * 0.12}px);"
-                    on:mousedown={(e) => startDrag("left", e)}
-                    on:touchstart={(e) => startDrag("left", e)}
-                    role="slider"
-                    tabindex="0"
-                    aria-label="Drag left range handle"
-                    aria-valuenow={rangeStartIndex}
+    <ChartRangeNavigator
+        totalItems={allTimelineData.length}
+        bind:startIndex={rangeStartIndex}
+        bind:endIndex={rangeEndIndex}
+        labels={navigatorDates}
+        on:change={updateActivePresetState}
+    >
+        <svelte:fragment slot="preview">
+            {#if miniSmoothPath}
+                <svg
+                    viewBox="0 0 100 40"
+                    preserveAspectRatio="none"
+                    class="absolute inset-0 w-full h-full block opacity-40 pointer-events-none"
                 >
-                    <div class="flex gap-[1px]">
-                        <div class="w-[1px] h-3 bg-black/70 dark:bg-white/90 rounded-full"></div>
-                        <div class="w-[1px] h-3 bg-black/70 dark:bg-white/90 rounded-full"></div>
-                    </div>
-                </div>
-
-                <div
-                    class="absolute top-0 bottom-0 w-3 flex items-center justify-center bg-[#FACC15] dark:bg-[#3884d8] border border-white/40 dark:border-black/30 z-20 shadow-md cursor-ew-resize"
-                    style="left: calc({rightPct}% - {rightPct * 0.12}px);"
-                    on:mousedown={(e) => startDrag("right", e)}
-                    on:touchstart={(e) => startDrag("right", e)}
-                    role="slider"
-                    tabindex="0"
-                    aria-label="Drag right range handle"
-                    aria-valuenow={rangeEndIndex}
-                >
-                    <div class="flex gap-[1px]">
-                        <div class="w-[1px] h-3 bg-black/70 dark:bg-white/90 rounded-full"></div>
-                        <div class="w-[1px] h-3 bg-black/70 dark:bg-white/90 rounded-full"></div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="h-4 relative w-full text-[9px] font-medium text-muted select-none mt-1">
-                {#each navigatorDates as d, i}
-                    <span
-                        class="absolute whitespace-nowrap {i === 0 ? 'text-left' : i === navigatorDates.length - 1 ? 'text-right' : 'text-center'} {i > 0 && i < navigatorDates.length - 1 ? 'hidden sm:block' : ''}"
-                        style="left: {d.leftPct}%; transform: translateX({i === 0 ? '0%' : i === navigatorDates.length - 1 ? '-100%' : '-50%'});"
-                    >
-                        {d.text}
-                    </span>
-                {/each}
-            </div>
-        </div>
-    {/if}
+                    <path
+                        d="{miniSmoothPath} V 40 H 0 Z"
+                        fill="#FACC15"
+                        fill-opacity="0.25"
+                        stroke="none"
+                    />
+                    <path
+                        d={miniSmoothPath}
+                        fill="none"
+                        stroke="#FACC15"
+                        stroke-width="1.5"
+                        vector-effect="non-scaling-stroke"
+                    />
+                </svg>
+            {/if}
+        </svelte:fragment>
+    </ChartRangeNavigator>
 </div>

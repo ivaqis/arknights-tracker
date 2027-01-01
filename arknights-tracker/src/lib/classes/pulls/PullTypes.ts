@@ -12,6 +12,7 @@ export interface PullRecord {
     rawPoolId?: string;
     status?: "won" | "lost" | "guaranteed";
     pity?: number;
+    guaranteePity?: number;
     isManual?: boolean;
     hasAutoDate?: boolean;
 }

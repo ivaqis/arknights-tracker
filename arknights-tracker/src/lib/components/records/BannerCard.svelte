@@ -1,6 +1,7 @@
 <script lang="ts">
   import { browser } from "$app/environment";
   import { goto } from "$app/navigation";
+  import { tick } from "svelte";
   import { banners } from "$lib/data/banners";
   import { characters } from "$lib/data/characters";
   import { weapons } from "$lib/data/weapons";
@@ -118,7 +119,8 @@
     return { start, last };
   })();
 
-  $: avg6Max = isWeaponCard || bannerId.includes("new") ? 40 : 80;
+  $: isNewPlayer = bannerId.includes("new-player");
+  $: maxPity6 = isWeaponCard || isNewPlayer ? 40 : 80;
 
   $: subBannerIds = Object.keys($pullData).filter((key) => {
     if (!isWeaponCard) return key === bannerId;
@@ -251,8 +253,6 @@
   $: avg6 = stats.avg6 || "0.0";
   $: avg5 = stats.avg5 || "0.0";
   $: winRate = stats.winRate || { won: 0, total: 0, percent: 0 };
-  $: isNewPlayer = bannerId.includes("new-player");
-  $: maxPity6 = isWeaponCard ? 40 : isNewPlayer ? 40 : 80;
   $: maxGuaranteed = isWeaponCard ? 80 : 120;
   $: showRateUpGuarantee =
     isWeaponCard && !bannerId.includes("constant") && !hasReceivedRateUp;
@@ -299,6 +299,7 @@
         return {
           id: itemId,
           pity: p.pity || "?",
+          guaranteePity: typeof p.guaranteePity === "number" ? p.guaranteePity : null,
           name: p.name,
           translationKey,
           isWeapon,
@@ -313,10 +314,11 @@
         };
       });
 
-    const tokenIcons = !isWeaponCard && (bannerId === "special" || bannerId === "rerun")
+        const tokenIcons = !isWeaponCard && (bannerId === "special" || bannerId === "rerun")
       ? collectMilestoneTokens(pulls, { bannerType: bannerId }).map((award) => ({
           id: award.charId,
           pity: 0,
+          guaranteePity: null as number | null,
           name: award.charName,
           translationKey: `itemNames.${award.tokenItemId}`,
           isWeapon: false,
@@ -337,14 +339,13 @@
     });
   })();
 
-  $: currentMaxPity = isWeaponCard ? 40 : bannerId.includes("new") ? 40 : 80;
-  function getPityColor(pity: any) {
-    const p = (pity / currentMaxPity) * 100;
+  function getPityColor(pity: any, maxPity: number = maxPity6, forDarkText = false) {
+    const p = (pity / maxPity) * 100;
     if (p <= 25) return "#5DBE5A";
     if (p <= 40) return "#3CAF38";
     if (p <= 60) return "#D4AD3D";
-    if (p <= 85) return "#C55E2F";
-    return "#9A3404";
+    if (p <= 85) return forDarkText ? "#E0703C" : "#C55E2F";
+    return forDarkText ? "#E04F26" : "#9A3404";
   }
 
   function getAvgColor(val: any, max: number) {
@@ -413,11 +414,25 @@
     };
   });
   let scrollContainer: HTMLElement | undefined;
+  let lastAutoScrolledBannerId = "";
 
   function scrollToActiveBanner(bId: string) {
     if (!scrollContainer) return;
     const safeId = typeof CSS !== "undefined" && CSS.escape ? CSS.escape(bId) : bId;
     scrollHorizontalPeek(scrollContainer, `[data-banner-id="${safeId}"]`);
+  }
+
+  $: if (
+    browser &&
+    scrollContainer &&
+    selectedSubBannerId &&
+    availableSubBanners.length > 1 &&
+    availableSubBanners.includes(selectedSubBannerId) &&
+    selectedSubBannerId !== lastAutoScrolledBannerId
+  ) {
+    lastAutoScrolledBannerId = selectedSubBannerId;
+    const targetId = selectedSubBannerId;
+    tick().then(() => scrollToActiveBanner(targetId));
   }
 </script>
 
@@ -669,7 +684,7 @@
         </div>
         <div
           class="text-right font-bold font-nums"
-          style="color: {getAvgColor(avg6, avg6Max)}"
+          style="color: {getAvgColor(avg6, maxPity6)}"
         >
           {avg6}
         </div>
@@ -760,7 +775,22 @@
         {#each icons as icon}
           <div class="relative inline-flex">
             
-            <Tooltip text={icon.isToken ? `${$t(icon.translationKey)} (${icon.milestoneCount})` : $t(icon.translationKey)}>
+            <Tooltip>
+              <div slot="content" class="flex flex-col gap-0.5 text-center whitespace-nowrap">
+                <span class="font-semibold text-white">
+                  {icon.isToken ? `${$t(icon.translationKey)} (${icon.milestoneCount})` : $t(icon.translationKey)}
+                </span>
+                {#if !icon.isToken && !icon.isFree && typeof icon.pity === "number"}
+                  <span class="text-[11px] font-nums">
+                    <span class="font-bold" style="color: {getPityColor(icon.pity, maxPity6, true)}">{icon.pity}</span><span class="text-gray-400">/{maxPity6}</span>
+                  </span>
+                {/if}
+                {#if !icon.isToken && !icon.isFree && icon.guaranteePity !== null}
+                  <span class="text-[11px] font-nums">
+                    <span class="font-bold" style="color: {getPityColor(icon.guaranteePity, maxGuaranteed, true)}">{icon.guaranteePity}</span><span class="text-gray-400">/{maxGuaranteed}</span>
+                  </span>
+                {/if}
+              </div>
               <!-- svelte-ignore a11y-no-noninteractive-element-to-interactive-role -->
               <div
                 on:click={() => icon.isToken ? openItemModal(icon.tokenItemId) : (icon.isWeapon ? openItemModal(icon.id) : goto(`/operators/${icon.id}`))}
@@ -820,7 +850,7 @@
                     ></div>
                     <span
                       class="relative text-white z-10"
-                      title="{icon.pity} / {currentMaxPity}"
+                      title="{icon.pity} / {maxPity6}"
                     >
                       {icon.pity}
                     </span>

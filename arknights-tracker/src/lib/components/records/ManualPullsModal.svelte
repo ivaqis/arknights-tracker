@@ -7,6 +7,7 @@
     import Image from "$lib/components/Image.svelte";
     import Tooltip from "$lib/components/Tooltip.svelte";
     import MaskedDateInput from "$lib/components/records/MaskedDateInput.svelte";
+    import { PullDateHelper } from "$lib/classes/pulls/PullDateHelper";
     import { banners, type BannerData } from "$lib/data/banners";
     import { characters } from "$lib/data/characters";
     import { weapons } from "$lib/data/weapons";
@@ -76,6 +77,7 @@
     let invalidDateUids = new Set<string>();
 
     let initializedForOpen = false;
+    let modalOpenedAt = Date.now();
 
     $: serverId = $currentAccount?.serverId || "3";
 
@@ -117,6 +119,7 @@
     }
 
     function initFromStore() {
+        modalOpenedAt = Date.now();
         const saved = loadDraftsFromManualStorage(pullData.getManualData(), serverId);
         initialByBanner = cloneDraftMap(saved);
         draftByBanner = cloneDraftMap(saved);
@@ -173,14 +176,23 @@
         return `${start} - ${end}`;
     }
 
-    $: sortedBanners = [...banners].sort((a, b) => {
-        const aPerm = !a.endTime ? 1 : 0;
-        const bPerm = !b.endTime ? 1 : 0;
-        if (aPerm !== bPerm) return aPerm - bPerm;
-        const aStart = new Date(a.startTime.replace(" ", "T")).getTime() || 0;
-        const bStart = new Date(b.startTime.replace(" ", "T")).getTime() || 0;
-        return bStart - aStart;
-    });
+    function isBannerReleased(banner: BannerData, srvId: string, nowMs: number): boolean {
+        const { startStr } = PullDateHelper.getBannerDates(banner, srvId);
+        const parsed = PullDateHelper.parseDateWithServer(startStr, srvId);
+        if (!parsed) return true;
+        return parsed.getTime() <= nowMs;
+    }
+
+    $: sortedBanners = banners
+        .filter((b) => isBannerReleased(b, serverId, modalOpenedAt))
+        .sort((a, b) => {
+            const aPerm = !a.endTime ? 1 : 0;
+            const bPerm = !b.endTime ? 1 : 0;
+            if (aPerm !== bPerm) return aPerm - bPerm;
+            const aStart = new Date(a.startTime.replace(" ", "T")).getTime() || 0;
+            const bStart = new Date(b.startTime.replace(" ", "T")).getTime() || 0;
+            return bStart - aStart;
+        });
 
     $: filteredBannerOptions = sortedBanners.filter((b) => {
         const q = bannerSearchQuery.trim().toLowerCase();
